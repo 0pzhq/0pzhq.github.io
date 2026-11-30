@@ -1,0 +1,497 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content" />
+    <meta name="color-scheme" content="dark" />
+    <title>OZ · Opportunity Zone</title>
+    <link rel="icon" data-oz-client-head href="./favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="apple-touch-icon" data-oz-client-head href="./icon192.png" />
+    <link rel="manifest" data-oz-client-head href="./manifest.webmanifest" />
+    <meta data-oz-client-theme name="theme-color" content="#000000" />
+    <link rel="stylesheet" crossorigin href="./assets/style.css">
+    <link rel="stylesheet" crossorigin data-oz-client-style href="./assets/topic.css">
+    <link rel="stylesheet" data-oz-client-style href="./assets/pin-manager.css">
+    <link rel="stylesheet" data-oz-client-style href="./assets/spots-lists.css">
+    <link rel="stylesheet" data-oz-client-style href="./assets/spots-editor.css">
+    <link rel="stylesheet" data-oz-client-style href="./assets/spots-detail.css">
+    <link rel="stylesheet" data-oz-client-style href="./assets/spots-gamebar.css">
+    <link rel="stylesheet" data-oz-client-style href="./assets/ui-061.css">
+      <link rel="stylesheet" data-oz-client-style href="./assets/client-fonts.css">
+    <link rel="stylesheet" data-oz-client-style href="./assets/hud-068.css">
+  <script type="module" src="./_host/boot.mjs"></script>
+  </head>
+  <body>
+    <div class="page">
+      <div class="ambient-field" id="ambient-field" aria-hidden="true"><div class="ambient-grid"><div class="ambient-accent"></div></div></div>
+      <div class="device" id="device" inert>
+        <button id="memory-restore-result" type="button" class="oz-memory-warning" aria-label="Restore result. Dismiss" hidden></button>
+        <output id="memory-warning" class="oz-memory-warning" role="alert" hidden></output>
+        <header class="chrome" id="chrome">
+          <div class="identity">
+            <button
+              aria-label="OZ home, return to START"
+              class="oz-logo-home"
+              data-action="oz-home"
+              id="ozHome"
+              type="button"
+            >
+              <span aria-hidden="true" class="oz-mark">oz</span>
+            </button>
+            <div class="chrome-meta">
+              <a id="oz-website-link" href="/" aria-label="Open website"><svg class="oz061-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-5 5-5 13 0 18 5-5 5-13 0-18z"/></svg><span>WEBSITE</span></a>
+              <span id="app-version" class="app-version" aria-label="Running version">OZ-CLIENT</span>
+              <strong id="client-copy" role="status" hidden>[--COPY--]</strong>
+            </div>
+            <button type="button" id="oz-hud-toggle" aria-pressed="false" title="Experimental fullscreen HUD" aria-label="Experimental fullscreen HUD">HUD</button>
+          </div>
+          <button
+            aria-label="Switch local persona"
+            class="persona"
+            id="personaSwitch" aria-haspopup="dialog" aria-controls="persona-quick" aria-expanded="false"
+            type="button"
+          >
+            <span id="persona-sigil" class="persona-sigil" aria-hidden="true"></span><span id="personaName"></span>
+            <svg class="persona-chevron" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2.5 4.5 3.5 3.5 3.5-3.5"/></svg>
+          </button>
+          <div class="catalog-language" dir="ltr">
+            <span id="catalog-transfer" role="status"></span><span id="catalog-pending" hidden>*</span>
+            <select id="catalog-language" aria-label="Catalog language"></select>
+          </div>
+          <button type="button" id="saved-shortcut" data-go="#saved" aria-label="Saved Interests" title="Saved Interests">☆</button>
+          <button type="button" id="people-filter-open" class="pf-open" aria-label="Open people filters" title="People filters" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18l-7 8v5l-4 2v-7L3 5z"/></svg></button>
+            <button id="oz-mute" type="button" aria-label="Mute notification sounds">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 9h4l5-4v14l-5-4H3z"></path>
+                <path class="sound-on" d="M16 8c2 2 2 6 0 8m3-11c4 4 4 10 0 14"></path>
+                <path class="sound-off" d="m16 9 6 6m0-6-6 6"></path>
+              </svg>
+            </button>
+        </header>
+        <dialog id="oz51-pin-dialog" class="persona-quick oz51-pin-dialog" aria-labelledby="oz51-pin-title"><header><strong id="oz51-pin-title">Switch Pin</strong><button type="button" data-close aria-label="Close pin selector">×</button></header><div id="oz51-pin-options"></div><button type="button" data-pin-edit>Edit Pins</button></dialog>
+        <dialog id="persona-quick" class="persona-quick" aria-labelledby="persona-quick-title">
+          <header><strong id="persona-quick-title">Switch Persona</strong><button type="button" aria-label="Close selector">×</button></header>
+          <div id="persona-quick-options"></div>
+          <button type="button" id="manage-personas">Manage Personas</button>
+        </dialog>
+        <div id="client-navigation">
+        <nav aria-label="OZ destinations" class="modebar" id="modebar">
+          <button type="button" id="liveMode" data-go="#live/now"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m13 2-7 11h6l-1 9 7-12h-6z"/></svg><span>LIVE</span></button>
+<button type="button" id="exploreMode" data-go="#explore"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0zm-6-3-2 5-5 2 2-5z"/></svg><span>EXPLORE</span></button>
+<button type="button" id="peersMode" data-go="#peers"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 8a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0zM4 20v-2a6 6 0 0 1 6-6h2a6 6 0 0 1 6 6v2m-1-15a3 3 0 0 1 0 6m2 3a5 5 0 0 1 3 5"/></svg><span>PEERS</span></button>
+<button type="button" id="chatsMode" data-go="#chats"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11a8 8 0 0 1-8.5 8.5 9 9 0 0 1-4-.9L3 21l1.6-5a9 9 0 1 1 16.4-5z"/></svg><span>CHATS</span></button>
+          <div class="shell-actions">
+            <button type="button" id="global-back" aria-label="Back" title="Back" disabled><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m10 6-6 6 6 6m-6-6h16"/></svg></button>
+            <span class="envelope-slot"><button type="button" id="private-envelope" aria-label="Unread private messages" title="Unread private messages" hidden><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v14H3zm0 1 9 7 9-7"/></svg><span class="unread-count" aria-hidden="true"></span></button></span>
+          </div>
+        </nav>
+        </div>
+        <div class="oz-network-row">
+          <div aria-label="Network activity in the last 60 seconds" class="signalstrip" id="networkMeter" role="img"></div>
+        </div>
+        <div class="client-content">
+        <div id="client-controls">
+        <div id="main-submenus">
+          <nav id="live-tabs" class="oz-main-submenu" aria-label="Live views" hidden>
+            <button type="button" data-go="#live/now" id="live-now">
+              <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m13 2-7 11h6l-1 9 7-12h-6z"/></svg>
+              <span data-live-label="now" dir="auto">NOW</span>
+            </button>
+            <div class="oz-live-destinations">
+              <button type="button" data-spot-mode="member"><span data-live-label="member" dir="auto">JOINED SPOTS</span></button>
+              <button type="button" data-spot-mode="online"><span data-live-label="online" dir="auto">VISIBLE SPOTS</span></button>
+              <button type="button" data-spot-mode="radar"><span data-live-label="radar" dir="auto">RADAR</span></button>
+              <button type="button" id="spot-create" aria-haspopup="dialog"><span data-live-label="create" dir="auto">CREATE SPOT</span></button>
+              <button type="button" data-spot-mode="my"><span data-live-label="my" dir="auto">MY SPOTS</span></button>
+            </div>
+          </nav>
+          <nav id="people-submenu" class="oz-main-submenu" aria-label="People views and filters" hidden>
+            <button type="button" data-peers-filter aria-haspopup="dialog">Filters</button>
+            <div class="oz-people-destinations">
+              <div class="oz-peers-modes" role="group" aria-label="List mode">
+                <button type="button" data-peers-mode="active" aria-pressed="true">ACTIVE</button>
+                <button type="button" data-peers-mode="contacts" aria-pressed="false">CONTACTS</button>
+              </div>
+              <label class="oz-peers-online"><span id="people-online-label">Online</span><input type="checkbox" class="oz-switch" role="switch" data-peers-online aria-labelledby="people-online-label"></label>
+            </div>
+          </nav>
+        <div class="navtools oz061-navigator" id="navControls" hidden>
+<div class="nav-orientation nav-head oz061-nav-primary oz-main-submenu">
+<button type="button" class="nav-home" data-branch="navigator" aria-label="Navigator home" title="Navigator home">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7M5.5 8.5V21h5v-6h3v6h5V8.5"/></svg>
+              </button>
+<h1 class="nav-title" id="title" dir="auto" hidden></h1>
+<div id="searchbar" class="searchbar">
+            <span class="search-icon" aria-hidden="true">⌕</span
+            ><input
+              type="search"
+              id="globalSearch" dir="auto"
+              autocomplete="off"
+              spellcheck="false"
+              placeholder="Search topics..."
+              aria-label="Search from Navigator root"
+            /><button
+              id="clearSearch"
+              class="search-clear"
+              type="button"
+              aria-label="Clear search"
+            >
+              ×</button
+            ><button class="searchhint" id="find-topic">Find</button>
+          </div>
+<button type="button" id="topic-save" aria-pressed="false" aria-label="Save interest privately" hidden>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.5A1.5 1.5 0 0 1 7.5 3h9A1.5 1.5 0 0 1 18 4.5V21l-6-4.5L6 21z"/></svg>
+            </button>
+<button id="oz50-topic-qualify" type="button" hidden>QUALIFY</button>
+<button id="topic-unenrol" type="button" hidden aria-label="Disconnect from topic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 7h16M9 7V4h6v3M6.5 7l1 13h9l1-13M10 10v7m4-7v7"/></svg></button>
+<span id="topic-eye" role="img" aria-label="Disconnected" class="v9-topic-eye">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12s3.6-6.3 9.5-6.3 9.5 6.3 9.5 6.3-3.6 6.3-9.5 6.3S2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.7"/></svg>
+              </span>
+<div id="oz61-sort" role="group" aria-label="Sort topics" hidden><button type="button" data-nav-sort="activity" aria-pressed="false">ACTIVITY</button><button type="button" data-nav-sort="abc" aria-pressed="false">ABC</button></div>
+<button id="nav-active" type="button" aria-pressed="false"
+              title="Show this Persona’s connected topics" hidden>ACTIVE</button>
+</div>
+<nav id="breadcrumbs" aria-label="Navigator ancestors" hidden><div id="crumb-trail"></div></nav></div>
+        </div>
+        <div id="app-update" class="app-update" hidden>
+          <span id="app-update-label">An OZ update is ready.</span> <button type="button" id="app-update-reload">Reload</button>
+        </div>
+        <main class="content" id="content" tabindex="-1">
+          <dl id="network-pulse" aria-label="Network Pulse" hidden></dl>
+          <div id="startup-slogan" class="v9-live-caption"><strong>Anything <span>is possible.</span></strong></div>
+          <section id="workspace-opening" role="status" aria-live="polite">
+            <strong>Preparing your Opportunity Zone</strong>
+            <dl>
+              <div><dt>Local environment</dt><dd id="startup-local">Recovering</dd></div>
+              <div><dt>Language catalog</dt><dd id="startup-catalog">Waiting for local state</dd></div>
+              <div><dt>Location</dt><dd id="startup-location">Checking saved area</dd></div>
+              <div><dt>OZ network</dt><dd id="startup-network">Preparing</dd></div>
+            </dl>
+            <small id="startup-detail">Your workspace will open automatically.</small>
+          </section>
+          <div id="oz54-list-controls" class="oz54-list-controls v9-live" hidden>
+            <div id="live-now-controls" class="v9-live-area" hidden>
+              <b>Happening now</b
+              ><label class="v9-around"
+                ><input id="around-you" type="checkbox" class="oz-switch" role="switch" /><span id="around-pin-label">Near Pins</span></label
+              >
+            </div>
+            <div id="spot-online-controls" hidden><div id="spot-range" class="oz54-range" role="group" aria-label="Discovery range"></div></div>
+            <div class="oz54-spot-sort" role="group" aria-label="Sort Spots"><button type="button" data-spot-sort="activity">ACTIVITY</button><button type="button" data-spot-sort="owner">OWNER</button><button type="button" data-spot-sort="abc">ABC</button></div>
+          </div>
+          <section id="live" class="v9-live">
+            <section class="oz-preparation" data-catalog-preparation="live" hidden></section>
+            <div id="live-spot-results">
+              <div id="spot-results">
+                <div id="live-spots"></div>
+                <div id="live-empty" class="v9-status" role="status"></div>
+              </div>
+            </div>
+            <div class="v9-live-help">
+              <button id="spot-resume" hidden>Resume private draft</button
+              ><button id="live-connection" data-go="#network">Server: connecting</button
+              >
+            </div>
+            <section class="oz-spot-section" id="live-activity-section"><h2>Activity</h2><div id="live-spot-activity"></div></section>
+            <section class="oz-spot-section"><h2>My active Spots</h2><div id="live-active-spots"></div></section>
+          </section>
+          <section id="spots" class="v9-live" hidden>
+            
+            <div id="browse-spot-results"></div>
+            <section id="radar-view" hidden>
+              <div class="oz-radar-instrument">
+                <div class="oz-radar" id="radar-field" role="group" aria-label="Spot proximity radar">
+                  <div id="radar-rings" aria-hidden="true"></div>
+                  <span class="oz-radar-center" id="radar-center" role="img"></span>
+                  <div id="radar-markers"></div>
+                  <p id="radar-empty" hidden></p>
+                </div>
+                <div class="oz-radar-zoom">
+                  <label for="radar-zoom" id="radar-zoom-label">Zoom</label>
+                  <input id="radar-zoom" type="range" min=".8" max="1.2" step=".02" value="1">
+                  <output for="radar-zoom" id="radar-zoom-value" aria-hidden="true">1×</output>
+                </div>
+              </div>
+              <div id="radar-list" class="oz-radar-index" role="list"></div>
+            </section>
+            <p id="spot-coverage" class="v9-status" role="status"></p>
+          </section>
+          <section id="area" class="production-page" hidden>
+            <div id="pin-management"></div>
+          </section>
+          <section id="explore" hidden>
+            <section class="oz-preparation" id="navigator-preparation"><div data-catalog-preparation="navigator" hidden></div></section>
+            <div id="nav-count" class="headline-note"></div>
+            <div id="nav-capability"></div>
+            <div id="nav-rows" class="topicrows" role="list"></div>
+            <p class="detail-muted" id="nav-status" role="status"></p>
+            <button class="topic-choose" id="free-entry" hidden>
+              Open free-text topic ↗
+            </button>
+          </section>
+          <section id="topic" class="topic-detail" hidden>
+            <p id="topic-description" class="topic-description"></p>
+            <div id="topic-badge" class="v9-badge-row v9-badge-topic"></div>
+            <button hidden id="topic-tune" type="button" aria-hidden="true" tabindex="-1" aria-expanded="false">Tune participation</button>
+            <p id="topic-message" role="status" aria-live="polite"></p>
+            <div id="topic-pin-scope" class="oz49-topic-scope" dir="auto"></div><button id="v9-enrol-action" type="button" aria-expanded="false" aria-controls="enrol" hidden>JOIN</button><div id="topic-people"></div>
+          </section>
+          <section id="enrol" class="v9-enrol-screen" hidden aria-label="ENROL TO TOPIC">
+            <div class="v9-enrol-head" id="v9-enrol-head">
+              <h2 dir="auto" tabindex="-1">ENROL TO TOPIC</h2><button id="topic-editor-star" type="button" aria-label="Save topic">☆</button><button id="topic-enrol-chip" type="button" class="oz47-title-chip">ACCEPT AND JOIN</button><span id="topic-pending" hidden role="status" aria-label="Publication pending"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 4h13l3 3v13H4zM8 4v6h8V4M8 20v-7h8v7"/></svg></span>
+            </div>
+            <section id="topic-editor"></section>
+            <p id="enrol-message" class="oz-enrol-message" role="status" aria-live="polite"></p>
+          </section>
+          <section id="saved" hidden><h2>SAVED</h2><p id="saved-owner"></p><div id="saved-items"></div></section>
+          <section id="review" class="v9-review-screen" hidden></section>
+          <section id="questions" hidden><div id="deep02-stage"></div></section>
+          <section id="personas" class="oz-personas-page" hidden>
+            <div class="oz-personas-overline">MY SPACE · PERSONAS</div>
+            <h1>My personas</h1>
+            <p class="oz-personas-note">Each persona owns its private bookmarks, signing identity, disclosure and valid topic enrolments. Switching the foreground persona does not withdraw another persona's active participation.</p>
+            <section class="oz-personas-card">
+              <h2>WHO AM I</h2>
+              <form id="persona-profile" class="oz-persona-form">
+                <label>Persona name<input name="name" maxlength="64" autocomplete="off" required /></label>
+                
+                <p class="oz-personas-note">Your details belong to this Persona. Choose what to share separately for each Topic or Spot.</p>
+                <div id="persona-fields" class="pf-profile-fields"></div>
+                <button type="button" class="e-quiet" id="profile-open-filters">Configure people filters →</button>
+                <section data-profile-expression="iam"><strong>I AM</strong><div></div></section>
+                <section data-profile-expression="want"><strong>WHAT I WANT</strong><div></div></section><section><strong>MY EMOJIS</strong><div id="persona-spot-emojis"></div></section>
+                <p class="oz-personas-note">New disclosures start with your configured choices. You can change each one before confirming.</p>
+                <div class="pf-profile-actions"><button class="oz-enrol-primary" type="submit">Save Persona</button><button class="e-quiet" type="button" data-profile-reset>Discard changes</button></div>
+              </form>
+              <div class="oz-portability">
+                <p class="oz-personas-note">Private JSON includes chats, drafts and remembered peers. Whoever receives a copy can read it. Device keys stay here.</p>
+                <div class="oz-portability-actions">
+                  <button class="oz-personas-action" id="persona-export-all" type="button">Export all</button>
+                  <button class="oz-personas-action" id="persona-export" type="button">Export Persona</button>
+                  <button class="oz-personas-action" id="persona-show-export" type="button" aria-haspopup="dialog">Show export</button>
+                  <button class="oz-personas-action" id="persona-import" type="button" aria-haspopup="dialog">Import / restore</button>
+                </div>
+                <p id="persona-portability-message" role="status"></p>
+              </div>
+            </section>
+            <dialog id="persona-export-preview" class="pf-dialog oz-export-dialog" aria-labelledby="persona-export-title">
+              <header><strong id="persona-export-title">Private memory export</strong></header>
+              <p id="persona-export-help">Select all, then copy the JSON.</p>
+              <textarea id="persona-export-json" aria-label="Export JSON" aria-describedby="persona-export-help" readonly dir="ltr" wrap="off" spellcheck="false" autocomplete="off"></textarea>
+              <footer><button type="button" id="persona-export-close">Close</button><button type="button" id="persona-export-select" class="pf-primary" autofocus>Select all</button></footer>
+            </dialog>
+            <dialog id="persona-import-preview" class="pf-dialog oz-export-dialog" aria-labelledby="persona-import-title">
+              <header><strong id="persona-import-title">Restore private memory</strong></header>
+              <p>Paste OZ JSON. Restore merges recoverable records into this client. Imported participation requires device authorization.</p>
+              <textarea id="persona-import-json" aria-label="Paste private OZ JSON" dir="ltr" spellcheck="false" autocomplete="off"></textarea>
+              <p id="persona-import-error" role="status"></p>
+              <footer><button type="button" id="persona-import-cancel">Close</button><button type="button" id="persona-import-paste">Paste</button><button class="pf-primary" id="persona-import-confirm" type="button">Restore</button></footer>
+            </dialog>
+            <section class="oz-personas-card">
+              <h2>New persona</h2>
+              <form id="new-persona" class="oz-persona-form">
+                <label>Persona name<input id="persona-name" maxlength="64" autocomplete="off" placeholder="Optional · generate a callsign" /></label>
+                <details><summary>Optional identity fields</summary><div id="new-persona-fields"></div></details>
+                <button class="oz-enrol-primary" type="submit">Create persona</button>
+              </form>
+            </section>
+            <section class="oz-personas-card">
+              <div class="oz-personas-row"><a href="#saved">Private saved interests</a><strong id="persona-private-count">0</strong></div>
+              <p class="oz-personas-note">Saved interests remain private until deliberately selected in the ENROL Firewall.</p>
+              <button data-go="#explore" class="oz-personas-action" type="button">Explore topics →</button>
+            </section>
+            <section class="oz-personas-card">
+              <h2>BADGES</h2>
+              <p class="oz-personas-note">Public badges appear when this Persona is named. Topic ENROL sharing is set separately.</p>
+              <div id="persona-badges"></div>
+            </section>
+            <section class="oz-personas-card">
+              <h2>Topic ENROL</h2><div id="enrol-list"></div>
+            </section>
+            <details class="oz-personas-technical"><summary>Connection diagnostics</summary><button data-go="#network" type="button">Open diagnostics</button></details>
+            <p id="persona-message" role="status"></p>
+            <dialog id="persona-delete-dialog" class="pf-dialog persona-delete-dialog" aria-labelledby="persona-delete-title" aria-describedby="persona-delete-text">
+              <header><strong id="persona-delete-title">Permanently delete Persona?</strong></header>
+              <p id="persona-delete-text"></p><small id="persona-delete-id"></small>
+              <p id="persona-delete-status" role="status"></p>
+              <footer><button type="button" id="persona-delete-cancel" autofocus>Cancel</button><button type="button" id="persona-delete-confirm">Delete permanently</button></footer>
+            </dialog>
+            <div class="persona-delete-actions">
+              <button type="button" id="persona-delete" aria-haspopup="dialog" aria-controls="persona-delete-dialog">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6.5 7l1 13h9l1-13M10 10v7m4-7v7"/></svg>
+                DELETE PERSONA
+              </button>
+            </div>
+          </section>
+          <section id="topic-entry-page" class="production-page" hidden>
+            <h1>Open a topic</h1>
+            <form id="topic-entry">
+              <label
+                >Topic<input
+                  id="topic-search"
+                  required
+                  maxlength="192" /></label
+              ><button class="e-primary">Open</button>
+            </form>
+            <p id="topic-entry-error"></p>
+          </section>
+          <section id="spot-draft" class="v9-draft" hidden>
+            <div class="v9-overline">CREATE SPOT</div>
+            <div class="oz054-spot-editor-head"><h2>A new opening.</h2><span id="spot-edit-pending" hidden role="status" aria-label="Publication pending"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 4h13l3 3v13H4zM8 4v6h8V4M8 20v-7h8v7"/></svg></span></div>
+            <p id="spot-draft-owner"></p>
+            <form id="spot-draft-form" class="compact-form">
+              <label
+                >Title<input id="spot-draft-title" maxlength="160" required
+              /></label>
+              <label
+                >Type<select id="spot-mode">
+                  <option value="IRL">Physical</option>
+                  <option value="VIRTUAL">Virtual</option>
+                </select></label
+              >
+              <label
+                >Discovery<select id="spot-scope">
+                  <option>PUBLIC</option>
+                  <option>TOPIC</option>
+                </select></label
+              >
+              <label id="spot-topic-choice"
+                >Associated Topics<input
+                  id="spot-topic-search"
+                  autocomplete="off" /><select
+                  id="spot-topic-id"
+                  aria-label="Matching canonical topics"
+                ></select
+              ></label>
+              <div class="oz-tag-actions"><button type="button" id="spot-add-topic">Add selected Topic</button><div id="spot-tags"></div></div>
+              <label
+                >Invitation<textarea
+                  placeholder="What’s the opportunity?"
+                  id="spot-description"
+                  maxlength="512"
+                ></textarea>
+              </label>
+              <fieldset class="oz-spot-pin-field">
+                <legend id="spot-pin-label">Pin</legend>
+                <div id="spot-pin-options"></div>
+              </fieldset>
+              <p id="spot-area"></p>
+              <label id="spot-fine-label" hidden
+                ><input type="checkbox" class="oz-switch" role="switch" id="spot-fine" /> Publish the sixth
+                character</label
+              >
+              <section id="spot-draft-enrol" aria-labelledby="spot-draft-enrol-title">
+                <h3 id="spot-draft-enrol-title" tabindex="-1">Your presence</h3>
+                <div id="spot-enrol-fields"></div>
+              </section>
+              <div class="v9-draft-actions oz054-spot-create-actions" id="spot-draft-actions">
+                <button type="button" id="spot-cancel">Cancel</button><button type="submit" id="spot-create-submit">CREATE SPOT</button>
+              </div>
+
+              <p id="spot-result" role="status"></p>
+            </form>
+          </section>
+          <section id="spot-review" hidden aria-hidden="true"></section>
+          <section id="spot-detail" class="topic-detail oz54-spot-detail" hidden>
+            <div class="oz-spot-header">
+              <div class="oz54-spot-title"><h2 id="spot-name" dir="auto"></h2><span id="spot-pending" hidden role="status" aria-label="Publication pending"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 4h13l3 3v13H4zM8 4v6h8V4M8 20v-7h8v7"/></svg></span><span id="spot-visitors" hidden role="status" aria-live="polite"></span><span id="spot-members" hidden role="status" aria-live="polite"></span><button id="spot-update" type="button" hidden>EDIT</button><button id="spot-withdraw" type="button" aria-label="Leave Spot" title="Leave Spot" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7M14 10v7"/></svg></button><details id="spot-more" hidden><summary aria-label="More Spot actions">⋯</summary><button id="spot-delete" type="button" hidden>DELETE SPOT</button></details><span id="spot-eye" class="v9-topic-eye" role="img" aria-label="VISIT" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12s3.6-6.3 9.5-6.3 9.5 6.3 9.5 6.3-3.6 6.3-9.5 6.3S2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.7"/></svg></span></div>
+              <div id="spot-last-seen" hidden></div>
+              
+              <button id="spot-retry" type="button" hidden>Retry</button>
+            </div>
+            <section id="spot-people" class="oz-spot-section" aria-label="Spot people"></section>
+            <details id="spot-details" hidden><summary id="spot-details-label">Spot details</summary><div id="spot-description-fields"></div><span id="spot-body"></span></details>
+            <p id="spot-outcome" role="status"></p>
+          </section>
+          <section id="spot-configure" class="v9-enrol-screen" aria-label="Spot settings" hidden>
+            <div class="v9-enrol-head">
+              <h2 tabindex="-1">Spot settings</h2><span id="spot-configure-pending" hidden role="status" aria-label="Publication pending"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 4h13l3 3v13H4zM8 4v6h8V4M8 20v-7h8v7"/></svg></span>
+            </div>
+            <p id="spot-configure-title"></p>
+            <p id="spot-configure-status" class="e-micro" role="status" aria-live="polite"></p>
+            <div id="spot-configure-fields"></div>
+          </section>
+          <section id="catalog" class="production-page" hidden>
+            <div class="row">
+              <h1>Catalog</h1>
+              <button id="refresh">Refresh</button>
+            </div>
+            <div class="catalog-tabs">
+              <button id="discover-tab" aria-pressed="true">Discover</button>
+              <button id="installed-tab" aria-pressed="false">Installed</button>
+            </div>
+            <section class="oz-preparation" data-catalog-preparation="catalog"></section>
+            <p id="install-status" role="status"></p>
+            <div id="entries"></div>
+            <div id="catalog-preview" hidden></div>
+          </section>
+          <section id="peers" hidden aria-label="Peers"></section>
+          <section id="single-peer" hidden aria-label="Single peer"></section>
+          <section id="chats" hidden aria-label="Chats">
+            <div id="intro-workspace" hidden></div>
+            <div id="conversation-workspace" hidden></div>
+          </section>
+          <details id="network" class="production-page" hidden open>
+            <summary>
+              Network connection <span id="state">Disconnected</span>
+            </summary>
+            <pre id="diagnostics"></pre>
+            <output id="error"></output>
+          </details>
+        </main>
+        <footer id="context-dock" aria-label="Current view controls">
+        <div id="spot-radar-range" hidden></div>
+        <div id="persona-gamebar" role="toolbar" aria-label="Persona and view controls" hidden>
+          <div id="oz-hud-gamebar-slot"><button id="oz-gamebar-scope" type="button" hidden></button><div id="gamebar-expressions" role="group" aria-label="Persona expressions"></div></div>
+          <div id="gamebar-context">
+          <div id="navigator-dock">
+          <div id="topic-actions" role="group" aria-label="Topic actions" hidden>
+            <button id="topic-share" type="button" aria-haspopup="dialog" aria-controls="topic-share-dialog">SHARE</button><button id="oz48-footer-cc" type="button" class="oz48-cc" aria-label="Copy Topic invitation"><span class="oz48-cc-label">⧉ CC</span><span class="oz48-cc-check" aria-hidden="true">✓</span></button><a id="oz48-footer-url" target="_blank" rel="noopener noreferrer" aria-label="Open Topic URL">↗ URL</a>
+          </div>
+          <div id="oz47-topic-gamebar" role="group" aria-label="Topic expressions" hidden></div>
+        </div>
+          <nav class="context-row" id="live-actions" aria-label="Geographic view" hidden>
+<div id="oz51-pin-bar" class="oz51-pin-bar" aria-label="Pin bar"><div hidden><label class="oz49-view-scope"><span id="live-view-pin-label">Pins</span><select id="live-view-pin"></select></label><label class="oz49-view-scope"><span id="spot-view-pin-label">Radar center</span><select id="spot-view-pin"></select></label></div><button id="oz51-pin-switch" type="button" aria-label="Switch current pin" aria-haspopup="dialog" aria-controls="oz51-pin-dialog" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 21s7-7 7-12a7 7 0 0 0-14 0c0 5 7 12 7 12zm0-9a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/></svg><span id="oz51-current-pin" dir="auto">Pins</span><span aria-hidden="true">⌄</span></button><button id="oz51-pin-edit" type="button" aria-label="Edit pins" title="Edit pins"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 20h4l12-12-4-4L4 16v4zm10-14 4 4"/></svg></button></div></nav>
+          <nav class="context-row" id="explore-tabs" aria-label="Explore views and actions" hidden>
+          <div id="root-modes"><div id="modeLine" class="navmode-line">
+            <div
+              class="view-modes"
+              id="modeTabs"
+              aria-label="Activities or interests"
+            ></div>
+            <div
+              class="inline-filters"
+              id="inlineFilters"
+              aria-label="Contextual activity filters"
+            ></div>
+          </div></div><div id="navigator-questions"></div>
+          <button type="button" class="context-action" id="savedButton">Saved</button>
+          <button type="button" id="nav-catalog">Catalog</button>
+        </nav>
+          <div id="spot-gamebar" role="group" aria-label="Spot controls" hidden><div id="spot-actions" role="group" aria-label="Spot sharing" hidden><button id="spot-share" type="button" aria-haspopup="dialog">SHARE</button></div><div class="oz061-gamebar-content"><div id="spot-expression-gamebar" class="oz47-topic-hud"></div><span id="spot-information" dir="auto"></span></div><div class="oz-segment" id="spot-membership" aria-label="Your Spot mode"><button type="button" data-spot-state="observer">HIDE</button><button type="button" data-spot-state="participant">SEEN</button></div><span id="spot-join-scope" role="status"></span><button id="spot-enrol" type="button" class="detail-enrol" aria-controls="enrol" hidden>JOIN</button><button id="spot-configure-action" type="button" hidden>⚙ EDIT</button></div>
+          </div>
+        </div>
+        <div id="chat-transmitter" role="toolbar" aria-label="Conversation game bar" hidden></div>
+        <div id="oz-hud-pin-anchor" hidden></div>
+        </footer>
+        <dialog id="quick-spot" class="ozpc-sheet" aria-labelledby="quick-spot-title">
+          <header><h2 id="quick-spot-title">Create a Spot</h2><button type="button" data-close aria-label="Close">×</button></header>
+          <form id="anything-form"><label for="anything-text">Spot name</label><div class="quick-spot-input"><input id="anything-text" value="ANYTHING" maxlength="90" required autofocus><button class="ozpc-commit">GO</button></div></form>
+          <button type="button" id="blank-spot">Open blank draft</button>
+        </dialog>
+        <dialog id="topic-share-dialog" class="ozpc-sheet" aria-labelledby="topic-share-heading" aria-describedby="topic-share-title">
+          <header><h2 id="topic-share-heading">Share Topic</h2><button type="button" data-close aria-label="Close contact selector" autofocus>✕</button></header>
+          <p id="topic-share-title"></p>
+          <div class="ozpc-list" id="topic-share-contacts"></div>
+        </dialog>
+        <div class="toast" id="toast" role="status" hidden></div>
+        </div>
+        <div id="client-copy-overlay" hidden aria-hidden="true"></div>
+        </div>
+      </div>
+    </div>
+    
+  </body>
+</html>
+
+<!-- OZ resource 077 -->

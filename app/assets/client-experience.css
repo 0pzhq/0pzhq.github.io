@@ -1,0 +1,362 @@
+#device {
+  --oz-join-background: #312d24;
+  --oz-join-hover-background: #443a2b;
+  --oz-join-hover-ink: #f0c997;
+}
+#device #personaSwitch[data-callsign] {min-width:max-content}
+#device #personaSwitch[data-callsign] #personaName {overflow:visible;font:600 11px/1.2 var(--oz061-mono,monospace)}
+#device #personaSwitch[data-callsign] .persona-sigil {display:none}
+@media (max-width:365px) {
+  #device .chrome:has(#personaSwitch[data-callsign]) {
+    --tool-width:24px;
+    column-gap:2px;
+    grid-template-columns:max-content minmax(56px,1fr) minmax(0,max-content) repeat(3,var(--tool-width));
+  }
+  #device #personaSwitch[data-callsign] .persona-chevron {display:none}
+}
+#device #main-submenus {
+  --submenu-height: 37px;
+  --submenu-control: 28px;
+  --submenu-gutter: var(--oz-gutter, 10px);
+  --submenu-divider: #fff1;
+  flex: none;
+  min-width: 0;
+}
+#device #main-submenus [hidden] {display: none !important}
+#device #main-submenus :is(#live-tabs,#people-submenu),
+#device[data-screen="explore"] #main-submenus #navControls > .oz-main-submenu {
+  display: flex;
+  box-sizing: border-box;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  width: 100%;
+  min-width: 0;
+  height: var(--submenu-height);
+  min-height: var(--submenu-height);
+  margin: 0;
+  padding: 4px var(--submenu-gutter);
+  border: 0;
+  border-bottom: 1px solid var(--submenu-divider);
+  background: #1a1c19;
+}
+#device #main-submenus :is(#live-tabs,#people-submenu) {direction:ltr}
+#device[data-screen="explore"] #main-submenus #navControls.oz061-navigator {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: transparent;
+}
+#device #main-submenus :is(#live-tabs,#people-submenu) button,
+#device[data-screen="explore"] #main-submenus #navControls .oz-main-submenu button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: var(--submenu-control);
+  min-height: var(--submenu-control);
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 2px 6px;
+  margin: 0;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  color: var(--oz40-muted, #b5b2a5);
+  background: transparent;
+  box-shadow: none;
+  opacity: 1;
+  font: 650 10px/1.12 var(--oz40-font, system-ui, sans-serif);
+  letter-spacing: .025em;
+  text-align: center;
+  cursor: pointer;
+}
+#device #main-submenus :is(#live-tabs,#people-submenu) button:hover:not(:disabled),
+#device[data-screen="explore"] #main-submenus #navControls .oz-main-submenu button:hover:not(:disabled) {color: #f4e8d4;background: #fff1}
+#device #main-submenus :is(#live-tabs,#people-submenu) button[aria-pressed="true"],
+#device[data-screen="explore"] #main-submenus #navControls .oz-main-submenu button[aria-pressed="true"] {
+  color: var(--oz51-selected-ink, #e8bb83);
+  background: var(--oz51-selected-bg, #433a2b);
+  box-shadow: inset 0 -1px color-mix(in srgb,currentColor 62%,transparent);
+}
+#device #main-submenus .oz-main-submenu :is(button,input):focus-visible {
+  outline: 1px solid var(--soft-gold, #d5b778);
+  outline-offset: -2px;
+}
+#device #live-now {flex: none}
+#device #live-now svg {width: 13px;height: 13px;flex: none}
+#device .oz-live-destinations,
+#device .oz-people-destinations {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-left: auto;
+  min-width: 0;
+  overflow: auto hidden;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+#device :is(.oz-live-destinations,.oz-people-destinations)::-webkit-scrollbar {display:none}
+#device #live-tabs .oz-live-destinations > button {position: relative;flex: 0 1 auto;min-width:min-content}
+#device #live-tabs .oz-live-destinations > button > span {text-wrap:balance}
+#device #live-tabs .oz-live-destinations > button + button::before {
+  content: "";
+  position: absolute;
+  inset-block: 5px;
+  left: -5px;
+  border-left: 1px solid #ffffff18;
+  pointer-events: none;
+}
+#device #main-submenus #live-tabs #spot-create,
+#device #main-submenus #live-tabs [data-spot-mode="my"] {margin-left: 3px}
+#device #main-submenus #live-tabs #spot-create {
+  color: var(--oz51-selected-ink, #e8bb83);
+  background: var(--oz-join-background);
+  border: 0;
+  box-shadow: inset 0 0 0 .65px #ad8c60b0;
+  font-family: var(--oz40-font, system-ui, sans-serif);
+  font-weight: 700;
+  letter-spacing: .065em;
+}
+#device #main-submenus #live-tabs #spot-create:hover {background:var(--oz-join-hover-background);color:var(--oz-join-hover-ink)}
+#device #main-submenus #live-tabs button[data-spot-mode="my"],
+#device #main-submenus #live-tabs button[data-spot-mode="my"]:hover {color: var(--oz51-joined, #e2aa78)}
+#device #people-submenu .oz-peers-modes {display:flex;align-items:center;gap:4px;flex:none}
+#device #people-submenu .oz-peers-online {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: var(--submenu-control);
+  padding-inline-start: 7px;
+  border-inline-start: 1px solid #ffffff18;
+  margin: 0;
+  color: var(--oz40-muted, #b5b2a5);
+  font: 650 10px/1.12 var(--oz40-font, system-ui, sans-serif);
+  white-space: nowrap;
+  cursor: pointer;
+}
+#device #people-submenu .oz-peers-online input {flex:none;margin:0}
+#device[data-screen="explore"] #main-submenus #navControls #searchbar {height:var(--submenu-control);gap:2px}
+#device[data-screen="explore"] #main-submenus #navControls #searchbar button {padding-inline:2px}
+#device[data-screen="explore"] #main-submenus #navControls #globalSearch {font-size:11px}
+#device[data-screen="explore"] #main-submenus #navControls .nav-home {padding-inline:0}
+#device[data-screen="explore"] #main-submenus #navControls #title {font-weight:600}
+#device[data-screen="explore"] #main-submenus #navControls #breadcrumbs {margin-block: 2px 1px}
+@media (max-width:440px) {
+  #device #main-submenus {--submenu-gutter: 8px}
+  #device #main-submenus :is(#live-tabs,#people-submenu),
+  #device[data-screen="explore"] #main-submenus #navControls > .oz-main-submenu {gap:4px}
+  #device #main-submenus :is(#live-tabs,#people-submenu) button,
+  #device[data-screen="explore"] #main-submenus #navControls .oz-main-submenu button {padding-inline:4px;font-size:9px;letter-spacing:0}
+  #device #main-submenus #live-tabs #spot-create {letter-spacing:0}
+  #device .oz-live-destinations {gap:4px}
+  #device #live-tabs .oz-live-destinations > button + button::before {left:-3px}
+  #device #main-submenus #live-tabs :is(#spot-create,[data-spot-mode="my"]) {margin-left:2px}
+}
+
+#device #network-pulse:not([hidden]) {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  align-items: center;
+  margin: 0 0 5px;
+  padding: 4px 0;
+  min-height: 29px;
+  color: var(--oz40-muted, #b5b2a5);
+  background: linear-gradient(90deg,#c3ac6210,#b4caa30c 55%,#a4bfb708);
+  box-shadow: inset 0 -1px #ffffff14;
+}
+#device #network-pulse > div {display:flex;align-items:baseline;justify-content:center;gap:4px;min-width:0;padding-inline:2px}
+#device #network-pulse > div + div {border-inline-start:1px solid #ffffff16}
+#device #network-pulse dt {order:1;font:500 10px/1.2 var(--oz40-font,system-ui,sans-serif);text-align:center;overflow-wrap:anywhere}
+#device #network-pulse dd {margin:0;color:#ead3a2;font:600 12px/1.16 var(--oz061-mono,monospace);font-variant-numeric:tabular-nums}
+#device #network-pulse > div:nth-child(3) dd {color:#b8dfca}
+@media (max-width:500px) {
+  #device #network-pulse > div {flex-direction:column;align-items:center;gap:1px}
+  #device #network-pulse dt {font-size:9px}
+}
+
+#device #context-dock #live-actions {display:flex;direction:ltr}
+#device #context-dock #oz51-pin-bar {display:flex;align-items:center;gap:4px;min-width:0}
+#device #context-dock #oz51-pin-switch,
+#device #context-dock #oz51-pin-edit {
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 6px;
+  min-height: 30px;
+  padding: 3px 7px;
+  border: 1px solid #a6cbb53e;
+  border-radius: 4px;
+  background: #1e2a26;
+  color: #bed5cc;
+  font: 600 11px/1.25 var(--oz40-font,system-ui,sans-serif);
+}
+#device #context-dock #oz51-pin-switch[data-selected="true"] {color:#d4ebdf;border-color:#81b29c81}
+#device #context-dock #oz51-pin-switch:is(:hover,[aria-expanded="true"]),
+#device #context-dock #oz51-pin-edit:hover {background:#2b4037;color:#e2f4e9;border-color:#9abfac}
+#device #context-dock #oz51-pin-bar svg {width:14px;height:14px;flex:none}
+#device #context-dock #oz51-pin-edit {padding-inline:6px;color:#a7bbb2;flex:none}
+#device #context-dock #oz51-current-pin {max-width:clamp(86px,34vw,182px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#device #oz51-pin-dialog {
+  top: auto;
+  bottom: var(--oz-pin-bottom, 53px);
+  max-height: min(46dvh,calc(100dvh - var(--oz-pin-bottom, 53px) - 12px));
+  border: 1px solid #7fac9695;
+  border-radius: 7px;
+  padding: 5px;
+  color: #deebe3;
+  background: #1b2621;
+  box-shadow: 0 14px 38px #0008;
+  font: 500 13px/1.25 var(--oz40-font,system-ui,sans-serif);
+}
+#device #oz51-pin-dialog > header {padding-inline-start:9px;border-bottom:1px solid #ffffff15}
+#device #oz51-pin-options {display:grid;padding-block:4px;gap:2px}
+#device #oz51-pin-dialog :is([data-pin-view],[data-pin-edit]) {width:100%;min-height:33px;padding:5px 9px;border-radius:3px;text-align:start}
+#device #oz51-pin-options button[aria-pressed="true"] {color:#e1f3e9;background:#354e41;box-shadow:inset 2px 0 #9dceb6}
+#device #oz51-pin-dialog :is([data-pin-view],[data-pin-edit]):hover:not(:disabled) {background:#304439}
+#device #oz51-pin-dialog > [data-pin-edit] {border-top:1px solid #ffffff15;color:#b9d6c7}
+
+#device #radar-view[hidden] {display:none!important}
+#device .oz-radar-instrument {
+  display:grid;
+  grid-template-columns:minmax(0,390px) minmax(30px,44px);
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  direction:ltr;
+  padding:8px 0 5px;
+}
+#device #radar-field {
+  position:relative;
+  isolation:isolate;
+  width:100%;
+  aspect-ratio:1;
+  box-sizing:border-box;
+  border:1px solid #5786728c;
+  border-radius:50%;
+  background:radial-gradient(circle,#1d342b 0,#192b24 53%,#11211c 100%);
+  box-shadow:inset 0 0 0 4px #0b1712,inset 0 0 0 5px #9ebaa857;
+  color:#c9e1d2;
+}
+#device #radar-field::before,
+#device #radar-field::after {
+  content:"";
+  position:absolute;
+  pointer-events:none;
+  border-radius:50%;
+}
+#device #radar-field::before {
+  inset:6px;
+  background:repeating-conic-gradient(from 1deg,#a6cdb3a6 0 .30deg,transparent .30deg 6deg);
+  mask:radial-gradient(closest-side,transparent calc(100% - 6px),#000 calc(100% - 5px));
+}
+#device #radar-field::after {
+  inset:12px;
+  z-index:-1;
+  border:1px solid #90b29d25;
+  background:linear-gradient(to right,transparent calc(50% - .5px),#88b79a33 50%,transparent calc(50% + .5px)),
+    linear-gradient(to bottom,transparent calc(50% - .5px),#88b79a33 50%,transparent calc(50% + .5px));
+}
+#device #radar-rings,#device #radar-markers {position:absolute;inset:0}
+#device #radar-rings {pointer-events:none}
+#device .oz-radar-ring {
+  position:absolute;
+  left:50%;top:50%;
+  width:var(--ring-diameter);
+  aspect-ratio:1;
+  box-sizing:border-box;
+  transform:translate(-50%,-50%);
+  border:1px solid #83b3976e;
+  border-radius:50%;
+}
+#device .oz-radar-center {
+  position:absolute;
+  inset:50% auto auto 50%;
+  width:18px;height:18px;
+  transform:translate(-50%,-50%) rotate(45deg);
+  border:1px solid #83b69c8c;
+  border-radius:3px;
+  background:#172b23;
+  pointer-events:none;
+}
+#device .oz-radar-center::after {
+  content:"";
+  position:absolute;
+  inset:6px;
+  border-radius:50%;
+  background:#8fa99b80;
+}
+#device .oz-radar-center.oz-radar-centered::after {background:#b0e0c6}
+#device #radar-markers .oz-radar-mark {
+  position:absolute;
+  z-index:1;
+  left:calc(50% + var(--radar-x,0px));
+  top:calc(50% + var(--radar-y,0px));
+  display:grid;
+  place-items:center;
+  width:var(--radar-marker-size,27px);
+  height:var(--radar-marker-size,27px);
+  min-width:0;
+  min-height:0;
+  box-sizing:border-box;
+  transform:translate(-50%,-50%);
+  margin:0;padding:0;
+  border:1px solid #89b7a1;
+  border-radius:7px 7px 7px 2px;
+  background:#20372d;
+  color:#dcf4e7;
+  font:600 10px/1 var(--oz061-mono,monospace);
+  font-variant-numeric:tabular-nums;
+  cursor:pointer;
+}
+#device #radar-markers .oz-radar-mark.oz-radar-owned {border-color:#c4986b;color:var(--oz51-joined,#e2aa78);background:#3b3125}
+#device #radar-field.oz-radar-dense .oz-radar-mark {border-radius:50%}
+#device #radar-markers .oz-radar-mark.oz-radar-unknown {border-style:dashed}
+#device #radar-markers .oz-radar-mark:is(:hover,:focus-visible) {
+  z-index:2;
+  outline:2px solid var(--soft-gold,#d5b778);
+  outline-offset:2px;
+  color:#fffaf1;
+}
+#device #radar-empty:not([hidden]) {
+  position:absolute;
+  inset:calc(50% + 24px) 15% auto;
+  margin:0;
+  text-align:center;
+  font:500 12px/1.35 var(--oz40-font,system-ui,sans-serif);
+  color:#a8c2b4;
+  pointer-events:none;
+}
+#device .oz-radar-zoom {display:flex;flex-direction:column;align-items:center;gap:7px;min-width:0;color:#a8c2b4}
+#device .oz-radar-zoom label {font:600 9px/1.2 var(--oz40-font,system-ui,sans-serif);text-align:center;overflow-wrap:anywhere}
+#device .oz-radar-zoom output {font:500 10px/1.2 var(--oz061-mono,monospace);color:#c8e2d4}
+#device #radar-zoom {
+  appearance:none;
+  -webkit-appearance:none;
+  writing-mode:vertical-lr;
+  direction:rtl;
+  width:27px;
+  height:clamp(96px,34vw,160px);
+  margin:0;
+  background:repeating-linear-gradient(to top,transparent 0 15px,#a6cdb349 15px 16px) center / 13px 100% no-repeat;
+  cursor:ns-resize;
+  touch-action:none;
+}
+#device #radar-zoom:focus-visible {outline:1px solid var(--soft-gold,#d5b778);outline-offset:1px;border-radius:4px}
+#device #radar-zoom::-webkit-slider-runnable-track {width:3px;border-radius:3px;background:#5d8c76}
+#device #radar-zoom::-webkit-slider-thumb {
+  appearance:none;
+  width:16px;height:10px;
+  margin-left:-6px;
+  border:1px solid #d9eee1;
+  border-radius:2px;
+  background:#a4cbb7;
+}
+#device #radar-zoom::-moz-range-track {width:3px;border-radius:3px;background:#5d8c76}
+#device #radar-zoom::-moz-range-thumb {width:16px;height:10px;border:1px solid #d9eee1;border-radius:2px;background:#a4cbb7}
+#device #radar-list:empty {display:none}
+#device #radar-list {margin-top:4px}
+
+/* OZ resource 066 */
