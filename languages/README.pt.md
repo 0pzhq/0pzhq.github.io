@@ -1,4 +1,4 @@
-<!-- Localized from the English OZ README and published pt-BR website editorial sources. Shared animation assets are intentionally reused. -->
+<!-- Localized from the English OZ README and published pt-BR website editorial sources. Animation previews are captured from the localized website edition. -->
 
 <p align="center"><a href="https://0pz.me/pt/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=hero_logo_pt"><img src="../docs/assets/lens-shared-640.webp" width="240" alt="Três formas luminosas se encontram em um espaço compartilhado"></a></p>
 
@@ -44,19 +44,19 @@
 
 <p>Dez entradas, dez maneiras de descobrir um motivo para se encontrar. Os convites ilustrados vêm do site do OZ e são exemplos de possibilidades, não informações sobre quem está online agora.</p>
 
-<p>As prévias animadas compartilhadas estão em inglês. Clique em uma ilustração para abrir a cena interativa original em português do Brasil no 0pz.me.</p>
+<p>Todas as animações vêm de cenas reais do site em português do Brasil. Clique em uma ilustração para abrir a cena interativa original no 0pz.me.</p>
 
 <table>
 <tr>
 <td width="50%" valign="top" align="center">
-<a href="https://0pz.me/pt/opportunities/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_opportunities_pt"><img src="../.github/readme-media/folds/opportunities.gif" width="400" alt="Oportunidades"></a><br>
+<a href="https://0pz.me/pt/opportunities/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_opportunities_pt"><img src="../.github/readme-media/folds/pt/opportunities.gif" width="400" alt="Oportunidades"></a><br>
 <strong><a href="https://0pz.me/pt/opportunities/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_opportunities_pt">Oportunidades</a></strong><br>
 <strong>O que faria você cancelar seus outros planos?</strong><br>
 <em>Uma parceria para a ideia que você só admite depois da meia-noite.</em><br>
 <a href="https://0pz.me/pt/opportunities/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_opportunities_pt">Explorar ↗</a>
 </td>
 <td width="50%" valign="top" align="center">
-<a href="https://0pz.me/pt/moods/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_moods_pt"><img src="../.github/readme-media/folds/moods-gallery.gif" width="400" alt="Humores"></a><br>
+<a href="https://0pz.me/pt/moods/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_moods_pt"><img src="../.github/readme-media/folds/pt/moods-gallery.gif" width="400" alt="Humores"></a><br>
 <a href="https://0pz.me/pt/moods/locked-in/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=mood_locked_in_pt" title="Foco total">🎯</a> <strong><a href="https://0pz.me/pt/moods/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_moods_pt">Humores</a></strong><br>
 <strong>Como me sinto</strong><br>
 <em>Uma companhia diferente para cada tipo de dia.</em><br>
@@ -65,14 +65,14 @@
 </tr>
 <tr>
 <td width="50%" valign="top" align="center">
-<a href="https://0pz.me/pt/intentions/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_intentions_pt"><img src="../.github/readme-media/folds/intentions-gallery.gif" width="400" alt="Intenções"></a><br>
+<a href="https://0pz.me/pt/intentions/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_intentions_pt"><img src="../.github/readme-media/folds/pt/intentions-gallery.gif" width="400" alt="Intenções"></a><br>
 <a href="https://0pz.me/pt/intentions/rabbit-hole/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=intention_rabbit_hole_pt" title="Ir a fundo">🧭</a> <strong><a href="https://0pz.me/pt/intentions/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_intentions_pt">Intenções</a></strong><br>
 <strong>O que eu quero</strong><br>
 <em>Dê uma direção ao encontro.</em><br>
 <a href="https://0pz.me/pt/intentions/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_intentions_pt">Explorar ↗</a>
 </td>
 <td width="50%" valign="top" align="center">
-<a href="https://0pz.me/pt/open-horizons/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_open_horizons_pt"><img src="../.github/readme-media/folds/open-horizons.gif" width="400" alt="Horizontes abertos"></a><br>
+<a href="https://0pz.me/pt/open-horizons/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_open_horizons_pt"><img src="../.github/readme-media/folds/pt/open-horizons.gif" width="400" alt="Horizontes abertos"></a><br>
 <strong><a href="https://0pz.me/pt/open-horizons/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_open_horizons_pt">Horizontes abertos</a></strong><br>
 <strong>O que você sabe pode abrir uma porta.</strong><br>
 <em>Sua próxima obsessão pode ser a de outra pessoa.</em><br>
@@ -81,14 +81,14 @@
 </tr>
 <tr>
 <td width="50%" valign="top" align="center">
-<a href="https://0pz.me/pt/personas/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_personas_pt"><img src="../.github/readme-media/folds/personas.gif" width="400" alt="Personas"></a><br>
+<a href="https://0pz.me/pt/personas/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_personas_pt"><img src="../.github/readme-media/folds/pt/personas.gif" width="400" alt="Personas"></a><br>
 <strong><a href="https://0pz.me/pt/personas/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_personas_pt">Personas</a></strong><br>
 <strong>Há espaço para todos os seus outros eus.</strong><br>
 <em>Alguém que conheça sua voz cantando antes do seu cargo.</em><br>
 <a href="https://0pz.me/pt/personas/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_personas_pt">Explorar ↗</a>
 </td>
 <td width="50%" valign="top" align="center">
-<a href="https://0pz.me/pt/discovery/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_discovery_pt"><img src="../.github/readme-media/folds/discovery.gif" width="400" alt="Descoberta"></a><br>
+<a href="https://0pz.me/pt/discovery/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_discovery_pt"><img src="../.github/readme-media/folds/pt/discovery.gif" width="400" alt="Descoberta"></a><br>
 <strong><a href="https://0pz.me/pt/discovery/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_discovery_pt">Descoberta</a></strong><br>
 <strong>Encontre seu próprio motivo para conhecer alguém.</strong><br>
 <em>Um perfumista que consegue engarrafar o cheiro da chuva.</em><br>
@@ -97,14 +97,14 @@
 </tr>
 <tr>
 <td width="50%" valign="top" align="center">
-<a href="https://0pz.me/pt/interests/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_interests_pt"><img src="../.github/readme-media/folds/interests-rich.gif" width="400" alt="Interesses"></a><br>
+<a href="https://0pz.me/pt/interests/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_interests_pt"><img src="../.github/readme-media/folds/pt/interests-rich.gif" width="400" alt="Interesses"></a><br>
 <strong><a href="https://0pz.me/pt/interests/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_interests_pt">Interesses</a></strong><br>
 <strong>Duas coisas que você ama. Uma pessoa improvável.</strong><br>
 <em>Um cientista que trate seus potes de conserva como pequenos universos.</em><br>
 <a href="https://0pz.me/pt/interests/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_interests_pt">Explorar ↗</a>
 </td>
 <td width="50%" valign="top" align="center">
-<a href="https://0pz.me/pt/world-of-possibilities/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_world_of_possibilities_pt"><img src="../.github/readme-media/folds/world-of-possibilities.gif" width="400" alt="Mundo de possibilidades"></a><br>
+<a href="https://0pz.me/pt/world-of-possibilities/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_world_of_possibilities_pt"><img src="../.github/readme-media/folds/pt/world-of-possibilities.gif" width="400" alt="Mundo de possibilidades"></a><br>
 <strong><a href="https://0pz.me/pt/world-of-possibilities/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_world_of_possibilities_pt">Mundo de possibilidades</a></strong><br>
 <strong>Siga um interesse até seu próprio mundo.</strong><br>
 <em>Um robô que você construiu com alguém que conheceu durante um café.</em><br>
@@ -113,14 +113,14 @@
 </tr>
 <tr>
 <td width="50%" valign="top" align="center">
-<a href="https://0pz.me/pt/local-virtual/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_local_virtual_pt"><img src="../.github/readme-media/folds/local-virtual.gif" width="400" alt="Presencial e virtual"></a><br>
+<a href="https://0pz.me/pt/local-virtual/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_local_virtual_pt"><img src="../.github/readme-media/folds/pt/local-virtual.gif" width="400" alt="Presencial e virtual"></a><br>
 <strong><a href="https://0pz.me/pt/local-virtual/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_local_virtual_pt">Presencial e virtual</a></strong><br>
 <strong>Do outro lado da rua. Do outro lado do mundo adormecido.</strong><br>
 <em>Duas cozinhas, uma videochamada, uma aula coberta de farinha.</em><br>
 <a href="https://0pz.me/pt/local-virtual/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_local_virtual_pt">Explorar ↗</a>
 </td>
 <td width="50%" valign="top" align="center">
-<a href="https://0pz.me/pt/geo/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_geo_pt"><img src="../.github/readme-media/folds/geo.gif" width="400" alt="Perto de você"></a><br>
+<a href="https://0pz.me/pt/geo/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_geo_pt"><img src="../.github/readme-media/folds/pt/geo.gif" width="400" alt="Perto de você"></a><br>
 <strong><a href="https://0pz.me/pt/geo/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_geo_pt">Perto de você</a></strong><br>
 <strong>Suas ruas de sempre têm outras vidas.</strong><br>
 <em>Um convite que faz a rua ao lado parecer um lar.</em><br>

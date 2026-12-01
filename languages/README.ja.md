@@ -1,4 +1,4 @@
-<!-- Localized from the English OZ README and published ja website editorial sources. Shared animation assets are intentionally reused. -->
+<!-- Localized from the English OZ README and published ja website editorial sources. Animation previews are captured from the localized website edition. -->
 
 <p align="center"><a href="https://0pz.me/ja/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=hero_logo_ja"><img src="../docs/assets/lens-shared-640.webp" width="240" alt="ひとつの空間で出会う三つの光る形"></a></p>
 
@@ -44,19 +44,19 @@
 
 <p>10の入り口、出会う理由を見つける10の方法。イラストは OZ のサイトにある可能性の例であり、現在オンラインにいる人を示すものではありません。</p>
 
-<p>共通のアニメーションプレビューは英語です。クリックすると、0pz.me で日本語のインタラクティブなシーンを体験できます。</p>
+<p>アニメーションはすべて日本語版サイトの実際のシーンです。クリックすると、0pz.me で元のインタラクティブなシーンを体験できます。</p>
 
 <table>
 <tr>
 <td width="50%" valign="top" align="center">
-<a href="https://0pz.me/ja/opportunities/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_opportunities_ja"><img src="../.github/readme-media/folds/opportunities.gif" width="400" alt="機会"></a><br>
+<a href="https://0pz.me/ja/opportunities/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_opportunities_ja"><img src="../.github/readme-media/folds/ja/opportunities.gif" width="400" alt="機会"></a><br>
 <strong><a href="https://0pz.me/ja/opportunities/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_opportunities_ja">機会</a></strong><br>
 <strong>ほかの予定を取りやめてでも、したいことは？</strong><br>
 <em>真夜中を過ぎてからしか打ち明けない案の、相棒。</em><br>
 <a href="https://0pz.me/ja/opportunities/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_opportunities_ja">探索する ↗</a>
 </td>
 <td width="50%" valign="top" align="center">
-<a href="https://0pz.me/ja/moods/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_moods_ja"><img src="../.github/readme-media/folds/moods-gallery.gif" width="400" alt="気分"></a><br>
+<a href="https://0pz.me/ja/moods/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_moods_ja"><img src="../.github/readme-media/folds/ja/moods-gallery.gif" width="400" alt="気分"></a><br>
 <a href="https://0pz.me/ja/moods/locked-in/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=mood_locked_in_ja" title="集中モード">🎯</a> <strong><a href="https://0pz.me/ja/moods/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_moods_ja">気分</a></strong><br>
 <strong>今の気分</strong><br>
 <em>どんな一日にも、それに合う人との時間。</em><br>
@@ -65,14 +65,14 @@
 </tr>
 <tr>
 <td width="50%" valign="top" align="center">
-<a href="https://0pz.me/ja/intentions/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_intentions_ja"><img src="../.github/readme-media/folds/intentions-gallery.gif" width="400" alt="意図"></a><br>
+<a href="https://0pz.me/ja/intentions/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_intentions_ja"><img src="../.github/readme-media/folds/ja/intentions-gallery.gif" width="400" alt="意図"></a><br>
 <a href="https://0pz.me/ja/intentions/rabbit-hole/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=intention_rabbit_hole_ja" title="深掘りする">🧭</a> <strong><a href="https://0pz.me/ja/intentions/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_intentions_ja">意図</a></strong><br>
 <strong>こうしたい</strong><br>
 <em>出会いに、向かう先を与える。</em><br>
 <a href="https://0pz.me/ja/intentions/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_intentions_ja">探索する ↗</a>
 </td>
 <td width="50%" valign="top" align="center">
-<a href="https://0pz.me/ja/open-horizons/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_open_horizons_ja"><img src="../.github/readme-media/folds/open-horizons.gif" width="400" alt="新しい地平"></a><br>
+<a href="https://0pz.me/ja/open-horizons/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_open_horizons_ja"><img src="../.github/readme-media/folds/ja/open-horizons.gif" width="400" alt="新しい地平"></a><br>
 <strong><a href="https://0pz.me/ja/open-horizons/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_open_horizons_ja">新しい地平</a></strong><br>
 <strong>知っていることが、扉を開く。</strong><br>
 <em>次に夢中になるものは、誰かの世界にあるかもしれない。</em><br>
@@ -81,14 +81,14 @@
 </tr>
 <tr>
 <td width="50%" valign="top" align="center">
-<a href="https://0pz.me/ja/personas/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_personas_ja"><img src="../.github/readme-media/folds/personas.gif" width="400" alt="ペルソナ"></a><br>
+<a href="https://0pz.me/ja/personas/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_personas_ja"><img src="../.github/readme-media/folds/ja/personas.gif" width="400" alt="ペルソナ"></a><br>
 <strong><a href="https://0pz.me/ja/personas/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_personas_ja">ペルソナ</a></strong><br>
 <strong>ほかの自分たちにも、みんな居場所がある。</strong><br>
 <em>肩書より先に、歌声を知る人。</em><br>
 <a href="https://0pz.me/ja/personas/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_personas_ja">探索する ↗</a>
 </td>
 <td width="50%" valign="top" align="center">
-<a href="https://0pz.me/ja/discovery/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_discovery_ja"><img src="../.github/readme-media/folds/discovery.gif" width="400" alt="発見"></a><br>
+<a href="https://0pz.me/ja/discovery/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_discovery_ja"><img src="../.github/readme-media/folds/ja/discovery.gif" width="400" alt="発見"></a><br>
 <strong><a href="https://0pz.me/ja/discovery/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_discovery_ja">発見</a></strong><br>
 <strong>自分なりの、出会う理由を見つける。</strong><br>
 <em>雨の匂いを瓶に閉じ込められる調香師。</em><br>
@@ -97,14 +97,14 @@
 </tr>
 <tr>
 <td width="50%" valign="top" align="center">
-<a href="https://0pz.me/ja/interests/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_interests_ja"><img src="../.github/readme-media/folds/interests-rich.gif" width="400" alt="関心事"></a><br>
+<a href="https://0pz.me/ja/interests/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_interests_ja"><img src="../.github/readme-media/folds/ja/interests-rich.gif" width="400" alt="関心事"></a><br>
 <strong><a href="https://0pz.me/ja/interests/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_interests_ja">関心事</a></strong><br>
 <strong>好きなものが二つ。意外な人が一人。</strong><br>
 <em>あなたの漬物の瓶を、小さな宇宙として扱う科学者。</em><br>
 <a href="https://0pz.me/ja/interests/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_interests_ja">探索する ↗</a>
 </td>
 <td width="50%" valign="top" align="center">
-<a href="https://0pz.me/ja/world-of-possibilities/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_world_of_possibilities_ja"><img src="../.github/readme-media/folds/world-of-possibilities.gif" width="400" alt="可能性の世界"></a><br>
+<a href="https://0pz.me/ja/world-of-possibilities/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_world_of_possibilities_ja"><img src="../.github/readme-media/folds/ja/world-of-possibilities.gif" width="400" alt="可能性の世界"></a><br>
 <strong><a href="https://0pz.me/ja/world-of-possibilities/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_world_of_possibilities_ja">可能性の世界</a></strong><br>
 <strong>関心の先に広がる世界へ。</strong><br>
 <em>コーヒーで出会った人と作ったロボット。</em><br>
@@ -113,14 +113,14 @@
 </tr>
 <tr>
 <td width="50%" valign="top" align="center">
-<a href="https://0pz.me/ja/local-virtual/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_local_virtual_ja"><img src="../.github/readme-media/folds/local-virtual.gif" width="400" alt="対面とオンライン"></a><br>
+<a href="https://0pz.me/ja/local-virtual/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_local_virtual_ja"><img src="../.github/readme-media/folds/ja/local-virtual.gif" width="400" alt="対面とオンライン"></a><br>
 <strong><a href="https://0pz.me/ja/local-virtual/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_local_virtual_ja">対面とオンライン</a></strong><br>
 <strong>通りの向こうへ。眠る世界の向こうへ。</strong><br>
 <em>二つの台所、一本のビデオ通話、粉まみれのレッスン。</em><br>
 <a href="https://0pz.me/ja/local-virtual/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_local_virtual_ja">探索する ↗</a>
 </td>
 <td width="50%" valign="top" align="center">
-<a href="https://0pz.me/ja/geo/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_geo_ja"><img src="../.github/readme-media/folds/geo.gif" width="400" alt="あなたの近く"></a><br>
+<a href="https://0pz.me/ja/geo/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_geo_ja"><img src="../.github/readme-media/folds/ja/geo.gif" width="400" alt="あなたの近く"></a><br>
 <strong><a href="https://0pz.me/ja/geo/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_geo_ja">あなたの近く</a></strong><br>
 <strong>いつもの通りにも、別の暮らしがある。</strong><br>
 <em>隣の通りが、わが家のように感じられる招待。</em><br>

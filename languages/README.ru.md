@@ -1,4 +1,4 @@
-<!-- Localized from the English OZ README and published ru website editorial sources. Shared animation assets are intentionally reused. -->
+<!-- Localized from the English OZ README and published ru website editorial sources. Animation previews are captured from the localized website edition. -->
 
 <p align="center"><a href="https://0pz.me/ru/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=hero_logo_ru"><img src="../docs/assets/lens-shared-640.webp" width="240" alt="Три светящиеся фигуры встречаются в общем пространстве"></a></p>
 
@@ -44,19 +44,19 @@
 
 <p>Десять входов. Десять способов найти повод встретиться. Иллюстрации взяты с сайта Opportunity Zone: это примеры возможностей, а не сведения о людях, находящихся сейчас в сети.</p>
 
-<p>Общие анимированные превью показаны на английском. Нажмите на иллюстрацию, чтобы открыть оригинальную интерактивную сцену на русском на 0pz.me.</p>
+<p>Все анимированные иллюстрации взяты из русской версии сайта. Нажмите на любую, чтобы открыть оригинальную интерактивную сцену на 0pz.me.</p>
 
 <table>
 <tr>
 <td width="50%" valign="top" align="center">
-<a href="https://0pz.me/ru/opportunities/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_opportunities_ru"><img src="../.github/readme-media/folds/opportunities.gif" width="400" alt="Возможности"></a><br>
+<a href="https://0pz.me/ru/opportunities/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_opportunities_ru"><img src="../.github/readme-media/folds/ru/opportunities.gif" width="400" alt="Возможности"></a><br>
 <strong><a href="https://0pz.me/ru/opportunities/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_opportunities_ru">Возможности</a></strong><br>
 <strong>Ради чего вы отменили бы остальные планы?</strong><br>
 <em>Партнёр для идеи, в которой признаётесь только после полуночи.</em><br>
 <a href="https://0pz.me/ru/opportunities/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_opportunities_ru">Исследовать ↗</a>
 </td>
 <td width="50%" valign="top" align="center">
-<a href="https://0pz.me/ru/moods/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_moods_ru"><img src="../.github/readme-media/folds/moods-gallery.gif" width="400" alt="Настроения"></a><br>
+<a href="https://0pz.me/ru/moods/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_moods_ru"><img src="../.github/readme-media/folds/ru/moods-gallery.gif" width="400" alt="Настроения"></a><br>
 <a href="https://0pz.me/ru/moods/locked-in/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=mood_locked_in_ru" title="Полная концентрация">🎯</a> <strong><a href="https://0pz.me/ru/moods/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_moods_ru">Настроения</a></strong><br>
 <strong>Что я чувствую</strong><br>
 <em>Разная компания для разных дней.</em><br>
@@ -65,14 +65,14 @@
 </tr>
 <tr>
 <td width="50%" valign="top" align="center">
-<a href="https://0pz.me/ru/intentions/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_intentions_ru"><img src="../.github/readme-media/folds/intentions-gallery.gif" width="400" alt="Намерения"></a><br>
+<a href="https://0pz.me/ru/intentions/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_intentions_ru"><img src="../.github/readme-media/folds/ru/intentions-gallery.gif" width="400" alt="Намерения"></a><br>
 <a href="https://0pz.me/ru/intentions/rabbit-hole/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=intention_rabbit_hole_ru" title="Кроличья нора">🧭</a> <strong><a href="https://0pz.me/ru/intentions/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_intentions_ru">Намерения</a></strong><br>
 <strong>Чего я хочу</strong><br>
 <em>Дайте встрече направление.</em><br>
 <a href="https://0pz.me/ru/intentions/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_intentions_ru">Исследовать ↗</a>
 </td>
 <td width="50%" valign="top" align="center">
-<a href="https://0pz.me/ru/open-horizons/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_open_horizons_ru"><img src="../.github/readme-media/folds/open-horizons.gif" width="400" alt="Открытые горизонты"></a><br>
+<a href="https://0pz.me/ru/open-horizons/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_open_horizons_ru"><img src="../.github/readme-media/folds/ru/open-horizons.gif" width="400" alt="Открытые горизонты"></a><br>
 <strong><a href="https://0pz.me/ru/open-horizons/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_open_horizons_ru">Открытые горизонты</a></strong><br>
 <strong>Ваши знания могут открыть дверь.</strong><br>
 <em>Ваше следующее увлечение может уже принадлежать кому-то другому.</em><br>
@@ -81,14 +81,14 @@
 </tr>
 <tr>
 <td width="50%" valign="top" align="center">
-<a href="https://0pz.me/ru/personas/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_personas_ru"><img src="../.github/readme-media/folds/personas.gif" width="400" alt="Персоны"></a><br>
+<a href="https://0pz.me/ru/personas/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_personas_ru"><img src="../.github/readme-media/folds/ru/personas.gif" width="400" alt="Персоны"></a><br>
 <strong><a href="https://0pz.me/ru/personas/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_personas_ru">Персоны</a></strong><br>
 <strong>Здесь есть место всем остальным вашим «я».</strong><br>
 <em>Кто-то, кто узнает ваш певческий голос раньше вашей должности.</em><br>
 <a href="https://0pz.me/ru/personas/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_personas_ru">Исследовать ↗</a>
 </td>
 <td width="50%" valign="top" align="center">
-<a href="https://0pz.me/ru/discovery/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_discovery_ru"><img src="../.github/readme-media/folds/discovery.gif" width="400" alt="Поиск возможностей"></a><br>
+<a href="https://0pz.me/ru/discovery/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_discovery_ru"><img src="../.github/readme-media/folds/ru/discovery.gif" width="400" alt="Поиск возможностей"></a><br>
 <strong><a href="https://0pz.me/ru/discovery/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_discovery_ru">Поиск возможностей</a></strong><br>
 <strong>Найдите собственный повод встретиться.</strong><br>
 <em>Парфюмер умеет запирать запах дождя во флакон.</em><br>
@@ -97,14 +97,14 @@
 </tr>
 <tr>
 <td width="50%" valign="top" align="center">
-<a href="https://0pz.me/ru/interests/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_interests_ru"><img src="../.github/readme-media/folds/interests-rich.gif" width="400" alt="Интересы"></a><br>
+<a href="https://0pz.me/ru/interests/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_interests_ru"><img src="../.github/readme-media/folds/ru/interests-rich.gif" width="400" alt="Интересы"></a><br>
 <strong><a href="https://0pz.me/ru/interests/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_interests_ru">Интересы</a></strong><br>
 <strong>Две любимые вещи. Один неожиданный человек.</strong><br>
 <em>Учёный смотрит на ваши банки с соленьями как на крошечные вселенные.</em><br>
 <a href="https://0pz.me/ru/interests/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_interests_ru">Исследовать ↗</a>
 </td>
 <td width="50%" valign="top" align="center">
-<a href="https://0pz.me/ru/world-of-possibilities/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_world_of_possibilities_ru"><img src="../.github/readme-media/folds/world-of-possibilities.gif" width="400" alt="Мир возможностей"></a><br>
+<a href="https://0pz.me/ru/world-of-possibilities/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_world_of_possibilities_ru"><img src="../.github/readme-media/folds/ru/world-of-possibilities.gif" width="400" alt="Мир возможностей"></a><br>
 <strong><a href="https://0pz.me/ru/world-of-possibilities/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_world_of_possibilities_ru">Мир возможностей</a></strong><br>
 <strong>Следуйте за интересом в его собственный мир.</strong><br>
 <em>Робот, которого вы собрали с человеком, встреченным за кофе.</em><br>
@@ -113,14 +113,14 @@
 </tr>
 <tr>
 <td width="50%" valign="top" align="center">
-<a href="https://0pz.me/ru/local-virtual/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_local_virtual_ru"><img src="../.github/readme-media/folds/local-virtual.gif" width="400" alt="Рядом и онлайн"></a><br>
+<a href="https://0pz.me/ru/local-virtual/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_local_virtual_ru"><img src="../.github/readme-media/folds/ru/local-virtual.gif" width="400" alt="Рядом и онлайн"></a><br>
 <strong><a href="https://0pz.me/ru/local-virtual/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_local_virtual_ru">Рядом и онлайн</a></strong><br>
 <strong>Через улицу. Через спящий мир.</strong><br>
 <em>Две кухни, один видеозвонок и урок, присыпанный мукой.</em><br>
 <a href="https://0pz.me/ru/local-virtual/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_local_virtual_ru">Исследовать ↗</a>
 </td>
 <td width="50%" valign="top" align="center">
-<a href="https://0pz.me/ru/geo/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_geo_ru"><img src="../.github/readme-media/folds/geo.gif" width="400" alt="Рядом с вами"></a><br>
+<a href="https://0pz.me/ru/geo/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_geo_ru"><img src="../.github/readme-media/folds/ru/geo.gif" width="400" alt="Рядом с вами"></a><br>
 <strong><a href="https://0pz.me/ru/geo/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_geo_ru">Рядом с вами</a></strong><br>
 <strong>У ваших обычных улиц есть другие жизни.</strong><br>
 <em>Приглашение делает соседнюю улицу похожей на дом.</em><br>

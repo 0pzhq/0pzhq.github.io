@@ -1,4 +1,4 @@
-<!-- Localized from the English OZ README and published he website editorial sources. Shared animation assets are intentionally reused. -->
+<!-- Localized from the English OZ README and published he website editorial sources. Animation previews are captured from the localized website edition. -->
 
 <p align="center" dir="rtl"><a href="https://0pz.me/he/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=hero_logo_he"><img src="../docs/assets/lens-shared-640.webp" width="240" alt="שלוש צורות זוהרות נפגשות במרחב משותף"></a></p>
 
@@ -44,19 +44,19 @@
 
 <p dir="rtl">עשרה שערים, עשר דרכים לגלות סיבה להיפגש. האיורים לקוחים מאתר OZ ומציגים דוגמאות לאפשרויות, ולא מידע על אנשים שמחוברים כרגע.</p>
 
-<p dir="rtl">ההמחשות המונפשות המשותפות הן באנגלית. לחצו עליהן כדי לפתוח את החוויה האינטראקטיבית המקורית בעברית באתר 0pz.me.</p>
+<p dir="rtl">כל ההמחשות המונפשות כאן לקוחות מהאתר בעברית. לחצו עליהן כדי לפתוח את החוויה האינטראקטיבית המקורית באתר 0pz.me.</p>
 
 <table dir="rtl">
 <tr>
 <td width="50%" valign="top" align="center" dir="rtl">
-<a href="https://0pz.me/he/opportunities/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_opportunities_he"><img src="../.github/readme-media/folds/opportunities.gif" width="400" alt="הזדמנויות"></a><br>
+<a href="https://0pz.me/he/opportunities/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_opportunities_he"><img src="../.github/readme-media/folds/he/opportunities.gif" width="400" alt="הזדמנויות"></a><br>
 <strong><a href="https://0pz.me/he/opportunities/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_opportunities_he">הזדמנויות</a></strong><br>
 <strong>מה יגרום לכם לבטל תוכניות אחרות?</strong><br>
 <em>שותף לרעיון שאתם מעזים לספר עליו רק אחרי חצות.</em><br>
 <a href="https://0pz.me/he/opportunities/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_opportunities_he">לגלות ↗</a>
 </td>
 <td width="50%" valign="top" align="center" dir="rtl">
-<a href="https://0pz.me/he/moods/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_moods_he"><img src="../.github/readme-media/folds/moods-gallery.gif" width="400" alt="מצבי רוח"></a><br>
+<a href="https://0pz.me/he/moods/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_moods_he"><img src="../.github/readme-media/folds/he/moods-gallery.gif" width="400" alt="מצבי רוח"></a><br>
 <a href="https://0pz.me/he/moods/locked-in/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=mood_locked_in_he" title="בפוקוס מוחלט">🎯</a> <strong><a href="https://0pz.me/he/moods/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_moods_he">מצבי רוח</a></strong><br>
 <strong>איך אני מרגיש/ה</strong><br>
 <em>לכל סוג של יום, חברה מסוג אחר.</em><br>
@@ -65,14 +65,14 @@
 </tr>
 <tr>
 <td width="50%" valign="top" align="center" dir="rtl">
-<a href="https://0pz.me/he/intentions/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_intentions_he"><img src="../.github/readme-media/folds/intentions-gallery.gif" width="400" alt="כוונות"></a><br>
+<a href="https://0pz.me/he/intentions/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_intentions_he"><img src="../.github/readme-media/folds/he/intentions-gallery.gif" width="400" alt="כוונות"></a><br>
 <a href="https://0pz.me/he/intentions/rabbit-hole/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=intention_rabbit_hole_he" title="לצלול למחילת הארנב">🧭</a> <strong><a href="https://0pz.me/he/intentions/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_intentions_he">כוונות</a></strong><br>
 <strong>מה אני רוצה</strong><br>
 <em>תנו למפגש כיוון.</em><br>
 <a href="https://0pz.me/he/intentions/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_intentions_he">לגלות ↗</a>
 </td>
 <td width="50%" valign="top" align="center" dir="rtl">
-<a href="https://0pz.me/he/open-horizons/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_open_horizons_he"><img src="../.github/readme-media/folds/open-horizons.gif" width="400" alt="אופקים פתוחים"></a><br>
+<a href="https://0pz.me/he/open-horizons/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_open_horizons_he"><img src="../.github/readme-media/folds/he/open-horizons.gif" width="400" alt="אופקים פתוחים"></a><br>
 <strong><a href="https://0pz.me/he/open-horizons/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_open_horizons_he">אופקים פתוחים</a></strong><br>
 <strong>מה שאתם יודעים יכול לפתוח דלת.</strong><br>
 <em>האובססיה הבאה שלכם אולי שייכת עכשיו למישהו אחר.</em><br>
@@ -81,14 +81,14 @@
 </tr>
 <tr>
 <td width="50%" valign="top" align="center" dir="rtl">
-<a href="https://0pz.me/he/personas/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_personas_he"><img src="../.github/readme-media/folds/personas.gif" width="400" alt="פרסונות"></a><br>
+<a href="https://0pz.me/he/personas/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_personas_he"><img src="../.github/readme-media/folds/he/personas.gif" width="400" alt="פרסונות"></a><br>
 <strong><a href="https://0pz.me/he/personas/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_personas_he">פרסונות</a></strong><br>
 <strong>יש מקום לכל הצדדים האחרים שלכם.</strong><br>
 <em>מישהו שמכיר את קול השירה שלכם לפני שהוא מכיר את התפקיד שלכם בעבודה.</em><br>
 <a href="https://0pz.me/he/personas/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_personas_he">לגלות ↗</a>
 </td>
 <td width="50%" valign="top" align="center" dir="rtl">
-<a href="https://0pz.me/he/discovery/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_discovery_he"><img src="../.github/readme-media/folds/discovery.gif" width="400" alt="לגלות"></a><br>
+<a href="https://0pz.me/he/discovery/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_discovery_he"><img src="../.github/readme-media/folds/he/discovery.gif" width="400" alt="לגלות"></a><br>
 <strong><a href="https://0pz.me/he/discovery/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_discovery_he">לגלות</a></strong><br>
 <strong>מצאו את הסיבה שלכם להיפגש.</strong><br>
 <em>יוצר בשמים שיודע ללכוד בבקבוק את ריח הגשם.</em><br>
@@ -97,14 +97,14 @@
 </tr>
 <tr>
 <td width="50%" valign="top" align="center" dir="rtl">
-<a href="https://0pz.me/he/interests/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_interests_he"><img src="../.github/readme-media/folds/interests-rich.gif" width="400" alt="תחומי עניין"></a><br>
+<a href="https://0pz.me/he/interests/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_interests_he"><img src="../.github/readme-media/folds/he/interests-rich.gif" width="400" alt="תחומי עניין"></a><br>
 <strong><a href="https://0pz.me/he/interests/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_interests_he">תחומי עניין</a></strong><br>
 <strong>שני דברים שאתם אוהבים. אדם אחד שלא הייתם מצפים לו.</strong><br>
 <em>מדען שמתייחס לצנצנות החמוצים שלכם כאל יקומים זעירים.</em><br>
 <a href="https://0pz.me/he/interests/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_interests_he">לגלות ↗</a>
 </td>
 <td width="50%" valign="top" align="center" dir="rtl">
-<a href="https://0pz.me/he/world-of-possibilities/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_world_of_possibilities_he"><img src="../.github/readme-media/folds/world-of-possibilities.gif" width="400" alt="עולם של אפשרויות"></a><br>
+<a href="https://0pz.me/he/world-of-possibilities/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_world_of_possibilities_he"><img src="../.github/readme-media/folds/he/world-of-possibilities.gif" width="400" alt="עולם של אפשרויות"></a><br>
 <strong><a href="https://0pz.me/he/world-of-possibilities/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_world_of_possibilities_he">עולם של אפשרויות</a></strong><br>
 <strong>לכו בעקבות תחום עניין אל העולם שלו.</strong><br>
 <em>רובוט שבניתם עם מישהו שפגשתם לקפה.</em><br>
@@ -113,14 +113,14 @@
 </tr>
 <tr>
 <td width="50%" valign="top" align="center" dir="rtl">
-<a href="https://0pz.me/he/local-virtual/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_local_virtual_he"><img src="../.github/readme-media/folds/local-virtual.gif" width="400" alt="מקומי ומקוון"></a><br>
+<a href="https://0pz.me/he/local-virtual/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_local_virtual_he"><img src="../.github/readme-media/folds/he/local-virtual.gif" width="400" alt="מקומי ומקוון"></a><br>
 <strong><a href="https://0pz.me/he/local-virtual/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_local_virtual_he">מקומי ומקוון</a></strong><br>
 <strong>מעבר לרחוב. מעבר לעולם שעוד ישן.</strong><br>
 <em>שני מטבחים, שיחת וידאו אחת ושיעור מכוסה בקמח.</em><br>
 <a href="https://0pz.me/he/local-virtual/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_local_virtual_he">לגלות ↗</a>
 </td>
 <td width="50%" valign="top" align="center" dir="rtl">
-<a href="https://0pz.me/he/geo/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_geo_he"><img src="../.github/readme-media/folds/geo.gif" width="400" alt="בסביבה שלך"></a><br>
+<a href="https://0pz.me/he/geo/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_geo_he"><img src="../.github/readme-media/folds/he/geo.gif" width="400" alt="בסביבה שלך"></a><br>
 <strong><a href="https://0pz.me/he/geo/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_geo_he">בסביבה שלך</a></strong><br>
 <strong>לרחובות הרגילים שלכם יש חיים אחרים.</strong><br>
 <em>הזמנה שגורמת לרחוב הבא להרגיש כמו בית.</em><br>

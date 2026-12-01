@@ -1,4 +1,4 @@
-<!-- Localized from the English OZ README and published hi website editorial sources. Shared animation assets are intentionally reused. -->
+<!-- Localized from the English OZ README and published hi website editorial sources. Animation previews are captured from the localized website edition. -->
 
 <p align="center"><a href="https://0pz.me/hi/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=hero_logo_hi"><img src="../docs/assets/lens-shared-640.webp" width="240" alt="साझा जगह में मिलती तीन चमकदार आकृतियाँ"></a></p>
 
@@ -44,19 +44,19 @@
 
 <p>दस प्रवेश द्वार, मिलने की वजह खोजने के दस तरीके। ये चित्रित आमंत्रण OZ वेबसाइट से लिए गए संभावनाओं के उदाहरण हैं, इस समय ऑनलाइन लोगों की जानकारी नहीं।</p>
 
-<p>साझा ऐनिमेटेड झलकियाँ अंग्रेज़ी में हैं। किसी चित्र पर क्लिक करें और 0pz.me पर मूल इंटरैक्टिव दृश्य हिंदी में खोलें।</p>
+<p>सभी ऐनिमेटेड झलकियाँ हिंदी वेबसाइट के असली दृश्यों से ली गई हैं। किसी चित्र पर क्लिक करें और 0pz.me पर मूल इंटरैक्टिव दृश्य खोलें।</p>
 
 <table>
 <tr>
 <td width="50%" valign="top" align="center">
-<a href="https://0pz.me/hi/opportunities/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_opportunities_hi"><img src="../.github/readme-media/folds/opportunities.gif" width="400" alt="अवसर"></a><br>
+<a href="https://0pz.me/hi/opportunities/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_opportunities_hi"><img src="../.github/readme-media/folds/hi/opportunities.gif" width="400" alt="अवसर"></a><br>
 <strong><a href="https://0pz.me/hi/opportunities/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_opportunities_hi">अवसर</a></strong><br>
 <strong>किस चीज़ के लिए आप अपनी दूसरी योजनाएँ रद्द कर देंगे?</strong><br>
 <em>उस विचार के लिए साथी, जिसे आप आधी रात के बाद ही स्वीकार करते हैं।</em><br>
 <a href="https://0pz.me/hi/opportunities/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_opportunities_hi">खोजें ↗</a>
 </td>
 <td width="50%" valign="top" align="center">
-<a href="https://0pz.me/hi/moods/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_moods_hi"><img src="../.github/readme-media/folds/moods-gallery.gif" width="400" alt="मनोभाव"></a><br>
+<a href="https://0pz.me/hi/moods/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_moods_hi"><img src="../.github/readme-media/folds/hi/moods-gallery.gif" width="400" alt="मनोभाव"></a><br>
 <a href="https://0pz.me/hi/moods/locked-in/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=mood_locked_in_hi" title="पूरा फ़ोकस">🎯</a> <strong><a href="https://0pz.me/hi/moods/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_moods_hi">मनोभाव</a></strong><br>
 <strong>अभी मेरा मन</strong><br>
 <em>हर तरह के दिन के लिए एक अलग तरह का साथ।</em><br>
@@ -65,14 +65,14 @@
 </tr>
 <tr>
 <td width="50%" valign="top" align="center">
-<a href="https://0pz.me/hi/intentions/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_intentions_hi"><img src="../.github/readme-media/folds/intentions-gallery.gif" width="400" alt="इरादे"></a><br>
+<a href="https://0pz.me/hi/intentions/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_intentions_hi"><img src="../.github/readme-media/folds/hi/intentions-gallery.gif" width="400" alt="इरादे"></a><br>
 <a href="https://0pz.me/hi/intentions/rabbit-hole/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=intention_rabbit_hole_hi" title="जिज्ञासा की गहराई">🧭</a> <strong><a href="https://0pz.me/hi/intentions/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_intentions_hi">इरादे</a></strong><br>
 <strong>मैं क्या चाहता हूँ</strong><br>
 <em>मुलाक़ात को एक दिशा दें।</em><br>
 <a href="https://0pz.me/hi/intentions/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_intentions_hi">खोजें ↗</a>
 </td>
 <td width="50%" valign="top" align="center">
-<a href="https://0pz.me/hi/open-horizons/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_open_horizons_hi"><img src="../.github/readme-media/folds/open-horizons.gif" width="400" alt="नए क्षितिज"></a><br>
+<a href="https://0pz.me/hi/open-horizons/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_open_horizons_hi"><img src="../.github/readme-media/folds/hi/open-horizons.gif" width="400" alt="नए क्षितिज"></a><br>
 <strong><a href="https://0pz.me/hi/open-horizons/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_open_horizons_hi">नए क्षितिज</a></strong><br>
 <strong>आपका ज्ञान एक दरवाज़ा खोल सकता है।</strong><br>
 <em>आपका अगला जुनून शायद किसी और के पास हो।</em><br>
@@ -81,14 +81,14 @@
 </tr>
 <tr>
 <td width="50%" valign="top" align="center">
-<a href="https://0pz.me/hi/personas/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_personas_hi"><img src="../.github/readme-media/folds/personas.gif" width="400" alt="पर्सोना"></a><br>
+<a href="https://0pz.me/hi/personas/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_personas_hi"><img src="../.github/readme-media/folds/hi/personas.gif" width="400" alt="पर्सोना"></a><br>
 <strong><a href="https://0pz.me/hi/personas/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_personas_hi">पर्सोना</a></strong><br>
 <strong>आपके सभी दूसरे रूपों के लिए भी जगह है।</strong><br>
 <em>कोई जो आपके पद से पहले आपकी गाने वाली आवाज़ जानता हो।</em><br>
 <a href="https://0pz.me/hi/personas/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_personas_hi">खोजें ↗</a>
 </td>
 <td width="50%" valign="top" align="center">
-<a href="https://0pz.me/hi/discovery/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_discovery_hi"><img src="../.github/readme-media/folds/discovery.gif" width="400" alt="खोज"></a><br>
+<a href="https://0pz.me/hi/discovery/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_discovery_hi"><img src="../.github/readme-media/folds/hi/discovery.gif" width="400" alt="खोज"></a><br>
 <strong><a href="https://0pz.me/hi/discovery/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_discovery_hi">खोज</a></strong><br>
 <strong>मिलने की अपनी वजह खोजें।</strong><br>
 <em>इत्र बनाने वाला कोई, जो बारिश की ख़ुशबू बोतल में भर सके।</em><br>
@@ -97,14 +97,14 @@
 </tr>
 <tr>
 <td width="50%" valign="top" align="center">
-<a href="https://0pz.me/hi/interests/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_interests_hi"><img src="../.github/readme-media/folds/interests-rich.gif" width="400" alt="रुचियाँ"></a><br>
+<a href="https://0pz.me/hi/interests/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_interests_hi"><img src="../.github/readme-media/folds/hi/interests-rich.gif" width="400" alt="रुचियाँ"></a><br>
 <strong><a href="https://0pz.me/hi/interests/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_interests_hi">रुचियाँ</a></strong><br>
 <strong>आपकी दो प्रिय चीज़ें। एक अनपेक्षित इंसान।</strong><br>
 <em>वैज्ञानिक, जो अचार के जारों को छोटे ब्रह्मांड माने।</em><br>
 <a href="https://0pz.me/hi/interests/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_interests_hi">खोजें ↗</a>
 </td>
 <td width="50%" valign="top" align="center">
-<a href="https://0pz.me/hi/world-of-possibilities/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_world_of_possibilities_hi"><img src="../.github/readme-media/folds/world-of-possibilities.gif" width="400" alt="संभावनाओं की दुनिया"></a><br>
+<a href="https://0pz.me/hi/world-of-possibilities/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_world_of_possibilities_hi"><img src="../.github/readme-media/folds/hi/world-of-possibilities.gif" width="400" alt="संभावनाओं की दुनिया"></a><br>
 <strong><a href="https://0pz.me/hi/world-of-possibilities/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_world_of_possibilities_hi">संभावनाओं की दुनिया</a></strong><br>
 <strong>किसी रुचि की अपनी दुनिया में जाएँ।</strong><br>
 <em>वह रोबोट जिसे आपने कॉफ़ी पर मिले किसी व्यक्ति के साथ बनाया।</em><br>
@@ -113,14 +113,14 @@
 </tr>
 <tr>
 <td width="50%" valign="top" align="center">
-<a href="https://0pz.me/hi/local-virtual/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_local_virtual_hi"><img src="../.github/readme-media/folds/local-virtual.gif" width="400" alt="स्थानीय और ऑनलाइन"></a><br>
+<a href="https://0pz.me/hi/local-virtual/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_local_virtual_hi"><img src="../.github/readme-media/folds/hi/local-virtual.gif" width="400" alt="स्थानीय और ऑनलाइन"></a><br>
 <strong><a href="https://0pz.me/hi/local-virtual/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_local_virtual_hi">स्थानीय और ऑनलाइन</a></strong><br>
 <strong>सड़क के पार। सोती दुनिया के पार।</strong><br>
 <em>दो रसोइयाँ, एक वीडियो कॉल, आटे से सना पाठ।</em><br>
 <a href="https://0pz.me/hi/local-virtual/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_local_virtual_hi">खोजें ↗</a>
 </td>
 <td width="50%" valign="top" align="center">
-<a href="https://0pz.me/hi/geo/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_geo_hi"><img src="../.github/readme-media/folds/geo.gif" width="400" alt="आपके आसपास"></a><br>
+<a href="https://0pz.me/hi/geo/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_geo_hi"><img src="../.github/readme-media/folds/hi/geo.gif" width="400" alt="आपके आसपास"></a><br>
 <strong><a href="https://0pz.me/hi/geo/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_geo_hi">आपके आसपास</a></strong><br>
 <strong>आपकी रोज़ की सड़कों की दूसरी ज़िंदगियाँ भी हैं।</strong><br>
 <em>एक न्योता, जिससे अगली गली भी घर जैसी लगे।</em><br>

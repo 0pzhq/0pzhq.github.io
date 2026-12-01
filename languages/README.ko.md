@@ -1,4 +1,4 @@
-<!-- Localized from the English OZ README and published ko website editorial sources. Shared animation assets are intentionally reused. -->
+<!-- Localized from the English OZ README and published ko website editorial sources. Animation previews are captured from the localized website edition. -->
 
 <p align="center"><a href="https://0pz.me/ko/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=hero_logo_ko"><img src="../docs/assets/lens-shared-640.webp" width="240" alt="공유 공간에서 만나는 세 개의 빛나는 도형"></a></p>
 
@@ -44,19 +44,19 @@
 
 <p>열 개의 입구, 만날 이유를 찾는 열 가지 방법. OZ 웹사이트의 일러스트는 가능한 상황의 예시이며, 현재 접속 중인 사람을 보여 주는 것은 아닙니다.</p>
 
-<p>공용 애니메이션 미리보기는 영어입니다. 클릭하면 0pz.me에서 한국어로 제공되는 원본 인터랙티브 장면을 볼 수 있습니다.</p>
+<p>모든 애니메이션은 한국어 웹사이트의 실제 장면입니다. 클릭하면 0pz.me에서 원본 인터랙티브 장면을 볼 수 있습니다.</p>
 
 <table>
 <tr>
 <td width="50%" valign="top" align="center">
-<a href="https://0pz.me/ko/opportunities/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_opportunities_ko"><img src="../.github/readme-media/folds/opportunities.gif" width="400" alt="기회"></a><br>
+<a href="https://0pz.me/ko/opportunities/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_opportunities_ko"><img src="../.github/readme-media/folds/ko/opportunities.gif" width="400" alt="기회"></a><br>
 <strong><a href="https://0pz.me/ko/opportunities/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_opportunities_ko">기회</a></strong><br>
 <strong>어떤 일이 생기면 다른 약속을 취소하고 싶을까요?</strong><br>
 <em>자정이 지나야 겨우 털어놓는 아이디어를 함께할 파트너.</em><br>
 <a href="https://0pz.me/ko/opportunities/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_opportunities_ko">둘러보기 ↗</a>
 </td>
 <td width="50%" valign="top" align="center">
-<a href="https://0pz.me/ko/moods/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_moods_ko"><img src="../.github/readme-media/folds/moods-gallery.gif" width="400" alt="기분"></a><br>
+<a href="https://0pz.me/ko/moods/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_moods_ko"><img src="../.github/readme-media/folds/ko/moods-gallery.gif" width="400" alt="기분"></a><br>
 <a href="https://0pz.me/ko/moods/locked-in/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=mood_locked_in_ko" title="초집중">🎯</a> <strong><a href="https://0pz.me/ko/moods/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_moods_ko">기분</a></strong><br>
 <strong>지금 내 기분</strong><br>
 <em>어떤 하루에도, 그날에 맞는 동행.</em><br>
@@ -65,14 +65,14 @@
 </tr>
 <tr>
 <td width="50%" valign="top" align="center">
-<a href="https://0pz.me/ko/intentions/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_intentions_ko"><img src="../.github/readme-media/folds/intentions-gallery.gif" width="400" alt="의도"></a><br>
+<a href="https://0pz.me/ko/intentions/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_intentions_ko"><img src="../.github/readme-media/folds/ko/intentions-gallery.gif" width="400" alt="의도"></a><br>
 <a href="https://0pz.me/ko/intentions/rabbit-hole/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=intention_rabbit_hole_ko" title="깊이 빠져들기">🧭</a> <strong><a href="https://0pz.me/ko/intentions/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_intentions_ko">의도</a></strong><br>
 <strong>내가 바라는 것</strong><br>
 <em>만남에 방향을 주세요.</em><br>
 <a href="https://0pz.me/ko/intentions/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_intentions_ko">둘러보기 ↗</a>
 </td>
 <td width="50%" valign="top" align="center">
-<a href="https://0pz.me/ko/open-horizons/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_open_horizons_ko"><img src="../.github/readme-media/folds/open-horizons.gif" width="400" alt="새로운 가능성"></a><br>
+<a href="https://0pz.me/ko/open-horizons/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_open_horizons_ko"><img src="../.github/readme-media/folds/ko/open-horizons.gif" width="400" alt="새로운 가능성"></a><br>
 <strong><a href="https://0pz.me/ko/open-horizons/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_open_horizons_ko">새로운 가능성</a></strong><br>
 <strong>당신이 아는 것이 문을 열 수 있습니다.</strong><br>
 <em>다음으로 푹 빠질 무언가를 다른 사람이 가지고 있을지도 모릅니다.</em><br>
@@ -81,14 +81,14 @@
 </tr>
 <tr>
 <td width="50%" valign="top" align="center">
-<a href="https://0pz.me/ko/personas/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_personas_ko"><img src="../.github/readme-media/folds/personas.gif" width="400" alt="페르소나"></a><br>
+<a href="https://0pz.me/ko/personas/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_personas_ko"><img src="../.github/readme-media/folds/ko/personas.gif" width="400" alt="페르소나"></a><br>
 <strong><a href="https://0pz.me/ko/personas/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_personas_ko">페르소나</a></strong><br>
 <strong>당신의 다른 모든 모습이 머물 자리도 있어요.</strong><br>
 <em>직함보다 당신의 노랫소리를 먼저 아는 사람.</em><br>
 <a href="https://0pz.me/ko/personas/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_personas_ko">둘러보기 ↗</a>
 </td>
 <td width="50%" valign="top" align="center">
-<a href="https://0pz.me/ko/discovery/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_discovery_ko"><img src="../.github/readme-media/folds/discovery.gif" width="400" alt="둘러보기"></a><br>
+<a href="https://0pz.me/ko/discovery/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_discovery_ko"><img src="../.github/readme-media/folds/ko/discovery.gif" width="400" alt="둘러보기"></a><br>
 <strong><a href="https://0pz.me/ko/discovery/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_discovery_ko">둘러보기</a></strong><br>
 <strong>당신만의 만날 이유를 찾아보세요.</strong><br>
 <em>비 냄새를 병에 담아 줄 조향사.</em><br>
@@ -97,14 +97,14 @@
 </tr>
 <tr>
 <td width="50%" valign="top" align="center">
-<a href="https://0pz.me/ko/interests/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_interests_ko"><img src="../.github/readme-media/folds/interests-rich.gif" width="400" alt="관심사"></a><br>
+<a href="https://0pz.me/ko/interests/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_interests_ko"><img src="../.github/readme-media/folds/ko/interests-rich.gif" width="400" alt="관심사"></a><br>
 <strong><a href="https://0pz.me/ko/interests/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_interests_ko">관심사</a></strong><br>
 <strong>좋아하는 두 가지. 뜻밖의 한 사람.</strong><br>
 <em>피클 병을 작은 우주처럼 다루는 과학자.</em><br>
 <a href="https://0pz.me/ko/interests/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_interests_ko">둘러보기 ↗</a>
 </td>
 <td width="50%" valign="top" align="center">
-<a href="https://0pz.me/ko/world-of-possibilities/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_world_of_possibilities_ko"><img src="../.github/readme-media/folds/world-of-possibilities.gif" width="400" alt="가능성의 세계"></a><br>
+<a href="https://0pz.me/ko/world-of-possibilities/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_world_of_possibilities_ko"><img src="../.github/readme-media/folds/ko/world-of-possibilities.gif" width="400" alt="가능성의 세계"></a><br>
 <strong><a href="https://0pz.me/ko/world-of-possibilities/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_world_of_possibilities_ko">가능성의 세계</a></strong><br>
 <strong>관심사를 따라 그 고유한 세계로 들어가 보세요.</strong><br>
 <em>커피를 마시다 만난 사람과 함께 만든 로봇.</em><br>
@@ -113,14 +113,14 @@
 </tr>
 <tr>
 <td width="50%" valign="top" align="center">
-<a href="https://0pz.me/ko/local-virtual/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_local_virtual_ko"><img src="../.github/readme-media/folds/local-virtual.gif" width="400" alt="우리 동네와 온라인"></a><br>
+<a href="https://0pz.me/ko/local-virtual/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_local_virtual_ko"><img src="../.github/readme-media/folds/ko/local-virtual.gif" width="400" alt="우리 동네와 온라인"></a><br>
 <strong><a href="https://0pz.me/ko/local-virtual/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_local_virtual_ko">우리 동네와 온라인</a></strong><br>
 <strong>길 건너에서도. 잠든 세계 너머에서도.</strong><br>
 <em>부엌 두 곳, 영상 통화 하나, 밀가루를 뒤집어쓰는 수업.</em><br>
 <a href="https://0pz.me/ko/local-virtual/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_local_virtual_ko">둘러보기 ↗</a>
 </td>
 <td width="50%" valign="top" align="center">
-<a href="https://0pz.me/ko/geo/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_geo_ko"><img src="../.github/readme-media/folds/geo.gif" width="400" alt="내 주변"></a><br>
+<a href="https://0pz.me/ko/geo/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_geo_ko"><img src="../.github/readme-media/folds/ko/geo.gif" width="400" alt="내 주변"></a><br>
 <strong><a href="https://0pz.me/ko/geo/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_geo_ko">내 주변</a></strong><br>
 <strong>평범한 당신의 거리에도 다른 삶들이 있습니다.</strong><br>
 <em>옆 골목을 내 집처럼 느끼게 만드는 초대.</em><br>

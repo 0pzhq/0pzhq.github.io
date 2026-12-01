@@ -1,4 +1,4 @@
-<!-- Localized from the English OZ README and published zh-Hans website editorial sources. Shared animation assets are intentionally reused. -->
+<!-- Localized from the English OZ README and published zh-Hans website editorial sources. Animation previews are captured from the localized website edition. -->
 
 <p align="center"><a href="https://0pz.me/zh/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=hero_logo_zh"><img src="../docs/assets/lens-shared-640.webp" width="240" alt="三个发光的形状在共同空间中相遇"></a></p>
 
@@ -44,19 +44,19 @@
 
 <p>十个入口，十种寻找相遇理由的方式。这些插图来自 OZ 网站，展示的是可能性的示例，而非当前在线人员的信息。</p>
 
-<p>共享动画预览使用英语。点击插图，即可在 0pz.me 打开原版简体中文互动场景。</p>
+<p>所有动画均来自简体中文版网站的真实场景。点击插图，即可在 0pz.me 打开原版互动场景。</p>
 
 <table>
 <tr>
 <td width="50%" valign="top" align="center">
-<a href="https://0pz.me/zh/opportunities/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_opportunities_zh"><img src="../.github/readme-media/folds/opportunities.gif" width="400" alt="机会"></a><br>
+<a href="https://0pz.me/zh/opportunities/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_opportunities_zh"><img src="../.github/readme-media/folds/zh/opportunities.gif" width="400" alt="机会"></a><br>
 <strong><a href="https://0pz.me/zh/opportunities/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_opportunities_zh">机会</a></strong><br>
 <strong>什么会让你取消其他所有安排？</strong><br>
 <em>一个伙伴，陪你探索那个过了午夜才敢承认的点子。</em><br>
 <a href="https://0pz.me/zh/opportunities/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_opportunities_zh">探索 ↗</a>
 </td>
 <td width="50%" valign="top" align="center">
-<a href="https://0pz.me/zh/moods/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_moods_zh"><img src="../.github/readme-media/folds/moods-gallery.gif" width="400" alt="心情"></a><br>
+<a href="https://0pz.me/zh/moods/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_moods_zh"><img src="../.github/readme-media/folds/zh/moods-gallery.gif" width="400" alt="心情"></a><br>
 <a href="https://0pz.me/zh/moods/locked-in/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=mood_locked_in_zh" title="全神贯注">🎯</a> <strong><a href="https://0pz.me/zh/moods/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_moods_zh">心情</a></strong><br>
 <strong>此刻的心情</strong><br>
 <em>不同的一天，有不同的陪伴。</em><br>
@@ -65,14 +65,14 @@
 </tr>
 <tr>
 <td width="50%" valign="top" align="center">
-<a href="https://0pz.me/zh/intentions/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_intentions_zh"><img src="../.github/readme-media/folds/intentions-gallery.gif" width="400" alt="意图"></a><br>
+<a href="https://0pz.me/zh/intentions/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_intentions_zh"><img src="../.github/readme-media/folds/zh/intentions-gallery.gif" width="400" alt="意图"></a><br>
 <a href="https://0pz.me/zh/intentions/rabbit-hole/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=intention_rabbit_hole_zh" title="掉进兔子洞">🧭</a> <strong><a href="https://0pz.me/zh/intentions/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_intentions_zh">意图</a></strong><br>
 <strong>我想做什么</strong><br>
 <em>给这次相遇一个方向。</em><br>
 <a href="https://0pz.me/zh/intentions/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_intentions_zh">探索 ↗</a>
 </td>
 <td width="50%" valign="top" align="center">
-<a href="https://0pz.me/zh/open-horizons/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_open_horizons_zh"><img src="../.github/readme-media/folds/open-horizons.gif" width="400" alt="开放视野"></a><br>
+<a href="https://0pz.me/zh/open-horizons/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_open_horizons_zh"><img src="../.github/readme-media/folds/zh/open-horizons.gif" width="400" alt="开放视野"></a><br>
 <strong><a href="https://0pz.me/zh/open-horizons/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_open_horizons_zh">开放视野</a></strong><br>
 <strong>你知道的事，可以打开一扇门。</strong><br>
 <em>你下一件痴迷的事，也许正是另一个人的热爱。</em><br>
@@ -81,14 +81,14 @@
 </tr>
 <tr>
 <td width="50%" valign="top" align="center">
-<a href="https://0pz.me/zh/personas/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_personas_zh"><img src="../.github/readme-media/folds/personas.gif" width="400" alt="身份"></a><br>
+<a href="https://0pz.me/zh/personas/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_personas_zh"><img src="../.github/readme-media/folds/zh/personas.gif" width="400" alt="身份"></a><br>
 <strong><a href="https://0pz.me/zh/personas/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_personas_zh">身份</a></strong><br>
 <strong>这里容得下你所有其他的自己。</strong><br>
 <em>有人先认识你的歌声，再知道工作头衔。</em><br>
 <a href="https://0pz.me/zh/personas/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_personas_zh">探索 ↗</a>
 </td>
 <td width="50%" valign="top" align="center">
-<a href="https://0pz.me/zh/discovery/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_discovery_zh"><img src="../.github/readme-media/folds/discovery.gif" width="400" alt="发现"></a><br>
+<a href="https://0pz.me/zh/discovery/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_discovery_zh"><img src="../.github/readme-media/folds/zh/discovery.gif" width="400" alt="发现"></a><br>
 <strong><a href="https://0pz.me/zh/discovery/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_discovery_zh">发现</a></strong><br>
 <strong>找到属于自己的相遇理由。</strong><br>
 <em>一位调香师，能把雨的气味装进瓶子里。</em><br>
@@ -97,14 +97,14 @@
 </tr>
 <tr>
 <td width="50%" valign="top" align="center">
-<a href="https://0pz.me/zh/interests/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_interests_zh"><img src="../.github/readme-media/folds/interests-rich.gif" width="400" alt="兴趣"></a><br>
+<a href="https://0pz.me/zh/interests/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_interests_zh"><img src="../.github/readme-media/folds/zh/interests-rich.gif" width="400" alt="兴趣"></a><br>
 <strong><a href="https://0pz.me/zh/interests/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_interests_zh">兴趣</a></strong><br>
 <strong>两件你热爱的事，一个出乎意料的人。</strong><br>
 <em>一位科学家，把你的泡菜罐看作一个个小宇宙。</em><br>
 <a href="https://0pz.me/zh/interests/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_interests_zh">探索 ↗</a>
 </td>
 <td width="50%" valign="top" align="center">
-<a href="https://0pz.me/zh/world-of-possibilities/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_world_of_possibilities_zh"><img src="../.github/readme-media/folds/world-of-possibilities.gif" width="400" alt="可能性的世界"></a><br>
+<a href="https://0pz.me/zh/world-of-possibilities/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_world_of_possibilities_zh"><img src="../.github/readme-media/folds/zh/world-of-possibilities.gif" width="400" alt="可能性的世界"></a><br>
 <strong><a href="https://0pz.me/zh/world-of-possibilities/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_world_of_possibilities_zh">可能性的世界</a></strong><br>
 <strong>循着一种兴趣走进它自己的世界。</strong><br>
 <em>一个机器人，由你和喝咖啡时认识的人共同造出。</em><br>
@@ -113,14 +113,14 @@
 </tr>
 <tr>
 <td width="50%" valign="top" align="center">
-<a href="https://0pz.me/zh/local-virtual/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_local_virtual_zh"><img src="../.github/readme-media/folds/local-virtual.gif" width="400" alt="本地与线上"></a><br>
+<a href="https://0pz.me/zh/local-virtual/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_local_virtual_zh"><img src="../.github/readme-media/folds/zh/local-virtual.gif" width="400" alt="本地与线上"></a><br>
 <strong><a href="https://0pz.me/zh/local-virtual/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_local_virtual_zh">本地与线上</a></strong><br>
 <strong>跨过一条街，也跨过沉睡的世界。</strong><br>
 <em>两间厨房，一通视频电话，一堂沾满面粉的课。</em><br>
 <a href="https://0pz.me/zh/local-virtual/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_local_virtual_zh">探索 ↗</a>
 </td>
 <td width="50%" valign="top" align="center">
-<a href="https://0pz.me/zh/geo/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_geo_zh"><img src="../.github/readme-media/folds/geo.gif" width="400" alt="你的周边"></a><br>
+<a href="https://0pz.me/zh/geo/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_geo_zh"><img src="../.github/readme-media/folds/zh/geo.gif" width="400" alt="你的周边"></a><br>
 <strong><a href="https://0pz.me/zh/geo/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_geo_zh">你的周边</a></strong><br>
 <strong>熟悉的街道里，还有别样的生活。</strong><br>
 <em>一份邀请，让隔壁那条街也像家一样亲切。</em><br>
