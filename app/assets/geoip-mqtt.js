@@ -102,7 +102,9 @@ export function createGeoIpService(transport,contract=OZ_GEOIP_053_CONTRACT){
           if(deadline.signal.aborted)cancel();
         });
         response.catch(()=>{});
-        release=transport.subscribe({owner,servers:[server.id],topic:reply,qos:0,signal:deadline.signal,expires:Date.now()+timeoutMs});
+        // SUBACK and response have separate bounded windows. Keep the lease
+        // for both; the abort/finally path releases it immediately on completion.
+        release=transport.subscribe({owner,servers:[server.id],topic:reply,qos:0,signal:deadline.signal,expires:Date.now()+2*timeoutMs});
         await waitFor(transport,rows=>rows.find(row=>row.id===server.id&&connected(row)&&row.subscriptions?.some(sub=>sub.topic===reply&&sub.status==='acknowledged'&&sub.owners?.includes(owner))),deadline.signal);
         if(!live())throw new GeoIpError('connection_changed');
         clearTimeout(timer);timer=setTimeout(()=>deadline.abort(new GeoIpError('timeout')),timeoutMs);
@@ -118,4 +120,4 @@ export function createGeoIpService(transport,contract=OZ_GEOIP_053_CONTRACT){
   });
 }
 
-/* OZ resource 076 */
+/* OZ resource 078 */

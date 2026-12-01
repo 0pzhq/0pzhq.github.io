@@ -1,0 +1,67 @@
+{
+  "suite": "OZ-CLIENT-078 Pin manager DOM/event contracts",
+  "result": "PASS",
+  "checks": [
+    {
+      "name": "New manual Pin Save generates one real identifier and ignores a duplicate submit while persistence is busy",
+      "result": "PASS"
+    },
+    {
+      "name": "Rename of an existing Pin preserves its exact full-precision coordinates",
+      "result": "PASS"
+    },
+    {
+      "name": "Geo-IP HOME prefill uses the source point rather than shifting to its wide routing-cell center",
+      "result": "PASS"
+    },
+    {
+      "name": "City shortcut commits coordinates and Save succeeds even after tile failure",
+      "result": "PASS"
+    },
+    {
+      "name": "HOME opens the map editor and an explicit map choice persists as its fixed point",
+      "result": "PASS"
+    },
+    {
+      "name": "Late Geo-IP reply does not replace manually typed coordinates or name",
+      "result": "PASS"
+    },
+    {
+      "name": "Map creation failure still exposes coordinate fields and permits a valid Save",
+      "result": "PASS"
+    },
+    {
+      "name": "Disabled country fallback HOME retains source-level controls and can be renamed without reactivation",
+      "result": "PASS"
+    },
+    {
+      "name": "Location progress and retry button follow bounded bootstrap status",
+      "result": "PASS"
+    },
+    {
+      "name": "Disabled fixed HOME editor shows its saved center even when a separate device/manual area exists",
+      "result": "PASS"
+    },
+    {
+      "name": "Rename retains an explicitly saved requested range when source resolution is coarser",
+      "result": "PASS"
+    },
+    {
+      "name": "Stale device context cannot replace a disabled country fallback in the editor",
+      "result": "PASS"
+    },
+    {
+      "name": "Manual area persistence error is visible instead of leaving an unhandled submit failure",
+      "result": "PASS"
+    }
+  ],
+  "sourceHashes": {
+    "pin-manager.js": "254df7123d71724233a7e0c0a7e05093d29fe7b7536b6f92c75a00ef91e29258",
+    "pins.js": "9e28e594fdd35bfaaf58e961f6d1e1b0445ecaef7f9bf233cca1399ab76f5dd5"
+  },
+  "actualUIAndPinModules": true,
+  "domAdapter": "limited dependency-free DOM with HTML-template parsing, input/select/dialog adapters",
+  "mapAdapter": "controlled callback adapter; no native Leaflet or rendering",
+  "browserExecuted": false,
+  "visualQA": false
+}

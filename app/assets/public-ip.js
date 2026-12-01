@@ -1,4 +1,4 @@
-// OZ-CLIENT-076. IP echo only; geographic lookup belongs to OZ-SERVER.
+// OZ-CLIENT-078. IP echo only; geographic lookup belongs to OZ-SERVER.
 // No identity, persona, credential, or application payload is accepted here.
 export const PUBLIC_IP_DEFAULTS = Object.freeze({
   url: 'https://api64.ipify.org?format=json',
@@ -111,7 +111,7 @@ export function createPublicIpDiscovery(configuration = {}, dependencies = {}) {
   const config = {...PUBLIC_IP_DEFAULTS, ...configuration};
   const fetcher = dependencies.fetch || globalThis.fetch?.bind(globalThis);
   const clock = dependencies.clock || Date.now;
-  let inFlight = null, finished = false, forgotten = false, saved = null;
+  let inFlight = null, finished = false, forgotten = false, saved = null, discard = null;
   const failure = reason => ({ok: false, provider: String(config.provider || 'configured'), reason});
   async function request() {
     if (config.enabled === false) return failure('disabled');
@@ -125,6 +125,8 @@ export function createPublicIpDiscovery(configuration = {}, dependencies = {}) {
     const configuredTimeout = Number(config.timeoutMs);
     const timeoutMs = Number.isFinite(configuredTimeout) ? Math.min(15000, Math.max(500, configuredTimeout)) : PUBLIC_IP_DEFAULTS.timeoutMs;
     const controller = new AbortController(); let timer, timedOut = false;
+    // Discard settles even if a fetch/body implementation ignores abort.
+    const cancelled = new Promise(resolve => { discard = () => { controller.abort(); resolve(failure('discarded')); }; });
     const timeout = new Promise(resolve => { timer = setTimeout(() => { timedOut = true; controller.abort(); resolve(failure('timeout')); }, timeoutMs); });
     const operation = (async () => {
       try {
@@ -141,8 +143,8 @@ export function createPublicIpDiscovery(configuration = {}, dependencies = {}) {
         return address ? {ok: true, ...address, provider: String(config.provider || 'configured'), obtainedAt: clock()} : failure('invalid-address');
       } catch (_) { return failure(timedOut ? 'timeout' : 'unavailable'); }
     })();
-    try { return await Promise.race([operation, timeout]); }
-    finally { clearTimeout(timer); controller.abort(); }
+    try { return await Promise.race([operation, timeout, cancelled]); }
+    finally { clearTimeout(timer); controller.abort(); discard = null; }
   }
   return Object.freeze({
     discover() {
@@ -158,8 +160,8 @@ export function createPublicIpDiscovery(configuration = {}, dependencies = {}) {
     },
     // Release the internal result after the Geo-IP exchange. This does not
     // reset the once-only guard and never issues a replacement request.
-    forget() { forgotten = true; saved = null; }
+    forget() { forgotten = true; saved = null; discard?.(); }
   });
 }
 
-/* OZ resource 076 */
+/* OZ resource 078 */

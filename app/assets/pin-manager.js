@@ -5,6 +5,14 @@ import { widestPinPrecision } from "./pins.js";
 
 const translatedLocales = ["he", "ru", "es", "pt", "hi", "ja", "ko", "zh"];
 const translations = {
+  "Approximate country area": ["אזור משוער במדינה", "Примерная область в стране", "Área aproximada del país", "Área aproximada do país", "देश का अनुमानित इलाका", "国のおおよそのエリア", "국가 내 대략적 지역", "国家大致区域"],
+  "Discovery area": ["אזור גילוי", "Область поиска", "Área de descubrimiento", "Área de descoberta", "खोज का इलाका", "探索エリア", "탐색 지역", "发现区域"],
+  "Finding approximate location…": ["מאתרים מיקום משוער…", "Поиск примерного местоположения…", "Buscando ubicación aproximada…", "Buscando localização aproximada…", "अनुमानित जगह खोज रहे हैं…", "おおよその位置を確認中…", "대략적인 위치를 찾는 중…", "正在查找大致位置…"],
+  "Waiting for connection…": ["ממתינים לחיבור…", "Ожидание подключения…", "Esperando conexión…", "Aguardando conexão…", "कनेक्शन की प्रतीक्षा…", "接続を待っています…", "연결을 기다리는 중…", "正在等待连接…"],
+  "Retry location": ["ניסיון נוסף לאיתור מיקום", "Повторить определение места", "Reintentar ubicación", "Tentar localização novamente", "जगह फिर खोजें", "位置情報を再確認", "위치 다시 확인", "重试定位"],
+  "Location unavailable. Retry or choose on the map.": ["המיקום אינו זמין. נסו שוב או בחרו במפה.", "Место не определено. Повторите поиск или выберите на карте.", "Ubicación no disponible. Reintenta o elige en el mapa.", "Localização indisponível. Tente novamente ou escolha no mapa.", "जगह उपलब्ध नहीं है। फिर कोशिश करें या मानचित्र पर चुनें।", "位置情報を取得できません。再試行するか地図で選択してください。", "위치를 확인할 수 없습니다. 다시 시도하거나 지도에서 선택하세요.", "无法获取位置。请重试或在地图上选择。"],
+  "Use city": ["בחירת העיר", "Выбрать город", "Usar ciudad", "Usar cidade", "शहर चुनें", "都市を選択", "도시 선택", "使用城市"],
+  "Map tiles unavailable. You can still save this location or enter coordinates.": ["המפה אינה נטענת. עדיין אפשר לשמור את המיקום הזה או להזין קואורדינטות.", "Карта не загрузилась. Это место всё равно можно сохранить или ввести координаты.", "El mapa no carga. Aún puedes guardar esta ubicación o introducir coordenadas.", "O mapa não carregou. Você ainda pode salvar este local ou inserir coordenadas.", "मानचित्र लोड नहीं हुआ। आप यह जगह सहेज सकते हैं या निर्देशांक डाल सकते हैं।", "地図を読み込めません。この位置を保存するか座標を入力できます。", "지도 타일을 불러올 수 없습니다. 이 위치를 저장하거나 좌표를 입력할 수 있습니다.", "地图图块不可用。仍可保存此位置或输入坐标。"],
   "Approximate IP location": ["מיקום משוער לפי IP", "Примерное местоположение по IP", "Ubicación aproximada por IP", "Localização aproximada por IP", "IP से अनुमानित स्थान", "IPによるおおよその位置", "IP 기반 대략적 위치", "IP 估算位置"],
   "PINS": ["נעיצות", "Метки", "Pines", "Pins", "पिन", "ピン", "핀", "图钉"],
   "Add Pin": ["הוספת נעיצה", "Добавить метку", "Añadir Pin", "Adicionar Pin", "पिन जोड़ें", "ピンを追加", "핀 추가", "添加图钉"],
@@ -98,12 +106,16 @@ function localize(container) {
   for (const node of container.querySelectorAll("[data-pin-label]")) node.setAttribute("aria-label", text(node.dataset.pinLabel));
   container.dir = locale() === "he" ? "rtl" : "ltr";
 }
+function locationLabel(location) {
+  return location?.countryFallback ? "Approximate country area" : location?.coordinateSource === "discovery-grid" ? "Discovery area" : "Approximate IP location";
+}
 
 export function installPinManager({ root, pins, area, subscriptions, acquire, pause, geoip }) {
   if (root.querySelector("#pin-list")) return;
   root.innerHTML = `
     <div class="oz-pin-head"><h2 data-pin-text="PINS"></h2><button type="button" id="pin-add" class="oz-pin-accent" data-pin-text="Add Pin"></button></div>
     <p class="oz-pin-note" data-pin-text="Listen in enabled areas. Choose where to participate in each ENROL or Spot."></p>
+    <div id="pin-location-progress" class="oz-pin-actions"><p id="pin-location-status" class="oz-pin-feedback" role="status" aria-live="polite"></p><button type="button" id="pin-location-retry" data-pin-text="Retry location" hidden></button></div>
     <div id="pin-list" role="list"></div><p id="pin-geolocation-credit" class="oz-pin-note" hidden></p><p id="pin-action" class="oz-pin-feedback" role="status"></p>
     <details id="my-area" class="oz-pin-details"><summary><bdi id="home-location-name"></bdi><span aria-hidden="true"> · </span><span data-pin-text="Device and manual location"></span></summary>
       <p class="oz-pin-note" data-pin-text="Precise device coordinates stay on this device. OZ uses an approximate area."></p>
@@ -127,7 +139,7 @@ export function installPinManager({ root, pins, area, subscriptions, acquire, pa
   const editor = get("pin-editor");
   const homeSettings = get("my-area");
   const action = get("pin-action");
-  let editSession;
+  let editSession, deviceRequest = false;
 
   function renderRows() {
     const active = document.activeElement;
@@ -148,7 +160,7 @@ export function installPinManager({ root, pins, area, subscriptions, acquire, pa
       name.translate = false;
       const info = document.createElement("small");
       const live = pins.resolve(pin.id);
-      const source = pin.id === "home" && ["manual","device"].includes(live?.source) ? (live.source === "manual" ? "Manual area" : "Device location") : pin.location?.source === "geoip" ? "Approximate IP location" : pin.source === "designated" ? "Fixed center" : area.snapshot.area?.source === "manual" ? "Manual area" : "Device location";
+      const source = pin.id === "home" && ["manual","device"].includes(live?.source) ? (live.source === "manual" ? "Manual area" : "Device location") : pin.location?.source === "geoip" ? locationLabel(pin.location) : Number.isFinite(pin.lat) ? "Fixed center" : area.snapshot.area?.source === "manual" ? "Manual area" : "Device location";
       const detail = !pin.enabled ? "Paused" : live ? levels[live.precision - 3] : "Choose a location";
       info.textContent = [text(source), text(detail ?? "Choose a location")].join(" · ");
       edit.append(name, info);
@@ -186,6 +198,8 @@ export function installPinManager({ root, pins, area, subscriptions, acquire, pa
 
   function renderHome() {
     const { area: current, state, issue } = area.snapshot;
+    const home = pins.resolve('home');
+    const shownHash = home?.geohash || current?.geohash;
     const busy = ["ACQUIRING", "REQUESTING_PERMISSION"].includes(state);
     const locate = get("area-acquire"), clear = get("area-clear");
     locate.disabled = busy;
@@ -196,14 +210,30 @@ export function installPinManager({ root, pins, area, subscriptions, acquire, pa
       busy ? text("Locating…") : current?.status === "stale" ? text("Location is stale. Refresh to update.") :
       current?.coverage === "spans-cells" ? text("Spans multiple cells") :
       current && current.precision < 3 ? text("Use at least three characters for geographic routes.") : "";
-    get("area-result").hidden = !current;
-    get("area-manual").placeholder = current?.geohash ?? "";
-    get("area-hash").value = current?.geohash ?? "";
-    if (!current) return;
-    get("area-size").textContent = formatSize(current.geohash);
+    get("area-result").hidden = !shownHash;
+    get("area-manual").placeholder = shownHash ?? "";
+    get("area-hash").value = shownHash ?? "";
+    if (!shownHash) return;
+    get("area-size").textContent = formatSize(shownHash);
     const updated = get("area-updated");
-    updated.dateTime = new Date(current.acquiredAt).toISOString();
-    updated.textContent = new Date(current.acquiredAt).toLocaleString(locale());
+    const acquiredAt = current?.geohash === shownHash ? current.acquiredAt : pins.get('home')?.updatedAt;
+    updated.dateTime = Number.isFinite(acquiredAt) ? new Date(acquiredAt).toISOString() : "";
+    updated.textContent = Number.isFinite(acquiredAt) ? new Date(acquiredAt).toLocaleString(locale()) : "—";
+  }
+
+  function renderLocation() {
+    const snapshot = geoip?.snapshot ?? {};
+    const state = snapshot.state;
+    const location = snapshot.location ?? pins.get('home')?.location;
+    const busy = ['locating', 'querying', 'rate-limited'].includes(state);
+    const failed = ['unresolved', 'contract-unavailable', 'unavailable', 'coarse-context'].includes(state);
+    const country = location?.country || location?.countryCode;
+    get('pin-location-status').textContent = busy ? text('Finding approximate location…') :
+      state === 'awaiting-connection' ? text('Waiting for connection…') :
+      failed ? text('Location unavailable. Retry or choose on the map.') :
+      country ? text(locationLabel(location)) + ' · ' + country : '';
+    get('pin-location-retry').hidden = !failed;
+    get('pin-location-progress').hidden = !get('pin-location-status').textContent;
   }
 
   function renderRoutes() {
@@ -244,21 +274,27 @@ export function installPinManager({ root, pins, area, subscriptions, acquire, pa
     if (editor.open && !location.hash.startsWith("#area")) editor.close();
   });
   get("pin-add").onclick = () => openEditor();
+  get("pin-location-retry").onclick = () => { geoip?.requestLocation({retry:true}); renderLocation(); };
   homeSettings.ontoggle = () => { if (homeSettings.open) area.explain(); };
-  get("area-acquire").onclick = () => { area.explain(); acquire(); };
-  get("area-clear").onclick = () => { pause(); area.clear(); get("area-manual").value = ""; get("area-action").textContent = ""; };
+  get("area-clear").onclick = () => { deviceRequest = false; pause(); area.clear(); get("area-manual").value = ""; get("area-action").textContent = ""; };
   get("area-manual-form").onsubmit = async event => {
     event.preventDefault();
     const input = get("area-manual");
-    if (!await navigator.locks.request('oz.geo.pins.mutate', () => area.setManual(input.value))) {
-      input.setAttribute("aria-invalid", "true");
-      get("area-action").textContent = text("Use one to six valid GeoHash characters.");
-      return;
+    try {
+      if (!await navigator.locks.request('oz.geo.pins.mutate', () => area.setManual(input.value))) {
+        input.setAttribute("aria-invalid", "true");
+        get("area-action").textContent = text("Use one to six valid GeoHash characters.");
+        return;
+      }
+      deviceRequest = false;
+      pause();
+      if (area.snapshot.area?.geohash?.length >= 3) await pins.useHomeAreaWithLock();
+      input.removeAttribute("aria-invalid");
+      input.value = "";
+      get("area-action").textContent = "";
+    } catch {
+      get("area-action").textContent = text("Save failed. Check the Pin and try again.");
     }
-    pause();
-    input.removeAttribute("aria-invalid");
-    input.value = "";
-    get("area-action").textContent = "";
   };
   get("area-copy").onclick = async () => {
     const input = get("area-hash");
@@ -278,14 +314,24 @@ export function installPinManager({ root, pins, area, subscriptions, acquire, pa
     renderHome();
     renderRows();
     renderRoutes();
+    renderLocation();
   }
   refresh();
   window.addEventListener("oz:language", refresh);
   document.getElementById("catalog-language")?.addEventListener("change", refresh);
   window.addEventListener("oz:scoped-storage", event => { if (event.key === "oz.navigator.locale") refresh(); });
   get("pin-routes").ontoggle = renderRoutes;
-  pins.addEventListener("change", () => { renderRows(); renderRoutes(); });
-  area.addEventListener("change", renderHome);
+  pins.addEventListener("change", () => { renderRows(); renderRoutes(); renderHome(); renderLocation(); });
+  get("area-acquire").onclick = () => { deviceRequest = true; area.explain(); acquire(); };
+  area.addEventListener("change", () => {
+    const current = area.snapshot;
+    if (deviceRequest && current.state === 'READY' && current.area?.source === 'device' && current.area.status !== 'stale') {
+      deviceRequest = false;
+      void pins.useHomeAreaWithLock().catch(() => { action.textContent = text('Save failed. Check the Pin and try again.'); });
+    } else if (deviceRequest && ['DENIED', 'UNAVAILABLE', 'ERROR', 'CLEARED'].includes(current.state)) deviceRequest = false;
+    renderHome();
+  });
+  geoip?.addEventListener("change", renderLocation);
   subscriptions.addEventListener("change", renderRoutes);
 }
 
@@ -296,19 +342,19 @@ function createEditor(dialog, pins, original, deviceArea, openDevice, geoip) {
       <header><h2 id="pin-editor-title" data-pin-text="${original ? "Edit Pin" : "Add Pin"}"></h2><button type="button" class="oz-pin-close" data-pin-label="Close">×</button></header>
       <label class="oz-pin-field"><span data-pin-text="Name"></span><input id="pin-name" name="name" autocomplete="off" dir="auto" required maxlength="80"></label>
       <label class="oz-pin-field"><span data-pin-text="Finest area"></span><select id="pin-precision"></select></label>
-      ${home ? '<button type="button" id="pin-home-location" data-pin-text="Change location"></button>' : `
-        <p id="pin-geoip-preview" class="oz-pin-note" hidden></p>
-        <div class="oz-pin-map-start"><button type="button" id="pin-open-map" data-pin-text="Place on map"></button><small data-pin-text="OpenStreetMap loads the area you view."></small></div>
-        <div id="pin-map-section" hidden>
-          <div class="oz-pin-city"><input id="pin-city" list="pin-cities" autocomplete="off" aria-autocomplete="list" data-pin-label="City shortcuts"><datalist id="pin-cities"></datalist><button id="pin-city-go" type="button" data-pin-text="Go"></button></div>
-          <div id="pin-map" dir="ltr" tabindex="0" data-pin-label="Place on map"></div>
-          <div class="oz-pin-map-tools"><small data-pin-text="Tap the map to place the Pin."></small><button id="pin-map-center" type="button" data-pin-text="Map center"></button></div>
-          <p id="pin-map-status" class="oz-pin-feedback" role="status"></p>
-        </div>
-        <details id="pin-coordinates" class="oz-pin-details"><summary><span data-pin-text="Coordinates"></span> <bdi id="pin-position"></bdi></summary>
-          <div class="oz-pin-coords"><label><span data-pin-text="Latitude"></span><input id="pin-latitude" inputmode="decimal" type="number" step="any" min="-90" max="90" dir="ltr"></label>
-          <label><span data-pin-text="Longitude"></span><input id="pin-longitude" inputmode="decimal" type="number" step="any" min="-180" max="180" dir="ltr"></label></div>
-        </details>`}
+      ${home ? '<button type="button" id="pin-home-location" data-pin-text="Device and manual location"></button>' : ''}
+      <p id="pin-geoip-preview" class="oz-pin-note" hidden></p>
+      <div class="oz-pin-map-start"><button type="button" id="pin-open-map" data-pin-text="Place on map"></button><small data-pin-text="OpenStreetMap loads the area you view."></small></div>
+      <div id="pin-map-section" hidden>
+        <div class="oz-pin-city"><input id="pin-city" list="pin-cities" autocomplete="off" aria-autocomplete="list" data-pin-label="City shortcuts"><datalist id="pin-cities"></datalist><button id="pin-city-go" type="button" data-pin-text="Use city"></button></div>
+        <div id="pin-map" dir="ltr" tabindex="0" data-pin-label="Place on map"></div>
+        <div class="oz-pin-map-tools"><small data-pin-text="Tap the map to place the Pin."></small><button id="pin-map-center" type="button" data-pin-text="Map center"></button></div>
+        <p id="pin-map-status" class="oz-pin-feedback" role="status"></p>
+      </div>
+      <details id="pin-coordinates" class="oz-pin-details"><summary><span data-pin-text="Coordinates"></span> <bdi id="pin-position"></bdi></summary>
+        <div class="oz-pin-coords"><label><span data-pin-text="Latitude"></span><input id="pin-latitude" inputmode="decimal" type="number" step="any" min="-90" max="90" dir="ltr"></label>
+        <label><span data-pin-text="Longitude"></span><input id="pin-longitude" inputmode="decimal" type="number" step="any" min="-180" max="180" dir="ltr"></label></div>
+      </details>
       <p id="pin-error" class="oz-pin-feedback" role="alert"></p>
       <div class="oz-pin-buttons">${original && !home ? '<button type="button" id="pin-delete" class="oz-pin-quiet" data-pin-text="Remove"></button>' : ""}<button type="button" id="pin-cancel" data-pin-text="Cancel"></button><button type="submit" id="pin-save" class="oz-pin-accent" data-pin-text="Save"></button></div>
       <div id="pin-delete-confirm" hidden><p data-pin-text="Remove Pin? Linked enrolments and Spots will stop using this area."></p><div class="oz-pin-buttons"><button type="button" id="pin-keep" data-pin-text="Cancel"></button><button type="button" id="pin-remove-final" data-pin-text="Remove"></button></div></div>
@@ -316,26 +362,29 @@ function createEditor(dialog, pins, original, deviceArea, openDevice, geoip) {
   const get = id => dialog.querySelector("#" + id);
   const name = get("pin-name"), precision = get("pin-precision"), form = get("pin-form");
   name.value = original?.name ?? "";
-  const error = get("pin-error");
-  const lat = get("pin-latitude"), lon = get("pin-longitude");
+  const error = get("pin-error"), lat = get("pin-latitude"), lon = get("pin-longitude");
   const currentPrecision = () => Number(precision.value);
-  let live = true, mapView, previewHash, geoDraft, coordinatesTouched = false, nameTouched = false, mapOpening = false;
+  let live = true, mapView, previewHash, geoDraft, coordinatesTouched = false, nameTouched = false, precisionTouched = false, mapOpening = false, saving = false;
   name.oninput = () => { nameTouched = true; };
 
   function coords() {
-    if (!lat || lat.value === "" || lon.value === "") return;
+    if (lat.value === "" || lon.value === "") return;
     const latitude = lat.valueAsNumber, longitude = lon.valueAsNumber;
     if (Number.isFinite(latitude) && Number.isFinite(longitude) && Math.abs(latitude) <= 90 && Math.abs(longitude) <= 180) return { lat: latitude, lon: longitude };
   }
+  function pointForHash(hash) {
+    if (!/^[0-9bcdefghjkmnpqrstuvwxyz]{3,6}$/.test(hash ?? '')) return;
+    const box = cellBounds(hash);
+    return {lat:(box.south + box.north)/2, lon:(box.west + box.east)/2};
+  }
   function selection(level) {
-    if (home) return (deviceArea.snapshot.area?.geohash || original?.location?.geohash)?.slice(0, level);
     const center = coords();
     if (center) return encodeGeoHash(center.lat, center.lon, level);
   }
   function updateRanges() {
     const center = coords();
-    const unchanged = original && center && Math.abs(center.lat-original.lat)<1e-5 && Math.abs(center.lon-original.lon)<1e-5;
-    const maximum = geoDraft ? geoDraft.geohash.length : unchanged && original.location?.source === 'geoip' ? original.location.geohash.length : original?.precision === 6 ? 6 : 5;
+    const unchanged = original && center && !coordinatesTouched && Math.abs(center.lat-original.lat)<1e-5 && Math.abs(center.lon-original.lon)<1e-5;
+    const maximum = geoDraft ? geoDraft.geohash.length : unchanged && original.location?.source === 'geoip' ? original.location.geohash.length : original?.precision === 6 && !coordinatesTouched ? 6 : 5;
     const selected = Math.min(maximum, currentPrecision() || original?.precision || widestPinPrecision);
     while (precision.options.length > maximum - 2) precision.remove(precision.options.length - 1);
     for (let n = 3; n <= maximum; n++) {
@@ -347,99 +396,113 @@ function createEditor(dialog, pins, original, deviceArea, openDevice, geoip) {
     }
     precision.value = String(selected);
     previewHash = selection(selected);
-    if (!home) {
-      const center = coords();
-      get("pin-position").textContent = center ? [center.lat, center.lon].map(value => Number(value.toFixed(5))).join(", ") : "";
-      mapView?.draw(center, previewHash);
-    }
+    get("pin-position").textContent = center ? [center.lat, center.lon].map(value => Number(value.toFixed(5))).join(", ") : "";
+    mapView?.draw(center, previewHash);
   }
   function setCenter(center, automatic = false) {
     if (!automatic) { coordinatesTouched = true; geoDraft = undefined; get("pin-geoip-preview").hidden = true; }
-    lat.value = String(Number(center.lat.toFixed(6)));
-    lon.value = String(Number(center.lon.toFixed(6)));
+    lat.value = String(automatic ? center.lat : Number(center.lat.toFixed(6)));
+    lon.value = String(automatic ? center.lon : Number(center.lon.toFixed(6)));
     error.textContent = "";
     updateRanges();
   }
-  function applyGeoIp() {
-    if (!live || original || coordinatesTouched || geoDraft) return;
-    const location = geoip?.snapshot?.location;
-    if (!location?.pinUsable || !/^[0-9bcdefghjkmnpqrstuvwxyz]{3,5}$/.test(location.geohash)) return;
-    const box = cellBounds(location.geohash);
-    const point = {lat:(box.south+box.north)/2,lon:(box.west+box.east)/2};
+  function previewLocation(location) {
     const label = [location.city, location.region, location.country || location.countryCode].filter(Boolean).filter((v,i,a)=>a.indexOf(v)===i).join(" · ");
-    geoDraft = location;
-    if (!nameTouched && !name.value) name.value = (label || text("Approximate IP location")).slice(0,80);
     const preview = get("pin-geoip-preview");
-    preview.textContent = text("Approximate IP location") + (label ? " · " + label : "");
+    preview.textContent = text(locationLabel(location)) + (label ? " · " + label : "");
     if (location.provider === "DB-IP") {
       const link = document.createElement("a"); link.href="https://db-ip.com/"; link.target="_blank"; link.rel="noopener noreferrer"; link.textContent="IP Geolocation by DB-IP";
       preview.append(" · ",link);
     }
     preview.hidden = false;
+    if (!original && !nameTouched && !name.value) name.value = (label || text(locationLabel(location))).slice(0,80);
+  }
+  function applyGeoIp() {
+    // A delayed reply never displaces a point already chosen, including a
+    // valid existing HOME. An unconfigured legacy Pin can still be repaired.
+    if (!live || coordinatesTouched || coords()) return;
+    const currentHome = pins.get('home'), resolvedHome = pins.resolve('home');
+    const own = original && pins.get(original.id);
+    const sourcePin = original ? own : currentHome;
+    const resolved = original ? pins.resolve(original.id) : resolvedHome;
+    let location = own?.location ?? (!original ? currentHome?.location : undefined);
+    const dynamicArea = sourcePin?.id === 'home' && sourcePin.centerMode !== 'fixed' ? deviceArea.context?.() : undefined;
+    let point = dynamicArea ? pointForHash(dynamicArea.geohash) :
+      Number.isFinite(sourcePin?.lat) && Number.isFinite(sourcePin?.lon) ? {lat:sourcePin.lat,lon:sourcePin.lon} : resolved && pointForHash(resolved.geohash);
+    if (dynamicArea || sourcePin?.centerMode === 'fixed') location = undefined;
+    if (!point) {
+      location = geoip?.snapshot?.location;
+      if (location?.pinUsable) point = pointForHash(location.geohash);
+    }
+    if (!point) return;
+    if (location?.pinUsable && pointForHash(location.geohash)) { geoDraft = location; previewLocation(location); }
     setCenter(point, true);
+    if (!original && !nameTouched && !name.value) name.value = currentHome?.name || 'HOME';
     mapView?.centerView(point);
     if (previewHash) mapView?.fitArea(previewHash);
   }
-  function fail() { error.textContent = text("Save failed. Check the Pin and try again."); }
+  function fail() { if (live) error.textContent = text("Save failed. Check the Pin and try again."); }
   function refresh() {
     localize(dialog);
-    if (!home) get("pin-city").placeholder = text("City shortcuts");
+    get("pin-city").placeholder = text("City shortcuts");
     updateRanges();
+    if (geoDraft) previewLocation(geoDraft);
+  }
+  function mapUnavailable() {
+    get("pin-map-status").textContent = text(coords() ? "Map tiles unavailable. You can still save this location or enter coordinates." : "Map unavailable. Enter coordinates below.");
+    get("pin-coordinates").open = true;
   }
 
   dialog.querySelector(".oz-pin-close").onclick = get("pin-cancel").onclick = () => dialog.close();
-  if (home) {
-    get("pin-home-location").onclick = openDevice;
-  } else {
-    if (original && Number.isFinite(original.lat) && Number.isFinite(original.lon)) setCenter(original, true);
-    lat.oninput = lon.oninput = () => { coordinatesTouched = true; geoDraft = undefined; get("pin-geoip-preview").hidden = true; error.textContent = ""; updateRanges(); };
-    lat.onchange = lon.onchange = () => { const center = coords(); if (center) mapView?.centerView(center); };
-    get("pin-open-map").onclick = async () => {
-      if (mapView || mapOpening) return;
-      mapOpening = true;
-      const start = dialog.querySelector(".oz-pin-map-start");
-      start.hidden = true;
-      get("pin-map-section").hidden = false;
-      try {
-        const [{ createPinMap }, leaflet, { cityShortcuts }] = await Promise.all([
-          import("./pin-map/map.js"), import("./pin-map/leaflet-1.6.0.js"), import("./pin-map/city-shortcuts.js")
-        ]);
-        if (!live || !dialog.open) return;
-        const status = get("pin-map-status");
-        mapView = createPinMap({
-          leaflet, host: get("pin-map"), center: coords(), initialHash: previewHash, select: setCenter, bounds: cellBounds,
-          zoomIn: text("Zoom in"), zoomOut: text("Zoom out"),
-          tileError: () => { status.textContent = text("Map unavailable. Enter coordinates below."); get("pin-coordinates").open = true; },
-          tileReady: () => { status.textContent = ""; }
-        });
-        mapView.draw(coords(), previewHash);
-        get("pin-map-center").onclick = mapView.chooseCenter;
-        const city = get("pin-city"), choices = get("pin-cities");
-        const lookup = new Map();
-        for (const [name, country, latitude, longitude] of cityShortcuts) {
-          const label = name + " · " + country, point = { lat: latitude, lon: longitude };
-          choices.append(new Option(label));
-          lookup.set(label.toLowerCase(), point);
-          if (!lookup.has(name.toLowerCase())) lookup.set(name.toLowerCase(), point);
-        }
-        const go = () => {
-          const point = lookup.get(city.value.trim().toLowerCase());
-          if (!point) { status.textContent = text("Choose a city from the list."); return; }
-          status.textContent = "";
-          mapView.centerView(point, 11);
-          get("pin-map").focus({ preventScroll: true });
-        };
-        get("pin-city-go").onclick = go;
-        city.onkeydown = event => { if (event.key === "Enter") { event.preventDefault(); go(); } };
-        if (original) get("pin-map").focus({ preventScroll: true });
-      } catch {
-        if (!live) return;
-        get("pin-map-status").textContent = text("Map unavailable. Enter coordinates below.");
-        get("pin-coordinates").open = true;
-      } finally { mapOpening = false; }
-    };
-  }
+  if (home) get("pin-home-location").onclick = openDevice;
+  const activeHomeArea = home && original.centerMode !== 'fixed' ? deviceArea.context?.() : undefined;
+  const initial = original && (activeHomeArea ?? pins.resolve(original.id));
+  const initialPoint = initial && ['manual','device'].includes(initial.source) ? pointForHash(initial.geohash) :
+    original && Number.isFinite(original.lat) && Number.isFinite(original.lon) ? original : initial && pointForHash(initial.geohash);
+  if (initialPoint) setCenter(initialPoint, true);
+  if (original?.location?.source === 'geoip' && !['manual','device','fixed'].includes(initial?.source)) previewLocation(original.location);
+  lat.oninput = lon.oninput = () => { coordinatesTouched = true; geoDraft = undefined; get("pin-geoip-preview").hidden = true; error.textContent = ""; updateRanges(); };
+  lat.onchange = lon.onchange = () => { const center = coords(); if (center) mapView?.centerView(center); };
+  get("pin-open-map").onclick = async () => {
+    if (mapView || mapOpening) return;
+    mapOpening = true;
+    dialog.querySelector(".oz-pin-map-start").hidden = true;
+    get("pin-map-section").hidden = false;
+    try {
+      const [{ createPinMap }, leaflet, { cityShortcuts }] = await Promise.all([
+        import("./pin-map/map.js"), import("./pin-map/leaflet-1.6.0.js"), import("./pin-map/city-shortcuts.js")
+      ]);
+      if (!live || !dialog.open) return;
+      const status = get("pin-map-status");
+      mapView = createPinMap({
+        leaflet, host: get("pin-map"), center: coords(), initialHash: previewHash, select: setCenter, bounds: cellBounds,
+        zoomIn: text("Zoom in"), zoomOut: text("Zoom out"),
+        tileError: mapUnavailable, tileReady: () => { status.textContent = ""; }
+      });
+      mapView.draw(coords(), previewHash);
+      get("pin-map-center").onclick = mapView.chooseCenter;
+      const city = get("pin-city"), choices = get("pin-cities"), lookup = new Map();
+      for (const [name, country, latitude, longitude] of cityShortcuts) {
+        const label = name + " · " + country, point = { lat: latitude, lon: longitude };
+        choices.append(new Option(label));
+        lookup.set(label.toLowerCase(), point);
+        if (!lookup.has(name.toLowerCase())) lookup.set(name.toLowerCase(), point);
+      }
+      const go = () => {
+        const point = lookup.get(city.value.trim().toLowerCase());
+        if (!point) { status.textContent = text("Choose a city from the list."); return; }
+        status.textContent = "";
+        setCenter(point);
+        mapView.centerView(point, 11);
+        get("pin-map").focus({ preventScroll: true });
+      };
+      get("pin-city-go").onclick = go;
+      city.onkeydown = event => { if (event.key === "Enter") { event.preventDefault(); go(); } };
+    } catch { if (live) mapUnavailable(); }
+    finally { mapOpening = false; }
+  };
   precision.onchange = () => {
+    precisionTouched = true;
     updateRanges();
     if (previewHash) mapView?.fitArea(previewHash);
   };
@@ -451,34 +514,39 @@ function createEditor(dialog, pins, original, deviceArea, openDevice, geoip) {
   }
   form.onsubmit = async event => {
     event.preventDefault();
+    if (saving) return;
     if (!name.value.trim()) { name.focus(); return; }
     const current = original && pins.get(original.id);
     if (original && !current) { fail(); return; }
-    const pin = { id: original?.id, name: name.value.trim(), enabled: current?.enabled ?? true, precision: currentPrecision() };
-    if (!home) {
-      const point = coords();
+    const selectedPrecision = original && !coordinatesTouched && !precisionTouched ? current.precision : currentPrecision();
+    const pin = { ...(original ? {id:original.id} : {}), name:name.value.trim(), enabled:current?.enabled ?? true, precision:selectedPrecision };
+    // A HOME label/range change must keep its existing device or manual source.
+    // An explicit map/city/coordinate selection fixes HOME just like any Pin.
+    if (!home || coordinatesTouched) {
+      const unchanged = original && !coordinatesTouched && Number.isFinite(current?.lat) && Number.isFinite(current?.lon);
+      const point = unchanged ? {lat:current.lat,lon:current.lon} : coords();
       if (!point) {
         error.textContent = text("Choose a point on the map or enter valid coordinates.");
-        get("pin-coordinates").open = true;
-        lat.focus();
-        return;
+        get("pin-coordinates").open = true; lat.focus(); return;
       }
-      Object.assign(pin, point, { source: "designated" });
-      if (geoDraft) pin.location = geoDraft;
-      if (original?.location?.source === 'geoip' && (Math.abs(point.lat-original.lat)>=1e-5 || Math.abs(point.lon-original.lon)>=1e-5)) pin.location = null;
+      Object.assign(pin, point, {source:home ? 'home' : 'designated'});
+      if (geoDraft && !unchanged) pin.location = geoDraft;
+      if (coordinatesTouched) pin.location = null;
     }
-    try { await pins.saveWithLock(pin); dialog.close(); } catch { fail(); }
+    saving = true; get('pin-save').disabled = true;
+    try { await pins.saveWithLock(pin); if (live) dialog.close(); }
+    catch { fail(); }
+    finally { saving = false; if (live) get('pin-save').disabled = false; }
   };
   refresh();
   return { refresh, opened() {
-    if (original) return;
     applyGeoIp();
-    geoip?.addEventListener("change", applyGeoIp);
-    geoip?.requestLocation();
-    // The Add Pin action explicitly opens the map with the selected center;
-    // unavailable tiles do not invalidate already populated coordinates.
-    void get("pin-open-map").onclick();
+    if (!coords()) {
+      geoip?.addEventListener("change", applyGeoIp);
+      geoip?.requestLocation();
+    }
+    if (!original || !coords()) void get("pin-open-map").onclick();
   }, dispose() { live = false; geoip?.removeEventListener("change", applyGeoIp); mapView?.dispose(); } };
 }
 
-/* OZ resource 077 */
+/* OZ resource 078 */

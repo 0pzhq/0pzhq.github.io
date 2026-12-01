@@ -1,0 +1,87 @@
+{
+  "suite": "OZ-CLIENT-078 bounded public IP discovery and cancellation",
+  "result": "PASS",
+  "checks": [
+    {
+      "name": "strict IPv4 and IPv6 canonicalization",
+      "result": "PASS"
+    },
+    {
+      "name": "reject LAN, special-use, malformed and injection-shaped addresses",
+      "result": "PASS"
+    },
+    {
+      "name": "concurrent callers and later discovery share exactly one request",
+      "result": "PASS"
+    },
+    {
+      "name": "privacy request options exclude credentials, referrer, redirects and body",
+      "result": "PASS"
+    },
+    {
+      "name": "forget releases retained address without permitting another request",
+      "result": "PASS"
+    },
+    {
+      "name": "provider failure is bounded to one attempt",
+      "result": "PASS"
+    },
+    {
+      "name": "even a fetch implementation ignoring abort cannot deadlock startup",
+      "result": "PASS"
+    },
+    {
+      "name": "IPv6 JSON response",
+      "result": "PASS"
+    },
+    {
+      "name": "configurable text provider",
+      "result": "PASS"
+    },
+    {
+      "name": "malformed JSON",
+      "result": "PASS"
+    },
+    {
+      "name": "missing address",
+      "result": "PASS"
+    },
+    {
+      "name": "private address",
+      "result": "PASS"
+    },
+    {
+      "name": "oversized response",
+      "result": "PASS"
+    },
+    {
+      "name": "invalid provider rejected before request: http://api.example.test/",
+      "result": "PASS"
+    },
+    {
+      "name": "invalid provider rejected before request: https://[redacted]@ip.example.test/",
+      "result": "PASS"
+    },
+    {
+      "name": "invalid provider rejected before request: https://ip.example.test/#fragment",
+      "result": "PASS"
+    },
+    {
+      "name": "invalid provider rejected before request: not a URL",
+      "result": "PASS"
+    },
+    {
+      "name": "forget immediately aborts and settles an in-flight provider that ignores abort",
+      "result": "PASS"
+    },
+    {
+      "name": "a provider response arriving after discard cannot restore an address",
+      "result": "PASS"
+    },
+    {
+      "name": "disabled public-IP echo never starts a network request",
+      "result": "PASS"
+    }
+  ],
+  "actualPublicIpRecorded": false
+}

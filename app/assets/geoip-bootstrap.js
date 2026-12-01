@@ -1,10 +1,12 @@
-import {createPublicIpDiscovery} from './public-ip.js';
+import {createPublicIpDiscovery,validatePublicIp} from './public-ip.js';
 import {createGeoIpService,GeoIpError} from './geoip-mqtt.js';
 
 const text=value=>typeof value==='string'&&value.trim()&&value.length<=2048?value.trim():undefined;
 const connected=row=>['CONNECTED','RESTORING','READY'].includes(row?.state);
 const timestamp=value=>typeof value==='string'?Date.parse(value):value;
 const retryable=new Set(['timeout','lookup_failed','rate_limited','transport_error']);
+const connectionFallback=new Set(['invalid_address','non_public_address','address_not_found','location_unavailable','lookup_failed']);
+const publicIpFailures=new Set(['disabled','invalid-provider','unavailable','timeout','http-error','invalid-response','invalid-address','discarded']);
 export const GEOIP_WAIT_WINDOWS_MS=Object.freeze([2000,4000,8000]);
 function provenanceUrl(value){
   try{const url=new URL(value);return url.protocol==='https:'&&!url.username&&!url.password?url.href:undefined;}catch{return;}
@@ -15,6 +17,10 @@ export function normalizeGeoIp(input,{encode,bounds}){
   const result={source:'geoip',approximate:true,pinUsable:input.pinUsable,resolutionSource:'GEO-IP'};
   for(const key of ['country','countryCode','region','regionCode','city','continent','continentCode','timeZone','provider','databaseVersion','attribution']){
     const value=text(input[key]);if(value)result[key]=value;
+  }
+  if(result.countryCode){
+    const code=result.countryCode.toUpperCase();
+    if(/^[A-Z]{2}$/.test(code))result.countryCode=code;else delete result.countryCode;
   }
   for(const key of ['accuracyKm','gridRadiusKm']){
     if(input[key]===null)result[key]=null;
@@ -54,16 +60,16 @@ export class GeoIpBootstrap extends EventTarget {
     this.service=service===undefined?(config.geoip?.enabled===false?null:createGeoIpService(transport,config.geoip?.contract)):service;
     this.snapshot=Object.freeze({state:'idle',attempts:0});this.connectionStates=new Map();this.sequences=new Map();
   }
-  set(state,extra={}){this.snapshot=Object.freeze({state,attempts:this.snapshot.attempts,...extra});this.dispatchEvent(new Event('change'));}
+  set(state,extra={}){this.snapshot=Object.freeze({state,attempts:this.snapshot.attempts,...(this.publicIpStatus?{publicIpStatus:this.publicIpStatus}:{}),...extra});this.dispatchEvent(new Event('change'));}
   jitter(){return Math.max(0,Math.min(1,Number(this.random())||0));}
-  needsLocation(){return !!this.requested || !!this.recoverAtStartup && this.pins.needsBootstrap();}
+  needsLocation(){return !!this.requested || this.pins.needsBootstrap();}
   start(){
     if(this.started)return this.started;
     this.active=true;
-    this.recoverAtStartup=this.pins.needsBootstrap();
     this.onStatus=()=>{this.refreshConnections();void this.maybeRun();};
-    this.onPins=()=>{if(!this.needsLocation()){
+    this.onPins=()=>{if(!this.applying&&!this.needsLocation()){
       this.cancel?.abort(new GeoIpError('preserved'));
+      this.provider.forget();this.address=null;
       if(!this.running&&!this.initializing){if(!this.snapshot.location)this.set('preserved');this.detach();}
     }};
     this.attach();
@@ -73,26 +79,29 @@ export class GeoIpBootstrap extends EventTarget {
     this.transport.addEventListener('status',this.onStatus);this.pins.addEventListener?.('change',this.onPins);
     this.refreshConnections();
   }
-  requestLocation(){
-    if(this.snapshot.location?.pinUsable)return this.snapshot.location;
+  requestLocation({retry=false}={}){
+    if(!retry&&this.snapshot.state==='ready'&&this.snapshot.location?.pinUsable&&!this.pins.needsBootstrap())return this.snapshot.location;
     this.requested=true;
     if(!this.started){void this.start();return;}
     if(!this.active)return;
     this.attach();
     if(this.initializing||this.running)return;
-    // An explicit Add Pin may retry a previously exhausted sequence once;
+    // An explicit request may retry a previously exhausted sequence once;
     // the once-only public-IP facility is never recreated.
-    if(['unresolved','coarse-context'].includes(this.snapshot.state))this.sequences.clear();
+    if(retry||['unresolved','coarse-context','contract-unavailable'].includes(this.snapshot.state))this.sequences.clear();
     void this.initialize();
   }
   async initialize(){
     if(!this.needsLocation()){if(!this.snapshot.location)this.set('preserved');this.detach();return;}
-    if(!this.service){this.set('contract-unavailable');this.detach();return;}
+    if(!this.service){this.publicIpStatus='not-requested';this.provider.forget();this.address=null;this.set('contract-unavailable',{error:this.config.geoip?.enabled===false?'disabled':'invalid_contract'});this.detach();return;}
     if(this.providerComplete)return this.maybeRun();
     if(this.initializing)return this.initializing;
     this.set('locating');
     this.initializing=(async()=>{
       try{this.address=await this.provider.discover();}catch{this.address={ok:false};}
+      const address=this.address?.ok?validatePublicIp(this.address.ip):null;
+      this.publicIpStatus=address?'available':publicIpFailures.has(this.address?.reason)?this.address.reason:'unavailable';
+      this.address=address?{ok:true,ip:address.ip}:{ok:false};
       this.providerComplete=true;
       if(!this.active){this.provider.forget();this.address=null;return;}
       return this.maybeRun();
@@ -109,17 +118,16 @@ export class GeoIpBootstrap extends EventTarget {
       this.connectionStates.set(row.id,{...row,connected:live,epoch,key:row.id+':'+(row.lastConnection??'socket')+':'+epoch});
     }
     for(const [id,row] of this.connectionStates)if(!seen.has(id))this.connectionStates.set(id,{...row,connected:false});
-    if(this.runningConnection&&!this.connectionStates.get(this.runningConnection.id)?.connected||
-        this.runningConnection&&this.connectionStates.get(this.runningConnection.id)?.key!==this.runningConnection.key)
+    if(this.runningConnection&&(!this.connectionStates.get(this.runningConnection.id)?.connected||
+        this.connectionStates.get(this.runningConnection.id)?.key!==this.runningConnection.key))
       this.cancel?.abort(new GeoIpError('connection_changed'));
   }
   async maybeRun(){
     if(!this.active||!this.providerComplete||!this.service)return;
     if(!this.needsLocation()){this.cancel?.abort(new GeoIpError('preserved'));if(!this.snapshot.location)this.set('preserved');this.detach();this.provider.forget();this.address=null;return;}
     if(this.running)return this.running;
-    const connection=[...this.connectionStates.values()].find(row=>row.connected&&(!this.service.serverId||row.id===this.service.serverId));
-    if(!connection){this.set('awaiting-connection');return;}
-    if(this.sequences.get(connection.id)===connection.key)return;
+    const connection=[...this.connectionStates.values()].find(row=>row.connected&&(!this.service.serverId||row.id===this.service.serverId)&&this.sequences.get(row.id)!==row.key);
+    if(!connection){if(![...this.connectionStates.values()].some(row=>row.connected&&(!this.service.serverId||row.id===this.service.serverId)))this.set('awaiting-connection');return;}
     this.sequences.set(connection.id,connection.key);this.runningConnection=connection;
     this.running=this.runSequence(connection).finally(()=>{
       this.running=null;this.runningConnection=null;
@@ -127,11 +135,32 @@ export class GeoIpBootstrap extends EventTarget {
     });
     return this.running;
   }
+  async applyLocation(location,attempt){
+    // Country-only replies deliberately reach Pins. That layer supplies a
+    // labelled country representative when the server has no usable city cell,
+    // and arbitrates existing/manual Pins and the four persistent district slots.
+    this.applying=true;
+    let outcome;
+    try{outcome=await this.pins.bootstrapLocation(location);}
+    catch{throw new GeoIpError('pin_persistence_failed');}
+    finally{this.applying=false;}
+    if(!this.active)return false;
+    const effective=outcome?.location??location;
+    const complete=outcome?.complete??!this.pins.needsBootstrap();
+    const pin=outcome?.pin??(outcome?.id?outcome:undefined);
+    if(!complete)return {location:effective,complete:false};
+    this.requested=false;
+    this.set('ready',{attempts:attempt,location:effective,complete:true,
+      ...(pin?{pinId:pin.id}:{}),...(outcome?.districtsComplete!==undefined?{districtsComplete:outcome.districtsComplete}:{}),
+      ...(outcome?.created!==undefined?{created:outcome.created}:{}),...(outcome?.repaired!==undefined?{repaired:outcome.repaired}:{})});
+    return {location:effective,complete:true};
+  }
   async runSequence(connection){
     const cancel=new AbortController();this.cancel=cancel;
     const requestId=crypto.randomUUID(),startedAt=this.now();
     let address=this.address?.ok?this.address.ip:undefined;
-    const maximum=Math.max(1,Math.min(3,Number(this.config.geoip?.maxAttempts)||3));
+    const maximum=Math.max(1,Math.min(3,Math.floor(Number(this.config.geoip?.maxAttempts)||3)));
+    let lastLocation;
     try{
       for(let attempt=1;attempt<=maximum&&!cancel.signal.aborted;attempt++){
         if(!this.needsLocation()){this.set('preserved');return;}
@@ -140,18 +169,28 @@ export class GeoIpBootstrap extends EventTarget {
         this.set('querying',{attempts:attempt,ipAvailable:!!address});
         try{
           const reply=await this.service.lookup({ip:address,requestId,startedAt,serverId:connection.id,connection:connection.lastConnection,signal:cancel.signal,timeoutMs});
+          // A non-cooperative transport must not apply a reply after cancellation.
+          if(cancel.signal.aborted||!this.active)break;
           const location=normalizeGeoIp(reply,this);
-          if(!location){this.set('unresolved',{attempts:attempt,error:'invalid_location'});return;}
-          if(!location.pinUsable){this.requested=false;this.set('coarse-context',{attempts:attempt,location});return;}
-          const pin=this.recoverAtStartup?await this.pins.bootstrapLocation(location):undefined;
-          this.recoverAtStartup=false;this.requested=false;
-          this.set('ready',{attempts:attempt,location,...(pin?{pinId:pin.id}:{})});return;
+          if(location){
+            lastLocation=location;
+            const outcome=await this.applyLocation(location,attempt);
+            if(!this.active)return;
+            if(outcome?.complete)return;
+            lastLocation=outcome?.location??location;
+          }
+          // The public echo and MQTT can use different egress/IP families.
+          // A missing/insufficient lookup gets one connection-address route,
+          // inside the existing three-attempt budget and existing connection.
+          if(address&&attempt<maximum){address=undefined;continue;}
+          this.requested=false;
+          this.set('unresolved',{attempts:attempt,error:!location?'invalid_location':!location.country&&!location.countryCode?'country_unavailable':'pin_location_unavailable',...(lastLocation?{location:lastLocation}:{})});return;
         }catch(error){
           if(cancel.signal.aborted)break;
           const code=error?.code??'transport_error';
-          const suppliedFallback=!!address&&['invalid_address','non_public_address'].includes(code);
+          const suppliedFallback=!!address&&connectionFallback.has(code);
           if(code==='connection_changed'){this.set('awaiting-connection',{attempts:attempt});return;}
-          if(attempt===maximum||!suppliedFallback&&!retryable.has(code)){this.set('unresolved',{attempts:attempt,error:code});return;}
+          if(attempt===maximum||!suppliedFallback&&!retryable.has(code)){this.set('unresolved',{attempts:attempt,error:code,...(lastLocation?{location:lastLocation}:{})});return;}
           if(suppliedFallback)address=undefined;
           if(code==='rate_limited'){
             const minimum=Math.max(10000,Number(error.retryAfterMs)||10000);
@@ -161,7 +200,7 @@ export class GeoIpBootstrap extends EventTarget {
       }
       this.set(!this.active?'cancelled':!this.needsLocation()?'preserved':'awaiting-connection');
     }catch(error){
-      this.set(!this.active?'cancelled':!this.needsLocation()?'preserved':error?.code==='connection_changed'?'awaiting-connection':'unresolved');
+      this.set(!this.active?'cancelled':!this.needsLocation()?'preserved':error?.code==='connection_changed'?'awaiting-connection':'unresolved',{error:error?.code??'transport_error',...(lastLocation?{location:lastLocation}:{})});
     }finally{
       this.provider.forget();this.address=null;address=undefined;
       if(this.cancel===cancel)this.cancel=null;
@@ -169,4 +208,4 @@ export class GeoIpBootstrap extends EventTarget {
   }
 }
 
-/* OZ resource 077 */
+/* OZ resource 078 */

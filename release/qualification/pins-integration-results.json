@@ -1,0 +1,52 @@
+{
+  "suite": "OZ-CLIENT-078 real-module Geo-IP to persistent Pins integration",
+  "result": "PASS",
+  "checks": [
+    {
+      "name": "Fresh install executes IP echo → actual MQTT request/reply parser → persisted HOME plus four routable cells",
+      "result": "PASS"
+    },
+    {
+      "name": "Blocked IP echo uses the MQTT connection; country-only result creates an explicitly representative HOME and four cells",
+      "result": "PASS"
+    },
+    {
+      "name": "Existing manual HOME and personal Pin retain their bytes while missing regional Pins are added",
+      "result": "PASS"
+    },
+    {
+      "name": "Reload preserves all generated identities and performs no echo or MQTT lookup once complete",
+      "result": "PASS"
+    },
+    {
+      "name": "Deliberately deleted regional Pin remains deleted on reload and explicit Geo-IP retry",
+      "result": "PASS"
+    },
+    {
+      "name": "Country name alone is resolved to country code and creates all five Pins",
+      "result": "PASS"
+    },
+    {
+      "name": "Simultaneous startup tabs converge to one HOME and one stable four-Pin set",
+      "result": "PASS"
+    },
+    {
+      "name": "Unknown country remains bounded unresolved instead of inventing user coordinates",
+      "result": "PASS"
+    }
+  ],
+  "sourceHashes": {
+    "geoip-bootstrap.js": "c3878b78f38a3c295e0c3314f26a5ae63d9fa7cce5eaee8fd8c6fe46b9c38023",
+    "geoip-mqtt.js": "545383f61ae2216e4ca5aa25d72defa3ccead6c91061df930937a18afd3e8700",
+    "public-ip.js": "4505af116cb41859d4bbb74fd7597dfe2fdcbf788853639db769156440e4c294",
+    "pins.js": "9e28e594fdd35bfaaf58e961f6d1e1b0445ecaef7f9bf233cca1399ab76f5dd5",
+    "pin-grid-078.js": "4b70f13c1e3e1e3960ca9e052242e8eb7adda8a44b6d45536e78ac6f9f47a177",
+    "country-anchors-078.js": "f1979b16ca4f327777b703bc6989f196c795dfa3630518fa5b10d809be4c1ccf"
+  },
+  "sourceRoot": "/workspace/scratch/56307e109374/work/client078",
+  "actualModules": true,
+  "syntheticNetworkResponses": true,
+  "browserExecuted": false,
+  "realServer": false,
+  "actualPublicIpRecorded": false
+}

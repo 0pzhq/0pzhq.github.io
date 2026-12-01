@@ -1,0 +1,183 @@
+{
+  "suite": "OZ-CLIENT-078 Geo-IP controller and authoritative OZ-SERVER-053 MQTT contract",
+  "at": "2026-11-30T23:36:52.625Z",
+  "sourceRoot": "/workspace/scratch/56307e109374/work/client078",
+  "sourceHashes": {
+    "geoip-mqtt.js": "545383f61ae2216e4ca5aa25d72defa3ccead6c91061df930937a18afd3e8700",
+    "geoip-bootstrap.js": "c3878b78f38a3c295e0c3314f26a5ae63d9fa7cce5eaee8fd8c6fe46b9c38023",
+    "public-ip.js": "4505af116cb41859d4bbb74fd7597dfe2fdcbf788853639db769156440e4c294"
+  },
+  "result": "PASS",
+  "checks": [
+    {
+      "name": "Actual 053 contract enabled by default; unknown, unverified, wildcard and alternate field protocols rejected",
+      "result": "PASS"
+    },
+    {
+      "name": "Complete and country-only authoritative response shapes are accepted",
+      "result": "PASS"
+    },
+    {
+      "name": "Malformed, inconsistent and overprecise response shapes are rejected",
+      "result": "PASS"
+    },
+    {
+      "name": "Actual MQTT adapter accepts valid server timestamp when client clock is one hour ahead",
+      "result": "PASS"
+    },
+    {
+      "name": "Actual MQTT adapter accepts valid server timestamp when client clock is one hour behind",
+      "result": "PASS"
+    },
+    {
+      "name": "General incoming handler and exact owned SUBACK precede non-retained QoS-zero request",
+      "result": "PASS"
+    },
+    {
+      "name": "Retained/wrong connection/topic/broker/version/kind/ID and malformed replies are ignored",
+      "result": "PASS"
+    },
+    {
+      "name": "Omitted public IP remains omitted in actual request JSON",
+      "result": "PASS"
+    },
+    {
+      "name": "Caller correlation ID is reused exactly; no installation identifier or replyTo is sent",
+      "result": "PASS"
+    },
+    {
+      "name": "Wire error codes and rate hint are carried without leaking addresses",
+      "result": "PASS"
+    },
+    {
+      "name": "Offline, missing SUBACK and reply timeouts release all leases and listeners",
+      "result": "PASS"
+    },
+    {
+      "name": "Cancellation and connection changes clean up promptly",
+      "result": "PASS"
+    },
+    {
+      "name": "Subscribe/publish/server failures do not cause unhandled promise rejection",
+      "result": "PASS"
+    },
+    {
+      "name": "Metadata normalization preserves nullable accuracy, separate grid uncertainty and provider provenance",
+      "result": "PASS"
+    },
+    {
+      "name": "Normalizer rejects inconsistent coordinate/hash pairs and never fabricates a country-only Pin",
+      "result": "PASS"
+    },
+    {
+      "name": "Existing Pins skip provider and server operation",
+      "result": "PASS"
+    },
+    {
+      "name": "Explicit disabled/unavailable contract remains nonblocking and forgets provider result",
+      "result": "PASS"
+    },
+    {
+      "name": "Provider discovers concurrently while offline; no MQTT operation attempted until connected",
+      "result": "PASS"
+    },
+    {
+      "name": "Supplied IP success creates once, repeated startup coalesces, address is forgotten",
+      "result": "PASS"
+    },
+    {
+      "name": "Provider failure queries connection address with the same existing MQTT transport",
+      "result": "PASS"
+    },
+    {
+      "name": "Transient failures use three bounded 2/4/8-second windows and one unpredictable sequence ID",
+      "result": "PASS"
+    },
+    {
+      "name": "Independent jitter keeps each response window within the authoritative ±20 percent",
+      "result": "PASS"
+    },
+    {
+      "name": "Invalid or non-public supplied address retries omitted with same correlation ID",
+      "result": "PASS"
+    },
+    {
+      "name": "Connection-address failure and permanent server/protocol errors stop the sequence",
+      "result": "PASS"
+    },
+    {
+      "name": "Rate rejection honors at least ten seconds and nonnegative jitter within remaining budget",
+      "result": "PASS"
+    },
+    {
+      "name": "Country-only result reaches PinCollection and its honest representative location becomes ready",
+      "result": "PASS"
+    },
+    {
+      "name": "Reconnect after unresolved bootstrap starts fresh sequence with no provider requery",
+      "result": "PASS"
+    },
+    {
+      "name": "Observed reconnect advances sequence even if lastConnection timestamp is retained",
+      "result": "PASS"
+    },
+    {
+      "name": "Successful ready snapshot retains Pin ID and metadata after sequence cleanup",
+      "result": "PASS"
+    },
+    {
+      "name": "Reconnect after successful Pin does not start a new sequence",
+      "result": "PASS"
+    },
+    {
+      "name": "Manual Pin during retry backoff cancels the remaining operation",
+      "result": "PASS"
+    },
+    {
+      "name": "Stopping bootstrap aborts inflight request and releases the provider address",
+      "result": "PASS"
+    },
+    {
+      "name": "Actual service and bootstrap integrate with a complete synthetic 053 response",
+      "result": "PASS"
+    },
+    {
+      "name": "Missing supplied address or incomplete lookup falls back to observed address within the same connection and budget",
+      "result": "PASS"
+    },
+    {
+      "name": "Countryless result can repair from the observed connection instead of remaining stuck",
+      "result": "PASS"
+    },
+    {
+      "name": "Pin persistence failure is visible; network success never pretends saved Pins exist",
+      "result": "PASS"
+    },
+    {
+      "name": "Incomplete country anchor remains unresolved, bounded and manually retryable",
+      "result": "PASS"
+    },
+    {
+      "name": "Explicit retry after exhaustion starts one fresh sequence without requerying the IP echo",
+      "result": "PASS"
+    },
+    {
+      "name": "Stopped bootstrap cannot commit a late response from a non-cooperative transport",
+      "result": "PASS"
+    },
+    {
+      "name": "Public IP failure reason is bounded metadata and never copied as arbitrary diagnostic text",
+      "result": "PASS"
+    },
+    {
+      "name": "Delayed SUBACK keeps the reply lease alive throughout the complete response window",
+      "result": "PASS"
+    }
+  ],
+  "contract": "GEOIP-PROTOCOL-053.md / oz-geoip-1",
+  "actualContract": true,
+  "syntheticResponses": true,
+  "realServer": false,
+  "liveGeoIpIntegration": false,
+  "actualPublicIpRecorded": false
+}
