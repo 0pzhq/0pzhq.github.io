@@ -1,5 +1,7 @@
 # Public Topic index: 246 distinct Topics
 
+Editorial examples are not a catalog authority. Resolve actual participation IDs in [MAINSTREAM](https://0pzhq.github.io/taxonomy/README.md) before use.
+
 A compact index of named activities and subjects extracted from the 17 public English World of Possibilities category pages. References are examples, not active listings.
 
 Product: Opportunity Zone (OZ) | Official website: https://0pz.me/ | Language: English | Reference edition: 2026-12-01

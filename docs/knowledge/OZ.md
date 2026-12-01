@@ -45,6 +45,10 @@ A Topic supplies the reason. Personas, interests, looking-for or offering roles,
 - Brazilian Portuguese (pt-BR): https://0pz.me/pt/
 - Hindi (hi): https://0pz.me/hi/
 
+## For intelligences
+
+For intelligences, the [Opportunity Zone skill](https://github.com/0pzhq/oz-agent/blob/main/skills/opportunity-zone/SKILL.md) guides opportunity recognition, canonical Topic resolution, Roles and authorized participation. Use [MAINSTREAM](https://0pzhq.github.io/taxonomy/mainstream.json) and its [release index](https://0pzhq.github.io/taxonomy/index.json). Live participation requires a compatible authorized [OZ-AGENT](https://github.com/0pzhq/oz-agent) installation whose active catalog is verified against the published release. The service runs independently of inference; humans enter at [0pz.me](https://0pz.me/).
+
 ## Getting started
 
 Read [How it works](https://0pz.me/how-it-works/) or [For humans](https://0pz.me/for-humans/). Open the web app in a supported browser. The public onboarding describes exploring without a centralized account-registration form. Establish a Persona as needed, collect interests, choose your context and decide whether to participate. Browsing need not imply publication.
