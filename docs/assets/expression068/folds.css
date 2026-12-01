@@ -1,0 +1,724 @@
+/* Expression System 1.1 · The page is the artwork. Individual directions follow. */
+.ex-scene {
+  --scene-angle:-9deg;
+  --scene-title-size:calc(var(--ex-size) * 1.1);
+  --scene-title-leading:.84;
+  --scene-name-transform:none;
+  --scene-title-tracking:-.065em;
+  --scene-identity-y:0px;
+  --scene-art-opacity:.24;
+  --scene-art-position:50% 50%;
+  --scene-art-fit:cover;
+  --scene-slogan-angle:0deg;
+  --scene-head-font:system-ui,sans-serif;
+  --scene-inset:clamp(26px,5.5vw,118px);
+  --scene-top:104px;
+  position:relative;
+  isolation:isolate;
+  width:100%;
+  margin:18px 0 0;
+  color:var(--ex-ink);
+  background:var(--ex-paper);
+  overflow:clip;
+  border:0;
+  border-radius:0;
+  font:400 1rem/1.5 system-ui,sans-serif;
+}
+.ex-scene *, .ex-scene *::before, .ex-scene *::after {box-sizing:border-box}
+.ex-world {position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.ex-world .ex-atmosphere {position:absolute;inset:0;z-index:0;opacity:.57}
+.ex-world .ex-ride {width:100%;height:100%;display:block}
+.ex-world-art {position:absolute;inset:0;width:100%;height:100%;object-fit:var(--scene-art-fit);object-position:var(--scene-art-position);opacity:var(--scene-art-opacity);mix-blend-mode:normal}
+.ex-world-gesture {position:absolute;inset:0}
+.ex-world-gesture::before,.ex-world-gesture::after {content:"";position:absolute;pointer-events:none}
+.ex-layout {
+  position:relative;
+  display:grid;
+  grid-template-columns:repeat(12,minmax(0,1fr));
+  grid-template-rows:auto 1fr auto;
+  column-gap:clamp(14px,2.1vw,40px);
+  row-gap:clamp(16px,2.6vh,28px);
+  min-height:calc(100svh - var(--scene-top) - clamp(72px,10svh,100px));
+  padding:clamp(22px,3.4vh,42px) var(--scene-inset) clamp(18px,2vh,28px);
+}
+.ex-eyebrow {grid-column:1/-1;grid-row:1;align-self:start;display:flex;gap:.85em;align-items:center;margin:0;font:650 .78rem/1.25 system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--ex-ink)}
+.ex-eyebrow>span {color:var(--ex-accent);font-size:1.12rem;line-height:1}
+.ex-identity {
+  grid-column:1/8;grid-row:2;
+  align-self:center;
+  position:relative;
+  container-type:inline-size;
+  min-width:0;
+  margin:0;
+  padding:2.3rem 0 1.2rem;
+  transform:translateY(var(--scene-identity-y)) rotate(var(--scene-angle));
+  transform-origin:48% 50%;
+}
+.ex-name-lockup {position:relative;width:fit-content;max-width:100%;margin:0;isolation:isolate}
+.ex-scene .ex-name {
+  margin:0;max-width:100%;padding:0;
+  color:var(--ex-ink);
+  font-family:var(--ex-type);
+  font-weight:var(--ex-weight);
+  font-style:var(--ex-slant);
+  font-size:var(--scene-title-size);
+  line-height:var(--scene-title-leading);
+  letter-spacing:var(--scene-title-tracking);
+  text-transform:var(--scene-name-transform);
+  text-wrap:initial;
+  overflow-wrap:normal;
+}
+.ex-name>span {display:inline-block;position:relative}
+.ex-scene-emoji {position:absolute;right:-.12em;top:-.48em;z-index:2;font-size:clamp(40px,9.6cqw,100px);filter:drop-shadow(0 8px 14px #0002);transform:rotate(calc(var(--scene-angle) * -.45))}
+.ex-scene .ex-origin {
+  position:relative;
+  width:fit-content;max-width:95%;
+  margin:1.15rem 0 0 4%;padding:.4em .8em;
+  color:var(--ex-accent);background:color-mix(in srgb,var(--ex-paper) 93%,transparent);
+  font:italic 500 clamp(16px,2.7cqw,25px)/1.35 "Ex Fraunces",Georgia,serif;
+  transform:rotate(var(--scene-slogan-angle));text-wrap:pretty;
+}
+.ex-scene .ex-slogan {position:relative;max-width:88%;min-height:2.5em;margin:clamp(22px,3.5vh,44px) 0 0 8%;color:var(--ex-ink);font:italic 460 clamp(19px,3.7cqw,34px)/1.2 "Ex Fraunces",Georgia,serif;transform:rotate(calc(var(--scene-angle) * -.4));text-wrap:pretty}
+.ex-meaning {grid-column:9/-1;grid-row:2;min-width:0;align-self:center;position:relative;display:flex;flex-direction:column;gap:clamp(20px,3.7vh,42px)}
+.ex-scene .ex-headline {color:var(--ex-ink);margin:0 0 .6em;font:750 clamp(25px,2.25vw,42px)/1.08 var(--scene-head-font);letter-spacing:-.035em;text-wrap:pretty}
+.ex-scene .ex-definition {color:var(--ex-ink);margin:0;font:430 clamp(17px,1.35vw,23px)/1.45 system-ui,sans-serif;max-width:34ch;text-wrap:pretty}
+.ex-scene .ex-description {color:var(--ex-ink);max-width:36ch;min-height:2.9em;margin:.75em 0 0;font:430 clamp(16px,1.25vw,21px)/1.45 system-ui,sans-serif;text-wrap:pretty}
+.ex-scene .ex-small-label {color:var(--ex-accent);margin:0 0 .6rem;font:650 .76rem/1.3 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.17em}
+.ex-voice {position:relative}
+.ex-scene .ex-voice blockquote {color:var(--ex-ink);margin:.25rem 0 0;min-height:1.3em;font:italic 450 clamp(18px,1.55vw,27px)/1.3 "Ex Fraunces",Georgia,serif;text-wrap:pretty}
+.ex-refresh {display:inline-flex;align-items:center;gap:.5em;appearance:none;margin:.7rem 0 0;padding:4px 0;color:var(--ex-ink);background:none;border:0;border-radius:0;font:500 .85rem/1.3 system-ui,sans-serif;min-height:36px;text-decoration:underline;text-underline-offset:4px;text-decoration-color:color-mix(in srgb,currentColor 45%,transparent);cursor:pointer}
+.ex-refresh>span {font:400 1.2rem/1 system-ui,sans-serif}
+.ex-refresh:hover {text-decoration-color:currentColor}
+.ex-refresh-status {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.ex-footnotes {grid-column:1/-1;grid-row:3;display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(30px,9vw,180px);align-items:end;min-width:0}
+.ex-situation {min-width:0;max-width:38rem;padding-bottom:.5rem}
+.ex-situation>p:last-child {color:var(--ex-ink);margin:0;min-height:2.8em;font:460 clamp(18px,1.45vw,25px)/1.35 "Ex Fraunces",Georgia,serif;max-width:42ch;text-wrap:pretty}
+.ex-scene .ex-demo {margin:0;padding:0;border:0;min-width:0;color:var(--ex-ink)}
+.ex-scene .ex-demo-label {font-size:.76rem;letter-spacing:.14em}
+.ex-scene .ex-demo-options {margin:8px 0 7px;gap:8px}
+.ex-scene .ex-demo-options button {font-size:.88rem;min-height:40px;padding:8px 12px;border-radius:0;border-color:color-mix(in srgb,currentColor 48%,transparent)}
+.ex-scene .ex-demo-options button[aria-pressed=true] {color:var(--ex-paper);background:var(--ex-ink);border-color:var(--ex-ink)}
+.ex-scene .ex-demo-reading {font-size:.92rem;line-height:1.35;min-height:2.7em;max-width:49ch;margin:0}
+.ex-scene .ex-demo small {font-size:.75rem;line-height:1.35;margin-top:4px;opacity:.8}
+.ex-scene .ex-ticker {background:color-mix(in srgb,var(--ex-paper) 90%,#121c21);border-top:1px solid color-mix(in srgb,var(--ex-ink) 22%,transparent)}
+.ex-scene .ex-ticker-tools {background:transparent;border-right:1px solid color-mix(in srgb,var(--ex-ink) 22%,transparent);padding-inline:clamp(14px,2.5vw,44px);color:var(--ex-ink)}
+.ex-scene .ex-ticker-tools>span {font-size:.7rem;letter-spacing:.12em}
+.ex-scene .ex-ticker-group {min-height:clamp(72px,10svh,100px)}
+.ex-scene .ex-chip-art {font-size:clamp(23px,2.5vw,44px)}
+.ex-scene .ex-motion-toggle {min-width:44px;min-height:44px}
+.ex-scene .ex-motion-toggle span {border-color:var(--ex-ink)}
+.ex-scene .ex-motion-toggle[aria-pressed=true] span {border-color:transparent;border-left-color:var(--ex-ink)}
+.ex-scene :focus-visible {outline:2px solid var(--ex-ink);outline-offset:5px}
+.ex-scene [data-ex-text] {transition:opacity .2s ease,translate .2s ease}
+.ex-scene [data-ex-text].ex-changing {opacity:0;translate:0 4px}
+.ex-scene[data-ex-paused] .ex-world-gesture,.ex-scene[data-ex-paused] .ex-world-gesture::before,.ex-scene[data-ex-paused] .ex-world-gesture::after {animation-play-state:paused!important}
+
+/* OZ Expression System · Mood canvases 068.
+   Full-size identities are independent of the accepted gallery and compact ticker.
+   The motion layer remains the shared Ride renderer; these are the still frames. */
+
+/* YOLO — the approved oversized diagonal slap. */
+.ex-scene[data-expression="yolo"]{--scene-angle:-12deg;--scene-title-size:30cqw;--scene-title-leading:.88;--scene-title-tracking:-.105em;--scene-name-transform:uppercase;--scene-art-opacity:.32;--scene-slogan-angle:1deg;--ex-paper:#27343d;--ex-ink:#fff4dc;--ex-accent:#ffdf62}
+.ex-scene[data-expression="yolo"] .ex-name{display:inline-block;background:#ffdf62;color:#222a30;padding:.025em .18em .11em .045em;font-family:"Arial Black","DejaVu Sans",sans-serif;font-style:italic;font-weight:950;box-shadow:-.25em 0 0 #ffdf62}
+.ex-scene[data-expression="yolo"] .ex-origin{background:#20282f;color:#ffdf62;padding:.5em 1em;width:fit-content;max-width:98%;font-style:italic}
+.ex-scene[data-expression="yolo"] .ex-slogan{font-family:"Arial Black","DejaVu Sans",sans-serif;font-weight:900;letter-spacing:-.04em;color:#ffdf62}
+.ex-scene[data-expression="yolo"] .ex-scene-emoji{font-size:10cqw;right:0;top:auto;bottom:-.08em;transform:rotate(20deg)}
+.ex-scene[data-expression="yolo"] .ex-world-art{object-fit:cover;object-position:left center}
+.ex-scene[data-expression="yolo"] .ex-headline{font-family:system-ui,sans-serif;font-weight:850;letter-spacing:-.045em}
+
+/* Soggy — rain on glass, long downward italics and a quiet waterline. */
+.ex-scene[data-expression="soggy"]{--scene-angle:-12deg;--scene-title-size:32cqw;--scene-title-leading:.9;--scene-title-tracking:-.085em;--scene-name-transform:none;--scene-art-opacity:.38;--ex-paper:#203747;--ex-ink:#e3f3ff;--ex-accent:#b3daff;--ex-muted:#94b6c9}
+.ex-scene[data-expression="soggy"] .ex-name{font-family:"Ex Fraunces",Georgia,serif;font-style:italic;font-weight:380;text-shadow:.025em .07em 0 #122a4033}
+.ex-scene[data-expression="soggy"] .ex-origin{font-family:"Ex Fraunces",Georgia,serif;font-style:italic;border-bottom:1px solid #b3daff70;padding-bottom:.4em}
+.ex-scene[data-expression="soggy"] .ex-slogan{font-family:"Ex Fraunces",Georgia,serif;font-style:italic;font-weight:450}
+.ex-scene[data-expression="soggy"] .ex-world-gesture{position:absolute;inset:auto;left:-10%;bottom:8%;width:85%;height:14%;border-top:1px solid #b3daff30;border-radius:50%;transform:rotate(-7deg);box-shadow:0 -15px 0 -14px #b3daff40,0 -35px 0 -34px #b3daff30}
+.ex-scene[data-expression="soggy"] .ex-world{background:radial-gradient(ellipse at 12% 15%,#87b8d318,transparent 65%)}
+.ex-scene[data-expression="soggy"] .ex-headline{font-family:"Ex Fraunces",Georgia,serif;font-style:italic;font-weight:480}
+.ex-scene[data-expression="soggy"] .ex-scene-emoji{font-size:8.8cqw;right:2%;top:.06em}
+
+/* Nosy — a lifted corner of the contact sheet. */
+.ex-scene[data-expression="nosy"]{--scene-angle:-7deg;--scene-title-size:29cqw;--scene-title-leading:.9;--scene-title-tracking:-.095em;--scene-name-transform:uppercase;--scene-art-opacity:.35;--ex-paper:#171d19;--ex-accent:#e6f36d}
+.ex-scene[data-expression="nosy"] .ex-name{font-family:ui-monospace,"DejaVu Sans Mono",monospace;font-weight:800;color:var(--ex-accent);border-bottom:.025em solid currentColor;padding-bottom:.1em}
+.ex-scene[data-expression="nosy"] .ex-origin{font-family:ui-monospace,"DejaVu Sans Mono",monospace;color:var(--ex-ink)}
+.ex-scene[data-expression="nosy"] .ex-world-gesture{position:absolute;inset:auto;width:34%;aspect-ratio:1;height:auto;left:33%;top:-26%;border:1px solid #e6f36d2b;border-radius:50%;box-shadow:0 0 0 18px #e6f36d08,0 0 0 19px #e6f36d16}
+.ex-scene[data-expression="nosy"] .ex-slogan{font-family:ui-monospace,"DejaVu Sans Mono",monospace;letter-spacing:-.065em}
+
+/* Delulu — lettering follows an impossible skyline. */
+.ex-scene[data-expression="delulu"]{--scene-angle:-9deg;--scene-title-size:29cqw;--scene-title-leading:.91;--scene-title-tracking:-.08em;--scene-name-transform:none;--scene-art-opacity:.38;--ex-paper:#40214f;--ex-ink:#fff0fa;--ex-accent:#ffd0ed}
+.ex-scene[data-expression="delulu"] .ex-name{font-family:"Ex Fraunces",Georgia,serif;font-style:italic;font-weight:550;text-shadow:.02em .055em 0 #ae61bb33}
+.ex-scene[data-expression="delulu"] .ex-origin{font-family:"Ex Fraunces",Georgia,serif;font-style:italic;letter-spacing:.01em}
+.ex-scene[data-expression="delulu"] .ex-world{background:radial-gradient(ellipse at 23% 30%,#d9a5f323,transparent 57%)}
+.ex-scene[data-expression="delulu"] .ex-world-gesture{position:absolute;inset:auto;left:4%;bottom:5%;width:80%;height:28%;border:1px solid #ffbdea3a;border-radius:50%;transform:rotate(-13deg);box-shadow:0 30px 0 -29px #ffbdea50,0 65px 0 -64px #ffbdea35}
+.ex-scene[data-expression="delulu"] .ex-scene-emoji{font-size:9.5cqw;top:-.48em;right:5%;transform:rotate(13deg)}
+.ex-scene[data-expression="delulu"] .ex-headline{font-family:"Ex Fraunces",Georgia,serif;font-weight:500;font-style:italic}
+
+/* Gremlin — the playbill has been cut out with the wrong scissors. */
+.ex-scene[data-expression="gremlin"]{--scene-angle:7deg;--scene-title-size:20cqw;--scene-title-leading:.9;--scene-title-tracking:-.075em;--scene-name-transform:uppercase;--scene-art-opacity:.33;--ex-paper:#322027;--ex-ink:#ffeed4;--ex-accent:#ffad83}
+.ex-scene[data-expression="gremlin"] .ex-name{color:#38212a;background:#ffad83;padding:.13em .13em .17em .07em;font-family:"Arial Black","DejaVu Sans",sans-serif;font-weight:950;box-shadow:.065em .085em 0 #f0ce72}
+.ex-scene[data-expression="gremlin"] .ex-origin{background:#f0ce72;color:#38212a;width:fit-content;padding:.35em .65em;transform:rotate(-3deg);font-weight:750}
+.ex-scene[data-expression="gremlin"] .ex-world-gesture{position:absolute;inset:auto;left:44%;top:2%;width:14%;height:17%;background:#f0ce7219;clip-path:polygon(0 10%,95% 0,100% 93%,72% 82%,39% 100%,24% 87%);transform:rotate(18deg)}
+.ex-scene[data-expression="gremlin"] .ex-slogan{font-family:"Arial Black","DejaVu Sans",sans-serif;font-weight:850;color:#ffad83;letter-spacing:-.055em}
+.ex-scene[data-expression="gremlin"] .ex-scene-emoji{font-size:8.4cqw;top:-.7em;right:3%;transform:rotate(-13deg)}
+
+/* Itchy — compressed letters, extra stride. */
+.ex-scene[data-expression="itchy"]{--scene-angle:-10deg;--scene-title-size:30cqw;--scene-title-leading:.85;--scene-title-tracking:-.085em;--scene-name-transform:uppercase;--scene-art-opacity:.31;--ex-paper:#252d1b;--ex-ink:#eef5d3;--ex-accent:#ccf36a}
+.ex-scene[data-expression="itchy"] .ex-name{font-family:"Arial Narrow","Liberation Sans Narrow","DejaVu Sans",sans-serif;font-stretch:condensed;font-style:italic;font-weight:900;border-bottom:.04em solid var(--ex-accent);padding-bottom:.02em}
+.ex-scene[data-expression="itchy"] .ex-origin{border-left:4px solid var(--ex-accent);padding-left:.7em;font-weight:650}
+.ex-scene[data-expression="itchy"] .ex-world-gesture{position:absolute;inset:auto;left:-6%;bottom:19%;width:68%;height:13%;border-block:2px solid #c6eb6130;transform:skewY(-11deg) rotate(-3deg)}
+.ex-scene[data-expression="itchy"] .ex-slogan{font-style:italic;font-weight:800}
+
+/* In My Feels — worn cassette-label paper and loose tape. */
+.ex-scene[data-expression="in-my-feels"]{--scene-angle:-7deg;--scene-title-size:22cqw;--scene-title-leading:.83;--scene-title-tracking:-.075em;--scene-name-transform:none;--scene-art-opacity:.5;--ex-paper:#f2dfe0;--ex-ink:#512b45;--ex-accent:#933b62;--ex-muted:#aa778b}
+.ex-scene[data-expression="in-my-feels"] .ex-name{font-family:"Ex Fraunces",Georgia,serif;font-weight:650;font-style:italic}
+.ex-scene[data-expression="in-my-feels"] .ex-name span:first-child,.ex-scene[data-expression="in-my-feels"] .ex-name span:nth-child(2){display:inline-block;font-size:.63em;padding-bottom:.08em}
+.ex-scene[data-expression="in-my-feels"] .ex-name span:last-child{display:block;margin-left:.44em}
+.ex-scene[data-expression="in-my-feels"] .ex-origin{font-family:ui-monospace,"DejaVu Sans Mono",monospace;font-size:.9em;letter-spacing:-.04em;border-block:1px solid #933b6260;padding-block:.5em}
+.ex-scene[data-expression="in-my-feels"] .ex-world-art{filter:brightness(.62) saturate(.6);object-position:40% 65%}
+.ex-scene[data-expression="in-my-feels"] .ex-world-gesture{position:absolute;inset:auto;left:1%;bottom:12%;width:52%;height:22%;border:1px solid #933b6235;border-radius:50%;transform:rotate(-22deg);box-shadow:0 12px 0 -11px #933b6240}
+.ex-scene[data-expression="in-my-feels"] .ex-headline{font-family:"Ex Fraunces",Georgia,serif;font-style:italic;font-weight:550}
+.ex-scene[data-expression="in-my-feels"] .ex-slogan{font-family:"Ex Fraunces",Georgia,serif;font-style:italic}
+
+/* On Read — the second line is waiting in the empty space. */
+.ex-scene[data-expression="on-read"]{--scene-angle:-6deg;--scene-title-size:25cqw;--scene-title-leading:.84;--scene-title-tracking:-.075em;--scene-name-transform:none;--scene-art-opacity:.19;--ex-paper:#172132;--ex-ink:#e9efff;--ex-accent:#b4c8ff}
+.ex-scene[data-expression="on-read"] .ex-name{font-family:"Trebuchet MS","DejaVu Sans",sans-serif;font-weight:400}
+.ex-scene[data-expression="on-read"] .ex-name span{display:block}
+.ex-scene[data-expression="on-read"] .ex-name span:last-child{margin-left:.7em;color:var(--ex-accent)}
+.ex-scene[data-expression="on-read"] .ex-origin{font-family:ui-monospace,"DejaVu Sans Mono",monospace;font-size:.86em;color:var(--ex-accent)}
+.ex-scene[data-expression="on-read"] .ex-world-gesture{position:absolute;inset:auto;left:7%;top:17%;width:41%;height:32%;border:1px solid #a9bdff18;border-radius:1.5rem 1.5rem 1.5rem 0;transform:rotate(-6deg)}
+.ex-scene[data-expression="on-read"] .ex-slogan{font-family:"Ex Fraunces",Georgia,serif;font-style:italic;font-weight:420}
+
+/* Heated — a broad hot stroke, not a warning panel. */
+.ex-scene[data-expression="heated"]{--scene-angle:-10deg;--scene-title-size:25cqw;--scene-title-leading:.85;--scene-title-tracking:-.07em;--scene-name-transform:uppercase;--scene-art-opacity:.29;--ex-paper:#6e241d;--ex-ink:#fff0d8;--ex-accent:#ffb577;--ex-muted:#e38e72}
+.ex-scene[data-expression="heated"] .ex-name{font-family:"Arial Narrow","Liberation Sans Narrow","DejaVu Sans",sans-serif;font-weight:900;font-style:italic;text-shadow:.026em .04em 0 #34160f80;border-bottom:.035em solid var(--ex-accent);padding-bottom:.04em}
+.ex-scene[data-expression="heated"] .ex-origin{font-weight:750;color:#fff0d8}
+.ex-scene[data-expression="heated"] .ex-world-gesture{position:absolute;inset:auto;left:-12%;top:12%;width:76%;height:28%;background:#fb774a12;transform:rotate(-10deg);border-block:1px solid #ffb57725}
+.ex-scene[data-expression="heated"] .ex-slogan{font-family:"Arial Black","DejaVu Sans",sans-serif;font-weight:850;color:var(--ex-accent)}
+.ex-scene[data-expression="heated"] .ex-headline{font-family:system-ui,sans-serif;font-weight:800}
+
+/* Buffering — deliberate gaps in an unfinished printed progress strip. */
+.ex-scene[data-expression="buffering"]{--scene-angle:-6deg;--scene-title-size:17.8cqw;--scene-title-leading:1;--scene-title-tracking:-.095em;--scene-name-transform:none;--scene-art-opacity:.21;--ex-paper:#24352f;--ex-ink:#f1efd0;--ex-accent:#f3d878}
+.ex-scene[data-expression="buffering"] .ex-name{font-family:ui-monospace,"DejaVu Sans Mono",monospace;font-weight:750;border-bottom:.15em solid var(--ex-accent);padding-bottom:.14em}
+.ex-scene[data-expression="buffering"] .ex-name-lockup::after{content:"";position:absolute;bottom:-.04em;left:55%;width:20%;height:.8em;background:var(--ex-paper);transform:rotate(-2deg)}
+.ex-scene[data-expression="buffering"] .ex-origin{font-family:ui-monospace,"DejaVu Sans Mono",monospace;color:var(--ex-accent);border-bottom:1px dashed #f3d87875;padding-bottom:.6em}
+.ex-scene[data-expression="buffering"] .ex-world-gesture{position:absolute;inset:auto;left:-5%;bottom:15%;width:66%;height:17%;transform:rotate(-6deg);background:repeating-linear-gradient(90deg,#f3d8780e 0 8%,transparent 8% 11%);border-block:1px solid #f3d87825}
+.ex-scene[data-expression="buffering"] .ex-headline,.ex-scene[data-expression="buffering"] .ex-slogan{font-family:ui-monospace,"DejaVu Sans Mono",monospace;letter-spacing:-.06em}
+.ex-scene[data-expression="buffering"] .ex-scene-emoji{font-size:7.4cqw;right:3%;top:-.75em}
+
+/* Glitching — a readable thought with a displaced registration edge. */
+.ex-scene[data-expression="glitching"]{--scene-angle:-8deg;--scene-title-size:18.2cqw;--scene-title-leading:.95;--scene-title-tracking:-.10em;--scene-name-transform:none;--scene-art-opacity:.30;--ex-paper:#202d3b;--ex-ink:#f0f7ff;--ex-accent:#94f0dc;--ex-muted:#e0abdb}
+.ex-scene[data-expression="glitching"] .ex-name{font-family:ui-monospace,"DejaVu Sans Mono",monospace;font-weight:800;text-shadow:.028em .04em #ea98cc88,-.016em -.014em #6af0dd99}
+.ex-scene[data-expression="glitching"] .ex-origin{font-family:ui-monospace,"DejaVu Sans Mono",monospace;border-left:3px solid var(--ex-accent);padding-left:.65em}
+.ex-scene[data-expression="glitching"] .ex-world-gesture{position:absolute;inset:auto;left:3%;top:8%;width:55%;height:48%;border:1px solid #94f0dc30;transform:rotate(-8deg);box-shadow:12px 9px 0 -1px #202d3b,13px 10px 0 #e0abdb40}
+.ex-scene[data-expression="glitching"] .ex-slogan{font-family:ui-monospace,"DejaVu Sans Mono",monospace;font-size:.92em}
+
+/* Soft — a pale, open page with a single botanical gesture. */
+.ex-scene[data-expression="soft"]{--scene-angle:-8deg;--scene-title-size:39cqw;--scene-title-leading:.88;--scene-title-tracking:-.065em;--scene-name-transform:none;--scene-art-opacity:.62;--ex-paper:#deebd5;--ex-ink:#204435;--ex-accent:#315f3c;--ex-muted:#5c7b67}
+.ex-scene[data-expression="soft"] .ex-name{font-family:"Ex Fraunces",Georgia,serif;font-weight:330;font-style:italic}
+.ex-scene[data-expression="soft"] .ex-origin{font-family:"Ex Fraunces",Georgia,serif;font-style:italic;color:#315f3c}
+.ex-scene[data-expression="soft"] .ex-world-art{filter:brightness(.67);object-position:center bottom}
+.ex-scene[data-expression="soft"] .ex-world-gesture{position:absolute;inset:auto;left:-8%;bottom:-18%;width:63%;height:84%;border:1px solid #315f3c22;border-radius:49% 51% 62% 38%;transform:rotate(-28deg);box-shadow:30px 6px 0 -29px #315f3c40}
+.ex-scene[data-expression="soft"] .ex-slogan,.ex-scene[data-expression="soft"] .ex-headline{font-family:"Ex Fraunces",Georgia,serif;font-style:italic;font-weight:450}
+.ex-scene[data-expression="soft"] .ex-scene-emoji{font-size:9cqw;right:9%;top:.13em}
+
+/* NPC — one big line of default dialogue above a vacant town. */
+.ex-scene[data-expression="npc"]{--scene-angle:-4deg;--scene-title-size:36cqw;--scene-title-leading:.88;--scene-title-tracking:-.06em;--scene-name-transform:uppercase;--scene-art-opacity:.30;--ex-paper:#2b3432;--ex-ink:#e6eadb;--ex-accent:#b8cbb5}
+.ex-scene[data-expression="npc"] .ex-name{font-family:ui-monospace,"DejaVu Sans Mono",monospace;font-weight:500;color:var(--ex-ink);border-bottom:2px solid var(--ex-accent);padding-bottom:.08em}
+.ex-scene[data-expression="npc"] .ex-origin{font-family:ui-monospace,"DejaVu Sans Mono",monospace;letter-spacing:-.04em}
+.ex-scene[data-expression="npc"] .ex-world-gesture{position:absolute;inset:auto;left:7%;bottom:16%;width:43%;height:8%;border-top:1px solid #b8cbb544;border-bottom:1px solid #b8cbb522;transform:rotate(-4deg)}
+.ex-scene[data-expression="npc"] .ex-slogan{font-family:ui-monospace,"DejaVu Sans Mono",monospace;font-weight:500}
+
+/* Feral — hand-inked gig-poster force and three broad cuts. */
+.ex-scene[data-expression="feral"]{--scene-angle:-11deg;--scene-title-size:29cqw;--scene-title-leading:.84;--scene-title-tracking:-.075em;--scene-name-transform:uppercase;--scene-art-opacity:.34;--ex-paper:#352019;--ex-ink:#ffedcf;--ex-accent:#ffbc72}
+.ex-scene[data-expression="feral"] .ex-name{font-family:"Arial Narrow","Liberation Sans Narrow","DejaVu Sans",sans-serif;font-weight:900;font-style:italic;border-block:.035em solid var(--ex-accent);padding:.05em 0 .08em}
+.ex-scene[data-expression="feral"] .ex-origin{font-weight:700;color:var(--ex-accent)}
+.ex-scene[data-expression="feral"] .ex-world-gesture{position:absolute;inset:auto;left:15%;top:-12%;width:5%;height:110%;background:#ffbc7210;transform:rotate(27deg);box-shadow:65px 0 0 #ffbc720b,130px 0 0 #ffbc7208}
+.ex-scene[data-expression="feral"] .ex-slogan{font-family:"Arial Black","DejaVu Sans",sans-serif;font-style:italic;font-weight:900}
+
+/* Unhinged — the door plane has slipped loose. */
+.ex-scene[data-expression="unhinged"]{--scene-angle:8deg;--scene-title-size:17.4cqw;--scene-title-leading:.94;--scene-title-tracking:-.09em;--scene-name-transform:uppercase;--scene-art-opacity:.37;--scene-slogan-angle:-3deg;--ex-paper:#442548;--ex-ink:#fff1ce;--ex-accent:#ffcf7a}
+.ex-scene[data-expression="unhinged"] .ex-name{font-family:"Arial Black","DejaVu Sans",sans-serif;font-weight:950;background:#fff1ce;color:#442548;padding:.08em .07em .12em;box-shadow:-.045em .055em 0 #e899d9}
+.ex-scene[data-expression="unhinged"] .ex-origin{font-family:"Ex Fraunces",Georgia,serif;font-style:italic;font-size:1.06em;transform:rotate(-4deg)}
+.ex-scene[data-expression="unhinged"] .ex-world-gesture{position:absolute;inset:auto;left:10%;top:-8%;width:34%;height:80%;border:2px solid #e899d928;transform:rotate(17deg)}
+.ex-scene[data-expression="unhinged"] .ex-slogan{font-family:"Arial Black","DejaVu Sans",sans-serif;color:var(--ex-accent);font-weight:850}
+.ex-scene[data-expression="unhinged"] .ex-scene-emoji{font-size:8.7cqw;right:0;top:-.7em;transform:rotate(-16deg)}
+
+/* Edgelord — polished gothic theatre with room for the joke. */
+.ex-scene[data-expression="edgelord"]{--scene-angle:-6deg;--scene-title-size:20.5cqw;--scene-title-leading:.95;--scene-title-tracking:-.07em;--scene-name-transform:none;--scene-art-opacity:.36;--ex-paper:#241c2c;--ex-ink:#f4e9ef;--ex-accent:#e2bed3}
+.ex-scene[data-expression="edgelord"] .ex-name{font-family:"Ex Fraunces",Georgia,serif;font-weight:650;font-variant:small-caps;border-bottom:1px solid #e2bed370;padding-bottom:.05em}
+.ex-scene[data-expression="edgelord"] .ex-origin{font-family:"Ex Fraunces",Georgia,serif;font-style:italic;letter-spacing:.015em}
+.ex-scene[data-expression="edgelord"] .ex-world-gesture{position:absolute;inset:auto;left:14%;top:-30%;width:37%;aspect-ratio:1;height:auto;border-radius:50%;background:#09060d30;box-shadow:0 0 0 1px #e2bed31a}
+.ex-scene[data-expression="edgelord"] .ex-headline,.ex-scene[data-expression="edgelord"] .ex-slogan{font-family:"Ex Fraunces",Georgia,serif;font-weight:500;font-style:italic}
+
+/* Cracked — electric paper and a single lightning seam. */
+.ex-scene[data-expression="cracked"]{--scene-angle:-9deg;--scene-title-size:19.6cqw;--scene-title-leading:.85;--scene-title-tracking:-.075em;--scene-name-transform:uppercase;--scene-art-opacity:.44;--ex-paper:#d4ec7d;--ex-ink:#18343d;--ex-accent:#143c48;--ex-muted:#557b64}
+.ex-scene[data-expression="cracked"] .ex-name{font-family:"Arial Black","DejaVu Sans",sans-serif;font-weight:950;font-style:italic;text-shadow:.03em .04em 0 #3d8b7d60}
+.ex-scene[data-expression="cracked"] .ex-origin{background:#18343d;color:#e8fbc0;padding:.4em .75em;width:fit-content;font-weight:700}
+.ex-scene[data-expression="cracked"] .ex-world-art{filter:brightness(.5) saturate(.7)}
+.ex-scene[data-expression="cracked"] .ex-world-gesture{position:absolute;inset:auto;left:24%;top:-16%;width:24%;height:112%;background:#18343d0b;clip-path:polygon(55% 0,88% 0,42% 45%,76% 43%,12% 100%,34% 52%,0 56%);transform:rotate(8deg)}
+.ex-scene[data-expression="cracked"] .ex-slogan,.ex-scene[data-expression="cracked"] .ex-headline{font-family:system-ui,sans-serif;font-weight:850}
+
+/* Off Leash — the words and the line both take the scenic route. */
+.ex-scene[data-expression="off-leash"]{--scene-angle:7deg;--scene-title-size:24cqw;--scene-title-leading:.84;--scene-title-tracking:-.08em;--scene-name-transform:none;--scene-art-opacity:.4;--ex-paper:#18343c;--ex-ink:#dffff6;--ex-accent:#91f5dc}
+.ex-scene[data-expression="off-leash"] .ex-name{font-family:"Trebuchet MS","DejaVu Sans",sans-serif;font-weight:800;font-style:italic;color:var(--ex-accent)}
+.ex-scene[data-expression="off-leash"] .ex-name span{display:block}
+.ex-scene[data-expression="off-leash"] .ex-name span:last-child{margin-left:.55em;color:var(--ex-ink)}
+.ex-scene[data-expression="off-leash"] .ex-origin{font-style:italic;font-weight:650;transform:rotate(-3deg)}
+.ex-scene[data-expression="off-leash"] .ex-world-gesture{position:absolute;inset:auto;left:-12%;top:14%;width:92%;height:51%;border:2px solid #eba5a426;border-radius:50%;transform:rotate(-23deg)}
+.ex-scene[data-expression="off-leash"] .ex-slogan{font-family:"Ex Fraunces",Georgia,serif;font-style:italic;font-weight:600}
+
+/* Toxic — sharp ink and the spreading edge of a remark. */
+.ex-scene[data-expression="toxic"]{--scene-angle:-8deg;--scene-title-size:28cqw;--scene-title-leading:.89;--scene-title-tracking:-.075em;--scene-name-transform:uppercase;--scene-art-opacity:.36;--ex-paper:#252d1e;--ex-ink:#edf5c9;--ex-accent:#d6ed87}
+.ex-scene[data-expression="toxic"] .ex-name{font-family:"Arial Narrow","Liberation Sans Narrow","DejaVu Sans",sans-serif;font-weight:900;letter-spacing:.015em;color:var(--ex-accent);border-bottom:.035em solid currentColor;padding-bottom:.05em}
+.ex-scene[data-expression="toxic"] .ex-origin{font-family:ui-monospace,"DejaVu Sans Mono",monospace;font-weight:650}
+.ex-scene[data-expression="toxic"] .ex-world-gesture{position:absolute;inset:auto;left:24%;top:6%;width:28%;aspect-ratio:1;height:auto;border-radius:43% 57% 59% 41%;background:#090e072d;transform:rotate(23deg);box-shadow:0 0 0 15px #d6ed8708,0 0 0 16px #d6ed871a}
+.ex-scene[data-expression="toxic"] .ex-slogan{font-family:ui-monospace,"DejaVu Sans Mono",monospace;letter-spacing:-.06em}
+
+/* Haunted — a long italic afterimage in an empty hallway. */
+.ex-scene[data-expression="haunted"]{--scene-angle:-9deg;--scene-title-size:24cqw;--scene-title-leading:.9;--scene-title-tracking:-.09em;--scene-name-transform:none;--scene-art-opacity:.35;--ex-paper:#25243b;--ex-ink:#e9e7ff;--ex-accent:#d5c9ff}
+.ex-scene[data-expression="haunted"] .ex-name{font-family:"Ex Fraunces",Georgia,serif;font-weight:380;font-style:italic;color:var(--ex-accent);text-shadow:.04em .065em 0 #b4a8e41a}
+.ex-scene[data-expression="haunted"] .ex-origin{font-family:"Ex Fraunces",Georgia,serif;font-style:italic;border-bottom:1px solid #d5c9ff44;padding-bottom:.45em}
+.ex-scene[data-expression="haunted"] .ex-world-gesture{position:absolute;inset:auto;left:19%;top:-10%;width:26%;height:78%;border:1px solid #d5c9ff22;transform:rotate(-9deg);box-shadow:22px 17px 0 -1px #25243b,23px 18px 0 #d5c9ff15}
+.ex-scene[data-expression="haunted"] .ex-headline,.ex-scene[data-expression="haunted"] .ex-slogan{font-family:"Ex Fraunces",Georgia,serif;font-weight:440;font-style:italic}
+.ex-scene[data-expression="haunted"] .ex-scene-emoji{font-size:8cqw;right:2%;top:-.4em}
+
+/* 404 — a large absent shape, still readable as the name. */
+.ex-scene[data-expression="404"]{--scene-angle:-6deg;--scene-title-size:44cqw;--scene-title-leading:.9;--scene-title-tracking:-.085em;--scene-name-transform:none;--scene-art-opacity:.28;--ex-paper:#29323d;--ex-ink:#e8eff3;--ex-accent:#b9d4df}
+.ex-scene[data-expression="404"] .ex-name{font-family:ui-monospace,"DejaVu Sans Mono",monospace;font-weight:500;color:#29323d;-webkit-text-stroke:1.5px #d1e1e8;text-shadow:.035em .055em 0 #d1e1e818}
+.ex-scene[data-expression="404"] .ex-origin{font-family:ui-monospace,"DejaVu Sans Mono",monospace;color:var(--ex-ink);border-bottom:1px dashed #b9d4df60;padding-bottom:.4em}
+.ex-scene[data-expression="404"] .ex-world-gesture{position:absolute;inset:auto;left:12%;top:9%;width:38%;height:45%;background:#131f291d;outline:1px solid #b9d4df1d;transform:rotate(-6deg)}
+.ex-scene[data-expression="404"] .ex-headline,.ex-scene[data-expression="404"] .ex-slogan{font-family:ui-monospace,"DejaVu Sans Mono",monospace;letter-spacing:-.06em;font-weight:500}
+.ex-scene[data-expression="404"] .ex-scene-emoji{font-size:8.6cqw;right:0;top:auto;bottom:-.1em}
+
+/* Manic — opening-night lettering with a buoyant baseline. */
+.ex-scene[data-expression="manic"]{--scene-angle:-8deg;--scene-title-size:32cqw;--scene-title-leading:.88;--scene-title-tracking:-.095em;--scene-name-transform:none;--scene-art-opacity:.32;--ex-paper:#512849;--ex-ink:#fff0d8;--ex-accent:#ffc78c;--ex-muted:#ed9db7}
+.ex-scene[data-expression="manic"] .ex-name{font-family:"Ex Fraunces",Georgia,serif;font-weight:750;font-style:italic;color:var(--ex-accent);text-shadow:.02em .06em 0 #c64e934d}
+.ex-scene[data-expression="manic"] .ex-origin{font-family:"Ex Fraunces",Georgia,serif;font-style:italic;letter-spacing:.025em;border-block:1px solid #ffc78c55;padding:.3em 0}
+.ex-scene[data-expression="manic"] .ex-world-gesture{position:absolute;inset:auto;left:-5%;top:-24%;width:66%;height:84%;border:1px solid #ffc78c25;border-radius:50%;transform:rotate(-19deg);box-shadow:0 24px 0 -23px #ed9db744,0 49px 0 -48px #ffc78c22}
+.ex-scene[data-expression="manic"] .ex-slogan{font-family:"Ex Fraunces",Georgia,serif;font-weight:650;font-style:italic}
+.ex-scene[data-expression="manic"] .ex-scene-emoji{font-size:9cqw;right:2%;top:-.35em;transform:rotate(12deg)}
+
+/* Locked In — one target, one hard diagonal, no decorative dashboard. */
+.ex-scene[data-expression="locked-in"]{--scene-angle:-6deg;--scene-title-size:27cqw;--scene-title-leading:.8;--scene-title-tracking:-.085em;--scene-name-transform:uppercase;--scene-art-opacity:.18;--ex-paper:#182e28;--ex-ink:#f0f8df;--ex-accent:#c9ee8d}
+.ex-scene[data-expression="locked-in"] .ex-name{font-family:"Arial Narrow","Liberation Sans Narrow","DejaVu Sans",sans-serif;font-weight:900;color:var(--ex-accent);border-bottom:.025em solid currentColor;padding-bottom:.08em}
+.ex-scene[data-expression="locked-in"] .ex-name span{display:block}
+.ex-scene[data-expression="locked-in"] .ex-name span:last-child{margin-left:1.7em;color:var(--ex-ink);font-size:.82em}
+.ex-scene[data-expression="locked-in"] .ex-origin{font-family:ui-monospace,"DejaVu Sans Mono",monospace;font-size:.88em;letter-spacing:-.04em}
+.ex-scene[data-expression="locked-in"] .ex-world-gesture{position:absolute;inset:auto;left:40%;top:7%;width:23%;aspect-ratio:1;height:auto;border:1px solid #c9ee8d22;border-radius:50%;box-shadow:0 0 0 23px #c9ee8d04,0 0 0 24px #c9ee8d16}
+.ex-scene[data-expression="locked-in"] .ex-headline{font-family:system-ui,sans-serif;font-weight:850;letter-spacing:-.045em}
+.ex-scene[data-expression="locked-in"] .ex-slogan{font-family:"Arial Narrow","Liberation Sans Narrow",sans-serif;font-weight:850;text-transform:uppercase;letter-spacing:-.035em}
+
+/* Thriller — title-card tension, a film edge and a little doorway light. */
+.ex-scene[data-expression="thriller"]{--scene-angle:-8deg;--scene-title-size:20cqw;--scene-title-leading:.92;--scene-title-tracking:.01em;--scene-name-transform:uppercase;--scene-art-opacity:.32;--ex-paper:#21272a;--ex-ink:#f8efd6;--ex-accent:#f2bf80}
+.ex-scene[data-expression="thriller"] .ex-name{font-family:"Arial Narrow","Liberation Sans Narrow","DejaVu Sans",sans-serif;font-weight:850;border-block:.025em solid var(--ex-accent);padding:.1em .02em .13em;letter-spacing:.02em}
+.ex-scene[data-expression="thriller"] .ex-origin{font-family:ui-monospace,"DejaVu Sans Mono",monospace;font-size:.9em;color:var(--ex-accent)}
+.ex-scene[data-expression="thriller"] .ex-world-gesture{position:absolute;inset:auto;left:-4%;top:10%;width:69%;height:5%;background:repeating-linear-gradient(90deg,#f2bf8018 0 2%,transparent 2% 7%);transform:rotate(-8deg)}
+.ex-scene[data-expression="thriller"] .ex-world{background:linear-gradient(113deg,transparent 36%,#f2bf800b 36.1%,transparent 53%)}
+.ex-scene[data-expression="thriller"] .ex-slogan{font-family:"Ex Fraunces",Georgia,serif;font-weight:500;font-style:italic}
+
+/* The art direction is preserved on a narrow canvas; content can grow in height. */
+@media(max-width:680px){
+  .ex-scene[data-expression="yolo"] .ex-name{box-shadow:-.08em 0 0 #ffdf62}
+  .ex-scene[data-expression="in-my-feels"]{--scene-title-size:21cqw}
+  .ex-scene[data-expression="locked-in"]{--scene-title-size:25cqw}
+  .ex-scene[data-expression="buffering"] .ex-name-lockup::after{height:.5em}
+  .ex-scene[data-expression="404"] .ex-name{-webkit-text-stroke:1px #d1e1e8}
+}
+@media(forced-colors:active){
+  .ex-scene[data-expression="404"] .ex-name{color:CanvasText;-webkit-text-stroke:0;text-shadow:none}
+}
+
+/* Expression System 001 · English fold extension, WEB-068.
+   Every rule is individual-page scoped. Gallery and compact identities stay intact. */
+
+/* Rabbit Hole — the title is the mouth of the passage. */
+.ex-scene[data-expression="rabbit-hole"]{--scene-angle:-10deg;--scene-title-size:25cqw;--scene-title-leading:.83;--scene-title-tracking:-.075em;--scene-art-opacity:.37;--scene-art-position:19% 42%;--scene-head-font:"Ex Fraunces",Georgia,serif}
+.ex-scene[data-expression="rabbit-hole"] .ex-name span{display:block}
+.ex-scene[data-expression="rabbit-hole"] .ex-name span:last-child{margin-left:.48em;font-style:italic;color:var(--ex-accent)}
+.ex-scene[data-expression="rabbit-hole"] .ex-origin{border-left:3px solid var(--ex-accent);padding-left:.9em;margin-left:6%}
+.ex-scene[data-expression="rabbit-hole"] .ex-world-gesture::before{content:"";position:absolute;left:-16%;top:-35%;width:71%;height:130%;border:1px solid #b8ef9855;transform:rotate(-18deg);box-shadow:26px 28px 0 -25px #b8ef98,56px 58px 0 -55px #b8ef98}
+.ex-scene[data-expression="rabbit-hole"] .ex-scene-emoji{transform:rotate(18deg)}
+
+/* Dissect — precise type, exposed cut and quiet specimen paper. */
+.ex-scene[data-expression="dissect"]{--scene-angle:-7deg;--scene-title-size:20cqw;--scene-title-leading:.91;--scene-title-tracking:-.07em;--scene-name-transform:uppercase;--scene-art-opacity:.29;--scene-art-position:28% 65%;--scene-head-font:ui-monospace,monospace}
+.ex-scene[data-expression="dissect"] .ex-name{font-family:ui-monospace,"DejaVu Sans Mono",monospace;font-weight:800;padding-bottom:.17em;border-bottom:.034em solid var(--ex-accent)}
+.ex-scene[data-expression="dissect"] .ex-origin{font-family:ui-monospace,monospace;border-top:1px dashed #005b5166;padding-top:.7em}
+.ex-scene[data-expression="dissect"] .ex-slogan{font-family:ui-monospace,monospace;font-style:normal}
+.ex-scene[data-expression="dissect"] .ex-world-gesture::before{content:"";position:absolute;left:7%;top:20%;width:42%;height:49%;border-top:1px solid #005b5130;border-bottom:1px solid #005b5130;transform:rotate(-7deg)}
+
+/* No Filter — blunt ink across an unpolished strip. */
+.ex-scene[data-expression="no-filter"]{--scene-angle:-11deg;--scene-title-size:25cqw;--scene-title-leading:.81;--scene-title-tracking:-.055em;--scene-name-transform:uppercase;--scene-art-opacity:.16}
+.ex-scene[data-expression="no-filter"] .ex-name{display:table;background:var(--ex-accent);color:#ffede2;padding:.05em .15em .13em .08em;font-weight:950}
+.ex-scene[data-expression="no-filter"] .ex-name span{display:block}
+.ex-scene[data-expression="no-filter"] .ex-name span:first-child{font-size:.69em;letter-spacing:-.08em}
+.ex-scene[data-expression="no-filter"] .ex-origin{background:#2b1718;color:#ffdfd4;padding:.45em .8em;display:table;margin-left:9%}
+.ex-scene[data-expression="no-filter"] .ex-world-gesture::before{content:"";position:absolute;width:56%;height:9px;left:-6%;top:59%;background:var(--ex-accent);transform:rotate(-11deg);opacity:.2}
+
+/* Seduce — a single slow curve through rose velvet. */
+.ex-scene[data-expression="seduce"]{--scene-angle:-8deg;--scene-title-size:28cqw;--scene-title-leading:.93;--scene-title-tracking:-.09em;--scene-art-opacity:.18;--scene-art-position:28% 75%;--scene-head-font:"Ex Fraunces",Georgia,serif}
+.ex-scene[data-expression="seduce"] .ex-name{font-family:"Ex Fraunces",Georgia,serif;font-weight:430;font-style:italic;color:#ffbcb1;text-shadow:.012em .015em #140e1880}
+.ex-scene[data-expression="seduce"] .ex-origin{font-family:"Ex Fraunces",Georgia,serif;font-style:italic;letter-spacing:.04em;padding-left:1.7em}
+.ex-scene[data-expression="seduce"] .ex-world-gesture::before{content:"";position:absolute;left:-11%;top:12%;width:71%;height:60%;border:1px solid #ff9f9b3d;border-radius:50%;transform:rotate(-18deg)}
+.ex-scene[data-expression="seduce"] .ex-world-gesture::after{content:"";position:absolute;left:-20%;top:16%;width:70%;height:64%;background:radial-gradient(ellipse,#bc49652a,transparent 65%);transform:rotate(-18deg)}
+
+/* Main Character — the opening-night broadside breaks its own baseline. */
+.ex-scene[data-expression="main-character"]{--scene-angle:-10deg;--scene-title-size:17.6cqw;--scene-title-leading:.82;--scene-title-tracking:-.085em;--scene-name-transform:uppercase;--scene-art-opacity:.27;--scene-art-position:40% 78%;--scene-identity-y:-5px}
+.ex-scene[data-expression="main-character"] .ex-name{display:table;padding:.08em .11em .16em .08em;background:#ffcf78;color:#30243d;font-family:"Arial Black","DejaVu Sans",sans-serif;font-weight:950;box-shadow:.035em .055em 0 #9f667560}
+.ex-scene[data-expression="main-character"] .ex-name span{display:block}
+.ex-scene[data-expression="main-character"] .ex-name span:first-child{font-size:1.46em;font-style:italic;letter-spacing:-.1em}
+.ex-scene[data-expression="main-character"] .ex-name span:last-child{margin-left:.08em}
+.ex-scene[data-expression="main-character"] .ex-origin{display:table;margin-left:8%;padding:.44em .95em;background:#1f1b2d;color:#ffcf78;letter-spacing:.05em;font-style:italic}
+.ex-scene[data-expression="main-character"] .ex-slogan{font-family:"Ex Fraunces",Georgia,serif;font-size:clamp(20px,2.4vw,36px);font-style:italic;color:#ffe6ae}
+.ex-scene[data-expression="main-character"] .ex-world-gesture::before{content:"";position:absolute;inset:0;background:conic-gradient(from -36deg at 25% 112%,transparent 0deg,#ffcf7812 8deg,transparent 16deg,#ffcf780c 25deg,transparent 34deg,#ffcf7810 42deg,transparent 55deg)}
+.ex-scene[data-expression="main-character"] .ex-scene-emoji{transform:rotate(14deg);filter:drop-shadow(0 8px 10px #150c2255)}
+
+/* Provoke — one pointed interruption. */
+.ex-scene[data-expression="provoke"]{--scene-angle:7deg;--scene-title-size:23cqw;--scene-title-leading:.9;--scene-title-tracking:-.075em;--scene-name-transform:uppercase;--scene-art-opacity:.15}
+.ex-scene[data-expression="provoke"] .ex-name{font-style:italic;border-bottom:.065em solid var(--ex-accent);padding-bottom:.05em}
+.ex-scene[data-expression="provoke"] .ex-origin{color:var(--ex-accent);font-weight:700;border-bottom:2px solid currentColor;display:table;padding-bottom:.3em;margin-left:13%}
+.ex-scene[data-expression="provoke"] .ex-world-gesture::before{content:"";position:absolute;left:8%;top:8%;width:41%;aspect-ratio:1;border:12px solid #97372c19;border-radius:50%;transform:rotate(9deg)}
+.ex-scene[data-expression="provoke"] .ex-scene-emoji{transform:rotate(-27deg)}
+
+/* Get Close — letters and lines lean toward one another. */
+.ex-scene[data-expression="get-close"]{--scene-angle:-7deg;--scene-title-size:26cqw;--scene-title-leading:.88;--scene-title-tracking:-.08em;--scene-art-opacity:.19;--scene-art-position:29% 68%}
+.ex-scene[data-expression="get-close"] .ex-name{font-family:"Trebuchet MS","DejaVu Sans",sans-serif;font-weight:700}
+.ex-scene[data-expression="get-close"] .ex-name span{display:block}
+.ex-scene[data-expression="get-close"] .ex-name span:first-child{font-size:.72em;color:var(--ex-accent);margin-left:.08em}
+.ex-scene[data-expression="get-close"] .ex-name span:last-child{margin-left:.35em;letter-spacing:-.095em}
+.ex-scene[data-expression="get-close"] .ex-origin{padding-left:12%;font-style:italic}
+.ex-scene[data-expression="get-close"] .ex-world-gesture::before,.ex-scene[data-expression="get-close"] .ex-world-gesture::after{content:"";position:absolute;left:-11%;top:11%;width:50%;height:65%;border:2px solid #ffc79827;border-radius:50%;transform:rotate(-14deg)}
+.ex-scene[data-expression="get-close"] .ex-world-gesture::after{left:19%;top:16%;border-color:#ffc79818}
+
+/* Spill — a line of ink with the key left in view. */
+.ex-scene[data-expression="spill"]{--scene-angle:-12deg;--scene-title-size:34cqw;--scene-title-leading:.91;--scene-title-tracking:-.08em;--scene-art-opacity:.15;--scene-head-font:"Ex Fraunces",Georgia,serif}
+.ex-scene[data-expression="spill"] .ex-name{font-family:"Ex Fraunces",Georgia,serif;font-style:italic;font-weight:470;color:#fff0d4}
+.ex-scene[data-expression="spill"] .ex-origin{display:table;color:#20324a;background:#ffdc9e;padding:.35em 1em;margin-left:13%;transform:rotate(2deg)}
+.ex-scene[data-expression="spill"] .ex-world-gesture::before{content:"";position:absolute;left:-12%;top:49%;width:67%;height:20%;border-top:2px solid #ffcc8540;transform:rotate(-12deg)}
+.ex-scene[data-expression="spill"] .ex-scene-emoji{transform:rotate(30deg)}
+
+/* Guard Dog — a broad shoulder, not a decorative shield card. */
+.ex-scene[data-expression="guard-dog"]{--scene-angle:-8deg;--scene-title-size:27cqw;--scene-title-leading:.77;--scene-title-tracking:-.085em;--scene-name-transform:uppercase;--scene-art-opacity:.25;--scene-art-position:14% 54%}
+.ex-scene[data-expression="guard-dog"] .ex-name{font-family:"Arial Black","DejaVu Sans",sans-serif;font-weight:950}
+.ex-scene[data-expression="guard-dog"] .ex-name span{display:block}
+.ex-scene[data-expression="guard-dog"] .ex-name span:last-child{font-size:1.13em;color:#d4e895}
+.ex-scene[data-expression="guard-dog"] .ex-origin{border-bottom:5px solid var(--ex-accent);display:table;padding-bottom:.55em}
+.ex-scene[data-expression="guard-dog"] .ex-world-gesture::before{content:"";position:absolute;left:-5%;top:-8%;width:50%;height:88%;border:18px solid #cadc8511;border-radius:0 0 55% 55%;transform:rotate(-8deg)}
+
+/* 4D Chess — unequal baselines, one move extending beyond the board. */
+.ex-scene[data-expression="4d-chess"]{--scene-angle:-9deg;--scene-title-size:26cqw;--scene-title-leading:.81;--scene-title-tracking:-.08em;--scene-art-opacity:.32;--scene-art-position:18% 61%;--scene-head-font:ui-monospace,monospace}
+.ex-scene[data-expression="4d-chess"] .ex-name{font-family:ui-monospace,"DejaVu Sans Mono",monospace;font-weight:700}
+.ex-scene[data-expression="4d-chess"] .ex-name span{display:block}
+.ex-scene[data-expression="4d-chess"] .ex-name span:first-child{font-size:1.08em;letter-spacing:-.12em;color:#b9baff}
+.ex-scene[data-expression="4d-chess"] .ex-name span:last-child{font-size:.87em;margin-left:.32em}
+.ex-scene[data-expression="4d-chess"] .ex-origin{font-family:ui-monospace,monospace;padding:.35em .6em;border-left:3px solid var(--ex-accent)}
+.ex-scene[data-expression="4d-chess"] .ex-world-gesture::before{content:"";position:absolute;left:3%;top:37%;width:44%;height:22%;border-left:2px solid #b9baff32;border-bottom:2px solid #b9baff32;transform:skewY(-22deg)}
+
+/* Gaslight — a displaced print, with the legible real line kept intact. */
+.ex-scene[data-expression="gaslight"]{--scene-angle:-8deg;--scene-title-size:23cqw;--scene-title-leading:.94;--scene-title-tracking:-.085em;--scene-art-opacity:.16;--scene-head-font:"Ex Fraunces",Georgia,serif}
+.ex-scene[data-expression="gaslight"] .ex-name{font-family:"Ex Fraunces",Georgia,serif;font-weight:560;text-shadow:.035em .035em #8c9cae80}
+.ex-scene[data-expression="gaslight"] .ex-origin{border-top:1px solid #4c4e8870;display:table;padding-top:.6em;margin-left:7%}
+.ex-scene[data-expression="gaslight"] .ex-world-gesture::before{content:"";position:absolute;left:29%;top:-25%;width:1px;height:140%;background:#4c4e8835;box-shadow:17px 0 #ffffff50;transform:rotate(17deg)}
+.ex-scene[data-expression="gaslight"] .ex-scene-emoji{transform:rotate(10deg)}
+
+/* Submit — a loose ribbon and the relief of a lighter hand. */
+.ex-scene[data-expression="submit"]{--scene-angle:-6deg;--scene-title-size:27cqw;--scene-title-leading:.96;--scene-title-tracking:-.08em;--scene-art-opacity:.18;--scene-art-position:20% 78%}
+.ex-scene[data-expression="submit"] .ex-name{font-family:"Trebuchet MS","DejaVu Sans",sans-serif;font-weight:400;letter-spacing:-.09em}
+.ex-scene[data-expression="submit"] .ex-origin{font-family:"Ex Fraunces",Georgia,serif;font-style:italic;font-weight:400;padding-left:1.2em}
+.ex-scene[data-expression="submit"] .ex-world-gesture::before{content:"";position:absolute;left:-7%;top:23%;width:62%;height:45%;border-bottom:8px solid #a3dfdf18;border-radius:0 0 50% 50%;transform:rotate(-9deg)}
+
+/* Sabotage — a visibly interrupted underline. */
+.ex-scene[data-expression="sabotage"]{--scene-angle:-10deg;--scene-title-size:21cqw;--scene-title-leading:.93;--scene-title-tracking:-.065em;--scene-name-transform:uppercase;--scene-art-opacity:.24}
+.ex-scene[data-expression="sabotage"] .ex-name{color:#ffb88c;font-weight:950;text-shadow:.025em .035em #121719;padding-bottom:.16em;background:linear-gradient(90deg,#ffae79 0 37%,transparent 37% 46%,#ffae79 46% 100%) left bottom/100% .045em no-repeat}
+.ex-scene[data-expression="sabotage"] .ex-origin{margin-left:9%;font-family:ui-monospace,monospace;font-size:.92em;transform:rotate(2deg)}
+.ex-scene[data-expression="sabotage"] .ex-world-gesture::before{content:"";position:absolute;left:32%;top:4%;width:6%;height:69%;background:#ffae7913;transform:rotate(19deg)}
+
+/* Finesse — one confident flourish, no box. */
+.ex-scene[data-expression="finesse"]{--scene-angle:-12deg;--scene-title-size:28cqw;--scene-title-leading:.96;--scene-title-tracking:-.095em;--scene-art-opacity:.24;--scene-art-position:6% 81%;--scene-head-font:"Ex Fraunces",Georgia,serif}
+.ex-scene[data-expression="finesse"] .ex-name{font-family:"Ex Fraunces",Georgia,serif;font-weight:530;font-style:italic;color:#77471f}
+.ex-scene[data-expression="finesse"] .ex-origin{display:table;border-block:1px solid #85522365;padding:.3em .7em;margin-left:13%;font-family:"Ex Fraunces",Georgia,serif;font-style:italic}
+.ex-scene[data-expression="finesse"] .ex-world-gesture::before{content:"";position:absolute;left:-8%;top:32%;width:60%;height:26%;border-bottom:1px solid #85522342;border-radius:50%;transform:rotate(-12deg)}
+
+/* Lurk — the eye stays at the edge. */
+.ex-scene[data-expression="lurk"]{--scene-angle:-7deg;--scene-title-size:31cqw;--scene-title-leading:.9;--scene-title-tracking:.015em;--scene-name-transform:uppercase;--scene-art-opacity:.14;--scene-art-position:1% 50%}
+.ex-scene[data-expression="lurk"] .ex-name{font-family:ui-monospace,"DejaVu Sans Mono",monospace;font-weight:500;color:#b9ded3}
+.ex-scene[data-expression="lurk"] .ex-origin{font-family:ui-monospace,monospace;letter-spacing:.055em;padding-left:.4em}
+.ex-scene[data-expression="lurk"] .ex-world-gesture::before{content:"";position:absolute;left:-26%;top:1%;width:83%;height:76%;border:1px solid #a1d4c624;border-radius:50%;transform:rotate(-14deg);box-shadow:inset -25px 0 60px #06171c42}
+.ex-scene[data-expression="lurk"] .ex-scene-emoji{transform:rotate(7deg)}
+
+/* Ghost — sparse mist with fully opaque words. */
+.ex-scene[data-expression="ghost"]{--scene-angle:-8deg;--scene-title-size:30cqw;--scene-title-leading:.95;--scene-title-tracking:-.055em;--scene-art-opacity:.11;--scene-art-position:18% 68%;--scene-head-font:"Ex Fraunces",Georgia,serif}
+.ex-scene[data-expression="ghost"] .ex-name{font-family:"Ex Fraunces",Georgia,serif;font-weight:340;font-style:italic;color:#4c415f;text-shadow:.075em .045em .045em #8e899d24}
+.ex-scene[data-expression="ghost"] .ex-origin{font-family:"Ex Fraunces",Georgia,serif;font-style:italic;letter-spacing:.075em;padding-left:2em;font-weight:400}
+.ex-scene[data-expression="ghost"] .ex-world-gesture::before{content:"";position:absolute;left:-11%;top:19%;width:68%;height:50%;background:radial-gradient(ellipse,#ffffff9c,transparent 65%);transform:rotate(-11deg)}
+.ex-scene[data-expression="ghost"] .ex-scene-emoji{filter:drop-shadow(18px 10px 14px #8e899d30)}
+
+/* Ally Up — two lines share the same warm light. */
+.ex-scene[data-expression="ally-up"]{--scene-angle:-8deg;--scene-title-size:30cqw;--scene-title-leading:.81;--scene-title-tracking:-.065em;--scene-art-opacity:.24;--scene-art-position:17% 63%;--scene-head-font:"Ex Fraunces",Georgia,serif}
+.ex-scene[data-expression="ally-up"] .ex-name{font-family:"Ex Fraunces",Georgia,serif;font-weight:650}
+.ex-scene[data-expression="ally-up"] .ex-name span{display:block}
+.ex-scene[data-expression="ally-up"] .ex-name span:last-child{font-style:italic;margin-left:1.18em;color:#ffc873}
+.ex-scene[data-expression="ally-up"] .ex-origin{padding-left:10%;font-style:italic}
+.ex-scene[data-expression="ally-up"] .ex-world-gesture::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 13% 52%,#ffc8731c,transparent 28%),radial-gradient(ellipse at 46% 68%,#ffcb9316,transparent 27%)}
+
+/* Cope — a useful small repair rather than a grand declaration. */
+.ex-scene[data-expression="cope"]{--scene-angle:-6deg;--scene-title-size:34cqw;--scene-title-leading:.98;--scene-title-tracking:-.06em;--scene-art-opacity:.14;--scene-art-position:22% 77%}
+.ex-scene[data-expression="cope"] .ex-name{font-family:"Ex Fraunces",Georgia,serif;font-weight:480;color:#34523a;background:#f0f1dfb5;display:table;padding:.025em .15em .1em;border-radius:5% 0 7% 1%}
+.ex-scene[data-expression="cope"] .ex-origin{font-family:"Trebuchet MS","DejaVu Sans",sans-serif;display:table;border-bottom:1px dashed #41634180;padding-bottom:.45em;margin-left:12%}
+.ex-scene[data-expression="cope"] .ex-world-gesture::before{content:"";position:absolute;left:-7%;bottom:10%;width:69%;height:17%;border-top:1px solid #41634128;transform:rotate(-5deg)}
+
+/* Bounce — the type is already on its way out. */
+.ex-scene[data-expression="bounce"]{--scene-angle:-13deg;--scene-title-size:27cqw;--scene-title-leading:.88;--scene-title-tracking:-.065em;--scene-name-transform:uppercase;--scene-art-opacity:.26;--scene-art-position:24% 58%}
+.ex-scene[data-expression="bounce"] .ex-name{font-style:italic;font-weight:950;color:#ffe877;text-shadow:-.03em .02em #0b1b33}
+.ex-scene[data-expression="bounce"] .ex-origin{display:table;background:#ffe877;color:#263445;padding:.3em .85em;margin-left:7%;transform:rotate(2deg);font-weight:700}
+.ex-scene[data-expression="bounce"] .ex-world-gesture::before{content:"";position:absolute;left:-18%;top:8%;width:77%;height:75%;background:linear-gradient(109deg,transparent 47%,#ffe87718 47% 48%,transparent 48% 55%,#ffe8770d 55% 57%,transparent 57%);transform:skewY(-13deg)}
+
+/* FAFO — bold experiment sheet, one deliberate diagonal. */
+.ex-scene[data-expression="fafo"]{--scene-angle:8deg;--scene-title-size:32cqw;--scene-title-leading:.9;--scene-title-tracking:-.075em;--scene-name-transform:uppercase;--scene-art-opacity:.17}
+.ex-scene[data-expression="fafo"] .ex-name{font-family:ui-monospace,"DejaVu Sans Mono",monospace;font-weight:850;display:table;border-block:.055em solid #292827;padding:.07em .05em .1em}
+.ex-scene[data-expression="fafo"] .ex-origin{margin-left:8%;font-family:ui-monospace,monospace;font-weight:600}
+.ex-scene[data-expression="fafo"] .ex-world-gesture::before{content:"";position:absolute;left:-15%;top:53%;width:74%;height:25px;background:#2928270c;transform:rotate(8deg)}
+.ex-scene[data-expression="fafo"] .ex-scene-emoji{transform:rotate(-17deg)}
+
+/* Pay Up — a ledger closes with a human gesture. */
+.ex-scene[data-expression="pay-up"]{--scene-angle:-9deg;--scene-title-size:31cqw;--scene-title-leading:.81;--scene-title-tracking:-.085em;--scene-art-opacity:.14;--scene-art-position:20% 60%}
+.ex-scene[data-expression="pay-up"] .ex-name{font-family:ui-monospace,"DejaVu Sans Mono",monospace;font-weight:700}
+.ex-scene[data-expression="pay-up"] .ex-name span{display:block}
+.ex-scene[data-expression="pay-up"] .ex-name span:last-child{font-family:"Ex Fraunces",Georgia,serif;font-style:italic;font-weight:500;margin-left:1.1em;color:#466444}
+.ex-scene[data-expression="pay-up"] .ex-origin{font-family:ui-monospace,monospace;border-block:1px solid #46644488;padding:.45em .6em;display:table;margin-left:5%}
+.ex-scene[data-expression="pay-up"] .ex-world-gesture::before{content:"";position:absolute;left:-5%;top:20%;width:64%;height:49%;border-bottom:2px dashed #46644429;transform:rotate(-9deg)}
+
+/* Scorched Earth — a final headline above one ember. */
+.ex-scene[data-expression="scorched-earth"]{--scene-angle:-10deg;--scene-title-size:20cqw;--scene-title-leading:.8;--scene-title-tracking:-.055em;--scene-name-transform:uppercase;--scene-art-opacity:.32;--scene-art-position:20% 70%}
+.ex-scene[data-expression="scorched-earth"] .ex-name{font-weight:950;color:#ffb687}
+.ex-scene[data-expression="scorched-earth"] .ex-name span{display:block}
+.ex-scene[data-expression="scorched-earth"] .ex-name span:last-child{font-size:1.28em;letter-spacing:-.07em;margin-left:.2em;color:#ffe4c9}
+.ex-scene[data-expression="scorched-earth"] .ex-origin{background:#ffb687;color:#352827;font-weight:700;padding:.35em 1.5em;display:table;margin-left:12%;letter-spacing:.12em;text-transform:uppercase}
+.ex-scene[data-expression="scorched-earth"] .ex-world-gesture::before{content:"";position:absolute;left:-10%;top:58%;width:65%;height:1px;background:#ffac7d77;box-shadow:0 1px 18px #ff681c35;transform:rotate(-10deg)}
+
+/* Roll the Dice — the words have landed on different faces. */
+.ex-scene[data-expression="roll-the-dice"]{--scene-angle:8deg;--scene-title-size:26cqw;--scene-title-leading:.81;--scene-title-tracking:-.085em;--scene-art-opacity:.18;--scene-art-position:22% 63%;--scene-name-transform:none}
+.ex-scene[data-expression="roll-the-dice"] .ex-name{display:table;background:#e4baff;color:#2b2a49;padding:.08em .23em .18em .1em;font-family:"Arial Black","DejaVu Sans",sans-serif;font-weight:950}
+.ex-scene[data-expression="roll-the-dice"] .ex-name span:first-child{display:block;font-style:italic}
+.ex-scene[data-expression="roll-the-dice"] .ex-name span:nth-child(2){display:inline-block;font-family:"Ex Fraunces",Georgia,serif;font-style:italic;font-size:.44em;vertical-align:.28em;letter-spacing:-.03em;margin-right:.18em}
+.ex-scene[data-expression="roll-the-dice"] .ex-name span:last-child{display:inline-block;transform:rotate(-5deg);font-size:1.03em}
+.ex-scene[data-expression="roll-the-dice"] .ex-origin{margin-left:12%;padding:.45em .9em;display:table;background:#1c1c35;color:#f0d4ff;transform:rotate(-3deg)}
+.ex-scene[data-expression="roll-the-dice"] .ex-world-gesture::before{content:"";position:absolute;left:34%;top:16%;width:16%;aspect-ratio:1;background:#e4baff13;transform:rotate(25deg);box-shadow:-260px 180px 0 -20px #e4baff0d}
+.ex-scene[data-expression="roll-the-dice"] .ex-scene-emoji{transform:rotate(-22deg)}
+
+/* No Safeword — weight and commitment, without a coercive visual script. */
+.ex-scene[data-expression="no-safeword"]{--scene-angle:-8deg;--scene-title-size:17.6cqw;--scene-title-leading:.81;--scene-title-tracking:-.04em;--scene-name-transform:uppercase;--scene-art-opacity:.23;--scene-art-position:17% 61%}
+.ex-scene[data-expression="no-safeword"] .ex-name{font-weight:950;border-block:.045em solid #e4d883;padding:.06em .03em .14em;display:table}
+.ex-scene[data-expression="no-safeword"] .ex-name span{display:block}
+.ex-scene[data-expression="no-safeword"] .ex-name span:first-child{font-size:1.63em;color:#e4d883;letter-spacing:-.08em}
+.ex-scene[data-expression="no-safeword"] .ex-origin{font-family:ui-monospace,monospace;margin-left:6%;padding-left:.6em;border-left:3px solid #e4d883}
+.ex-scene[data-expression="no-safeword"] .ex-world-gesture::before{content:"";position:absolute;left:-17%;top:19%;width:64%;height:49%;border:13px double #e4d88316;border-radius:50%;transform:rotate(-17deg)}
+
+/* On narrow canvases decorative treatments keep their character without consuming the reading measure. */
+@media(max-width:680px){
+ .ex-scene[data-expression="main-character"] .ex-name{box-shadow:3px 5px 0 #9f667540}
+ .ex-scene[data-expression="main-character"] .ex-slogan{font-size:clamp(19px,5vw,25px)}
+ .ex-scene[data-expression="rabbit-hole"] .ex-world-gesture::before{width:120%;height:66%;left:-35%;top:-8%}
+ .ex-scene[data-expression="get-close"] .ex-name span:last-child{margin-left:.2em}
+ .ex-scene[data-expression="ally-up"] .ex-name span:last-child{margin-left:1em}
+ .ex-scene[data-expression="roll-the-dice"] .ex-name{padding-right:.18em}
+ .ex-scene[data-expression="no-safeword"] .ex-origin{font-size:.85em}
+}
+
+/* Two-line identities share a height budget with the ticker on desktop.
+   Width still controls smaller canvases; the ceiling follows viewport height. */
+@media(min-width:681px){
+ .ex-scene[data-expression="guard-dog"]{--scene-title-size:min(27cqw,18svh)}
+ .ex-scene[data-expression="ally-up"]{--scene-title-size:min(30cqw,18svh)}
+ .ex-scene[data-expression="pay-up"]{--scene-title-size:min(31cqw,17.5svh)}
+ .ex-scene[data-expression="roll-the-dice"]{--scene-title-size:min(26cqw,17svh)}
+ .ex-scene[data-expression="no-safeword"]{--scene-title-size:min(17.6cqw,12.7svh)}
+}
+
+/* Preserve the individual compositions while giving words their own room. */
+@media(min-width:1800px) {
+ .ex-scene {--scene-inset:7vw}
+ .ex-layout {column-gap:2.2vw}
+ .ex-meaning {padding-right:2vw}
+ .ex-scene .ex-description {min-height:3em}
+}
+@media(max-width:1100px) and (min-width:701px) {
+ .ex-scene {--scene-inset:3.5vw}
+ .ex-identity {grid-column:1/8}
+ .ex-meaning {grid-column:8/-1;padding-left:2.5vw}
+ .ex-footnotes {gap:7vw;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+ .ex-scene .ex-headline {font-size:28px}
+ .ex-scene .ex-definition {font-size:17px}
+ .ex-scene .ex-description {font-size:16px}
+ .ex-scene .ex-voice blockquote {font-size:19px}
+ .ex-scene[data-expression="thriller"] .ex-name {font-size:calc(var(--scene-title-size) * .9)}
+}
+@media(min-width:701px) and (max-height:860px) {
+ .ex-layout {row-gap:12px;padding-top:20px;padding-bottom:18px;min-height:calc(100svh - var(--scene-top) - 72px)}
+ .ex-meaning {gap:15px}
+ .ex-identity {padding-block:18px 0}
+ .ex-scene .ex-name {font-size:calc(var(--scene-title-size) * .9)}
+ .ex-scene .ex-origin {font-size:17px;margin-top:12px}
+ .ex-scene .ex-headline {font-size:clamp(23px,2.2vw,34px);margin-bottom:.5em}
+ .ex-scene .ex-definition {font-size:17px;line-height:1.4}
+ .ex-scene .ex-description {font-size:16px;line-height:1.4;margin-top:.5em;min-height:2.8em}
+ .ex-scene .ex-voice blockquote {font-size:19px}
+ .ex-scene .ex-slogan {margin-top:18px;font-size:clamp(18px,3.2cqw,30px)}
+ .ex-scene .ex-small-label {margin-bottom:.4rem}
+ .ex-scene .ex-ticker-group {min-height:72px}
+ .ex-scene .ex-demo-reading {font-size:14px;min-height:2.7em}
+ .ex-situation>p:last-child {font-size:20px}
+}
+@media(max-width:700px) {
+ .ex-scene {--scene-inset:26px;--scene-top:76px;display:flex;flex-direction:column;margin-top:15px;overflow:clip}
+ .ex-layout,.ex-meaning {display:contents}
+ .ex-eyebrow {order:1;margin:24px var(--scene-inset) 0;font-size:.72rem}
+ .ex-identity {order:2;width:calc(100% - 68px);align-self:center;margin:28px auto 16px;padding:18px 0 0;transform:translateY(0) rotate(var(--scene-angle));flex:none}
+ .ex-scene .ex-name {font-size:var(--scene-title-size)}
+ .ex-scene .ex-origin {font-size:16px;margin-top:14px;max-width:100%;padding:.35em .55em}
+ .ex-scene .ex-slogan {font-size:21px;min-height:2.4em;margin-top:20px;max-width:95%}
+ .ex-scene-emoji {font-size:clamp(36px,10cqw,52px)}
+ .ex-lead {order:3;margin:12px var(--scene-inset) 18px}
+ .ex-scene .ex-headline {font-size:27px;margin-bottom:.45em;max-width:28ch}
+ .ex-scene .ex-definition {font-size:17px;line-height:1.4;max-width:40ch}
+ .ex-scene .ex-description {font-size:16px;line-height:1.4;margin-top:.5em;min-height:2.8em;max-width:40ch}
+ .ex-scene .ex-ticker {order:4;min-height:68px}
+ .ex-scene .ex-ticker-group {min-height:68px;gap:22px}
+ .ex-scene .ex-ticker-tools {padding-inline:9px;gap:3px}
+ .ex-scene .ex-ticker-tools>span {white-space:normal;max-width:57px;font-size:.62rem}
+ .ex-scene .ex-chip-art {font-size:25px}
+ .ex-voice {order:5;margin:25px var(--scene-inset) 20px;min-width:0}
+ .ex-scene .ex-voice blockquote {font-size:22px;min-height:1.4em}
+ .ex-refresh {min-height:44px;font-size:.88rem}
+ .ex-footnotes {order:6;display:grid;grid-template-columns:1fr;gap:25px;margin:0 var(--scene-inset) 30px}
+ .ex-situation {max-width:none;padding:0}
+ .ex-situation>p:last-child {font-size:20px;min-height:2.8em;max-width:40ch}
+ .ex-scene .ex-demo {padding-top:20px;border-top:1px solid color-mix(in srgb,currentColor 25%,transparent)}
+ .ex-scene .ex-demo-options button {min-height:44px;font-size:14px}
+ .ex-scene .ex-demo-reading {font-size:16px;min-height:2.7em}
+ .ex-scene .ex-demo small {font-size:12px}
+ .ex-scene .ex-world-art {object-position:35% 0%;height:75%;opacity:calc(var(--scene-art-opacity) * .85)}
+}
+@media(max-width:360px) {
+ .ex-scene {--scene-inset:20px}
+ .ex-identity {width:calc(100% - 52px);margin-top:23px}
+ .ex-scene .ex-headline {font-size:24px}
+ .ex-scene .ex-slogan {font-size:19px}
+}
+/* A short phone opens on the name, meaning and display case. The editorial
+   layers continue immediately below it, with every word still available. */
+@media(max-width:700px) and (max-height:700px) {
+ .ex-eyebrow {margin-top:16px}
+ .ex-identity,.ex-lead {display:contents}
+ .ex-name-lockup {order:2;container-type:inline-size;width:calc(100% - 60px);max-width:none;align-self:center;margin:25px 0 10px;transform:rotate(var(--scene-angle));transform-origin:center}
+ .ex-scene .ex-name {font-size:calc(var(--scene-title-size) * .92)}
+ .ex-scene .ex-origin {order:3;max-width:calc(100% - 60px);align-self:flex-start;margin:9px 30px 10px;padding:.3em .5em;font-size:14px;transform:rotate(var(--scene-angle))}
+ .ex-scene .ex-definition {order:4;margin:12px var(--scene-inset) 16px;font-size:16px;line-height:1.35}
+ .ex-scene .ex-ticker {order:5}
+ .ex-scene .ex-slogan {order:6;margin:26px var(--scene-inset) 15px;font-size:22px;max-width:calc(100% - 52px);transform:rotate(-3deg)}
+ .ex-scene .ex-headline {order:7;margin:8px var(--scene-inset) 0}
+ .ex-scene .ex-description {order:8;margin:12px var(--scene-inset) 5px;max-width:calc(100% - 40px)}
+ .ex-voice {order:9}
+ .ex-footnotes {order:10}
+}
+@media(max-height:600px) and (min-width:701px) {
+ .ex-layout {min-height:560px}
+}
+@media(prefers-reduced-motion:reduce) {
+ .ex-scene [data-ex-text] {transition:none}
+ .ex-scene .ex-world-gesture,.ex-scene .ex-world-gesture::before,.ex-scene .ex-world-gesture::after {animation:none!important;transition:none!important}
+ .ex-scene .ex-ride {opacity:.6}
+}
+
+
+
+/* WEB-071: keep the 070 artwork, but give the composition a real flow. */
+.oz32-page.ex-viewport-page{position:relative;--ex-header-safe:84px;--ex-rail-height:clamp(56px,8dvh,78px);--ex-next-peek:60px}
+.ex-viewport-page > header.oz-mast{position:absolute!important;inset:0 0 auto!important;background:transparent!important;box-shadow:none!important;border:0!important;z-index:20}
+.ex-viewport-page > header.oz-mast .ex-breadcrumb{position:absolute;left:0;top:100%;margin-top:5px;display:block;width:max-content;max-width:100%;padding:3px 0;color:var(--ex-breadcrumb-ink,var(--ex-ink));font:700 clamp(10px,.8vw,12px)/1.3 system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;text-shadow:0 1px 4px var(--ex-paper)}
+.ex-viewport-page > header.oz-mast .ex-breadcrumb:hover,.ex-viewport-page > header.oz-mast .ex-breadcrumb:focus-visible{text-decoration:underline;text-underline-offset:4px}
+.ex-viewport-page > main{margin-top:0!important;padding-top:0!important}
+.ex-viewport-page .ex-scene{margin:0!important;height:auto;min-height:calc(100dvh - var(--ex-next-peek));display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(min-content,1fr) auto;overflow:clip}
+.ex-viewport-page .ex-layout{display:grid;min-height:0;height:auto;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:minmax(0,1fr) auto;row-gap:clamp(8px,1.4dvh,16px);padding:var(--ex-header-safe) var(--scene-inset) clamp(12px,1.9dvh,22px);align-items:center}
+.ex-viewport-page .ex-identity-slot{position:relative;grid-column:1/8;grid-row:1;align-self:stretch;min-width:0;min-height:200px;display:grid;align-items:center}
+.ex-viewport-page .ex-scene[data-ex-ready=true] .ex-identity{position:absolute;left:0;top:0;width:100%;margin:0;padding:0;display:block;transform-origin:0 0;transform:translate(var(--ex-fit-x,0px),var(--ex-fit-y,0px)) rotate(var(--scene-angle)) scale(var(--ex-fit-scale,1))}
+.ex-viewport-page .ex-name-lockup{transform:none;margin:0;width:fit-content;max-width:100%;container-type:normal}
+.ex-viewport-page .ex-scene[data-expression] .ex-name{font-size:min(var(--scene-title-size),26dvh)}
+.ex-viewport-page .ex-scene[data-expression] .ex-origin{font-size:clamp(19px,3.4cqw,33px);font-weight:720;line-height:1.22;transform:none;max-width:93%;margin:clamp(12px,2dvh,21px) 0 0 5%;padding-block:.35em;overflow-wrap:break-word}
+.ex-viewport-page .ex-scene[data-expression] .ex-slogan{font-size:clamp(17px,2.55cqw,24px);font-weight:500;line-height:1.28;transform:none;min-height:0;margin:clamp(10px,1.6dvh,18px) 0 0 8%;max-width:90%;overflow-wrap:break-word}
+.ex-viewport-page .ex-meaning{display:flex;grid-column:9/-1;grid-row:1;align-self:center;gap:clamp(12px,2dvh,25px);margin:0;padding:0;min-width:0}
+.ex-viewport-page .ex-lead,.ex-viewport-page .ex-voice{display:block;margin:0;min-width:0}
+.ex-viewport-page .ex-headline{font-size:clamp(23px,min(2.15vw,4.3dvh),38px);margin:0 0 .4em}
+.ex-viewport-page .ex-definition,.ex-viewport-page .ex-description{font-size:clamp(15px,min(1.28vw,2.6dvh),21px);line-height:1.38}
+.ex-viewport-page .ex-description{min-height:0;margin-top:.45em}
+.ex-viewport-page .ex-small-label{font-size:clamp(10px,1.45dvh,12px);margin-bottom:.35rem}
+.ex-viewport-page .ex-voice blockquote{font-size:clamp(17px,min(1.55vw,3dvh),25px);line-height:1.25;min-height:0}
+.ex-viewport-page .ex-refresh{margin-top:.35rem;min-height:32px;font-size:clamp(12px,1.7dvh,14px)}
+.ex-viewport-page .ex-footnotes{grid-column:1/-1;grid-row:2;display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(24px,7vw,145px);align-items:center;margin:0}
+.ex-viewport-page .ex-situation{padding:0;max-width:38rem}
+.ex-viewport-page .ex-situation>p:last-child{font-size:clamp(16px,min(1.5vw,2.9dvh),23px);line-height:1.3;min-height:0}
+.ex-viewport-page .ex-scene .ex-demo{background:none!important;box-shadow:none!important;border:0!important;border-radius:0!important;margin:0;padding:0!important;min-height:0!important}
+.ex-viewport-page .ex-demo-label{font-size:clamp(10px,1.45dvh,12px)}
+.ex-viewport-page .ex-demo-options{margin:5px 0;gap:6px}
+.ex-viewport-page .ex-demo-options button{font-size:clamp(12px,1.7dvh,14px);padding:5px 10px;min-height:34px}
+.ex-viewport-page .ex-demo-reading{font-size:clamp(13px,1.9dvh,15px);line-height:1.35;min-height:0}
+.ex-viewport-page .ex-demo small{font-size:clamp(11px,1.5dvh,12px)}
+/* Preserve the art on the left; veil only the copy area with its own paper color. */
+.ex-viewport-page .ex-world::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 42%,color-mix(in srgb,var(--ex-paper) 25%,transparent) 56%,color-mix(in srgb,var(--ex-paper) 86%,transparent) 67%,color-mix(in srgb,var(--ex-paper) 94%,transparent) 100%);pointer-events:none}
+.ex-viewport-page .ex-scene[data-expression="dissect"] .ex-world .ex-atmosphere{opacity:.25}
+.ex-viewport-page .ex-ticker{grid-row:2;grid-column:1;height:var(--ex-rail-height);min-height:0;align-self:end;overflow:hidden}
+.ex-viewport-page .ex-ticker-window{height:100%;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-inline:contain;mask-image:linear-gradient(to right,transparent,#000 18px,#000 calc(100% - 20px),transparent)}
+.ex-viewport-page .ex-ticker-window::-webkit-scrollbar{display:none}
+.ex-viewport-page .ex-ticker-window:focus-within{mask-image:none}
+.ex-viewport-page .ex-ticker-track,.ex-viewport-page .ex-ticker-group{height:100%;min-height:0}
+.ex-viewport-page .ex-chip{min-height:0;padding-block:3px}
+.ex-viewport-page .ex-chip-art{font-size:clamp(20px,min(2.25vw,4.1dvh),38px)}
+.ex-viewport-page .ex-motion-toggle{min-height:40px;min-width:40px}
+.ex-viewport-page > header.oz-mast :is(.brand,.brand span span,.kiosk-nav>a,.kiosk-nav>details>summary,.nav-mobile>summary,.oz-edition-picker>summary){color:var(--ex-breadcrumb-ink,var(--ex-ink));text-shadow:0 1px 4px var(--ex-header-shadow,var(--ex-paper))}
+.ex-viewport-page > header.oz-mast :is(.kiosk-nav>a,.kiosk-nav>details>summary,.nav-mobile>summary):hover{text-decoration:underline}
+/* Natural continuation, not a second unrelated website. Keep every existing action. */
+.ex-viewport-page .ex-encounter{width:100%;margin:0 auto;gap:clamp(24px,5vw,80px);padding:22px var(--ex-cont-inset,5.5vw) 28px;background:linear-gradient(180deg,var(--ex-cont-paper,var(--ex-paper)),color-mix(in srgb,var(--ex-cont-paper,var(--ex-paper)) 55%,#17242c));border:0;color:var(--ex-cont-ink,var(--ex-ink))}
+.ex-viewport-page .ex-encounter>div{padding:0}
+.ex-viewport-page .ex-encounter h2{font-size:12px;color:inherit;margin:0 0 12px}
+.ex-viewport-page .ex-encounter p{color:inherit;font-size:clamp(17px,1.55vw,24px)}
+.ex-viewport-page .ex-encounter{background:var(--ex-cont-paper,var(--ex-paper));border-bottom:1px solid color-mix(in srgb,var(--ex-cont-ink,var(--ex-ink)) 25%,transparent)}
+.ex-viewport-page :is(.oz32-stream,.oz32-bridges,.complete-vocabulary){--oz40-accent:color-mix(in srgb,var(--ex-accent) 48%,#edf3e5);--oz32-line:color-mix(in srgb,var(--ex-accent) 35%,transparent)}
+.ex-viewport-page[data-oz40-layout=collection] .oz32-helix>.oz32-spark,.ex-viewport-page .oz32-bridge,.ex-viewport-page .oz40-concept{border-color:color-mix(in srgb,var(--ex-accent) 28%,#2a414b)!important;background:linear-gradient(155deg,color-mix(in srgb,var(--ex-paper) 32%,#18252d),#0c161f 80%)!important}
+.ex-viewport-page .oz32-stream-head h2{color:color-mix(in srgb,var(--ex-accent) 40%,#f4f2e9)}
+.ex-viewport-page .complete-expression .ex-related-origin{display:block;font:500 13px/1.4 system-ui;color:color-mix(in srgb,var(--ex-accent) 45%,#f1eee6);margin-top:4px}
+@media(min-width:701px) and (max-width:1200px){.ex-viewport-page .ex-meaning{grid-column:8/-1}.ex-viewport-page .ex-layout{column-gap:15px}}
+@media(max-width:700px){
+ .oz32-page.ex-viewport-page{--ex-header-safe:76px;--ex-rail-height:61px;--ex-next-peek:45px}
+ .ex-viewport-page .ex-scene{--scene-inset:clamp(19px,5vw,28px);height:auto;min-height:0;display:flex;flex-direction:column}
+ .ex-viewport-page .ex-layout{order:0;display:flex;flex-direction:column;align-items:stretch;gap:17px;padding:var(--ex-header-safe) var(--scene-inset) 18px}
+ .ex-viewport-page .ex-identity-slot{display:block;flex:none;width:100%;min-height:0;height:var(--ex-identity-height,clamp(180px,55vw,310px));margin:0;align-self:auto}
+ .ex-viewport-page .ex-scene[data-expression] .ex-name{font-size:min(var(--scene-title-size),34vw)}
+ .ex-viewport-page .ex-scene[data-expression] .ex-origin{font-size:clamp(18px,4.8vw,24px);margin-top:11px}
+ .ex-viewport-page .ex-scene[data-expression] .ex-slogan{font-size:clamp(16px,4vw,20px);margin-top:10px}
+ .ex-viewport-page .ex-meaning{align-self:auto;gap:13px}
+ .ex-viewport-page .ex-headline{font-size:clamp(23px,5.6vw,29px)}
+ .ex-viewport-page .ex-definition,.ex-viewport-page .ex-description{font-size:16px;line-height:1.4}
+ .ex-viewport-page .ex-voice blockquote{font-size:20px}
+ .ex-viewport-page .ex-refresh{min-height:36px}
+ .ex-viewport-page .ex-footnotes{grid-template-columns:1fr;gap:15px;align-items:start}
+ .ex-viewport-page .ex-situation>p:last-child{font-size:18px}
+ .ex-viewport-page .ex-scene .ex-demo{padding-top:12px!important;border-top:1px solid color-mix(in srgb,currentColor 24%,transparent)!important}
+ .ex-viewport-page .ex-demo-options button{min-height:42px;font-size:13px}
+ .ex-viewport-page .ex-ticker{order:1;width:100%;flex:none}
+ .ex-viewport-page .ex-chip-art{font-size:24px}
+ .ex-viewport-page .ex-world::after{background:linear-gradient(180deg,transparent 13%,color-mix(in srgb,var(--ex-paper) 25%,transparent) 32%,color-mix(in srgb,var(--ex-paper) 90%,transparent) 53%,var(--ex-paper) 100%)}
+ .ex-viewport-page .ex-encounter{grid-template-columns:1fr;gap:19px;padding:19px var(--ex-cont-inset,5vw) 24px}
+}
+@media(min-width:701px) and (max-height:560px){.ex-viewport-page .ex-scene{min-height:0}.ex-viewport-page .ex-layout{grid-template-rows:minmax(210px,auto) auto}.ex-viewport-page .ex-identity-slot{min-height:210px}}
+/* Reclaim the entire left canvas for the dramatic identity; the human examples
+   sit immediately below the reading column, rather than a separate distant row. */
+@media(min-width:701px){
+ .ex-viewport-page .ex-layout{grid-template-rows:minmax(0,1fr) auto;column-gap:clamp(18px,2vw,36px);row-gap:clamp(12px,2dvh,20px);padding-bottom:clamp(14px,2.5dvh,26px)}
+ .ex-viewport-page .ex-identity-slot{grid-row:1/3;grid-column:1/8}
+ .ex-viewport-page .ex-meaning{grid-column:8/-1;align-self:end;padding-left:clamp(0px,1.8vw,30px)}
+ .ex-viewport-page .ex-footnotes{grid-column:8/-1;grid-row:2;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:clamp(14px,2vw,32px);align-items:start;padding-left:clamp(0px,1.8vw,30px)}
+ .ex-viewport-page .ex-situation>p:last-child{font-size:clamp(16px,1.2vw,20px)}
+ .ex-viewport-page .ex-meaning{gap:clamp(9px,1.4dvh,20px)}
+ .ex-viewport-page .ex-world::after{background:linear-gradient(90deg,transparent 42%,color-mix(in srgb,var(--ex-paper) 35%,transparent) 53%,color-mix(in srgb,var(--ex-paper) 90%,transparent) 62%,color-mix(in srgb,var(--ex-paper) 95%,transparent) 100%)}
+}
+@media(min-width:701px) and (max-width:1100px){.ex-viewport-page .ex-footnotes{grid-template-columns:1fr;gap:12px}}
+
+/* OZ resource 071 */

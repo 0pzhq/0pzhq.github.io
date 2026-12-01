@@ -1,0 +1,177 @@
+/* 055: Spot title and constrained shared peer rows. The global Topic h2 rule
+   intentionally hides Topic headings; the Spot owns its own visible heading. */
+#device[data-screen="spot-detail"] #spot-detail.oz54-spot-detail{width:100%;max-width:100%;min-width:0;box-sizing:border-box;padding:0 0 8px}
+#device[data-screen="spot-detail"] #spot-detail .oz-spot-header{display:block;width:100%;min-width:0;max-width:100%;overflow:visible;padding:8px 0 5px;box-sizing:border-box}
+#device #spot-detail .oz54-spot-title{display:flex;align-items:center;gap:6px;width:100%;min-width:0;box-sizing:border-box}
+#device #spot-detail .oz54-spot-title #spot-name{display:block;flex:1 1 0;min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere;overflow:visible;margin:0;font:600 clamp(20px,4vw,24px)/1.2 var(--oz40-title);letter-spacing:-.025em;color:var(--oz40-ink);text-align:start}
+#device #spot-detail.oz54-owned-spot #spot-name{color:var(--oz54-owner,#c6b47e)}
+#device #spot-detail .oz54-spot-title>:not(h2){flex:0 0 auto}
+#device #spot-detail .oz54-spot-title button{font:600 10px/1.2 var(--oz40-font);padding:4px;min-height:26px}
+#device #spot-detail #spot-update{border:1px solid #ffb96935;border-radius:4px;color:var(--oz40-amber)}
+#device #spot-detail #spot-information{margin:6px 0 0;font:400 12.5px/1.4 var(--oz40-font);color:var(--oz40-topics);white-space:normal;overflow-wrap:anywhere}
+#device #spot-detail #spot-description-fields{width:100%;max-width:100%;min-width:0;flex-wrap:wrap;white-space:normal;overflow:visible;margin:5px 0 0}
+#device #spot-detail #spot-body{white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0 0;font:400 13px/1.45 var(--oz40-font);color:var(--oz40-topics)}
+#device #spot-detail #spot-information:empty,#device #spot-detail #spot-description-fields:empty,#device #spot-detail #spot-body:empty{display:none}
+#device #spot-detail #spot-people{width:100%;min-width:0;max-width:100%;margin:4px 0 0;padding:0;box-sizing:border-box}
+#device #spot-detail #spot-people>.oz-people-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:5px 0 3px;padding:8px 0 5px;border:0;border-top:1px solid #ffffff12}
+#device #spot-detail #spot-people>.oz-people-head strong{font:600 11px/1.3 var(--oz40-font);letter-spacing:.12em;color:var(--oz40-meta)}
+#device #spot-detail #spot-people>.oz-people-head>span{font:400 11.5px/1.3 var(--oz40-font);font-variant-numeric:tabular-nums;color:var(--oz40-meta)}
+#device #spot-detail #spot-people .oz-people-list{display:grid;grid-template-columns:minmax(0,1fr);width:100%;max-width:100%;min-width:0;gap:0}
+#device #spot-detail #spot-people .oz-people-list>*{min-width:0;max-width:100%;width:100%;box-sizing:border-box;overflow:hidden}
+#device #spot-detail #spot-people .oz-peer-card,#device #spot-detail #spot-people .oz-peer-identity-row,#device #spot-detail #spot-people .oz-peer-detail-row{min-width:0;max-width:100%;box-sizing:border-box}
+#device #spot-detail #spot-people .oz-peer-relevants{min-width:0;flex:1 1 0;overflow:hidden}
+#device #spot-detail #spot-people .oz-peer-tail{flex:0 0 auto;min-width:0}
+#device[data-screen="spot-detail"] #spot-actions{display:flex;gap:8px;padding:5px var(--oz-gutter,8px);width:100%;box-sizing:border-box;border-top:1px solid #ffffff12;background:var(--oz40-surface)}
+#device[data-screen="spot-detail"] #spot-actions #spot-share{flex:1 1 0;min-width:0;min-height:34px;border-radius:6px;box-shadow:none;font:600 12px/1.3 var(--oz40-font);letter-spacing:.06em;background:#ffffff07;color:var(--oz40-topics);border:1px solid #ffffff12;padding:3px 8px}
+/* Expression groups can wrap without hiding a selected value. The footer
+   remains in the shell's flex flow so the scroll area resizes with it. */
+#device #context-dock #persona-gamebar:not([hidden]) {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:4px 8px;
+  min-width:0;
+  min-height:40px;
+  box-sizing:border-box;
+  padding:4px max(6px,env(safe-area-inset-right)) max(4px,env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left));
+  border-top:1px solid #ffffff12;
+  background:#292b29;
+}
+#gamebar-expressions {
+  display:flex;
+  flex:0 1 auto;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:3px;
+  min-width:0;
+  max-width:100%;
+}
+#gamebar-context {
+  display:flex;
+  flex:0 1 auto;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:4px 7px;
+  min-width:0;
+  max-width:100%;
+  margin-inline-start:auto;
+}
+#device #gamebar-context > :is(#navigator-dock,#live-actions,#explore-tabs,#spot-gamebar),
+#device #gamebar-context :is(#topic-actions,#oz47-topic-gamebar,#spot-actions) {
+  padding:0;
+  border:0;
+  min-width:0;
+  min-height:0;
+  background:none;
+}
+#device #gamebar-context > :is(#navigator-dock,#live-actions,#explore-tabs,#spot-gamebar) {
+  flex:1 1 auto;
+  width:auto;
+  max-width:100%;
+}
+#device[data-screen="topic"] #gamebar-context #navigator-dock {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:3px 7px;
+}
+#device #gamebar-context #navigator-dock > :not([hidden]):not(:empty) {
+  width:auto;
+  max-width:100%;
+}
+#device #gamebar-context #oz47-topic-gamebar:not([hidden]) {
+  display:flex;
+  flex:1 1 auto;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:3px;
+}
+#device #oz47-topic-gamebar [data-oz47-hud-full] {flex:none;margin-inline-start:auto}
+#device[data-screen="explore"] #gamebar-context {flex:1 1 auto}
+#device #gamebar-context #explore-tabs {
+  gap:6px;
+  overflow-x:auto;
+  scrollbar-width:thin;
+  scrollbar-color:#595347 transparent;
+}
+#device #gamebar-context #explore-tabs #root-modes {flex:1 1 auto; min-width:0}
+#device #gamebar-context #explore-tabs #modeLine {min-width:0}
+#device #gamebar-context #live-actions {justify-content:flex-end;margin-left:auto}
+#device #gamebar-context #live-actions #oz51-pin-bar {flex:0 1 auto;margin-left:auto}
+#device[data-screen="spot-detail"] #gamebar-context {flex:1 1 auto}
+#device #gamebar-context #spot-gamebar:not([hidden]) {
+  flex-wrap:wrap; padding:0; border:0; background:none;
+}
+#device #gamebar-context #spot-actions {flex:none;width:auto}
+#device #gamebar-context #spot-actions #spot-share {padding-inline:4px}
+#device #gamebar-context #spot-gamebar .oz061-gamebar-content {
+  flex:1 1 auto; flex-wrap:wrap; gap:4px 8px; min-width:0; overflow:visible;
+}
+#device #gamebar-context #spot-gamebar :is(.oz061-persona-expressions,.oz061-spot-expressions) {
+  flex:0 1 auto; flex-wrap:wrap; min-width:0; max-width:100%;
+}
+#device #gamebar-context #spot-gamebar #spot-information {
+  flex:0 1 auto; min-width:0; white-space:normal; overflow-wrap:anywhere;
+}
+#device #spot-expression-gamebar,
+#device #oz47-topic-gamebar .oz47-topic-hud {
+  display:flex;
+  flex:1 1 auto;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:3px;
+  min-width:0;
+  max-width:100%;
+  overflow:visible;
+}
+#device #gamebar-context #spot-gamebar #spot-expression-gamebar {
+  flex:0 1 auto;
+  gap:4px 8px;
+}
+#device #context-dock button.oz55-hud-chip {
+  display:inline-flex;
+  flex:0 1 auto;
+  flex-wrap:wrap;
+  gap:2px 4px;
+  align-items:center;
+  justify-content:flex-start;
+  min-width:25px;
+  max-width:100%;
+  min-height:29px;
+  height:auto;
+  box-sizing:border-box;
+  margin:0;
+  padding:3px 5px;
+  border:1px solid #a99a5e44;
+  border-radius:5px;
+  background:#31332e;
+  color:#e9cb79;
+  font:14px/1.42 "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",system-ui,sans-serif;
+  white-space:normal;
+  overflow:visible;
+  cursor:pointer;
+}
+#device #context-dock button.oz55-hud-chip>span {flex:none;max-width:100%}
+#device #context-dock button.oz55-hud-chip>.oz-hud-text {
+  font:500 11px/1.3 var(--oz40-font,system-ui,sans-serif);overflow-wrap:anywhere;
+}
+#device #context-dock button.oz55-hud-chip:hover:not(:disabled) {border-color:#e9cb79;background:#3d3d32}
+#device #context-dock button.oz55-hud-chip:disabled {cursor:default;opacity:.68}
+#device #context-dock button.oz55-empty-chip {color:var(--oz40-meta,#a3a3a3)}
+#device #context-dock button.oz061-unshared {border-style:dashed;color:var(--oz40-muted,#b5b2a5)}
+#device #chat-transmitter .local-expressions {
+  flex:1 1 auto;flex-wrap:wrap;overflow:visible;justify-content:flex-start;
+}
+#device #chat-transmitter:not([hidden]) {flex-wrap:wrap}
+#device #spot-gamebar #spot-membership {flex:0 0 auto;min-width:0;gap:2px}
+#device #spot-gamebar #spot-membership button {min-height:29px;padding:3px 5px;font:600 10px/1.2 var(--oz40-font);white-space:nowrap}
+#device #spot-gamebar #spot-configure-action {flex:0 0 auto;padding:3px;min-height:29px;font:600 10px/1.2 var(--oz40-font)}
+#device #spot-gamebar #spot-join-scope:not(:empty) {flex:0 1 auto;min-width:0;white-space:normal;overflow-wrap:anywhere}
+@media(max-width:400px){
+  #device #spot-detail .oz54-spot-title {gap:4px}
+  #device #spot-detail .oz54-spot-title #spot-name {font-size:20px}
+  #device #spot-gamebar #spot-membership button {font-size:9px;padding-inline:3px}
+  #device #spot-gamebar #spot-configure-action {font-size:9px;padding-inline:2px}
+}
+
+/* OZ resource 066 */

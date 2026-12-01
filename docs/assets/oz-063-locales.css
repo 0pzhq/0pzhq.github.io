@@ -1,0 +1,47 @@
+/* OZ-WEB-063: native-script typography and translated control labels. */
+@font-face{font-family:"OZ 063 hi Serif";src:url("/assets/oz-063-hi-serif-bold.woff") format("woff");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:"OZ 063 hi Serif";src:url("/assets/oz-063-hi-serif-regular.woff") format("woff");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"OZ 063 hi Sans";src:url("/assets/oz-063-hi-sans-bold.woff") format("woff");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:"OZ 063 hi Sans";src:url("/assets/oz-063-hi-sans-regular.woff") format("woff");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"OZ 063 ko Serif";src:url("/assets/oz-063-ko-serif-bold.woff") format("woff");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:"OZ 063 ko Serif";src:url("/assets/oz-063-ko-serif-regular.woff") format("woff");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"OZ 063 ko Sans";src:url("/assets/oz-063-ko-sans-bold.woff") format("woff");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:"OZ 063 ko Sans";src:url("/assets/oz-063-ko-sans-regular.woff") format("woff");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"OZ 063 zh-hans Serif";src:url("/assets/oz-063-zh-hans-serif-bold.woff") format("woff");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:"OZ 063 zh-hans Serif";src:url("/assets/oz-063-zh-hans-serif-regular.woff") format("woff");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"OZ 063 zh-hans Sans";src:url("/assets/oz-063-zh-hans-sans-bold.woff") format("woff");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:"OZ 063 zh-hans Sans";src:url("/assets/oz-063-zh-hans-sans-regular.woff") format("woff");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"OZ 063 ja Serif";src:url("/assets/oz-063-ja-serif-bold.woff") format("woff");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:"OZ 063 ja Serif";src:url("/assets/oz-063-ja-serif-regular.woff") format("woff");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"OZ 063 ja Sans";src:url("/assets/oz-063-ja-sans-bold.woff") format("woff");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:"OZ 063 ja Sans";src:url("/assets/oz-063-ja-sans-regular.woff") format("woff");font-weight:400;font-style:normal;font-display:swap}
+html[lang^="ja"]{--oz63-sans:"OZ 063 ja Sans","Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans CJK JP",sans-serif;--oz63-serif:"OZ 063 ja Serif","Hiragino Mincho ProN","Yu Mincho","Noto Serif CJK JP",serif;line-break:strict}
+html[lang^="zh"]{--oz63-sans:"OZ 063 zh-hans Sans","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;--oz63-serif:"OZ 063 zh-hans Serif","Songti SC","Noto Serif CJK SC",serif;line-break:strict}
+html[lang^="ko"]{--oz63-sans:"OZ 063 ko Sans","Apple SD Gothic Neo","Malgun Gothic","Noto Sans CJK KR",sans-serif;--oz63-serif:"OZ 063 ko Serif","Batang","Noto Serif CJK KR",serif;word-break:keep-all}
+html[lang^="hi"]{--oz63-sans:"OZ 063 hi Sans","Noto Sans Devanagari","Nirmala UI","Kohinoor Devanagari",sans-serif;--oz63-serif:"OZ 063 hi Serif","Noto Serif Devanagari","Nirmala UI",serif}
+html:is([lang="es"],[lang^="pt"]){--oz63-sans:"Segoe UI",Arial,sans-serif;--oz63-serif:"Fraunces",Georgia,serif}
+html:is([lang^="ja"],[lang^="zh"],[lang^="ko"],[lang="es"],[lang^="pt"],[lang^="hi"]) #oz-web-root{font-family:var(--oz63-sans);letter-spacing:normal}
+html:is([lang^="ja"],[lang^="zh"],[lang^="ko"],[lang="es"],[lang^="pt"],[lang^="hi"]) .oz32-page :is(h1,h2,h3,.oz32-dream,.oz39-caption,.oz39-desc,.oz39-pair span,.fold-point strong,#kiosk .point .label,.oz33-micro [data-oz33-explanation]){font-family:var(--oz63-serif)!important;letter-spacing:normal!important}
+html:is([lang^="ja"],[lang^="zh"],[lang^="ko"],[lang="es"],[lang^="pt"],[lang^="hi"]) #oz-web-root :is(p,button,small,summary,li,.eyebrow,.oz32-topic,.oz32-bridge-topic,.portal-word,.kiosk-nav,.fold-panel,.panel,.oz40-context-copy,.oz36-steps,.oz36-step,.oz39-stage,.oz39-legend,.oz39-x,.oz39-client){font-family:var(--oz63-sans)!important;letter-spacing:normal}
+html:is([lang^="ja"],[lang^="zh"],[lang^="ko"],[lang="es"],[lang^="pt"],[lang^="hi"]) .oz32-page :is(.oz32-spark,.oz32-bridge,.oz33-concept-copy,.oz40-context,.oz40-context-copy,.oz39-lanes p,.oz39-pair span){min-width:0;overflow-wrap:break-word}
+html:is([lang^="ja"],[lang^="zh"],[lang^="ko"],[lang="es"],[lang^="pt"],[lang^="hi"]) .oz32-page :is(.oz32-spark,.oz32-bridge) h3{line-height:1.4!important}
+html:is([lang^="ja"],[lang^="zh"],[lang^="ko"],[lang="es"],[lang^="pt"],[lang^="hi"]) .oz32-page :is(.oz32-spark,.oz32-bridge) h3 .oz32-dream{font-size:.85em!important;line-height:inherit}
+html:is([lang^="ja"],[lang^="zh"],[lang^="ko"],[lang="es"],[lang^="pt"],[lang^="hi"]) :is(.oz33-options button,.oz39-switch button,.oz-workspace-tools button){white-space:normal;min-width:0;line-height:1.4}
+html:is([lang^="ja"],[lang^="zh"],[lang^="ko"],[lang="es"],[lang^="pt"],[lang^="hi"]) .oz-saved-dialog{font-family:var(--oz63-sans);text-align:start}
+html:is([lang^="ja"],[lang^="zh"],[lang^="ko"],[lang="es"],[lang^="pt"],[lang^="hi"]) .oz-saved-dialog h2{font-family:var(--oz63-serif)}
+html[lang^="hi"] #oz-web-root :is(p,button,small,summary,li){line-height:1.6}
+@media(max-width:760px){html:is([lang^="ja"],[lang^="zh"],[lang^="ko"],[lang="es"],[lang^="pt"],[lang^="hi"]) .oz40-home-intro h1{font-size:22px;line-height:1.35}html:is([lang^="ja"],[lang^="zh"],[lang^="ko"],[lang="es"],[lang^="pt"],[lang^="hi"]) .oz40-home-intro p{font-size:12.5px;line-height:1.6}html:is([lang^="ja"],[lang^="zh"],[lang^="ko"],[lang="es"],[lang^="pt"],[lang^="hi"]) .oz39-net .oz39-core{min-width:0}}
+html[lang="ja-JP"] .oz32-page .oz-bookmark[aria-pressed=false]:after{content:"保存する"}
+html[lang="ja-JP"] .oz32-page .oz-bookmark[aria-pressed=true]:after{content:"保存済み"}
+html[lang="zh-Hans"] .oz32-page .oz-bookmark[aria-pressed=false]:after{content:"保存"}
+html[lang="zh-Hans"] .oz32-page .oz-bookmark[aria-pressed=true]:after{content:"已保存"}
+html[lang="ko-KR"] .oz32-page .oz-bookmark[aria-pressed=false]:after{content:"보관"}
+html[lang="ko-KR"] .oz32-page .oz-bookmark[aria-pressed=true]:after{content:"보관됨"}
+html[lang="es"] .oz32-page .oz-bookmark[aria-pressed=false]:after{content:"Guardar"}
+html[lang="es"] .oz32-page .oz-bookmark[aria-pressed=true]:after{content:"Guardado"}
+html[lang="pt-BR"] .oz32-page .oz-bookmark[aria-pressed=false]:after{content:"Guardar"}
+html[lang="pt-BR"] .oz32-page .oz-bookmark[aria-pressed=true]:after{content:"Guardado"}
+html[lang="hi-IN"] .oz32-page .oz-bookmark[aria-pressed=false]:after{content:"रखें"}
+html[lang="hi-IN"] .oz32-page .oz-bookmark[aria-pressed=true]:after{content:"रखा गया"}
+
+/* OZ resource 063 */
