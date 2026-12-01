@@ -12,16 +12,8 @@
 
 <p align="center"><strong>Nine languages. One network.</strong></p>
 
-<p align="center">
-  <a href="https://0pz.me/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=language_en">English</a> ·
-  <a href="https://0pz.me/he/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=language_he">עברית</a> ·
-  <a href="https://0pz.me/ru/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=language_ru">Русский</a> ·
-  <a href="https://0pz.me/ja/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=language_ja">日本語</a> ·
-  <a href="https://0pz.me/zh/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=language_zh">简体中文</a> ·
-  <a href="https://0pz.me/ko/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=language_ko">한국어</a> ·
-  <a href="https://0pz.me/es/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=language_es">Español</a> ·
-  <a href="https://0pz.me/pt/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=language_pt">Português (Brasil)</a> ·
-  <a href="https://0pz.me/hi/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=language_hi">हिन्दी</a>
+<p align="center" dir="ltr">
+  <strong>English</strong> · <a href="./languages/README.he.md">עברית</a> · <a href="./languages/README.ru.md">Русский</a> · <a href="./languages/README.ja.md">日本語</a> · <a href="./languages/README.zh.md">简体中文</a> · <a href="./languages/README.ko.md">한국어</a> · <a href="./languages/README.es.md">Español</a> · <a href="./languages/README.pt.md">Português (Brasil)</a> · <a href="./languages/README.hi.md">हिन्दी</a>
 </p>
 
 <p align="center">
