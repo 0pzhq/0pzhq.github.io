@@ -10,6 +10,20 @@
 <h2 align="center">🌐 <a href="https://0pz.me/">0pz.me</a></h2>
 <p align="center"><strong>The official home of Opportunity Zone.</strong><br>Discover OZ and join the network at <a href="https://0pz.me/">0pz.me</a>.</p>
 
+<p align="center"><strong>Nine languages. One network.</strong></p>
+
+<p align="center">
+  <a href="https://0pz.me/">English</a> ·
+  <a href="https://0pz.me/he/">עברית</a> ·
+  <a href="https://0pz.me/ru/">Русский</a> ·
+  <a href="https://0pz.me/ja/">日本語</a> ·
+  <a href="https://0pz.me/zh/">简体中文</a> ·
+  <a href="https://0pz.me/ko/">한국어</a> ·
+  <a href="https://0pz.me/es/">Español</a> ·
+  <a href="https://0pz.me/pt/">Português (Brasil)</a> ·
+  <a href="https://0pz.me/hi/">हिन्दी</a>
+</p>
+
 <p align="center">
   <a href="https://0pz.me/app/"><img src="https://img.shields.io/badge/ENTER_OZ-8B5CF6?style=for-the-badge" alt="Enter Opportunity Zone"></a>
   <a href="https://0pz.me/"><img src="https://img.shields.io/badge/VISIT_0PZ.ME-172033?style=for-the-badge" alt="Explore the website"></a>
@@ -208,20 +222,6 @@ OZ starts with a reason to connect, rather than a list of people to follow.
 - **Progressive web app**: enter OZ directly from your browser.
 
 [How it works](https://0pz.me/how-it-works/) · [Personas](https://0pz.me/personas/) · [Discovery](https://0pz.me/discovery/)
-
-## Nine languages. One network.
-
-<p align="center">
-  <a href="https://0pz.me/">English</a> ·
-  <a href="https://0pz.me/he/">עברית</a> ·
-  <a href="https://0pz.me/ru/">Русский</a> ·
-  <a href="https://0pz.me/ja/">日本語</a> ·
-  <a href="https://0pz.me/zh/">简体中文</a> ·
-  <a href="https://0pz.me/ko/">한국어</a> ·
-  <a href="https://0pz.me/es/">Español</a> ·
-  <a href="https://0pz.me/pt/">Português (Brasil)</a> ·
-  <a href="https://0pz.me/hi/">हिन्दी</a>
-</p>
 
 ## About this repository
 
