@@ -51,7 +51,7 @@ Ten entrances. Ten ways to discover a reason to meet. These illustrated invitati
 <a href="https://0pz.me/opportunities/">Explore ↗</a>
 </td>
 <td width="50%" valign="top" align="center">
-<a href="https://0pz.me/moods/"><img src="./docs/assets/expression067/art/motifs/mood-locked-in.svg" width="132" alt="Moods artwork"></a><br>
+<h2 align="center"><a href="https://0pz.me/moods/" title="Locked In">🎯</a></h2>
 <strong><a href="https://0pz.me/moods/">Moods</a></strong><br>
 <strong>How I feel.</strong><br>
 <em>A different kind of company for every kind of day.</em><br>
@@ -60,7 +60,7 @@ Ten entrances. Ten ways to discover a reason to meet. These illustrated invitati
 </tr>
 <tr>
 <td width="50%" valign="top" align="center">
-<a href="https://0pz.me/intentions/"><img src="./docs/assets/expression067/art/assets/rabbit-hole.svg" width="132" alt="Intentions artwork"></a><br>
+<h2 align="center"><a href="https://0pz.me/intentions/" title="Rabbit Hole">🧭</a></h2>
 <strong><a href="https://0pz.me/intentions/">Intentions</a></strong><br>
 <strong>What I want.</strong><br>
 <em>Give the encounter a direction.</em><br>
@@ -133,17 +133,17 @@ A Topic says what interests you. A Mood says how you feel. An Intention says wha
 <table>
 <tr>
 <td width="33%" align="center" valign="top">
-<a href="https://0pz.me/moods/yolo/"><img src="./docs/assets/expression067/art/motifs/mood-yolo.svg" width="78" alt="YOLO illustration"></a><br>
+<h2 align="center"><a href="https://0pz.me/moods/yolo/" title="YOLO">💊</a></h2>
 <strong><a href="https://0pz.me/moods/yolo/">YOLO</a></strong><br>
 <em>consequences are a tomorrow problem</em>
 </td>
 <td width="33%" align="center" valign="top">
-<a href="https://0pz.me/moods/nosy/"><img src="./docs/assets/expression067/art/motifs/mood-nosy.svg" width="78" alt="Nosy illustration"></a><br>
+<h2 align="center"><a href="https://0pz.me/moods/nosy/" title="Nosy">🔍</a></h2>
 <strong><a href="https://0pz.me/moods/nosy/">Nosy</a></strong><br>
 <em>none of my business yet</em>
 </td>
 <td width="33%" align="center" valign="top">
-<a href="https://0pz.me/moods/soft/"><img src="./docs/assets/expression067/art/motifs/mood-soft.svg" width="78" alt="Soft illustration"></a><br>
+<h2 align="center"><a href="https://0pz.me/moods/soft/" title="Soft">🌱</a></h2>
 <strong><a href="https://0pz.me/moods/soft/">Soft</a></strong><br>
 <em>one wrong word and I cry</em>
 </td>
@@ -155,17 +155,17 @@ A Topic says what interests you. A Mood says how you feel. An Intention says wha
 <table>
 <tr>
 <td width="33%" align="center" valign="top">
-<a href="https://0pz.me/intentions/dissect/"><img src="./docs/assets/expression067/art/assets/dissect.svg" width="78" alt="Dissect illustration"></a><br>
+<h2 align="center"><a href="https://0pz.me/intentions/dissect/" title="Dissect">🔬</a></h2>
 <strong><a href="https://0pz.me/intentions/dissect/">Dissect</a></strong><br>
 <em>take it apart to see how it works</em>
 </td>
 <td width="33%" align="center" valign="top">
-<a href="https://0pz.me/intentions/roll-the-dice/"><img src="./docs/assets/expression067/art/assets/roll-the-dice.svg" width="78" alt="Roll the Dice illustration"></a><br>
+<h2 align="center"><a href="https://0pz.me/intentions/roll-the-dice/" title="Roll the Dice">🎲</a></h2>
 <strong><a href="https://0pz.me/intentions/roll-the-dice/">Roll the Dice</a></strong><br>
 <em>let fate pick</em>
 </td>
 <td width="33%" align="center" valign="top">
-<a href="https://0pz.me/intentions/ally-up/"><img src="./docs/assets/expression067/art/assets/ally-up.svg" width="78" alt="Ally Up illustration"></a><br>
+<h2 align="center"><a href="https://0pz.me/intentions/ally-up/" title="Ally Up">🕯️</a></h2>
 <strong><a href="https://0pz.me/intentions/ally-up/">Ally Up</a></strong><br>
 <em>find someone in the dark</em>
 </td>
