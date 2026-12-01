@@ -217,6 +217,12 @@ OZ starts with a reason to connect, rather than a list of people to follow.
 
 [How it works](https://0pz.me/how-it-works/?utm_source=github&utm_medium=referral&utm_campaign=oz_readme&utm_content=how_how_it_works) · [Personas](https://0pz.me/personas/?utm_source=github&utm_medium=referral&utm_campaign=oz_readme&utm_content=how_personas) · [Discovery](https://0pz.me/discovery/?utm_source=github&utm_medium=referral&utm_campaign=oz_readme&utm_content=how_discovery)
 
+## Public knowledge library
+
+The English reference is available in machine-readable and human-readable formats, based on OZ's published website. It describes product concepts, human use cases, disclosure choices and public editorial examples, not live users or private data.
+
+[Knowledge library](https://0pzhq.github.io/knowledge/) · [llms.txt](https://0pzhq.github.io/llms.txt) · [Complete reference](https://0pzhq.github.io/llms-full.txt) · [Product facts (JSON)](./docs/knowledge/oz.json) · [Public possibilities (JSON)](./docs/knowledge/possibilities.json)
+
 ## About this repository
 
 **[0pz.me](https://0pz.me/?utm_source=github&utm_medium=referral&utm_campaign=oz_readme&utm_content=about_official) is the official website and primary public entrance to Opportunity Zone.** For the full OZ experience, start there.
