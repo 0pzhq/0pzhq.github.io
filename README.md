@@ -55,17 +55,19 @@ Opportunity Zone (OZ) is a human discovery network that brings people together a
 
 Ten entrances. Ten ways to discover a reason to meet. These illustrated invitations come from the Opportunity Zone website; they are examples of possibilities, not claims about people currently online.
 
+Click a moving illustration to open the original interactive fold at 0pz.me.
+
 <table>
 <tr>
 <td width="50%" valign="top" align="center">
-<a href="https://0pz.me/opportunities/"><img src="./docs/assets/lens-cofounder-384.webp" width="132" alt="Opportunities artwork"></a><br>
+<a href="https://0pz.me/opportunities/"><img src="./.github/readme-media/folds/opportunities.gif" width="400" alt="Opportunities artwork"></a><br>
 <strong><a href="https://0pz.me/opportunities/">Opportunities</a></strong><br>
 <strong>What would make you cancel your other plans?</strong><br>
 <em>A partner for the idea you only admit to after midnight.</em><br>
 <a href="https://0pz.me/opportunities/">Explore ↗</a>
 </td>
 <td width="50%" valign="top" align="center">
-<h2 align="center"><a href="https://0pz.me/moods/" title="Locked In">🎯</a></h2>
+<h2 align="center"><a href="https://0pz.me/moods/locked-in/" title="Locked In">🎯</a></h2>
 <strong><a href="https://0pz.me/moods/">Moods</a></strong><br>
 <strong>How I feel.</strong><br>
 <em>A different kind of company for every kind of day.</em><br>
@@ -74,14 +76,14 @@ Ten entrances. Ten ways to discover a reason to meet. These illustrated invitati
 </tr>
 <tr>
 <td width="50%" valign="top" align="center">
-<h2 align="center"><a href="https://0pz.me/intentions/" title="Rabbit Hole">🧭</a></h2>
+<h2 align="center"><a href="https://0pz.me/intentions/rabbit-hole/" title="Rabbit Hole">🧭</a></h2>
 <strong><a href="https://0pz.me/intentions/">Intentions</a></strong><br>
 <strong>What I want.</strong><br>
 <em>Give the encounter a direction.</em><br>
 <a href="https://0pz.me/intentions/">Explore ↗</a>
 </td>
 <td width="50%" valign="top" align="center">
-<a href="https://0pz.me/open-horizons/"><img src="./docs/assets/lens-horizons-384.webp" width="132" alt="Open Horizons artwork"></a><br>
+<a href="https://0pz.me/open-horizons/"><img src="./.github/readme-media/folds/open-horizons.gif" width="400" alt="Open Horizons artwork"></a><br>
 <strong><a href="https://0pz.me/open-horizons/">Open Horizons</a></strong><br>
 <strong>What you know can open a door.</strong><br>
 <em>Your next obsession might belong to someone else.</em><br>
@@ -90,14 +92,14 @@ Ten entrances. Ten ways to discover a reason to meet. These illustrated invitati
 </tr>
 <tr>
 <td width="50%" valign="top" align="center">
-<a href="https://0pz.me/personas/"><img src="./docs/assets/lens-personas-384.webp" width="132" alt="Personas artwork"></a><br>
+<a href="https://0pz.me/personas/"><img src="./.github/readme-media/folds/personas.gif" width="400" alt="Personas artwork"></a><br>
 <strong><a href="https://0pz.me/personas/">Personas</a></strong><br>
 <strong>There is room for all your other selves.</strong><br>
 <em>Someone who knows your singing voice before your job title.</em><br>
 <a href="https://0pz.me/personas/">Explore ↗</a>
 </td>
 <td width="50%" valign="top" align="center">
-<a href="https://0pz.me/discovery/"><img src="./docs/assets/lens-discovery-384.webp" width="132" alt="Discovery artwork"></a><br>
+<a href="https://0pz.me/discovery/"><img src="./.github/readme-media/folds/discovery.gif" width="400" alt="Discovery artwork"></a><br>
 <strong><a href="https://0pz.me/discovery/">Discovery</a></strong><br>
 <strong>Find your own reason to meet.</strong><br>
 <em>A perfume maker who can bottle the smell of rain.</em><br>
@@ -106,14 +108,14 @@ Ten entrances. Ten ways to discover a reason to meet. These illustrated invitati
 </tr>
 <tr>
 <td width="50%" valign="top" align="center">
-<a href="https://0pz.me/interests/"><img src="./docs/assets/lens-interests-384.webp" width="132" alt="Interests artwork"></a><br>
+<a href="https://0pz.me/interests/"><img src="./.github/readme-media/folds/interests.gif" width="400" alt="Interests artwork"></a><br>
 <strong><a href="https://0pz.me/interests/">Interests</a></strong><br>
 <strong>Two things you love. One unlikely person.</strong><br>
 <em>A scientist who treats your pickle jars like tiny universes.</em><br>
 <a href="https://0pz.me/interests/">Explore ↗</a>
 </td>
 <td width="50%" valign="top" align="center">
-<a href="https://0pz.me/world-of-possibilities/"><img src="./docs/assets/lens-possibilities-384.webp" width="132" alt="World of Possibilities artwork"></a><br>
+<a href="https://0pz.me/world-of-possibilities/"><img src="./.github/readme-media/folds/world-of-possibilities.gif" width="400" alt="World of Possibilities artwork"></a><br>
 <strong><a href="https://0pz.me/world-of-possibilities/">World of Possibilities</a></strong><br>
 <strong>Follow an interest into its own world.</strong><br>
 <em>A robot you built with someone you met over coffee.</em><br>
@@ -122,14 +124,14 @@ Ten entrances. Ten ways to discover a reason to meet. These illustrated invitati
 </tr>
 <tr>
 <td width="50%" valign="top" align="center">
-<a href="https://0pz.me/local-virtual/"><img src="./docs/assets/lens-virtual-384.webp" width="132" alt="Local &amp; Virtual artwork"></a><br>
+<a href="https://0pz.me/local-virtual/"><img src="./.github/readme-media/folds/local-virtual.gif" width="400" alt="Local &amp; Virtual artwork"></a><br>
 <strong><a href="https://0pz.me/local-virtual/">Local &amp; Virtual</a></strong><br>
 <strong>Across the street. Across the sleeping world.</strong><br>
 <em>Two kitchens, one video call, a flour-covered lesson.</em><br>
 <a href="https://0pz.me/local-virtual/">Explore ↗</a>
 </td>
 <td width="50%" valign="top" align="center">
-<a href="https://0pz.me/geo/"><img src="./docs/assets/lens-geo-384.webp" width="132" alt="Around You artwork"></a><br>
+<a href="https://0pz.me/geo/"><img src="./.github/readme-media/folds/geo.gif" width="400" alt="Around You artwork"></a><br>
 <strong><a href="https://0pz.me/geo/">Around You</a></strong><br>
 <strong>Your ordinary streets have other lives.</strong><br>
 <em>An invitation that makes the next street feel like home.</em><br>

@@ -5,6 +5,8 @@ import {districtGrid} from './pin-grid-078.js';
 const storagePrefix = 'oz.geo.pin.';
 const scopeKey = 'oz.geo.pins.workspace';
 const districtKey = 'oz.geo.districts.078';
+const correctionKey = 'oz.geo.districts.correction.079';
+const evidenceRank = value => value?.countryEvidence === 'host-trace' ? 2 : value?.countryEvidence === 'server-client' || value?.ipSource === 'client' ? 1 : 0;
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const cellPattern = /^[0-9bcdefghjkmnpqrstuvwxyz]{3,6}$/;
 const sourceCellPattern = /^[0-9bcdefghjkmnpqrstuvwxyz]{3,5}$/;
@@ -28,7 +30,7 @@ function cleanLocation(value) {
   if (value?.source !== 'geoip' || !sourceCellPattern.test(value.geohash)) return undefined;
   // Bounded, allowlisted provenance only. IP addresses and request identifiers never persist.
   const location = {source:'geoip', approximate:true, pinUsable:true, geohash:value.geohash};
-  for (const key of ['country','countryCode','region','regionCode','city','continent','continentCode','timeZone','provider','resolutionSource','coordinateSource','coordinateRepresentation','accuracyLabel','ipSource','databaseVersion','attribution','representativePlace','countryAnchorVersion'])
+  for (const key of ['country','countryCode','region','regionCode','city','continent','continentCode','timeZone','provider','resolutionSource','coordinateSource','coordinateRepresentation','accuracyLabel','ipSource','databaseVersion','attribution','representativePlace','countryAnchorVersion','countryEvidence','reportedCountryCode'])
     if (typeof value[key] === 'string' && value[key].length <= 160) location[key] = value[key];
   for (const key of ['accuracyKm','gridRadiusKm','resolvedAt','databaseBuiltAt'])
     if (Number.isFinite(value[key]) && value[key] >= 0) location[key] = value[key];
@@ -41,12 +43,14 @@ function cleanLocation(value) {
     name:typeof region?.name === 'string' ? region.name.slice(0,160) : null
   })));
   if (value.countryFallback === true) location.countryFallback = true;
+  if (typeof value.countryConflict === 'boolean') location.countryConflict = value.countryConflict;
   return Object.freeze(location);
 }
 function definition(pin) {
   const {id, name, source, precision, enabled} = pin;
   const row = {id, name:name.trim(), source, precision, enabled};
   if (pin.bootstrapCompleted === true) row.bootstrapCompleted = true;
+  if (pin.manualCenter === true) row.manualCenter = true;
   if (hasCenter(pin)) Object.assign(row, {lat:pin.lat, lon:pin.lon});
   const location = hasCenter(pin) ? cleanLocation(pin.location) : undefined;
   if (location) row.location = location;
@@ -76,16 +80,16 @@ export class PinCollection extends EventTarget {
     Object.assign(this, {store,area,encode,bounds,paths,freshForMs});
     area.addEventListener('change', () => this.#changed());
     addEventListener('oz:scoped-storage', event => {
-      if (!this.#scope || (event.key !== null && !event.key.startsWith(storagePrefix) && ![scopeKey,bootstrapKey,districtKey].includes(event.key))) return;
+      if (!this.#scope || (event.key !== null && !event.key.startsWith(storagePrefix) && ![scopeKey,bootstrapKey,districtKey,correctionKey].includes(event.key))) return;
       this.#reload(); this.#changed();
     });
   }
   init() {
-    return this.#initialized ??= navigator.locks.request('oz.geo.pins.init', () => {
+    return this.#initialized ??= navigator.locks.request('oz.geo.pins.init', () => navigator.locks.request('oz.geo.pins.mutate', () => {
       let scope = this.store.getItem(scopeKey);
       if (!scope || !uuid.test(scope)) { scope = crypto.randomUUID(); this.store.setItem(scopeKey,scope); }
-      this.#scope = scope; this.#reload(); this.#changed();
-    });
+      this.#scope = scope; this.#resumeCorrection(); this.#reload(); this.#changed();
+    }));
   }
   #clean(row) {
     const clean = definition(row);
@@ -155,11 +159,16 @@ export class PinCollection extends EventTarget {
     try {
       const raw = JSON.parse(this.store.getItem(storagePrefix + seed.id));
       return raw?.id === seed.id && raw.deleted === true && (raw.bootstrapCompleted === true ||
-        validDistrict(raw.district) && raw.district.countryCode === seed.district.countryCode && raw.district.index === seed.district.index);
+        validDistrict(raw.district) && raw.district.index === seed.district.index);
     } catch { return false; }
   }
   #districtsComplete() { return !!this.#plan && this.#plan.slots.every(pin => this.#slotComplete(pin)); }
   needsBootstrap() { return !!this.#scope && (!this.#districtsComplete() || this.list().some(pin => !this.#hasLocation(pin))); }
+  needsCountryCheck() {
+    const location=this.#plan?.location;
+    return !!this.#scope && (!location || location.countryEvidence!=='host-trace' || location.countryConflict===true);
+  }
+  appliedLocation() { return this.#plan?.location ?? this.#rows.get('home')?.location; }
   #effectiveLocation(input) {
     if (input?.source !== 'geoip') return undefined;
     const countryCode = resolveCountryCode(input);
@@ -173,18 +182,18 @@ export class PinCollection extends EventTarget {
       accuracyLabel:'Country only — representative discovery area; not your location',representativePlace:anchor.place,
       representativeSourceUrl:anchor.sourceUrl,countryAnchorVersion:anchor.version});
   }
-  #makePlan(countryCode, location) {
-    const center = this.#homeCenter() || this.#point(location);
+  #makePlan(countryCode, location, previous, persist=true) {
+    const center = location?.countryEvidence ? this.#point(location) : this.#homeCenter() || this.#point(location);
     if (!center) return false;
     const anchorGeohash = this.encode(center.lat,center.lon,3);
     const homeLocation = this.#rows.get('home')?.location;
-    const provenance = resolveCountryCode(homeLocation) === countryCode ? homeLocation : location;
+    const provenance = !location?.countryEvidence && resolveCountryCode(homeLocation) === countryCode ? homeLocation : location;
     const slots = districtGrid(center,this).map(cell => {
       const name = countryCode + '-' + cell.index;
       // Existing matching names and previous generated IDs belong to the user; adopt without rewriting.
       const prior = this.#history.find(item => item.district.countryCode === countryCode && item.district.index === cell.index);
       const existing = this.list().find(pin => pin.id !== 'home' && pin.name.toUpperCase() === name);
-      const id = prior?.id || existing?.id || crypto.randomUUID();
+      const id = previous?.slots[cell.index-1]?.id || prior?.id || existing?.id || crypto.randomUUID();
       const source = cleanLocation({...provenance,source:'geoip',pinUsable:true,geohash:cell.geohash,countryCode,
         coordinateSource:'discovery-grid',coordinateRepresentation:'adjacent_discovery_cell',accuracyKm:null,gridRadiusKm:null,
         accuracyLabel:provenance?.countryFallback ? 'Country only — adjacent representative discovery area; not your location' : 'Adjacent discovery area; not a user location'});
@@ -196,50 +205,116 @@ export class PinCollection extends EventTarget {
     const plan = {version:1,countryCode,location,slots};
     // Commit the stable IDs before individual rows. Missing writes resume after a crash;
     // explicit deletion writes a tombstone, so an intentional removal is never resumed.
-    this.store.setItem(districtKey,JSON.stringify(plan)); this.#plan = plan; return true;
+    if (persist) {this.store.setItem(districtKey,JSON.stringify(plan)); this.#plan = plan;}
+    return plan;
+  }
+  // Recover an interrupted country correction before any other Pin mutation.
+  // Guard each write with its previous bytes; never resurrect a deleted slot
+  // or overwrite a concurrently edited record. The stable slot IDs survive.
+  #resumeCorrection() {
+    const raw=this.store.getItem(correctionKey); if(!raw)return;
+    let journal;try{journal=JSON.parse(raw);}catch{this.store.removeItem(correctionKey);return;}
+    if(journal?.version!==1 || typeof journal.beforePlan!=='string' || typeof journal.afterPlan!=='string' || !Array.isArray(journal.writes)){
+      this.store.removeItem(correctionKey);return;
+    }
+    const current=this.store.getItem(districtKey);
+    if(current===journal.beforePlan || current===journal.afterPlan){
+      for(const {id,before,after} of journal.writes){
+        if((id==='home'||uuid.test(id))&&typeof before==='string'&&typeof after==='string'&&this.store.getItem(storagePrefix+id)===before)
+          this.store.setItem(storagePrefix+id,after);
+      }
+      if(current===journal.beforePlan)this.store.setItem(districtKey,journal.afterPlan);
+    }
+    this.store.removeItem(correctionKey);
+  }
+  #autoHome(home,previous) {
+    if(!home?.location||home.manualCenter||home.centerMode==='fixed'||home.centerMode==='area'||this.#homeArea(home))return false;
+    const point=this.#point(home.location);
+    return !!point && home.lat===point.lat && home.lon===point.lon && (!previous?.location || home.location.geohash===previous.location.geohash || resolveCountryCode(home.location)===previous.countryCode);
+  }
+  #correctPlan(location,countryCode) {
+    const previous=this.#plan, plan=this.#makePlan(countryCode,location,previous,false);
+    if(!plan)return 0;
+    const writes=[];
+    const queue=(row,updated)=>{
+      const before=this.store.getItem(storagePrefix+row.id),after=JSON.stringify(this.#clean(updated));
+      if(before!==null&&before!==after)writes.push({id:row.id,before,after});
+    };
+    const home=this.#rows.get('home');
+    if(this.#autoHome(home,previous)){
+      const point=this.#point(location);
+      queue(home,{...home,...point,location,...(home.homeFallback?{homeFallback:location}:{})});
+    }
+    for(let i=0;i<4;i++){
+      const oldSeed=previous.slots[i],seed=plan.slots[i],row=this.#rows.get(oldSeed.id);
+      // A manual/adopted Pin or a moved Pin is not a generated location any more.
+      // Preserve user's name/range/enabled preferences even when its untouched
+      // generated center can be safely corrected.
+      if(!row||row.manualCenter||!row.bootstrapCompleted||!validDistrict(row.district)||row.location?.geohash!==oldSeed.location?.geohash||row.lat!==oldSeed.lat||row.lon!==oldSeed.lon)continue;
+      queue(row,{...row,lat:seed.lat,lon:seed.lon,location:seed.location,district:seed.district,name:row.name===oldSeed.name?seed.name:row.name});
+    }
+    const beforePlan=this.store.getItem(districtKey);
+    this.store.setItem(correctionKey,JSON.stringify({version:1,beforePlan,afterPlan:JSON.stringify(plan),writes}));
+    this.#resumeCorrection();this.#reload();return writes.length;
   }
   async bootstrapLocation(input) {
     return navigator.locks.request('oz.geo.pins.mutate', () => {
-      this.#reload();
-      const location = this.#effectiveLocation(input) || this.#plan?.location;
-      const countryCode = this.#plan?.countryCode || resolveCountryCode(this.#rows.get('home')?.location) || resolveCountryCode(location);
-      let first, repaired = 0, created = 0, changed = false;
+      this.#resumeCorrection();this.#reload();
+      const observed=this.#effectiveLocation(input), observedCountry=resolveCountryCode(observed);
+      let location=observed || this.#plan?.location;
+      let countryCode=this.#plan?.countryCode || resolveCountryCode(this.#rows.get('home')?.location) || observedCountry;
+      let first, repaired=0, created=0, changed=false;
       try {
-        const repair = (pin,source) => {
-          const row = {...pin,...this.#point(source),location:source};
-          if (pin.id === 'home') delete row.centerMode;
-          if (!validPin(row)) return;
-          const saved = this.#write(row); first ??= saved; repaired++; changed = true;
+        const repair=(pin,source)=>{
+          const row={...pin,...this.#point(source),location:source};
+          if(pin.id==='home')delete row.centerMode;
+          if(!validPin(row))return;
+          const saved=this.#write(row);first??=saved;repaired++;changed=true;
         };
-        if (location) {
-          const home = this.#rows.get('home');
-          if (!this.#hasLocation(home)) repair(home,location);
+        const prior=this.#plan?.location;
+        // Do not downgrade a stronger estimate just because a fallback lookup
+        // returned a different country. A same-strength new result may correct
+        // an earlier provisional set, but remains an estimate.
+        if(this.#plan&&observedCountry&&observed?.countryEvidence&&evidenceRank(observed)>=evidenceRank(prior)){
+          const correct=observedCountry!==this.#plan.countryCode || !prior?.countryEvidence || evidenceRank(observed)>evidenceRank(prior) ||
+            (prior.countryFallback&&!observed.countryFallback) || prior.countryConflict!==observed.countryConflict;
+          if(correct){repaired+=this.#correctPlan(observed,observedCountry);changed=true;}
         }
-        if (!this.#plan && countryCode && location) changed = this.#makePlan(countryCode,location) || changed;
-        if (location) for (const pin of this.list()) {
-          if (this.#hasLocation(pin) || this.#plan?.slots.some(seed => seed.id === pin.id)) continue;
+        if(this.#plan){location=this.#plan.location || location;countryCode=this.#plan.countryCode;}
+        else if(observedCountry&&observed?.countryEvidence){
+          countryCode=observedCountry;
+          const home=this.#rows.get('home');
+          if(this.#autoHome(home)&&home.location.geohash!==observed.geohash&&evidenceRank(observed)>=evidenceRank(home.location))repair(home,observed);
+        }else if(!this.#plan&&countryCode!==observedCountry){
+          // Preserve the legacy HOME-derived seed when no 079 evidence exists.
+          location=this.#rows.get('home')?.location||location;
+        }
+        if(location){const home=this.#rows.get('home');if(!this.#hasLocation(home))repair(home,location);}
+        if(!this.#plan&&countryCode&&location)changed=!!this.#makePlan(countryCode,location)||changed;
+        if(location)for(const pin of this.list()){
+          if(this.#hasLocation(pin)||this.#plan?.slots.some(seed=>seed.id===pin.id))continue;
           repair(pin,location);
         }
-        if (this.#plan) for (const seed of this.#plan.slots) {
-          if (this.#slotComplete(seed)) continue;
-          const old = this.#rows.get(seed.id);
-          if (old) { repair({...old,district:seed.district},seed.location); continue; }
-          const hadRecord = this.store.getItem(storagePrefix + seed.id) !== null;
-          const saved = this.#write(seed); first ??= saved;
-          if (hadRecord) repaired++; else created++;
-          changed = true;
+        if(this.#plan)for(const seed of this.#plan.slots){
+          if(this.#slotComplete(seed))continue;
+          const old=this.#rows.get(seed.id);
+          if(old){repair({...old,district:seed.district},seed.location);continue;}
+          const hadRecord=this.store.getItem(storagePrefix+seed.id)!==null;
+          const saved=this.#write(seed);first??=saved;
+          if(hadRecord)repaired++;else created++;
+          changed=true;
         }
-        return {pin:first || this.#rows.get('home'),location,countryCode:countryCode || null,
-          complete:!this.needsBootstrap(),districtsComplete:this.#districtsComplete(),created,repaired};
-      } finally { if (changed) this.#changed(); }
+        return {pin:first||this.#rows.get('home'),location:this.#plan?.location||location,countryCode:countryCode||null,
+          observedCountryCode:observedCountry||null,complete:!this.needsBootstrap(),districtsComplete:this.#districtsComplete(),created,repaired};
+      } finally {if(changed)this.#changed();}
     });
   }
-  saveWithLock(input) { return navigator.locks.request('oz.geo.pins.mutate', () => { this.#reload(); return this.save(input); }); }
-  removeWithLock(id) { return navigator.locks.request('oz.geo.pins.mutate', () => { this.#reload(); return this.remove(id); }); }
-  restorePrivateWithLock(snapshot) { return navigator.locks.request('oz.geo.pins.mutate', () => { this.#reload(); return this.restorePrivate(snapshot); }); }
+  saveWithLock(input) { return navigator.locks.request('oz.geo.pins.mutate', () => { this.#resumeCorrection(); this.#reload(); return this.save(input); }); }
+  removeWithLock(id) { return navigator.locks.request('oz.geo.pins.mutate', () => { this.#resumeCorrection(); this.#reload(); return this.remove(id); }); }
+  restorePrivateWithLock(snapshot) { return navigator.locks.request('oz.geo.pins.mutate', () => { this.#resumeCorrection(); this.#reload(); return this.restorePrivate(snapshot); }); }
   useHomeAreaWithLock() {
     return navigator.locks.request('oz.geo.pins.mutate', () => {
-      this.#reload();
+      this.#resumeCorrection(); this.#reload();
       const home = this.#rows.get('home'), area = this.area.context();
       // Only release a fixed HOME after a replacement area actually exists.
       if (!area || !cellPattern.test(area.geohash) || (area.source === 'device' && !(area.acquiredAt + this.freshForMs > Date.now()))) return false;
@@ -262,6 +337,7 @@ export class PinCollection extends EventTarget {
     const row = {...(old || {id:crypto.randomUUID(),source:'designated',enabled:true,precision:widestPinPrecision}),...patch};
     if (row.precision > 5 && old?.precision !== row.precision) throw Error('New Pins support a maximum GeoHash precision of five.');
     const moved = Object.hasOwn(patch,'lat') || Object.hasOwn(patch,'lon');
+    if (moved && (!old || (hasCenter(old) && (row.lat!==old.lat||row.lon!==old.lon)))) row.manualCenter=true;
     if (old?.location?.source === 'geoip' && !Object.hasOwn(patch,'location') && (row.lat !== old.lat || row.lon !== old.lon)) delete row.location;
     if (row.id === 'home' && moved) {
       if (old?.location && !old.homeFallback) row.homeFallback = old.location;
@@ -333,4 +409,4 @@ export class PinCollection extends EventTarget {
   }
 }
 
-/* OZ resource 078 */
+/* OZ resource 079 */

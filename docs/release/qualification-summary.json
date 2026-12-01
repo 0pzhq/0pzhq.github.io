@@ -1,21 +1,63 @@
 {
-  "version": "078",
-  "parent": "077",
-  "status": "IMPLEMENTED_AND_CHECKS_PASSED_WITH_GRAPHICAL_ACCEPTANCE_UNVERIFIED",
-  "checked_at": "2026-12-01T01:41:57.078920+02:00",
-  "controlled_checks": 108,
-  "coordinator_checks": 4,
-  "live_checks": 10,
-  "deployment_checks": 13,
-  "http_checks": 294,
-  "graphical_browser_executed": false,
-  "native_shared_worker_executed": false,
-  "native_service_worker_executed": false,
-  "cloud_browser_attempt": {
-    "local_host": "connection refused",
-    "inspection": "blocked by browser URL policy",
-    "workaround_attempted": false
-  },
-  "deployed_externally": false,
-  "resource_manifest_sha256": "583ef4f845029dd9896ebd14e515a442d9fa21bfcf3ca6a5002e2cc339906d7b"
+  "release": "079",
+  "parent": "078",
+  "status": "CONTROLLED_QUALIFICATION_PASS",
+  "test_groups": [
+    {
+      "report": "geoip-contract.json",
+      "checks": 41,
+      "result": "PASS"
+    },
+    {
+      "report": "pin-regression.json",
+      "checks": 26,
+      "result": "PASS"
+    },
+    {
+      "report": "pin-integration.json",
+      "checks": 10,
+      "result": "PASS"
+    },
+    {
+      "report": "geographic-coordinator.json",
+      "checks": 4,
+      "result": "PASS"
+    },
+    {
+      "report": "pin-manager-dom.json",
+      "checks": 13,
+      "result": "PASS"
+    },
+    {
+      "report": "host-trace.json",
+      "checks": 6,
+      "result": "PASS"
+    },
+    {
+      "report": "pin-selection.json",
+      "checks": 12,
+      "result": "PASS"
+    },
+    {
+      "report": "public-ip-tests.json",
+      "checks": 20,
+      "result": "PASS"
+    }
+  ],
+  "total_controlled_checks": 132,
+  "native_browser": false,
+  "live_079_server_test": false,
+  "limitations": [
+    "Country evidence is an HTTP egress estimate, not verified physical location.",
+    "When the host does not expose a usable Cloudflare trace, use configured public-IP echo and OZ-SERVER lookup. The server database can disagree; no independent country verification is promised for this branch.",
+    "No native browser, real map tiles, live MQTT, SharedWorker or production deployment was performed for 079 in this environment.",
+    "All enabled Pins retain geographic subscriptions; the migrated selection changes the displayed scope only."
+  ],
+  "deployment_checks": [
+    "Verified exact 078 overlay file hashes",
+    "Verified resource byte sizes and release revisions",
+    "Verified index HTML and binary alias identity",
+    "Syntax checked all changed JavaScript modules",
+    "Verified ZIP integrity and exact incremental overlay reconstruction"
+  ]
 }

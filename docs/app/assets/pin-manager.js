@@ -107,7 +107,7 @@ function localize(container) {
   container.dir = locale() === "he" ? "rtl" : "ltr";
 }
 function locationLabel(location) {
-  return location?.countryFallback ? "Approximate country area" : location?.coordinateSource === "discovery-grid" ? "Discovery area" : "Approximate IP location";
+  return location?.countryFallback ? "Approximate country area" : location?.coordinateSource === "discovery-grid" ? "Discovery area" : location?.countryEvidence === "host-trace" ? "Approximate IP location" : "Provisional IP location";
 }
 
 export function installPinManager({ root, pins, area, subscriptions, acquire, pause, geoip }) {
@@ -224,15 +224,19 @@ export function installPinManager({ root, pins, area, subscriptions, acquire, pa
   function renderLocation() {
     const snapshot = geoip?.snapshot ?? {};
     const state = snapshot.state;
-    const location = snapshot.location ?? pins.get('home')?.location;
+    const location = pins.appliedLocation?.() ?? pins.get('home')?.location;
     const busy = ['locating', 'querying', 'rate-limited'].includes(state);
     const failed = ['unresolved', 'contract-unavailable', 'unavailable', 'coarse-context'].includes(state);
     const country = location?.country || location?.countryCode;
+    const observed = snapshot.observedCountryCode;
+    const note = location?.countryConflict ? ' · ' + text('Country sources disagree; using an approximate country area.') :
+      observed && observed !== location?.countryCode ? ' · ' + text('Different country estimate received; saved discovery area preserved.') :
+      location && location.countryEvidence !== 'host-trace' ? ' · ' + text('Country estimate is provisional.') : '';
+    const saved = country ? text(locationLabel(location)) + ' · ' + country + note : '';
     get('pin-location-status').textContent = busy ? text('Finding approximate location…') :
       state === 'awaiting-connection' ? text('Waiting for connection…') :
-      failed ? text('Location unavailable. Retry or choose on the map.') :
-      country ? text(locationLabel(location)) + ' · ' + country : '';
-    get('pin-location-retry').hidden = !failed;
+      failed ? (saved ? saved + ' · ' + text('Location refresh failed. Retry or choose on the map.') : text('Location unavailable. Retry or choose on the map.')) : saved;
+    get('pin-location-retry').hidden = busy || !(failed || country);
     get('pin-location-progress').hidden = !get('pin-location-status').textContent;
   }
 
@@ -549,4 +553,4 @@ function createEditor(dialog, pins, original, deviceArea, openDevice, geoip) {
   }, dispose() { live = false; geoip?.removeEventListener("change", applyGeoIp); mapView?.dispose(); } };
 }
 
-/* OZ resource 078 */
+/* OZ resource 079 */

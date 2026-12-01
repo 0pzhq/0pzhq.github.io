@@ -13,7 +13,7 @@ import {SpotVisitors054} from "./spot-visitors.js";
 import { HTTPSCatalogController } from "./catalog-https.js";
 import {TopicHeat} from "./topic-heat.js";
 import {SpotLists054,spotText054,rangeCoverage054} from "./spot-lists.js";
-import {pinViewText, renderViewSelector, spotOrigins} from "./pin-views.js";
+import {pinViewText, renderViewSelector, selectValidPinId, spotOrigins} from "./pin-views.js";
 import { installPinManager } from "./pin-manager.js";
 import {GeoIpBootstrap} from "./geoip-bootstrap.js";
 import {aw as geoIpEncode, X as geoIpBounds} from "./index.js";
@@ -9465,7 +9465,8 @@ function Ub(t, e, n, s) {
     m = 0,
     radarEntry = null, radarPin = "", browsePin = "", livePin = "";
   function scopeFor(id) {
-    return id && pins.resolve(id) ? [pins.resolve(id)] : pins.enabled();
+    const pin = pins.resolve(id);
+    return pin ? [pin] : [];
   }
   function supportedRange(scope) {
     return Math.max(3, ...scope.map(pin => pin.geohash.length));
@@ -10118,6 +10119,7 @@ function Ub(t, e, n, s) {
   };
   const oz51PinDialog=Pe('oz51-pin-dialog'), oz51PinButton=Pe('oz51-pin-switch');
   function oz51SelectPin(value){
+    if (!pins.resolve(value)) return;
     livePin=browsePin=radarPin=value; radarZoom=1;k();x();
   }
   function oz51PinSelector(){const screen=Ye().screen;return screen==='live'||(Q('device').hasAttribute('data-oz-hud')&&screen!=='spots')?Pe('live-view-pin'):Pe('spot-view-pin');}
@@ -10176,6 +10178,16 @@ function Ub(t, e, n, s) {
     for(const [index,node] of [...Pe('live-tabs').querySelectorAll('[data-live-label]')].entries())node.textContent=liveText[index];
     for(const button of Pe('live-tabs').querySelectorAll('[data-spot-mode]'))button.setAttribute('aria-pressed',String(p.screen==='spots'&&button.dataset.spotMode===(radar?'radar':a)));
     for(const button of Pe('oz54-list-controls').querySelectorAll('[data-spot-sort]')){button.textContent=text054[button.dataset.spotSort];button.setAttribute('aria-pressed',String(button.dataset.spotSort===spotSort054));}
+    // Migrate legacy All Pins/empty/stale choices only when real Pins exist.
+    // Preserve a valid saved selection; synchronise all three view selectors.
+    // Never persist an empty selection during asynchronous Pin startup.
+    if (allPins.length) {
+      const preferred = p.screen === "spots" ? (radar ? [radarPin,browsePin,livePin] : [browsePin,livePin,radarPin]) : [livePin,browsePin,radarPin];
+      const current = selectValidPinId(allPins, preferred);
+      if (livePin !== current || browsePin !== current || radarPin !== current) {
+        livePin=browsePin=radarPin=current; radarZoom=1; k();
+      }
+    }
     const selectedView = renderViewSelector(Pe("spot-view-pin"),Pe("spot-view-pin-label"),allPins,radar ? radarPin : browsePin,labels,radar);
     const liveSelected=renderViewSelector(Pe("live-view-pin"),Pe("live-view-pin-label"),allPins,livePin,labels);
     oz51DrawPinBar();
@@ -14751,3 +14763,5 @@ if ("serviceWorker" in navigator) {
 }
 
 /* OZ resource 077 */
+
+/* OZ resource 079 */

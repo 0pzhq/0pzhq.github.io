@@ -13,16 +13,23 @@ const copy = {
 export function pinViewText(locale) {
   return copy[String(locale).toLowerCase().split('-')[0]] ?? copy.en;
 }
+// The current view always refers to a real, enabled, resolved Pin. Callers
+// persist this choice once; invalid legacy selections are migrated, not rerolled
+// on each render. The scope is supplied by PinCollection.enabled().
+export function selectValidPinId(scope, preferred = [], random = Math.random) {
+  if (!scope.length) return '';
+  for (const id of preferred) if (id && scope.some(pin => pin.id === id)) return id;
+  return scope[Math.min(scope.length - 1, Math.max(0, Math.floor(random() * scope.length) || 0))].id;
+}
 export function renderViewSelector(select, label, scope, selected, text, radar=false) {
   const options = scope.map(pin => [pin.id,pin.name]);
-  if (!radar && scope.length) options.unshift(['',text.all]);
   if (!scope.length) options.push(['',text.none]);
   const signature = JSON.stringify(options);
   if (select.dataset.options !== signature) {
     select.replaceChildren(...options.map(([value,name]) => new Option(name,value)));
     select.dataset.options = signature;
   }
-  select.value = scope.some(pin => pin.id === selected) ? selected : radar && scope.length ? scope[0].id : '';
+  select.value = selectValidPinId(scope, [selected]);
   select.disabled = options.length < 2;
   label.textContent = radar ? text.radar : text.pins;
   select.title = scope.map(pin => pin.name).join(' · ');
@@ -40,3 +47,5 @@ export function spotOrigins(record, cell, scope, precision, minReceivedAt) {
 }
 
 /* OZ resource 067 */
+
+/* OZ resource 079 */

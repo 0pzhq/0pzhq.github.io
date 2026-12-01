@@ -1,4 +1,4 @@
-// OZ-CLIENT-078. IP echo only; geographic lookup belongs to OZ-SERVER.
+// OZ-CLIENT-079. IP echo and optional same-origin country evidence; MQTT geographic lookup belongs to OZ-SERVER.
 // No identity, persona, credential, or application payload is accepted here.
 export const PUBLIC_IP_DEFAULTS = Object.freeze({
   url: 'https://api64.ipify.org?format=json',
@@ -77,8 +77,7 @@ export function validatePublicIp(value) {
   return {ip: canonicalV6(w), family: 6};
 }
 
-async function smallResponse(response) {
-  const limit = 512;
+async function smallResponse(response, limit = 512) {
   const declared = Number(response.headers?.get?.('content-length'));
   if (declared > limit) throw new Error('response-too-large');
   if (!response.body?.getReader) {
@@ -164,4 +163,46 @@ export function createPublicIpDiscovery(configuration = {}, dependencies = {}) {
   });
 }
 
-/* OZ resource 078 */
+// 079: same-origin edge country and IP, when the hosting service exposes a
+// Cloudflare trace. Do not send OZ credentials or identity; no cross-origin
+// trace requests, no raw trace/IP persistence. Other hosts fall back to ipify.
+export function parseHostTrace(raw, hostname) {
+  if (typeof raw !== 'string' || raw.length > 4096) return null;
+  const fields = new Map();
+  for (const line of raw.split(/\r?\n/)) {
+    const i=line.indexOf('='); if(i<1) continue;
+    const key=line.slice(0,i); if(!['h','ip','loc'].includes(key))continue;
+    if(fields.has(key))return null; fields.set(key,line.slice(i+1).trim());
+  }
+  if(fields.get('h')?.toLowerCase()!==hostname.toLowerCase())return null;
+  const address=validatePublicIp(fields.get('ip')), countryCode=fields.get('loc');
+  if(!address||!/^[A-Z]{2}$/.test(countryCode??'')||['XX','T1'].includes(countryCode))return null;
+  return {ok:true,...address,countryCode,provider:'host-trace'};
+}
+export function createBootstrapIpDiscovery(configuration={}, dependencies={}) {
+  const fallback=createPublicIpDiscovery(configuration,dependencies);
+  const fetcher=dependencies.fetch || globalThis.fetch?.bind(globalThis);
+  let active, forgotten=false, controller;
+  async function discover(){
+    if(configuration.enabled!==false&&configuration.hostCountry!==false&&fetcher){
+      let url;try{url=new URL('/cdn-cgi/trace',dependencies.origin??globalThis.location?.origin);}catch{}
+      if(url?.protocol==='https:'){
+        controller=new AbortController();let timer;
+        const timeout=Number(configuration.hostCountryTimeoutMs)||2500;
+        const bounded=new Promise(resolve=>{timer=setTimeout(()=>{controller.abort();resolve(null);},Math.min(5000,Math.max(500,timeout)));});
+        const read=(async()=>{try{
+          const response=await fetcher(url.href,{method:'GET',mode:'same-origin',credentials:'omit',cache:'no-store',redirect:'error',referrerPolicy:'no-referrer',signal:controller.signal});
+          if(!response.ok||!/^text\/plain(?:;|$)/i.test(response.headers?.get('content-type')??''))return null;
+          return parseHostTrace(await smallResponse(response,4096),url.hostname);
+        }catch{return null;}})();
+        let trace;try{trace=await Promise.race([read,bounded]);}finally{clearTimeout(timer);controller.abort();}
+        if(forgotten)return {ok:false,reason:'discarded'};
+        if(trace)return trace;
+      }
+    }
+    return forgotten?{ok:false,reason:'discarded'}:fallback.discover();
+  }
+  return Object.freeze({discover(){if(forgotten)return Promise.resolve({ok:false,reason:'discarded'});return active??=discover().then(value=>forgotten?{ok:false,reason:'discarded'}:value);},forget(){forgotten=true;controller?.abort();fallback.forget();active=null;}});
+}
+
+/* OZ resource 079 */
