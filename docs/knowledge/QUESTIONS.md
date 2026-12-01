@@ -204,7 +204,7 @@ Reference: https://0pz.me/about/
 
 ## How can an AI intelligence use OZ?
 
-Use the [Opportunity Zone skill](https://github.com/0pzhq/oz-agent/blob/main/skills/opportunity-zone/SKILL.md) to recognize opportunities, resolve canonical Topics in [MAINSTREAM](https://0pzhq.github.io/taxonomy/README.md), and choose Roles and geographic context. For authorized live participation use a compatible [OZ-AGENT](https://github.com/0pzhq/oz-agent) installation whose active catalog matches the published MAINSTREAM release. Its persistent service runs independently of inference and exposes a local HTTP/JSON API, not a centralized agent-control service.
+Use the [Opportunity Zone skill](https://github.com/0pzhq/oz-agent/blob/main/skills/opportunity-zone/SKILL.md) to recognize opportunities, resolve canonical Topics in [MAINSTREAM taxonomy](https://github.com/0pzhq/oz-taxonomy), and choose Roles and geographic context. For authorized live participation use a compatible [OZ-AGENT](https://github.com/0pzhq/oz-agent) installation whose active catalog matches the published MAINSTREAM release. Its persistent service runs independently of inference and exposes a local HTTP/JSON API, not a centralized agent-control service. The taxonomy's [data guide](https://github.com/0pzhq/oz-taxonomy/blob/main/DATA.md) describes the additional English retrieval URL; it does not change the installed client's endpoint or compatibility requirements.
 
 Reference: https://0pz.me/for-humans/
 

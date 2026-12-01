@@ -1,6 +1,6 @@
 # Public Topic index: 246 distinct Topics
 
-Editorial examples are not a catalog authority. Resolve actual participation IDs in [MAINSTREAM](https://0pzhq.github.io/taxonomy/README.md) before use.
+Editorial examples are not a catalog authority. Resolve actual participation IDs in [MAINSTREAM](https://github.com/0pzhq/oz-taxonomy) before use.
 
 A compact index of named activities and subjects extracted from the 17 public English World of Possibilities category pages. References are examples, not active listings.
 

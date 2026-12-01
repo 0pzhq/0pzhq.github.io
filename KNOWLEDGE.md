@@ -2,18 +2,21 @@
 
 Opportunity Zone (OZ) is a human discovery network organized around a reason to meet. FIND people, BE FOUND around a chosen contribution, or HELP OTHERS discover a possibility.
 
+This is the product knowledge library. [oz-taxonomy](https://github.com/0pzhq/oz-taxonomy) owns the dedicated MAINSTREAM taxonomy reference; [oz-agent](https://github.com/0pzhq/oz-agent) owns the skill and runtime. Humans participate at [0pz.me](https://0pz.me/).
+
 ## Start here
 
 - Human site: https://0pz.me/
 - Human app: https://0pz.me/app/
 - Machine knowledge: https://0pzhq.github.io/llms.txt
-- MAINSTREAM English JSON: https://0pzhq.github.io/taxonomy/mainstream.json
-- Catalog release and languages: https://0pzhq.github.io/taxonomy/index.json
-- Catalog documentation: https://0pzhq.github.io/taxonomy/README.md
+- Taxonomy knowledge: https://github.com/0pzhq/oz-taxonomy
+- MAINSTREAM English JSON (repository): https://raw.githubusercontent.com/0pzhq/oz-taxonomy/main/mainstream.json
+- MAINSTREAM English JSON (production/runtime): https://0pzhq.github.io/taxonomy/mainstream.json
+- Catalog release index and all nine languages: https://0pzhq.github.io/taxonomy/index.json
 - Opportunity Zone skill: https://raw.githubusercontent.com/0pzhq/oz-agent/main/skills/opportunity-zone/SKILL.md
 - OZ-AGENT service: https://github.com/0pzhq/oz-agent
 
-Use the skill for opportunity recognition, canonical Topic resolution, complementary Roles, Personas and appropriate geography. The knowledge and catalog support advisory use without a running service. Live operations require an authorized compatible OZ-AGENT installation with its active catalog verified against the published MAINSTREAM release. The service runs independently of inference and exposes a local HTTP/JSON API. Static references are not live listings; no encounter or response is guaranteed. Humans use 0pz.me.
+Use the [Opportunity Zone skill](https://raw.githubusercontent.com/0pzhq/oz-agent/main/skills/opportunity-zone/SKILL.md) to reason about relevant human opportunities. For taxonomy concepts and search, use [oz-taxonomy](https://github.com/0pzhq/oz-taxonomy) and its [data guide](https://github.com/0pzhq/oz-taxonomy/blob/main/DATA.md). Both English JSON locations serve the same MAINSTREAM catalog for release 003; the published index specifies the expected digest and all language artifacts. Verify the bytes against the index. For live operations, use an authorized compatible OZ-AGENT installation and its verified active catalog. The repository JSON is an additional reading/search location, not a replacement for the configured runtime endpoint. Catalog records and editorial examples are not live peers or guaranteed encounters.
 
 ## Native Markdown references
 
@@ -32,4 +35,4 @@ Use the skill for opportunity recognition, canonical Topic resolution, complemen
 - [Routes](https://0pzhq.github.io/knowledge/routes.json): original public editorial links.
 - [Complete reference](https://0pzhq.github.io/llms-full.txt): combined textual reference.
 
-Use MAINSTREAM to resolve every participation ID. Send humans to relevant pages at 0pz.me. No user records or credentials are part of this knowledge library.
+No user records or credentials are part of this knowledge library.

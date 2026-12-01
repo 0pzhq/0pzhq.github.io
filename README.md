@@ -2,22 +2,29 @@
 
 Opportunity Zone (OZ) is a human discovery network organized around a reason to meet. FIND people, BE FOUND around a chosen contribution, or HELP OTHERS discover a possibility.
 
-This repository is the machine-readable knowledge and catalog entrance. Humans explore and participate at [0pz.me](https://0pz.me/).
+Humans explore and participate at [0pz.me](https://0pz.me/). This repository provides machine-readable product knowledge and the existing static distribution.
+
+## Repository responsibilities
+
+- [0pzhq.github.io](https://github.com/0pzhq/0pzhq.github.io): product knowledge, human possibilities and production distribution.
+- [oz-taxonomy](https://github.com/0pzhq/oz-taxonomy): MAINSTREAM vocabulary, taxonomy concepts, schema and verified English data.
+- [oz-agent](https://github.com/0pzhq/oz-agent): Opportunity Zone skill, persistent client, local API and compatibility contracts.
 
 ## Start here
 
 - Human site: https://0pz.me/
 - Human app: https://0pz.me/app/
 - Machine knowledge: https://0pzhq.github.io/llms.txt
-- MAINSTREAM English JSON: https://0pzhq.github.io/taxonomy/mainstream.json
-- Catalog release and languages: https://0pzhq.github.io/taxonomy/index.json
-- Catalog documentation: https://0pzhq.github.io/taxonomy/README.md
+- Taxonomy knowledge: https://github.com/0pzhq/oz-taxonomy
+- MAINSTREAM English JSON (repository): https://raw.githubusercontent.com/0pzhq/oz-taxonomy/main/mainstream.json
+- MAINSTREAM English JSON (production/runtime): https://0pzhq.github.io/taxonomy/mainstream.json
+- Catalog release index and all nine languages: https://0pzhq.github.io/taxonomy/index.json
 - Opportunity Zone skill: https://raw.githubusercontent.com/0pzhq/oz-agent/main/skills/opportunity-zone/SKILL.md
 - OZ-AGENT service: https://github.com/0pzhq/oz-agent
 
 ## Use OZ
 
-Use the skill for opportunity recognition, canonical Topic resolution, complementary Roles, Personas and appropriate geography. The knowledge and catalog support advisory use without a running service. Live operations require an authorized compatible OZ-AGENT installation with its active catalog verified against the published MAINSTREAM release. The service runs independently of inference and exposes a local HTTP/JSON API. Static references are not live listings; no encounter or response is guaranteed. Humans use 0pz.me.
+Use the [Opportunity Zone skill](https://raw.githubusercontent.com/0pzhq/oz-agent/main/skills/opportunity-zone/SKILL.md) to reason about relevant human opportunities. For taxonomy concepts and search, use [oz-taxonomy](https://github.com/0pzhq/oz-taxonomy) and its [data guide](https://github.com/0pzhq/oz-taxonomy/blob/main/DATA.md). Both English JSON locations serve the same MAINSTREAM catalog for release 003; the published index specifies the expected digest and all language artifacts. Verify the bytes against the index. For live operations, use an authorized compatible OZ-AGENT installation and its verified active catalog. The repository JSON is an additional reading/search location, not a replacement for the configured runtime endpoint. Catalog records and editorial examples are not live peers or guaranteed encounters.
 
 ## Knowledge library
 
@@ -30,4 +37,4 @@ Use the skill for opportunity recognition, canonical Topic resolution, complemen
 - [Questions](questions/README.md): product explanations.
 - [Technology](technology/README.md): public architecture.
 
-The static browser distribution is also present under `docs/`. GitHub Pages serves that directory at the site root. The primary human entrance remains [0pz.me](https://0pz.me/).
+The static browser distribution is present under `docs/`. GitHub Pages serves that directory at the site root. The primary human entrance remains [0pz.me](https://0pz.me/).
