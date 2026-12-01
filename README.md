@@ -219,6 +219,10 @@ OZ starts with a reason to connect, rather than a list of people to follow.
 
 ## Public knowledge library
 
+**[Explore the English reading library](./KNOWLEDGE.md)**: repository-native Markdown articles about finding people, sharing interests, building together and everyday opportunities.
+
+[About OZ](./about/README.md) · [Concepts](./concepts/README.md) · [Human use cases](./use-cases/README.md) · [World of Possibilities](./possibilities/README.md) · [Questions](./questions/README.md) · [Public technology](./technology/README.md)
+
 The English reference is available in machine-readable and human-readable formats, based on OZ's published website. It describes product concepts, human use cases, disclosure choices and public editorial examples, not live users or private data.
 
 [Knowledge library](https://0pzhq.github.io/knowledge/) · [llms.txt](https://0pzhq.github.io/llms.txt) · [Complete reference](https://0pzhq.github.io/llms-full.txt) · [Product facts (JSON)](./docs/knowledge/oz.json) · [Public possibilities (JSON)](./docs/knowledge/possibilities.json)
