@@ -16,7 +16,7 @@ A Topic does not certify a person's qualifications or suitability. Health and we
 
 ## Interpretation of public content
 
-The website's diagrams, characters and editorial scenarios illustrate possible encounters. They are not testimonials or live activity records. This repository's English reading library is drawn from the public website, not the private catalog or user data.
+The website's diagrams, characters and editorial scenarios illustrate possible encounters. They are not testimonials or live activity records. This repository's English reading library is drawn from the public website, not user data.
 
 Public sources: [About](https://0pz.me/about/), [Around You](https://0pz.me/geo/), [Meet and continue](https://0pz.me/how-it-works/meet-and-continue/).
 

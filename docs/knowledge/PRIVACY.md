@@ -30,8 +30,8 @@ Sources: https://0pz.me/geo/ and https://0pz.me/geo/geography-without-guesswork/
 
 ## Website analytics
 
-The About page in the reference snapshot describes Umami Cloud for visits, approximate location derived from IP, and interactions with public examples. Its notice says the website sends public content and control identifiers rather than Persona identities, messages or app state. This is the published notice at the source revision, not an independent assessment of all current network traffic or providers. Check the current [About page](https://0pz.me/about/) for applicable analytics information.
+Consult the current [About page](https://0pz.me/about/) for the applicable analytics notice. This knowledge library is not an audit of website, app or network traffic.
 
 ## Boundaries of this reference
 
-No personal data, conversations, location histories, live peer identities, private catalogs, credentials or access tokens are included in this library. This reference does not certify encryption, anonymity, compliance, data retention periods, moderation practices or security guarantees that the public material does not establish. Use the product's actual disclosure controls; make meeting choices appropriate to the context.
+No personal data, conversations, location histories, live peer identities, credentials or access tokens are included in this library. This reference does not certify encryption, anonymity, compliance, data retention periods, moderation practices or security guarantees that the public material does not establish. Use the product's actual disclosure controls; make meeting choices appropriate to the context.

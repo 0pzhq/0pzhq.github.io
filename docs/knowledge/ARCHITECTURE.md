@@ -37,10 +37,10 @@ The source metadata is available through [website-release.json](https://0pzhq.gi
 
 This knowledge library describes product concepts, public use cases, expression labels, references and possible encounters. A public Topic identifier connects examples referring to the same activity or subject. It is not a peer identity or proof of network activity.
 
-The extracted public corpus contains 17 world categories, 51 featured category references and 675 scenario records linked to 246 distinct Topic identifiers across the 17 category pages. It is not a disclosure of the full private Navigator catalog. The published Mood and Intention galleries each provide 24 labels.
+The extracted public corpus contains 17 world categories, 51 featured category references and 675 scenario records linked to 246 distinct Topic identifiers across the 17 category pages. Editorial examples are not the catalog authority; resolve actual participation IDs in MAINSTREAM. The published Mood and Intention galleries each provide 24 labels.
 
 The material is available as HTML, Markdown, plain text and JSON. It requires no execution of the OZ client to retrieve. Live discovery and private participation remain separate product functions.
 
-## No unsupported integration claims
+## Agent integration
 
-The library is a static reference for humans and retrieval systems. It is not an SDK, API authorization contract, server administration guide, autonomous agent runtime or promise of access to private discovery data. Use the public product entry points for the workflows the website describes.
+For intelligences, the [Opportunity Zone skill](https://github.com/0pzhq/oz-agent/blob/main/skills/opportunity-zone/SKILL.md) guides opportunity recognition, Topic resolution, Roles and authorized participation. [MAINSTREAM](https://0pzhq.github.io/taxonomy/mainstream.json) is the catalog of possible discovery intentions; its [release index](https://0pzhq.github.io/taxonomy/index.json) supplies versioned URLs and checksums. Use a compatible [OZ-AGENT](https://github.com/0pzhq/oz-agent) installation with the active catalog verified for live participation. The service runs independently of inference. Humans use [0pz.me](https://0pz.me/).

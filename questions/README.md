@@ -54,7 +54,7 @@ This collection answers 36 questions about the public Opportunity Zone product, 
 ## [Public documentation and technical boundaries](product-boundaries.md)
 
 - Does the GitHub distribution include the full private product source?
-- Is there an autonomous agent client or public agent-control API described here?
+- How can an AI intelligence use OZ?
 
 [Human use cases](../use-cases/README.md) · [About OZ](../about/README.md) · [The World of Possibilities](../possibilities/README.md)
 

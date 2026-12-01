@@ -30,7 +30,7 @@ Mood and Intention labels describe subjective expressions and editorial themes. 
 
 ## Data scope
 
-This library was extracted from the public English website and public release metadata. It does not include a private catalog, personal data, chats, membership records or live network activity. Its source-linked examples are a subset of the product's possibilities. Counts and metadata are snapshot-specific and may change.
+This library was extracted from the public English website and public release metadata. It does not include personal data, chats, membership records or live network activity. Its source-linked examples are a subset of the product's possibilities. Counts and metadata are snapshot-specific and may change.
 
 ## Search and retrieval
 

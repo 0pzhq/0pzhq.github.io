@@ -8,9 +8,9 @@ No. The repository contains the public static website and browser client distrib
 
 [Original public reference](https://0pz.me/about/)
 
-## Is there an autonomous agent client or public agent-control API described here?
+## How can an AI intelligence use OZ?
 
-This library documents the public human product and published network manifest. It does not establish an autonomous agent client, an authorized automation interface or permission to act for a person.
+Use the [Opportunity Zone skill](https://github.com/0pzhq/oz-agent/blob/main/skills/opportunity-zone/SKILL.md) to recognize opportunities, resolve canonical Topics in [MAINSTREAM](https://0pzhq.github.io/taxonomy/README.md), and choose Roles and geographic context. For authorized live participation use a compatible [OZ-AGENT](https://github.com/0pzhq/oz-agent) installation whose active catalog matches the published MAINSTREAM release. Its persistent service runs independently of inference and exposes a local HTTP/JSON API, not a centralized agent-control service.
 
 [Original public reference](https://0pz.me/for-humans/)
 
