@@ -7,10 +7,12 @@
 
 <p align="center"><strong>Find people. Be found. Help others discover.</strong></p>
 
+<h2 align="center">🌐 <a href="https://0pz.me/">0pz.me</a></h2>
+<p align="center"><strong>The official home of Opportunity Zone.</strong><br>Discover OZ and join the network at <a href="https://0pz.me/">0pz.me</a>.</p>
+
 <p align="center">
   <a href="https://0pz.me/app/"><img src="https://img.shields.io/badge/ENTER_OZ-8B5CF6?style=for-the-badge" alt="Enter Opportunity Zone"></a>
-  <a href="https://0pz.me/"><img src="https://img.shields.io/badge/EXPLORE_0PZ.ME-172033?style=for-the-badge" alt="Explore the website"></a>
-  <a href="https://0pzhq.github.io/app/"><img src="https://img.shields.io/badge/GITHUB_PAGES_APP-24292F?style=for-the-badge" alt="Open the GitHub Pages app"></a>
+  <a href="https://0pz.me/"><img src="https://img.shields.io/badge/VISIT_0PZ.ME-172033?style=for-the-badge" alt="Explore the website"></a>
 </p>
 
 <p align="center">
@@ -91,14 +93,16 @@ OZ starts with a reason to connect, rather than a list of people to follow.
 
 ## About this repository
 
-This is the public static distribution of the Opportunity Zone website and browser client, served through GitHub Pages. Both public entrances connect to the same OZ discovery network.
+**[0pz.me](https://0pz.me/) is the official website and primary public entrance to Opportunity Zone.** For the full OZ experience, start there.
+
+This GitHub repository hosts an independent static distribution of the website and browser client. The GitHub Pages mirror is an alternative access point to the same discovery network.
 
 | Public entrance | Address |
 | :--- | :--- |
 | Official website | [0pz.me](https://0pz.me/) |
 | Official web app | [0pz.me/app/](https://0pz.me/app/) |
-| GitHub Pages mirror | [0pzhq.github.io](https://0pzhq.github.io/) |
-| GitHub Pages web app | [0pzhq.github.io/app/](https://0pzhq.github.io/app/) |
+| Alternative GitHub Pages mirror | [0pzhq.github.io](https://0pzhq.github.io/) |
+| Alternative GitHub Pages web app | [0pzhq.github.io/app/](https://0pzhq.github.io/app/) |
 
 The deployment is a static, multilingual web application with service workers, MQTT-based discovery and geographic discovery using GeoHash. This repository is not the complete development or server source repository.
 
