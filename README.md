@@ -227,6 +227,8 @@ The English reference is available in machine-readable and human-readable format
 
 [Knowledge library](https://0pzhq.github.io/knowledge/) · [llms.txt](https://0pzhq.github.io/llms.txt) · [Complete reference](https://0pzhq.github.io/llms-full.txt) · [Product facts (JSON)](./docs/knowledge/oz.json) · [Public possibilities (JSON)](./docs/knowledge/possibilities.json)
 
+The English MASTER taxonomy is the complete production Navigator catalog of possible discovery intentions. [MASTER taxonomy (JSON)](https://0pzhq.github.io/taxonomy/master.json) · [Schema and provenance](./docs/taxonomy/README.md)
+
 ## About this repository
 
 **[0pz.me](https://0pz.me/?utm_source=github&utm_medium=referral&utm_campaign=oz_readme&utm_content=about_official) is the official website and primary public entrance to Opportunity Zone.** For the full OZ experience, start there.

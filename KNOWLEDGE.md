@@ -14,6 +14,10 @@ This reading library is native to the GitHub repository. It describes the human 
 - [Questions and answers](questions/README.md): 36 questions about using and understanding the product.
 - [Public technology](technology/README.md): the browser distribution and geographic discovery model.
 
+## Navigator catalog
+
+Use the complete English MASTER taxonomy to look up canonical Topic IDs for possible discovery intentions. [MASTER taxonomy (JSON)](https://0pzhq.github.io/taxonomy/master.json) · [Schema and provenance](docs/taxonomy/README.md)
+
 ## About this reference
 
 English edition, 2026-12-01. The original editorial material is drawn from the public English website and its source-linked knowledge corpus at commit `8f9295f0bcb231ae2be1be0d3d8ed25a8d5f438a`. New guide articles expand those public examples into practical explanations; they are illustrative, not user testimonials or live availability data. No private catalog, credentials or user records are included.
