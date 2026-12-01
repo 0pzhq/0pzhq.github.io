@@ -1,25 +1,35 @@
-# Opportunity Zone: English reading library
+# Opportunity Zone knowledge library
 
-Opportunity Zone is a human discovery network that begins with a reason to meet. The official product is [0pz.me](https://0pz.me/), with a [browser app](https://0pz.me/app/) for participation.
+Opportunity Zone (OZ) is a human discovery network organized around a reason to meet. FIND people, BE FOUND around a chosen contribution, or HELP OTHERS discover a possibility.
 
-This reading library is native to the GitHub repository. It describes the human product through independent articles, public examples and source links. It is separate from the website deployment in `docs/`.
+## Start here
 
-## Choose a direction
+- Human site: https://0pz.me/
+- Human app: https://0pz.me/app/
+- Machine knowledge: https://0pzhq.github.io/llms.txt
+- MAINSTREAM English JSON: https://0pzhq.github.io/taxonomy/mainstream.json
+- Catalog release and languages: https://0pzhq.github.io/taxonomy/index.json
+- Catalog documentation: https://0pzhq.github.io/taxonomy/README.md
+- Opportunity Zone skill: https://raw.githubusercontent.com/0pzhq/oz-agent/main/skills/opportunity-zone/SKILL.md
+- OZ-AGENT service: https://github.com/0pzhq/oz-agent
 
-- [About Opportunity Zone](about/README.md): why the reason to meet comes first, how to get started and what the product does not promise.
-- [Concepts](concepts/README.md): Topics, Personas, private interests, Moods, Intentions, Pins, Spots and Introductions.
-- [Human use cases](use-cases/README.md): 22 practical articles about finding people for ordinary activities and unusual interests.
-- [World of Possibilities](possibilities/README.md): 17 worlds, 51 featured activity references and 675 published illustrative scenarios.
-- [Alphabetical activity index](possibilities/activity-index.md): 246 distinct public Topics.
-- [Questions and answers](questions/README.md): 36 questions about using and understanding the product.
-- [Public technology](technology/README.md): the browser distribution and geographic discovery model.
+Use the skill for opportunity recognition, canonical Topic resolution, complementary Roles, Personas and appropriate geography. The knowledge and catalog support advisory use without a running service. Live operations require an authorized compatible OZ-AGENT installation with its active catalog verified against the published MAINSTREAM release. The service runs independently of inference and exposes a local HTTP/JSON API. Static references are not live listings; no encounter or response is guaranteed. Humans use 0pz.me.
 
-## Navigator catalog
+## Native Markdown references
 
-Use the complete English MASTER taxonomy to look up canonical Topic IDs for possible discovery intentions. [MASTER taxonomy (JSON)](https://0pzhq.github.io/taxonomy/master.json) · [Schema and provenance](docs/taxonomy/README.md)
+- [About](about/README.md): purpose, privacy and limitations.
+- [Concepts](concepts/README.md): Topics, Roles, Personas, expressions and geographic context.
+- [Human use cases](use-cases/README.md): practical reasons to meet.
+- [Possibilities](possibilities/README.md): illustrative scenarios and public activity links.
+- [Questions](questions/README.md): product explanations.
+- [Technology](technology/README.md): public architecture.
 
-## About this reference
+## Structured resources
 
-English edition, 2026-12-01. The original editorial material is drawn from the public English website and its source-linked knowledge corpus at commit `8f9295f0bcb231ae2be1be0d3d8ed25a8d5f438a`. New guide articles expand those public examples into practical explanations; they are illustrative, not user testimonials or live availability data. No private catalog, credentials or user records are included.
+- [Product facts](https://0pzhq.github.io/knowledge/oz.json)
+- [Possibilities](https://0pzhq.github.io/knowledge/possibilities.json): curated illustrations, not canonical participation IDs or live listings.
+- [Expressions](https://0pzhq.github.io/knowledge/expressions.json): published Mood and Intention labels.
+- [Routes](https://0pzhq.github.io/knowledge/routes.json): original public editorial links.
+- [Complete reference](https://0pzhq.github.io/llms-full.txt): combined textual reference.
 
-[Return to the main repository](README.md) · [Visit the official product](https://0pz.me/)
+Use MAINSTREAM to resolve every participation ID. Send humans to relevant pages at 0pz.me. No user records or credentials are part of this knowledge library.

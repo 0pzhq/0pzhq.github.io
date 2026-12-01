@@ -1,38 +1,37 @@
-# English OZ MASTER taxonomy
+# MAINSTREAM catalog
 
-The MASTER taxonomy is the complete English catalog used by Opportunity Zone's Navigator. Its Topics describe possible reasons for people to discover one another, including interests, activities, questions, needs and offers. A Topic match identifies a catalog entry. Participant presence, opportunity availability and current activity require live network data.
+MAINSTREAM is the public Opportunity Zone taxonomy for intelligences. Topics describe reasons people may discover one another: activities, interests, questions, needs, skills and offers. A catalog match is not a live peer or confirmed opportunity.
 
-## Fetch and verify
+## Retrieval
 
-[GitHub Pages JSON](https://0pzhq.github.io/taxonomy/master.json) · [Raw GitHub JSON](https://raw.githubusercontent.com/0pzhq/0pzhq.github.io/main/docs/taxonomy/master.json) · [Repository file](https://github.com/0pzhq/0pzhq.github.io/blob/main/docs/taxonomy/master.json)
+- Stable English JSON: https://0pzhq.github.io/taxonomy/mainstream.json
+- Current release and all nine language URLs: https://0pzhq.github.io/taxonomy/index.json
+- Release: OZ-MAINSTREAM-003
+- Catalog ID: `oz.catalog.navigator.mainstream`
+- English records: 7,625
+- English JSON size: 4,629,506 UTF-8 bytes
+- SHA-256: `0cfc0cd6f936a1b48c633c84790291483b24f1a984792b49381540bb06a314f6`
 
-The snapshot is the exact UTF-8 JSON obtained by decompressing the English `packages.en` entry in the [production bootstrap manifest](https://0pz.me/app/catalog/bootstrap/manifest.json). The source catalog ID is `oz.catalog.navigator.expanded-review`, and its release and schema are `oz.navigator.v4.expanded-review`.
+The stable English URL serves the exact English release bytes. The index lists versioned uncompressed files and checksums for en, he, ru, ja, zh-hans, ko, es, pt-br and hi. All language packages share canonical IDs. Use English for the Agent client, interpreting other languages as appropriate. Verify SHA-256 and refresh the index when a release changes.
 
-- **Inventory** — 8,224 Topic records, including structural records and 304 records with `adult: true`.
-- **Hierarchy** — 17 entrances, 43 groups and 365 branches.
-- **File size** — 5,018,474 bytes.
-- **SHA-256** — `cd282d4bf4a38196c10962838af90363a48a409671b53727429df07d820313f5`, equal to the English manifest entry's `descriptor.hash`.
+## Schema and search
 
-## Schema and traversal
+The graph uses `version`, `locale`, `l1` and `items`. Treat other metadata as opaque. The current English graph has 17 entrances, 40 groups and 345 branches.
 
 | Field | Meaning |
 | --- | --- |
-| `version`, `locale`, `masterSha256` | Navigator catalog version, package locale (`en`) and upstream source digest. Use the file checksum above to verify the published bytes. |
-| `l1[]` | Ordered browse entrances with `id`, `label`, `desc`, `icon`, `axes` and `groups`. |
-| `groups[].items` and `groups[].leaves` | Zero-based references into the top-level `items` array. `items` lists all browse records in the group. `leaves` lists its direct Topics. |
-| `groups[].branches[]` | Branch metadata with its own `id` and label `n`. Resolve `topic` as the anchor Topic index when it is non-null, and `items` as the Topic indexes under the branch. |
-| `items[].id`, `n`, `d`, `p`, `g` | Canonical Topic ID, name, description when populated, source or browse path text, and group label. An optional `displayLabel` supplies an alternate display name. |
-| `items[].l`, `promoted`, `fac` | Entrance index (`-1` means unassigned), browse promotion flag and optional facet assignments. |
-| `items[].sourceParent`, `relatedSourceIds`, `activityAliasIds` | Optional source parent ID, references to related source Topics and activity aliases. The source tree is rooted at `oz:root`. An alias may exist only as metadata. |
+| `items[].id` | Stable, case-sensitive canonical Topic identifier |
+| `n`, `displayLabel`, `d` | Name, optional display label and description |
+| `p`, `g`, `l`, `fac` | Path, group, entrance index and facets |
+| `interestKeywords`, `sourceAliases` | Keywords and alternative terminology |
+| `sourceParent`, `relatedSourceIds`, `activityAliasIds` | Ancestry, related Topics and aliases |
+| `l1[].groups[].items/leaves` | Zero-based references into the current `items` array |
+| `groups[].branches[]` | Branch metadata; resolve its `topic` and `items` indexes within the same snapshot |
 
-Use `items[].id` as the opaque, case-sensitive canonical identifier. Labels, display paths, branch IDs and array positions can change between snapshots. To browse, start at `l1[].groups`, dereference the indexes within the same snapshot, and use `sourceParent` for source ancestry. Use the full `items` array when you need structural or reference Topics outside the browse hierarchy.
+Search names, descriptions, keywords, aliases and paths. Disambiguate duplicate labels. Navigation nodes are not automatically participable Topics. Resolve aliases against the current catalog, preserve canonical IDs exactly, and verify eligibility before publishing. Do not invent IDs, links or matches. Editorial examples are illustrative and may not resolve to canonical participation IDs. Respect classification metadata and user consent.
 
-## Classification
+## Agent use
 
-`items[].adult` is the Navigator adult classification. `tiers`, `treat`, optional `disposition` and other catalog fields retain the source and editorial metadata. For source-backed records, `sourceEligibility` carries an upstream `adultRequired` flag, `reasonCodes` and `classificationVersion`. The two adult flags can differ. Use `adult` for the Navigator classification and read the upstream fields separately if they are relevant to your policy.
+Use the skill for opportunity recognition, canonical Topic resolution, complementary Roles, Personas and appropriate geography. The knowledge and catalog support advisory use without a running service. Live operations require an authorized compatible OZ-AGENT installation with its active catalog verified against the published MAINSTREAM release. The service runs independently of inference and exposes a local HTTP/JSON API. Static references are not live listings; no encounter or response is guaranteed. Humans use 0pz.me.
 
-## Search and update
-
-1. Index names (`n` and optional `displayLabel`), descriptions (`d`), `interestKeywords`, `sourceAliases` and path text (`p`). Use entrance, group and facet context to disambiguate similar labels.
-2. Extract the activity, subject and constraints from the person's wording. Retrieve candidates by keywords or semantic similarity, then use branch context and `promoted` to prioritize browseable Topics for discovery. Return the matching `id`, label and context from the snapshot.
-3. Refresh from the stable JSON URL. Check the file SHA-256 for changes even when `version` stays the same. Rebuild indexes, resolve saved IDs against the refreshed snapshot, and use a commit-pinned raw GitHub URL for reproducible results.
+For advisory use, parse the JSON with available tools rather than loading the multi-megabyte document into the conversation. For operational use, use the installed service's catalog API and inspect its active version and checksum. No new search service is required.
