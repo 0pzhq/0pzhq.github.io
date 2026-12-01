@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://0pz.me/"><img src="./assets/lens-shared-640.webp" alt="Opportunity Zone: three luminous shapes meeting in a shared space" width="240"></a>
+  <a href="https://0pz.me/"><img src="./docs/assets/lens-shared-640.webp" alt="Opportunity Zone: three luminous shapes meeting in a shared space" width="240"></a>
 </p>
 
 <h1 align="center">OPPORTUNITY ZONE</h1>
