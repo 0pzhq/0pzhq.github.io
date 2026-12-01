@@ -67,8 +67,8 @@ Click a moving illustration to open the original interactive fold at 0pz.me.
 <a href="https://0pz.me/opportunities/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_opportunities">Explore ↗</a>
 </td>
 <td width="50%" valign="top" align="center">
-<h2 align="center"><a href="https://0pz.me/moods/locked-in/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=mood_locked_in" title="Locked In">🎯</a></h2>
-<strong><a href="https://0pz.me/moods/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_moods">Moods</a></strong><br>
+<a href="https://0pz.me/moods/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_moods"><img src="./.github/readme-media/folds/moods-gallery.gif" width="400" alt="Moods gallery: original OZ expression tiles"></a><br>
+<a href="https://0pz.me/moods/locked-in/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=mood_locked_in" title="Locked In">🎯</a> <strong><a href="https://0pz.me/moods/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_moods">Moods</a></strong><br>
 <strong>How I feel.</strong><br>
 <em>A different kind of company for every kind of day.</em><br>
 <a href="https://0pz.me/moods/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_moods">Explore ↗</a>
@@ -76,8 +76,8 @@ Click a moving illustration to open the original interactive fold at 0pz.me.
 </tr>
 <tr>
 <td width="50%" valign="top" align="center">
-<h2 align="center"><a href="https://0pz.me/intentions/rabbit-hole/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=intention_rabbit_hole" title="Rabbit Hole">🧭</a></h2>
-<strong><a href="https://0pz.me/intentions/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_intentions">Intentions</a></strong><br>
+<a href="https://0pz.me/intentions/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_intentions"><img src="./.github/readme-media/folds/intentions-gallery.gif" width="400" alt="Intentions gallery: original OZ expression tiles"></a><br>
+<a href="https://0pz.me/intentions/rabbit-hole/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=intention_rabbit_hole" title="Rabbit Hole">🧭</a> <strong><a href="https://0pz.me/intentions/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_intentions">Intentions</a></strong><br>
 <strong>What I want.</strong><br>
 <em>Give the encounter a direction.</em><br>
 <a href="https://0pz.me/intentions/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_intentions">Explore ↗</a>
@@ -108,7 +108,7 @@ Click a moving illustration to open the original interactive fold at 0pz.me.
 </tr>
 <tr>
 <td width="50%" valign="top" align="center">
-<a href="https://0pz.me/interests/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_interests"><img src="./.github/readme-media/folds/interests.gif" width="400" alt="Interests artwork"></a><br>
+<a href="https://0pz.me/interests/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_interests"><img src="./.github/readme-media/folds/interests-rich.gif" width="400" alt="Interests: interactive examples of shared interests"></a><br>
 <strong><a href="https://0pz.me/interests/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_interests">Interests</a></strong><br>
 <strong>Two things you love. One unlikely person.</strong><br>
 <em>A scientist who treats your pickle jars like tiny universes.</em><br>
