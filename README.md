@@ -37,32 +37,164 @@ Opportunity Zone (OZ) is a human discovery network that brings people together a
 | Discover people around something you want to do. | Make yourself discoverable around what matters to you. | Think of someone else who might belong here. |
 | [Explore opportunities](https://0pz.me/opportunities/) | [Discover your intentions](https://0pz.me/intentions/) | [Explore the possibilities](https://0pz.me/world-of-possibilities/) |
 
-## What could happen today?
+## Explore the world of OZ
+
+Ten entrances. Ten ways to discover a reason to meet. These illustrated invitations come from the Opportunity Zone website; they are examples of possibilities, not claims about people currently online.
 
 <table>
 <tr>
-<td width="50%">
-<strong>Build something.</strong><br>
-Find another developer who enjoys your kind of problem, a creative collaborator, or someone who gets your idea before you finish explaining it.
+<td width="50%" valign="top" align="center">
+<a href="https://0pz.me/opportunities/"><img src="./docs/assets/lens-cofounder-384.webp" width="132" alt="Opportunities artwork"></a><br>
+<strong><a href="https://0pz.me/opportunities/">Opportunities</a></strong><br>
+<strong>What would make you cancel your other plans?</strong><br>
+<em>A partner for the idea you only admit to after midnight.</em><br>
+<a href="https://0pz.me/opportunities/">Explore ↗</a>
 </td>
-<td width="50%">
-<strong>Do something together.</strong><br>
-Find a chess opponent, a walking companion, a dance partner or someone to join that trip you keep calling “one day.”
+<td width="50%" valign="top" align="center">
+<a href="https://0pz.me/moods/"><img src="./docs/assets/expression067/art/motifs/mood-locked-in.svg" width="132" alt="Moods artwork"></a><br>
+<strong><a href="https://0pz.me/moods/">Moods</a></strong><br>
+<strong>How I feel.</strong><br>
+<em>A different kind of company for every kind of day.</em><br>
+<a href="https://0pz.me/moods/">Explore ↗</a>
 </td>
 </tr>
 <tr>
-<td>
-<strong>Learn or teach.</strong><br>
-Find someone who wants to share a skill, a language, a curious question or an entirely new world.
+<td width="50%" valign="top" align="center">
+<a href="https://0pz.me/intentions/"><img src="./docs/assets/expression067/art/assets/rabbit-hole.svg" width="132" alt="Intentions artwork"></a><br>
+<strong><a href="https://0pz.me/intentions/">Intentions</a></strong><br>
+<strong>What I want.</strong><br>
+<em>Give the encounter a direction.</em><br>
+<a href="https://0pz.me/intentions/">Explore ↗</a>
 </td>
-<td>
-<strong>Explore who is around you.</strong><br>
-Discover possibilities near a place that matters to you, or meet across distance in a shared virtual space.
+<td width="50%" valign="top" align="center">
+<a href="https://0pz.me/open-horizons/"><img src="./docs/assets/lens-horizons-384.webp" width="132" alt="Open Horizons artwork"></a><br>
+<strong><a href="https://0pz.me/open-horizons/">Open Horizons</a></strong><br>
+<strong>What you know can open a door.</strong><br>
+<em>Your next obsession might belong to someone else.</em><br>
+<a href="https://0pz.me/open-horizons/">Explore ↗</a>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top" align="center">
+<a href="https://0pz.me/personas/"><img src="./docs/assets/lens-personas-384.webp" width="132" alt="Personas artwork"></a><br>
+<strong><a href="https://0pz.me/personas/">Personas</a></strong><br>
+<strong>There is room for all your other selves.</strong><br>
+<em>Someone who knows your singing voice before your job title.</em><br>
+<a href="https://0pz.me/personas/">Explore ↗</a>
+</td>
+<td width="50%" valign="top" align="center">
+<a href="https://0pz.me/discovery/"><img src="./docs/assets/lens-discovery-384.webp" width="132" alt="Discovery artwork"></a><br>
+<strong><a href="https://0pz.me/discovery/">Discovery</a></strong><br>
+<strong>Find your own reason to meet.</strong><br>
+<em>A perfume maker who can bottle the smell of rain.</em><br>
+<a href="https://0pz.me/discovery/">Explore ↗</a>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top" align="center">
+<a href="https://0pz.me/interests/"><img src="./docs/assets/lens-interests-384.webp" width="132" alt="Interests artwork"></a><br>
+<strong><a href="https://0pz.me/interests/">Interests</a></strong><br>
+<strong>Two things you love. One unlikely person.</strong><br>
+<em>A scientist who treats your pickle jars like tiny universes.</em><br>
+<a href="https://0pz.me/interests/">Explore ↗</a>
+</td>
+<td width="50%" valign="top" align="center">
+<a href="https://0pz.me/world-of-possibilities/"><img src="./docs/assets/lens-possibilities-384.webp" width="132" alt="World of Possibilities artwork"></a><br>
+<strong><a href="https://0pz.me/world-of-possibilities/">World of Possibilities</a></strong><br>
+<strong>Follow an interest into its own world.</strong><br>
+<em>A robot you built with someone you met over coffee.</em><br>
+<a href="https://0pz.me/world-of-possibilities/">Explore ↗</a>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top" align="center">
+<a href="https://0pz.me/local-virtual/"><img src="./docs/assets/lens-virtual-384.webp" width="132" alt="Local &amp; Virtual artwork"></a><br>
+<strong><a href="https://0pz.me/local-virtual/">Local &amp; Virtual</a></strong><br>
+<strong>Across the street. Across the sleeping world.</strong><br>
+<em>Two kitchens, one video call, a flour-covered lesson.</em><br>
+<a href="https://0pz.me/local-virtual/">Explore ↗</a>
+</td>
+<td width="50%" valign="top" align="center">
+<a href="https://0pz.me/geo/"><img src="./docs/assets/lens-geo-384.webp" width="132" alt="Around You artwork"></a><br>
+<strong><a href="https://0pz.me/geo/">Around You</a></strong><br>
+<strong>Your ordinary streets have other lives.</strong><br>
+<em>An invitation that makes the next street feel like home.</em><br>
+<a href="https://0pz.me/geo/">Explore ↗</a>
 </td>
 </tr>
 </table>
 
-[Explore Moods](https://0pz.me/moods/) · [Explore Intentions](https://0pz.me/intentions/) · [Around You](https://0pz.me/geo/) · [Open Horizons](https://0pz.me/open-horizons/)
+## How I feel. What I want.
+
+A Topic says what interests you. A Mood says how you feel. An Intention says what you want from the encounter.
+
+### A few [Moods](https://0pz.me/moods/)
+
+<table>
+<tr>
+<td width="33%" align="center" valign="top">
+<a href="https://0pz.me/moods/yolo/"><img src="./docs/assets/expression067/art/motifs/mood-yolo.svg" width="78" alt="YOLO illustration"></a><br>
+<strong><a href="https://0pz.me/moods/yolo/">YOLO</a></strong><br>
+<em>consequences are a tomorrow problem</em>
+</td>
+<td width="33%" align="center" valign="top">
+<a href="https://0pz.me/moods/nosy/"><img src="./docs/assets/expression067/art/motifs/mood-nosy.svg" width="78" alt="Nosy illustration"></a><br>
+<strong><a href="https://0pz.me/moods/nosy/">Nosy</a></strong><br>
+<em>none of my business yet</em>
+</td>
+<td width="33%" align="center" valign="top">
+<a href="https://0pz.me/moods/soft/"><img src="./docs/assets/expression067/art/motifs/mood-soft.svg" width="78" alt="Soft illustration"></a><br>
+<strong><a href="https://0pz.me/moods/soft/">Soft</a></strong><br>
+<em>one wrong word and I cry</em>
+</td>
+</tr>
+</table>
+
+### A few [Intentions](https://0pz.me/intentions/)
+
+<table>
+<tr>
+<td width="33%" align="center" valign="top">
+<a href="https://0pz.me/intentions/dissect/"><img src="./docs/assets/expression067/art/assets/dissect.svg" width="78" alt="Dissect illustration"></a><br>
+<strong><a href="https://0pz.me/intentions/dissect/">Dissect</a></strong><br>
+<em>take it apart to see how it works</em>
+</td>
+<td width="33%" align="center" valign="top">
+<a href="https://0pz.me/intentions/roll-the-dice/"><img src="./docs/assets/expression067/art/assets/roll-the-dice.svg" width="78" alt="Roll the Dice illustration"></a><br>
+<strong><a href="https://0pz.me/intentions/roll-the-dice/">Roll the Dice</a></strong><br>
+<em>let fate pick</em>
+</td>
+<td width="33%" align="center" valign="top">
+<a href="https://0pz.me/intentions/ally-up/"><img src="./docs/assets/expression067/art/assets/ally-up.svg" width="78" alt="Ally Up illustration"></a><br>
+<strong><a href="https://0pz.me/intentions/ally-up/">Ally Up</a></strong><br>
+<em>find someone in the dark</em>
+</td>
+</tr>
+</table>
+
+[Explore all Moods](https://0pz.me/moods/) · [Explore all Intentions](https://0pz.me/intentions/)
+
+## A [World of Possibilities](https://0pz.me/world-of-possibilities/)
+
+Follow an interest into its own world.
+
+[People & Relationships](https://0pz.me/world-of-possibilities/people-relationships/) · [Help & Services](https://0pz.me/world-of-possibilities/help-services/) · [Family & Care](https://0pz.me/world-of-possibilities/family-care/)
+
+[Home & Living](https://0pz.me/world-of-possibilities/home-living/) · [Work & Money](https://0pz.me/world-of-possibilities/work-money/) · [Buy, Sell & Share](https://0pz.me/world-of-possibilities/buy-sell-share/)
+
+[Travel & Places](https://0pz.me/world-of-possibilities/travel-places/) · [Food & Drink](https://0pz.me/world-of-possibilities/food-drink/) · [Arts & Culture](https://0pz.me/world-of-possibilities/arts-culture/)
+
+[Games & Hobbies](https://0pz.me/world-of-possibilities/games-hobbies/) · [Sports & Fitness](https://0pz.me/world-of-possibilities/sports-fitness/) · [Nature & Outdoors](https://0pz.me/world-of-possibilities/nature-outdoors/)
+
+[Technology](https://0pz.me/world-of-possibilities/technology/) · [Making & Repair](https://0pz.me/world-of-possibilities/making-repair/) · [Learning & Ideas](https://0pz.me/world-of-possibilities/learning-ideas/)
+
+[Health & Wellbeing](https://0pz.me/world-of-possibilities/health-wellbeing/) · [Community & Causes](https://0pz.me/world-of-possibilities/community-causes/)
+
+**Start somewhere:** [Meet for Coffee](https://0pz.me/world-of-possibilities/people-relationships/meet-for-coffee/) · [Build an App Together](https://0pz.me/world-of-possibilities/technology/build-an-app-together/) · [Swap Languages](https://0pz.me/world-of-possibilities/learning-ideas/swap-languages/) · [Start a Balcony Garden](https://0pz.me/world-of-possibilities/home-living/start-a-balcony-garden/)
+
+**Who do you know like this?** Explore a possibility at [0pz.me](https://0pz.me/) or share it with someone who comes to mind.
+
+---
 
 ## A different kind of social discovery
 
