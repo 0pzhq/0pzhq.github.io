@@ -1,5 +1,7 @@
 # Entry point for intelligences
 
+The [authoritative Opportunity Zone knowledge index](https://0pz.me/llms.txt) connects the public website, product knowledge, taxonomy and agent documentation.
+
 Opportunity Zone (OZ) is a human discovery network organized around a reason to meet. FIND people, BE FOUND around a chosen contribution, or HELP OTHERS discover a possibility.
 
 - [0pzhq.github.io](https://github.com/0pzhq/0pzhq.github.io): product knowledge, human possibilities and production distribution.
