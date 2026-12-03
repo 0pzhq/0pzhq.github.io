@@ -1215,7 +1215,7 @@
     },
     {
       "id": "D16",
-      "decision": "Use source-commit-versioned GitHub Pages artifact URLs and SHA256 of exact ZIP bytes. Share the index unchanged between primary and mirror, preserve historical immutable artifacts.",
+      "decision": "Use source-commit-versioned artifact paths and exact ZIP SHA-256. Advertise immutable raw GitHub publication-commit URLs to meet MIME requirements; share the index unchanged between primary and mirror, preserving corresponding historical copies.",
       "authority": "RFC URL/digest rules and mirror/build validation"
     },
     {
@@ -1227,6 +1227,11 @@
       "id": "D18",
       "decision": "Primary readiness rescan succeeded in normal browser; Skills Index 404 is verified pre-overlay baseline. Direct scanner API and direct primary HTTP are environment blocked. No primary deployment performed.",
       "authority": "Cloudflare readiness result https://isitagentready.com/0pz.me"
+    },
+    {
+      "id": "D19",
+      "decision": "Strict HTTP testing found Pages ZIP MIME application/x-zip-compressed. Identical immutable raw GitHub artifacts returned application/zip with GET/HEAD200, public CORS and exact hashes; switch only advertised delivery URLs, retaining archive bytes and strict validator.",
+      "authority": "Actual anonymous HTTP observations at Pages and immutable raw artifact URLs"
     }
   ],
   "outputs": {
@@ -1238,15 +1243,15 @@
       "sha256": "8dd0f16db1afb6bc34222d3badb0eb6d9a473807d61322e83fff509bc351193e"
     },
     "llms-full.txt": {
-      "bytes": 78062,
-      "characters": 77966,
-      "words": 10190,
-      "estimated_tokens": 19492,
-      "sha256": "d54b546126103e5768558e0d789fe624fdd2598b65947304a137f9c15b3a9d60"
+      "bytes": 78202,
+      "characters": 78106,
+      "words": 10211,
+      "estimated_tokens": 19526,
+      "sha256": "2977e52074495a7ee8a16cdd0b5080d52367687042bb3113dbac752936b73009"
     },
     ".well-known/agent-skills/index.json": {
-      "bytes": 1327,
-      "sha256": "e46f7fca1d350e05adede5c6f8ea4bc6320cec9b4b880eb4dfa01e8b84a95a01"
+      "bytes": 1483,
+      "sha256": "7901666e236066ce01ed683ecd6e38c10e49eb1ffccc744bb247ca6c64fdc721"
     },
     "agent-skills/347a4f482cb1d941b77fefe80e956328ce4d9498/opportunity-zone.zip": {
       "bytes": 297575,
@@ -1294,7 +1299,11 @@
     "actual_commit_and_http_evidence": "Recorded in separate operation qualification report to avoid self-referential commit/hash cycle",
     "previous_knowledge_commit": "e765bb9ba3de0188f577e64a2538081f5569a388",
     "previous_pages_workflow_run": 47180785074,
-    "previous_pages_conclusion": "success"
+    "previous_pages_conclusion": "success",
+    "advertised_artifact_urls": [
+      "https://raw.githubusercontent.com/0pzhq/0pzhq.github.io/2a599092e56e20c49ed192c17a3b66821d810529/docs/agent-skills/347a4f482cb1d941b77fefe80e956328ce4d9498/opportunity-zone.zip",
+      "https://raw.githubusercontent.com/0pzhq/0pzhq.github.io/2a599092e56e20c49ed192c17a3b66821d810529/docs/agent-skills/347a4f482cb1d941b77fefe80e956328ce4d9498/oz-client.zip"
+    ]
   },
   "publication_preflight": {
     "concurrent_updates": [
@@ -1334,8 +1343,8 @@
   "addendum": "Agent Skills Discovery, draft v0.2.0",
   "overlay": {
     "file": "OZ-LEAP5-INTELLIGENCE-ENTRANCE-OVERLAY.zip",
-    "bytes": 137968,
-    "sha256": "98043b010e07b5ca88ecf3fc434155cd23cb2dc9add6ffb10a23b5c6afb72ae1",
+    "bytes": 138072,
+    "sha256": "0fcebed91c9545a4c97206e694ee668b8fad349cc1ceca83bdf07016018151af",
     "paths": [
       "llms.txt",
       "llms-full.txt",
@@ -1486,14 +1495,14 @@
         "name": "opportunity-zone",
         "description": "Discover human opportunities through Opportunity Zone (OZ). Use when someone wants to find people, be found, seek or offer help, exchange skills, collaborate, learn, share activities, explore interests, or help someone else discover a possibility. Resolve MAINSTREAM Topics, choose Roles and geographic context, guide humans to 0pz.me, or operate an authorized compatible OZ-AGENT service.",
         "type": "archive",
-        "url": "https://0pzhq.github.io/agent-skills/347a4f482cb1d941b77fefe80e956328ce4d9498/opportunity-zone.zip",
+        "url": "https://raw.githubusercontent.com/0pzhq/0pzhq.github.io/2a599092e56e20c49ed192c17a3b66821d810529/docs/agent-skills/347a4f482cb1d941b77fefe80e956328ce4d9498/opportunity-zone.zip",
         "digest": "sha256:6e9e67b7c4ee48c6cc3819a41c9d1cd12fc3e2c38286884b76abb78d93fccde6"
       },
       {
         "name": "oz-client",
         "description": "Operate the persistent OZ-AGENT client through its local HTTP/JSON API. Resolve canonical MAINSTREAM Topics, manage explicit Persona and geographic participation, discover peers, and conduct INTRO and private messaging for an authorized user objective.",
         "type": "archive",
-        "url": "https://0pzhq.github.io/agent-skills/347a4f482cb1d941b77fefe80e956328ce4d9498/oz-client.zip",
+        "url": "https://raw.githubusercontent.com/0pzhq/0pzhq.github.io/2a599092e56e20c49ed192c17a3b66821d810529/docs/agent-skills/347a4f482cb1d941b77fefe80e956328ce4d9498/oz-client.zip",
         "digest": "sha256:01ec56c8a601644d5210e0fce844b974d5732b831e897f8d2d83bebbc7ab930c"
       }
     ],
@@ -1501,6 +1510,8 @@
     "archives_immutable": true,
     "descriptions_match_frontmatter": true,
     "refresh_tool": "tools/knowledge/build_agent_skills.py",
-    "shared_headers": "tools/knowledge/zero-drag-headers.fragment is merge-only engineering input for ZERO DRAG, not deployed and not in overlay"
+    "shared_headers": "tools/knowledge/zero-drag-headers.fragment is merge-only engineering input for ZERO DRAG, not deployed and not in overlay",
+    "artifact_publication_commit": "2a599092e56e20c49ed192c17a3b66821d810529",
+    "artifact_url_policy": "Immutable raw GitHub commit URLs with verified application/zip MIME; identical Pages/primary-overlay copies retained"
   }
 }

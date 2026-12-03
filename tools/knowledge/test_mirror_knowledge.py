@@ -12,6 +12,9 @@ PUBLISHER = pathlib.Path(__file__).resolve().parents[1] / 'oz-publish-mirror.py'
 SPEC = importlib.util.spec_from_file_location('mirror', PUBLISHER)
 MIRROR = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(MIRROR)
+MERGE_SPEC = importlib.util.spec_from_file_location('knowledge_merge', pathlib.Path(__file__).with_name('merge_knowledge_manifest.py'))
+MERGE = importlib.util.module_from_spec(MERGE_SPEC)
+MERGE_SPEC.loader.exec_module(MERGE)
 
 
 def write(path, data):
@@ -70,6 +73,15 @@ def failure(repo, stage, message):
         raise AssertionError('Expected protection failure: ' + message)
     except RuntimeError as exc:
         assert message in str(exc), str(exc)
+
+
+def pinned_index(repo, publication='2a599092e56e20c49ed192c17a3b66821d810529', repository='0pzhq/0pzhq.github.io'):
+    index = json.loads((repo / MIRROR.SKILLS_INDEX).read_text())
+    for entry in index['skills']:
+        artifact = entry['url'].split('/agent-skills/', 1)[1]
+        entry['url'] = 'https://raw.githubusercontent.com/' + repository + '/' + publication + '/docs/agent-skills/' + artifact
+    for base in (repo, repo / 'docs'):
+        write(base / MIRROR.SKILLS_INDEX, json.dumps(index))
 
 
 results = []
@@ -191,6 +203,13 @@ with tempfile.TemporaryDirectory() as temp:
     root = pathlib.Path(temp)
     repo, stage = fixture(root)
     paths = skill_fixture(repo, stage)
+    pinned_index(repo)
+    hashes = MIRROR.protect(repo, stage)
+    assert all(path in hashes for path in paths)
+    assets = MERGE.discovery_assets(repo)
+    assert {item['path'] for item in assets} == {'/' + path for path in [MIRROR.SKILLS_INDEX, *paths]}
+    assert sum(item.get('index_digest_verified') is True for item in assets) == 2
+    results.append('PASS: immutable raw Knowledge-repository URLs map to the verified local archives in both publisher and deployment merge')
     write(repo / 'tools/private-looking-fixture.txt', 'Do not package unreferenced engineering files.\n')
     packager = pathlib.Path(__file__).with_name('package_knowledge.py')
     outputs = [root / 'first.zip', root / 'second.zip']
@@ -204,6 +223,22 @@ with tempfile.TemporaryDirectory() as temp:
         assert set(archive.namelist()) == expected
         assert all(archive.read(path) == (repo / path).read_bytes() for path in expected)
         assert archive.testzip() is None
-    results.append('PASS: deterministic overlay contains exactly the knowledge pair, Skills Index, and its two current archives; history and engineering files are excluded')
+    results.append('PASS: deterministic overlay resolves immutable raw URLs and contains exactly the knowledge pair, Skills Index, and its two current archives; history and engineering files are excluded')
+
+for label, publication, repository in (
+        ('moving branch', 'main', '0pzhq/0pzhq.github.io'),
+        ('foreign repository', '2a599092e56e20c49ed192c17a3b66821d810529', '0pzhq/another-repository'),
+        ('malformed commit pin', 'g' * 40, '0pzhq/0pzhq.github.io')):
+    with tempfile.TemporaryDirectory() as temp:
+        repo, stage = fixture(pathlib.Path(temp))
+        skill_fixture(repo, stage)
+        pinned_index(repo, publication, repository)
+        failure(repo, stage, 'Noncanonical skill artifact URL')
+        try:
+            MERGE.discovery_assets(repo)
+            raise AssertionError('Deployment merge accepted ' + label)
+        except SystemExit as exc:
+            assert 'Noncanonical skill artifact URL' in str(exc)
+        results.append('PASS: publisher and deployment merge reject raw URLs with a ' + label)
 
 print(json.dumps({'tests': results, 'status': 'PASS'}, indent=2))

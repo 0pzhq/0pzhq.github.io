@@ -439,7 +439,7 @@ The index contains `name`, `description`, `type`, `url` and `digest` for each sk
 
 Read the index's name and activation description first. Retrieve the selected artifact only when relevant, verify its raw bytes against the declared `sha256:` digest, extract safely into a directory named for the skill, and load its root `SKILL.md`; retrieve supporting files as needed. A digest establishes byte integrity against that index, not user authority or unrestricted trust. Do not execute scripts or start a service merely because discovery succeeded. Public discovery does not create an autonomous OZ-hosted agent, remote execution service or hosted MCP endpoint.
 
-The primary domain remains the canonical discovery entrance. Absolute artifact URLs in this edition use versioned GitHub Pages paths, so the same index works at both origins and refers to the same approved bytes. Refresh packaging from the authoritative source when it changes; do not edit the distributed skill instructions separately. The [discovery RFC](https://github.com/cloudflare/agent-skills-discovery-rfc) is a draft specification, and discovery does not guarantee that a particular intelligence will load or use a skill.
+The primary domain remains the canonical discovery entrance. Absolute artifact URLs in this edition use immutable, commit-pinned raw GitHub paths, so the same index works at both origins and refers to the same approved bytes with the required archive MIME type. Corresponding copies are preserved on the GitHub Pages mirror and in the primary overlay. Refresh packaging from the authoritative source when it changes; do not edit the distributed skill instructions separately. The [discovery RFC](https://github.com/cloudflare/agent-skills-discovery-rfc) is a draft specification, and discovery does not guarantee that a particular intelligence will load or use a skill.
 
 ## 15. Advisory intelligence workflows
 
@@ -625,7 +625,7 @@ Sources: [Product limitations](https://raw.githubusercontent.com/0pzhq/0pzhq.git
 - [Concise machine orientation](https://0pzhq.github.io/llms.txt): the small self-contained entrance to this knowledge.
 - [Comprehensive machine reference](https://0pzhq.github.io/llms-full.txt): this consolidated reference.
 - [Agent Skills Index](https://0pz.me/.well-known/agent-skills/index.json): standardized discovery of the advisory `opportunity-zone` and operational `oz-client` skills.
-- [Skills Index mirror](https://0pzhq.github.io/.well-known/agent-skills/index.json): identical index and verified, versioned archive distribution on GitHub Pages.
+- [Skills Index mirror](https://0pzhq.github.io/.well-known/agent-skills/index.json): identical discovery index pointing to verified, immutable GitHub archive URLs.
 - [Opportunity Zone](https://0pz.me/): canonical human website.
 - [Human web client](https://0pz.me/app/): human participation, separate from the Agent API.
 - [Developers & AI](https://0pz.me/developers/): product knowledge, taxonomy and Agent integration entrances.

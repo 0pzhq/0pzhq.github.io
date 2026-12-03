@@ -222,7 +222,8 @@ def main():
     parser.add_argument("--source-dir", type=Path, required=True)
     parser.add_argument("--manifest", type=Path, default=Path(__file__).with_name("agent-skills-source.json"))
     parser.add_argument("--output-root", type=Path, required=True)
-    parser.add_argument("--artifact-origin", default="https://0pzhq.github.io")
+    parser.add_argument("--artifact-base", "--artifact-origin", dest="artifact_base", default="https://0pzhq.github.io",
+                        help="HTTPS artifact base URL; may include an immutable repository commit and deployment-root path")
     parser.add_argument("--revision", default="", help="New filename suffix when packaging changes for the same source commit")
     parser.add_argument("--mirror-docs", action="store_true")
     parser.add_argument("--verify-external", action="store_true", help="GET and hash the four immutable external implementation references")
@@ -230,9 +231,10 @@ def main():
     args = parser.parse_args()
     if args.revision and not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", args.revision):
         parser.error("Invalid revision")
-    origin = urlsplit(args.artifact_origin)
-    if origin.scheme != "https" or not origin.netloc or origin.path not in ("", "/") or origin.query or origin.fragment:
-        parser.error("artifact-origin must be an HTTPS origin")
+    origin = urlsplit(args.artifact_base)
+    if (origin.scheme != "https" or not origin.netloc or origin.username or origin.password or origin.query or origin.fragment
+            or "\\" in unquote(origin.path) or any(part in (".", "..") for part in unquote(origin.path).split("/"))):
+        parser.error("artifact-base must be an absolute HTTPS URL without credentials, query, fragment or traversal")
     manifest = json.loads(args.manifest.read_text(encoding="utf-8"))
     sources = load_sources(args.source_dir, manifest)
     base = "agent-skills/" + manifest["sourceCommit"]
@@ -242,7 +244,7 @@ def main():
         archive, metadata, report = build_package(name, sources, manifest)
         path = base + "/" + name + suffix + ".zip"
         index["skills"].append({"name": name, "description": metadata["description"], "type": "archive",
-            "url": args.artifact_origin.rstrip("/") + "/" + path, "digest": "sha256:" + digest(archive)})
+            "url": args.artifact_base.rstrip("/") + "/" + path, "digest": "sha256:" + digest(archive)})
         report["path"] = path
         results.append(report)
         writes.append((path, archive))

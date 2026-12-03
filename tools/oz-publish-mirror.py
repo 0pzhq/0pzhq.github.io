@@ -23,6 +23,18 @@ def sha(p):
     return h.hexdigest()
 def readj(p):return json.loads(p.read_bytes())
 def writej(p,v):p.write_text(json.dumps(v,ensure_ascii=False,separators=(',',':'))+'\n',encoding='utf-8')
+def skill_artifact_relative_path(value):
+    """Map an allowed public artifact URL to its canonical deployment-relative path."""
+    require(isinstance(value,str),'Invalid skill artifact URL')
+    try:url=urlsplit(value)
+    except ValueError as exc:raise RuntimeError('Invalid skill artifact URL') from exc
+    rel=url.path.removeprefix('/')
+    if url.netloc=='raw.githubusercontent.com':
+        # Immutable Knowledge-repository delivery provides the exact ZIP MIME.
+        pin=re.fullmatch(r'/0pzhq/0pzhq\.github\.io/[0-9a-f]{40}/docs/(.+)',url.path)
+        rel=pin.group(1) if pin else ''
+    require(url.scheme=='https' and url.netloc in {'0pz.me','0pzhq.github.io','raw.githubusercontent.com'} and not url.query and not url.fragment and SKILL_ARTIFACT.fullmatch(rel),'Noncanonical skill artifact URL: '+value)
+    return rel
 def discovery_resources(repo,tracked=None,include_history=True):
     """Validate paired discovery sources; return only repository-owned resources.
 
@@ -61,8 +73,7 @@ def discovery_resources(repo,tracked=None,include_history=True):
         require(isinstance(skill['description'],str) and 0<len(skill['description'])<=1024,'Invalid skill description: '+name)
         require(skill['type']=='archive','Discovery preservation expects a packaged archive: '+name)
         require(isinstance(skill['url'],str),'Invalid skill URL: '+name)
-        url=urlsplit(skill['url']);rel=url.path.removeprefix('/')
-        require(url.scheme=='https' and url.netloc in {'0pz.me','0pzhq.github.io'} and not url.query and not url.fragment and SKILL_ARTIFACT.fullmatch(rel),'Noncanonical skill artifact URL: '+skill['url'])
+        rel=skill_artifact_relative_path(skill['url'])
         require(isinstance(skill['digest'],str) and re.fullmatch(r'sha256:[0-9a-f]{64}',skill['digest']),'Invalid skill digest: '+name)
         require(rel not in current,'Repeated skill artifact URL: '+rel);current.add(rel)
         paired(rel);require('sha256:'+sha(repo/rel)==skill['digest'],'Skill artifact digest mismatch: '+rel)

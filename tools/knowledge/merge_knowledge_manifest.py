@@ -90,7 +90,11 @@ def discovery_assets(root):
         except ValueError as exc:
             raise SystemExit(f"Invalid skill artifact URL: {name}") from exc
         path = url.path
-        if (url.scheme != "https" or url.netloc not in {"0pz.me", "0pzhq.github.io"}
+        if url.netloc == "raw.githubusercontent.com":
+            # Map only this repository's immutable /docs artifact to its local path.
+            pin = re.fullmatch(r"/0pzhq/0pzhq\.github\.io/[0-9a-f]{40}/docs/(.+)", path)
+            path = "/" + pin.group(1) if pin else ""
+        if (url.scheme != "https" or url.netloc not in {"0pz.me", "0pzhq.github.io", "raw.githubusercontent.com"}
                 or url.query or url.fragment or not SKILL_ARTIFACT.fullmatch(path.removeprefix("/"))):
             raise SystemExit(f"Noncanonical skill artifact URL: {entry['url']}")
         if path in current_paths:

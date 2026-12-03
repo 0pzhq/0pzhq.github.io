@@ -9,6 +9,7 @@ import argparse
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 import hashlib
+import importlib.util
 import json
 from pathlib import Path
 import urllib.error
@@ -23,6 +24,15 @@ HEADERS = ("content-type", "content-length", "cache-control", "etag",
 
 def sha(data):
     return hashlib.sha256(data).hexdigest()
+
+
+def artifact_path(url):
+    """Share repository-owned URL mapping with the guarded mirror publisher."""
+    source = Path(__file__).resolve().parents[1] / "oz-publish-mirror.py"
+    spec = importlib.util.spec_from_file_location("oz_delivery_resource_rules", source)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module.skill_artifact_relative_path(url)
 
 
 def fetch(job):
@@ -92,9 +102,7 @@ def main():
     resources.append((origin + "/" + INDEX, index_bytes, {"application/json"}))
     for skill in index["skills"]:
         url = urllib.parse.urljoin(origin + "/" + INDEX, skill["url"])
-        parts = Path(urllib.parse.urlsplit(url).path.lstrip("/"))
-        if ".." in parts.parts or not str(parts).startswith("agent-skills/"):
-            raise SystemExit("Unexpected artifact path")
+        parts = Path(artifact_path(url))
         data = (root / parts).read_bytes()
         if "sha256:" + sha(data) != skill["digest"]:
             raise SystemExit("Local artifact digest mismatch: " + skill["name"])
