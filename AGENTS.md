@@ -5,7 +5,7 @@ The [authoritative Opportunity Zone knowledge index](https://0pz.me/llms.txt) co
 Opportunity Zone (OZ) is a human discovery network organized around a reason to meet. FIND people, BE FOUND around a chosen contribution, or HELP OTHERS discover a possibility.
 
 - [0pzhq.github.io](https://github.com/0pzhq/0pzhq.github.io): product knowledge, human possibilities and production distribution.
-- [oz-taxonomy](https://github.com/0pzhq/oz-taxonomy): MAINSTREAM vocabulary, taxonomy concepts, schema and verified English data.
+- [oz-taxonomy](https://github.com/0pzhq/oz-taxonomy): MAINSTREAM vocabulary, taxonomy concepts, schema and multilingual catalog data.
 - [oz-agent](https://github.com/0pzhq/oz-agent): Opportunity Zone skill, persistent client, local API and compatibility contracts.
 
 ## Retrieval and operation
@@ -13,13 +13,21 @@ Opportunity Zone (OZ) is a human discovery network organized around a reason to 
 - Human site: https://0pz.me/
 - Human app: https://0pz.me/app/
 - Machine knowledge: https://0pzhq.github.io/llms.txt
+- Comprehensive consolidated knowledge: https://0pzhq.github.io/llms-full.txt
 - Taxonomy knowledge: https://github.com/0pzhq/oz-taxonomy
 - MAINSTREAM English JSON (repository): https://raw.githubusercontent.com/0pzhq/oz-taxonomy/main/mainstream.json
 - MAINSTREAM English JSON (production/runtime): https://0pzhq.github.io/taxonomy/mainstream.json
-- Catalog release index and all nine languages: https://0pzhq.github.io/taxonomy/index.json
+- MAINSTREAM taxonomy release index (18 editions): https://raw.githubusercontent.com/0pzhq/oz-taxonomy/main/index.json
+- Agent runtime distribution index (currently nine deployed locales): https://0pzhq.github.io/taxonomy/index.json
 - Opportunity Zone skill: https://raw.githubusercontent.com/0pzhq/oz-agent/main/skills/opportunity-zone/SKILL.md
 - OZ-AGENT service: https://github.com/0pzhq/oz-agent
 
-Use the [Opportunity Zone skill](https://raw.githubusercontent.com/0pzhq/oz-agent/main/skills/opportunity-zone/SKILL.md) to reason about relevant human opportunities. For taxonomy concepts and search, use [oz-taxonomy](https://github.com/0pzhq/oz-taxonomy) and its [data guide](https://github.com/0pzhq/oz-taxonomy/blob/main/DATA.md). Both English JSON locations serve the same MAINSTREAM catalog for release 003; the published index specifies the expected digest and all language artifacts. Verify the bytes against the index. For live operations, use an authorized compatible OZ-AGENT installation and its verified active catalog. The repository JSON is an additional reading/search location, not a replacement for the configured runtime endpoint. Catalog records and editorial examples are not live peers or guaranteed encounters.
+Use the [Opportunity Zone skill](https://raw.githubusercontent.com/0pzhq/oz-agent/main/skills/opportunity-zone/SKILL.md) to reason about relevant human opportunities. For taxonomy concepts and search, use [oz-taxonomy](https://github.com/0pzhq/oz-taxonomy) and its [data guide](https://github.com/0pzhq/oz-taxonomy/blob/main/DATA.md). Both English JSON locations serve the same MAINSTREAM catalog for release 003. The taxonomy repository index describes 18 language editions; the separate production/runtime index currently lists nine deployed locales and retains the Agent-003 English compatibility endpoint. Verify each artifact against the index that describes it. For live operations, use an authorized compatible OZ-AGENT installation and its verified active catalog. The repository JSON is an additional reading/search location, not a replacement for the configured runtime endpoint. Catalog records and editorial examples are not live peers or guaranteed encounters.
 
 Read [KNOWLEDGE.md](KNOWLEDGE.md) for product context. Use MAINSTREAM exclusively for canonical resolution; resolve actual IDs and eligibility rather than treating editorial examples as participation records. A private interest is not permission to disclose, join or contact someone.
+
+## Maintaining the intelligence entrance
+
+The repository-root [llms.txt](llms.txt) and [llms-full.txt](llms-full.txt) are the canonical unified knowledge sources. Publish byte-identical copies at `docs/llms.txt` and `docs/llms-full.txt`, which GitHub Pages serves from `main:/docs`. Update each source and published copy together. Product explanation remains owned here; canonical semantic data and operational contracts remain owned by their dedicated repositories.
+
+Use the [guarded mirror publisher](tools/oz-publish-mirror.py) when regenerating its supported mirror release. Its knowledge-preservation rule must survive future publisher updates: copy the current tracked root pair after the website payload, reject an incomplete pair or root/docs divergence, and keep these independent text resources out of the website resource manifest and core list. Do not replace repository knowledge with stale payload copies or change unrelated runtime files during a knowledge refresh.

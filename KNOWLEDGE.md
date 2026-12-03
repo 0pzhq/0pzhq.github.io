@@ -9,14 +9,16 @@ This is the product knowledge library. [oz-taxonomy](https://github.com/0pzhq/oz
 - Human site: https://0pz.me/
 - Human app: https://0pz.me/app/
 - Machine knowledge: https://0pzhq.github.io/llms.txt
+- Comprehensive consolidated knowledge: https://0pzhq.github.io/llms-full.txt
 - Taxonomy knowledge: https://github.com/0pzhq/oz-taxonomy
 - MAINSTREAM English JSON (repository): https://raw.githubusercontent.com/0pzhq/oz-taxonomy/main/mainstream.json
 - MAINSTREAM English JSON (production/runtime): https://0pzhq.github.io/taxonomy/mainstream.json
-- Catalog release index and all nine languages: https://0pzhq.github.io/taxonomy/index.json
+- MAINSTREAM taxonomy release index (18 editions): https://raw.githubusercontent.com/0pzhq/oz-taxonomy/main/index.json
+- Agent runtime distribution index (currently nine deployed locales): https://0pzhq.github.io/taxonomy/index.json
 - Opportunity Zone skill: https://raw.githubusercontent.com/0pzhq/oz-agent/main/skills/opportunity-zone/SKILL.md
 - OZ-AGENT service: https://github.com/0pzhq/oz-agent
 
-Use the [Opportunity Zone skill](https://raw.githubusercontent.com/0pzhq/oz-agent/main/skills/opportunity-zone/SKILL.md) to reason about relevant human opportunities. For taxonomy concepts and search, use [oz-taxonomy](https://github.com/0pzhq/oz-taxonomy) and its [data guide](https://github.com/0pzhq/oz-taxonomy/blob/main/DATA.md). Both English JSON locations serve the same MAINSTREAM catalog for release 003; the published index specifies the expected digest and all language artifacts. Verify the bytes against the index. For live operations, use an authorized compatible OZ-AGENT installation and its verified active catalog. The repository JSON is an additional reading/search location, not a replacement for the configured runtime endpoint. Catalog records and editorial examples are not live peers or guaranteed encounters.
+Use the [Opportunity Zone skill](https://raw.githubusercontent.com/0pzhq/oz-agent/main/skills/opportunity-zone/SKILL.md) to reason about relevant human opportunities. For taxonomy concepts and search, use [oz-taxonomy](https://github.com/0pzhq/oz-taxonomy) and its [data guide](https://github.com/0pzhq/oz-taxonomy/blob/main/DATA.md). Both English JSON locations serve the same MAINSTREAM catalog for release 003. The taxonomy repository index describes 18 language editions; the separate production/runtime index currently lists nine deployed locales and retains the Agent-003 English compatibility endpoint. Verify each artifact against the index that describes it. For live operations, use an authorized compatible OZ-AGENT installation and its verified active catalog. The repository JSON is an additional reading/search location, not a replacement for the configured runtime endpoint. Catalog records and editorial examples are not live peers or guaranteed encounters.
 
 ## Native Markdown references
 
@@ -36,3 +38,9 @@ Use the [Opportunity Zone skill](https://raw.githubusercontent.com/0pzhq/oz-agen
 - [Complete reference](https://0pzhq.github.io/llms-full.txt): combined textual reference.
 
 No user records or credentials are part of this knowledge library.
+
+## Maintaining the unified reference
+
+The repository-root [llms.txt](llms.txt) provides the current standalone orientation; [llms-full.txt](llms-full.txt) provides its comprehensive companion. They consolidate public knowledge without replacing this library, the Taxonomy release index or Agent contracts. Historical reference files retain their declared snapshot provenance.
+
+Keep each root source byte-identical to its `docs/` publishing copy. GitHub Pages publishes `main:/docs`; the [guarded mirror publisher](tools/oz-publish-mirror.py) preserves the root pair after a website payload and rejects incomplete or divergent copies. Future mirror releases must retain that rule and keep the independent knowledge files out of the website resource snapshot.

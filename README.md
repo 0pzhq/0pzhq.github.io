@@ -10,10 +10,14 @@
 <h2 align="center">🌐 <a href="https://0pz.me/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=hero_domain">0pz.me</a></h2>
 <p align="center"><strong>The official home of Opportunity Zone.</strong><br>Discover OZ and join the network at <a href="https://0pz.me/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=hero_description">0pz.me</a>.</p>
 
-<p align="center"><strong>Nine languages. One network.</strong></p>
+<p align="center"><strong>Eighteen website languages. One network.</strong></p>
 
 <p align="center" dir="ltr">
   <strong>English</strong> · <a href="./languages/README.he.md">עברית</a> · <a href="./languages/README.ru.md">Русский</a> · <a href="./languages/README.ja.md">日本語</a> · <a href="./languages/README.zh.md">简体中文</a> · <a href="./languages/README.ko.md">한국어</a> · <a href="./languages/README.es.md">Español</a> · <a href="./languages/README.pt.md">Português (Brasil)</a> · <a href="./languages/README.hi.md">हिन्दी</a>
+</p>
+
+<p align="center">
+  More website editions: <a href="https://0pz.me/de/">Deutsch</a> · <a href="https://0pz.me/fr/">Français</a> · <a href="https://0pz.me/it/">Italiano</a> · <a href="https://0pz.me/pl/">Polski</a> · <a href="https://0pz.me/uk/">Українська</a> · <a href="https://0pz.me/nl/">Nederlands</a> · <a href="https://0pz.me/el/">Ελληνικά</a> · <a href="https://0pz.me/cs/">Čeština</a> · <a href="https://0pz.me/sv/">Svenska</a>
 </p>
 
 <p align="center">
@@ -23,7 +27,7 @@
 
 <p align="center">
   <a href="https://0pz.me/local-virtual/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=badge_local_virtual"><img src="https://img.shields.io/badge/discovery-local_%2B_virtual-0D9488" alt="Local and virtual discovery"></a>
-  <a href="https://0pz.me/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=badge_languages"><img src="https://img.shields.io/badge/languages-9-2563EB" alt="Nine language editions"></a>
+  <a href="https://0pz.me/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=badge_languages"><img src="https://img.shields.io/badge/languages-18-2563EB" alt="Eighteen website language editions"></a>
   <a href="https://0pz.me/how-it-works/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=badge_mqtt"><img src="https://img.shields.io/badge/network-MQTT-660066" alt="MQTT discovery network"></a>
   <a href="https://0pz.me/app/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=badge_pwa"><img src="https://img.shields.io/badge/app-PWA-5A0FC8" alt="Progressive web app"></a>
 </p>
@@ -244,17 +248,18 @@ Three complementary public repositories provide the knowledge, vocabulary and in
 - Human site: https://0pz.me/
 - Human app: https://0pz.me/app/
 - Machine knowledge: https://0pzhq.github.io/llms.txt
+- Comprehensive consolidated knowledge: https://0pzhq.github.io/llms-full.txt
 - Taxonomy knowledge: https://github.com/0pzhq/oz-taxonomy
 - MAINSTREAM English JSON (repository): https://raw.githubusercontent.com/0pzhq/oz-taxonomy/main/mainstream.json
 - MAINSTREAM English JSON (production/runtime): https://0pzhq.github.io/taxonomy/mainstream.json
-- Taxonomy release index and 18 language editions: https://github.com/0pzhq/oz-taxonomy/blob/main/index.json
+- Taxonomy release index and 18 language editions: https://raw.githubusercontent.com/0pzhq/oz-taxonomy/main/index.json
 - Production/runtime catalog index (currently nine deployed locales): https://0pzhq.github.io/taxonomy/index.json
 - Opportunity Zone skill: https://raw.githubusercontent.com/0pzhq/oz-agent/main/skills/opportunity-zone/SKILL.md
 - OZ-AGENT service: https://github.com/0pzhq/oz-agent
 
 ### Use OZ
 
-Use the [Opportunity Zone skill](https://raw.githubusercontent.com/0pzhq/oz-agent/main/skills/opportunity-zone/SKILL.md) to reason about relevant human opportunities. For taxonomy concepts and search, use [oz-taxonomy](https://github.com/0pzhq/oz-taxonomy) and its [data guide](https://github.com/0pzhq/oz-taxonomy/blob/main/DATA.md). Both English JSON locations serve the same MAINSTREAM catalog for release 003; the published index specifies the expected digest and all language artifacts. Verify the bytes against the index. For live operations, use an authorized compatible OZ-AGENT installation and its verified active catalog. The repository JSON is an additional reading/search location, not a replacement for the configured runtime endpoint. Catalog records and editorial examples are not live peers or guaranteed encounters.
+Use the [Opportunity Zone skill](https://raw.githubusercontent.com/0pzhq/oz-agent/main/skills/opportunity-zone/SKILL.md) to reason about relevant human opportunities. For taxonomy concepts and search, use [oz-taxonomy](https://github.com/0pzhq/oz-taxonomy) and its [data guide](https://github.com/0pzhq/oz-taxonomy/blob/main/DATA.md). Both English JSON locations serve the same MAINSTREAM catalog for release 003. The taxonomy repository index describes 18 language editions; the separate production/runtime index currently lists nine deployed locales and retains the Agent-003 English compatibility endpoint. Verify each artifact against the index that describes it. For live operations, use an authorized compatible OZ-AGENT installation and its verified active catalog. The repository JSON is an additional reading/search location, not a replacement for the configured runtime endpoint. Catalog records and editorial examples are not live peers or guaranteed encounters.
 
 ## About this repository
 
@@ -270,6 +275,10 @@ This GitHub repository hosts an independent static distribution of the website a
 | Alternative GitHub Pages web app | [0pzhq.github.io/app/](https://0pzhq.github.io/app/) |
 
 The deployment is a static, multilingual web application with service workers, MQTT-based discovery and geographic discovery using GeoHash. This repository is not the complete development or server source repository.
+
+### Maintaining the intelligence entrance
+
+The source-owned [llms.txt](./llms.txt) and [llms-full.txt](./llms-full.txt) unify the existing Knowledge, Taxonomy and Agent authorities. Their byte-identical `docs/` copies publish at the GitHub Pages root. Refresh each source and published copy together. The [guarded mirror publisher](./tools/oz-publish-mirror.py) preserves this pair after applying a website payload and rejects incomplete or divergent copies; future mirror releases must retain that protection. The two knowledge files are independent text resources, outside the website resource snapshot.
 
 ---
 
