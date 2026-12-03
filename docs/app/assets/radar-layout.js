@@ -84,9 +84,12 @@ function stagger(rings, radius, count, pitch) {
 }
 
 export function radarLayout(contacts, origin, {diameter, zoom = 1, ceiling = 5}) {
+  // Union radar: rank each contact by its closest configured Pin (shared
+  // geohash precision). The placement preference is not a radar origin.
+  const origins = Array.isArray(origin) ? origin : [origin];
   const bins = new Map();
   for (const contact of contacts) {
-    const precision = sharedGeohashPrecision(origin, contact.cell ?? "", ceiling);
+    const precision = origins.reduce((best, cell) => Math.max(best, sharedGeohashPrecision(cell ?? "", contact.cell ?? "", ceiling)), 0);
     if (!bins.has(precision)) bins.set(precision, []);
     bins.get(precision).push(contact);
   }
@@ -129,4 +132,4 @@ export function radarLayout(contacts, origin, {diameter, zoom = 1, ceiling = 5})
   return rings;
 }
 
-/* OZ resource 066 */
+/* OZ resource 088 */

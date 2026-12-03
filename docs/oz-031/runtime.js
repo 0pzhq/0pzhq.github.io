@@ -1,29 +1,17 @@
-import { websiteRoute053 } from "./website-loader.mjs";
+import "../assets/oz-analytics-092.js";
+import {resolveHomepageLanguage,rememberExplicitLanguage,preferredLanguage,choiceURL,supportedLanguage} from "./language-entry.mjs";
+import {explicitHome,introDestination,isIntro,rememberIntro,shouldIntroduce} from "./intro-route.mjs";
+import { websiteRoute053, stageWebsiteRoute053 } from "./website-loader.mjs";
+import {createPnbStage,stageFor} from "./oz-pnb-stage.mjs";
+import {installPnbMoment,createPnbSurface,preparePnbImages} from "./oz-pnb-moment.mjs";
+import {attachPnbTickers} from "../assets/oz-pnb-tickers.mjs";
 import {webText,loadWebMessages} from "./web-text.mjs";
 import {attachStyle as ir,selectStyles as Nt} from "./surface-styles.mjs";
 import {siteTopicHref} from "./topic-navigation.mjs";
 window.OZTopicHref=(id,source=location.pathname)=>siteTopicHref(id,source);
 import {installExpansion} from "./expansion-runtime.mjs";
 import {anchorTopic,editionDestination,entryOrigin,updateWebsiteHead,websiteAnchor,websiteReturn} from "./website-navigation.mjs";
-const umamiWebsiteId = "f4691362-2622-45e4-9690-0e9c2fb5e17b";
-let umamiTracker;
-function loadWebsiteTracker() {
-  umamiTracker ??= new Promise(resolve => {
-    const script = document.createElement("script");
-    script.defer = true;
-    script.src = "https://cloud.umami.is/script.js";
-    script.dataset.websiteId = umamiWebsiteId;
-    script.dataset.domains = "0pz.me";
-    script.dataset.autoTrack = "false";
-    script.dataset.doNotTrack = "true";
-    script.referrerPolicy = "no-referrer";
-    script.addEventListener("load", () => resolve(window.umami), {once: true});
-    script.addEventListener("error", () => resolve(undefined), {once: true});
-    document.head.append(script);
-  });
-  return umamiTracker;
-}
-var ot="oz.website.basket.v1",or="live.personas",zn="live.foreground",Ut=typeof BroadcastChannel=="function"?new BroadcastChannel("oz.workspace.028"):null,Dt=new EventTarget;function Mt(){Dt.dispatchEvent(new Event("change"))}Ut&&(Ut.onmessage=Mt);addEventListener("storage",e=>{(e.key===ot||e.key===null)&&Mt()});function ct(){Mt(),Ut?.postMessage(1)}var at=e=>new Promise((t,i)=>{e.onsuccess=()=>t(e.result),e.onerror=()=>i(e.error)}),ar=e=>new Promise((t,i)=>{e.oncomplete=()=>t(),e.onabort=()=>i(e.error??Error("Workspace transaction failed"))}),J=e=>e.source+":"+e.key,Kt=e=>{let t=JSON.parse(e??"[]");if(!Array.isArray(t))throw Error("Workspace data unavailable");return t};function Nn(){let e=Kt(localStorage.getItem(ot));if(e.some(t=>!t||t.source!=="semantic"||!t.key||!Number.isFinite(t.addedAt)))throw Error("Temporary basket unavailable");return e}async function sr(){return indexedDB.databases&&!(await indexedDB.databases()).some(e=>e.name==="oz-client")?null:new Promise((e,t)=>{let i=indexedDB.open("oz-client"),n=!1,r=!1;i.onupgradeneeded=o=>{n=o.oldVersion===0,i.transaction.abort()},i.onerror=()=>{r||(r=!0,n?e(null):t(Error("Workspace unavailable")))},i.onblocked=()=>{r=!0,t(Error("Workspace busy"))},i.onsuccess=()=>{r?i.result.close():e(i.result)}})}async function cr(e){let[t,i,n,r,o]=await Promise.all(["defaultPersona",or,zn,"oz.portability.rollback","oz.persona.deletion.pending"].map(s=>at(e.get(s))));if(r||o||!t)throw Error("Workspace is not available");let a=[t,...Kt(i)];if(a.some(s=>!s||typeof s.id!="string"||!s.id||typeof s.name!="string")||new Set(a.map(s=>s.id)).size!==a.length)throw Error("Persona roster unavailable");let c=await Promise.all(a.map(async s=>{let u=await at(e.get("live.persona.profile."+s.id)),g=u?JSON.parse(u):s;return{id:s.id,name:g.name??s.name}}));if(n&&!c.some(s=>s.id===n))throw Error("Selected Persona unavailable");return{owners:c,owner:n??t.id}}async function lt(e,t,i=!1){if(!navigator.locks)throw Error("Workspace locking unavailable");return navigator.locks.request("oz-persona-portability-window",{mode:"shared",ifAvailable:!0},async n=>{if(!n)throw Error("Workspace busy");let r=await sr();if(!r){if(i)return t(null,null);throw Error("Workspace not initialized")}try{let o=r.transaction("settings",e),a=o.objectStore("settings"),c=ar(o);c.catch(()=>{});try{let s=await t(a,await cr(a));return await c,s}catch(s){try{o.abort()}catch{}throw s}}finally{r.close()}})}var Un=e=>"live.interests."+e;function st(e,t){if(!e.owners.some(i=>i.id===t))throw Error("Persona unavailable")}async function Me(e,t){let i=Kt(await at(e.get(Un(t))));if(i.some(n=>!n||!["text","semantic"].includes(n.source)||typeof n.key!="string"||typeof n.label!="string"))throw Error("Saved Interests unavailable");return i}async function dt(){return lt("readonly",async(e,t)=>e?{...t,state:"existing",rows:await Me(e,t.owner)}:{state:"first",owners:[],rows:Nn()},!0)}function Vt(e,t,i,n,r){let o=Un(t),a=Date.now();e.put(JSON.stringify(i),o),e.put(a,"oz.memory.clock."+o);let c="oz.removed.interest."+t+"."+J(n);r?e.delete(c):e.put(a,c)}async function Vn(e){await lt("readwrite",async(t,i)=>{st(i,e);let n=await at(t.get("live.foreground.history")),r=[...new Set([e,i.owner,...Array.isArray(n)?n:[]])];t.put(r.filter(o=>i.owners.some(a=>a.id===o)),"live.foreground.history"),t.put(e,zn)}),ct()}async function ut(e,t,i){let n=await lt("readwrite",async(r,o)=>{st(o,e);let a=await Me(r,e),c=a.findIndex(s=>J(s)===J(t));return c>=0!==i&&(i?a.push({...t,addedAt:t.addedAt??Date.now()}):a.splice(c,1),Vt(r,e,a,t,i)),a});return ct(),n}async function Dn(e,t,i){e!==t&&(await lt("readwrite",async(n,r)=>{st(r,e),st(r,t);let[o,a]=await Promise.all([Me(n,e),Me(n,t)]),c=o.find(s=>J(s)===J(i));if(c){if(a.some(s=>J(s)===J(i))||Vt(n,t,[...a,c],c,!0),!(await Me(n,t)).some(s=>J(s)===J(i)))throw Error("Destination write failed");Vt(n,e,o.filter(s=>J(s)!==J(i)),c,!1)}}),ct())}async function ft(e,t){await navigator.locks.request(ot,async()=>{if((await dt()).state!=="first")throw Error("Workspace changed. Select the current Persona.");let n=Nn(),r=n.findIndex(o=>J(o)===J(e));t&&r<0?n.push({...e,addedAt:Date.now()}):!t&&r>=0&&n.splice(r,1),localStorage.setItem(ot,JSON.stringify(n))}),ct()}function Mn(e){return e.map((t,i)=>({v:t,i})).sort((t,i)=>(i.v.addedAt??0)-(t.v.addedAt??0)||i.i-t.i).map(t=>t.v)}var Oe="oz.navigator.locale";function Kn(e){if(!["en","he","ru","ja","ko","zh-hans","es","hi","pt-br"].includes(e))return;let t=Oe,i="oz.memory.clock."+t,n;try{n=JSON.parse(localStorage.getItem(i)??"null")}catch{}let r=Math.max(Date.now(),(n?.at??0)+1);localStorage.setItem(i,JSON.stringify({at:r,pending:e})),localStorage.setItem(t,e),localStorage.setItem(i,JSON.stringify({at:r})),dispatchEvent(new CustomEvent("oz:language",{detail:e}))}
+var ot="oz.website.basket.v1",or="live.personas",zn="live.foreground",Ut=typeof BroadcastChannel=="function"?new BroadcastChannel("oz.workspace.028"):null,Dt=new EventTarget;function Mt(){Dt.dispatchEvent(new Event("change"))}Ut&&(Ut.onmessage=Mt);addEventListener("storage",e=>{(e.key===ot||e.key===null)&&Mt()});function ct(){Mt(),Ut?.postMessage(1)}var at=e=>new Promise((t,i)=>{e.onsuccess=()=>t(e.result),e.onerror=()=>i(e.error)}),ar=e=>new Promise((t,i)=>{e.oncomplete=()=>t(),e.onabort=()=>i(e.error??Error("Workspace transaction failed"))}),J=e=>e.source+":"+e.key,Kt=e=>{let t=JSON.parse(e??"[]");if(!Array.isArray(t))throw Error("Workspace data unavailable");return t};function Nn(){let e=Kt(localStorage.getItem(ot));if(e.some(t=>!t||t.source!=="semantic"||!t.key||!Number.isFinite(t.addedAt)))throw Error("Temporary basket unavailable");return e}async function sr(){return indexedDB.databases&&!(await indexedDB.databases()).some(e=>e.name==="oz-client")?null:new Promise((e,t)=>{let i=indexedDB.open("oz-client"),n=!1,r=!1;i.onupgradeneeded=o=>{n=o.oldVersion===0,i.transaction.abort()},i.onerror=()=>{r||(r=!0,n?e(null):t(Error("Workspace unavailable")))},i.onblocked=()=>{r=!0,t(Error("Workspace busy"))},i.onsuccess=()=>{r?i.result.close():e(i.result)}})}async function cr(e){let[t,i,n,r,o]=await Promise.all(["defaultPersona",or,zn,"oz.portability.rollback","oz.persona.deletion.pending"].map(s=>at(e.get(s))));if(r||o||!t)throw Error("Workspace is not available");let a=[t,...Kt(i)];if(a.some(s=>!s||typeof s.id!="string"||!s.id||typeof s.name!="string")||new Set(a.map(s=>s.id)).size!==a.length)throw Error("Persona roster unavailable");let c=await Promise.all(a.map(async s=>{let u=await at(e.get("live.persona.profile."+s.id)),g=u?JSON.parse(u):s;return{id:s.id,name:g.name??s.name}}));if(n&&!c.some(s=>s.id===n))throw Error("Selected Persona unavailable");return{owners:c,owner:n??t.id}}async function lt(e,t,i=!1){if(!navigator.locks)throw Error("Workspace locking unavailable");return navigator.locks.request("oz-persona-portability-window",{mode:"shared",ifAvailable:!0},async n=>{if(!n)throw Error("Workspace busy");let r=await sr();if(!r){if(i)return t(null,null);throw Error("Workspace not initialized")}try{let o=r.transaction("settings",e),a=o.objectStore("settings"),c=ar(o);c.catch(()=>{});try{let s=await t(a,await cr(a));return await c,s}catch(s){try{o.abort()}catch{}throw s}}finally{r.close()}})}var Un=e=>"live.interests."+e;function st(e,t){if(!e.owners.some(i=>i.id===t))throw Error("Persona unavailable")}async function Me(e,t){let i=Kt(await at(e.get(Un(t))));if(i.some(n=>!n||!["text","semantic"].includes(n.source)||typeof n.key!="string"||typeof n.label!="string"))throw Error("Saved Interests unavailable");return i}async function dt(){return lt("readonly",async(e,t)=>e?{...t,state:"existing",rows:await Me(e,t.owner)}:{state:"first",owners:[],rows:Nn()},!0)}function Vt(e,t,i,n,r){let o=Un(t),a=Date.now();e.put(JSON.stringify(i),o),e.put(a,"oz.memory.clock."+o);let c="oz.removed.interest."+t+"."+J(n);r?e.delete(c):e.put(a,c)}async function Vn(e){await lt("readwrite",async(t,i)=>{st(i,e);let n=await at(t.get("live.foreground.history")),r=[...new Set([e,i.owner,...Array.isArray(n)?n:[]])];t.put(r.filter(o=>i.owners.some(a=>a.id===o)),"live.foreground.history"),t.put(e,zn)}),ct()}async function ut(e,t,i){let n=await lt("readwrite",async(r,o)=>{st(o,e);let a=await Me(r,e),c=a.findIndex(s=>J(s)===J(t));return c>=0!==i&&(i?a.push({...t,addedAt:t.addedAt??Date.now()}):a.splice(c,1),Vt(r,e,a,t,i)),a});return ct(),n}async function Dn(e,t,i){e!==t&&(await lt("readwrite",async(n,r)=>{st(r,e),st(r,t);let[o,a]=await Promise.all([Me(n,e),Me(n,t)]),c=o.find(s=>J(s)===J(i));if(c){if(a.some(s=>J(s)===J(i))||Vt(n,t,[...a,c],c,!0),!(await Me(n,t)).some(s=>J(s)===J(i)))throw Error("Destination write failed");Vt(n,e,o.filter(s=>J(s)!==J(i)),c,!1)}}),ct())}async function ft(e,t){await navigator.locks.request(ot,async()=>{if((await dt()).state!=="first")throw Error("Workspace changed. Select the current Persona.");let n=Nn(),r=n.findIndex(o=>J(o)===J(e));t&&r<0?n.push({...e,addedAt:Date.now()}):!t&&r>=0&&n.splice(r,1),localStorage.setItem(ot,JSON.stringify(n))}),ct()}function Mn(e){return e.map((t,i)=>({v:t,i})).sort((t,i)=>(i.v.addedAt??0)-(t.v.addedAt??0)||i.i-t.i).map(t=>t.v)}function Kn(e){rememberExplicitLanguage(e)}
 const portalLabels = {
   "en": "sha256-cReRe7rWLELIxnJzxiDraEmEn2qOdzMsx6zvuRM0bwA=",
   "es": "sha256-+79fLYGZ8k74kQCaYI+VW5Qxka11lF87Sz5l/ygQXYo=",
@@ -33,13 +21,22 @@ const portalLabels = {
   "ko": "sha256-S4eHdVCmqKrJy7mJE2rXi8OchFUClAFtQXCFZ5ylPwM=",
   "pt-br": "sha256-aGE8dlfpdgJaDiVj8ZJSYARaV6iV9eRn13Z/p9LjmY0=",
   "ru": "sha256-7nwcCn/1/mh7xFeQgFcfYUllJ1LnSN+hZABqsP5CKWs=",
-  "zh-hans": "sha256-+1YkJUE6YrX4vmmf3C+uvKR6IMUFqN8c/D8xro+/v8A="
+  "zh-hans": "sha256-+1YkJUE6YrX4vmmf3C+uvKR6IMUFqN8c/D8xro+/v8A=",
+  "de": "sha256-oUJwZOuscUyVHkySVdMcb7qJsglqSoVOs6rdzuDQ600=",
+  "fr": "sha256-qY+/ytgq5zMslqlq5YzkhpEbrFuEOa97ipdrCAgxAOw=",
+  "it": "sha256-WaJZZHuOXczZIc5HuYyDZy9qX1wKrtWekGGkO6X6LZM=",
+  "pl": "sha256-nAAitCxI7WAVIdPXr2ta1OE5e7DbmmJP79o5pQLY1uY=",
+  "uk": "sha256-0V9/M55KGZZ7OSC030fkijxMgbCAA+ecLVGJh8FPgd4=",
+  "nl": "sha256-G0vszLeLlz9OCx2ri/UhKS5ctmKgpJ5n6grwbESxMjM=",
+  "el": "sha256-PbbwICcINGo9rytkQ1yh9BPft2sKf/2+lSlhS8FgVeg=",
+  "cs": "sha256-zy0oVfqvtUVWDYR0/WBhhSVwZFaPHPkmRC81vwKdmvY=",
+  "sv": "sha256-zi3HLqUtsZikZLHoN93r+JLolm0YLcfITrBLXCX4Sd4="
 };
 const pt = new Map();
 function Gt(locale = "en") {
   if (!Object.hasOwn(portalLabels, locale)) return Promise.reject(Error("Unknown catalog label edition"));
   if (!pt.has(locale)) {
-    const url = new URL("/oz-031/topics/" + locale + ".json", location.origin);
+    const url = new URL((["de","fr","it","pl","uk","nl","el","cs","sv"].includes(locale) ? "/assets/oz-europe-taxonomy/topics/" : "/oz-031/topics/") + locale + ".json", location.origin);
     if (url.protocol !== "https:" && !(url.protocol === "http:" && ["localhost","127.0.0.1","[::1]"].includes(url.hostname)))
       return Promise.reject(Error("Catalog labels require HTTPS"));
     pt.set(locale, fetch(url, {credentials:"omit", redirect:"error", integrity:portalLabels[locale],
@@ -137,10 +134,76 @@ function selectClientHead(active) {
   }
 }
 
-function Rn(){selectClientHead(true);updateWebsiteHead(document);_e="client",document.documentElement.dataset.ozSurface="client",document.documentElement.lang="en",document.documentElement.dir="ltr",document.documentElement.dataset.theme="dark",document.body.className="",document.body.style.cssText="";for(let e of Object.keys(document.body.dataset))e.startsWith("oz")&&delete document.body.dataset[e];U.hidden=!0,F.hidden=!1,F.inert=!1,Nt(!1),document.title=ao,syncWebsiteReturnLink()}function co(){try{let e=localStorage.getItem(Oe);return tt[e]??"/"}catch{return"/"}}var tt={};// The host owns the return location. Client entry URLs still carry only the existing intent.
+// Entry locale is ephemeral. The client keeps its manual preference independently.
+function websiteEntryLanguage() { return supportedLanguage(document.documentElement.lang) || "en"; }
+function decorateClientLinks(root) {
+  const lang=websiteEntryLanguage();
+  const links = root.matches?.('a[href]') ? [root, ...root.querySelectorAll('a[href]')] : root.querySelectorAll('a[href]');
+  for(const link of links) {
+    let url; try { url=new URL(link.href,location.href); } catch { continue; }
+    if(url.origin !== location.origin || !pe(url)) continue;
+    if(url.searchParams.get("ozWebsiteLanguage")===lang) continue;
+    url.searchParams.set("ozWebsiteLanguage",lang);
+    link.href=url.href;
+  }
+}
+// Transfer return state without putting website query or fragment into a request.
+const OZ_ENTRY_TOKEN_KEY="oz.website.entry.return.v1.";
+const OZ_ENTRY_TOKEN_TTL=5*60*1000;
+function prepareClientReturnLink(link) {
+  let dest; try { dest=new URL(link.href,location.href); } catch { return; }
+  if(dest.origin!==location.origin || !pe(dest)) return;
+  const current=Y(location.href);
+  const origin=current.pathname==="/i/" ? Y("/") : entryOrigin(current,link);
+  const safe=websiteReturn(origin.pathname+origin.search+origin.hash,location.origin);
+  if(!safe) return;
+  let creative=null;
+  try { if(globalThis.ozCreative088?.route===current.pathname) creative=globalThis.ozCreative088.read(); } catch {}
+  try {
+    for(let i=localStorage.length-1;i>=0;i--) {
+      const key=localStorage.key(i); if(!key?.startsWith(OZ_ENTRY_TOKEN_KEY)) continue;
+      try { const old=JSON.parse(localStorage.getItem(key)); if(!Number.isFinite(old?.at) || Date.now()-old.at>OZ_ENTRY_TOKEN_TTL) localStorage.removeItem(key); }
+      catch { localStorage.removeItem(key); }
+    }
+    const previous=dest.searchParams.get("ozWebsiteToken");
+    if(previous && /^[0-9a-f-]{36}$/i.test(previous)) localStorage.removeItem(OZ_ENTRY_TOKEN_KEY+previous);
+    const token=crypto.randomUUID();
+    const record={at:Date.now(),website:safe.pathname+safe.search+safe.hash,...(creative?.route===safe.pathname?{creative}:{})};
+    localStorage.setItem(OZ_ENTRY_TOKEN_KEY+token,JSON.stringify(record));
+    setTimeout(()=>{try{localStorage.removeItem(OZ_ENTRY_TOKEN_KEY+token);}catch{}},OZ_ENTRY_TOKEN_TTL);
+    dest.searchParams.set("ozWebsiteToken",token);
+    link.href=dest.href;
+  } catch { dest.searchParams.delete("ozWebsiteToken"); link.href=dest.href; }
+}
+function consumeClientReturnLink() {
+  const url=Y(location.href); if(!pe(url)) return;
+  const token=url.searchParams.get("ozWebsiteToken"); if(token===null) return;
+  url.searchParams.delete("ozWebsiteToken");
+  let state=history.state;
+  try {
+    if(/^[0-9a-f-]{36}$/i.test(token)) {
+      const key=OZ_ENTRY_TOKEN_KEY+token, raw=localStorage.getItem(key);
+      localStorage.removeItem(key);
+      if(raw && raw.length<100000) {
+        const saved=JSON.parse(raw), age=Date.now()-saved.at;
+        const safe=websiteReturn(saved.website,location.origin);
+        if(Number.isFinite(age) && age>=0 && age<=OZ_ENTRY_TOKEN_TTL && safe) {
+          state={...state,ozWebsiteReturn:safe.pathname+safe.search+safe.hash};
+          if(saved.creative?.route===safe.pathname) state.ozCreativeReturn088=saved.creative;
+        }
+      }
+    }
+  } catch {}
+  history.replaceState(state,"",url);
+}
+function Rn(){pnbMoment.cancel();if(pnbMast)pnbMast.hidden=true;selectClientHead(true);updateWebsiteHead(document);_e="client",document.documentElement.dataset.ozSurface="client",document.documentElement.lang=globalThis.ozWebsiteEntryLanguage||"en",document.documentElement.dir=globalThis.ozWebsiteEntryLanguage==="he"?"rtl":"ltr",document.documentElement.dataset.theme="dark",document.body.className="",document.body.style.cssText="";for(let e of Object.keys(document.body.dataset))e.startsWith("oz")&&delete document.body.dataset[e];U.hidden=!0,F.hidden=!1,F.inert=!1,Nt(!1),document.title=ao,syncWebsiteReturnLink()}function co(){try{let e=preferredLanguage();return tt[e]??"/"}catch{return"/"}}var tt={};// The host owns the return location. Client entry URLs still carry only the existing intent.
+let creativeReturn088=null;
+function historyCreative088(){try{const entry=history.state?.ozCreativeEntry088;if(entry){const value=JSON.parse(sessionStorage.getItem('oz.creative088.'+entry)||'null');if(value)return value;}}catch{}return history.state?.ozCreative088||null;}
+function captureCreative088(){const a=globalThis.ozCreative088;if(a?.route!==location.pathname)return null;try{const snap=a.read();history.replaceState({...history.state,ozCreative088:snap},"");return snap;}catch{return null;}}
 function restoreWebsiteReturn(state) {
   const saved = websiteReturn(state?.ozWebsiteReturn, location.origin);
-  if (saved && saved.href !== On) { On = saved.href; Ln = null; }
+  if(saved&&saved.href!==On){creativeReturn088=null;On=saved.href;Ln=null;}
+  if(saved&&state?.ozCreativeReturn088?.route===saved.pathname)creativeReturn088=state.ozCreativeReturn088;
 }
 function syncWebsiteReturnLink() {
   const link = document.querySelector("#oz-website-link");
@@ -154,17 +217,22 @@ function syncWebsiteReturnLink() {
 }
 function returnState() {
   const saved = On ? Y(On) : null;
-  return saved ? {ozWebsiteReturn: saved.pathname + saved.search + saved.hash} : {};
+  return saved ? {ozWebsiteReturn: saved.pathname + saved.search + saved.hash, ...(creativeReturn088?{ozCreativeReturn088:creativeReturn088}:{})} : {};
 }
 function rememberWebsiteReturn() {
   const saved = returnState().ozWebsiteReturn;
-  if (saved && history.state?.ozWebsiteReturn !== saved) {
-    history.replaceState({...history.state, ozWebsiteReturn: saved}, "");
+  if (saved && (history.state?.ozWebsiteReturn !== saved || (creativeReturn088&&!history.state?.ozCreativeReturn088))) {
+    history.replaceState({...history.state,...returnState()}, "");
   }
 }
 async function De(e,t=!0,i,entry) {
   let n=++xe,r=_e==="web";
+  const entryLanguage = r ? (pe(Y(location.href)) ? supportedLanguage(history.state?.ozWebsiteEntryLanguage) : websiteEntryLanguage()) : null;
+  if(entryLanguage) globalThis.ozWebsiteEntryLanguage=entryLanguage;
   if(r){
+    // A Forward traversal already moved the URL to /app/ and restored its saved entry.
+    if (!pe(Y(location.href))) creativeReturn088=captureCreative088();
+    globalThis.ozCreative088?.surface(false);
     const current = Y(location.href);
     if(!pe(current)){
       const origin = current.pathname === "/i/" ? Y("/") : entryOrigin(current, entry);
@@ -177,11 +245,12 @@ async function De(e,t=!0,i,entry) {
   let o=e;
   if(t&&!e.search&&!e.hash&&!i&&r&&we&&pe(Y(we.url)))o=Y(we.url);
   if(!pe(o))o=Y("/app/"+o.search+o.hash);
-  if(t)history.pushState({...(o===e?null:we?.state)??{},ozSurface:"client",...returnState()},"",o);
+  if(t)history.pushState({...(o===e?null:we?.state)??{},ozSurface:"client",...returnState(),...(entryLanguage?{ozWebsiteEntryLanguage:entryLanguage}:{})},"",o);
   else if(location.pathname!=="/app/")history.replaceState({ozSurface:"client",...returnState()},"",o);
   we={url:o.href,state:history.state};
   if(zt){
     Rn();
+    if(entryLanguage) dispatchEvent(new CustomEvent("oz:website-entry-language",{detail:entryLanguage}));
     dispatchEvent(new CustomEvent("oz:enter-client",{detail:{url:o.href,offer:i,resumeOnly:!t||o!==e}}));
     dispatchEvent(new HashChangeEvent("hashchange"));
   }else{
@@ -201,7 +270,7 @@ async function De(e,t=!0,i,entry) {
       zt=false;
       if(F){F.remove();F=undefined;}
       let back=Y(On||"/");
-      history.replaceState({ozWebsite:true},"",back);
+      history.replaceState({ozWebsite:true,ozCreative088:creativeReturn088},"",back);
       await nt(back,false);
       window.ozShipping.failure("client",error,o.href);
       const recovery = document.querySelector('[data-oz-delivery-error="client"]');
@@ -215,35 +284,23 @@ async function De(e,t=!0,i,entry) {
     }
   }
 }
-function lo(e,t,failed){const guard=callback=>function(...args){if(t.aborted)return;try{const result=typeof callback==="function"?callback.apply(this,args):callback.handleEvent(...args);if(result&&typeof result.then==="function")result.catch(failed);return result;}catch(error){failed(error);}};let i=new Set,n=new Set,r=new Set,o=(f,...l)=>{let[d,b,w]=l;f.addEventListener(d,guard(b),{...typeof w=="boolean"?{capture:w}:w??{},signal:t})},a=Object.create(null);a.umami = {
-  async track(name, data = {}) {
+function lo(e,t,failed){const guard=callback=>function(...args){if(t.aborted)return;try{const result=typeof callback==="function"?callback.apply(this,args):callback.handleEvent(...args);if(result&&typeof result.then==="function")result.catch(failed);return result;}catch(error){failed(error);}};let i=new Set,n=new Set,r=new Set,o=(f,...l)=>{let[d,b,w]=l;f.addEventListener(d,guard(b),{...typeof w=="boolean"?{capture:w}:w??{},signal:t})},a=Object.create(null);a.OZAnalyticsTransport = {
+  track(name, data = {}) {
     const route = ee;
-    function active() {
-      if (t.aborted || _e !== "web" || !route || route !== ee || e.hidden || document.hidden ||
-          location.origin !== "https://0pz.me" || location.pathname !== route.route ||
-          /^\/(?:app|i|preview)(?:\/|$)/.test(location.pathname) ||
-          navigator.doNotTrack === "1" || navigator.globalPrivacyControl === true) return false;
-      try { return !localStorage.getItem("umami.disabled"); }
-      catch { return false; }
-    }
-    if (!active()) return;
-    try {
-      const client = await loadWebsiteTracker();
-      if (!active() || typeof client?.track !== "function") return;
-      const payload = {website: umamiWebsiteId, hostname: location.hostname, url: route.route, language: route.tag};
-      if (name) Object.assign(payload, {name, data});
-      await client.track(payload);
-    } catch {
-      // A tracker blocked by the browser may never become available.
-    }
+    if(t.aborted || stageFor(e) || _e !== "web" || !route || e.hidden || document.hidden || location.pathname !== route.route) return;
+    try { if(name) globalThis.OZGTM?.track(name,data); else globalThis.OZGTM?.page(route.route,route.tag); } catch {}
   },
 };
-Object.assign(a,{ResizeObserver:globalThis.ResizeObserver,addEventListener:(...f)=>o(globalThis,...f)});let c={body:e,querySelector:f=>e.querySelector(f),querySelectorAll:f=>e.querySelectorAll(f),getElementById:f=>e.querySelector("#"+CSS.escape(f)),createElement:(...f)=>document.createElement(...f),createTreeWalker:(...f)=>document.createTreeWalker(...f),addEventListener:(...f)=>o(e,...f),get hidden(){return e.hidden||document.hidden}};class s extends ResizeObserver{constructor(l){super(guard(l)),i.add(this)}}a.ResizeObserver=s;let u=f=>{let l=requestAnimationFrame(d=>{n.delete(l),t.aborted||guard(f)(d)});return n.add(l),l},g=(f,l)=>{let d=setTimeout(()=>{r.delete(d),t.aborted||guard(f)()},l);return r.add(d),d};return t.addEventListener("abort",()=>{i.forEach(f=>f.disconnect()),n.forEach(cancelAnimationFrame),r.forEach(clearTimeout)},{once:!0}),{document:c,window:a,addEventListener:a.addEventListener,ResizeObserver:s,requestAnimationFrame:u,setTimeout:g,signal:t}}function kn(e,t){let i=document.createElement("template");i.innerHTML="<section "+t+"></section>";let n=i.content.firstElementChild;e.className=n.className,e.style.cssText=n.style.cssText;for(let r of Object.keys(e.dataset))r.startsWith("oz")&&delete e.dataset[r];Object.assign(e.dataset,n.dataset)}function rr(root, lang, onWorkspace, bookmarks = true, signal) {
+Object.assign(a,{ResizeObserver:globalThis.ResizeObserver,addEventListener:(...f)=>o(globalThis,...f)});let c={body:e,querySelector:f=>e.querySelector(f)||(!stageFor(e)?pnbMast?.matches(f)?pnbMast:pnbMast?.querySelector(f):null),querySelectorAll:f=>e.querySelectorAll(f),getElementById:f=>e.querySelector("#"+CSS.escape(f)),createElement:(...f)=>document.createElement(...f),createTreeWalker:(...f)=>document.createTreeWalker(...f),addEventListener:(...f)=>o(e,...f),get hidden(){return !!stageFor(e)||e.hidden||document.hidden}};class s extends ResizeObserver{constructor(l){super(guard(l)),i.add(this)}}a.ResizeObserver=s;let u=f=>{let l=requestAnimationFrame(d=>{n.delete(l),t.aborted||guard(f)(d)});return n.add(l),l},g=(f,l)=>{let d=setTimeout(()=>{r.delete(d),t.aborted||guard(f)()},l);return r.add(d),d};return t.addEventListener("abort",()=>{i.forEach(f=>f.disconnect()),n.forEach(cancelAnimationFrame),r.forEach(clearTimeout)},{once:!0}),{document:c,window:a,addEventListener:a.addEventListener,ResizeObserver:s,requestAnimationFrame:u,setTimeout:g,signal:t}}function kn(e,t){let i=document.createElement("template");i.innerHTML="<section "+t+"></section>";let n=i.content.firstElementChild;e.className=n.className,e.style.cssText=n.style.cssText;for(let r of Object.keys(e.dataset))r.startsWith("oz")&&delete e.dataset[r];Object.assign(e.dataset,n.dataset)}function rr(root, lang, onWorkspace, bookmarks = true, signal) {
   const translate = (source, values) => webText(lang, source, values);
   const bar = document.createElement("div");
   bar.className = "oz-workspace-tools";
   bar.setAttribute("data-private-ui", "");
-  (root.querySelector(".oz-mast") ?? root).append(bar);
+  const rail = root.querySelector("[data-oz-pnb-workspace]") || (!stageFor(root) ? pnbMast?.querySelector("[data-oz-pnb-workspace]") : null);
+  const personaFallback = rail?.querySelector("[data-oz-pnb-persona-fallback]");
+  const basketFallback = rail?.querySelector(".oz-pnb-saved");
+  (rail ?? root.querySelector(".oz-mast") ?? root).append(bar);
+  if (rail) bar.classList.add("oz-pnb-workspace-live");
   const status = document.createElement("span");
   status.className = "oz-site-status";
   status.setAttribute("role", "status");
@@ -286,7 +343,14 @@ Object.assign(a,{ResizeObserver:globalThis.ResizeObserver,addEventListener:(...f
   open.hidden = true;
   open.className = "oz-go-saved";
   open.ariaLabel = translate("Open Saved Interests");
-  bar.append(persona, saved, open);
+  if (rail) {
+    persona.hidden = true;
+    saved.hidden = true;
+    bar.append(persona, saved);
+    dialog.append(open);
+  } else {
+    bar.append(persona, saved, open);
+  }
   persona.onchange = async () => {
     try { await Vn(persona.value); await paint(); }
     catch (error) { notify(error.message); }
@@ -309,19 +373,25 @@ Object.assign(a,{ResizeObserver:globalThis.ResizeObserver,addEventListener:(...f
         const count = state.rows.length;
         const label = translate(existing ? "Saved" : "Basket");
         saved.disabled = false;
+        if (rail) {
+          saved.hidden = false;
+          if (basketFallback) basketFallback.hidden = true;
+          if (personaFallback) personaFallback.hidden = existing;
+        }
         persona.hidden = !existing;
         persona.replaceChildren(...state.owners.map(item => new Option(item.name, item.id)));
         if (existing) persona.value = state.owner;
         open.hidden = false;
         saved.classList.toggle("has-saved", !!count);
-        saved.textContent = count ? "★".repeat(Math.min(7, count)) + (count > 7 ? " +" + (count - 7) : "") : label;
+        saved.textContent = rail ? "★" + (count ? " " + count : "") :
+          count ? "★".repeat(Math.min(7, count)) + (count > 7 ? " +" + (count - 7) : "") : label;
         saved.ariaLabel = label + " · " + count;
         heading.textContent = existing ? label + " · " + state.owners.find(item => item.id === state.owner).name : translate("Website basket");
         updateBookmarks(state);
         const output = document.createElement("div");
         await Pn(output, state, lang, async item => {
           dialog.close();
-          const prefix = {he: "/he", ru: "/ru", ja: "/ja", "zh-hans": "/zh", ko: "/ko", es: "/es", "pt-br": "/pt", hi: "/hi"}[lang] ?? "";
+          const prefix = {he: "/he", ru: "/ru", ja: "/ja", "zh-hans": "/zh", ko: "/ko", es: "/es", "pt-br": "/pt", hi: "/hi", de: "/de", fr: "/fr", it: "/it", pl: "/pl", uk: "/uk", nl: "/nl", el: "/el", cs: "/cs", sv: "/sv"}[lang] ?? "";
           await nt(Y(item.source === "semantic" ? window.OZTopicHref(item.key) : prefix + "/interests/"), true);
         }, notify);
         if (!bar.isConnected || signal?.aborted) return null;
@@ -335,6 +405,11 @@ Object.assign(a,{ResizeObserver:globalThis.ResizeObserver,addEventListener:(...f
         open.hidden = true;
         persona.hidden = true;
         saved.disabled = true;
+        if (rail) {
+          saved.hidden = true;
+          if (personaFallback) personaFallback.hidden = false;
+          if (basketFallback) basketFallback.hidden = false;
+        }
         updateBookmarks(null);
         notify("Local workspace unavailable");
         return null;
@@ -342,15 +417,16 @@ Object.assign(a,{ResizeObserver:globalThis.ResizeObserver,addEventListener:(...f
     })();
     return latestPaint;
   }
-  Cn = paint;
+  const staged=stageFor(root);
+  if(staged)staged.defer(()=>{const previous=Cn;Cn=paint;return ()=>{Cn=previous;};},{reversible:true});else Cn=paint;
   void paint();
 }
 Dt.addEventListener("change", () => void Cn());
-async function uo(e,t){const _ozLang=localStorage.getItem(Oe)??"en",_ozT=s=>webText(_ozLang,s);await loadWebMessages(_ozLang).catch(error=>console.warn("OZ website Introduction vocabulary",error));document.documentElement.lang=_ozLang==="he"?"he-IL":_ozLang,document.documentElement.dir=_ozLang==="he"?"rtl":"ltr";document.body.className="oz-landing-body",document.title=_ozT("Introduction")+" \xB7 Opportunity Zone",Nt(!0,[Ve+"portal.css"]),U.innerHTML='<main class="intro-landing"><h1>Introduction</h1><p role="status">Opening Introduction\u2026</p></main>';let i=U.firstElementChild;i.querySelector("h1").textContent=_ozT("Introduction"),i.querySelector("p").textContent=_ozT("Opening Introduction…");et=null;try{let n=await Qi(e.hash.slice(1));if(t!==xe)return;et=n,i.querySelector("p").remove();let r=document.createElement("section");r.innerHTML=tr(n.card,_ozT),i.append(r);let o=Re(_ozT("ENTER OZ"),async()=>{if(et){o.disabled=!0;try{await De(Y("/app/"),!0,et)}catch(a){o.disabled=!1,i.append(_ozT(a.message))}}});i.append(o),rr(U,localStorage.getItem(Oe)??"en",void 0,!1)}catch(n){t===xe&&(i.querySelector("p").textContent=_ozT(n.message||"Introduction unavailable"))}}function updateEditionLinks(route) {
+async function uo(e,t){const _ozLang=preferredLanguage()??"en",_ozT=s=>webText(_ozLang,s);await loadWebMessages(_ozLang).catch(error=>console.warn("OZ website Introduction vocabulary",error));document.documentElement.lang=_ozLang==="he"?"he-IL":_ozLang,document.documentElement.dir=_ozLang==="he"?"rtl":"ltr";document.body.className="oz-landing-body",document.title=_ozT("Introduction")+" \xB7 Opportunity Zone",Nt(!0,[Ve+"portal.css"]),U.innerHTML='<main class="intro-landing"><h1>Introduction</h1><p role="status">Opening Introduction\u2026</p></main>';let i=U.firstElementChild;i.querySelector("h1").textContent=_ozT("Introduction"),i.querySelector("p").textContent=_ozT("Opening Introduction…");et=null;try{let n=await Qi(e.hash.slice(1));if(t!==xe)return;et=n,i.querySelector("p").remove();let r=document.createElement("section");r.innerHTML=tr(n.card,_ozT),i.append(r);let o=Re(_ozT("ENTER OZ"),async()=>{if(et){o.disabled=!0;try{await De(Y("/app/"),!0,et)}catch(a){o.disabled=!1,i.append(_ozT(a.message))}}});i.append(o),rr(U,preferredLanguage()??"en",void 0,!1)}catch(n){t===xe&&(i.querySelector("p").textContent=_ozT(n.message||"Introduction unavailable"))}}function updateEditionLinks(route) {
   const current = Y(location.href);
-  for (const link of U.querySelectorAll("a[data-choice-language]")) {
+  for (const link of [...U.querySelectorAll("a[data-choice-language]"),...(pnbMast?.querySelectorAll("a[data-choice-language]")||[])]) {
     const destination = editionDestination(current, route, link.dataset.choiceLanguage, U);
-    if (destination) link.href = destination.url.href;
+    if (destination) link.href = choiceURL(destination.url, link.dataset.choiceLanguage).href;
   }
 }
 function applyWebsitePosition(url, route, expectedTopic, rememberedScroll) {
@@ -368,31 +444,156 @@ function applyWebsitePosition(url, route, expectedTopic, rememberedScroll) {
   else if (anchor) anchor.scrollIntoView();
   else scrollTo(0, 0);
 }
-async function nt(e,t=!1,{edition=false,topic,entry}={}){
+function commitWebsitePage(route) {
+  if (isIntro(route.route) && !rememberIntro(U)) return;
+  try { globalThis.OZGTM?.page(route.route,route.tag); } catch {}
+}
+// An optional route-module retry can finish after the shell's first commit.
+document.addEventListener("oz:intro-ready", event => {
+  if (_e === "web" && ee?.route === location.pathname && U?.dataset.ozInitialized === "yes" && U.contains(event.target)) {
+    commitWebsitePage(ee);
+  }
+});
+// The universal mast is mounted once. Canvas route lifetimes never own its lanes.
+let pnbMast=null;
+function websiteContains(node){return !!node&&(U?.contains(node)||pnbMast?.contains(node));}
+function retainPnbMast(root){
+  const next=root.querySelector('[data-oz-pnb]');if(!next)return;
+  if(!pnbMast){pnbMast=next;document.body.append(pnbMast);}
+  else if(next!==pnbMast){
+    for(const side of ['.oz-pnb-left','.oz-pnb-right']){
+      const incoming=next.querySelector(side),current=pnbMast.querySelector(side);
+      if(incoming&&current)current.replaceChildren(...incoming.childNodes);
+    }
+    const incoming=next.querySelector('[data-oz-pnb-tickers]'),current=pnbMast.querySelector('[data-oz-pnb-tickers]');
+    if(incoming&&current)for(const [name,value]of Object.entries(incoming.dataset))current.dataset[name]=value;
+    next.remove();
+  }
+  pnbMast.hidden=false;decorateClientLinks(pnbMast);
+}
+async function preparePnbRoute(target,{signal,live,kind,claim}){
+  if(kind==='in-place'){
+    if(!claim?.valid()||!claim.eligible())throw Error('PNB selection changed');
+    await claim.prepare?.();
+    if(signal.aborted||!live()||!claim.valid()||!claim.eligible())throw new DOMException('Aborted','AbortError');
+    return {kind,claim};
+  }
+  let url=Y(target);
+  if(url.pathname==='/'&&!explicitHome(url))url=(await resolveHomepageLanguage(url)).url;
+  if(shouldIntroduce(url))url=introDestination(url);
+  const route=await Tn(window.ozShipping.url('web',Ve+'routes'+url.pathname+(url.pathname.endsWith('/')?'page.json':'.page.json')));
+  if(signal.aborted||!live())throw new DOMException('Aborted','AbortError');
+  const life=new AbortController(),abort=()=>life.abort();signal.addEventListener('abort',abort,{once:true});
+  let surface,stage,prepared,committed=false;
+  const dispose=()=>{if(!committed){life.abort();stage?.dispose();surface?.dispose();}signal.removeEventListener('abort',abort);};
+  try{
+    surface=await createPnbSurface(route,{signal:life.signal,resource:path=>window.ozShipping.url('web',path)});
+    stage=createPnbStage(surface.root,{signal:life.signal,transition:{restore:null},destination:url.href});
+    prepared=await stageWebsiteRoute053({url,root:surface.root,signal:life.signal,current:()=>(committed||live())&&!life.signal.aborted,
+      fetchRoute:path=>path===route.route?Promise.resolve(route):Tn(window.ozShipping.url('web',Ve+'routes'+path+(path.endsWith('/')?'page.json':'.page.json'))),
+      scope:(s,fail)=>lo(surface.root,s,fail),
+      mount(value){kn(surface.root,value.attrs);surface.root.dataset.ozPnbStaging='';kn(surface.body,value.attrs);surface.html.lang=value.tag;surface.html.dir=value.lang==='he'?'rtl':'ltr';surface.root.innerHTML=value.content;decorateClientLinks(surface.root);},
+      workspace(value){rr(surface.root,value.lang,undefined,true,life.signal);},
+      finish(){surface.root.dataset.ozInitialized='yes';},enter:()=>De(Y('/app/'))
+    });
+    await preparePnbImages(surface.root,life.signal);
+    if(!live()||!prepared.ready())throw Error('PNB destination lost readiness');
+    return {url,route:prepared.route,surface,stage,life,ready:prepared.ready,dispose,
+      take(){committed=true;signal.removeEventListener('abort',abort);}};
+  }catch(error){dispose();throw error;}
+}
+function commitPnbRoute(target,prepared,{signal,live,kind,claim}){
+  if(signal.aborted||!live())return false;
+  if(kind==='in-place'){
+    if(!claim?.valid()||!claim.eligible()||claim.select()!==true)throw Error('PNB selection unavailable');
+    return U;
+  }
+  if(!prepared.ready())throw Error('PNB destination unavailable');
+  const {url,route,surface,stage,life}=prepared;
+  const old={root:U,route:ee,abort:Bn,body:document.body.getAttribute('style'),bodyClass:document.body.className,htmlLang:document.documentElement.lang,htmlDir:document.documentElement.dir,title:document.title};
+  const mastRails=pnbMast?[...pnbMast.querySelectorAll(':scope > .oz-pnb-left,:scope > .oz-pnb-right')].map(node=>({node,children:[...node.childNodes]})):[];
+  try{
+    captureCreative088();
+    old.root.removeAttribute('id');U=surface.root;U.style.opacity='0';document.body.insertBefore(U,old.root);
+    retainPnbMast(U);ee=route;et=null;kn(document.body,route.attrs);
+    document.documentElement.removeAttribute('data-theme');document.documentElement.lang=route.tag;document.documentElement.dir=route.lang==='he'?'rtl':'ltr';
+    const title=document.createElement('textarea');title.innerHTML=route.title;document.title=title.value;
+    Nt(true,[...route.css,Ve+'portal.css']);updateWebsiteHead(document,route);
+    document.body.dataset.ozRelease=U.dataset.ozRelease='OZ-WEB-'+window.ozShipping.selected.web;
+    stage.activate();
+    // History and pageview commit only after all route/module activation succeeds.
+    history.pushState({ozWebsite:true},'',url);On=url.href;Bn=()=>life.abort();
+    prepared.take();stage.finalize();old.abort();old.root.remove();surface.dispose();
+    attachPnbTickers(U,route.lang);decorateClientLinks(pnbMast);
+    const brand=pnbMast?.querySelector('a.brand');if(brand)brand.title='OZ-WEB '+window.ozShipping.selected.web;
+    applyWebsitePosition(url,route,undefined,null);commitWebsitePage(route);globalThis.ozCreativeTransition088=null;
+    return U;
+  }catch(error){
+    stage.rollback();life.abort();surface.root.remove();surface.dispose();
+    U=old.root;U.id='oz-web-root';ee=old.route;Bn=old.abort;
+    for(const {node,children}of mastRails)node.replaceChildren(...children);
+    document.body.className=old.bodyClass;if(old.body===null)document.body.removeAttribute('style');else document.body.setAttribute('style',old.body);
+    document.documentElement.lang=old.htmlLang;document.documentElement.dir=old.htmlDir;document.title=old.title;
+    if(ee){Nt(true,[...ee.css,Ve+'portal.css']);updateWebsiteHead(document,ee);attachPnbTickers(U,ee.lang);}
+    throw error;
+  }
+}
+const pnbMoment=installPnbMoment({root:()=>U,prepare:preparePnbRoute,commit:commitPnbRoute,failed:error=>console.warn('OZ PNB selection retained the current canvas',error)});
+globalThis.ozPnbInPlace={offer({target,trigger,claim}){
+  if(_e!=='web'||!claim?.valid()||!claim.eligible())return false;
+  void pnbMoment.navigate(target,trigger,{kind:'in-place',claim});return true;
+}};
+
+async function nt(e,t=!1,{edition=false,topic,entry,historyTraversal=false}={}){
+  pnbMoment.cancel();
   let i=Y(e);
   if(i.origin!==location.origin)return;
+  const n=++xe;
+  if(t&&_e==="web")captureCreative088();
+  const historyRestore=historyTraversal||(!t&&performance.getEntriesByType("navigation")[0]?.type==="back_forward");
+  const clientReturn=_e==="client"&&(creativeReturn088?.route===i.pathname||On===i.href);
+  if(i.pathname==="/" && !clientReturn && !historyRestore && !explicitHome(i)){
+    const decision=await resolveHomepageLanguage(i);
+    if(n!==xe)return;
+    if(!t && location.pathname===i.pathname && location.search===i.search) decision.url.hash=location.hash;
+    if(decision.url.href!==i.href){
+      i=decision.url;
+      if(!t)history.replaceState(history.state??{},"",i);
+    }
+  }
+  if (!clientReturn && !historyRestore && shouldIntroduce(i)) {
+    i=introDestination(i);
+    if(!t)history.replaceState(history.state??{},"",i);
+  }
   if(pe(i)){await De(i,t,undefined,entry);return}
-  let n=++xe,r=_e==="client";
-  const rememberedScroll = r && i.href === On ? Ln : null;
+  let r=_e==="client";
+  const previousCreative=historyCreative088();
+  const restoration=r&&i.pathname===creativeReturn088?.route?creativeReturn088:((historyRestore||(!t&&r))&&previousCreative?.route===i.pathname?previousCreative:null);
+  globalThis.ozCreativeTransition088={restore:restoration};
+  const rememberedScroll = restoration?.scroll ?? (r && i.href === On ? Ln : null);
   if(r&&F){
     pe(Y(location.href))&&(we={url:location.href,state:history.state});
     for(let o of F.querySelectorAll("dialog[open]"))o.close();
     F.hidden=!0,F.inert=!0;
   }
-  if(t)history.pushState({ozWebsite:!0},"",i);
+  if(t)history.pushState({ozWebsite:!0,...(restoration?{ozCreative088:restoration}:{})},"",i);
   selectClientHead(false);
   _e="web";On=i.pathname==="/i/"?"/":i.href;
-  document.documentElement.dataset.ozSurface="web";U.hidden=!1;
-  if(i.pathname==="/i/"){Bn();ee=null;updateWebsiteHead(document, {pageHead:{robots:"noindex,nofollow",alternates:{}}});await uo(i,n);return}
+  document.documentElement.dataset.ozSurface="web";U.hidden=!1;if(pnbMast)pnbMast.hidden=false;
+  if(i.pathname==="/i/"){if(pnbMast)pnbMast.hidden=true;try{globalThis.OZGTM?.page(i.href);}catch{} Bn();ee=null;updateWebsiteHead(document, {pageHead:{robots:"noindex,nofollow",alternates:{}}});await uo(i,n);return}
   if(ee?.route===i.pathname&&U.dataset.ozInitialized==="yes"&&!U.querySelector("[data-oz-retry]")){
     Nt(!0,[...ee.css,Ve+"portal.css"]);
     kn(document.body,ee.attrs);
+    document.body.dataset.ozRelease=U.dataset.ozRelease="OZ-WEB-"+window.ozShipping.selected.web;
     document.documentElement.lang=ee.tag;
     document.documentElement.dir=ee.lang==="he"?"rtl":"ltr";
     const title=document.createElement("textarea");title.innerHTML=ee.title;document.title=title.value;
     updateWebsiteHead(document,ee);
+    const creative=globalThis.ozCreative088;
+    if(creative?.route===i.pathname){if(restoration)creative.restore(restoration);else if(t&&!i.hash)creative.fresh();creative.surface(true);}
     void Cn();
     applyWebsitePosition(i,ee,edition ? topic ?? null : undefined,rememberedScroll);
+    commitWebsitePage(ee);
     return;
   }
 Bn();delete U.dataset.ozInitialized;const controller=new AbortController();Bn=()=>controller.abort();
@@ -408,24 +609,41 @@ await websiteRoute053({
     updateWebsiteHead(document, route);
     document.body.dataset.ozRelease=U.dataset.ozRelease="OZ-WEB-"+window.ozShipping.selected.web;
     const restoreBypassFocus = !t && document.activeElement === U.querySelector("main#main");
-    U.innerHTML=route.content;Nt(true,[...route.css,Ve+"portal.css"]);
+    U.innerHTML=route.content;retainPnbMast(U);decorateClientLinks(U);Nt(true,[...route.css,Ve+"portal.css"]);
+    attachPnbTickers(U,route.lang);
     if (restoreBypassFocus) U.querySelector("main#main")?.focus({preventScroll: true});
   },
   workspace(route){rr(U,route.lang,undefined,true,controller.signal);},
   finish(route){
     U.dataset.ozInitialized="yes";
-    const brand=U.querySelector("header a.brand");if(brand)brand.title="OZ-WEB "+window.ozShipping.selected.web;
-    const pref=localStorage.getItem(Oe),href=route.equivalents[pref];
-    if(pref&&pref!==route.lang&&href){const link=document.createElement("a");link.href=href;link.dataset.choiceLanguage=pref;link.className="oz-language-shortcut";link.textContent=pref.toUpperCase()+" →";U.querySelector(".oz-edition-picker")?.after(link);}
+    const brand=pnbMast?.querySelector("a.brand")||U.querySelector("header a.brand");if(brand)brand.title="OZ-WEB "+window.ozShipping.selected.web;
+    const pref=preferredLanguage(),href=route.equivalents[pref];
+    if(pref&&pref!==route.lang&&href){const link=document.createElement("a");link.href=href;link.dataset.choiceLanguage=pref;link.className="oz-language-shortcut";link.textContent=pref.toUpperCase()+" →";(pnbMast?.querySelector(".oz-edition-picker")||U.querySelector(".oz-edition-picker"))?.after(link);}
     applyWebsitePosition(i,route,edition ? topic ?? null : undefined,rememberedScroll);
+    commitWebsitePage(route);
+    globalThis.ozCreativeTransition088=null;
   },
   enter:()=>De(Y("/app/"))
 });}
+// Capture the current scene immediately before new-tab or context-menu navigation.
+for(const type of ["pointerdown","contextmenu","click","auxclick"]) document.addEventListener(type,event=>{
+  if(_e!=="web") return;
+  const link=event.target.closest?.("a[href]");
+  if(link && websiteContains(link)) prepareClientReturnLink(link);
+},{capture:true});
+// Keep links created after the initial mount usable for new-tab and copied-link entry.
+new MutationObserver(records => {
+  if(_e!=="web" || !U) return;
+  for(const record of records) for(const node of record.addedNodes)
+    if(node.nodeType===1 && U.contains(node)) decorateClientLinks(node);
+}).observe(document.body,{childList:true,subtree:true});
 document.addEventListener("click", event => {
-  if (_e !== "web" || event.defaultPrevented || event.button !== 0 ||
-      event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  if (event.defaultPrevented) return;
   const link = event.target.closest("a[href]");
-  if (!link || !U.contains(link) || link.target === "_blank" || link.hasAttribute("download")) return;
+  if (!link || !websiteContains(link) || link.hasAttribute("download")) return;
+  const language = link.dataset.choiceLanguage;
+  if (language && _e !== "client") {Kn(language);link.href=choiceURL(Y(link.href),language).href;}
+  if (_e !== "web" || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || link.target === "_blank") return;
   if (link.matches('.skip-link[href="#main"]')) {
     const main = U.querySelector("main#main");
     if (main) {
@@ -436,13 +654,23 @@ document.addEventListener("click", event => {
     }
   }
   let url = Y(link.href);
+  if (url.origin===location.origin && pe(url)) {
+    url.searchParams.delete("ozWebsiteLanguage");
+    const token=url.searchParams.get("ozWebsiteToken");
+    if(token && /^[0-9a-f-]{36}$/i.test(token)) try {localStorage.removeItem(OZ_ENTRY_TOKEN_KEY+token);} catch {}
+    url.searchParams.delete("ozWebsiteToken");
+  }
   if (url.origin !== location.origin || !url.pathname.endsWith("/") && !pe(url)) return;
-  const language = link.dataset.choiceLanguage;
   const destination = language && ee && editionDestination(Y(location.href), ee, language, U);
-  if (destination) url = destination.url;
-  if (language) Kn(language);
+  if (destination) url = choiceURL(destination.url, language);
   event.preventDefault();
-  void nt(url, true, {edition: !!destination, topic: destination?.topic, entry: link});
+  if(link.matches(".oz088-lane-track > a")&&!destination&&!pe(url))void pnbMoment.navigate(url,link);
+  else void nt(url, true, {edition: !!destination, topic: destination?.topic, entry: link});
+});
+document.addEventListener("auxclick", event => {
+  if (_e === "client" || event.defaultPrevented || event.button !== 1) return;
+  const link=event.target.closest("a[data-choice-language]");
+  if (link && websiteContains(link)) {Kn(link.dataset.choiceLanguage);link.href=choiceURL(Y(link.href),link.dataset.choiceLanguage).href;}
 });
 addEventListener("hashchange", () => {
   if (_e === "client" && pe(Y(location.href))) {
@@ -464,9 +692,9 @@ addEventListener("popstate", event => {
       return;
     }
   }
-  void nt(url, false);
+  void nt(url, false,{historyTraversal:true});
 });
-var nr=!1;async function fo(){if(!nr){nr=!0,U||(U=document.createElement("div"),U.id="oz-web-root",document.body.append(U)),pe(new URL(location.href))&&(so(),F&&(zt=!0,restoreWebsiteReturn(history.state),Rn()));try{tt=await Tn(window.ozShipping.url("web",Ve+"editions.json"))}catch(error){console.warn("OZ 053 website editions",error);tt={en:"/",he:"/he/",ru:"/ru/",hi:"/hi/",ko:"/ko/",ja:"/ja/","zh-hans":"/zh/",es:"/es/","pt-br":"/pt/"}}if(!zt){let e=new URL(location.href);if(e.pathname==="/"&&!e.search&&!e.hash){let t=localStorage.getItem(Oe)??(navigator.language||"en").toLowerCase().split("-")[0],i=tt[t]??(t==="pt"?tt["pt-br"]:t==="zh"?tt["zh-hans"]:null);i&&i!=="/"&&(e=Y(i),history.replaceState({},"",e))}await nt(e)}}}await fo();
+var nr=!1;async function fo(){if(!nr){nr=!0,consumeClientReturnLink(),U||(U=document.createElement("div"),U.id="oz-web-root",document.body.append(U)),pe(new URL(location.href))&&(so(),F&&(zt=!0,restoreWebsiteReturn(history.state),Rn()));try{tt=await Tn(window.ozShipping.url("web",Ve+"editions.json"))}catch(error){console.warn("OZ 053 website editions",error);tt={en:"/",he:"/he/",ru:"/ru/",hi:"/hi/",ko:"/ko/",ja:"/ja/","zh-hans":"/zh/",es:"/es/","pt-br":"/pt/",de:"/de/",fr:"/fr/",it:"/it/",pl:"/pl/",uk:"/uk/",nl:"/nl/",el:"/el/",cs:"/cs/",sv:"/sv/"}}if(!zt){let e=new URL(location.href);await nt(e)}}}await fo();
 /*! Bundled license information:
 
 @noble/hashes/esm/utils.js:
@@ -480,4 +708,5 @@ var nr=!1;async function fo(){if(!nr){nr=!0,U||(U=document.createElement("div"),
 @noble/curves/esm/secp256k1.js:
   (*! noble-curves - MIT License (c) 2022 Paul Miller (paulmillr.com) *)
 */
-/* OZ resource 075 */
+
+/* OZ resource 102 */

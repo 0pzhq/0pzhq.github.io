@@ -1,0 +1,1161 @@
+{
+  "id": "taxonomy",
+  "route": "/uk/taxonomy/",
+  "label": "Світ можливостей",
+  "propositions": [
+    {
+      "id": "follow-the-branch",
+      "label": "Заглибтеся в тему",
+      "headline": [
+        "Почніть із галузі інтересів.",
+        "Знайдіть конкретне заняття."
+      ],
+      "skin": "exploring",
+      "description": "Перейдіть від широкої категорії до того, що дасть вам справжній привід зустрітися.",
+      "explore": {
+        "href": "/uk/opportunities/build-something-together/",
+        "label": "Переглянути, що можна створити"
+      },
+      "scenarios": [
+        {
+          "id": "follow-the-branch-illustration",
+          "label": "Заглибтеся в галузь інтересів.",
+          "scope": "concept",
+          "map": 1,
+          "context": "Від категорії до конкретного приводу зустрітися",
+          "topic": {
+            "id": "oz:activity:sail-somewhere",
+            "label": "Поплисти кудись під вітрилами",
+            "href": "/uk/world-of-possibilities/travel-places/#scene-b3f0a07307a834db"
+          },
+          "identities": [
+            "exploring"
+          ],
+          "nodes": [
+            {
+              "id": "area",
+              "kind": "step",
+              "label": "Світ можливостей",
+              "x": 50,
+              "y": 12
+            },
+            {
+              "id": "tech",
+              "kind": "topic",
+              "label": "Технології",
+              "x": 20,
+              "y": 47,
+              "href": "/uk/world-of-possibilities/technology/"
+            },
+            {
+              "id": "travel",
+              "kind": "topic",
+              "label": "Подорожі й місця",
+              "x": 80,
+              "y": 46
+            },
+            {
+              "id": "make",
+              "kind": "opportunity",
+              "label": "Створювати разом",
+              "x": 21,
+              "y": 80,
+              "href": "/uk/opportunities/build-something-together/"
+            },
+            {
+              "id": "sail",
+              "kind": "opportunity",
+              "label": "Компанія для прогулянки під вітрилом",
+              "x": 78,
+              "y": 79,
+              "href": "/uk/world-of-possibilities/travel-places/#scene-b3f0a07307a834db"
+            }
+          ],
+          "edges": [
+            {
+              "from": "area",
+              "to": "tech",
+              "label": "Перейти",
+              "state": "possible"
+            },
+            {
+              "from": "area",
+              "to": "travel",
+              "label": "Інший вхід",
+              "state": "possible"
+            },
+            {
+              "from": "tech",
+              "to": "make",
+              "label": "Конкретизувати",
+              "state": "match"
+            },
+            {
+              "from": "travel",
+              "to": "sail",
+              "label": "Конкретизувати",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "Один моряк. Ще один острів.",
+            "detail": "Інша гілка може привести до конкретного приводу зустрітися — наприклад, до яхтсмена, який шукає компанію.",
+            "href": "/uk/world-of-possibilities/travel-places/#scene-b3f0a07307a834db"
+          },
+          "notes": [
+            "Мореплавець, якому потрібна компанія до наступного острова."
+          ],
+          "stages": [
+            {
+              "id": "category",
+              "label": "Відкрийте головну категорію",
+              "nodes": [
+                {
+                  "id": "area",
+                  "kind": "step",
+                  "label": "Світ можливостей",
+                  "x": 50,
+                  "y": 12
+                },
+                {
+                  "id": "tech",
+                  "kind": "topic",
+                  "label": "Технології",
+                  "x": 20,
+                  "y": 47,
+                  "href": "/uk/world-of-possibilities/technology/"
+                },
+                {
+                  "id": "travel",
+                  "kind": "topic",
+                  "label": "Подорожі й місця",
+                  "x": 80,
+                  "y": 46
+                }
+              ],
+              "edges": [
+                {
+                  "from": "area",
+                  "to": "tech",
+                  "label": "Перейти",
+                  "state": "possible"
+                },
+                {
+                  "from": "area",
+                  "to": "travel",
+                  "label": "Інший вхід",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Виберіть широку тему.",
+                "detail": "Технології й подорожі відкривають різні гілки."
+              }
+            },
+            {
+              "id": "branch",
+              "label": "Ідіть углиб",
+              "nodes": [
+                {
+                  "id": "area",
+                  "kind": "step",
+                  "label": "Світ можливостей",
+                  "x": 50,
+                  "y": 12
+                },
+                {
+                  "id": "tech",
+                  "kind": "topic",
+                  "label": "Технології",
+                  "x": 20,
+                  "y": 47,
+                  "href": "/uk/world-of-possibilities/technology/"
+                },
+                {
+                  "id": "travel",
+                  "kind": "topic",
+                  "label": "Подорожі й місця",
+                  "x": 80,
+                  "y": 46
+                },
+                {
+                  "id": "make",
+                  "kind": "opportunity",
+                  "label": "Створювати разом",
+                  "x": 21,
+                  "y": 80,
+                  "href": "/uk/opportunities/build-something-together/"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "area",
+                  "to": "tech",
+                  "label": "Перейти",
+                  "state": "possible"
+                },
+                {
+                  "from": "area",
+                  "to": "travel",
+                  "label": "Інший вхід",
+                  "state": "possible"
+                },
+                {
+                  "from": "tech",
+                  "to": "make",
+                  "label": "Конкретизувати",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "Зробіть тему конкретною.",
+                "detail": "Технології можуть привести до заняття, яким хтось хоче зайнятися з вами."
+              }
+            },
+            {
+              "id": "specific",
+              "label": "Знайдіть привід зустрітися",
+              "nodes": [
+                {
+                  "id": "area",
+                  "kind": "step",
+                  "label": "Світ можливостей",
+                  "x": 50,
+                  "y": 12
+                },
+                {
+                  "id": "tech",
+                  "kind": "topic",
+                  "label": "Технології",
+                  "x": 20,
+                  "y": 47,
+                  "href": "/uk/world-of-possibilities/technology/"
+                },
+                {
+                  "id": "travel",
+                  "kind": "topic",
+                  "label": "Подорожі й місця",
+                  "x": 80,
+                  "y": 46
+                },
+                {
+                  "id": "make",
+                  "kind": "opportunity",
+                  "label": "Створювати разом",
+                  "x": 21,
+                  "y": 80,
+                  "href": "/uk/opportunities/build-something-together/"
+                },
+                {
+                  "id": "sail",
+                  "kind": "opportunity",
+                  "label": "Компанія для прогулянки під вітрилом",
+                  "x": 78,
+                  "y": 79,
+                  "href": "/uk/world-of-possibilities/travel-places/#scene-b3f0a07307a834db"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "area",
+                  "to": "tech",
+                  "label": "Перейти",
+                  "state": "possible"
+                },
+                {
+                  "from": "area",
+                  "to": "travel",
+                  "label": "Інший вхід",
+                  "state": "possible"
+                },
+                {
+                  "from": "tech",
+                  "to": "make",
+                  "label": "Конкретизувати",
+                  "state": "match"
+                },
+                {
+                  "from": "travel",
+                  "to": "sail",
+                  "label": "Конкретизувати",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "Один моряк. Ще один острів.",
+                "detail": "Інша гілка може привести до конкретного приводу зустрітися — наприклад, до яхтсмена, який шукає компанію.",
+                "href": "/uk/world-of-possibilities/travel-places/#scene-b3f0a07307a834db"
+              }
+            }
+          ],
+          "source": {
+            "route": "/taxonomy/",
+            "dom": "template[data-fold-template='0']",
+            "legacyQuestion": "What is hiding inside technology?",
+            "legacyTitle": "Follow the subject deeper.",
+            "legacyExplanation": "Go from a broad category to something that gives you a real reason to meet.",
+            "legacyExplore": "/opportunities/build-something-together/",
+            "legacyScenario": {
+              "id": "oz:activity:sail-somewhere",
+              "href": "/world-of-possibilities/travel-places/#scene-b3f0a07307a834db",
+              "label": "A sailor who needs company for the next island.",
+              "anchor": "scene-b3f0a07307a834db"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "make-something",
+      "label": "Створіть щось",
+      "headline": [
+        "Ідея може знайти вас,",
+        "поки ви шукаєте."
+      ],
+      "skin": "yolo",
+      "description": "Не обов’язково знайти ідею до входу в OZ.",
+      "explore": {
+        "href": "/uk/opportunities/play-games-together/",
+        "label": "Переглянути ігри для спільної гри"
+      },
+      "scenarios": [
+        {
+          "id": "make-something-illustration",
+          "label": "Створюйте, а не лише споживайте.",
+          "scope": "concept",
+          "map": 3,
+          "context": "Пошук може привести до заняття, про яке ви раніше й не думали.",
+          "topic": {
+            "id": "oz:activity:learn-a-dance",
+            "label": "Вивчити танець",
+            "href": "/uk/opportunities/share-your-curiosity/try-it-together/#scene-77eeefb7e896df67"
+          },
+          "identities": [],
+          "nodes": [
+            {
+              "id": "source",
+              "kind": "step",
+              "label": "Дослідити гілку",
+              "x": 50,
+              "y": 14
+            },
+            {
+              "id": "play",
+              "kind": "topic",
+              "label": "Пограти разом",
+              "x": 21,
+              "y": 47,
+              "href": "/uk/opportunities/play-games-together/"
+            },
+            {
+              "id": "dance",
+              "kind": "topic",
+              "label": "Вивчити танець",
+              "x": 79,
+              "y": 48,
+              "href": "/uk/opportunities/share-your-curiosity/try-it-together/#scene-77eeefb7e896df67"
+            },
+            {
+              "id": "partner",
+              "kind": "opportunity",
+              "label": "Знайти партнера для танго",
+              "x": 75,
+              "y": 79
+            }
+          ],
+          "edges": [
+            {
+              "from": "source",
+              "to": "play",
+              "label": "Спробуйте одну гілку",
+              "state": "possible"
+            },
+            {
+              "from": "source",
+              "to": "dance",
+              "label": "Знайти інше заняття",
+              "state": "possible"
+            },
+            {
+              "from": "dance",
+              "to": "partner",
+              "label": "Зайнятися цим разом",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "Знайдіть того, хто спробує це з вами.",
+            "detail": "Наприклад, можна вивчити танець із людиною, яка теж хоче спробувати.",
+            "href": "/uk/opportunities/share-your-curiosity/try-it-together/#scene-77eeefb7e896df67"
+          },
+          "notes": [
+            "Партнер із танго, з яким навіть ходьба здається небезпечною."
+          ],
+          "stages": [
+            {
+              "id": "explore",
+              "label": "Виберіть гілку",
+              "nodes": [
+                {
+                  "id": "source",
+                  "kind": "step",
+                  "label": "Дослідити гілку",
+                  "x": 50,
+                  "y": 14
+                },
+                {
+                  "id": "play",
+                  "kind": "topic",
+                  "label": "Пограти разом",
+                  "x": 21,
+                  "y": 47,
+                  "href": "/uk/opportunities/play-games-together/"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "source",
+                  "to": "play",
+                  "label": "Спробуйте одну гілку",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Почніть із того, що впало в око.",
+                "detail": "Гру можна пошукати, навіть якщо у вас іще немає конкретної ідеї."
+              }
+            },
+            {
+              "id": "notice",
+              "label": "З’являється заняття",
+              "nodes": [
+                {
+                  "id": "source",
+                  "kind": "step",
+                  "label": "Дослідити гілку",
+                  "x": 50,
+                  "y": 14
+                },
+                {
+                  "id": "play",
+                  "kind": "topic",
+                  "label": "Пограти разом",
+                  "x": 21,
+                  "y": 47,
+                  "href": "/uk/opportunities/play-games-together/"
+                },
+                {
+                  "id": "dance",
+                  "kind": "topic",
+                  "label": "Вивчити танець",
+                  "x": 79,
+                  "y": 48,
+                  "href": "/uk/opportunities/share-your-curiosity/try-it-together/#scene-77eeefb7e896df67"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "source",
+                  "to": "play",
+                  "label": "Спробуйте одну гілку",
+                  "state": "possible"
+                },
+                {
+                  "from": "source",
+                  "to": "dance",
+                  "label": "Знайти інше заняття",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Залиште місце для несподіванки.",
+                "detail": "Інша гілка може запропонувати більш несподіване заняття."
+              }
+            },
+            {
+              "id": "act",
+              "label": "Зустріньтеся за спільною справою",
+              "nodes": [
+                {
+                  "id": "source",
+                  "kind": "step",
+                  "label": "Дослідити гілку",
+                  "x": 50,
+                  "y": 14
+                },
+                {
+                  "id": "play",
+                  "kind": "topic",
+                  "label": "Пограти разом",
+                  "x": 21,
+                  "y": 47,
+                  "href": "/uk/opportunities/play-games-together/"
+                },
+                {
+                  "id": "dance",
+                  "kind": "topic",
+                  "label": "Вивчити танець",
+                  "x": 79,
+                  "y": 48,
+                  "href": "/uk/opportunities/share-your-curiosity/try-it-together/#scene-77eeefb7e896df67"
+                },
+                {
+                  "id": "partner",
+                  "kind": "opportunity",
+                  "label": "Знайти партнера для танго",
+                  "x": 75,
+                  "y": 79
+                }
+              ],
+              "edges": [
+                {
+                  "from": "source",
+                  "to": "play",
+                  "label": "Спробуйте одну гілку",
+                  "state": "possible"
+                },
+                {
+                  "from": "source",
+                  "to": "dance",
+                  "label": "Знайти інше заняття",
+                  "state": "possible"
+                },
+                {
+                  "from": "dance",
+                  "to": "partner",
+                  "label": "Зайнятися цим разом",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "Знайдіть того, хто спробує це з вами.",
+                "detail": "Наприклад, можна вивчити танець із людиною, яка теж хоче спробувати.",
+                "href": "/uk/opportunities/share-your-curiosity/try-it-together/#scene-77eeefb7e896df67"
+              }
+            }
+          ],
+          "source": {
+            "route": "/taxonomy/",
+            "dom": "template[data-fold-template='1']",
+            "legacyQuestion": "Ever wanted to invent something?",
+            "legacyTitle": "Create, rather than consume.",
+            "legacyExplanation": "You do not have to find the idea before you enter OZ.",
+            "legacyExplore": "/opportunities/play-games-together/",
+            "legacyScenario": {
+              "id": "oz:activity:learn-a-dance",
+              "href": "/opportunities/share-your-curiosity/try-it-together/#scene-77eeefb7e896df67",
+              "label": "A tango partner who can make walking feel dangerous.",
+              "anchor": "scene-77eeefb7e896df67"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "a-small-curiosity",
+      "label": "Підіть за невеликою цікавістю",
+      "headline": [
+        "Проєкт за кухонним столом.",
+        "Більша можливість."
+      ],
+      "skin": "nosy",
+      "description": "Іноді певне заняття захоплює лише тоді, коли ви його побачите.",
+      "explore": {
+        "href": "/uk/interests/",
+        "label": "Переглянути інтереси"
+      },
+      "scenarios": [
+        {
+          "id": "a-small-curiosity-illustration",
+          "label": "Підіть за невеликою цікавістю.",
+          "scope": "concept",
+          "map": 2,
+          "context": "Тема, що захоплює, коли бачиш конкретне заняття",
+          "topic": {
+            "id": "oz:activity:find-a-cofounder",
+            "label": "Знайти співзасновника",
+            "href": "/uk/opportunities/find-a-cofounder/#scene-37aa715efc0dab49"
+          },
+          "identities": [
+            "nosy"
+          ],
+          "nodes": [
+            {
+              "id": "left",
+              "kind": "person",
+              "label": "Людина з прототипом",
+              "x": 18,
+              "y": 24
+            },
+            {
+              "id": "right",
+              "kind": "person",
+              "label": "Можливий співзасновник",
+              "x": 82,
+              "y": 23
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Ідея невеликої фабрики",
+              "x": 50,
+              "y": 48,
+              "href": "/uk/opportunities/find-a-cofounder/#scene-37aa715efc0dab49"
+            },
+            {
+              "id": "result",
+              "kind": "opportunity",
+              "label": "Розглянути бізнес разом",
+              "x": 50,
+              "y": 79
+            }
+          ],
+          "edges": [
+            {
+              "from": "left",
+              "to": "topic",
+              "label": "Привід іншої людини",
+              "state": "possible"
+            },
+            {
+              "from": "right",
+              "to": "topic",
+              "label": "Привід іншої людини",
+              "state": "possible"
+            },
+            {
+              "from": "topic",
+              "to": "result",
+              "label": "Разом",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "Подивіться, у що може вирости ідея.",
+            "detail": "Людина з іншого куточка каталогу бачить у вашому прототипі маленьку фабрику.",
+            "href": "/uk/opportunities/find-a-cofounder/#scene-37aa715efc0dab49"
+          },
+          "notes": [
+            "Співзасновник, який бачить маленьку фабрику у вашому прототипі з кухонного столу."
+          ],
+          "stages": [
+            {
+              "id": "start",
+              "label": "Один бік історії",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "Людина з прототипом",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Ідея невеликої фабрики",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/uk/opportunities/find-a-cofounder/#scene-37aa715efc0dab49"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "Привід іншої людини",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Привід звернутися до когось.",
+                "detail": "Іноді заняття захоплює лише тоді, коли бачиш конкретний приклад."
+              }
+            },
+            {
+              "id": "reveal",
+              "label": "Спільний привід",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "Людина з прототипом",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "right",
+                  "kind": "person",
+                  "label": "Можливий співзасновник",
+                  "x": 82,
+                  "y": 23
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Ідея невеликої фабрики",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/uk/opportunities/find-a-cofounder/#scene-37aa715efc0dab49"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "Привід іншої людини",
+                  "state": "possible"
+                },
+                {
+                  "from": "right",
+                  "to": "topic",
+                  "label": "Привід іншої людини",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Знаходиться потрібна людина.",
+                "detail": "Хтось інший може побачити можливість у прототипі, над яким ви вже працюєте."
+              }
+            },
+            {
+              "id": "opportunity",
+              "label": "Що стає можливим",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "Людина з прототипом",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "right",
+                  "kind": "person",
+                  "label": "Можливий співзасновник",
+                  "x": 82,
+                  "y": 23
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Ідея невеликої фабрики",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/uk/opportunities/find-a-cofounder/#scene-37aa715efc0dab49"
+                },
+                {
+                  "id": "result",
+                  "kind": "opportunity",
+                  "label": "Розглянути бізнес разом",
+                  "x": 50,
+                  "y": 79
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "Привід іншої людини",
+                  "state": "possible"
+                },
+                {
+                  "from": "right",
+                  "to": "topic",
+                  "label": "Привід іншої людини",
+                  "state": "possible"
+                },
+                {
+                  "from": "topic",
+                  "to": "result",
+                  "label": "Разом",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "Подивіться, у що може вирости ідея.",
+                "detail": "Людина з іншого куточка каталогу бачить у вашому прототипі маленьку фабрику.",
+                "href": "/uk/opportunities/find-a-cofounder/#scene-37aa715efc0dab49"
+              }
+            }
+          ],
+          "source": {
+            "route": "/taxonomy/",
+            "dom": "template[data-fold-template='2']",
+            "legacyQuestion": "What do you not know you love yet?",
+            "legacyTitle": "Follow a small curiosity.",
+            "legacyExplanation": "Sometimes a specific activity sounds exciting only when you see it.",
+            "legacyExplore": "/interests/",
+            "legacyScenario": {
+              "id": "oz:activity:find-a-cofounder",
+              "href": "/opportunities/find-a-cofounder/#scene-37aa715efc0dab49",
+              "label": "A cofounder who sees a small factory inside your kitchen-table prototype.",
+              "anchor": "scene-37aa715efc0dab49"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "seventeen-entrances",
+      "label": "Відкрийте різні гілки",
+      "headline": [
+        "Сімнадцять входів.",
+        "Власний привід."
+      ],
+      "skin": "networking",
+      "description": "Від людей і стосунків до технологій, мистецтва й культури та навчання й ідей. Це невелика добірка, а не весь актуальний каталог.",
+      "explore": {
+        "href": "/uk/discovery/",
+        "label": "Пройти шлях пошуку"
+      },
+      "scenarios": [
+        {
+          "id": "seventeen-entrances-illustration",
+          "label": "17 головних входів. Під кожним багато рівнів.",
+          "scope": "concept",
+          "map": 2,
+          "context": "Невелика частина широкого каталогу OZ",
+          "topic": {
+            "id": "oz:od:60020601001000000",
+            "label": "Викопні рештки",
+            "href": "/uk/opportunities/get-outside/notice-more/#scene-95534f4a6e1451d2"
+          },
+          "identities": [],
+          "nodes": [
+            {
+              "id": "catalog",
+              "kind": "step",
+              "label": "17 головних входів",
+              "x": 50,
+              "y": 13
+            },
+            {
+              "id": "relationships",
+              "kind": "topic",
+              "label": "Люди й стосунки",
+              "x": 16,
+              "y": 45,
+              "href": "/uk/world-of-possibilities/people-relationships/"
+            },
+            {
+              "id": "technology",
+              "kind": "topic",
+              "label": "Технології",
+              "x": 50,
+              "y": 45,
+              "href": "/uk/world-of-possibilities/technology/"
+            },
+            {
+              "id": "arts",
+              "kind": "topic",
+              "label": "Мистецтво й культура",
+              "x": 83,
+              "y": 45,
+              "href": "/uk/world-of-possibilities/arts-culture/"
+            },
+            {
+              "id": "learning",
+              "kind": "topic",
+              "label": "Навчання й ідеї",
+              "x": 24,
+              "y": 78
+            },
+            {
+              "id": "fossils",
+              "kind": "opportunity",
+              "label": "Піти шукати скам’янілості",
+              "x": 77,
+              "y": 78,
+              "href": "/uk/opportunities/get-outside/notice-more/#scene-95534f4a6e1451d2"
+            }
+          ],
+          "edges": [
+            {
+              "from": "catalog",
+              "to": "relationships",
+              "label": "Один вхід",
+              "state": "possible"
+            },
+            {
+              "from": "catalog",
+              "to": "technology",
+              "label": "Один вхід",
+              "state": "possible"
+            },
+            {
+              "from": "catalog",
+              "to": "arts",
+              "label": "Один вхід",
+              "state": "possible"
+            },
+            {
+              "from": "catalog",
+              "to": "learning",
+              "label": "Один вхід",
+              "state": "possible"
+            },
+            {
+              "from": "learning",
+              "to": "fossils",
+              "label": "Заняття для прикладу",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "Зустріньте людину, яка знає, які камені перевертати.",
+            "detail": "Великий світ тем може привести до конкретного запрошення.",
+            "href": "/uk/opportunities/get-outside/notice-more/#scene-95534f4a6e1451d2"
+          },
+          "notes": [
+            "Мисливець за скам’янілостями, який знає, яке каміння перевернути."
+          ],
+          "stages": [
+            {
+              "id": "overview",
+              "label": "Перегляньте кілька входів",
+              "nodes": [
+                {
+                  "id": "catalog",
+                  "kind": "step",
+                  "label": "17 головних входів",
+                  "x": 50,
+                  "y": 13
+                },
+                {
+                  "id": "relationships",
+                  "kind": "topic",
+                  "label": "Люди й стосунки",
+                  "x": 16,
+                  "y": 45,
+                  "href": "/uk/world-of-possibilities/people-relationships/"
+                },
+                {
+                  "id": "technology",
+                  "kind": "topic",
+                  "label": "Технології",
+                  "x": 50,
+                  "y": 45,
+                  "href": "/uk/world-of-possibilities/technology/"
+                },
+                {
+                  "id": "arts",
+                  "kind": "topic",
+                  "label": "Мистецтво й культура",
+                  "x": 83,
+                  "y": 45,
+                  "href": "/uk/world-of-possibilities/arts-culture/"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "catalog",
+                  "to": "relationships",
+                  "label": "Один вхід",
+                  "state": "possible"
+                },
+                {
+                  "from": "catalog",
+                  "to": "technology",
+                  "label": "Один вхід",
+                  "state": "possible"
+                },
+                {
+                  "from": "catalog",
+                  "to": "arts",
+                  "label": "Один вхід",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Дверей більше ніж одні.",
+                "detail": "Люди, технології й мистецтво ведуть до різних частин каталогу."
+              }
+            },
+            {
+              "id": "browse",
+              "label": "Знайдіть іншу галузь",
+              "nodes": [
+                {
+                  "id": "catalog",
+                  "kind": "step",
+                  "label": "17 головних входів",
+                  "x": 50,
+                  "y": 13
+                },
+                {
+                  "id": "relationships",
+                  "kind": "topic",
+                  "label": "Люди й стосунки",
+                  "x": 16,
+                  "y": 45,
+                  "href": "/uk/world-of-possibilities/people-relationships/"
+                },
+                {
+                  "id": "technology",
+                  "kind": "topic",
+                  "label": "Технології",
+                  "x": 50,
+                  "y": 45,
+                  "href": "/uk/world-of-possibilities/technology/"
+                },
+                {
+                  "id": "arts",
+                  "kind": "topic",
+                  "label": "Мистецтво й культура",
+                  "x": 83,
+                  "y": 45,
+                  "href": "/uk/world-of-possibilities/arts-culture/"
+                },
+                {
+                  "id": "learning",
+                  "kind": "topic",
+                  "label": "Навчання й ідеї",
+                  "x": 24,
+                  "y": 78
+                }
+              ],
+              "edges": [
+                {
+                  "from": "catalog",
+                  "to": "relationships",
+                  "label": "Один вхід",
+                  "state": "possible"
+                },
+                {
+                  "from": "catalog",
+                  "to": "technology",
+                  "label": "Один вхід",
+                  "state": "possible"
+                },
+                {
+                  "from": "catalog",
+                  "to": "arts",
+                  "label": "Один вхід",
+                  "state": "possible"
+                },
+                {
+                  "from": "catalog",
+                  "to": "learning",
+                  "label": "Один вхід",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Під кожним входом є рівні.",
+                "detail": "Це невелика частина каталогу."
+              }
+            },
+            {
+              "id": "find",
+              "label": "Одне конкретне заняття",
+              "nodes": [
+                {
+                  "id": "catalog",
+                  "kind": "step",
+                  "label": "17 головних входів",
+                  "x": 50,
+                  "y": 13
+                },
+                {
+                  "id": "relationships",
+                  "kind": "topic",
+                  "label": "Люди й стосунки",
+                  "x": 16,
+                  "y": 45,
+                  "href": "/uk/world-of-possibilities/people-relationships/"
+                },
+                {
+                  "id": "technology",
+                  "kind": "topic",
+                  "label": "Технології",
+                  "x": 50,
+                  "y": 45,
+                  "href": "/uk/world-of-possibilities/technology/"
+                },
+                {
+                  "id": "arts",
+                  "kind": "topic",
+                  "label": "Мистецтво й культура",
+                  "x": 83,
+                  "y": 45,
+                  "href": "/uk/world-of-possibilities/arts-culture/"
+                },
+                {
+                  "id": "learning",
+                  "kind": "topic",
+                  "label": "Навчання й ідеї",
+                  "x": 24,
+                  "y": 78
+                },
+                {
+                  "id": "fossils",
+                  "kind": "opportunity",
+                  "label": "Піти шукати скам’янілості",
+                  "x": 77,
+                  "y": 78,
+                  "href": "/uk/opportunities/get-outside/notice-more/#scene-95534f4a6e1451d2"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "catalog",
+                  "to": "relationships",
+                  "label": "Один вхід",
+                  "state": "possible"
+                },
+                {
+                  "from": "catalog",
+                  "to": "technology",
+                  "label": "Один вхід",
+                  "state": "possible"
+                },
+                {
+                  "from": "catalog",
+                  "to": "arts",
+                  "label": "Один вхід",
+                  "state": "possible"
+                },
+                {
+                  "from": "catalog",
+                  "to": "learning",
+                  "label": "Один вхід",
+                  "state": "possible"
+                },
+                {
+                  "from": "learning",
+                  "to": "fossils",
+                  "label": "Заняття для прикладу",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "Зустріньте людину, яка знає, які камені перевертати.",
+                "detail": "Великий світ тем може привести до конкретного запрошення.",
+                "href": "/uk/opportunities/get-outside/notice-more/#scene-95534f4a6e1451d2"
+              }
+            }
+          ],
+          "source": {
+            "route": "/taxonomy/",
+            "dom": "template[data-fold-template='3']",
+            "legacyQuestion": "How many worlds are there?",
+            "legacyTitle": "17 main entrances. Many layers beneath.",
+            "legacyExplanation": "From People & Relationships to Technology, Arts & Culture and Learning & Ideas. Here is a small sample, not the entire live catalog.",
+            "legacyExplore": "/discovery/",
+            "legacyScenario": {
+              "id": "oz:od:60020601001000000",
+              "href": "/opportunities/get-outside/notice-more/#scene-95534f4a6e1451d2",
+              "label": "A fossil hunter who knows which stones to turn.",
+              "anchor": "scene-95534f4a6e1451d2"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "timing": {
+    "scenarioMs": 2000,
+    "propositionMs": 6000
+  }
+}

@@ -1,0 +1,1161 @@
+{
+  "id": "taxonomy",
+  "route": "/sv/taxonomy/",
+  "label": "En värld av möjligheter",
+  "propositions": [
+    {
+      "id": "follow-the-branch",
+      "label": "Fördjupa dig i ett ämne",
+      "headline": [
+        "Börja med ett ämne.",
+        "Avsluta med något att göra."
+      ],
+      "skin": "exploring",
+      "description": "Gå från en bred kategori till något som ger dig en verklig anledning att träffas.",
+      "explore": {
+        "href": "/sv/opportunities/build-something-together/",
+        "label": "Utforska något du kan bygga"
+      },
+      "scenarios": [
+        {
+          "id": "follow-the-branch-illustration",
+          "label": "Fördjupa dig i ämnet.",
+          "scope": "concept",
+          "map": 1,
+          "context": "Från en kategori till en konkret anledning att träffas",
+          "topic": {
+            "id": "oz:activity:sail-somewhere",
+            "label": "Segla någonstans",
+            "href": "/sv/world-of-possibilities/travel-places/#scene-b3f0a07307a834db"
+          },
+          "identities": [
+            "exploring"
+          ],
+          "nodes": [
+            {
+              "id": "area",
+              "kind": "step",
+              "label": "En värld av möjligheter",
+              "x": 50,
+              "y": 12
+            },
+            {
+              "id": "tech",
+              "kind": "topic",
+              "label": "Teknik",
+              "x": 20,
+              "y": 47,
+              "href": "/sv/world-of-possibilities/technology/"
+            },
+            {
+              "id": "travel",
+              "kind": "topic",
+              "label": "Resor och platser",
+              "x": 80,
+              "y": 46
+            },
+            {
+              "id": "make",
+              "kind": "opportunity",
+              "label": "Bygg tillsammans",
+              "x": 21,
+              "y": 80,
+              "href": "/sv/opportunities/build-something-together/"
+            },
+            {
+              "id": "sail",
+              "kind": "opportunity",
+              "label": "Sällskap på en segeltur",
+              "x": 78,
+              "y": 79,
+              "href": "/sv/world-of-possibilities/travel-places/#scene-b3f0a07307a834db"
+            }
+          ],
+          "edges": [
+            {
+              "from": "area",
+              "to": "tech",
+              "label": "Följ",
+              "state": "possible"
+            },
+            {
+              "from": "area",
+              "to": "travel",
+              "label": "En annan ingång",
+              "state": "possible"
+            },
+            {
+              "from": "tech",
+              "to": "make",
+              "label": "Bli konkret",
+              "state": "match"
+            },
+            {
+              "from": "travel",
+              "to": "sail",
+              "label": "Bli konkret",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "En seglare. En ö till.",
+            "detail": "En annan gren kan ge en konkret anledning att träffas, till exempel att en seglare söker sällskap.",
+            "href": "/sv/world-of-possibilities/travel-places/#scene-b3f0a07307a834db"
+          },
+          "notes": [
+            "En seglare som behöver sällskap till nästa ö."
+          ],
+          "stages": [
+            {
+              "id": "category",
+              "label": "Öppna en huvudkategori",
+              "nodes": [
+                {
+                  "id": "area",
+                  "kind": "step",
+                  "label": "En värld av möjligheter",
+                  "x": 50,
+                  "y": 12
+                },
+                {
+                  "id": "tech",
+                  "kind": "topic",
+                  "label": "Teknik",
+                  "x": 20,
+                  "y": 47,
+                  "href": "/sv/world-of-possibilities/technology/"
+                },
+                {
+                  "id": "travel",
+                  "kind": "topic",
+                  "label": "Resor och platser",
+                  "x": 80,
+                  "y": 46
+                }
+              ],
+              "edges": [
+                {
+                  "from": "area",
+                  "to": "tech",
+                  "label": "Följ",
+                  "state": "possible"
+                },
+                {
+                  "from": "area",
+                  "to": "travel",
+                  "label": "En annan ingång",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Välj ett brett ämne.",
+                "detail": "Teknik eller Resor och platser öppnar olika grenar."
+              }
+            },
+            {
+              "id": "branch",
+              "label": "Följ det vidare",
+              "nodes": [
+                {
+                  "id": "area",
+                  "kind": "step",
+                  "label": "En värld av möjligheter",
+                  "x": 50,
+                  "y": 12
+                },
+                {
+                  "id": "tech",
+                  "kind": "topic",
+                  "label": "Teknik",
+                  "x": 20,
+                  "y": 47,
+                  "href": "/sv/world-of-possibilities/technology/"
+                },
+                {
+                  "id": "travel",
+                  "kind": "topic",
+                  "label": "Resor och platser",
+                  "x": 80,
+                  "y": 46
+                },
+                {
+                  "id": "make",
+                  "kind": "opportunity",
+                  "label": "Bygg tillsammans",
+                  "x": 21,
+                  "y": 80,
+                  "href": "/sv/opportunities/build-something-together/"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "area",
+                  "to": "tech",
+                  "label": "Följ",
+                  "state": "possible"
+                },
+                {
+                  "from": "area",
+                  "to": "travel",
+                  "label": "En annan ingång",
+                  "state": "possible"
+                },
+                {
+                  "from": "tech",
+                  "to": "make",
+                  "label": "Bli konkret",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "Gör ämnet konkret.",
+                "detail": "Teknik kan leda till något som någon vill göra tillsammans med dig."
+              }
+            },
+            {
+              "id": "specific",
+              "label": "Hitta en anledning att träffas",
+              "nodes": [
+                {
+                  "id": "area",
+                  "kind": "step",
+                  "label": "En värld av möjligheter",
+                  "x": 50,
+                  "y": 12
+                },
+                {
+                  "id": "tech",
+                  "kind": "topic",
+                  "label": "Teknik",
+                  "x": 20,
+                  "y": 47,
+                  "href": "/sv/world-of-possibilities/technology/"
+                },
+                {
+                  "id": "travel",
+                  "kind": "topic",
+                  "label": "Resor och platser",
+                  "x": 80,
+                  "y": 46
+                },
+                {
+                  "id": "make",
+                  "kind": "opportunity",
+                  "label": "Bygg tillsammans",
+                  "x": 21,
+                  "y": 80,
+                  "href": "/sv/opportunities/build-something-together/"
+                },
+                {
+                  "id": "sail",
+                  "kind": "opportunity",
+                  "label": "Sällskap på en segeltur",
+                  "x": 78,
+                  "y": 79,
+                  "href": "/sv/world-of-possibilities/travel-places/#scene-b3f0a07307a834db"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "area",
+                  "to": "tech",
+                  "label": "Följ",
+                  "state": "possible"
+                },
+                {
+                  "from": "area",
+                  "to": "travel",
+                  "label": "En annan ingång",
+                  "state": "possible"
+                },
+                {
+                  "from": "tech",
+                  "to": "make",
+                  "label": "Bli konkret",
+                  "state": "match"
+                },
+                {
+                  "from": "travel",
+                  "to": "sail",
+                  "label": "Bli konkret",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "En seglare. En ö till.",
+                "detail": "En annan gren kan ge en konkret anledning att träffas, till exempel att en seglare söker sällskap.",
+                "href": "/sv/world-of-possibilities/travel-places/#scene-b3f0a07307a834db"
+              }
+            }
+          ],
+          "source": {
+            "route": "/taxonomy/",
+            "dom": "template[data-fold-template='0']",
+            "legacyQuestion": "What is hiding inside technology?",
+            "legacyTitle": "Follow the subject deeper.",
+            "legacyExplanation": "Go from a broad category to something that gives you a real reason to meet.",
+            "legacyExplore": "/opportunities/build-something-together/",
+            "legacyScenario": {
+              "id": "oz:activity:sail-somewhere",
+              "href": "/world-of-possibilities/travel-places/#scene-b3f0a07307a834db",
+              "label": "A sailor who needs company for the next island.",
+              "anchor": "scene-b3f0a07307a834db"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "make-something",
+      "label": "Skapa något",
+      "headline": [
+        "En idé kan hitta dig",
+        "medan du tittar."
+      ],
+      "skin": "yolo",
+      "description": "Du behöver inte hitta idén innan du går in i OZ.",
+      "explore": {
+        "href": "/sv/opportunities/play-games-together/",
+        "label": "Utforska spel tillsammans"
+      },
+      "scenarios": [
+        {
+          "id": "make-something-illustration",
+          "label": "Skapa något i stället för att bara konsumera.",
+          "scope": "concept",
+          "map": 3,
+          "context": "Utforskandet kan leda till en aktivitet du aldrig har tänkt på.",
+          "topic": {
+            "id": "oz:activity:learn-a-dance",
+            "label": "Lära sig en dans",
+            "href": "/sv/opportunities/share-your-curiosity/try-it-together/#scene-77eeefb7e896df67"
+          },
+          "identities": [],
+          "nodes": [
+            {
+              "id": "source",
+              "kind": "step",
+              "label": "Utforska en gren",
+              "x": 50,
+              "y": 14
+            },
+            {
+              "id": "play",
+              "kind": "topic",
+              "label": "Spela tillsammans",
+              "x": 21,
+              "y": 47,
+              "href": "/sv/opportunities/play-games-together/"
+            },
+            {
+              "id": "dance",
+              "kind": "topic",
+              "label": "Lära sig en dans",
+              "x": 79,
+              "y": 48,
+              "href": "/sv/opportunities/share-your-curiosity/try-it-together/#scene-77eeefb7e896df67"
+            },
+            {
+              "id": "partner",
+              "kind": "opportunity",
+              "label": "Hitta en tangopartner",
+              "x": 75,
+              "y": 79
+            }
+          ],
+          "edges": [
+            {
+              "from": "source",
+              "to": "play",
+              "label": "Prova en gren",
+              "state": "possible"
+            },
+            {
+              "from": "source",
+              "to": "dance",
+              "label": "Hitta en annan aktivitet",
+              "state": "possible"
+            },
+            {
+              "from": "dance",
+              "to": "partner",
+              "label": "Dela aktiviteten",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "Hitta någon som vill prova med dig.",
+            "detail": "Aktiviteten kan vara att lära sig en dans med någon som också vill prova.",
+            "href": "/sv/opportunities/share-your-curiosity/try-it-together/#scene-77eeefb7e896df67"
+          },
+          "notes": [
+            "En tangopartner som kan få en promenad att kännas farlig."
+          ],
+          "stages": [
+            {
+              "id": "explore",
+              "label": "Välj en gren",
+              "nodes": [
+                {
+                  "id": "source",
+                  "kind": "step",
+                  "label": "Utforska en gren",
+                  "x": 50,
+                  "y": 14
+                },
+                {
+                  "id": "play",
+                  "kind": "topic",
+                  "label": "Spela tillsammans",
+                  "x": 21,
+                  "y": 47,
+                  "href": "/sv/opportunities/play-games-together/"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "source",
+                  "to": "play",
+                  "label": "Prova en gren",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Börja med det som fångar din blick.",
+                "detail": "Du kan utforska ett spel innan du har en egen spelidé."
+              }
+            },
+            {
+              "id": "notice",
+              "label": "En aktivitet dyker upp",
+              "nodes": [
+                {
+                  "id": "source",
+                  "kind": "step",
+                  "label": "Utforska en gren",
+                  "x": 50,
+                  "y": 14
+                },
+                {
+                  "id": "play",
+                  "kind": "topic",
+                  "label": "Spela tillsammans",
+                  "x": 21,
+                  "y": 47,
+                  "href": "/sv/opportunities/play-games-together/"
+                },
+                {
+                  "id": "dance",
+                  "kind": "topic",
+                  "label": "Lära sig en dans",
+                  "x": 79,
+                  "y": 48,
+                  "href": "/sv/opportunities/share-your-curiosity/try-it-together/#scene-77eeefb7e896df67"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "source",
+                  "to": "play",
+                  "label": "Prova en gren",
+                  "state": "possible"
+                },
+                {
+                  "from": "source",
+                  "to": "dance",
+                  "label": "Hitta en annan aktivitet",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Gör plats för en överraskning.",
+                "detail": "En annan gren kan leda till en mer oväntad aktivitet."
+              }
+            },
+            {
+              "id": "act",
+              "label": "Möt någon genom att göra något ihop",
+              "nodes": [
+                {
+                  "id": "source",
+                  "kind": "step",
+                  "label": "Utforska en gren",
+                  "x": 50,
+                  "y": 14
+                },
+                {
+                  "id": "play",
+                  "kind": "topic",
+                  "label": "Spela tillsammans",
+                  "x": 21,
+                  "y": 47,
+                  "href": "/sv/opportunities/play-games-together/"
+                },
+                {
+                  "id": "dance",
+                  "kind": "topic",
+                  "label": "Lära sig en dans",
+                  "x": 79,
+                  "y": 48,
+                  "href": "/sv/opportunities/share-your-curiosity/try-it-together/#scene-77eeefb7e896df67"
+                },
+                {
+                  "id": "partner",
+                  "kind": "opportunity",
+                  "label": "Hitta en tangopartner",
+                  "x": 75,
+                  "y": 79
+                }
+              ],
+              "edges": [
+                {
+                  "from": "source",
+                  "to": "play",
+                  "label": "Prova en gren",
+                  "state": "possible"
+                },
+                {
+                  "from": "source",
+                  "to": "dance",
+                  "label": "Hitta en annan aktivitet",
+                  "state": "possible"
+                },
+                {
+                  "from": "dance",
+                  "to": "partner",
+                  "label": "Dela aktiviteten",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "Hitta någon som vill prova med dig.",
+                "detail": "Aktiviteten kan vara att lära sig en dans med någon som också vill prova.",
+                "href": "/sv/opportunities/share-your-curiosity/try-it-together/#scene-77eeefb7e896df67"
+              }
+            }
+          ],
+          "source": {
+            "route": "/taxonomy/",
+            "dom": "template[data-fold-template='1']",
+            "legacyQuestion": "Ever wanted to invent something?",
+            "legacyTitle": "Create, rather than consume.",
+            "legacyExplanation": "You do not have to find the idea before you enter OZ.",
+            "legacyExplore": "/opportunities/play-games-together/",
+            "legacyScenario": {
+              "id": "oz:activity:learn-a-dance",
+              "href": "/opportunities/share-your-curiosity/try-it-together/#scene-77eeefb7e896df67",
+              "label": "A tango partner who can make walking feel dangerous.",
+              "anchor": "scene-77eeefb7e896df67"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "a-small-curiosity",
+      "label": "Följ en liten nyfikenhet",
+      "headline": [
+        "Ett projekt vid köksbordet.",
+        "En större möjlighet."
+      ],
+      "skin": "nosy",
+      "description": "Ibland låter en viss aktivitet spännande först när du ser den.",
+      "explore": {
+        "href": "/sv/interests/",
+        "label": "Bläddra bland intressen"
+      },
+      "scenarios": [
+        {
+          "id": "a-small-curiosity-illustration",
+          "label": "Följ en liten nyfikenhet.",
+          "scope": "concept",
+          "map": 2,
+          "context": "Ett ämne som blir intressant när du ser själva aktiviteten",
+          "topic": {
+            "id": "oz:activity:find-a-cofounder",
+            "label": "Hitta en medgrundare",
+            "href": "/sv/opportunities/find-a-cofounder/#scene-37aa715efc0dab49"
+          },
+          "identities": [
+            "nosy"
+          ],
+          "nodes": [
+            {
+              "id": "left",
+              "kind": "person",
+              "label": "Någon med en prototyp",
+              "x": 18,
+              "y": 24
+            },
+            {
+              "id": "right",
+              "kind": "person",
+              "label": "Möjlig medgrundare",
+              "x": 82,
+              "y": 23
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "En idé till en liten fabrik",
+              "x": 50,
+              "y": 48,
+              "href": "/sv/opportunities/find-a-cofounder/#scene-37aa715efc0dab49"
+            },
+            {
+              "id": "result",
+              "kind": "opportunity",
+              "label": "Utforska en affärsidé ihop",
+              "x": 50,
+              "y": 79
+            }
+          ],
+          "edges": [
+            {
+              "from": "left",
+              "to": "topic",
+              "label": "Deras anledning",
+              "state": "possible"
+            },
+            {
+              "from": "right",
+              "to": "topic",
+              "label": "Deras anledning",
+              "state": "possible"
+            },
+            {
+              "from": "topic",
+              "to": "result",
+              "label": "Tillsammans",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "Se vad idén kan bli.",
+            "detail": "Någon i en annan del av katalogen ser en liten fabrik i din prototyp.",
+            "href": "/sv/opportunities/find-a-cofounder/#scene-37aa715efc0dab49"
+          },
+          "notes": [
+            "En medgrundare som ser en liten fabrik i din prototyp på köksbordet."
+          ],
+          "stages": [
+            {
+              "id": "start",
+              "label": "Ena sidan av berättelsen",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "Någon med en prototyp",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "En idé till en liten fabrik",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/sv/opportunities/find-a-cofounder/#scene-37aa715efc0dab49"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "Deras anledning",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "En anledning att ta kontakt.",
+                "detail": "Ibland låter en aktivitet spännande först när du ser ett konkret exempel."
+              }
+            },
+            {
+              "id": "reveal",
+              "label": "En anledning som passar",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "Någon med en prototyp",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "right",
+                  "kind": "person",
+                  "label": "Möjlig medgrundare",
+                  "x": 82,
+                  "y": 23
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "En idé till en liten fabrik",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/sv/opportunities/find-a-cofounder/#scene-37aa715efc0dab49"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "Deras anledning",
+                  "state": "possible"
+                },
+                {
+                  "from": "right",
+                  "to": "topic",
+                  "label": "Deras anledning",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Någon annan passar in.",
+                "detail": "Någon annan kanske ser en möjlighet i prototypen du redan utforskar."
+              }
+            },
+            {
+              "id": "opportunity",
+              "label": "Det som blir möjligt",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "Någon med en prototyp",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "right",
+                  "kind": "person",
+                  "label": "Möjlig medgrundare",
+                  "x": 82,
+                  "y": 23
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "En idé till en liten fabrik",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/sv/opportunities/find-a-cofounder/#scene-37aa715efc0dab49"
+                },
+                {
+                  "id": "result",
+                  "kind": "opportunity",
+                  "label": "Utforska en affärsidé ihop",
+                  "x": 50,
+                  "y": 79
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "Deras anledning",
+                  "state": "possible"
+                },
+                {
+                  "from": "right",
+                  "to": "topic",
+                  "label": "Deras anledning",
+                  "state": "possible"
+                },
+                {
+                  "from": "topic",
+                  "to": "result",
+                  "label": "Tillsammans",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "Se vad idén kan bli.",
+                "detail": "Någon i en annan del av katalogen ser en liten fabrik i din prototyp.",
+                "href": "/sv/opportunities/find-a-cofounder/#scene-37aa715efc0dab49"
+              }
+            }
+          ],
+          "source": {
+            "route": "/taxonomy/",
+            "dom": "template[data-fold-template='2']",
+            "legacyQuestion": "What do you not know you love yet?",
+            "legacyTitle": "Follow a small curiosity.",
+            "legacyExplanation": "Sometimes a specific activity sounds exciting only when you see it.",
+            "legacyExplore": "/interests/",
+            "legacyScenario": {
+              "id": "oz:activity:find-a-cofounder",
+              "href": "/opportunities/find-a-cofounder/#scene-37aa715efc0dab49",
+              "label": "A cofounder who sees a small factory inside your kitchen-table prototype.",
+              "anchor": "scene-37aa715efc0dab49"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "seventeen-entrances",
+      "label": "Öppna olika grenar",
+      "headline": [
+        "Sjutton ingångar.",
+        "En egen anledning."
+      ],
+      "skin": "networking",
+      "description": "Från människor och relationer till teknik, konst och kultur samt lärande och idéer. Här visas ett litet urval, inte hela den aktuella katalogen.",
+      "explore": {
+        "href": "/sv/discovery/",
+        "label": "Följ en upptäcktsväg"
+      },
+      "scenarios": [
+        {
+          "id": "seventeen-entrances-illustration",
+          "label": "17 huvudingångar. Många lager därunder.",
+          "scope": "concept",
+          "map": 2,
+          "context": "Ett litet urval ur den större OZ-katalogen",
+          "topic": {
+            "id": "oz:od:60020601001000000",
+            "label": "Fossil",
+            "href": "/sv/opportunities/get-outside/notice-more/#scene-95534f4a6e1451d2"
+          },
+          "identities": [],
+          "nodes": [
+            {
+              "id": "catalog",
+              "kind": "step",
+              "label": "17 huvudingångar",
+              "x": 50,
+              "y": 13
+            },
+            {
+              "id": "relationships",
+              "kind": "topic",
+              "label": "Människor och relationer",
+              "x": 16,
+              "y": 45,
+              "href": "/sv/world-of-possibilities/people-relationships/"
+            },
+            {
+              "id": "technology",
+              "kind": "topic",
+              "label": "Teknik",
+              "x": 50,
+              "y": 45,
+              "href": "/sv/world-of-possibilities/technology/"
+            },
+            {
+              "id": "arts",
+              "kind": "topic",
+              "label": "Konst och kultur",
+              "x": 83,
+              "y": 45,
+              "href": "/sv/world-of-possibilities/arts-culture/"
+            },
+            {
+              "id": "learning",
+              "kind": "topic",
+              "label": "Lärande och idéer",
+              "x": 24,
+              "y": 78
+            },
+            {
+              "id": "fossils",
+              "kind": "opportunity",
+              "label": "Leta efter fossiler",
+              "x": 77,
+              "y": 78,
+              "href": "/sv/opportunities/get-outside/notice-more/#scene-95534f4a6e1451d2"
+            }
+          ],
+          "edges": [
+            {
+              "from": "catalog",
+              "to": "relationships",
+              "label": "En ingång",
+              "state": "possible"
+            },
+            {
+              "from": "catalog",
+              "to": "technology",
+              "label": "En ingång",
+              "state": "possible"
+            },
+            {
+              "from": "catalog",
+              "to": "arts",
+              "label": "En ingång",
+              "state": "possible"
+            },
+            {
+              "from": "catalog",
+              "to": "learning",
+              "label": "En ingång",
+              "state": "possible"
+            },
+            {
+              "from": "learning",
+              "to": "fossils",
+              "label": "En aktivitet som exempel",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "Träffa någon som vet vilka stenar som är värda att vända på.",
+            "detail": "En bred värld av ämnen kan leda till en konkret inbjudan.",
+            "href": "/sv/opportunities/get-outside/notice-more/#scene-95534f4a6e1451d2"
+          },
+          "notes": [
+            "En fossiljägare som vet vilka stenar som ska vändas."
+          ],
+          "stages": [
+            {
+              "id": "overview",
+              "label": "Se några ingångar",
+              "nodes": [
+                {
+                  "id": "catalog",
+                  "kind": "step",
+                  "label": "17 huvudingångar",
+                  "x": 50,
+                  "y": 13
+                },
+                {
+                  "id": "relationships",
+                  "kind": "topic",
+                  "label": "Människor och relationer",
+                  "x": 16,
+                  "y": 45,
+                  "href": "/sv/world-of-possibilities/people-relationships/"
+                },
+                {
+                  "id": "technology",
+                  "kind": "topic",
+                  "label": "Teknik",
+                  "x": 50,
+                  "y": 45,
+                  "href": "/sv/world-of-possibilities/technology/"
+                },
+                {
+                  "id": "arts",
+                  "kind": "topic",
+                  "label": "Konst och kultur",
+                  "x": 83,
+                  "y": 45,
+                  "href": "/sv/world-of-possibilities/arts-culture/"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "catalog",
+                  "to": "relationships",
+                  "label": "En ingång",
+                  "state": "possible"
+                },
+                {
+                  "from": "catalog",
+                  "to": "technology",
+                  "label": "En ingång",
+                  "state": "possible"
+                },
+                {
+                  "from": "catalog",
+                  "to": "arts",
+                  "label": "En ingång",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Mer än en ingång.",
+                "detail": "Människor, teknik och konst leder till olika delar av katalogen."
+              }
+            },
+            {
+              "id": "browse",
+              "label": "Hitta ett annat område",
+              "nodes": [
+                {
+                  "id": "catalog",
+                  "kind": "step",
+                  "label": "17 huvudingångar",
+                  "x": 50,
+                  "y": 13
+                },
+                {
+                  "id": "relationships",
+                  "kind": "topic",
+                  "label": "Människor och relationer",
+                  "x": 16,
+                  "y": 45,
+                  "href": "/sv/world-of-possibilities/people-relationships/"
+                },
+                {
+                  "id": "technology",
+                  "kind": "topic",
+                  "label": "Teknik",
+                  "x": 50,
+                  "y": 45,
+                  "href": "/sv/world-of-possibilities/technology/"
+                },
+                {
+                  "id": "arts",
+                  "kind": "topic",
+                  "label": "Konst och kultur",
+                  "x": 83,
+                  "y": 45,
+                  "href": "/sv/world-of-possibilities/arts-culture/"
+                },
+                {
+                  "id": "learning",
+                  "kind": "topic",
+                  "label": "Lärande och idéer",
+                  "x": 24,
+                  "y": 78
+                }
+              ],
+              "edges": [
+                {
+                  "from": "catalog",
+                  "to": "relationships",
+                  "label": "En ingång",
+                  "state": "possible"
+                },
+                {
+                  "from": "catalog",
+                  "to": "technology",
+                  "label": "En ingång",
+                  "state": "possible"
+                },
+                {
+                  "from": "catalog",
+                  "to": "arts",
+                  "label": "En ingång",
+                  "state": "possible"
+                },
+                {
+                  "from": "catalog",
+                  "to": "learning",
+                  "label": "En ingång",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Varje ingång leder till fler lager.",
+                "detail": "Det här är ett litet urval ur katalogen."
+              }
+            },
+            {
+              "id": "find",
+              "label": "En särskild aktivitet",
+              "nodes": [
+                {
+                  "id": "catalog",
+                  "kind": "step",
+                  "label": "17 huvudingångar",
+                  "x": 50,
+                  "y": 13
+                },
+                {
+                  "id": "relationships",
+                  "kind": "topic",
+                  "label": "Människor och relationer",
+                  "x": 16,
+                  "y": 45,
+                  "href": "/sv/world-of-possibilities/people-relationships/"
+                },
+                {
+                  "id": "technology",
+                  "kind": "topic",
+                  "label": "Teknik",
+                  "x": 50,
+                  "y": 45,
+                  "href": "/sv/world-of-possibilities/technology/"
+                },
+                {
+                  "id": "arts",
+                  "kind": "topic",
+                  "label": "Konst och kultur",
+                  "x": 83,
+                  "y": 45,
+                  "href": "/sv/world-of-possibilities/arts-culture/"
+                },
+                {
+                  "id": "learning",
+                  "kind": "topic",
+                  "label": "Lärande och idéer",
+                  "x": 24,
+                  "y": 78
+                },
+                {
+                  "id": "fossils",
+                  "kind": "opportunity",
+                  "label": "Leta efter fossiler",
+                  "x": 77,
+                  "y": 78,
+                  "href": "/sv/opportunities/get-outside/notice-more/#scene-95534f4a6e1451d2"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "catalog",
+                  "to": "relationships",
+                  "label": "En ingång",
+                  "state": "possible"
+                },
+                {
+                  "from": "catalog",
+                  "to": "technology",
+                  "label": "En ingång",
+                  "state": "possible"
+                },
+                {
+                  "from": "catalog",
+                  "to": "arts",
+                  "label": "En ingång",
+                  "state": "possible"
+                },
+                {
+                  "from": "catalog",
+                  "to": "learning",
+                  "label": "En ingång",
+                  "state": "possible"
+                },
+                {
+                  "from": "learning",
+                  "to": "fossils",
+                  "label": "En aktivitet som exempel",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "Träffa någon som vet vilka stenar som är värda att vända på.",
+                "detail": "En bred värld av ämnen kan leda till en konkret inbjudan.",
+                "href": "/sv/opportunities/get-outside/notice-more/#scene-95534f4a6e1451d2"
+              }
+            }
+          ],
+          "source": {
+            "route": "/taxonomy/",
+            "dom": "template[data-fold-template='3']",
+            "legacyQuestion": "How many worlds are there?",
+            "legacyTitle": "17 main entrances. Many layers beneath.",
+            "legacyExplanation": "From People & Relationships to Technology, Arts & Culture and Learning & Ideas. Here is a small sample, not the entire live catalog.",
+            "legacyExplore": "/discovery/",
+            "legacyScenario": {
+              "id": "oz:od:60020601001000000",
+              "href": "/opportunities/get-outside/notice-more/#scene-95534f4a6e1451d2",
+              "label": "A fossil hunter who knows which stones to turn.",
+              "anchor": "scene-95534f4a6e1451d2"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "timing": {
+    "scenarioMs": 2000,
+    "propositionMs": 6000
+  }
+}

@@ -1,0 +1,1188 @@
+{
+  "id": "how-it-works",
+  "route": "/de/how-it-works/",
+  "label": "So funktioniert es",
+  "propositions": [
+    {
+      "id": "reason",
+      "label": "Einen Grund finden",
+      "headline": [
+        "Fang mit etwas an",
+        "das du tun möchtest."
+      ],
+      "description": "Ein Thema ist ein gemeinsamer Ausgangspunkt. Wähle eine Aktivität, eine Frage oder etwas, das du anbieten möchtest.",
+      "skin": "exploring",
+      "explore": {
+        "href": "/de/how-it-works/choose-a-topic/",
+        "label": "Erkunde, wie du ein Thema auswählst"
+      },
+      "scenarios": [
+        {
+          "id": "reason-example",
+          "label": "Finde einen Grund, dich zu treffen.",
+          "scope": "concept",
+          "map": 0,
+          "context": "Wo fängst du an?",
+          "identities": [
+            "exploring"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "Du",
+              "x": 18,
+              "y": 29
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Schach",
+              "x": 51,
+              "y": 79,
+              "href": "/app/?topic=oz%3Aactivity%3Aplay-chess"
+            },
+            {
+              "id": "move",
+              "kind": "action",
+              "label": "Ein Thema wählen",
+              "x": 50,
+              "y": 39,
+              "href": "/de/how-it-works/choose-a-topic/"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "Ein weiterer Schachspieler",
+              "x": 81,
+              "y": 29
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "move",
+              "state": "possible"
+            },
+            {
+              "from": "move",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Ein erstes Spiel mit jemandem, der ein zweites möchte.",
+            "detail": "Wähle etwas, das du magst, brauchst, anbieten oder tun möchtest.",
+            "href": "/de/world-of-possibilities/games-hobbies/#scene-8933bccc2ac739d1"
+          },
+          "source": {
+            "html": "/how-it-works/index.html #home-hardcore",
+            "point": "0",
+            "question": "Where do you start?",
+            "heading": "Find a reason to meet.",
+            "subtitle": "A new possibility.",
+            "panelText": "Choose something you like, need, want to offer or want to do.",
+            "explore": "/how-it-works/choose-a-topic/",
+            "originalTopicId": "oz:activity:play-chess",
+            "originalPossibility": "A first game with someone who wants a second.",
+            "originalPossibilityHref": "/world-of-possibilities/games-hobbies/#scene-8933bccc2ac739d1"
+          },
+          "topic": "oz:activity:play-chess",
+          "stages": [
+            {
+              "id": "name-a-reason",
+              "label": "Wähle etwas, das dir gefällt",
+              "nodes": [
+                {
+                  "id": "you",
+                  "kind": "participant",
+                  "label": "Du",
+                  "x": 18,
+                  "y": 29
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Schach",
+                  "x": 51,
+                  "y": 79,
+                  "href": "/app/?topic=oz%3Aactivity%3Aplay-chess"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "you",
+                  "to": "topic",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Ein Thema gibt der Idee einen Namen.",
+                "href": "/app/?topic=oz%3Aactivity%3Aplay-chess"
+              },
+              "durationMs": 2200
+            },
+            {
+              "id": "find-the-topic",
+              "label": "Das passende Thema finden",
+              "nodes": [
+                {
+                  "id": "you",
+                  "kind": "participant",
+                  "label": "Du",
+                  "x": 18,
+                  "y": 29
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Schach",
+                  "x": 51,
+                  "y": 79,
+                  "href": "/app/?topic=oz%3Aactivity%3Aplay-chess"
+                },
+                {
+                  "id": "move",
+                  "kind": "action",
+                  "label": "Ein Thema wählen",
+                  "x": 50,
+                  "y": 39,
+                  "href": "/de/how-it-works/choose-a-topic/"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "you",
+                  "to": "move",
+                  "state": "possible"
+                },
+                {
+                  "from": "move",
+                  "to": "topic",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Öffne Schach, wenn du Lust auf eine Partie hast.",
+                "href": "/app/?topic=oz%3Aactivity%3Aplay-chess"
+              },
+              "durationMs": 2200
+            },
+            {
+              "id": "someone-wants-a-game",
+              "label": "Eine mögliche Begegnung",
+              "nodes": [
+                {
+                  "id": "you",
+                  "kind": "participant",
+                  "label": "Du",
+                  "x": 18,
+                  "y": 29
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Schach",
+                  "x": 51,
+                  "y": 79,
+                  "href": "/app/?topic=oz%3Aactivity%3Aplay-chess"
+                },
+                {
+                  "id": "move",
+                  "kind": "action",
+                  "label": "Ein Thema wählen",
+                  "x": 50,
+                  "y": 39,
+                  "href": "/de/how-it-works/choose-a-topic/"
+                },
+                {
+                  "id": "other",
+                  "kind": "participant",
+                  "label": "Ein weiterer Schachspieler",
+                  "x": 81,
+                  "y": 29
+                }
+              ],
+              "edges": [
+                {
+                  "from": "you",
+                  "to": "move",
+                  "state": "possible"
+                },
+                {
+                  "from": "move",
+                  "to": "topic",
+                  "state": "possible"
+                },
+                {
+                  "from": "other",
+                  "to": "topic",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Ein erstes Spiel mit jemandem, der ein zweites möchte.",
+                "detail": "Wähle etwas, das du magst, brauchst, anbieten oder tun möchtest.",
+                "href": "/de/world-of-possibilities/games-hobbies/#scene-8933bccc2ac739d1"
+              },
+              "durationMs": 2200
+            }
+          ]
+        },
+        {
+          "id": "spark-5",
+          "label": "Einen Tennispartner finden",
+          "scope": "concept",
+          "map": 1,
+          "context": "Ein weiterer Grund zum Treffen",
+          "identities": [
+            "exploring"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "Du",
+              "x": 19,
+              "y": 32,
+              "detail": "Ein weiterer Grund zum Treffen",
+              "identity": "exploring"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Einen Tennispartner finden",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Afind-a-tennis-partner"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "Ein möglicher Partner",
+              "x": 81,
+              "y": 32,
+              "detail": "Sie suchen dieselbe Aktivität."
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Aus einem freien Schläger wird ein fester Sonntagstermin.",
+            "href": "/app/?topic=oz%3Aactivity%3Afind-a-tennis-partner"
+          },
+          "source": {
+            "html": "/how-it-works/index.html#spark-5",
+            "topicId": "oz:activity:find-a-tennis-partner",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Afind-a-tennis-partner"
+          },
+          "topic": "oz:activity:find-a-tennis-partner"
+        }
+      ]
+    },
+    {
+      "id": "share",
+      "label": "Zeigen, was passt",
+      "headline": [
+        "Zeig anderen,",
+        "wofür du da bist."
+      ],
+      "description": "Wähle die Persona und die Interessen, Stimmungen oder Absichten aus, die zu diesem Thema passen.",
+      "skin": "connecting",
+      "explore": {
+        "href": "/de/how-it-works/express-your-intention/",
+        "label": "Erkunde, wie du eine Absicht ausdrückst"
+      },
+      "scenarios": [
+        {
+          "id": "share-example",
+          "label": "Lass andere wissen, wofür du da bist.",
+          "scope": "concept",
+          "map": 1,
+          "context": "Was kannst du teilen?",
+          "identities": [
+            "connecting"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "Du",
+              "x": 18,
+              "y": 29
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Einen Mitgründer finden",
+              "x": 51,
+              "y": 79,
+              "href": "/app/?topic=oz%3Aactivity%3Afind-a-cofounder"
+            },
+            {
+              "id": "move",
+              "kind": "action",
+              "label": "Wähle, was du ausdrücken möchtest",
+              "x": 50,
+              "y": 39,
+              "href": "/de/how-it-works/express-your-intention/"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "Jemand für eine mögliche Zusammenarbeit",
+              "x": 81,
+              "y": 29
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "move",
+              "state": "possible"
+            },
+            {
+              "from": "move",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Der Mensch, der deinen Prototyp sehen möchte.",
+            "detail": "Zeig die passenden Interessen, Stimmungen oder Absichten, die du teilen möchtest.",
+            "href": "/de/opportunities/find-a-cofounder/#scene-048e27764636f34e"
+          },
+          "source": {
+            "html": "/how-it-works/index.html #home-hardcore",
+            "point": "1",
+            "question": "What can you share?",
+            "heading": "Let others know what you are there for.",
+            "subtitle": "A reason to meet.",
+            "panelText": "Show the relevant interests, mood or intentions you choose to share.",
+            "explore": "/how-it-works/express-your-intention/",
+            "originalTopicId": "oz:activity:find-a-cofounder",
+            "originalPossibility": "The person who asks to see your prototype.",
+            "originalPossibilityHref": "/opportunities/find-a-cofounder/#scene-048e27764636f34e",
+            "demo": "enrol",
+            "options": [
+              "OFF",
+              "ENROLLED"
+            ]
+          },
+          "topic": "oz:activity:find-a-cofounder",
+          "stages": [
+            {
+              "id": "participation-0",
+              "label": "AUS",
+              "nodes": [
+                {
+                  "id": "you",
+                  "kind": "participant",
+                  "label": "Du",
+                  "x": 18,
+                  "y": 29
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Einen Mitgründer finden",
+                  "x": 51,
+                  "y": 79,
+                  "href": "/app/?topic=oz%3Aactivity%3Afind-a-cofounder"
+                },
+                {
+                  "id": "move",
+                  "kind": "action",
+                  "label": "Wähle, was du ausdrücken möchtest",
+                  "x": 50,
+                  "y": 39,
+                  "href": "/de/how-it-works/express-your-intention/"
+                },
+                {
+                  "id": "other",
+                  "kind": "participant",
+                  "label": "Jemand für eine mögliche Zusammenarbeit",
+                  "x": 81,
+                  "y": 29
+                }
+              ],
+              "edges": [
+                {
+                  "from": "you",
+                  "to": "move",
+                  "state": "possible"
+                },
+                {
+                  "from": "move",
+                  "to": "topic",
+                  "state": "possible"
+                },
+                {
+                  "from": "other",
+                  "to": "topic",
+                  "state": "blocked"
+                }
+              ],
+              "outcome": {
+                "title": "Die Teilnahme bleibt aus.",
+                "detail": "Beispiel: Bei abgeschalteter Teilnahme können andere es über dieses Thema nicht entdecken.",
+                "href": "/app/?topic=oz%3Aactivity%3Afind-a-cofounder"
+              },
+              "durationMs": 2200
+            },
+            {
+              "id": "participation-1",
+              "label": "ANGEMELDET",
+              "nodes": [
+                {
+                  "id": "you",
+                  "kind": "participant",
+                  "label": "Du",
+                  "x": 18,
+                  "y": 29
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Einen Mitgründer finden",
+                  "x": 51,
+                  "y": 79,
+                  "href": "/app/?topic=oz%3Aactivity%3Afind-a-cofounder"
+                },
+                {
+                  "id": "move",
+                  "kind": "action",
+                  "label": "Wähle, was du ausdrücken möchtest",
+                  "x": 50,
+                  "y": 39,
+                  "href": "/de/how-it-works/express-your-intention/"
+                },
+                {
+                  "id": "other",
+                  "kind": "participant",
+                  "label": "Jemand für eine mögliche Zusammenarbeit",
+                  "x": 81,
+                  "y": 29
+                }
+              ],
+              "edges": [
+                {
+                  "from": "you",
+                  "to": "move",
+                  "state": "possible"
+                },
+                {
+                  "from": "move",
+                  "to": "topic",
+                  "state": "possible"
+                },
+                {
+                  "from": "other",
+                  "to": "topic",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Andere können diesen Ausdruck entdecken.",
+                "detail": "Beispiel: Aktive Teilnahme kann den gewählten Ausdruck für dieses Thema sichtbar machen.",
+                "href": "/app/?topic=oz%3Aactivity%3Afind-a-cofounder"
+              },
+              "durationMs": 2200
+            }
+          ]
+        },
+        {
+          "id": "spark-6",
+          "label": "Gemeinsam einen Track produzieren",
+          "scope": "concept",
+          "map": 2,
+          "context": "Ein weiterer Grund zum Treffen",
+          "identities": [
+            "connecting"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "Du",
+              "x": 19,
+              "y": 32,
+              "detail": "Ein weiterer Grund zum Treffen",
+              "identity": "connecting"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Gemeinsam einen Track produzieren",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Amake-a-track-together"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "Ein möglicher Partner",
+              "x": 81,
+              "y": 32,
+              "detail": "Sie suchen dieselbe Aktivität."
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Schick deinen unfertigen Refrain an jemanden, der dazu eine Basslinie hört.",
+            "href": "/app/?topic=oz%3Aactivity%3Amake-a-track-together"
+          },
+          "source": {
+            "html": "/how-it-works/index.html#spark-6",
+            "topicId": "oz:activity:make-a-track-together",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Amake-a-track-together"
+          },
+          "topic": "oz:activity:make-a-track-together"
+        }
+      ]
+    },
+    {
+      "id": "spot",
+      "label": "Einen Spot erstellen",
+      "headline": [
+        "Gib anderen einen Ort,",
+        "an dem sie die Idee finden."
+      ],
+      "description": "Ein Spot ist eine auffindbare Einladung. Stell etwas, das du gern machen möchtest, in die Welt. Andere entscheiden selbst, ob es sie interessiert.",
+      "skin": "offering",
+      "explore": {
+        "href": "/de/how-it-works/create-a-spot/",
+        "label": "Erkunde, wie du einen Spot erstellst"
+      },
+      "scenarios": [
+        {
+          "id": "spot-example",
+          "label": "Gib jemandem einen Grund, dich zu finden.",
+          "scope": "concept",
+          "map": 2,
+          "context": "Wie kommt ihr zusammen?",
+          "identities": [
+            "organizing"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "Du",
+              "x": 18,
+              "y": 29
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Einen Zaubertrick lernen",
+              "x": 51,
+              "y": 79,
+              "href": "/app/?topic=oz%3Aactivity%3Alearn-a-magic-trick"
+            },
+            {
+              "id": "move",
+              "kind": "action",
+              "label": "Einen Spot erstellen",
+              "x": 50,
+              "y": 39,
+              "href": "/de/how-it-works/create-a-spot/"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "Ein geduldiger Lehrer",
+              "x": 81,
+              "y": 29
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "move",
+              "state": "possible"
+            },
+            {
+              "from": "move",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Ein Trick, ein geduldiger Lehrer und später ein verblüffter Freund.",
+            "detail": "Bring eine Idee oder Aktivität als Spot in die Welt.",
+            "href": "/de/world-of-possibilities/a-world-of-play/#scene-d396acf614854a94"
+          },
+          "source": {
+            "html": "/how-it-works/index.html #home-hardcore",
+            "point": "2",
+            "question": "How do you meet?",
+            "heading": "Create a reason for someone to find you.",
+            "subtitle": "A different perspective.",
+            "panelText": "Put an idea or activity into the world as a Spot.",
+            "explore": "/how-it-works/create-a-spot/",
+            "originalTopicId": "oz:activity:learn-a-magic-trick",
+            "originalPossibility": "One trick, one patient teacher, one astonished friend later.",
+            "originalPossibilityHref": "/world-of-possibilities/a-world-of-play/#scene-d396acf614854a94"
+          },
+          "topic": "oz:activity:learn-a-magic-trick",
+          "stages": [
+            {
+              "id": "think-of-a-spot",
+              "label": "Wähle eine Aktivität",
+              "nodes": [
+                {
+                  "id": "you",
+                  "kind": "participant",
+                  "label": "Du",
+                  "x": 18,
+                  "y": 29
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Einen Zaubertrick lernen",
+                  "x": 51,
+                  "y": 79,
+                  "href": "/app/?topic=oz%3Aactivity%3Alearn-a-magic-trick"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "you",
+                  "to": "topic",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Fang mit einem Trick an, den du lernen willst.",
+                "href": "/app/?topic=oz%3Aactivity%3Alearn-a-magic-trick"
+              },
+              "durationMs": 2200
+            },
+            {
+              "id": "place-the-invitation",
+              "label": "Mach den Spot auffindbar",
+              "nodes": [
+                {
+                  "id": "you",
+                  "kind": "participant",
+                  "label": "Du",
+                  "x": 18,
+                  "y": 29
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Einen Zaubertrick lernen",
+                  "x": 51,
+                  "y": 79,
+                  "href": "/app/?topic=oz%3Aactivity%3Alearn-a-magic-trick"
+                },
+                {
+                  "id": "move",
+                  "kind": "action",
+                  "label": "Einen Spot erstellen",
+                  "x": 50,
+                  "y": 39,
+                  "href": "/de/how-it-works/create-a-spot/"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "you",
+                  "to": "move",
+                  "state": "possible"
+                },
+                {
+                  "from": "move",
+                  "to": "topic",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Erstelle eine Einladung für diese Aktivität.",
+                "href": "/de/how-it-works/create-a-spot/"
+              },
+              "durationMs": 2200
+            },
+            {
+              "id": "spot-discovered",
+              "label": "Jemand entdeckt es",
+              "nodes": [
+                {
+                  "id": "you",
+                  "kind": "participant",
+                  "label": "Du",
+                  "x": 18,
+                  "y": 29
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Einen Zaubertrick lernen",
+                  "x": 51,
+                  "y": 79,
+                  "href": "/app/?topic=oz%3Aactivity%3Alearn-a-magic-trick"
+                },
+                {
+                  "id": "move",
+                  "kind": "action",
+                  "label": "Einen Spot erstellen",
+                  "x": 50,
+                  "y": 39,
+                  "href": "/de/how-it-works/create-a-spot/"
+                },
+                {
+                  "id": "other",
+                  "kind": "participant",
+                  "label": "Ein geduldiger Lehrer",
+                  "x": 81,
+                  "y": 29
+                }
+              ],
+              "edges": [
+                {
+                  "from": "you",
+                  "to": "move",
+                  "state": "possible"
+                },
+                {
+                  "from": "move",
+                  "to": "topic",
+                  "state": "possible"
+                },
+                {
+                  "from": "other",
+                  "to": "topic",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Ein Trick, ein geduldiger Lehrer und später ein verblüffter Freund.",
+                "detail": "Bring eine Idee oder Aktivität als Spot in die Welt.",
+                "href": "/de/world-of-possibilities/a-world-of-play/#scene-d396acf614854a94"
+              },
+              "durationMs": 2200
+            }
+          ]
+        },
+        {
+          "id": "spark-7",
+          "label": "Sich zum Kaffee treffen",
+          "scope": "concept",
+          "map": 3,
+          "context": "Ein weiterer Grund zum Treffen",
+          "identities": [
+            "organizing"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "Du",
+              "x": 19,
+              "y": 32,
+              "detail": "Ein weiterer Grund zum Treffen",
+              "identity": "organizing"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Sich zum Kaffee treffen",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Ameet-for-coffee"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "Ein möglicher Partner",
+              "x": 81,
+              "y": 32,
+              "detail": "Sie suchen dieselbe Aktivität."
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Ein Gespräch, für das es eine zweite Tasse braucht.",
+            "href": "/app/?topic=oz%3Aactivity%3Ameet-for-coffee"
+          },
+          "source": {
+            "html": "/how-it-works/index.html#spark-7",
+            "topicId": "oz:activity:meet-for-coffee",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Ameet-for-coffee"
+          },
+          "topic": "oz:activity:meet-for-coffee"
+        }
+      ]
+    },
+    {
+      "id": "connection",
+      "label": "Ein Gespräch fortsetzen",
+      "headline": [
+        "Eine gute Begegnung",
+        "kann weitergehen."
+      ],
+      "description": "Wenn du jemanden kennenlernen willst, nutze eine Vorstellung. Ihr könnt das Gespräch fortsetzen, wenn ihr beide bereit seid.",
+      "skin": "soft",
+      "explore": {
+        "href": "/de/how-it-works/meet-and-continue/",
+        "label": "Erkunde, wie aus einem Treffen mehr wird"
+      },
+      "scenarios": [
+        {
+          "id": "connection-example",
+          "label": "Gib einer guten Begegnung eine Zukunft.",
+          "scope": "concept",
+          "map": 3,
+          "context": "Was passiert als Nächstes?",
+          "identities": [
+            "get-close"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "Du",
+              "x": 18,
+              "y": 29
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Ein Zine erstellen",
+              "x": 51,
+              "y": 79,
+              "href": "/app/?topic=oz%3Aactivity%3Amake-a-zine"
+            },
+            {
+              "id": "move",
+              "kind": "action",
+              "label": "Zwei Menschen bekannt machen",
+              "x": 50,
+              "y": 39,
+              "href": "/de/how-it-works/meet-and-continue/"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "Jemand mit derselben Leidenschaft",
+              "x": 81,
+              "y": 29
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "move",
+              "state": "possible"
+            },
+            {
+              "from": "move",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Jemand, der findet, dass deine seltsame Leidenschaft eine erste Ausgabe verdient.",
+            "detail": "Wenn du einen interessanten Menschen triffst, stell dich vor. Bleibt verbunden und setzt das Gespräch fort, wenn ihr beide bereit seid.",
+            "href": "/de/world-of-possibilities/a-world-of-creation/#scene-391ba9125b7ada5c"
+          },
+          "source": {
+            "html": "/how-it-works/index.html #home-hardcore",
+            "point": "3",
+            "question": "What happens next?",
+            "heading": "Give a good encounter a future.",
+            "subtitle": "A place to begin.",
+            "panelText": "When you meet somebody interesting, make an introduction. Keep the connection and continue the conversation when both of you are ready.",
+            "explore": "/how-it-works/meet-and-continue/",
+            "originalTopicId": "oz:activity:make-a-zine",
+            "originalPossibility": "Someone who says your strange obsession deserves a first issue.",
+            "originalPossibilityHref": "/world-of-possibilities/a-world-of-creation/#scene-391ba9125b7ada5c"
+          },
+          "topic": "oz:activity:make-a-zine",
+          "stages": [
+            {
+              "id": "see-the-possibility",
+              "label": "Jemanden entdecken",
+              "nodes": [
+                {
+                  "id": "you",
+                  "kind": "participant",
+                  "label": "Du",
+                  "x": 18,
+                  "y": 29
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Ein Zine erstellen",
+                  "x": 51,
+                  "y": 79,
+                  "href": "/app/?topic=oz%3Aactivity%3Amake-a-zine"
+                },
+                {
+                  "id": "other",
+                  "kind": "participant",
+                  "label": "Jemand mit derselben Leidenschaft",
+                  "x": 81,
+                  "y": 29
+                }
+              ],
+              "edges": [
+                {
+                  "from": "you",
+                  "to": "topic",
+                  "state": "possible"
+                },
+                {
+                  "from": "other",
+                  "to": "topic",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Ihr habt beide einen Grund zum Reden.",
+                "href": "/app/?topic=oz%3Aactivity%3Amake-a-zine"
+              },
+              "durationMs": 2200
+            },
+            {
+              "id": "approach",
+              "label": "Zwei Menschen bekannt machen",
+              "nodes": [
+                {
+                  "id": "you",
+                  "kind": "participant",
+                  "label": "Du",
+                  "x": 18,
+                  "y": 29
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Ein Zine erstellen",
+                  "x": 51,
+                  "y": 79,
+                  "href": "/app/?topic=oz%3Aactivity%3Amake-a-zine"
+                },
+                {
+                  "id": "move",
+                  "kind": "action",
+                  "label": "Zwei Menschen bekannt machen",
+                  "x": 50,
+                  "y": 39,
+                  "href": "/de/how-it-works/meet-and-continue/"
+                },
+                {
+                  "id": "other",
+                  "kind": "participant",
+                  "label": "Jemand mit derselben Leidenschaft",
+                  "x": 81,
+                  "y": 29
+                }
+              ],
+              "edges": [
+                {
+                  "from": "you",
+                  "to": "move",
+                  "state": "possible"
+                },
+                {
+                  "from": "move",
+                  "to": "other",
+                  "state": "possible"
+                },
+                {
+                  "from": "other",
+                  "to": "topic",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Sprich jemanden an, der dich interessiert.",
+                "href": "/de/how-it-works/meet-and-continue/"
+              },
+              "durationMs": 2200
+            },
+            {
+              "id": "continue",
+              "label": "Beide machen freiwillig weiter",
+              "nodes": [
+                {
+                  "id": "you",
+                  "kind": "participant",
+                  "label": "Du",
+                  "x": 18,
+                  "y": 29
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Ein Zine erstellen",
+                  "x": 51,
+                  "y": 79,
+                  "href": "/app/?topic=oz%3Aactivity%3Amake-a-zine"
+                },
+                {
+                  "id": "move",
+                  "kind": "action",
+                  "label": "Zwei Menschen bekannt machen",
+                  "x": 50,
+                  "y": 39,
+                  "href": "/de/how-it-works/meet-and-continue/"
+                },
+                {
+                  "id": "other",
+                  "kind": "participant",
+                  "label": "Jemand mit derselben Leidenschaft",
+                  "x": 81,
+                  "y": 29
+                }
+              ],
+              "edges": [
+                {
+                  "from": "you",
+                  "to": "move",
+                  "state": "match"
+                },
+                {
+                  "from": "move",
+                  "to": "other",
+                  "state": "match"
+                },
+                {
+                  "from": "other",
+                  "to": "topic",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Jemand, der findet, dass deine seltsame Leidenschaft eine erste Ausgabe verdient.",
+                "detail": "Wenn du einen interessanten Menschen triffst, stell dich vor. Bleibt verbunden und setzt das Gespräch fort, wenn ihr beide bereit seid.",
+                "href": "/de/world-of-possibilities/a-world-of-creation/#scene-391ba9125b7ada5c"
+              },
+              "durationMs": 2200
+            }
+          ]
+        },
+        {
+          "id": "spark-8",
+          "label": "Einen Gemeinschaftsgarten anlegen",
+          "scope": "concept",
+          "map": 0,
+          "context": "Ein weiterer Grund zum Treffen",
+          "identities": [
+            "get-close"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "Du",
+              "x": 19,
+              "y": 32,
+              "detail": "Ein weiterer Grund zum Treffen",
+              "identity": "get-close"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Einen Gemeinschaftsgarten anlegen",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Aplant-a-community-garden"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "Ein möglicher Partner",
+              "x": 81,
+              "y": 32,
+              "detail": "Sie suchen dieselbe Aktivität."
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Ein gemeinsam genutztes Stück Erde und ein Sommer, um es herauszufinden.",
+            "href": "/app/?topic=oz%3Aactivity%3Aplant-a-community-garden"
+          },
+          "source": {
+            "html": "/how-it-works/index.html#spark-8",
+            "topicId": "oz:activity:plant-a-community-garden",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Aplant-a-community-garden"
+          },
+          "topic": "oz:activity:plant-a-community-garden"
+        }
+      ]
+    }
+  ],
+  "timing": {
+    "scenarioMs": 2000,
+    "propositionMs": 6000
+  }
+}

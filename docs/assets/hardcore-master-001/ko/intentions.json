@@ -1,0 +1,653 @@
+{
+  "id": "intentions",
+  "route": "/ko/intentions/",
+  "label": "의도",
+  "propositions": [
+    {
+      "id": "different-response",
+      "label": "같은 발견",
+      "headline": [
+        "오래된 지도 한 장.",
+        "다음은 어디로?"
+      ],
+      "description": "하나의 발견에서 두 방향으로 갈 수 있어요.",
+      "skin": "nosy",
+      "explore": {
+        "href": "/ko/intentions/#editorial-content",
+        "label": "의도에 따라 달라지는 것 보기"
+      },
+      "scenarios": [
+        {
+          "id": "rabbit-hole",
+          "label": "🧭깊이 빠져들기",
+          "scope": "concept",
+          "map": 0,
+          "context": "오래된 지도를 찾아요.",
+          "identities": [
+            "rabbit-hole"
+          ],
+          "nodes": [
+            {
+              "id": "moment",
+              "kind": "topic",
+              "label": "오래된 지도",
+              "x": 24,
+              "y": 52,
+              "detail": "오래된 지도를 찾아요."
+            },
+            {
+              "id": "choice",
+              "kind": "persona",
+              "label": "내 반응",
+              "x": 64,
+              "y": 29,
+              "detail": "표시를 따라가기",
+              "href": "/ko/intentions/rabbit-hole/",
+              "identity": "rabbit-hole"
+            },
+            {
+              "id": "direction",
+              "kind": "possibility",
+              "label": "표시를 따라가기",
+              "x": 74,
+              "y": 74,
+              "detail": "단서 자체를 살펴봐요."
+            }
+          ],
+          "edges": [
+            {
+              "from": "moment",
+              "to": "choice",
+              "state": "possible"
+            },
+            {
+              "from": "choice",
+              "to": "direction",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "저 표시는 뭐지? 함께 알아봐요.",
+            "detail": "단서 자체를 살펴봐요.",
+            "href": "/ko/intentions/rabbit-hole/"
+          },
+          "source": {
+            "html": "/intentions/index.html [data-oz33-micro=\"intention\"]",
+            "option": "0",
+            "identity": "rabbit-hole",
+            "identityHref": "/intentions/rabbit-hole/"
+          }
+        },
+        {
+          "id": "ally-up",
+          "label": "🕯️한편이 되기",
+          "scope": "concept",
+          "map": 1,
+          "context": "오래된 지도를 찾아요.",
+          "identities": [
+            "ally-up"
+          ],
+          "nodes": [
+            {
+              "id": "moment",
+              "kind": "topic",
+              "label": "오래된 지도",
+              "x": 24,
+              "y": 52,
+              "detail": "오래된 지도를 찾아요."
+            },
+            {
+              "id": "choice",
+              "kind": "persona",
+              "label": "내 반응",
+              "x": 64,
+              "y": 29,
+              "detail": "함께할 사람 찾기",
+              "href": "/ko/intentions/ally-up/",
+              "identity": "ally-up"
+            },
+            {
+              "id": "direction",
+              "kind": "possibility",
+              "label": "함께할 사람 찾기",
+              "x": 74,
+              "y": 74,
+              "detail": "함께하는 탐색으로 바꿔요."
+            }
+          ],
+          "edges": [
+            {
+              "from": "moment",
+              "to": "choice",
+              "state": "possible"
+            },
+            {
+              "from": "choice",
+              "to": "direction",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "누가 나랑 함께 살펴볼래요?",
+            "detail": "함께하는 탐색으로 바꿔요.",
+            "href": "/ko/intentions/ally-up/"
+          },
+          "source": {
+            "html": "/intentions/index.html [data-oz33-micro=\"intention\"]",
+            "option": "1",
+            "identity": "ally-up",
+            "identityHref": "/intentions/ally-up/"
+          }
+        }
+      ]
+    },
+    {
+      "id": "choose-direction",
+      "label": "방향 고르기",
+      "headline": [
+        "공통 관심사.",
+        "내가 고르는 다음 행동."
+      ],
+      "description": "춤을 배우거나 누군가와 무언가를 만드는 등 원하는 방향을 찾아요.",
+      "skin": "networking",
+      "explore": {
+        "href": "/ko/intentions/#editorial-content",
+        "label": "준비된 모든 가능성 보기"
+      },
+      "scenarios": [
+        {
+          "id": "spark-1",
+          "label": "공동 창업자 찾기",
+          "scope": "concept",
+          "map": 0,
+          "context": "직접 만들고 싶어요",
+          "identities": [
+            "ally-up"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "나",
+              "x": 19,
+              "y": 32,
+              "detail": "직접 만들고 싶어요",
+              "identity": "ally-up"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "공동 창업자 찾기",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Afind-a-cofounder"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "공동 창업자가 될 수 있는 사람",
+              "x": 81,
+              "y": 32,
+              "detail": "스케치를 실제로 만드는 데 도움을 줄 수 있어요"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "내 엉뚱한 스케치와 상대의 공학적 사고. 이야기하다 어느새 밤이 깊어요.",
+            "href": "/app/?topic=oz%3Aactivity%3Afind-a-cofounder"
+          },
+          "source": {
+            "html": "/intentions/index.html#spark-1",
+            "topicId": "oz:activity:find-a-cofounder",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Afind-a-cofounder"
+          },
+          "topic": "oz:activity:find-a-cofounder"
+        },
+        {
+          "id": "spark-2",
+          "label": "OZ에서 ‘춤 배우기’ 열기",
+          "scope": "local",
+          "map": 1,
+          "context": "배우고 싶어요",
+          "identities": [
+            "dissect"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "나",
+              "x": 19,
+              "y": 32,
+              "detail": "배우고 싶어요",
+              "identity": "dissect"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "OZ에서 ‘춤 배우기’ 열기",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Alearn-a-dance"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "춤 선생님",
+              "x": 81,
+              "y": 32,
+              "detail": "첫 동작을 천천히 알려 줄 수 있어요"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "누군가에게 발로 새 언어를 배우듯 춤을 배워요.",
+            "href": "/app/?topic=oz%3Aactivity%3Alearn-a-dance"
+          },
+          "source": {
+            "html": "/intentions/index.html#spark-2",
+            "topicId": "oz:activity:learn-a-dance",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Alearn-a-dance"
+          },
+          "topic": "oz:activity:learn-a-dance"
+        },
+        {
+          "id": "spark-3",
+          "label": "내 허세를 간파해 줘",
+          "scope": "local",
+          "map": 2,
+          "context": "놀이로 만들어 보기",
+          "identities": [
+            "provoke"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "나",
+              "x": 19,
+              "y": 32,
+              "detail": "놀이로 만들어 보기",
+              "identity": "provoke"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "내 허세를 간파해 줘",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Acall-my-bluff"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "포커 상대",
+              "x": 81,
+              "y": 32,
+              "detail": "그럴듯한 허세를 즐겨요"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "탐색하다 보면 생각해 본 적 없는 활동으로 이어질 수 있어요",
+            "href": "/app/?topic=oz%3Aactivity%3Acall-my-bluff"
+          },
+          "source": {
+            "html": "/intentions/index.html#spark-3",
+            "topicId": "oz:activity:call-my-bluff",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Acall-my-bluff"
+          },
+          "topic": "oz:activity:call-my-bluff"
+        },
+        {
+          "id": "spark-4",
+          "label": "단편 영화 만들기",
+          "scope": "concept",
+          "map": 3,
+          "context": "실제로 이루고 싶어요",
+          "identities": [
+            "main-character"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "나",
+              "x": 19,
+              "y": 32,
+              "detail": "실제로 이루고 싶어요",
+              "identity": "main-character"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "단편 영화 만들기",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Amake-a-short-film"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "배우",
+              "x": 81,
+              "y": 32,
+              "detail": "아직 쓰이지 않은 역할을 해 보고 싶어 해요"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "내가 차마 쓰지 못했던 영화에 뛰어들 용기가 있는 배우.",
+            "href": "/app/?topic=oz%3Aactivity%3Amake-a-short-film"
+          },
+          "source": {
+            "html": "/intentions/index.html#spark-4",
+            "topicId": "oz:activity:make-a-short-film",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Amake-a-short-film"
+          },
+          "topic": "oz:activity:make-a-short-film"
+        }
+      ]
+    },
+    {
+      "id": "what-you-ask-for",
+      "label": "분명하게 말하기",
+      "headline": [
+        "무엇을 원하는지 말해요",
+        "이 순간에."
+      ],
+      "description": "내 방향을 보여 주면 상대도 어떻게 함께할지 정할 수 있어요.",
+      "skin": "exploring",
+      "explore": {
+        "href": "/ko/intentions/#editorial-content",
+        "label": "준비된 모든 가능성 보기"
+      },
+      "scenarios": [
+        {
+          "id": "spark-5",
+          "label": "OZ에서 ‘대화 통역하기’ 열기",
+          "scope": "concept",
+          "map": 0,
+          "context": "서로 이해하도록 도와요",
+          "identities": [
+            "guard-dog"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "나",
+              "x": 19,
+              "y": 32,
+              "detail": "서로 이해하도록 도와요",
+              "identity": "guard-dog"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "OZ에서 ‘대화 통역하기’ 열기",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Atranslate-a-conversation"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "대화하는 두 사람",
+              "x": 81,
+              "y": 32,
+              "detail": "통역해 줄 사람이 필요해요"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "두 사람이 마침내 서로를 이해하는 계기가 되어 줘요.",
+            "href": "/app/?topic=oz%3Aactivity%3Atranslate-a-conversation"
+          },
+          "source": {
+            "html": "/intentions/index.html#spark-5",
+            "topicId": "oz:activity:translate-a-conversation",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Atranslate-a-conversation"
+          },
+          "topic": "oz:activity:translate-a-conversation"
+        },
+        {
+          "id": "spark-6",
+          "label": "비밀 털어놓기",
+          "scope": "concept",
+          "map": 1,
+          "context": "말하고 싶어요",
+          "identities": [
+            "spill"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "나",
+              "x": 19,
+              "y": 32,
+              "detail": "말하고 싶어요",
+              "identity": "spill"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "비밀 털어놓기",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Ashare-a-secret"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "믿고 말할 수 있는 사람",
+              "x": 81,
+              "y": 32,
+              "detail": "이야기를 끝까지 들어 줄 수 있어요"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "이미 나를 아는 사람에게는 하기 어려웠을 대화.",
+            "href": "/app/?topic=oz%3Aactivity%3Ashare-a-secret"
+          },
+          "source": {
+            "html": "/intentions/index.html#spark-6",
+            "topicId": "oz:activity:share-a-secret",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Ashare-a-secret"
+          },
+          "topic": "oz:activity:share-a-secret"
+        },
+        {
+          "id": "spark-7",
+          "label": "공구 빌리기",
+          "scope": "local",
+          "map": 2,
+          "context": "어디에 알맞을지 살펴봐요",
+          "identities": [
+            "dissect"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "나",
+              "x": 19,
+              "y": 32,
+              "detail": "어디에 알맞을지 살펴봐요",
+              "identity": "dissect"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "공구 빌리기",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Aborrow-a-tool"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "도구를 가진 사람",
+              "x": 81,
+              "y": 32,
+              "detail": "도구와 쓰는 요령을 알아요"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "적절한 도구와 그 요령을 아는 사람.",
+            "href": "/app/?topic=oz%3Aactivity%3Aborrow-a-tool"
+          },
+          "source": {
+            "html": "/intentions/index.html#spark-7",
+            "topicId": "oz:activity:borrow-a-tool",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Aborrow-a-tool"
+          },
+          "topic": "oz:activity:borrow-a-tool"
+        },
+        {
+          "id": "spark-8",
+          "label": "답할 수 없는 질문 던지기",
+          "scope": "local",
+          "map": 3,
+          "context": "질문을 따라가기",
+          "identities": [
+            "rabbit-hole"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "나",
+              "x": 19,
+              "y": 32,
+              "detail": "질문을 따라가기",
+              "identity": "rabbit-hole"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "답할 수 없는 질문 던지기",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Aask-an-impossible-question"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "저녁 식사에 함께할 좋은 사람",
+              "x": 81,
+              "y": 32,
+              "detail": "답이 나지 않은 아이디어를 좋아해요"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "답 없는 질문 하나를 놓고 저녁 내내 함께 생각해 줄 사람.",
+            "href": "/app/?topic=oz%3Aactivity%3Aask-an-impossible-question"
+          },
+          "source": {
+            "html": "/intentions/index.html#spark-8",
+            "topicId": "oz:activity:ask-an-impossible-question",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Aask-an-impossible-question"
+          },
+          "topic": "oz:activity:ask-an-impossible-question"
+        }
+      ]
+    }
+  ],
+  "timing": {
+    "scenarioMs": 2000,
+    "propositionMs": 6000
+  }
+}

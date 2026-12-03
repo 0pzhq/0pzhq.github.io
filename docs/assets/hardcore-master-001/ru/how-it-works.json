@@ -1,0 +1,1188 @@
+{
+  "id": "how-it-works",
+  "route": "/ru/how-it-works/",
+  "label": "Как это работает",
+  "propositions": [
+    {
+      "id": "reason",
+      "label": "Найдите повод",
+      "headline": [
+        "Начните с того,",
+        "что хотите сделать."
+      ],
+      "description": "Тема — общая точка отсчёта. Выберите занятие, вопрос или что-то, что стоит предложить.",
+      "skin": "exploring",
+      "explore": {
+        "href": "/ru/how-it-works/choose-a-topic/",
+        "label": "Посмотреть, как выбрать тему"
+      },
+      "scenarios": [
+        {
+          "id": "reason-example",
+          "label": "Найдите повод встретиться.",
+          "scope": "concept",
+          "map": 0,
+          "context": "С чего начать?",
+          "identities": [
+            "exploring"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "Вы",
+              "x": 18,
+              "y": 29
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Шахматы",
+              "x": 51,
+              "y": 79,
+              "href": "/app/?topic=oz%3Aactivity%3Aplay-chess"
+            },
+            {
+              "id": "move",
+              "kind": "action",
+              "label": "Выберите тему",
+              "x": 50,
+              "y": 39,
+              "href": "/ru/how-it-works/choose-a-topic/"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "Другой шахматист",
+              "x": 81,
+              "y": 29
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "move",
+              "state": "possible"
+            },
+            {
+              "from": "move",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Первая партия с человеком, который захочет вторую.",
+            "detail": "Выберите то, что вам нравится, нужно, что вы хотите предложить или сделать.",
+            "href": "/ru/world-of-possibilities/games-hobbies/#scene-8933bccc2ac739d1"
+          },
+          "source": {
+            "html": "/how-it-works/index.html #home-hardcore",
+            "point": "0",
+            "question": "Where do you start?",
+            "heading": "Find a reason to meet.",
+            "subtitle": "A new possibility.",
+            "panelText": "Choose something you like, need, want to offer or want to do.",
+            "explore": "/how-it-works/choose-a-topic/",
+            "originalTopicId": "oz:activity:play-chess",
+            "originalPossibility": "A first game with someone who wants a second.",
+            "originalPossibilityHref": "/world-of-possibilities/games-hobbies/#scene-8933bccc2ac739d1"
+          },
+          "topic": "oz:activity:play-chess",
+          "stages": [
+            {
+              "id": "name-a-reason",
+              "label": "Выберите то, что вам по душе",
+              "nodes": [
+                {
+                  "id": "you",
+                  "kind": "participant",
+                  "label": "Вы",
+                  "x": 18,
+                  "y": 29
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Шахматы",
+                  "x": 51,
+                  "y": 79,
+                  "href": "/app/?topic=oz%3Aactivity%3Aplay-chess"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "you",
+                  "to": "topic",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Тема даёт идее имя.",
+                "href": "/app/?topic=oz%3Aactivity%3Aplay-chess"
+              },
+              "durationMs": 2200
+            },
+            {
+              "id": "find-the-topic",
+              "label": "Найдите подходящую тему",
+              "nodes": [
+                {
+                  "id": "you",
+                  "kind": "participant",
+                  "label": "Вы",
+                  "x": 18,
+                  "y": 29
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Шахматы",
+                  "x": 51,
+                  "y": 79,
+                  "href": "/app/?topic=oz%3Aactivity%3Aplay-chess"
+                },
+                {
+                  "id": "move",
+                  "kind": "action",
+                  "label": "Выберите тему",
+                  "x": 50,
+                  "y": 39,
+                  "href": "/ru/how-it-works/choose-a-topic/"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "you",
+                  "to": "move",
+                  "state": "possible"
+                },
+                {
+                  "from": "move",
+                  "to": "topic",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Откройте «Шахматы», если хотите сыграть.",
+                "href": "/app/?topic=oz%3Aactivity%3Aplay-chess"
+              },
+              "durationMs": 2200
+            },
+            {
+              "id": "someone-wants-a-game",
+              "label": "Возможная встреча",
+              "nodes": [
+                {
+                  "id": "you",
+                  "kind": "participant",
+                  "label": "Вы",
+                  "x": 18,
+                  "y": 29
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Шахматы",
+                  "x": 51,
+                  "y": 79,
+                  "href": "/app/?topic=oz%3Aactivity%3Aplay-chess"
+                },
+                {
+                  "id": "move",
+                  "kind": "action",
+                  "label": "Выберите тему",
+                  "x": 50,
+                  "y": 39,
+                  "href": "/ru/how-it-works/choose-a-topic/"
+                },
+                {
+                  "id": "other",
+                  "kind": "participant",
+                  "label": "Другой шахматист",
+                  "x": 81,
+                  "y": 29
+                }
+              ],
+              "edges": [
+                {
+                  "from": "you",
+                  "to": "move",
+                  "state": "possible"
+                },
+                {
+                  "from": "move",
+                  "to": "topic",
+                  "state": "possible"
+                },
+                {
+                  "from": "other",
+                  "to": "topic",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Первая партия с человеком, который захочет вторую.",
+                "detail": "Выберите то, что вам нравится, нужно, что вы хотите предложить или сделать.",
+                "href": "/ru/world-of-possibilities/games-hobbies/#scene-8933bccc2ac739d1"
+              },
+              "durationMs": 2200
+            }
+          ]
+        },
+        {
+          "id": "spark-5",
+          "label": "Найти партнёра по теннису",
+          "scope": "concept",
+          "map": 1,
+          "context": "Ещё один повод встретиться",
+          "identities": [
+            "exploring"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "Вы",
+              "x": 19,
+              "y": 32,
+              "detail": "Ещё один повод встретиться",
+              "identity": "exploring"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Найти партнёра по теннису",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Afind-a-tennis-partner"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "Возможный партнёр",
+              "x": 81,
+              "y": 32,
+              "detail": "Этот человек ищет то же занятие."
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Запасная ракетка становится регулярным воскресеньем.",
+            "href": "/app/?topic=oz%3Aactivity%3Afind-a-tennis-partner"
+          },
+          "source": {
+            "html": "/how-it-works/index.html#spark-5",
+            "topicId": "oz:activity:find-a-tennis-partner",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Afind-a-tennis-partner"
+          },
+          "topic": "oz:activity:find-a-tennis-partner"
+        }
+      ]
+    },
+    {
+      "id": "share",
+      "label": "Покажите то, что подходит",
+      "headline": [
+        "Дайте другому увидеть,",
+        "зачем вы здесь."
+      ],
+      "description": "Выберите персону и те интересы, настроение или намерение, которые подходят этой теме.",
+      "skin": "connecting",
+      "explore": {
+        "href": "/ru/how-it-works/express-your-intention/",
+        "label": "Посмотреть, как выразить намерение"
+      },
+      "scenarios": [
+        {
+          "id": "share-example",
+          "label": "Покажите другим, зачем вы здесь.",
+          "scope": "concept",
+          "map": 1,
+          "context": "Чем можно поделиться?",
+          "identities": [
+            "connecting"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "Вы",
+              "x": 18,
+              "y": 29
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Найти сооснователя",
+              "x": 51,
+              "y": 79,
+              "href": "/app/?topic=oz%3Aactivity%3Afind-a-cofounder"
+            },
+            {
+              "id": "move",
+              "kind": "action",
+              "label": "Выберите, что выразить",
+              "x": 50,
+              "y": 39,
+              "href": "/ru/how-it-works/express-your-intention/"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "Возможный партнёр по делу",
+              "x": 81,
+              "y": 29
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "move",
+              "state": "possible"
+            },
+            {
+              "from": "move",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Человек просит показать ваш прототип.",
+            "detail": "Покажите выбранные вами уместные интересы, настроение или намерения.",
+            "href": "/ru/opportunities/find-a-cofounder/#scene-048e27764636f34e"
+          },
+          "source": {
+            "html": "/how-it-works/index.html #home-hardcore",
+            "point": "1",
+            "question": "What can you share?",
+            "heading": "Let others know what you are there for.",
+            "subtitle": "A reason to meet.",
+            "panelText": "Show the relevant interests, mood or intentions you choose to share.",
+            "explore": "/how-it-works/express-your-intention/",
+            "originalTopicId": "oz:activity:find-a-cofounder",
+            "originalPossibility": "The person who asks to see your prototype.",
+            "originalPossibilityHref": "/opportunities/find-a-cofounder/#scene-048e27764636f34e",
+            "demo": "enrol",
+            "options": [
+              "OFF",
+              "ENROLLED"
+            ]
+          },
+          "topic": "oz:activity:find-a-cofounder",
+          "stages": [
+            {
+              "id": "participation-0",
+              "label": "ВЫКЛ.",
+              "nodes": [
+                {
+                  "id": "you",
+                  "kind": "participant",
+                  "label": "Вы",
+                  "x": 18,
+                  "y": 29
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Найти сооснователя",
+                  "x": 51,
+                  "y": 79,
+                  "href": "/app/?topic=oz%3Aactivity%3Afind-a-cofounder"
+                },
+                {
+                  "id": "move",
+                  "kind": "action",
+                  "label": "Выберите, что выразить",
+                  "x": 50,
+                  "y": 39,
+                  "href": "/ru/how-it-works/express-your-intention/"
+                },
+                {
+                  "id": "other",
+                  "kind": "participant",
+                  "label": "Возможный партнёр по делу",
+                  "x": 81,
+                  "y": 29
+                }
+              ],
+              "edges": [
+                {
+                  "from": "you",
+                  "to": "move",
+                  "state": "possible"
+                },
+                {
+                  "from": "move",
+                  "to": "topic",
+                  "state": "possible"
+                },
+                {
+                  "from": "other",
+                  "to": "topic",
+                  "state": "blocked"
+                }
+              ],
+              "outcome": {
+                "title": "Участие остаётся выключенным.",
+                "detail": "Пример: при выключенном участии другие не смогут обнаружить ваше выражение через эту тему.",
+                "href": "/app/?topic=oz%3Aactivity%3Afind-a-cofounder"
+              },
+              "durationMs": 2200
+            },
+            {
+              "id": "participation-1",
+              "label": "ВЫ УЧАСТВУЕТЕ",
+              "nodes": [
+                {
+                  "id": "you",
+                  "kind": "participant",
+                  "label": "Вы",
+                  "x": 18,
+                  "y": 29
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Найти сооснователя",
+                  "x": 51,
+                  "y": 79,
+                  "href": "/app/?topic=oz%3Aactivity%3Afind-a-cofounder"
+                },
+                {
+                  "id": "move",
+                  "kind": "action",
+                  "label": "Выберите, что выразить",
+                  "x": 50,
+                  "y": 39,
+                  "href": "/ru/how-it-works/express-your-intention/"
+                },
+                {
+                  "id": "other",
+                  "kind": "participant",
+                  "label": "Возможный партнёр по делу",
+                  "x": 81,
+                  "y": 29
+                }
+              ],
+              "edges": [
+                {
+                  "from": "you",
+                  "to": "move",
+                  "state": "possible"
+                },
+                {
+                  "from": "move",
+                  "to": "topic",
+                  "state": "possible"
+                },
+                {
+                  "from": "other",
+                  "to": "topic",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Другие могут обнаружить это выражение.",
+                "detail": "Пример: участие может сделать выбранное выражение видимым в этой теме.",
+                "href": "/app/?topic=oz%3Aactivity%3Afind-a-cofounder"
+              },
+              "durationMs": 2200
+            }
+          ]
+        },
+        {
+          "id": "spark-6",
+          "label": "Вместе записать трек",
+          "scope": "concept",
+          "map": 2,
+          "context": "Ещё один повод встретиться",
+          "identities": [
+            "connecting"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "Вы",
+              "x": 19,
+              "y": 32,
+              "detail": "Ещё один повод встретиться",
+              "identity": "connecting"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Вместе записать трек",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Amake-a-track-together"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "Возможный партнёр",
+              "x": 81,
+              "y": 32,
+              "detail": "Этот человек ищет то же занятие."
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Отправьте незаконченный припев тому, кто слышит в нём басовую линию.",
+            "href": "/app/?topic=oz%3Aactivity%3Amake-a-track-together"
+          },
+          "source": {
+            "html": "/how-it-works/index.html#spark-6",
+            "topicId": "oz:activity:make-a-track-together",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Amake-a-track-together"
+          },
+          "topic": "oz:activity:make-a-track-together"
+        }
+      ]
+    },
+    {
+      "id": "spot",
+      "label": "Создайте спот",
+      "headline": [
+        "Дайте людям место,",
+        "где они найдут идею."
+      ],
+      "description": "Спот — это приглашение, которое можно найти. Расскажите, чем хотите заняться, и дайте другим решить, интересно ли им.",
+      "skin": "offering",
+      "explore": {
+        "href": "/ru/how-it-works/create-a-spot/",
+        "label": "Посмотреть, как создать спот"
+      },
+      "scenarios": [
+        {
+          "id": "spot-example",
+          "label": "Создайте повод для того, чтобы вас нашли.",
+          "scope": "concept",
+          "map": 2,
+          "context": "Как происходит встреча?",
+          "identities": [
+            "organizing"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "Вы",
+              "x": 18,
+              "y": 29
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Научиться фокусу",
+              "x": 51,
+              "y": 79,
+              "href": "/app/?topic=oz%3Aactivity%3Alearn-a-magic-trick"
+            },
+            {
+              "id": "move",
+              "kind": "action",
+              "label": "Создайте спот",
+              "x": 50,
+              "y": 39,
+              "href": "/ru/how-it-works/create-a-spot/"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "Терпеливый преподаватель",
+              "x": 81,
+              "y": 29
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "move",
+              "state": "possible"
+            },
+            {
+              "from": "move",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Один фокус, один терпеливый учитель и один изумлённый друг потом.",
+            "detail": "Подарите миру идею или занятие в виде спота.",
+            "href": "/ru/world-of-possibilities/a-world-of-play/#scene-d396acf614854a94"
+          },
+          "source": {
+            "html": "/how-it-works/index.html #home-hardcore",
+            "point": "2",
+            "question": "How do you meet?",
+            "heading": "Create a reason for someone to find you.",
+            "subtitle": "A different perspective.",
+            "panelText": "Put an idea or activity into the world as a Spot.",
+            "explore": "/how-it-works/create-a-spot/",
+            "originalTopicId": "oz:activity:learn-a-magic-trick",
+            "originalPossibility": "One trick, one patient teacher, one astonished friend later.",
+            "originalPossibilityHref": "/world-of-possibilities/a-world-of-play/#scene-d396acf614854a94"
+          },
+          "topic": "oz:activity:learn-a-magic-trick",
+          "stages": [
+            {
+              "id": "think-of-a-spot",
+              "label": "Выберите занятие",
+              "nodes": [
+                {
+                  "id": "you",
+                  "kind": "participant",
+                  "label": "Вы",
+                  "x": 18,
+                  "y": 29
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Научиться фокусу",
+                  "x": 51,
+                  "y": 79,
+                  "href": "/app/?topic=oz%3Aactivity%3Alearn-a-magic-trick"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "you",
+                  "to": "topic",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Начните с одного трюка, который хотите выучить.",
+                "href": "/app/?topic=oz%3Aactivity%3Alearn-a-magic-trick"
+              },
+              "durationMs": 2200
+            },
+            {
+              "id": "place-the-invitation",
+              "label": "Сделайте спот доступным для поиска",
+              "nodes": [
+                {
+                  "id": "you",
+                  "kind": "participant",
+                  "label": "Вы",
+                  "x": 18,
+                  "y": 29
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Научиться фокусу",
+                  "x": 51,
+                  "y": 79,
+                  "href": "/app/?topic=oz%3Aactivity%3Alearn-a-magic-trick"
+                },
+                {
+                  "id": "move",
+                  "kind": "action",
+                  "label": "Создайте спот",
+                  "x": 50,
+                  "y": 39,
+                  "href": "/ru/how-it-works/create-a-spot/"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "you",
+                  "to": "move",
+                  "state": "possible"
+                },
+                {
+                  "from": "move",
+                  "to": "topic",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Создайте приглашение для этого занятия.",
+                "href": "/ru/how-it-works/create-a-spot/"
+              },
+              "durationMs": 2200
+            },
+            {
+              "id": "spot-discovered",
+              "label": "Кто-то находит приглашение",
+              "nodes": [
+                {
+                  "id": "you",
+                  "kind": "participant",
+                  "label": "Вы",
+                  "x": 18,
+                  "y": 29
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Научиться фокусу",
+                  "x": 51,
+                  "y": 79,
+                  "href": "/app/?topic=oz%3Aactivity%3Alearn-a-magic-trick"
+                },
+                {
+                  "id": "move",
+                  "kind": "action",
+                  "label": "Создайте спот",
+                  "x": 50,
+                  "y": 39,
+                  "href": "/ru/how-it-works/create-a-spot/"
+                },
+                {
+                  "id": "other",
+                  "kind": "participant",
+                  "label": "Терпеливый преподаватель",
+                  "x": 81,
+                  "y": 29
+                }
+              ],
+              "edges": [
+                {
+                  "from": "you",
+                  "to": "move",
+                  "state": "possible"
+                },
+                {
+                  "from": "move",
+                  "to": "topic",
+                  "state": "possible"
+                },
+                {
+                  "from": "other",
+                  "to": "topic",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Один фокус, один терпеливый учитель и один изумлённый друг потом.",
+                "detail": "Подарите миру идею или занятие в виде спота.",
+                "href": "/ru/world-of-possibilities/a-world-of-play/#scene-d396acf614854a94"
+              },
+              "durationMs": 2200
+            }
+          ]
+        },
+        {
+          "id": "spark-7",
+          "label": "Встретиться за чашкой кофе",
+          "scope": "concept",
+          "map": 3,
+          "context": "Ещё один повод встретиться",
+          "identities": [
+            "organizing"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "Вы",
+              "x": 19,
+              "y": 32,
+              "detail": "Ещё один повод встретиться",
+              "identity": "organizing"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Встретиться за чашкой кофе",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Ameet-for-coffee"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "Возможный партнёр",
+              "x": 81,
+              "y": 32,
+              "detail": "Этот человек ищет то же занятие."
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Разговор требует второй чашки.",
+            "href": "/app/?topic=oz%3Aactivity%3Ameet-for-coffee"
+          },
+          "source": {
+            "html": "/how-it-works/index.html#spark-7",
+            "topicId": "oz:activity:meet-for-coffee",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Ameet-for-coffee"
+          },
+          "topic": "oz:activity:meet-for-coffee"
+        }
+      ]
+    },
+    {
+      "id": "connection",
+      "label": "Продолжите разговор",
+      "headline": [
+        "У удачной встречи",
+        "может быть продолжение."
+      ],
+      "description": "Если нашли человека, с которым хотите встретиться, начните со знакомства. Продолжите разговор, когда оба будете готовы.",
+      "skin": "soft",
+      "explore": {
+        "href": "/ru/how-it-works/meet-and-continue/",
+        "label": "Посмотреть, как встретиться и продолжить общение"
+      },
+      "scenarios": [
+        {
+          "id": "connection-example",
+          "label": "Дайте хорошей встрече продолжение.",
+          "scope": "concept",
+          "map": 3,
+          "context": "Что будет дальше?",
+          "identities": [
+            "get-close"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "Вы",
+              "x": 18,
+              "y": 29
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Создать зин",
+              "x": 51,
+              "y": 79,
+              "href": "/app/?topic=oz%3Aactivity%3Amake-a-zine"
+            },
+            {
+              "id": "move",
+              "kind": "action",
+              "label": "Познакомьтесь",
+              "x": 50,
+              "y": 39,
+              "href": "/ru/how-it-works/meet-and-continue/"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "Кто-то с таким же увлечением",
+              "x": 81,
+              "y": 29
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "move",
+              "state": "possible"
+            },
+            {
+              "from": "move",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Кто-то говорит: ваше странное увлечение заслуживает первого выпуска журнала.",
+            "detail": "Нашли интересного человека — представьтесь. Сохраните связь и продолжите разговор, когда оба будете готовы.",
+            "href": "/ru/world-of-possibilities/a-world-of-creation/#scene-391ba9125b7ada5c"
+          },
+          "source": {
+            "html": "/how-it-works/index.html #home-hardcore",
+            "point": "3",
+            "question": "What happens next?",
+            "heading": "Give a good encounter a future.",
+            "subtitle": "A place to begin.",
+            "panelText": "When you meet somebody interesting, make an introduction. Keep the connection and continue the conversation when both of you are ready.",
+            "explore": "/how-it-works/meet-and-continue/",
+            "originalTopicId": "oz:activity:make-a-zine",
+            "originalPossibility": "Someone who says your strange obsession deserves a first issue.",
+            "originalPossibilityHref": "/world-of-possibilities/a-world-of-creation/#scene-391ba9125b7ada5c"
+          },
+          "topic": "oz:activity:make-a-zine",
+          "stages": [
+            {
+              "id": "see-the-possibility",
+              "label": "Найдите человека",
+              "nodes": [
+                {
+                  "id": "you",
+                  "kind": "participant",
+                  "label": "Вы",
+                  "x": 18,
+                  "y": 29
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Создать зин",
+                  "x": 51,
+                  "y": 79,
+                  "href": "/app/?topic=oz%3Aactivity%3Amake-a-zine"
+                },
+                {
+                  "id": "other",
+                  "kind": "participant",
+                  "label": "Кто-то с таким же увлечением",
+                  "x": 81,
+                  "y": 29
+                }
+              ],
+              "edges": [
+                {
+                  "from": "you",
+                  "to": "topic",
+                  "state": "possible"
+                },
+                {
+                  "from": "other",
+                  "to": "topic",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "У вас обоих есть повод поговорить.",
+                "href": "/app/?topic=oz%3Aactivity%3Amake-a-zine"
+              },
+              "durationMs": 2200
+            },
+            {
+              "id": "approach",
+              "label": "Познакомьтесь",
+              "nodes": [
+                {
+                  "id": "you",
+                  "kind": "participant",
+                  "label": "Вы",
+                  "x": 18,
+                  "y": 29
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Создать зин",
+                  "x": 51,
+                  "y": 79,
+                  "href": "/app/?topic=oz%3Aactivity%3Amake-a-zine"
+                },
+                {
+                  "id": "move",
+                  "kind": "action",
+                  "label": "Познакомьтесь",
+                  "x": 50,
+                  "y": 39,
+                  "href": "/ru/how-it-works/meet-and-continue/"
+                },
+                {
+                  "id": "other",
+                  "kind": "participant",
+                  "label": "Кто-то с таким же увлечением",
+                  "x": 81,
+                  "y": 29
+                }
+              ],
+              "edges": [
+                {
+                  "from": "you",
+                  "to": "move",
+                  "state": "possible"
+                },
+                {
+                  "from": "move",
+                  "to": "other",
+                  "state": "possible"
+                },
+                {
+                  "from": "other",
+                  "to": "topic",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Обратитесь к тому, кто вас заинтересовал.",
+                "href": "/ru/how-it-works/meet-and-continue/"
+              },
+              "durationMs": 2200
+            },
+            {
+              "id": "continue",
+              "label": "Оба решают продолжить",
+              "nodes": [
+                {
+                  "id": "you",
+                  "kind": "participant",
+                  "label": "Вы",
+                  "x": 18,
+                  "y": 29
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Создать зин",
+                  "x": 51,
+                  "y": 79,
+                  "href": "/app/?topic=oz%3Aactivity%3Amake-a-zine"
+                },
+                {
+                  "id": "move",
+                  "kind": "action",
+                  "label": "Познакомьтесь",
+                  "x": 50,
+                  "y": 39,
+                  "href": "/ru/how-it-works/meet-and-continue/"
+                },
+                {
+                  "id": "other",
+                  "kind": "participant",
+                  "label": "Кто-то с таким же увлечением",
+                  "x": 81,
+                  "y": 29
+                }
+              ],
+              "edges": [
+                {
+                  "from": "you",
+                  "to": "move",
+                  "state": "match"
+                },
+                {
+                  "from": "move",
+                  "to": "other",
+                  "state": "match"
+                },
+                {
+                  "from": "other",
+                  "to": "topic",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Кто-то говорит: ваше странное увлечение заслуживает первого выпуска журнала.",
+                "detail": "Нашли интересного человека — представьтесь. Сохраните связь и продолжите разговор, когда оба будете готовы.",
+                "href": "/ru/world-of-possibilities/a-world-of-creation/#scene-391ba9125b7ada5c"
+              },
+              "durationMs": 2200
+            }
+          ]
+        },
+        {
+          "id": "spark-8",
+          "label": "Создать совместный сад",
+          "scope": "concept",
+          "map": 0,
+          "context": "Ещё один повод встретиться",
+          "identities": [
+            "get-close"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "Вы",
+              "x": 19,
+              "y": 32,
+              "detail": "Ещё один повод встретиться",
+              "identity": "get-close"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Создать совместный сад",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Aplant-a-community-garden"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "Возможный партнёр",
+              "x": 81,
+              "y": 32,
+              "detail": "Этот человек ищет то же занятие."
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Один общий клочок земли и целое лето, чтобы узнать, что получится.",
+            "href": "/app/?topic=oz%3Aactivity%3Aplant-a-community-garden"
+          },
+          "source": {
+            "html": "/how-it-works/index.html#spark-8",
+            "topicId": "oz:activity:plant-a-community-garden",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Aplant-a-community-garden"
+          },
+          "topic": "oz:activity:plant-a-community-garden"
+        }
+      ]
+    }
+  ],
+  "timing": {
+    "scenarioMs": 2000,
+    "propositionMs": 6000
+  }
+}

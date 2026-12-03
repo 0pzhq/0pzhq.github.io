@@ -1,0 +1,1161 @@
+{
+  "id": "taxonomy",
+  "route": "/nl/taxonomy/",
+  "label": "Wereld van mogelijkheden",
+  "propositions": [
+    {
+      "id": "follow-the-branch",
+      "label": "Verdiep je in een onderwerp",
+      "headline": [
+        "Begin met een onderwerp.",
+        "Eindig met iets om te doen."
+      ],
+      "skin": "exploring",
+      "description": "Ga van een brede categorie naar iets wat je een echte reden geeft om elkaar te ontmoeten.",
+      "explore": {
+        "href": "/nl/opportunities/build-something-together/",
+        "label": "Verken wat je zou kunnen bouwen"
+      },
+      "scenarios": [
+        {
+          "id": "follow-the-branch-illustration",
+          "label": "Verdiep je verder in het onderwerp.",
+          "scope": "concept",
+          "map": 1,
+          "context": "Van een categorie naar een concrete reden om af te spreken",
+          "topic": {
+            "id": "oz:activity:sail-somewhere",
+            "label": "Ergens naartoe zeilen",
+            "href": "/nl/world-of-possibilities/travel-places/#scene-b3f0a07307a834db"
+          },
+          "identities": [
+            "exploring"
+          ],
+          "nodes": [
+            {
+              "id": "area",
+              "kind": "step",
+              "label": "Wereld van mogelijkheden",
+              "x": 50,
+              "y": 12
+            },
+            {
+              "id": "tech",
+              "kind": "topic",
+              "label": "Technologie",
+              "x": 20,
+              "y": 47,
+              "href": "/nl/world-of-possibilities/technology/"
+            },
+            {
+              "id": "travel",
+              "kind": "topic",
+              "label": "Reizen en plekken",
+              "x": 80,
+              "y": 46
+            },
+            {
+              "id": "make",
+              "kind": "opportunity",
+              "label": "Samen bouwen",
+              "x": 21,
+              "y": 80,
+              "href": "/nl/opportunities/build-something-together/"
+            },
+            {
+              "id": "sail",
+              "kind": "opportunity",
+              "label": "Gezelschap om te zeilen",
+              "x": 78,
+              "y": 79,
+              "href": "/nl/world-of-possibilities/travel-places/#scene-b3f0a07307a834db"
+            }
+          ],
+          "edges": [
+            {
+              "from": "area",
+              "to": "tech",
+              "label": "Volgen",
+              "state": "possible"
+            },
+            {
+              "from": "area",
+              "to": "travel",
+              "label": "Nog een ingang",
+              "state": "possible"
+            },
+            {
+              "from": "tech",
+              "to": "make",
+              "label": "Maak het concreet",
+              "state": "match"
+            },
+            {
+              "from": "travel",
+              "to": "sail",
+              "label": "Maak het concreet",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "Eén zeiler. Nog een eiland.",
+            "detail": "Een andere tak kan een precieze reden opleveren om iemand te ontmoeten, zoals een zeiler die gezelschap zoekt.",
+            "href": "/nl/world-of-possibilities/travel-places/#scene-b3f0a07307a834db"
+          },
+          "notes": [
+            "Een zeiler die gezelschap zoekt voor het volgende eiland."
+          ],
+          "stages": [
+            {
+              "id": "category",
+              "label": "Open een hoofdcategorie",
+              "nodes": [
+                {
+                  "id": "area",
+                  "kind": "step",
+                  "label": "Wereld van mogelijkheden",
+                  "x": 50,
+                  "y": 12
+                },
+                {
+                  "id": "tech",
+                  "kind": "topic",
+                  "label": "Technologie",
+                  "x": 20,
+                  "y": 47,
+                  "href": "/nl/world-of-possibilities/technology/"
+                },
+                {
+                  "id": "travel",
+                  "kind": "topic",
+                  "label": "Reizen en plekken",
+                  "x": 80,
+                  "y": 46
+                }
+              ],
+              "edges": [
+                {
+                  "from": "area",
+                  "to": "tech",
+                  "label": "Volgen",
+                  "state": "possible"
+                },
+                {
+                  "from": "area",
+                  "to": "travel",
+                  "label": "Nog een ingang",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Kies een breed onderwerp.",
+                "detail": "Technologie of Reizen en plekken openen verschillende takken."
+              }
+            },
+            {
+              "id": "branch",
+              "label": "Ga verder op ontdekking",
+              "nodes": [
+                {
+                  "id": "area",
+                  "kind": "step",
+                  "label": "Wereld van mogelijkheden",
+                  "x": 50,
+                  "y": 12
+                },
+                {
+                  "id": "tech",
+                  "kind": "topic",
+                  "label": "Technologie",
+                  "x": 20,
+                  "y": 47,
+                  "href": "/nl/world-of-possibilities/technology/"
+                },
+                {
+                  "id": "travel",
+                  "kind": "topic",
+                  "label": "Reizen en plekken",
+                  "x": 80,
+                  "y": 46
+                },
+                {
+                  "id": "make",
+                  "kind": "opportunity",
+                  "label": "Samen bouwen",
+                  "x": 21,
+                  "y": 80,
+                  "href": "/nl/opportunities/build-something-together/"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "area",
+                  "to": "tech",
+                  "label": "Volgen",
+                  "state": "possible"
+                },
+                {
+                  "from": "area",
+                  "to": "travel",
+                  "label": "Nog een ingang",
+                  "state": "possible"
+                },
+                {
+                  "from": "tech",
+                  "to": "make",
+                  "label": "Maak het concreet",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "Maak het onderwerp concreet.",
+                "detail": "Technologie kan leiden tot iets wat iemand samen met jou wil doen."
+              }
+            },
+            {
+              "id": "specific",
+              "label": "Vind een reden om af te spreken",
+              "nodes": [
+                {
+                  "id": "area",
+                  "kind": "step",
+                  "label": "Wereld van mogelijkheden",
+                  "x": 50,
+                  "y": 12
+                },
+                {
+                  "id": "tech",
+                  "kind": "topic",
+                  "label": "Technologie",
+                  "x": 20,
+                  "y": 47,
+                  "href": "/nl/world-of-possibilities/technology/"
+                },
+                {
+                  "id": "travel",
+                  "kind": "topic",
+                  "label": "Reizen en plekken",
+                  "x": 80,
+                  "y": 46
+                },
+                {
+                  "id": "make",
+                  "kind": "opportunity",
+                  "label": "Samen bouwen",
+                  "x": 21,
+                  "y": 80,
+                  "href": "/nl/opportunities/build-something-together/"
+                },
+                {
+                  "id": "sail",
+                  "kind": "opportunity",
+                  "label": "Gezelschap om te zeilen",
+                  "x": 78,
+                  "y": 79,
+                  "href": "/nl/world-of-possibilities/travel-places/#scene-b3f0a07307a834db"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "area",
+                  "to": "tech",
+                  "label": "Volgen",
+                  "state": "possible"
+                },
+                {
+                  "from": "area",
+                  "to": "travel",
+                  "label": "Nog een ingang",
+                  "state": "possible"
+                },
+                {
+                  "from": "tech",
+                  "to": "make",
+                  "label": "Maak het concreet",
+                  "state": "match"
+                },
+                {
+                  "from": "travel",
+                  "to": "sail",
+                  "label": "Maak het concreet",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "Eén zeiler. Nog een eiland.",
+                "detail": "Een andere tak kan een precieze reden opleveren om iemand te ontmoeten, zoals een zeiler die gezelschap zoekt.",
+                "href": "/nl/world-of-possibilities/travel-places/#scene-b3f0a07307a834db"
+              }
+            }
+          ],
+          "source": {
+            "route": "/taxonomy/",
+            "dom": "template[data-fold-template='0']",
+            "legacyQuestion": "What is hiding inside technology?",
+            "legacyTitle": "Follow the subject deeper.",
+            "legacyExplanation": "Go from a broad category to something that gives you a real reason to meet.",
+            "legacyExplore": "/opportunities/build-something-together/",
+            "legacyScenario": {
+              "id": "oz:activity:sail-somewhere",
+              "href": "/world-of-possibilities/travel-places/#scene-b3f0a07307a834db",
+              "label": "A sailor who needs company for the next island.",
+              "anchor": "scene-b3f0a07307a834db"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "make-something",
+      "label": "Maak iets",
+      "headline": [
+        "Een idee kan jou vinden",
+        "terwijl je rondkijkt."
+      ],
+      "skin": "yolo",
+      "description": "Je hoeft het idee nog niet te hebben voordat je OZ binnenkomt.",
+      "explore": {
+        "href": "/nl/opportunities/play-games-together/",
+        "label": "Verken samen spelletjes"
+      },
+      "scenarios": [
+        {
+          "id": "make-something-illustration",
+          "label": "Ga zelf iets maken, in plaats van alleen te consumeren.",
+          "scope": "concept",
+          "map": 3,
+          "context": "Bij het verkennen kan er een activiteit opduiken waar je nooit aan had gedacht",
+          "topic": {
+            "id": "oz:activity:learn-a-dance",
+            "label": "Een dans leren",
+            "href": "/nl/opportunities/share-your-curiosity/try-it-together/#scene-77eeefb7e896df67"
+          },
+          "identities": [],
+          "nodes": [
+            {
+              "id": "source",
+              "kind": "step",
+              "label": "Verken een tak",
+              "x": 50,
+              "y": 14
+            },
+            {
+              "id": "play",
+              "kind": "topic",
+              "label": "Speel samen spelletjes",
+              "x": 21,
+              "y": 47,
+              "href": "/nl/opportunities/play-games-together/"
+            },
+            {
+              "id": "dance",
+              "kind": "topic",
+              "label": "Een dans leren",
+              "x": 79,
+              "y": 48,
+              "href": "/nl/opportunities/share-your-curiosity/try-it-together/#scene-77eeefb7e896df67"
+            },
+            {
+              "id": "partner",
+              "kind": "opportunity",
+              "label": "Vind een tangopartner",
+              "x": 75,
+              "y": 79
+            }
+          ],
+          "edges": [
+            {
+              "from": "source",
+              "to": "play",
+              "label": "Probeer een tak",
+              "state": "possible"
+            },
+            {
+              "from": "source",
+              "to": "dance",
+              "label": "Vind een andere activiteit",
+              "state": "possible"
+            },
+            {
+              "from": "dance",
+              "to": "partner",
+              "label": "Deel de activiteit",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "Vind iemand die het met je wil proberen.",
+            "detail": "De activiteit kan een dans leren zijn met iemand die het ook wil proberen.",
+            "href": "/nl/opportunities/share-your-curiosity/try-it-together/#scene-77eeefb7e896df67"
+          },
+          "notes": [
+            "Een tangopartner die wandelen gevaarlijk kan laten voelen."
+          ],
+          "stages": [
+            {
+              "id": "explore",
+              "label": "Kies een tak",
+              "nodes": [
+                {
+                  "id": "source",
+                  "kind": "step",
+                  "label": "Verken een tak",
+                  "x": 50,
+                  "y": 14
+                },
+                {
+                  "id": "play",
+                  "kind": "topic",
+                  "label": "Speel samen spelletjes",
+                  "x": 21,
+                  "y": 47,
+                  "href": "/nl/opportunities/play-games-together/"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "source",
+                  "to": "play",
+                  "label": "Probeer een tak",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Begin bij wat je aandacht trekt.",
+                "detail": "Je kunt het spelen verkennen voordat je zelf een spelidee hebt."
+              }
+            },
+            {
+              "id": "notice",
+              "label": "Er duikt een activiteit op",
+              "nodes": [
+                {
+                  "id": "source",
+                  "kind": "step",
+                  "label": "Verken een tak",
+                  "x": 50,
+                  "y": 14
+                },
+                {
+                  "id": "play",
+                  "kind": "topic",
+                  "label": "Speel samen spelletjes",
+                  "x": 21,
+                  "y": 47,
+                  "href": "/nl/opportunities/play-games-together/"
+                },
+                {
+                  "id": "dance",
+                  "kind": "topic",
+                  "label": "Een dans leren",
+                  "x": 79,
+                  "y": 48,
+                  "href": "/nl/opportunities/share-your-curiosity/try-it-together/#scene-77eeefb7e896df67"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "source",
+                  "to": "play",
+                  "label": "Probeer een tak",
+                  "state": "possible"
+                },
+                {
+                  "from": "source",
+                  "to": "dance",
+                  "label": "Vind een andere activiteit",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Laat ruimte voor een verrassing.",
+                "detail": "Een andere tak kan een verrassendere activiteit opleveren."
+              }
+            },
+            {
+              "id": "act",
+              "label": "Ontmoet elkaar door iets te doen",
+              "nodes": [
+                {
+                  "id": "source",
+                  "kind": "step",
+                  "label": "Verken een tak",
+                  "x": 50,
+                  "y": 14
+                },
+                {
+                  "id": "play",
+                  "kind": "topic",
+                  "label": "Speel samen spelletjes",
+                  "x": 21,
+                  "y": 47,
+                  "href": "/nl/opportunities/play-games-together/"
+                },
+                {
+                  "id": "dance",
+                  "kind": "topic",
+                  "label": "Een dans leren",
+                  "x": 79,
+                  "y": 48,
+                  "href": "/nl/opportunities/share-your-curiosity/try-it-together/#scene-77eeefb7e896df67"
+                },
+                {
+                  "id": "partner",
+                  "kind": "opportunity",
+                  "label": "Vind een tangopartner",
+                  "x": 75,
+                  "y": 79
+                }
+              ],
+              "edges": [
+                {
+                  "from": "source",
+                  "to": "play",
+                  "label": "Probeer een tak",
+                  "state": "possible"
+                },
+                {
+                  "from": "source",
+                  "to": "dance",
+                  "label": "Vind een andere activiteit",
+                  "state": "possible"
+                },
+                {
+                  "from": "dance",
+                  "to": "partner",
+                  "label": "Deel de activiteit",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "Vind iemand die het met je wil proberen.",
+                "detail": "De activiteit kan een dans leren zijn met iemand die het ook wil proberen.",
+                "href": "/nl/opportunities/share-your-curiosity/try-it-together/#scene-77eeefb7e896df67"
+              }
+            }
+          ],
+          "source": {
+            "route": "/taxonomy/",
+            "dom": "template[data-fold-template='1']",
+            "legacyQuestion": "Ever wanted to invent something?",
+            "legacyTitle": "Create, rather than consume.",
+            "legacyExplanation": "You do not have to find the idea before you enter OZ.",
+            "legacyExplore": "/opportunities/play-games-together/",
+            "legacyScenario": {
+              "id": "oz:activity:learn-a-dance",
+              "href": "/opportunities/share-your-curiosity/try-it-together/#scene-77eeefb7e896df67",
+              "label": "A tango partner who can make walking feel dangerous.",
+              "anchor": "scene-77eeefb7e896df67"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "a-small-curiosity",
+      "label": "Volg een klein vonkje nieuwsgierigheid",
+      "headline": [
+        "Een project aan de keukentafel.",
+        "Een grotere mogelijkheid."
+      ],
+      "skin": "nosy",
+      "description": "Soms klinkt een specifieke activiteit pas spannend als je haar ziet.",
+      "explore": {
+        "href": "/nl/interests/",
+        "label": "Bekijk interesses"
+      },
+      "scenarios": [
+        {
+          "id": "a-small-curiosity-illustration",
+          "label": "Volg een klein vonkje nieuwsgierigheid.",
+          "scope": "concept",
+          "map": 2,
+          "context": "Een onderwerp dat interessant wordt zodra je de activiteit ziet",
+          "topic": {
+            "id": "oz:activity:find-a-cofounder",
+            "label": "Een medeoprichter vinden",
+            "href": "/nl/opportunities/find-a-cofounder/#scene-37aa715efc0dab49"
+          },
+          "identities": [
+            "nosy"
+          ],
+          "nodes": [
+            {
+              "id": "left",
+              "kind": "person",
+              "label": "Iemand met een prototype",
+              "x": 18,
+              "y": 24
+            },
+            {
+              "id": "right",
+              "kind": "person",
+              "label": "Mogelijke medeoprichter",
+              "x": 82,
+              "y": 23
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Een idee voor een kleine fabriek",
+              "x": 50,
+              "y": 48,
+              "href": "/nl/opportunities/find-a-cofounder/#scene-37aa715efc0dab49"
+            },
+            {
+              "id": "result",
+              "kind": "opportunity",
+              "label": "Verken samen een bedrijfsidee",
+              "x": 50,
+              "y": 79
+            }
+          ],
+          "edges": [
+            {
+              "from": "left",
+              "to": "topic",
+              "label": "Hun reden",
+              "state": "possible"
+            },
+            {
+              "from": "right",
+              "to": "topic",
+              "label": "Hun reden",
+              "state": "possible"
+            },
+            {
+              "from": "topic",
+              "to": "result",
+              "label": "Samen",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "Kijk wat het idee kan worden.",
+            "detail": "Iemand uit een andere hoek van de catalogus ziet een kleine fabriek in je prototype.",
+            "href": "/nl/opportunities/find-a-cofounder/#scene-37aa715efc0dab49"
+          },
+          "notes": [
+            "Een medeoprichter die een kleine fabriek ziet in je keukentafelprototype."
+          ],
+          "stages": [
+            {
+              "id": "start",
+              "label": "Eén kant van het verhaal",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "Iemand met een prototype",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Een idee voor een kleine fabriek",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/nl/opportunities/find-a-cofounder/#scene-37aa715efc0dab49"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "Hun reden",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Een reden om contact te zoeken.",
+                "detail": "Soms klinkt een activiteit pas spannend als je een concreet voorbeeld tegenkomt."
+              }
+            },
+            {
+              "id": "reveal",
+              "label": "Een passende reden",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "Iemand met een prototype",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "right",
+                  "kind": "person",
+                  "label": "Mogelijke medeoprichter",
+                  "x": 82,
+                  "y": 23
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Een idee voor een kleine fabriek",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/nl/opportunities/find-a-cofounder/#scene-37aa715efc0dab49"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "Hun reden",
+                  "state": "possible"
+                },
+                {
+                  "from": "right",
+                  "to": "topic",
+                  "label": "Hun reden",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Iemand anders past erbij.",
+                "detail": "Iemand anders ziet misschien iets in het prototype dat je al verkent."
+              }
+            },
+            {
+              "id": "opportunity",
+              "label": "Wat er mogelijk wordt",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "Iemand met een prototype",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "right",
+                  "kind": "person",
+                  "label": "Mogelijke medeoprichter",
+                  "x": 82,
+                  "y": 23
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Een idee voor een kleine fabriek",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/nl/opportunities/find-a-cofounder/#scene-37aa715efc0dab49"
+                },
+                {
+                  "id": "result",
+                  "kind": "opportunity",
+                  "label": "Verken samen een bedrijfsidee",
+                  "x": 50,
+                  "y": 79
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "Hun reden",
+                  "state": "possible"
+                },
+                {
+                  "from": "right",
+                  "to": "topic",
+                  "label": "Hun reden",
+                  "state": "possible"
+                },
+                {
+                  "from": "topic",
+                  "to": "result",
+                  "label": "Samen",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "Kijk wat het idee kan worden.",
+                "detail": "Iemand uit een andere hoek van de catalogus ziet een kleine fabriek in je prototype.",
+                "href": "/nl/opportunities/find-a-cofounder/#scene-37aa715efc0dab49"
+              }
+            }
+          ],
+          "source": {
+            "route": "/taxonomy/",
+            "dom": "template[data-fold-template='2']",
+            "legacyQuestion": "What do you not know you love yet?",
+            "legacyTitle": "Follow a small curiosity.",
+            "legacyExplanation": "Sometimes a specific activity sounds exciting only when you see it.",
+            "legacyExplore": "/interests/",
+            "legacyScenario": {
+              "id": "oz:activity:find-a-cofounder",
+              "href": "/opportunities/find-a-cofounder/#scene-37aa715efc0dab49",
+              "label": "A cofounder who sees a small factory inside your kitchen-table prototype.",
+              "anchor": "scene-37aa715efc0dab49"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "seventeen-entrances",
+      "label": "Open verschillende takken",
+      "headline": [
+        "Zeventien ingangen.",
+        "Een eigen reden."
+      ],
+      "skin": "networking",
+      "description": "Van Mensen en relaties tot Technologie, Kunst en cultuur en Leren en ideeën. Dit is een kleine selectie, niet de volledige actuele catalogus.",
+      "explore": {
+        "href": "/nl/discovery/",
+        "label": "Volg een ontdekkingstocht"
+      },
+      "scenarios": [
+        {
+          "id": "seventeen-entrances-illustration",
+          "label": "17 hoofdingangen. Veel lagen eronder.",
+          "scope": "concept",
+          "map": 2,
+          "context": "Een kleine selectie uit de bredere OZ-catalogus",
+          "topic": {
+            "id": "oz:od:60020601001000000",
+            "label": "Fossielen",
+            "href": "/nl/opportunities/get-outside/notice-more/#scene-95534f4a6e1451d2"
+          },
+          "identities": [],
+          "nodes": [
+            {
+              "id": "catalog",
+              "kind": "step",
+              "label": "17 hoofdingangen",
+              "x": 50,
+              "y": 13
+            },
+            {
+              "id": "relationships",
+              "kind": "topic",
+              "label": "Mensen en relaties",
+              "x": 16,
+              "y": 45,
+              "href": "/nl/world-of-possibilities/people-relationships/"
+            },
+            {
+              "id": "technology",
+              "kind": "topic",
+              "label": "Technologie",
+              "x": 50,
+              "y": 45,
+              "href": "/nl/world-of-possibilities/technology/"
+            },
+            {
+              "id": "arts",
+              "kind": "topic",
+              "label": "Kunst en cultuur",
+              "x": 83,
+              "y": 45,
+              "href": "/nl/world-of-possibilities/arts-culture/"
+            },
+            {
+              "id": "learning",
+              "kind": "topic",
+              "label": "Leren en ideeën",
+              "x": 24,
+              "y": 78
+            },
+            {
+              "id": "fossils",
+              "kind": "opportunity",
+              "label": "Zoek fossielen",
+              "x": 77,
+              "y": 78,
+              "href": "/nl/opportunities/get-outside/notice-more/#scene-95534f4a6e1451d2"
+            }
+          ],
+          "edges": [
+            {
+              "from": "catalog",
+              "to": "relationships",
+              "label": "Eén ingang",
+              "state": "possible"
+            },
+            {
+              "from": "catalog",
+              "to": "technology",
+              "label": "Eén ingang",
+              "state": "possible"
+            },
+            {
+              "from": "catalog",
+              "to": "arts",
+              "label": "Eén ingang",
+              "state": "possible"
+            },
+            {
+              "from": "catalog",
+              "to": "learning",
+              "label": "Eén ingang",
+              "state": "possible"
+            },
+            {
+              "from": "learning",
+              "to": "fossils",
+              "label": "Een voorbeeldactiviteit",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "Ontmoet iemand die weet onder welke stenen je moet zoeken.",
+            "detail": "Een brede wereld van onderwerpen kan tot een concrete menselijke uitnodiging leiden.",
+            "href": "/nl/opportunities/get-outside/notice-more/#scene-95534f4a6e1451d2"
+          },
+          "notes": [
+            "Een fossielenzoeker die weet welke stenen je moet omdraaien."
+          ],
+          "stages": [
+            {
+              "id": "overview",
+              "label": "Bekijk een paar ingangen",
+              "nodes": [
+                {
+                  "id": "catalog",
+                  "kind": "step",
+                  "label": "17 hoofdingangen",
+                  "x": 50,
+                  "y": 13
+                },
+                {
+                  "id": "relationships",
+                  "kind": "topic",
+                  "label": "Mensen en relaties",
+                  "x": 16,
+                  "y": 45,
+                  "href": "/nl/world-of-possibilities/people-relationships/"
+                },
+                {
+                  "id": "technology",
+                  "kind": "topic",
+                  "label": "Technologie",
+                  "x": 50,
+                  "y": 45,
+                  "href": "/nl/world-of-possibilities/technology/"
+                },
+                {
+                  "id": "arts",
+                  "kind": "topic",
+                  "label": "Kunst en cultuur",
+                  "x": 83,
+                  "y": 45,
+                  "href": "/nl/world-of-possibilities/arts-culture/"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "catalog",
+                  "to": "relationships",
+                  "label": "Eén ingang",
+                  "state": "possible"
+                },
+                {
+                  "from": "catalog",
+                  "to": "technology",
+                  "label": "Eén ingang",
+                  "state": "possible"
+                },
+                {
+                  "from": "catalog",
+                  "to": "arts",
+                  "label": "Eén ingang",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Meer dan één ingang.",
+                "detail": "Mensen, technologie en kunst leiden naar verschillende delen van de catalogus."
+              }
+            },
+            {
+              "id": "browse",
+              "label": "Vind een ander gebied",
+              "nodes": [
+                {
+                  "id": "catalog",
+                  "kind": "step",
+                  "label": "17 hoofdingangen",
+                  "x": 50,
+                  "y": 13
+                },
+                {
+                  "id": "relationships",
+                  "kind": "topic",
+                  "label": "Mensen en relaties",
+                  "x": 16,
+                  "y": 45,
+                  "href": "/nl/world-of-possibilities/people-relationships/"
+                },
+                {
+                  "id": "technology",
+                  "kind": "topic",
+                  "label": "Technologie",
+                  "x": 50,
+                  "y": 45,
+                  "href": "/nl/world-of-possibilities/technology/"
+                },
+                {
+                  "id": "arts",
+                  "kind": "topic",
+                  "label": "Kunst en cultuur",
+                  "x": 83,
+                  "y": 45,
+                  "href": "/nl/world-of-possibilities/arts-culture/"
+                },
+                {
+                  "id": "learning",
+                  "kind": "topic",
+                  "label": "Leren en ideeën",
+                  "x": 24,
+                  "y": 78
+                }
+              ],
+              "edges": [
+                {
+                  "from": "catalog",
+                  "to": "relationships",
+                  "label": "Eén ingang",
+                  "state": "possible"
+                },
+                {
+                  "from": "catalog",
+                  "to": "technology",
+                  "label": "Eén ingang",
+                  "state": "possible"
+                },
+                {
+                  "from": "catalog",
+                  "to": "arts",
+                  "label": "Eén ingang",
+                  "state": "possible"
+                },
+                {
+                  "from": "catalog",
+                  "to": "learning",
+                  "label": "Eén ingang",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Achter elke ingang liggen meer lagen.",
+                "detail": "Dit is een klein voorbeeld uit de catalogus."
+              }
+            },
+            {
+              "id": "find",
+              "label": "Eén specifieke activiteit",
+              "nodes": [
+                {
+                  "id": "catalog",
+                  "kind": "step",
+                  "label": "17 hoofdingangen",
+                  "x": 50,
+                  "y": 13
+                },
+                {
+                  "id": "relationships",
+                  "kind": "topic",
+                  "label": "Mensen en relaties",
+                  "x": 16,
+                  "y": 45,
+                  "href": "/nl/world-of-possibilities/people-relationships/"
+                },
+                {
+                  "id": "technology",
+                  "kind": "topic",
+                  "label": "Technologie",
+                  "x": 50,
+                  "y": 45,
+                  "href": "/nl/world-of-possibilities/technology/"
+                },
+                {
+                  "id": "arts",
+                  "kind": "topic",
+                  "label": "Kunst en cultuur",
+                  "x": 83,
+                  "y": 45,
+                  "href": "/nl/world-of-possibilities/arts-culture/"
+                },
+                {
+                  "id": "learning",
+                  "kind": "topic",
+                  "label": "Leren en ideeën",
+                  "x": 24,
+                  "y": 78
+                },
+                {
+                  "id": "fossils",
+                  "kind": "opportunity",
+                  "label": "Zoek fossielen",
+                  "x": 77,
+                  "y": 78,
+                  "href": "/nl/opportunities/get-outside/notice-more/#scene-95534f4a6e1451d2"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "catalog",
+                  "to": "relationships",
+                  "label": "Eén ingang",
+                  "state": "possible"
+                },
+                {
+                  "from": "catalog",
+                  "to": "technology",
+                  "label": "Eén ingang",
+                  "state": "possible"
+                },
+                {
+                  "from": "catalog",
+                  "to": "arts",
+                  "label": "Eén ingang",
+                  "state": "possible"
+                },
+                {
+                  "from": "catalog",
+                  "to": "learning",
+                  "label": "Eén ingang",
+                  "state": "possible"
+                },
+                {
+                  "from": "learning",
+                  "to": "fossils",
+                  "label": "Een voorbeeldactiviteit",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "Ontmoet iemand die weet onder welke stenen je moet zoeken.",
+                "detail": "Een brede wereld van onderwerpen kan tot een concrete menselijke uitnodiging leiden.",
+                "href": "/nl/opportunities/get-outside/notice-more/#scene-95534f4a6e1451d2"
+              }
+            }
+          ],
+          "source": {
+            "route": "/taxonomy/",
+            "dom": "template[data-fold-template='3']",
+            "legacyQuestion": "How many worlds are there?",
+            "legacyTitle": "17 main entrances. Many layers beneath.",
+            "legacyExplanation": "From People & Relationships to Technology, Arts & Culture and Learning & Ideas. Here is a small sample, not the entire live catalog.",
+            "legacyExplore": "/discovery/",
+            "legacyScenario": {
+              "id": "oz:od:60020601001000000",
+              "href": "/opportunities/get-outside/notice-more/#scene-95534f4a6e1451d2",
+              "label": "A fossil hunter who knows which stones to turn.",
+              "anchor": "scene-95534f4a6e1451d2"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "timing": {
+    "scenarioMs": 2000,
+    "propositionMs": 6000
+  }
+}

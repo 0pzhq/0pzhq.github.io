@@ -1,36 +1,15 @@
 export default function({document,window,addEventListener,requestAnimationFrame,ResizeObserver,setTimeout}){
-// OZ-WEB-011 · Minimal Umami Cloud bridge. No new cookies, identifiers, app data or network service.
+// OZ-WEB-011 · Minimal Google Tag Manager bridge. No new cookies, identifiers, app data or network service.
 (()=>{
  'use strict';
- const MAX_QUEUE=32, allowedCampaign=new Set(['utm_source','utm_medium','utm_campaign','utm_content','utm_term']);
- const ownOrigin=location.origin;
- const isProduction=()=>location.protocol==='https:'&&(!location.port||location.port==='443')&&!/^(localhost|127\.|0\.0\.0\.0|\[::1\]|::1$)/i.test(location.hostname)&&!location.hostname.endsWith('.localhost')&&!/^\/(app|preview)(\/|$)/.test(location.pathname);
- const optedOut=()=>{try{return !!localStorage.getItem('umami.disabled');}catch{return false;}};
- const enabled=()=>isProduction()&&!optedOut()&&navigator.doNotTrack!=='1'&&navigator.globalPrivacyControl!==true;
- // Tracker's before-send callback is installed before Umami initializes. Restrict URLs to public paths and explicit campaign labels.
- function sanitizeUrl(value,keepCampaign=false){
-  if(typeof value!=='string'||!value)return '';
-  try{const u=new URL(value,ownOrigin);if(!['https:','http:'].includes(u.protocol))return '';const query=new URLSearchParams();if(keepCampaign)for(const [k,v] of u.searchParams)if(allowedCampaign.has(k)&&/^[A-Za-z0-9._~-]{1,80}$/.test(v))query.set(k,v);
-   return (value.startsWith('/')?u.pathname:u.origin+u.pathname)+(query.size?'?'+query:'');
-  }catch{return '';}
- }
- window.ozAnalyticsBeforeSend=(type,payload)=>{
-  if(!enabled()||!payload||typeof payload!=='object')return false;
-  const safe={...payload};if('url' in safe)safe.url=sanitizeUrl(safe.url,true);if('referrer' in safe)safe.referrer=sanitizeUrl(safe.referrer,false);
-  return safe;
- };
- let failed=false;const pending=[];
- function deliver(name,data){if(!enabled()||failed)return;if(typeof window.umami?.track!=='function'){if(pending.length<MAX_QUEUE)pending.push([name,data]);return;}try{Promise.resolve(window.umami.track(name,data)).catch(()=>{});}catch{}}
- function flush(){if(!enabled()){pending.length=0;return;}if(typeof window.umami?.track!=='function')return;for(const args of pending.splice(0))deliver(...args);}
- const script=document.querySelector('script[data-website-id][src="https://cloud.umami.is/script.js"]');
- script?.addEventListener('load',flush,{once:true});script?.addEventListener('error',()=>{failed=true;pending.length=0;},{once:true});
- window.addEventListener('load',flush,{once:true});
  const events=new Set(['navigate','floater-open','scenario-impression','scenario-select','demo-interact','enter-oz','horizontal-discovery']);
  const textKey=v=>typeof v==='string'&&v.length<=180&&/^[\p{L}\p{N} _.:/#&'’+@(),!?–-]+$/u.test(v)?v:null;
+ const ownOrigin=location.origin;
+ const transport=window.OZAnalyticsTransport||globalThis.OZGTM;
+ const optedOut=()=>globalThis.OZGTM?.optedOut()??true;
  function track(name,props){if(!events.has(name))return;const page=document.body.dataset;
-  const data={region:page.ozRegion,language:page.ozLanguage,edition:page.ozEdition,
-    content:page.ozContent,adaptation:page.ozAdaptation,release:page.ozRelease};
-  for(const [k,v] of Object.entries(props||{})){const t=textKey(v);if(t)data[k]=t;}deliver(name,data);}
+  const data={region:page.ozRegion,language:page.ozLanguage,edition:page.ozEdition,content:page.ozContent,adaptation:page.ozAdaptation,release:page.ozRelease};
+  for(const [k,v] of Object.entries(props||{})){const t=textKey(v);if(t)data[k]=t;}transport?.track(name,data);}
  const seenImpressions=new Set(),seenSelections=new Set(),seenDemos=new Set();
  const scenarioId=node=>{const id=node?.dataset?.scenarioId;return typeof id==='string'&&/^\/[a-z0-9/-]*\/(?:#scenario-[12])?$/.test(id)&&id.length<180?id:null;};
  const placement=node=>node?.dataset?.scenarioPlacement||'story-card';
@@ -42,12 +21,12 @@ export default function({document,window,addEventListener,requestAnimationFrame,
  // Capture navigation before a floater can close or a normal anchor changes documents. No artificial delay.
  function navSource(a){if(a.dataset.scenarioPlacement)return a.dataset.scenarioPlacement;if(a.closest('.oz-mast'))return 'header';if(a.closest('.fold-panel,#panel'))return 'floater';if(a.closest('.web-footer,.foot'))return 'footer';if(a.closest('.continuation-start'))return 'first-step';if(a.closest('.explore-next'))return 'related-navigation';return 'editorial';}
  function navigate(e){if(e.type==='auxclick'&&e.button!==1)return;if(e.type==='click'&&e.button!==0)return;const a=e.target.closest?.('a[href]');if(!a||a.hasAttribute('download')||a.classList.contains('skip-link'))return;
-  if(a.dataset.ozEnter){track('enter-oz',{placement:a.dataset.ozEnter});return;}
+  if(a.dataset.ozEnter)return;
   let u;try{u=new URL(a.href,ownOrigin);}catch{return;}if(u.origin!==ownOrigin)return;
   if(a.hasAttribute('data-scenario-select'))selectScenario(a.closest('[data-scenario-id]'));
   if(a.dataset.scenarioPlacement==='horizontal-discovery')track('horizontal-discovery',{destination:u.pathname,category:a.closest('[data-relationship]')?.dataset.relationship||'crossing'});
   const hash=u.hash&&/^#[a-z0-9-]{1,60}$/.test(u.hash)?u.hash:'';
-  track('navigate',{destination:u.pathname+hash,source:navSource(a),topic:a.dataset.topicId});
+  // Native capture in OZ-ANALYTICS-001 handles navigation exactly once.
  }
  document.addEventListener('click',navigate,true);document.addEventListener('auxclick',navigate,true);
  // Fixed control identifiers only. Never read input text, contents of messages, selections from the real OZ app, or arbitrary form values.
@@ -77,9 +56,10 @@ export default function({document,window,addEventListener,requestAnimationFrame,
  }
  const toggle=document.querySelector('[data-analytics-optout]'),status=document.querySelector('[data-analytics-status]');
  if(toggle){const update=()=>{const off=optedOut();toggle.textContent=window.OZSite.text(off?'Enable website analytics':'Disable website analytics');if(status)status.textContent=window.OZSite.text(off?'Analytics disabled in this browser for this website.':'Analytics preference applies to this website in this browser.');};
-  toggle.hidden=false;update();toggle.addEventListener('click',()=>{try{if(optedOut())localStorage.removeItem('umami.disabled');else localStorage.setItem('umami.disabled','1');pending.length=0;update();}catch{if(status)status.textContent=window.OZSite.text('Browser storage is unavailable. Use your browser privacy controls.');}});}
+  toggle.hidden=false;update();toggle.addEventListener('click',()=>{try{if(!globalThis.OZGTM?.setOptOut(!optedOut()))throw Error('Storage unavailable');update();location.reload();}catch{if(status)status.textContent=window.OZSite.text('Browser storage is unavailable. Use your browser privacy controls.');}});}
+
 })();
 
 }
 
-/* OZ resource 060 */
+/* OZ resource 090 */

@@ -1,0 +1,11 @@
+/* The approved KEEP recognition, without changing lane or header geometry. */
+.oz-pnb-mast .oz088-lanes .oz088-lane-track > a{transition:opacity 200ms ease-out,filter 200ms ease-out,box-shadow 200ms ease-out}
+.oz-pnb-mast .oz088-lanes.oz-pnb-focus-dimmed .oz088-lane-track > a:not(.oz-pnb-focus-picked){opacity:.4!important;filter:brightness(.75)!important}
+.oz-pnb-mast .oz088-lanes.oz-pnb-focus-dimmed .oz088-lane-track > a.oz-pnb-focus-picked{opacity:1!important;filter:brightness(1.32)!important;box-shadow:0 0 5px 2px #f5d56faa,0 0 18px #f5d56faa;outline:1px solid #ffe4a4;outline-offset:-1px;position:relative;z-index:3;animation:oz-pnb-keep-glow 350ms ease-out both}
+@keyframes oz-pnb-keep-glow{0%{box-shadow:0 0 0 0 #f5d56fcc,0 0 30px #f5d56f55}100%{box-shadow:0 0 0 10px #f5d56f00,0 0 18px #f5d56f99}}
+.oz-pnb-mast .oz088-lanes.oz-pnb-focus-dimmed .oz088-lane[data-lane=editorial]{opacity:1!important}
+html body > .oz-pnb-mast[hidden]{display:none!important}
+.oz-pnb-transition-canvas{min-height:100dvh;isolation:isolate}
+@media(prefers-reduced-motion:reduce){.oz-pnb-mast .oz088-lanes .oz088-lane-track > a{transition:none!important;animation:none!important}}
+
+/* OZ resource 102 */

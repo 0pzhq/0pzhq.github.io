@@ -1,0 +1,1161 @@
+{
+  "id": "taxonomy",
+  "route": "/el/taxonomy/",
+  "label": "Κόσμος δυνατοτήτων",
+  "propositions": [
+    {
+      "id": "follow-the-branch",
+      "label": "Εμβάθυνε σε ένα θέμα",
+      "headline": [
+        "Ξεκίνα με ένα θέμα.",
+        "Κατάληξε σε κάτι που μπορείτε να κάνετε."
+      ],
+      "skin": "exploring",
+      "description": "Πέρασε από μια ευρεία κατηγορία σε κάτι που σου δίνει πραγματικό λόγο να συναντηθείς με κάποιον.",
+      "explore": {
+        "href": "/el/opportunities/build-something-together/",
+        "label": "Εξερεύνησε κάτι που μπορείς να φτιάξεις"
+      },
+      "scenarios": [
+        {
+          "id": "follow-the-branch-illustration",
+          "label": "Εμβάθυνε στο θέμα.",
+          "scope": "concept",
+          "map": 1,
+          "context": "Από μια κατηγορία σε έναν συγκεκριμένο λόγο να συναντηθείτε",
+          "topic": {
+            "id": "oz:activity:sail-somewhere",
+            "label": "Ταξιδέψτε κάπου με ιστιοπλοϊκό",
+            "href": "/el/world-of-possibilities/travel-places/#scene-b3f0a07307a834db"
+          },
+          "identities": [
+            "exploring"
+          ],
+          "nodes": [
+            {
+              "id": "area",
+              "kind": "step",
+              "label": "Κόσμος δυνατοτήτων",
+              "x": 50,
+              "y": 12
+            },
+            {
+              "id": "tech",
+              "kind": "topic",
+              "label": "Τεχνολογία",
+              "x": 20,
+              "y": 47,
+              "href": "/el/world-of-possibilities/technology/"
+            },
+            {
+              "id": "travel",
+              "kind": "topic",
+              "label": "Ταξίδια και τόποι",
+              "x": 80,
+              "y": 46
+            },
+            {
+              "id": "make",
+              "kind": "opportunity",
+              "label": "Φτιάξτε κάτι μαζί",
+              "x": 21,
+              "y": 80,
+              "href": "/el/opportunities/build-something-together/"
+            },
+            {
+              "id": "sail",
+              "kind": "opportunity",
+              "label": "Παρέα για ιστιοπλοΐα",
+              "x": 78,
+              "y": 79,
+              "href": "/el/world-of-possibilities/travel-places/#scene-b3f0a07307a834db"
+            }
+          ],
+          "edges": [
+            {
+              "from": "area",
+              "to": "tech",
+              "label": "Ακολούθησε",
+              "state": "possible"
+            },
+            {
+              "from": "area",
+              "to": "travel",
+              "label": "Μια άλλη είσοδος",
+              "state": "possible"
+            },
+            {
+              "from": "tech",
+              "to": "make",
+              "label": "Γίνε συγκεκριμένος",
+              "state": "match"
+            },
+            {
+              "from": "travel",
+              "to": "sail",
+              "label": "Γίνε συγκεκριμένος",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "Ένας ναυτικός. Ένα νησί ακόμα.",
+            "detail": "Ένας άλλος κλάδος οδηγεί σε συγκεκριμένο λόγο συνάντησης, όπως έναν ναυτικό που ψάχνει παρέα.",
+            "href": "/el/world-of-possibilities/travel-places/#scene-b3f0a07307a834db"
+          },
+          "notes": [
+            "Ένας ιστιοπλόος που χρειάζεται παρέα για το επόμενο νησί."
+          ],
+          "stages": [
+            {
+              "id": "category",
+              "label": "Άνοιξε μια βασική κατηγορία",
+              "nodes": [
+                {
+                  "id": "area",
+                  "kind": "step",
+                  "label": "Κόσμος δυνατοτήτων",
+                  "x": 50,
+                  "y": 12
+                },
+                {
+                  "id": "tech",
+                  "kind": "topic",
+                  "label": "Τεχνολογία",
+                  "x": 20,
+                  "y": 47,
+                  "href": "/el/world-of-possibilities/technology/"
+                },
+                {
+                  "id": "travel",
+                  "kind": "topic",
+                  "label": "Ταξίδια και τόποι",
+                  "x": 80,
+                  "y": 46
+                }
+              ],
+              "edges": [
+                {
+                  "from": "area",
+                  "to": "tech",
+                  "label": "Ακολούθησε",
+                  "state": "possible"
+                },
+                {
+                  "from": "area",
+                  "to": "travel",
+                  "label": "Μια άλλη είσοδος",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Διάλεξε ένα ευρύ θέμα.",
+                "detail": "Η τεχνολογία ή τα ταξίδια και οι τόποι ανοίγουν διαφορετικούς κλάδους."
+              }
+            },
+            {
+              "id": "branch",
+              "label": "Προχώρησε σε βάθος",
+              "nodes": [
+                {
+                  "id": "area",
+                  "kind": "step",
+                  "label": "Κόσμος δυνατοτήτων",
+                  "x": 50,
+                  "y": 12
+                },
+                {
+                  "id": "tech",
+                  "kind": "topic",
+                  "label": "Τεχνολογία",
+                  "x": 20,
+                  "y": 47,
+                  "href": "/el/world-of-possibilities/technology/"
+                },
+                {
+                  "id": "travel",
+                  "kind": "topic",
+                  "label": "Ταξίδια και τόποι",
+                  "x": 80,
+                  "y": 46
+                },
+                {
+                  "id": "make",
+                  "kind": "opportunity",
+                  "label": "Φτιάξτε κάτι μαζί",
+                  "x": 21,
+                  "y": 80,
+                  "href": "/el/opportunities/build-something-together/"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "area",
+                  "to": "tech",
+                  "label": "Ακολούθησε",
+                  "state": "possible"
+                },
+                {
+                  "from": "area",
+                  "to": "travel",
+                  "label": "Μια άλλη είσοδος",
+                  "state": "possible"
+                },
+                {
+                  "from": "tech",
+                  "to": "make",
+                  "label": "Γίνε συγκεκριμένος",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "Κάνε το θέμα συγκεκριμένο.",
+                "detail": "Η τεχνολογία μπορεί να οδηγήσει σε κάτι που κάποιος θέλει να κάνει μαζί σου."
+              }
+            },
+            {
+              "id": "specific",
+              "label": "Βρες έναν λόγο να συναντηθείτε",
+              "nodes": [
+                {
+                  "id": "area",
+                  "kind": "step",
+                  "label": "Κόσμος δυνατοτήτων",
+                  "x": 50,
+                  "y": 12
+                },
+                {
+                  "id": "tech",
+                  "kind": "topic",
+                  "label": "Τεχνολογία",
+                  "x": 20,
+                  "y": 47,
+                  "href": "/el/world-of-possibilities/technology/"
+                },
+                {
+                  "id": "travel",
+                  "kind": "topic",
+                  "label": "Ταξίδια και τόποι",
+                  "x": 80,
+                  "y": 46
+                },
+                {
+                  "id": "make",
+                  "kind": "opportunity",
+                  "label": "Φτιάξτε κάτι μαζί",
+                  "x": 21,
+                  "y": 80,
+                  "href": "/el/opportunities/build-something-together/"
+                },
+                {
+                  "id": "sail",
+                  "kind": "opportunity",
+                  "label": "Παρέα για ιστιοπλοΐα",
+                  "x": 78,
+                  "y": 79,
+                  "href": "/el/world-of-possibilities/travel-places/#scene-b3f0a07307a834db"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "area",
+                  "to": "tech",
+                  "label": "Ακολούθησε",
+                  "state": "possible"
+                },
+                {
+                  "from": "area",
+                  "to": "travel",
+                  "label": "Μια άλλη είσοδος",
+                  "state": "possible"
+                },
+                {
+                  "from": "tech",
+                  "to": "make",
+                  "label": "Γίνε συγκεκριμένος",
+                  "state": "match"
+                },
+                {
+                  "from": "travel",
+                  "to": "sail",
+                  "label": "Γίνε συγκεκριμένος",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "Ένας ναυτικός. Ένα νησί ακόμα.",
+                "detail": "Ένας άλλος κλάδος οδηγεί σε συγκεκριμένο λόγο συνάντησης, όπως έναν ναυτικό που ψάχνει παρέα.",
+                "href": "/el/world-of-possibilities/travel-places/#scene-b3f0a07307a834db"
+              }
+            }
+          ],
+          "source": {
+            "route": "/taxonomy/",
+            "dom": "template[data-fold-template='0']",
+            "legacyQuestion": "What is hiding inside technology?",
+            "legacyTitle": "Follow the subject deeper.",
+            "legacyExplanation": "Go from a broad category to something that gives you a real reason to meet.",
+            "legacyExplore": "/opportunities/build-something-together/",
+            "legacyScenario": {
+              "id": "oz:activity:sail-somewhere",
+              "href": "/world-of-possibilities/travel-places/#scene-b3f0a07307a834db",
+              "label": "A sailor who needs company for the next island.",
+              "anchor": "scene-b3f0a07307a834db"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "make-something",
+      "label": "Δημιούργησε κάτι",
+      "headline": [
+        "Μια ιδέα μπορεί να σε βρει",
+        "όσο ψάχνεις."
+      ],
+      "skin": "yolo",
+      "description": "Δεν χρειάζεται να έχεις βρει την ιδέα πριν μπεις στο OZ.",
+      "explore": {
+        "href": "/el/opportunities/play-games-together/",
+        "label": "Εξερευνήστε παιχνίδια μαζί"
+      },
+      "scenarios": [
+        {
+          "id": "make-something-illustration",
+          "label": "Δημιούργησε αντί να καταναλώνεις.",
+          "scope": "concept",
+          "map": 3,
+          "context": "Η εξερεύνηση μπορεί να σε οδηγήσει σε μια δραστηριότητα που δεν είχες σκεφτεί",
+          "topic": {
+            "id": "oz:activity:learn-a-dance",
+            "label": "Μάθετε έναν χορό",
+            "href": "/el/opportunities/share-your-curiosity/try-it-together/#scene-77eeefb7e896df67"
+          },
+          "identities": [],
+          "nodes": [
+            {
+              "id": "source",
+              "kind": "step",
+              "label": "Εξερεύνησε έναν κλάδο",
+              "x": 50,
+              "y": 14
+            },
+            {
+              "id": "play",
+              "kind": "topic",
+              "label": "Παίξτε παιχνίδια μαζί",
+              "x": 21,
+              "y": 47,
+              "href": "/el/opportunities/play-games-together/"
+            },
+            {
+              "id": "dance",
+              "kind": "topic",
+              "label": "Μάθε έναν χορό",
+              "x": 79,
+              "y": 48,
+              "href": "/el/opportunities/share-your-curiosity/try-it-together/#scene-77eeefb7e896df67"
+            },
+            {
+              "id": "partner",
+              "kind": "opportunity",
+              "label": "Βρες παρτενέρ για τάνγκο",
+              "x": 75,
+              "y": 79
+            }
+          ],
+          "edges": [
+            {
+              "from": "source",
+              "to": "play",
+              "label": "Δοκίμασε έναν κλάδο",
+              "state": "possible"
+            },
+            {
+              "from": "source",
+              "to": "dance",
+              "label": "Βρες άλλη δραστηριότητα",
+              "state": "possible"
+            },
+            {
+              "from": "dance",
+              "to": "partner",
+              "label": "Μοιράσου τη δραστηριότητα",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "Βρες κάποιον να το δοκιμάσετε μαζί.",
+            "detail": "Μπορείτε να μάθετε έναν χορό, αν και ο άλλος θέλει να το δοκιμάσει.",
+            "href": "/el/opportunities/share-your-curiosity/try-it-together/#scene-77eeefb7e896df67"
+          },
+          "notes": [
+            "Ένας παρτενέρ στο τάνγκο που μπορεί να κάνει ακόμη και το περπάτημα να μοιάζει επικίνδυνο."
+          ],
+          "stages": [
+            {
+              "id": "explore",
+              "label": "Διάλεξε κλάδο",
+              "nodes": [
+                {
+                  "id": "source",
+                  "kind": "step",
+                  "label": "Εξερεύνησε έναν κλάδο",
+                  "x": 50,
+                  "y": 14
+                },
+                {
+                  "id": "play",
+                  "kind": "topic",
+                  "label": "Παίξτε παιχνίδια μαζί",
+                  "x": 21,
+                  "y": 47,
+                  "href": "/el/opportunities/play-games-together/"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "source",
+                  "to": "play",
+                  "label": "Δοκίμασε έναν κλάδο",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Ξεκίνα από ό,τι σου τραβάει την προσοχή.",
+                "detail": "Μπορείς να εξερευνήσεις ένα παιχνίδι πριν καν σκεφτείς μια ιδέα για δικό σου."
+              }
+            },
+            {
+              "id": "notice",
+              "label": "Μια δραστηριότητα εμφανίζεται",
+              "nodes": [
+                {
+                  "id": "source",
+                  "kind": "step",
+                  "label": "Εξερεύνησε έναν κλάδο",
+                  "x": 50,
+                  "y": 14
+                },
+                {
+                  "id": "play",
+                  "kind": "topic",
+                  "label": "Παίξτε παιχνίδια μαζί",
+                  "x": 21,
+                  "y": 47,
+                  "href": "/el/opportunities/play-games-together/"
+                },
+                {
+                  "id": "dance",
+                  "kind": "topic",
+                  "label": "Μάθε έναν χορό",
+                  "x": 79,
+                  "y": 48,
+                  "href": "/el/opportunities/share-your-curiosity/try-it-together/#scene-77eeefb7e896df67"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "source",
+                  "to": "play",
+                  "label": "Δοκίμασε έναν κλάδο",
+                  "state": "possible"
+                },
+                {
+                  "from": "source",
+                  "to": "dance",
+                  "label": "Βρες άλλη δραστηριότητα",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Κάνε χώρο για μια έκπληξη.",
+                "detail": "Ένας άλλος κλάδος μπορεί να κρύβει μια πιο απρόσμενη δραστηριότητα."
+              }
+            },
+            {
+              "id": "act",
+              "label": "Γνωριστείτε κάνοντας κάτι",
+              "nodes": [
+                {
+                  "id": "source",
+                  "kind": "step",
+                  "label": "Εξερεύνησε έναν κλάδο",
+                  "x": 50,
+                  "y": 14
+                },
+                {
+                  "id": "play",
+                  "kind": "topic",
+                  "label": "Παίξτε παιχνίδια μαζί",
+                  "x": 21,
+                  "y": 47,
+                  "href": "/el/opportunities/play-games-together/"
+                },
+                {
+                  "id": "dance",
+                  "kind": "topic",
+                  "label": "Μάθε έναν χορό",
+                  "x": 79,
+                  "y": 48,
+                  "href": "/el/opportunities/share-your-curiosity/try-it-together/#scene-77eeefb7e896df67"
+                },
+                {
+                  "id": "partner",
+                  "kind": "opportunity",
+                  "label": "Βρες παρτενέρ για τάνγκο",
+                  "x": 75,
+                  "y": 79
+                }
+              ],
+              "edges": [
+                {
+                  "from": "source",
+                  "to": "play",
+                  "label": "Δοκίμασε έναν κλάδο",
+                  "state": "possible"
+                },
+                {
+                  "from": "source",
+                  "to": "dance",
+                  "label": "Βρες άλλη δραστηριότητα",
+                  "state": "possible"
+                },
+                {
+                  "from": "dance",
+                  "to": "partner",
+                  "label": "Μοιράσου τη δραστηριότητα",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "Βρες κάποιον να το δοκιμάσετε μαζί.",
+                "detail": "Μπορείτε να μάθετε έναν χορό, αν και ο άλλος θέλει να το δοκιμάσει.",
+                "href": "/el/opportunities/share-your-curiosity/try-it-together/#scene-77eeefb7e896df67"
+              }
+            }
+          ],
+          "source": {
+            "route": "/taxonomy/",
+            "dom": "template[data-fold-template='1']",
+            "legacyQuestion": "Ever wanted to invent something?",
+            "legacyTitle": "Create, rather than consume.",
+            "legacyExplanation": "You do not have to find the idea before you enter OZ.",
+            "legacyExplore": "/opportunities/play-games-together/",
+            "legacyScenario": {
+              "id": "oz:activity:learn-a-dance",
+              "href": "/opportunities/share-your-curiosity/try-it-together/#scene-77eeefb7e896df67",
+              "label": "A tango partner who can make walking feel dangerous.",
+              "anchor": "scene-77eeefb7e896df67"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "a-small-curiosity",
+      "label": "Ακολούθησε μια μικρή περιέργεια",
+      "headline": [
+        "Ένα σχέδιο πάνω στο τραπέζι της κουζίνας.",
+        "Μια μεγαλύτερη δυνατότητα."
+      ],
+      "skin": "nosy",
+      "description": "Μερικές φορές μια συγκεκριμένη δραστηριότητα ακούγεται συναρπαστική μόνο όταν τη δεις.",
+      "explore": {
+        "href": "/el/interests/",
+        "label": "Περιηγήσου στα ενδιαφέροντα"
+      },
+      "scenarios": [
+        {
+          "id": "a-small-curiosity-illustration",
+          "label": "Ακολούθησε μια μικρή περιέργεια.",
+          "scope": "concept",
+          "map": 2,
+          "context": "Ένα θέμα που αποκτά ενδιαφέρον όταν δεις τη δραστηριότητα",
+          "topic": {
+            "id": "oz:activity:find-a-cofounder",
+            "label": "Βρείτε συνιδρυτή",
+            "href": "/el/opportunities/find-a-cofounder/#scene-37aa715efc0dab49"
+          },
+          "identities": [
+            "nosy"
+          ],
+          "nodes": [
+            {
+              "id": "left",
+              "kind": "person",
+              "label": "Κάποιος με ένα πρωτότυπο",
+              "x": 18,
+              "y": 24
+            },
+            {
+              "id": "right",
+              "kind": "person",
+              "label": "Πιθανός συνιδρυτής",
+              "x": 82,
+              "y": 23
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Μια ιδέα για μικρό εργοστάσιο",
+              "x": 50,
+              "y": 48,
+              "href": "/el/opportunities/find-a-cofounder/#scene-37aa715efc0dab49"
+            },
+            {
+              "id": "result",
+              "kind": "opportunity",
+              "label": "Εξερευνήστε μια επιχειρηματική ιδέα μαζί",
+              "x": 50,
+              "y": 79
+            }
+          ],
+          "edges": [
+            {
+              "from": "left",
+              "to": "topic",
+              "label": "Ο δικός τους λόγος",
+              "state": "possible"
+            },
+            {
+              "from": "right",
+              "to": "topic",
+              "label": "Ο δικός τους λόγος",
+              "state": "possible"
+            },
+            {
+              "from": "topic",
+              "to": "result",
+              "label": "Μαζί",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "Δες τι θα μπορούσε να γίνει η ιδέα.",
+            "detail": "Κάποιος από άλλη γωνιά του καταλόγου βλέπει ένα μικρό εργοστάσιο στο πρωτότυπό σου.",
+            "href": "/el/opportunities/find-a-cofounder/#scene-37aa715efc0dab49"
+          },
+          "notes": [
+            "Ένας συνιδρυτής που βλέπει ένα μικρό εργοστάσιο στο πρωτότυπο που έφτιαξες στο τραπέζι της κουζίνας."
+          ],
+          "stages": [
+            {
+              "id": "start",
+              "label": "Μια πλευρά της ιστορίας",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "Κάποιος με ένα πρωτότυπο",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Μια ιδέα για μικρό εργοστάσιο",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/el/opportunities/find-a-cofounder/#scene-37aa715efc0dab49"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "Ο δικός τους λόγος",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Ένας λόγος να επικοινωνήσεις.",
+                "detail": "Μερικές φορές μια δραστηριότητα ακούγεται συναρπαστική μόνο αφού δεις ένα συγκεκριμένο παράδειγμα."
+              }
+            },
+            {
+              "id": "reveal",
+              "label": "Ένας λόγος που ταιριάζει",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "Κάποιος με ένα πρωτότυπο",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "right",
+                  "kind": "person",
+                  "label": "Πιθανός συνιδρυτής",
+                  "x": 82,
+                  "y": 23
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Μια ιδέα για μικρό εργοστάσιο",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/el/opportunities/find-a-cofounder/#scene-37aa715efc0dab49"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "Ο δικός τους λόγος",
+                  "state": "possible"
+                },
+                {
+                  "from": "right",
+                  "to": "topic",
+                  "label": "Ο δικός τους λόγος",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Ταιριάζει κι άλλος άνθρωπος.",
+                "detail": "Κάποιος άλλος μπορεί να δει μια δυνατότητα στο πρωτότυπο που ήδη εξερευνάς."
+              }
+            },
+            {
+              "id": "opportunity",
+              "label": "Τι γίνεται δυνατό",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "Κάποιος με ένα πρωτότυπο",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "right",
+                  "kind": "person",
+                  "label": "Πιθανός συνιδρυτής",
+                  "x": 82,
+                  "y": 23
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Μια ιδέα για μικρό εργοστάσιο",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/el/opportunities/find-a-cofounder/#scene-37aa715efc0dab49"
+                },
+                {
+                  "id": "result",
+                  "kind": "opportunity",
+                  "label": "Εξερευνήστε μια επιχειρηματική ιδέα μαζί",
+                  "x": 50,
+                  "y": 79
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "Ο δικός τους λόγος",
+                  "state": "possible"
+                },
+                {
+                  "from": "right",
+                  "to": "topic",
+                  "label": "Ο δικός τους λόγος",
+                  "state": "possible"
+                },
+                {
+                  "from": "topic",
+                  "to": "result",
+                  "label": "Μαζί",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "Δες τι θα μπορούσε να γίνει η ιδέα.",
+                "detail": "Κάποιος από άλλη γωνιά του καταλόγου βλέπει ένα μικρό εργοστάσιο στο πρωτότυπό σου.",
+                "href": "/el/opportunities/find-a-cofounder/#scene-37aa715efc0dab49"
+              }
+            }
+          ],
+          "source": {
+            "route": "/taxonomy/",
+            "dom": "template[data-fold-template='2']",
+            "legacyQuestion": "What do you not know you love yet?",
+            "legacyTitle": "Follow a small curiosity.",
+            "legacyExplanation": "Sometimes a specific activity sounds exciting only when you see it.",
+            "legacyExplore": "/interests/",
+            "legacyScenario": {
+              "id": "oz:activity:find-a-cofounder",
+              "href": "/opportunities/find-a-cofounder/#scene-37aa715efc0dab49",
+              "label": "A cofounder who sees a small factory inside your kitchen-table prototype.",
+              "anchor": "scene-37aa715efc0dab49"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "seventeen-entrances",
+      "label": "Άνοιξε διαφορετικούς κλάδους",
+      "headline": [
+        "Δεκαεπτά είσοδοι.",
+        "Ένας λόγος δικός σου."
+      ],
+      "skin": "networking",
+      "description": "Από τους Ανθρώπους και τις σχέσεις στην Τεχνολογία, τις Τέχνες και τον πολιτισμό και τη Μάθηση και τις ιδέες. Αυτό είναι ένα μικρό δείγμα, όχι ο πλήρης ενημερωμένος κατάλογος.",
+      "explore": {
+        "href": "/el/discovery/",
+        "label": "Ακολούθησε μια διαδρομή ανακάλυψης"
+      },
+      "scenarios": [
+        {
+          "id": "seventeen-entrances-illustration",
+          "label": "17 βασικές είσοδοι. Πολλές βαθμίδες από κάτω.",
+          "scope": "concept",
+          "map": 2,
+          "context": "Ένα μικρό δείγμα από τον ευρύτερο κατάλογο του OZ",
+          "topic": {
+            "id": "oz:od:60020601001000000",
+            "label": "Απολιθώματα",
+            "href": "/el/opportunities/get-outside/notice-more/#scene-95534f4a6e1451d2"
+          },
+          "identities": [],
+          "nodes": [
+            {
+              "id": "catalog",
+              "kind": "step",
+              "label": "17 βασικές είσοδοι",
+              "x": 50,
+              "y": 13
+            },
+            {
+              "id": "relationships",
+              "kind": "topic",
+              "label": "Άνθρωποι και σχέσεις",
+              "x": 16,
+              "y": 45,
+              "href": "/el/world-of-possibilities/people-relationships/"
+            },
+            {
+              "id": "technology",
+              "kind": "topic",
+              "label": "Τεχνολογία",
+              "x": 50,
+              "y": 45,
+              "href": "/el/world-of-possibilities/technology/"
+            },
+            {
+              "id": "arts",
+              "kind": "topic",
+              "label": "Τέχνες και πολιτισμός",
+              "x": 83,
+              "y": 45,
+              "href": "/el/world-of-possibilities/arts-culture/"
+            },
+            {
+              "id": "learning",
+              "kind": "topic",
+              "label": "Μάθηση και ιδέες",
+              "x": 24,
+              "y": 78
+            },
+            {
+              "id": "fossils",
+              "kind": "opportunity",
+              "label": "Ψάξε για απολιθώματα",
+              "x": 77,
+              "y": 78,
+              "href": "/el/opportunities/get-outside/notice-more/#scene-95534f4a6e1451d2"
+            }
+          ],
+          "edges": [
+            {
+              "from": "catalog",
+              "to": "relationships",
+              "label": "Μία είσοδος",
+              "state": "possible"
+            },
+            {
+              "from": "catalog",
+              "to": "technology",
+              "label": "Μία είσοδος",
+              "state": "possible"
+            },
+            {
+              "from": "catalog",
+              "to": "arts",
+              "label": "Μία είσοδος",
+              "state": "possible"
+            },
+            {
+              "from": "catalog",
+              "to": "learning",
+              "label": "Μία είσοδος",
+              "state": "possible"
+            },
+            {
+              "from": "learning",
+              "to": "fossils",
+              "label": "Μια ενδεικτική δραστηριότητα",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "Γνώρισε κάποιον που ξέρει ποιες πέτρες να σηκώσει.",
+            "detail": "Ένας ευρύς κόσμος θεμάτων μπορεί να καταλήξει σε μια πολύ συγκεκριμένη πρόσκληση.",
+            "href": "/el/opportunities/get-outside/notice-more/#scene-95534f4a6e1451d2"
+          },
+          "notes": [
+            "Ένας κυνηγός απολιθωμάτων που ξέρει ποιες πέτρες να γυρίσει."
+          ],
+          "stages": [
+            {
+              "id": "overview",
+              "label": "Δες μερικές εισόδους",
+              "nodes": [
+                {
+                  "id": "catalog",
+                  "kind": "step",
+                  "label": "17 βασικές είσοδοι",
+                  "x": 50,
+                  "y": 13
+                },
+                {
+                  "id": "relationships",
+                  "kind": "topic",
+                  "label": "Άνθρωποι και σχέσεις",
+                  "x": 16,
+                  "y": 45,
+                  "href": "/el/world-of-possibilities/people-relationships/"
+                },
+                {
+                  "id": "technology",
+                  "kind": "topic",
+                  "label": "Τεχνολογία",
+                  "x": 50,
+                  "y": 45,
+                  "href": "/el/world-of-possibilities/technology/"
+                },
+                {
+                  "id": "arts",
+                  "kind": "topic",
+                  "label": "Τέχνες και πολιτισμός",
+                  "x": 83,
+                  "y": 45,
+                  "href": "/el/world-of-possibilities/arts-culture/"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "catalog",
+                  "to": "relationships",
+                  "label": "Μία είσοδος",
+                  "state": "possible"
+                },
+                {
+                  "from": "catalog",
+                  "to": "technology",
+                  "label": "Μία είσοδος",
+                  "state": "possible"
+                },
+                {
+                  "from": "catalog",
+                  "to": "arts",
+                  "label": "Μία είσοδος",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Περισσότερες από μία πόρτες.",
+                "detail": "Οι άνθρωποι, η τεχνολογία και οι τέχνες οδηγούν σε διαφορετικά μέρη του καταλόγου."
+              }
+            },
+            {
+              "id": "browse",
+              "label": "Βρες άλλη περιοχή",
+              "nodes": [
+                {
+                  "id": "catalog",
+                  "kind": "step",
+                  "label": "17 βασικές είσοδοι",
+                  "x": 50,
+                  "y": 13
+                },
+                {
+                  "id": "relationships",
+                  "kind": "topic",
+                  "label": "Άνθρωποι και σχέσεις",
+                  "x": 16,
+                  "y": 45,
+                  "href": "/el/world-of-possibilities/people-relationships/"
+                },
+                {
+                  "id": "technology",
+                  "kind": "topic",
+                  "label": "Τεχνολογία",
+                  "x": 50,
+                  "y": 45,
+                  "href": "/el/world-of-possibilities/technology/"
+                },
+                {
+                  "id": "arts",
+                  "kind": "topic",
+                  "label": "Τέχνες και πολιτισμός",
+                  "x": 83,
+                  "y": 45,
+                  "href": "/el/world-of-possibilities/arts-culture/"
+                },
+                {
+                  "id": "learning",
+                  "kind": "topic",
+                  "label": "Μάθηση και ιδέες",
+                  "x": 24,
+                  "y": 78
+                }
+              ],
+              "edges": [
+                {
+                  "from": "catalog",
+                  "to": "relationships",
+                  "label": "Μία είσοδος",
+                  "state": "possible"
+                },
+                {
+                  "from": "catalog",
+                  "to": "technology",
+                  "label": "Μία είσοδος",
+                  "state": "possible"
+                },
+                {
+                  "from": "catalog",
+                  "to": "arts",
+                  "label": "Μία είσοδος",
+                  "state": "possible"
+                },
+                {
+                  "from": "catalog",
+                  "to": "learning",
+                  "label": "Μία είσοδος",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Κάτω από κάθε είσοδο υπάρχουν κι άλλα επίπεδα.",
+                "detail": "Αυτό είναι ένα μικρό δείγμα του καταλόγου."
+              }
+            },
+            {
+              "id": "find",
+              "label": "Μια συγκεκριμένη δραστηριότητα",
+              "nodes": [
+                {
+                  "id": "catalog",
+                  "kind": "step",
+                  "label": "17 βασικές είσοδοι",
+                  "x": 50,
+                  "y": 13
+                },
+                {
+                  "id": "relationships",
+                  "kind": "topic",
+                  "label": "Άνθρωποι και σχέσεις",
+                  "x": 16,
+                  "y": 45,
+                  "href": "/el/world-of-possibilities/people-relationships/"
+                },
+                {
+                  "id": "technology",
+                  "kind": "topic",
+                  "label": "Τεχνολογία",
+                  "x": 50,
+                  "y": 45,
+                  "href": "/el/world-of-possibilities/technology/"
+                },
+                {
+                  "id": "arts",
+                  "kind": "topic",
+                  "label": "Τέχνες και πολιτισμός",
+                  "x": 83,
+                  "y": 45,
+                  "href": "/el/world-of-possibilities/arts-culture/"
+                },
+                {
+                  "id": "learning",
+                  "kind": "topic",
+                  "label": "Μάθηση και ιδέες",
+                  "x": 24,
+                  "y": 78
+                },
+                {
+                  "id": "fossils",
+                  "kind": "opportunity",
+                  "label": "Ψάξε για απολιθώματα",
+                  "x": 77,
+                  "y": 78,
+                  "href": "/el/opportunities/get-outside/notice-more/#scene-95534f4a6e1451d2"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "catalog",
+                  "to": "relationships",
+                  "label": "Μία είσοδος",
+                  "state": "possible"
+                },
+                {
+                  "from": "catalog",
+                  "to": "technology",
+                  "label": "Μία είσοδος",
+                  "state": "possible"
+                },
+                {
+                  "from": "catalog",
+                  "to": "arts",
+                  "label": "Μία είσοδος",
+                  "state": "possible"
+                },
+                {
+                  "from": "catalog",
+                  "to": "learning",
+                  "label": "Μία είσοδος",
+                  "state": "possible"
+                },
+                {
+                  "from": "learning",
+                  "to": "fossils",
+                  "label": "Μια ενδεικτική δραστηριότητα",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "Γνώρισε κάποιον που ξέρει ποιες πέτρες να σηκώσει.",
+                "detail": "Ένας ευρύς κόσμος θεμάτων μπορεί να καταλήξει σε μια πολύ συγκεκριμένη πρόσκληση.",
+                "href": "/el/opportunities/get-outside/notice-more/#scene-95534f4a6e1451d2"
+              }
+            }
+          ],
+          "source": {
+            "route": "/taxonomy/",
+            "dom": "template[data-fold-template='3']",
+            "legacyQuestion": "How many worlds are there?",
+            "legacyTitle": "17 main entrances. Many layers beneath.",
+            "legacyExplanation": "From People & Relationships to Technology, Arts & Culture and Learning & Ideas. Here is a small sample, not the entire live catalog.",
+            "legacyExplore": "/discovery/",
+            "legacyScenario": {
+              "id": "oz:od:60020601001000000",
+              "href": "/opportunities/get-outside/notice-more/#scene-95534f4a6e1451d2",
+              "label": "A fossil hunter who knows which stones to turn.",
+              "anchor": "scene-95534f4a6e1451d2"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "timing": {
+    "scenarioMs": 2000,
+    "propositionMs": 6000
+  }
+}

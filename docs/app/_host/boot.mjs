@@ -7,7 +7,7 @@ const isApp=()=>runtime.isAppLocation();
 async function connectHost(signal) {
   const service=navigator.serviceWorker;
   if(!service)throw Error("A secure connection with Service Worker support is required for the live client");
-  const scriptURL=runtime.appURL("sw.js?oz-client-host=076");
+  const scriptURL=runtime.appURL("sw.js?oz-client-host=077");
   const registration=await service.register(scriptURL,{scope:runtime.basePath,updateViaCache:"none"});
   signal.throwIfAborted();
   const ready=()=>service.controller?.scriptURL===scriptURL;
@@ -92,6 +92,7 @@ async function update(name) {
   if (ready!==running[name]) location.reload();
 }
 function failure(name,error,link=location.href) {
+  try{globalThis.OZGTM?.failure(name,"delivery");}catch{}
   console.warn("OZ "+name+" startup",error);
   const box=document.createElement("aside");box.setAttribute("role","status");box.dataset.ozDeliveryError=name;
   const label=document.createElement("span");label.textContent=(name==="client"?"OZ client":"Website features")+" could not open. ";
@@ -140,4 +141,4 @@ if(runtime.basePath==="/app/" && websiteBase.origin===location.origin && website
   try{await website();}catch(error){console.info("OZ website integration unavailable",error.message);}
 }
 
-/* OZ resource 076 */
+/* OZ resource 103 */

@@ -1,0 +1,653 @@
+{
+  "id": "intentions",
+  "route": "/el/intentions/",
+  "label": "Προθέσεις",
+  "propositions": [
+    {
+      "id": "different-response",
+      "label": "Ίδια ανακάλυψη",
+      "headline": [
+        "Ένας παλιός χάρτης.",
+        "Πού μετά;"
+      ],
+      "description": "Μια ανακάλυψη μπορεί να πάρει δύο κατευθύνσεις.",
+      "skin": "nosy",
+      "explore": {
+        "href": "/el/intentions/#editorial-content",
+        "label": "Δες τι αλλάζει μια πρόθεση"
+      },
+      "scenarios": [
+        {
+          "id": "rabbit-hole",
+          "label": "🧭Στη λαγότρυπα",
+          "scope": "concept",
+          "map": 0,
+          "context": "Βρίσκεις έναν παλιό χάρτη.",
+          "identities": [
+            "rabbit-hole"
+          ],
+          "nodes": [
+            {
+              "id": "moment",
+              "kind": "topic",
+              "label": "Παλιός χάρτης",
+              "x": 24,
+              "y": 52,
+              "detail": "Βρίσκεις έναν παλιό χάρτη."
+            },
+            {
+              "id": "choice",
+              "kind": "persona",
+              "label": "Η αντίδρασή σου",
+              "x": 64,
+              "y": 29,
+              "detail": "Ακολούθησε τα σημάδια",
+              "href": "/el/intentions/rabbit-hole/",
+              "identity": "rabbit-hole"
+            },
+            {
+              "id": "direction",
+              "kind": "possibility",
+              "label": "Ακολούθησε τα σημάδια",
+              "x": 74,
+              "y": 74,
+              "detail": "Εξέτασε το ίδιο το στοιχείο."
+            }
+          ],
+          "edges": [
+            {
+              "from": "moment",
+              "to": "choice",
+              "state": "possible"
+            },
+            {
+              "from": "choice",
+              "to": "direction",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Τι είναι αυτά τα σημάδια; Ας μάθουμε.",
+            "detail": "Εξέτασε το ίδιο το στοιχείο.",
+            "href": "/el/intentions/rabbit-hole/"
+          },
+          "source": {
+            "html": "/intentions/index.html [data-oz33-micro=\"intention\"]",
+            "option": "0",
+            "identity": "rabbit-hole",
+            "identityHref": "/intentions/rabbit-hole/"
+          }
+        },
+        {
+          "id": "ally-up",
+          "label": "🕯️Βρες συμμάχους",
+          "scope": "concept",
+          "map": 1,
+          "context": "Βρίσκεις έναν παλιό χάρτη.",
+          "identities": [
+            "ally-up"
+          ],
+          "nodes": [
+            {
+              "id": "moment",
+              "kind": "topic",
+              "label": "Παλιός χάρτης",
+              "x": 24,
+              "y": 52,
+              "detail": "Βρίσκεις έναν παλιό χάρτη."
+            },
+            {
+              "id": "choice",
+              "kind": "persona",
+              "label": "Η αντίδρασή σου",
+              "x": 64,
+              "y": 29,
+              "detail": "Βρες παρέα",
+              "href": "/el/intentions/ally-up/",
+              "identity": "ally-up"
+            },
+            {
+              "id": "direction",
+              "kind": "possibility",
+              "label": "Βρες παρέα",
+              "x": 74,
+              "y": 74,
+              "detail": "Κάντε την αναζήτηση κάτι που γίνεται μαζί."
+            }
+          ],
+          "edges": [
+            {
+              "from": "moment",
+              "to": "choice",
+              "state": "possible"
+            },
+            {
+              "from": "choice",
+              "to": "direction",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Ποιος θέλει να το εξερευνήσουμε μαζί;",
+            "detail": "Κάντε την αναζήτηση κάτι που γίνεται μαζί.",
+            "href": "/el/intentions/ally-up/"
+          },
+          "source": {
+            "html": "/intentions/index.html [data-oz33-micro=\"intention\"]",
+            "option": "1",
+            "identity": "ally-up",
+            "identityHref": "/intentions/ally-up/"
+          }
+        }
+      ]
+    },
+    {
+      "id": "choose-direction",
+      "label": "Διάλεξε μια κατεύθυνση",
+      "headline": [
+        "Ένα κοινό ενδιαφέρον.",
+        "Μια κίνηση που επιλέγεις."
+      ],
+      "description": "Βρες την κατεύθυνση που θέλεις, από το να μάθεις έναν χορό μέχρι το να φτιάξεις κάτι με κάποιον άλλον.",
+      "skin": "networking",
+      "explore": {
+        "href": "/el/intentions/#editorial-content",
+        "label": "Δες όλα τα παραδείγματα"
+      },
+      "scenarios": [
+        {
+          "id": "spark-1",
+          "label": "Βρείτε συνιδρυτή",
+          "scope": "concept",
+          "map": 0,
+          "context": "Θέλω να το φτιάξω",
+          "identities": [
+            "ally-up"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "Εσύ",
+              "x": 19,
+              "y": 32,
+              "detail": "Θέλω να το φτιάξω",
+              "identity": "ally-up"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Βρείτε συνιδρυτή",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Afind-a-cofounder"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "Ένας πιθανός συνιδρυτής",
+              "x": 81,
+              "y": 32,
+              "detail": "Μπορούν να βοηθήσουν το σκίτσο να πάρει ζωή"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Το τρελό σκίτσο σου. Το μυαλό ενός μηχανικού απέναντί σου. Μια κουβέντα ως πολύ αργά.",
+            "href": "/app/?topic=oz%3Aactivity%3Afind-a-cofounder"
+          },
+          "source": {
+            "html": "/intentions/index.html#spark-1",
+            "topicId": "oz:activity:find-a-cofounder",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Afind-a-cofounder"
+          },
+          "topic": "oz:activity:find-a-cofounder"
+        },
+        {
+          "id": "spark-2",
+          "label": "Μάθετε έναν χορό",
+          "scope": "local",
+          "map": 1,
+          "context": "Θέλω να μάθω",
+          "identities": [
+            "dissect"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "Εσύ",
+              "x": 19,
+              "y": 32,
+              "detail": "Θέλω να μάθω",
+              "identity": "dissect"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Μάθετε έναν χορό",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Alearn-a-dance"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "Δάσκαλος χορού",
+              "x": 81,
+              "y": 32,
+              "detail": "Μπορούν να κάνουν τα πρώτα βήματα σιγά σιγά"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Άσε κάποιον να μάθει στα πόδια σου μια νέα γλώσσα.",
+            "href": "/app/?topic=oz%3Aactivity%3Alearn-a-dance"
+          },
+          "source": {
+            "html": "/intentions/index.html#spark-2",
+            "topicId": "oz:activity:learn-a-dance",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Alearn-a-dance"
+          },
+          "topic": "oz:activity:learn-a-dance"
+        },
+        {
+          "id": "spark-3",
+          "label": "Ξεσκέπασε την μπλόφα μου",
+          "scope": "local",
+          "map": 2,
+          "context": "Κάνε το παιχνίδι",
+          "identities": [
+            "provoke"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "Εσύ",
+              "x": 19,
+              "y": 32,
+              "detail": "Κάνε το παιχνίδι",
+              "identity": "provoke"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Ξεσκέπασε την μπλόφα μου",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Acall-my-bluff"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "Αντίπαλος στο πόκερ",
+              "x": 81,
+              "y": 32,
+              "detail": "Απολαμβάνουν μια πειστική μπλόφα"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Άξιος αντίπαλος για την πιο αθώα πόκερ φάτσα σου.",
+            "href": "/app/?topic=oz%3Aactivity%3Acall-my-bluff"
+          },
+          "source": {
+            "html": "/intentions/index.html#spark-3",
+            "topicId": "oz:activity:call-my-bluff",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Acall-my-bluff"
+          },
+          "topic": "oz:activity:call-my-bluff"
+        },
+        {
+          "id": "spark-4",
+          "label": "Γυρίστε μια ταινία μικρού μήκους",
+          "scope": "concept",
+          "map": 3,
+          "context": "Θέλω να το πραγματοποιήσω",
+          "identities": [
+            "main-character"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "Εσύ",
+              "x": 19,
+              "y": 32,
+              "detail": "Θέλω να το πραγματοποιήσω",
+              "identity": "main-character"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Γυρίστε μια ταινία μικρού μήκους",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Amake-a-short-film"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "Ένας ηθοποιός",
+              "x": 81,
+              "y": 32,
+              "detail": "Θέλουν να δοκιμάσουν το κομμάτι που δεν έχει γραφτεί"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Ένας ηθοποιός αρκετά τολμηρός για την ταινία που δεν έχεις τολμήσει να γράψεις.",
+            "href": "/app/?topic=oz%3Aactivity%3Amake-a-short-film"
+          },
+          "source": {
+            "html": "/intentions/index.html#spark-4",
+            "topicId": "oz:activity:make-a-short-film",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Amake-a-short-film"
+          },
+          "topic": "oz:activity:make-a-short-film"
+        }
+      ]
+    },
+    {
+      "id": "what-you-ask-for",
+      "label": "Κάν’ το σαφές",
+      "headline": [
+        "Πες τι θέλεις",
+        "από τη στιγμή αυτή."
+      ],
+      "description": "Όταν δείχνεις την κατεύθυνση, ο άλλος μπορεί να διαλέξει πώς θέλει να συμμετάσχει.",
+      "skin": "exploring",
+      "explore": {
+        "href": "/el/intentions/#editorial-content",
+        "label": "Δες όλα τα παραδείγματα"
+      },
+      "scenarios": [
+        {
+          "id": "spark-5",
+          "label": "Μεταφράστε μια συνομιλία",
+          "scope": "concept",
+          "map": 0,
+          "context": "Βοήθησέ τους να καταλάβουν",
+          "identities": [
+            "guard-dog"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "Εσύ",
+              "x": 19,
+              "y": 32,
+              "detail": "Βοήθησέ τους να καταλάβουν",
+              "identity": "guard-dog"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Μεταφράστε μια συνομιλία",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Atranslate-a-conversation"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "Δύο άνθρωποι συζητούν",
+              "x": 81,
+              "y": 32,
+              "detail": "Θα τους ήταν χρήσιμος ένας μεταφραστής"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Γίνε ο λόγος που δύο άνθρωποι καταλαβαίνουν επιτέλους ο ένας τον άλλο.",
+            "href": "/app/?topic=oz%3Aactivity%3Atranslate-a-conversation"
+          },
+          "source": {
+            "html": "/intentions/index.html#spark-5",
+            "topicId": "oz:activity:translate-a-conversation",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Atranslate-a-conversation"
+          },
+          "topic": "oz:activity:translate-a-conversation"
+        },
+        {
+          "id": "spark-6",
+          "label": "Μοιράσου ένα μυστικό",
+          "scope": "concept",
+          "map": 1,
+          "context": "Θέλω να το πω",
+          "identities": [
+            "spill"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "Εσύ",
+              "x": 19,
+              "y": 32,
+              "detail": "Θέλω να το πω",
+              "identity": "spill"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Μοιράσου ένα μυστικό",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Ashare-a-secret"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "Ένας ακροατής που εμπιστεύεσαι",
+              "x": 81,
+              "y": 32,
+              "detail": "Μπορούν να κάνουν χώρο για την ιστορία"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Μια συζήτηση που δεν θα μπορούσες να κάνεις με κάποιον που σε ξέρει ήδη.",
+            "href": "/app/?topic=oz%3Aactivity%3Ashare-a-secret"
+          },
+          "source": {
+            "html": "/intentions/index.html#spark-6",
+            "topicId": "oz:activity:share-a-secret",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Ashare-a-secret"
+          },
+          "topic": "oz:activity:share-a-secret"
+        },
+        {
+          "id": "spark-7",
+          "label": "Δανειστείτε ένα εργαλείο",
+          "scope": "local",
+          "map": 2,
+          "context": "Βρες πώς ταιριάζει",
+          "identities": [
+            "dissect"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "Εσύ",
+              "x": 19,
+              "y": 32,
+              "detail": "Βρες πώς ταιριάζει",
+              "identity": "dissect"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Δανειστείτε ένα εργαλείο",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Aborrow-a-tool"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "Κάποιος που έχει εργαλεία",
+              "x": 81,
+              "y": 32,
+              "detail": "Ξέρουν το εργαλείο και τα μυστικά του"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Το σωστό εργαλείο και κάποιος που ξέρει τα μυστικά του.",
+            "href": "/app/?topic=oz%3Aactivity%3Aborrow-a-tool"
+          },
+          "source": {
+            "html": "/intentions/index.html#spark-7",
+            "topicId": "oz:activity:borrow-a-tool",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Aborrow-a-tool"
+          },
+          "topic": "oz:activity:borrow-a-tool"
+        },
+        {
+          "id": "spark-8",
+          "label": "Κάνε μια αδύνατη ερώτηση",
+          "scope": "local",
+          "map": 3,
+          "context": "Ακολούθησε το ερώτημα",
+          "identities": [
+            "rabbit-hole"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "Εσύ",
+              "x": 19,
+              "y": 32,
+              "detail": "Ακολούθησε το ερώτημα",
+              "identity": "rabbit-hole"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Κάνε μια αδύνατη ερώτηση",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Aask-an-impossible-question"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "Καλή παρέα για δείπνο",
+              "x": 81,
+              "y": 32,
+              "detail": "Τους αρέσει μια ιδέα που παραμένει ανοιχτή"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Κάποιος έτοιμος να αφιερώσει ένα δείπνο σε μια ερώτηση χωρίς απάντηση.",
+            "href": "/app/?topic=oz%3Aactivity%3Aask-an-impossible-question"
+          },
+          "source": {
+            "html": "/intentions/index.html#spark-8",
+            "topicId": "oz:activity:ask-an-impossible-question",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Aask-an-impossible-question"
+          },
+          "topic": "oz:activity:ask-an-impossible-question"
+        }
+      ]
+    }
+  ],
+  "timing": {
+    "scenarioMs": 2000,
+    "propositionMs": 6000
+  }
+}

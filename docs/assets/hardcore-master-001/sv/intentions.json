@@ -1,0 +1,653 @@
+{
+  "id": "intentions",
+  "route": "/sv/intentions/",
+  "label": "Avsikter",
+  "propositions": [
+    {
+      "id": "different-response",
+      "label": "Samma upptäckt",
+      "headline": [
+        "En gammal karta.",
+        "Vart nu?"
+      ],
+      "description": "En upptäckt kan leda i två olika riktningar.",
+      "skin": "nosy",
+      "explore": {
+        "href": "/sv/intentions/#editorial-content",
+        "label": "Utforska vad en avsikt förändrar"
+      },
+      "scenarios": [
+        {
+          "id": "rabbit-hole",
+          "label": "🧭Kaninhål",
+          "scope": "concept",
+          "map": 0,
+          "context": "Du hittar en gammal karta.",
+          "identities": [
+            "rabbit-hole"
+          ],
+          "nodes": [
+            {
+              "id": "moment",
+              "kind": "topic",
+              "label": "Gammal karta",
+              "x": 24,
+              "y": 52,
+              "detail": "Du hittar en gammal karta."
+            },
+            {
+              "id": "choice",
+              "kind": "persona",
+              "label": "Ditt svar",
+              "x": 64,
+              "y": 29,
+              "detail": "Följ markeringarna",
+              "href": "/sv/intentions/rabbit-hole/",
+              "identity": "rabbit-hole"
+            },
+            {
+              "id": "direction",
+              "kind": "possibility",
+              "label": "Följ markeringarna",
+              "x": 74,
+              "y": 74,
+              "detail": "Följ själva ledtråden."
+            }
+          ],
+          "edges": [
+            {
+              "from": "moment",
+              "to": "choice",
+              "state": "possible"
+            },
+            {
+              "from": "choice",
+              "to": "direction",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Vad betyder de där markeringarna? Vi tar reda på det.",
+            "detail": "Följ själva ledtråden.",
+            "href": "/sv/intentions/rabbit-hole/"
+          },
+          "source": {
+            "html": "/intentions/index.html [data-oz33-micro=\"intention\"]",
+            "option": "0",
+            "identity": "rabbit-hole",
+            "identityHref": "/intentions/rabbit-hole/"
+          }
+        },
+        {
+          "id": "ally-up",
+          "label": "🕯️Slå följe",
+          "scope": "concept",
+          "map": 1,
+          "context": "Du hittar en gammal karta.",
+          "identities": [
+            "ally-up"
+          ],
+          "nodes": [
+            {
+              "id": "moment",
+              "kind": "topic",
+              "label": "Gammal karta",
+              "x": 24,
+              "y": 52,
+              "detail": "Du hittar en gammal karta."
+            },
+            {
+              "id": "choice",
+              "kind": "persona",
+              "label": "Ditt svar",
+              "x": 64,
+              "y": 29,
+              "detail": "Hitta sällskap",
+              "href": "/sv/intentions/ally-up/",
+              "identity": "ally-up"
+            },
+            {
+              "id": "direction",
+              "kind": "possibility",
+              "label": "Hitta sällskap",
+              "x": 74,
+              "y": 74,
+              "detail": "Gör sökandet till något ni gör tillsammans."
+            }
+          ],
+          "edges": [
+            {
+              "from": "moment",
+              "to": "choice",
+              "state": "possible"
+            },
+            {
+              "from": "choice",
+              "to": "direction",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Vem vill utforska det här med mig?",
+            "detail": "Gör sökandet till något ni gör tillsammans.",
+            "href": "/sv/intentions/ally-up/"
+          },
+          "source": {
+            "html": "/intentions/index.html [data-oz33-micro=\"intention\"]",
+            "option": "1",
+            "identity": "ally-up",
+            "identityHref": "/intentions/ally-up/"
+          }
+        }
+      ]
+    },
+    {
+      "id": "choose-direction",
+      "label": "Välj en riktning",
+      "headline": [
+        "Ett gemensamt intresse.",
+        "Du väljer nästa drag."
+      ],
+      "description": "Hitta riktningen som passar dig, från att lära dig en dans till att skapa något med någon annan.",
+      "skin": "networking",
+      "explore": {
+        "href": "/sv/intentions/#editorial-content",
+        "label": "Se alla framtagna möjligheter"
+      },
+      "scenarios": [
+        {
+          "id": "spark-1",
+          "label": "Hitta en medgrundare",
+          "scope": "concept",
+          "map": 0,
+          "context": "Jag vill bygga det",
+          "identities": [
+            "ally-up"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "Du",
+              "x": 19,
+              "y": 32,
+              "detail": "Jag vill bygga det",
+              "identity": "ally-up"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Hitta en medgrundare",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Afind-a-cofounder"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "En tänkbar medgrundare",
+              "x": 81,
+              "y": 32,
+              "detail": "De kan hjälpa till att förverkliga skissen"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Din vilda skiss. Deras ingenjörshjärna. Ett samtal långt in på natten.",
+            "href": "/app/?topic=oz%3Aactivity%3Afind-a-cofounder"
+          },
+          "source": {
+            "html": "/intentions/index.html#spark-1",
+            "topicId": "oz:activity:find-a-cofounder",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Afind-a-cofounder"
+          },
+          "topic": "oz:activity:find-a-cofounder"
+        },
+        {
+          "id": "spark-2",
+          "label": "Lära sig en dans",
+          "scope": "local",
+          "map": 1,
+          "context": "Jag vill lära mig",
+          "identities": [
+            "dissect"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "Du",
+              "x": 19,
+              "y": 32,
+              "detail": "Jag vill lära mig",
+              "identity": "dissect"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Lära sig en dans",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Alearn-a-dance"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "En danslärare",
+              "x": 81,
+              "y": 32,
+              "detail": "De kan ta de första stegen i lugn takt"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Låt någon lära dina fötter ett nytt språk.",
+            "href": "/app/?topic=oz%3Aactivity%3Alearn-a-dance"
+          },
+          "source": {
+            "html": "/intentions/index.html#spark-2",
+            "topicId": "oz:activity:learn-a-dance",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Alearn-a-dance"
+          },
+          "topic": "oz:activity:learn-a-dance"
+        },
+        {
+          "id": "spark-3",
+          "label": "Syna min bluff",
+          "scope": "local",
+          "map": 2,
+          "context": "Gör ett spel av det",
+          "identities": [
+            "provoke"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "Du",
+              "x": 19,
+              "y": 32,
+              "detail": "Gör ett spel av det",
+              "identity": "provoke"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Syna min bluff",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Acall-my-bluff"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "En pokermotståndare",
+              "x": 81,
+              "y": 32,
+              "detail": "De uppskattar en övertygande bluff"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "En värdig motståndare för ditt mest oskyldiga pokeransikte.",
+            "href": "/app/?topic=oz%3Aactivity%3Acall-my-bluff"
+          },
+          "source": {
+            "html": "/intentions/index.html#spark-3",
+            "topicId": "oz:activity:call-my-bluff",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Acall-my-bluff"
+          },
+          "topic": "oz:activity:call-my-bluff"
+        },
+        {
+          "id": "spark-4",
+          "label": "Göra en kortfilm",
+          "scope": "concept",
+          "map": 3,
+          "context": "Jag vill få det att hända",
+          "identities": [
+            "main-character"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "Du",
+              "x": 19,
+              "y": 32,
+              "detail": "Jag vill få det att hända",
+              "identity": "main-character"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Göra en kortfilm",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Amake-a-short-film"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "En skådespelare",
+              "x": 81,
+              "y": 32,
+              "detail": "De vill prova den del som ännu är öppen"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "En skådespelare som är modig nog för filmen du ännu inte vågat skriva.",
+            "href": "/app/?topic=oz%3Aactivity%3Amake-a-short-film"
+          },
+          "source": {
+            "html": "/intentions/index.html#spark-4",
+            "topicId": "oz:activity:make-a-short-film",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Amake-a-short-film"
+          },
+          "topic": "oz:activity:make-a-short-film"
+        }
+      ]
+    },
+    {
+      "id": "what-you-ask-for",
+      "label": "Gör det tydligt",
+      "headline": [
+        "Säg vad du vill",
+        "från stunden."
+      ],
+      "description": "När du gör riktningen synlig kan den andra personen bestämma hur den vill delta.",
+      "skin": "exploring",
+      "explore": {
+        "href": "/sv/intentions/#editorial-content",
+        "label": "Se alla framtagna möjligheter"
+      },
+      "scenarios": [
+        {
+          "id": "spark-5",
+          "label": "Översätta ett samtal",
+          "scope": "concept",
+          "map": 0,
+          "context": "Hjälp dem att förstå",
+          "identities": [
+            "guard-dog"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "Du",
+              "x": 19,
+              "y": 32,
+              "detail": "Hjälp dem att förstå",
+              "identity": "guard-dog"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Översätta ett samtal",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Atranslate-a-conversation"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "Två personer i samtal",
+              "x": 81,
+              "y": 32,
+              "detail": "De kan behöva någon som översätter."
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Hjälp två människor att äntligen förstå varandra.",
+            "href": "/app/?topic=oz%3Aactivity%3Atranslate-a-conversation"
+          },
+          "source": {
+            "html": "/intentions/index.html#spark-5",
+            "topicId": "oz:activity:translate-a-conversation",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Atranslate-a-conversation"
+          },
+          "topic": "oz:activity:translate-a-conversation"
+        },
+        {
+          "id": "spark-6",
+          "label": "Dela en hemlighet",
+          "scope": "concept",
+          "map": 1,
+          "context": "Jag vill säga det",
+          "identities": [
+            "spill"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "Du",
+              "x": 19,
+              "y": 32,
+              "detail": "Jag vill säga det",
+              "identity": "spill"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Dela en hemlighet",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Ashare-a-secret"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "Någon du kan anförtro dig åt",
+              "x": 81,
+              "y": 32,
+              "detail": "De kan ge berättelsen utrymme"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Ett samtal du inte skulle kunna ha med någon som redan känner dig.",
+            "href": "/app/?topic=oz%3Aactivity%3Ashare-a-secret"
+          },
+          "source": {
+            "html": "/intentions/index.html#spark-6",
+            "topicId": "oz:activity:share-a-secret",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Ashare-a-secret"
+          },
+          "topic": "oz:activity:share-a-secret"
+        },
+        {
+          "id": "spark-7",
+          "label": "Låna ett verktyg",
+          "scope": "local",
+          "map": 2,
+          "context": "Se hur det hänger ihop",
+          "identities": [
+            "dissect"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "Du",
+              "x": 19,
+              "y": 32,
+              "detail": "Se hur det hänger ihop",
+              "identity": "dissect"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Låna ett verktyg",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Aborrow-a-tool"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "Någon med ett verktyg",
+              "x": 81,
+              "y": 32,
+              "detail": "De kan verktyget och dess knep"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Rätt verktyg och någon som kan knepen.",
+            "href": "/app/?topic=oz%3Aactivity%3Aborrow-a-tool"
+          },
+          "source": {
+            "html": "/intentions/index.html#spark-7",
+            "topicId": "oz:activity:borrow-a-tool",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Aborrow-a-tool"
+          },
+          "topic": "oz:activity:borrow-a-tool"
+        },
+        {
+          "id": "spark-8",
+          "label": "Ställ en omöjlig fråga",
+          "scope": "local",
+          "map": 3,
+          "context": "Följ frågan",
+          "identities": [
+            "rabbit-hole"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "Du",
+              "x": 19,
+              "y": 32,
+              "detail": "Följ frågan",
+              "identity": "rabbit-hole"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Ställ en omöjlig fråga",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Aask-an-impossible-question"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "Trevligt middagssällskap",
+              "x": 81,
+              "y": 32,
+              "detail": "De tycker om en idé som ännu är öppen"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Någon som gärna ägnar en middag åt en fråga utan svar.",
+            "href": "/app/?topic=oz%3Aactivity%3Aask-an-impossible-question"
+          },
+          "source": {
+            "html": "/intentions/index.html#spark-8",
+            "topicId": "oz:activity:ask-an-impossible-question",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Aask-an-impossible-question"
+          },
+          "topic": "oz:activity:ask-an-impossible-question"
+        }
+      ]
+    }
+  ],
+  "timing": {
+    "scenarioMs": 2000,
+    "propositionMs": 6000
+  }
+}

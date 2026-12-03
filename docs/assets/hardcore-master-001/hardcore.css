@@ -1,0 +1,626 @@
+/* Hardcore shares INTRO's canvas, art treatment, mast and ticker surfaces. */
+#oz-web-root [data-oz-hardcore-page][data-mode="hardcore"] > .mast.oz-mast {
+  inset: 0 0 auto !important;
+  z-index: 30;
+  position: absolute !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  background: color-mix(in srgb, var(--hardcore-paper, #19252b) 90%, transparent);
+}
+
+.oz-hardcore-master.oz-intro {
+  --oh-label-size: clamp(11px, .84vw, 13px);
+  --oh-pin-size: clamp(18px, 2.15vw, 35px);
+  --oh-stage-size: clamp(14px, 1vw, 16px);
+  --oh-control: color-mix(in srgb, var(--intro-ink) 35%, transparent);
+  --oh-edge: color-mix(in srgb, var(--accent) 75%, var(--intro-ink));
+  --oh-glow: color-mix(in srgb, var(--accent) 9%, transparent);
+  --oh-copy: color-mix(in srgb, var(--intro-ink) 76%, var(--intro-muted));
+  --title-size: clamp(39px, 4.6vw, 86px);
+  min-height: 0;
+  width: 100%;
+  max-width: none;
+  isolation: isolate;
+}
+
+.oz-hardcore-master .oi-fold {
+  grid-template-columns: minmax(0, 34fr) minmax(0, 66fr);
+  height: auto;
+  min-height: max(575px, calc(100svh - 112px));
+  padding: clamp(80px, 9svh, 100px) 4% 19px;
+  align-items: stretch;
+}
+
+.oz-hardcore-master .oi-intro {
+  display: flex;
+  flex-direction: column;
+  align-self: center;
+  padding: 0 clamp(12px, 2.5vw, 43px) 0 0;
+}
+
+.oz-hardcore-master .oi-intro .oi-eyebrow {
+  color: var(--accent);
+  font-size: var(--oh-label-size);
+  letter-spacing: .13em;
+  margin-block-end: 17px;
+}
+
+#oz-web-root .oz-hardcore-master .oi-intro h1 {
+  height: auto;
+  max-width: none;
+  margin: 0 0 .3em;
+  color: var(--intro-ink);
+  font-family: var(--title-font) !important;
+  font-size: var(--title-size);
+  font-weight: var(--title-weight);
+  font-style: var(--title-slant);
+  line-height: .99;
+  letter-spacing: -.064em;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+
+#oz-web-root .oz-hardcore-master .oi-intro h1 :is(span,em) {
+  width: auto;
+  height: auto;
+  max-width: none;
+  white-space: normal;
+}
+
+.oz-hardcore-master .oi-intro h1 em {
+  color: var(--accent);
+}
+
+#oz-web-root .oz-hardcore-master .oi-intro p:not(.oi-eyebrow) {
+  color: var(--oh-copy);
+  font-family: var(--oi-sans, Arial, Helvetica, sans-serif) !important;
+  font-size: clamp(15px, 1.22vw, 20px);
+  line-height: 1.5;
+  max-width: 43ch;
+  text-wrap: pretty;
+  min-height: 0;
+}
+
+.oz-hardcore-master .oi-intro .oi-cta {gap: 10px}
+.oz-hardcore-master .oi-cta a {
+  font: 800 13px/1.2 var(--oi-sans, Arial, Helvetica, sans-serif);
+  align-content: center;
+  border-radius: 2px;
+  max-width: 100%;
+}
+.oz-hardcore-master .oi-cta .oi-enter:hover,
+.oz-hardcore-master .oi-cta .oi-enter:focus-visible {color: var(--cta-ink)}
+.oz-hardcore-master .oi-cta .oi-explore {
+  border-color: var(--oh-control);
+  color: var(--intro-ink);
+}
+.oz-hardcore-master .oi-cta .oi-explore:hover,
+.oz-hardcore-master .oi-cta .oi-explore:focus-visible {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.oz-hardcore-gallery > .mast.oz-mast .ohm-mode {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 3px;
+  padding: 3px;
+  border: 1px solid #ffffff38;
+  border-radius: 3px;
+  background: #0f141b;
+}
+.oz-hardcore-gallery > .mast.oz-mast .ohm-mode button {
+  min-height: 36px;
+  padding: 5px 8px;
+  border: 0;
+  border-radius: 2px;
+  color: #c6cdd1;
+  background: transparent;
+  font: 800 11px/1.05 Arial, Helvetica, sans-serif;
+  letter-spacing: .025em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.oz-hardcore-gallery > .mast.oz-mast .ohm-mode button[aria-pressed="true"] {
+  color: #1b2027;
+  background: #ffdf62;
+}
+.oz-hardcore-gallery > .mast.oz-mast .ohm-mode button:focus-visible {
+  outline: 2px solid #ffdf62;
+  outline-offset: 1px;
+}
+#oz-web-root .oz-hardcore-gallery[data-mode="hardcore"] {
+  max-width: none;
+  width: 100%;
+  padding: 0;
+  margin: 0;
+}
+
+.oz-hardcore-master .oh-map {
+  position: relative;
+  z-index: 2;
+  min-width: 0;
+  color: var(--intro-ink);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.oz-hardcore-master .oh-map-kicker {
+  margin: 0;
+  position: relative;
+  line-height: 1.4;
+  padding-block: 1px 9px;
+  color: var(--intro-muted);
+  font-size: var(--oh-label-size);
+  font-weight: 750;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+
+.oz-hardcore-master .oh-plot {
+  position: relative;
+  min-height: clamp(255px, 42svh, 550px);
+  isolation: isolate;
+  flex: 1;
+}
+
+.oz-hardcore-master .oh-maps {
+  position: absolute;
+  inset: 4% 0 12%;
+  z-index: -2;
+  pointer-events: none;
+}
+
+.oz-hardcore-master .oh-map-image {
+  position: absolute;
+  inset: -9% -6% -10% -22%;
+  background-size: cover;
+  background-position: var(--map-position, 54% 55%);
+  opacity: var(--map-opacity, .64);
+  filter: var(--map-filter, grayscale(.28) saturate(.75));
+  mask-image: linear-gradient(105deg, transparent 1%, #000 27%, #000 82%, transparent 100%);
+  transition: opacity .24s, filter .24s, background-position .4s;
+}
+
+.oz-hardcore-master .oh-map-image-separate {display: none}
+.oz-hardcore-master .oh-map[data-scope="virtual"]:not([data-single-map]) .oh-map-image {
+  inset: -6% 44% -7% -13%;
+  transform: rotate(-5deg);
+  background-position: 38% center;
+  mask-image: linear-gradient(105deg, transparent 2%, #000 25%, #000 68%, transparent 98%);
+}
+.oz-hardcore-master .oh-map[data-scope="virtual"]:not([data-single-map]) .oh-map-image-separate {
+  display: block;
+  inset: -1% -7% -10% 43%;
+  transform: rotate(6deg);
+  background-position: 69% center;
+}
+.oz-hardcore-master .oh-map[data-scope="concept"] .oh-map-image {opacity: .40}
+
+.oz-hardcore-master .oh-maps::after {
+  content: "";
+  position: absolute;
+  inset: -2% -3%;
+  background: radial-gradient(ellipse at 52% 48%,
+    color-mix(in srgb, var(--paper) 8%, transparent) 24%,
+    color-mix(in srgb, var(--paper) 48%, transparent) 85%);
+}
+
+.oz-hardcore-master .oh-graph,
+.oz-hardcore-master .oh-pins {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.oz-hardcore-master .oh-graph {
+  z-index: -1;
+  color: var(--oh-edge);
+  pointer-events: none;
+}
+.oz-hardcore-master .oh-pins {pointer-events: none}
+.oz-hardcore-master .oh-graph :is(path,line,polyline,ellipse,circle) {vector-effect: non-scaling-stroke}
+.oz-hardcore-master .oh-edge {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  opacity: .77;
+  stroke-dasharray: 3 6;
+}
+.oz-hardcore-master .oh-edge[data-state="match"] {
+  stroke-width: 2;
+  opacity: .94;
+  stroke-dasharray: 5 5;
+}
+.oz-hardcore-master .oh-edge[data-state="possible"] {opacity: .62}
+.oz-hardcore-master .oh-edge[data-state="blocked"] {opacity: .37;stroke-dasharray: 1 7}
+.oz-hardcore-master .oh-range {
+  fill: var(--oh-glow);
+  stroke: currentColor;
+  stroke-width: 1.1;
+  stroke-dasharray: 5 8;
+  opacity: .63;
+}
+.oz-hardcore-master .oh-anchor {
+  fill: var(--paper);
+  stroke: currentColor;
+  stroke-width: 1.7;
+}
+
+.oz-hardcore-master .oh-pin {
+  position: absolute;
+  top: var(--y);
+  left: var(--x);
+  transform: translate(-50%, -50%);
+  width: min(25%, 27ch);
+  max-width: 100%;
+  min-width: 0;
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  padding: 0;
+  gap: 2px;
+  text-align: start;
+  color: var(--intro-ink);
+  background: transparent;
+  border: 0;
+  pointer-events: auto;
+  overflow-wrap: anywhere;
+}
+.oz-hardcore-master .oh-pin[data-kind="place"] {
+  color: var(--accent);
+}
+/* The SVG marker is the anchor. Node labels float in its immediate vicinity. */
+.oz-hardcore-master .oh-pin[data-hot="true"] .oh-pin-kind {
+  color: var(--intro-ink);
+}
+.oz-hardcore-master .oh-pin[data-kind="place"] .oh-pin-name {
+  color: var(--accent);
+}
+.oz-hardcore-master .oh-pin[data-kind="topic"] .oh-pin-name {
+  font-style: italic;
+}
+
+.oz-hardcore-master :is(.oh-pin-kind,.oh-outcome-kind) {
+  margin: 0;
+  color: var(--accent);
+  font-size: var(--oh-label-size);
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: .085em;
+  text-transform: uppercase;
+  text-shadow: 0 1px 4px var(--paper);
+}
+.oz-hardcore-master .oh-pin-name {
+  display: block;
+  max-width: 100%;
+  font-family: var(--pin-font, var(--title-font));
+  font-size: var(--oh-pin-size);
+  font-weight: var(--pin-weight, var(--title-weight));
+  font-style: var(--pin-slant, normal);
+  line-height: 1.03;
+  letter-spacing: -.043em;
+  color: var(--pin-fg, var(--intro-ink));
+  text-wrap: balance;
+  overflow-wrap: break-word;
+  text-shadow: 0 1px 3px var(--paper), 0 0 10px var(--paper);
+}
+.oz-hardcore-master .oh-pin[style*="--pin-bg"] .oh-pin-name {
+  color: var(--pin-fg);
+  background: var(--pin-bg);
+  padding: .08em .19em .12em;
+  text-shadow: none;
+}
+.oz-hardcore-master .oh-pin-detail {
+  display: block;
+  color: var(--intro-ink);
+  font-size: clamp(12px, .95vw, 15px);
+  line-height: 1.32;
+  font-weight: 575;
+  text-wrap: pretty;
+  text-shadow: 0 1px 3px var(--paper), 0 0 9px var(--paper);
+}
+.oz-hardcore-master :is(a,button).oh-pin {
+  appearance: none;
+  cursor: pointer;
+}
+.oz-hardcore-master :is(a,button).oh-pin:hover .oh-pin-name,
+.oz-hardcore-master :is(a,button).oh-pin:focus-visible .oh-pin-name {
+  color: var(--accent);
+  filter: brightness(1.12);
+}
+
+.oz-hardcore-master .oh-outcome {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 4px;
+  position: relative;
+  min-width: 0;
+  width: min(100%, 69ch);
+  margin: 12px auto 7px;
+  text-align: center;
+}
+.oz-hardcore-master .oh-outcome::before {
+  content: "";
+  justify-self: center;
+  width: 12px;
+  height: 12px;
+  margin-block-end: 6px;
+  background: var(--accent);
+  border: 3px solid var(--paper);
+  border-radius: 50%;
+  outline: 1px solid var(--accent);
+  box-shadow: 0 0 0 7px var(--oh-glow);
+}
+#oz-web-root .oz-hardcore-master .oh-outcome-title {
+  color: var(--intro-ink);
+  font-family: var(--title-font) !important;
+  font-size: clamp(20px, 2.26vw, 36px);
+  font-weight: var(--title-weight);
+  font-style: var(--title-slant);
+  line-height: 1.08;
+  letter-spacing: -.04em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  margin: 0;
+}
+#oz-web-root .oz-hardcore-master .oh-outcome-detail {
+  color: var(--oh-copy);
+  font-family: var(--oi-sans, Arial, Helvetica, sans-serif) !important;
+  font-size: var(--oh-stage-size);
+  line-height: 1.43;
+  text-wrap: pretty;
+  margin: 1px 0 0;
+}
+
+.oz-hardcore-master :is(.oh-controls,.oh-stage-controls,.oh-stage-buttons,.oh-progress) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  color: var(--intro-ink);
+}
+.oz-hardcore-master .oh-controls {
+  margin-block: 15px 0;
+  max-width: 44ch;
+}
+.oz-hardcore-master .oh-stage-controls {
+  justify-content: center;
+  margin-block: 3px 0;
+  text-align: center;
+}
+.oz-hardcore-master .oh-progress {
+  gap: 3px;
+  flex: 1 1 12ch;
+  flex-wrap: nowrap;
+  color: var(--intro-muted);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .06em;
+}
+.oz-hardcore-master :is(.oh-controls,.oh-stage-controls,.oh-stage-buttons) > :is(button,select),
+.oz-hardcore-master .oh-details > summary {
+  appearance: none;
+  min-height: 34px;
+  max-width: 100%;
+  border: 1px solid var(--oh-control);
+  border-radius: 2px;
+  color: var(--intro-ink);
+  background: color-mix(in srgb, var(--paper) 88%, transparent);
+  font: 750 12px/1.2 var(--oi-sans, Arial, Helvetica, sans-serif);
+  padding: 5px 8px;
+  cursor: pointer;
+}
+.oz-hardcore-master .oh-controls > .oh-pause {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  font-size: 0;
+}
+.oz-hardcore-master .oh-pause::before {
+  content: "";
+  box-sizing: border-box;
+  width: 8px;
+  height: 10px;
+  border-inline: 2px solid currentColor;
+}
+.oz-hardcore-master .oh-pause[aria-pressed="true"]::before {
+  width: 0;
+  height: 0;
+  border-block: 5px solid transparent;
+  border-inline-start: 8px solid currentColor;
+  border-inline-end: 0;
+}
+.oz-hardcore-master .oh-details > summary {
+  display: inline-flex;
+  align-items: center;
+}
+.oz-hardcore-master :is(.oh-controls,.oh-stage-controls,.oh-stage-buttons) > :is(button,select):is(:hover, [aria-current="true"],[aria-pressed="true"]),
+.oz-hardcore-master .oh-details[open] > summary,
+.oz-hardcore-master .oh-details > summary:hover {
+  color: var(--cta-ink);
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.oz-hardcore-master :is(.oh-controls,.oh-stage-controls,.oh-stage-buttons,.oh-progress) > button:disabled {
+  opacity: .47;
+  cursor: default;
+}
+.oz-hardcore-master select:is(.oh-scenario-select,.oh-proposition-select) {
+  padding-inline-end: 26px;
+  background-image: linear-gradient(45deg, transparent 50%, currentColor 50%),
+                    linear-gradient(135deg, currentColor 50%, transparent 50%);
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+  background-position: calc(100% - 11px) center, calc(100% - 6px) center;
+}
+.oz-hardcore-master select:is(.oh-scenario-select,.oh-proposition-select) option {
+  color: var(--intro-ink);
+  background: var(--paper);
+}
+.oz-hardcore-master .oh-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+  white-space: nowrap;
+}
+.oz-hardcore-master .oh-details {
+  flex: none;
+  position: relative;
+  text-align: center;
+  margin-block: 8px 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--intro-muted);
+}
+.oz-hardcore-master .oh-details > :is(div,p,ul,dl) {
+  max-width: 75ch;
+  margin-inline: auto;
+  text-align: start;
+}
+.oz-hardcore-master [data-hardcore-tickers] {
+  width: 100%;
+  margin: 0;
+  min-width: 0;
+}
+
+@media (max-width: 1000px) and (min-width: 861px) {
+  .oz-hardcore-master.oz-intro {--oh-pin-size: clamp(17px, 2vw, 25px)}
+}
+
+@media (max-width: 860px) {
+  .oz-hardcore-master.oz-intro {
+    --title-size: clamp(38px, 9vw, 66px);
+    --oh-pin-size: clamp(17px, 3.8vw, 27px);
+    --oh-label-size: 10px;
+  }
+  .oz-hardcore-master .oi-fold {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+    padding: calc(var(--ohm-mast,64px) + 24px) clamp(13px, 4vw, 30px) 17px;
+    gap: 24px;
+  }
+  .oz-hardcore-master .oi-intro {padding: 0}
+  .oz-hardcore-master .oi-intro .oi-eyebrow {margin-block-end: 10px}
+  .oz-hardcore-master .oh-plot {min-height: clamp(275px, 75vw, 430px)}
+  .oz-hardcore-master .oh-map-image {
+    inset: -6% -8% -10%;
+    mask-image: linear-gradient(110deg,transparent 0%,#000 17%,#000 87%,transparent 100%);
+  }
+  .oz-hardcore-master .oh-pin {width: min(30%, 28ch)}
+  .oz-hardcore-master .oh-pin-detail {font-size: 11.5px; line-height: 1.27}
+  .oz-hardcore-master .oh-stage-controls {margin-block: 6px 1px}
+  .oz-hardcore-master .oh-outcome {margin-block-start: 10px}
+}
+
+@media (max-width: 430px) {
+  .oz-hardcore-master.oz-intro {--oh-pin-size: clamp(14px, 4.01vw, 19px)}
+  .oz-hardcore-gallery > .mast.oz-mast .ohm-mode button {
+    font-size: 8px;
+    min-height: 29px;
+    padding-inline: 4px;
+  }
+  .oz-hardcore-master .oh-pin {width: 31%}
+  .oz-hardcore-master .oh-pin-kind {font-size: 9px;letter-spacing: .055em}
+  .oz-hardcore-master .oh-plot {min-height: 315px}
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .oz-hardcore-master .oh-map-image {transition: none}
+}
+
+
+/* Localized text flows in the same composition, with the edition's native faces. */
+.oz-hardcore-master:not(:lang(en)) .oi-intro {
+  padding-inline: 0 clamp(12px, 2.5vw, 43px);
+}
+.oz-hardcore-master[data-hardcore-native] {
+  --oi-sans: var(--oz-local-sans, var(--oz63-sans, var(--oz42-sans, "Noto Sans", "DejaVu Sans", sans-serif)));
+  --oi-serif: var(--oz-local-serif, var(--oz63-serif, var(--oz42-serif, "Noto Serif", "DejaVu Serif", serif)));
+}
+.oz-hardcore-master[lang="uk"] {
+  --oi-sans: var(--oz-local-sans, "OZ Cyrillic Sans", "Noto Sans", "DejaVu Sans", sans-serif);
+  --oi-serif: var(--oz-local-serif, "OZ Cyrillic Serif", "Noto Serif", "DejaVu Serif", serif);
+}
+.oz-hardcore-master[data-hardcore-native] :is(.oi-eyebrow,.oh-pin-kind,.oh-pin-name,.oh-outcome-title) {
+  letter-spacing: normal;
+}
+#oz-web-root .oz-hardcore-master[data-hardcore-native] .oi-intro h1 {
+  line-height: 1.15;
+  letter-spacing: normal;
+}
+#oz-web-root .oz-hardcore-master[data-hardcore-native] .oh-outcome-title {line-height: 1.22}
+.oz-hardcore-master[data-hardcore-native] .oh-pin-name {line-height: 1.16}
+.oz-hardcore-master:not(:lang(en)) :is(.oh-pin-kind,.oh-pin-name) {overflow-wrap: anywhere}
+.oz-hardcore-master:not(:lang(en)) :is(.oh-pin-detail,.oh-node-details,.oh-connection-details,.oh-note) {
+  unicode-bidi: plaintext;
+}
+.oz-hardcore-master[dir="rtl"] .oh-progress {direction: ltr; unicode-bidi: isolate}
+.oz-hardcore-master[dir="rtl"] select:is(.oh-scenario-select,.oh-proposition-select) {
+  background-position: 6px center, 11px center;
+}
+.oz-hardcore-master[dir="rtl"] .oh-maps {scale: -1 1}
+
+@media (max-width: 860px) {
+  .oz-hardcore-master:not(:lang(en)) .oi-intro {padding-inline: 0}
+}
+
+/* Offsets near-zone labels on the dense Russian geography maps. The SVG
+   anchors, range ellipses and edge endpoints retain their authored positions. */
+@media (min-width: 600px) {
+  .oz-hardcore-master[lang="ru"][data-hardcore-source$="/ru/geo.json"] .oh-pin[data-node="pin-near"] {
+    translate: 0 -30px;
+  }
+}
+
+.oz-hardcore-master[lang="el"][data-hardcore-source$="/el/geo.json"] .oh-pin[data-node="pin-near"] {
+  translate: 0 -30px;
+}
+
+/* Stagger long zone captions on the stacked tablet map. */
+@media (min-width: 600px) and (max-width: 860px) {
+  .oz-hardcore-master[data-hardcore-source$="/de/geo.json"] .oh-pin[data-node="pin-near"],
+  .oz-hardcore-master[data-hardcore-source$="/uk/geo.json"] .oh-pin[data-node="pin-near"] {
+    translate: 0 -30px;
+  }
+}
+
+@font-face{font-family:"OZ Hardcore ja Sans";src:url("/assets/hardcore-master-001/fonts/ja-sans-regular.woff") format("woff");font-weight:400;font-style:normal;font-display:swap;unicode-range:U+30CC,U+52E7,U+5317,U+5448,U+57F9,U+5A92,U+5BCC,U+5C06,U+5DE3,U+5E45,U+5F7C,U+5FCD,U+5FE0,U+60A3,U+6771,U+6CA1,U+719F,U+7372,U+76CA,U+7C98,U+7D1B,U+8C37,U+8CED,U+906D,U+91B8,U+9675}
+@font-face{font-family:"OZ Hardcore ja Sans";src:url("/assets/hardcore-master-001/fonts/ja-sans-bold.woff") format("woff");font-weight:700;font-style:normal;font-display:swap;unicode-range:U+30CC,U+52E7,U+5317,U+5448,U+57F9,U+5A92,U+5BCC,U+5C06,U+5DE3,U+5E45,U+5F7C,U+5FCD,U+5FE0,U+60A3,U+6771,U+6CA1,U+719F,U+7372,U+76CA,U+7C98,U+7D1B,U+8C37,U+8CED,U+906D,U+91B8,U+9675}
+@font-face{font-family:"OZ Hardcore ja Serif";src:url("/assets/hardcore-master-001/fonts/ja-serif-regular.woff") format("woff");font-weight:400;font-style:normal;font-display:swap;unicode-range:U+30CC,U+52E7,U+5317,U+5448,U+57F9,U+5A92,U+5BCC,U+5C06,U+5DE3,U+5E45,U+5F7C,U+5FCD,U+5FE0,U+60A3,U+6771,U+6CA1,U+719F,U+7372,U+76CA,U+7C98,U+7D1B,U+8C37,U+8CED,U+906D,U+91B8,U+9675}
+@font-face{font-family:"OZ Hardcore ja Serif";src:url("/assets/hardcore-master-001/fonts/ja-serif-bold.woff") format("woff");font-weight:700;font-style:normal;font-display:swap;unicode-range:U+30CC,U+52E7,U+5317,U+5448,U+57F9,U+5A92,U+5BCC,U+5C06,U+5DE3,U+5E45,U+5F7C,U+5FCD,U+5FE0,U+60A3,U+6771,U+6CA1,U+719F,U+7372,U+76CA,U+7C98,U+7D1B,U+8C37,U+8CED,U+906D,U+91B8,U+9675}
+.oz-hardcore-master[lang="ja"] {
+  --oi-sans: "OZ 063 ja Sans", "OZ Hardcore ja Sans", sans;
+  --oi-serif: "OZ 063 ja Serif", "OZ Hardcore ja Serif", serif;
+}
+@font-face{font-family:"OZ Hardcore ko Sans";src:url("/assets/hardcore-master-001/fonts/ko-sans-regular.woff") format("woff");font-weight:400;font-style:normal;font-display:swap;unicode-range:U+AC07,U+B46C,U+B809,U+B871,U+BB50,U+C0F5,U+C20D,U+C598,U+CCA8}
+@font-face{font-family:"OZ Hardcore ko Sans";src:url("/assets/hardcore-master-001/fonts/ko-sans-bold.woff") format("woff");font-weight:700;font-style:normal;font-display:swap;unicode-range:U+AC07,U+B46C,U+B809,U+B871,U+BB50,U+C0F5,U+C20D,U+C598,U+CCA8}
+@font-face{font-family:"OZ Hardcore ko Serif";src:url("/assets/hardcore-master-001/fonts/ko-serif-regular.woff") format("woff");font-weight:400;font-style:normal;font-display:swap;unicode-range:U+AC07,U+B46C,U+B809,U+B871,U+BB50,U+C0F5,U+C20D,U+C598,U+CCA8}
+@font-face{font-family:"OZ Hardcore ko Serif";src:url("/assets/hardcore-master-001/fonts/ko-serif-bold.woff") format("woff");font-weight:700;font-style:normal;font-display:swap;unicode-range:U+AC07,U+B46C,U+B809,U+B871,U+BB50,U+C0F5,U+C20D,U+C598,U+CCA8}
+.oz-hardcore-master[lang="ko"] {
+  --oi-sans: "OZ 063 ko Sans", "OZ Hardcore ko Sans", sans;
+  --oi-serif: "OZ 063 ko Serif", "OZ Hardcore ko Serif", serif;
+}
+@font-face{font-family:"OZ Hardcore zh-hans Sans";src:url("/assets/hardcore-master-001/fonts/zh-hans-sans-regular.woff") format("woff");font-weight:400;font-style:normal;font-display:swap;unicode-range:U+4F0A,U+4F26,U+51EF,U+5211,U+5317,U+5323,U+59C6,U+5A05,U+5A1C,U+5A31,U+5DE2,U+6069,U+60A8,U+65D7,U+6731,U+67FF,U+7235,U+739B,U+7554,U+7D20,U+8389,U+8BF8,U+8C37,U+8D37,U+8D56,U+903C,U+90CA,U+9646,U+9675,U+96C7,U+989D,U+9AA4}
+@font-face{font-family:"OZ Hardcore zh-hans Sans";src:url("/assets/hardcore-master-001/fonts/zh-hans-sans-bold.woff") format("woff");font-weight:700;font-style:normal;font-display:swap;unicode-range:U+4F0A,U+4F26,U+51EF,U+5211,U+5317,U+5323,U+59C6,U+5A05,U+5A1C,U+5A31,U+5DE2,U+6069,U+60A8,U+65D7,U+6731,U+67FF,U+7235,U+739B,U+7554,U+7D20,U+8389,U+8BF8,U+8C37,U+8D37,U+8D56,U+903C,U+90CA,U+9646,U+9675,U+96C7,U+989D,U+9AA4}
+@font-face{font-family:"OZ Hardcore zh-hans Serif";src:url("/assets/hardcore-master-001/fonts/zh-hans-serif-regular.woff") format("woff");font-weight:400;font-style:normal;font-display:swap;unicode-range:U+4F0A,U+4F26,U+51EF,U+5211,U+5317,U+5323,U+59C6,U+5A05,U+5A1C,U+5A31,U+5DE2,U+6069,U+60A8,U+65D7,U+6731,U+67FF,U+7235,U+739B,U+7554,U+7D20,U+8389,U+8BF8,U+8C37,U+8D37,U+8D56,U+903C,U+90CA,U+9646,U+9675,U+96C7,U+989D,U+9AA4}
+@font-face{font-family:"OZ Hardcore zh-hans Serif";src:url("/assets/hardcore-master-001/fonts/zh-hans-serif-bold.woff") format("woff");font-weight:700;font-style:normal;font-display:swap;unicode-range:U+4F0A,U+4F26,U+51EF,U+5211,U+5317,U+5323,U+59C6,U+5A05,U+5A1C,U+5A31,U+5DE2,U+6069,U+60A8,U+65D7,U+6731,U+67FF,U+7235,U+739B,U+7554,U+7D20,U+8389,U+8BF8,U+8C37,U+8D37,U+8D56,U+903C,U+90CA,U+9646,U+9675,U+96C7,U+989D,U+9AA4}
+.oz-hardcore-master[lang="zh-hans"] {
+  --oi-sans: "OZ 063 zh-hans Sans", "OZ Hardcore zh-hans Sans", sans;
+  --oi-serif: "OZ 063 zh-hans Serif", "OZ Hardcore zh-hans Serif", serif;
+}
+@font-face{font-family:"OZ Hardcore hi Sans";src:url("/assets/hardcore-master-001/fonts/hi-sans-regular.woff") format("woff");font-weight:400;font-style:normal;font-display:swap;unicode-range:U+901,U+902,U+905,U+906,U+907,U+908,U+909,U+90A,U+90B,U+90F,U+910,U+911,U+913,U+914,U+915,U+916,U+917,U+918,U+91A,U+91B,U+91C,U+91D,U+91E,U+91F,U+920,U+921,U+922,U+923,U+924,U+925,U+926,U+927,U+928,U+92A,U+92B,U+92C,U+92D,U+92E,U+92F,U+930,U+932,U+935,U+936,U+937,U+938,U+939,U+93C,U+93E,U+93F,U+940,U+941,U+942,U+943,U+947,U+948,U+949,U+94B,U+94C,U+94D,U+964,U+200C,U+200D}
+@font-face{font-family:"OZ Hardcore hi Sans";src:url("/assets/hardcore-master-001/fonts/hi-sans-bold.woff") format("woff");font-weight:700;font-style:normal;font-display:swap;unicode-range:U+901,U+902,U+905,U+906,U+907,U+908,U+909,U+90A,U+90B,U+90F,U+910,U+911,U+913,U+914,U+915,U+916,U+917,U+918,U+91A,U+91B,U+91C,U+91D,U+91E,U+91F,U+920,U+921,U+922,U+923,U+924,U+925,U+926,U+927,U+928,U+92A,U+92B,U+92C,U+92D,U+92E,U+92F,U+930,U+932,U+935,U+936,U+937,U+938,U+939,U+93C,U+93E,U+93F,U+940,U+941,U+942,U+943,U+947,U+948,U+949,U+94B,U+94C,U+94D,U+964,U+200C,U+200D}
+@font-face{font-family:"OZ Hardcore hi Serif";src:url("/assets/hardcore-master-001/fonts/hi-serif-regular.woff") format("woff");font-weight:400;font-style:normal;font-display:swap;unicode-range:U+901,U+902,U+905,U+906,U+907,U+908,U+909,U+90A,U+90B,U+90F,U+910,U+911,U+913,U+914,U+915,U+916,U+917,U+918,U+91A,U+91B,U+91C,U+91D,U+91E,U+91F,U+920,U+921,U+922,U+923,U+924,U+925,U+926,U+927,U+928,U+92A,U+92B,U+92C,U+92D,U+92E,U+92F,U+930,U+932,U+935,U+936,U+937,U+938,U+939,U+93C,U+93E,U+93F,U+940,U+941,U+942,U+943,U+947,U+948,U+949,U+94B,U+94C,U+94D,U+964,U+200C,U+200D}
+@font-face{font-family:"OZ Hardcore hi Serif";src:url("/assets/hardcore-master-001/fonts/hi-serif-bold.woff") format("woff");font-weight:700;font-style:normal;font-display:swap;unicode-range:U+901,U+902,U+905,U+906,U+907,U+908,U+909,U+90A,U+90B,U+90F,U+910,U+911,U+913,U+914,U+915,U+916,U+917,U+918,U+91A,U+91B,U+91C,U+91D,U+91E,U+91F,U+920,U+921,U+922,U+923,U+924,U+925,U+926,U+927,U+928,U+92A,U+92B,U+92C,U+92D,U+92E,U+92F,U+930,U+932,U+935,U+936,U+937,U+938,U+939,U+93C,U+93E,U+93F,U+940,U+941,U+942,U+943,U+947,U+948,U+949,U+94B,U+94C,U+94D,U+964,U+200C,U+200D}
+.oz-hardcore-master[lang="hi"] {
+  --oi-sans: "OZ Hardcore hi Sans", "OZ 063 hi Sans", sans;
+  --oi-serif: "OZ Hardcore hi Serif", "OZ 063 hi Serif", serif;
+}
+/* OZ resource 097 */

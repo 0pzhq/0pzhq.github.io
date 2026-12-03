@@ -1,0 +1,2569 @@
+{
+  "id": "geo",
+  "route": "/cs/geo/",
+  "label": "Ve vašem okolí",
+  "propositions": [
+    {
+      "id": "around-01",
+      "label": "Moje čtvrť",
+      "headline": [
+        "Procházka je",
+        "důvod se potkat."
+      ],
+      "description": "Vyber čtvrť a podívej se, kde se tvoje oblast překrývá s oblastí někoho, kdo chce totéž.",
+      "skin": "connecting",
+      "explore": {
+        "href": "/cs/geo/#editorial-content",
+        "label": "Prozkoumej dosah v sousedství"
+      },
+      "scenarios": [
+        {
+          "id": "around-01.encounter.01",
+          "label": "Venčení psa",
+          "scope": "reach",
+          "map": 0,
+          "context": "Dosah v sousedství · Naživo",
+          "topic": {
+            "id": "demo.topic.dog-walk",
+            "label": "Venčení psa",
+            "catalogId": "oz:activity:walk-the-dogs",
+            "catalogLabel": "Vyvenčit psy",
+            "href": "/app/?topic=oz%3Aactivity%3Awalk-the-dogs"
+          },
+          "splitMap": false,
+          "identities": [
+            "companionship"
+          ],
+          "nodes": [
+            {
+              "id": "persona-u1",
+              "kind": "participant",
+              "label": "Ty",
+              "x": 19,
+              "y": 21,
+              "detail": "SPOLEČNOST",
+              "identity": "companionship",
+              "href": "/cs/roles/companionship/"
+            },
+            {
+              "id": "persona-a",
+              "kind": "participant",
+              "label": "Člověk venčící psa",
+              "x": 81,
+              "y": 21,
+              "detail": "SPOLEČNOST",
+              "identity": "companionship",
+              "href": "/cs/roles/companionship/"
+            },
+            {
+              "id": "pin-you",
+              "kind": "place",
+              "label": "Moje čtvrť",
+              "x": 35,
+              "y": 63,
+              "detail": "Vybraný Pin",
+              "range": 0.105
+            },
+            {
+              "id": "pin-near",
+              "kind": "place",
+              "label": "Západní čtvrť",
+              "x": 48,
+              "y": 55,
+              "detail": "Vybraný Pin",
+              "range": 0.105
+            },
+            {
+              "id": "pin-far",
+              "kind": "place",
+              "label": "Východní čtvrť",
+              "x": 65,
+              "y": 64,
+              "detail": "Vybraný Pin",
+              "range": 0.075
+            },
+            {
+              "id": "encounter-topic",
+              "kind": "topic",
+              "label": "Venčení psa",
+              "x": 50,
+              "y": 84,
+              "detail": "Osobně",
+              "href": "/app/?topic=oz%3Aactivity%3Awalk-the-dogs"
+            },
+            {
+              "id": "persona-b",
+              "kind": "participant",
+              "label": "Čtenář knih",
+              "x": 80,
+              "y": 43,
+              "detail": "Knihy · Mimo dosah"
+            }
+          ],
+          "edges": [
+            {
+              "from": "persona-u1",
+              "to": "pin-you",
+              "state": "possible"
+            },
+            {
+              "from": "persona-a",
+              "to": "pin-near",
+              "state": "possible"
+            },
+            {
+              "from": "persona-u1",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "persona-a",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "persona-b",
+              "to": "pin-far",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Dost blízko na procházku.",
+            "detail": "Tvoje oblast se překrývá s oblastí člověka, který venčí psa. Čtenář je mimo dosah, který sis zvolil."
+          },
+          "source": {
+            "catalog": "OZ-FOLD-CATALOG-001",
+            "section": "geo",
+            "scenario": "around-01",
+            "encounter": "around-01.encounter.01",
+            "wires": [
+              "wire0",
+              "wire1"
+            ],
+            "items": [
+              "around-01.tx.01-01",
+              "around-01.tx.02-01"
+            ],
+            "active": [
+              {
+                "txId": "around-01.tx.01-01",
+                "wire": "wire0",
+                "persona": "u1",
+                "human": "around-01.human.you",
+                "pin": "you",
+                "domain": "demo.metro",
+                "topic": "demo.topic.dog-walk",
+                "role": "companionship",
+                "part": "DO",
+                "mode": "LOCAL"
+              },
+              {
+                "txId": "around-01.tx.02-01",
+                "wire": "wire1",
+                "persona": "a",
+                "human": "around-01.human.a",
+                "pin": "near",
+                "domain": "demo.metro",
+                "topic": "demo.topic.dog-walk",
+                "role": "companionship",
+                "part": "DO",
+                "mode": "LOCAL"
+              }
+            ]
+          },
+          "notes": [],
+          "durationMs": 4200,
+          "stages": [
+            {
+              "id": "participation",
+              "label": "Mimo dosah",
+              "durationMs": 1800,
+              "edges": [
+                {
+                  "from": "persona-u1",
+                  "to": "pin-you",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-b",
+                  "to": "pin-far",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-u1",
+                  "to": "book-choice",
+                  "state": "blocked"
+                },
+                {
+                  "from": "persona-b",
+                  "to": "book-choice",
+                  "state": "blocked"
+                }
+              ],
+              "outcome": {
+                "title": "Stejné knihy. Jiné oblasti.",
+                "detail": "Oba si chcete povídat o knihách. Východní čtvrť je mimo oblast, kterou sis zvolil."
+              },
+              "topic": {
+                "id": "demo.topic.books",
+                "label": "Knihy"
+              },
+              "context": "Dosah v sousedství · Východní čtvrť",
+              "nodes": [
+                {
+                  "id": "pin-you",
+                  "kind": "place",
+                  "label": "Moje čtvrť",
+                  "x": 35,
+                  "y": 63,
+                  "detail": "Vybraný Pin",
+                  "range": 0.105
+                },
+                {
+                  "id": "pin-near",
+                  "kind": "place",
+                  "label": "Západní čtvrť",
+                  "x": 48,
+                  "y": 55,
+                  "detail": "Vybraný Pin",
+                  "range": 0.105
+                },
+                {
+                  "id": "pin-far",
+                  "kind": "place",
+                  "label": "Východní čtvrť",
+                  "x": 65,
+                  "y": 64,
+                  "detail": "Vybraný Pin",
+                  "range": 0.075
+                },
+                {
+                  "id": "persona-u1",
+                  "kind": "participant",
+                  "label": "Ty",
+                  "x": 19,
+                  "y": 19,
+                  "detail": "Sdílet zážitky ze čtení"
+                },
+                {
+                  "id": "persona-b",
+                  "kind": "participant",
+                  "label": "Čtenář knih",
+                  "x": 81,
+                  "y": 19,
+                  "detail": "Sdílet zážitky ze čtení"
+                },
+                {
+                  "id": "book-choice",
+                  "kind": "topic",
+                  "label": "Knihy",
+                  "x": 50,
+                  "y": 84,
+                  "detail": "Žádná společná oblast"
+                }
+              ]
+            },
+            {
+              "id": "possibility",
+              "label": "Příležitost",
+              "durationMs": 2400,
+              "edges": [
+                {
+                  "from": "persona-u1",
+                  "to": "pin-you",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-a",
+                  "to": "pin-near",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-u1",
+                  "to": "encounter-topic",
+                  "state": "match"
+                },
+                {
+                  "from": "persona-a",
+                  "to": "encounter-topic",
+                  "state": "match"
+                },
+                {
+                  "from": "persona-b",
+                  "to": "pin-far",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Dost blízko na procházku.",
+                "detail": "Tvoje oblast se překrývá s oblastí člověka, který venčí psa. Čtenář je mimo dosah, který sis zvolil."
+              }
+            }
+          ]
+        }
+      ],
+      "source": {
+        "catalog": "OZ-FOLD-CATALOG-001",
+        "section": "geo",
+        "scenario": "around-01",
+        "configuration": {
+          "seed": 419,
+          "personas": [
+            {
+              "id": "u1",
+              "color": "#e4d59e",
+              "side": "left",
+              "face": null,
+              "variant": 0,
+              "owner": "you",
+              "index": 1,
+              "labelKey": "around-01.persona.u1.name"
+            },
+            {
+              "id": "a",
+              "color": "#b7cda7",
+              "side": "right",
+              "face": 4,
+              "variant": 2,
+              "owner": "a",
+              "index": 1,
+              "labelKey": "around-01.persona.a.name"
+            },
+            {
+              "id": "b",
+              "color": "#c9b9f0",
+              "side": "right",
+              "face": 1,
+              "variant": 3,
+              "owner": "b",
+              "index": 2,
+              "labelKey": "around-01.persona.b.name"
+            }
+          ],
+          "pins": [
+            {
+              "id": "you",
+              "land": "park",
+              "icon": "",
+              "r": 0.105,
+              "labelKey": "around-01.pin.you.label"
+            },
+            {
+              "id": "near",
+              "land": "cafe",
+              "icon": "",
+              "r": 0.105,
+              "labelKey": "around-01.pin.near.label"
+            },
+            {
+              "id": "far",
+              "land": "school",
+              "icon": "",
+              "r": 0.075,
+              "labelKey": "around-01.pin.far.label"
+            }
+          ],
+          "order": [
+            "you",
+            "near",
+            "far"
+          ],
+          "links": [
+            {
+              "id": "wire0",
+              "person": "u1",
+              "pin": "you",
+              "side": "left",
+              "items": [
+                {
+                  "what": "DOG WALK",
+                  "role": "connecting",
+                  "sym": "friends",
+                  "color": "#e3c481",
+                  "mode": "LOCAL",
+                  "refinement": "COMPANIONSHIP",
+                  "txId": "around-01.tx.01-01",
+                  "topicId": "demo.topic.dog-walk",
+                  "interest": "DO",
+                  "participation": "LOCAL"
+                },
+                {
+                  "what": "BOOKS",
+                  "role": "expressing",
+                  "sym": "learn",
+                  "color": "#8cd4e9",
+                  "mode": "LOCAL",
+                  "refinement": "EXPERIENCES",
+                  "txId": "around-01.tx.01-02",
+                  "topicId": "demo.topic.books",
+                  "interest": "EXPLORE",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "around-01.human.you"
+            },
+            {
+              "id": "wire1",
+              "person": "a",
+              "pin": "near",
+              "side": "right",
+              "items": [
+                {
+                  "what": "DOG WALK",
+                  "role": "connecting",
+                  "sym": "friends",
+                  "color": "#e3c481",
+                  "mode": "LOCAL",
+                  "refinement": "COMPANIONSHIP",
+                  "txId": "around-01.tx.02-01",
+                  "topicId": "demo.topic.dog-walk",
+                  "interest": "DO",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "around-01.human.a"
+            },
+            {
+              "id": "wire2",
+              "person": "b",
+              "pin": "far",
+              "side": "right",
+              "items": [
+                {
+                  "what": "BOOKS",
+                  "role": "expressing",
+                  "sym": "learn",
+                  "color": "#8cd4e9",
+                  "mode": "LOCAL",
+                  "refinement": "EXPERIENCES",
+                  "txId": "around-01.tx.03-01",
+                  "topicId": "demo.topic.books",
+                  "interest": "EXPLORE",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "around-01.human.b"
+            }
+          ],
+          "extended": "around",
+          "scale": 0,
+          "catalogId": "around-01",
+          "editorial": {
+            "title_key": "around-01.title",
+            "caption_key": "around-01.caption",
+            "secondary_caption_key": "around-01.secondary-caption",
+            "story_key": "around-01.story",
+            "realization_key": "around-01.realization",
+            "selection_reason_key": "around-01.selection-reason",
+            "accessible_summary_key": "around-01.accessible-summary"
+          },
+          "encounterOrder": [
+            {
+              "id": "around-01.encounter.01",
+              "items": [
+                "around-01.tx.01-01",
+                "around-01.tx.02-01"
+              ],
+              "wires": [
+                "wire0",
+                "wire1"
+              ]
+            }
+          ]
+        },
+        "editorial": {
+          "title": "My neighbourhood",
+          "caption": "A walk within the area you chose.",
+          "secondary_caption": "Illustrative possibilities · not live participants.",
+          "story": "You want a dog walk and enjoy talking about books. Your neighbourhood coverage overlaps the dog walker’s chosen west district. The book reader’s east district does not overlap it.",
+          "realization": "A compatible interest outside relevant coverage is not an encounter yet.",
+          "selection_reason": "A real blocked counterpart makes geographic coverage causal rather than decorative.",
+          "accessible_summary": "You want a dog walk and enjoy talking about books. Your neighbourhood coverage overlaps the dog walker’s chosen west district. The book reader’s east district does not overlap it. This is a fictional illustration, not live network activity."
+        },
+        "humanLabels": {
+          "you": "You",
+          "a": "Dog walker",
+          "b": "Book reader"
+        },
+        "personaLabels": {
+          "u1": "You",
+          "a": "Dog walker",
+          "b": "Book reader"
+        },
+        "placeLabels": {
+          "you": "My neighbourhood",
+          "near": "West district",
+          "far": "East district"
+        },
+        "branches": [],
+        "participation": [
+          {
+            "txId": "around-01.tx.01-01",
+            "wire": "wire0",
+            "persona": "u1",
+            "human": "around-01.human.you",
+            "pin": "you",
+            "domain": "demo.metro",
+            "topic": "demo.topic.dog-walk",
+            "role": "companionship",
+            "part": "DO",
+            "mode": "LOCAL"
+          },
+          {
+            "txId": "around-01.tx.01-02",
+            "wire": "wire0",
+            "persona": "u1",
+            "human": "around-01.human.you",
+            "pin": "you",
+            "domain": "demo.metro",
+            "topic": "demo.topic.books",
+            "role": "experiences",
+            "part": "EXPLORE",
+            "mode": "LOCAL"
+          },
+          {
+            "txId": "around-01.tx.02-01",
+            "wire": "wire1",
+            "persona": "a",
+            "human": "around-01.human.a",
+            "pin": "near",
+            "domain": "demo.metro",
+            "topic": "demo.topic.dog-walk",
+            "role": "companionship",
+            "part": "DO",
+            "mode": "LOCAL"
+          },
+          {
+            "txId": "around-01.tx.03-01",
+            "wire": "wire2",
+            "persona": "b",
+            "human": "around-01.human.b",
+            "pin": "far",
+            "domain": "demo.metro",
+            "topic": "demo.topic.books",
+            "role": "experiences",
+            "part": "EXPLORE",
+            "mode": "LOCAL"
+          }
+        ],
+        "interaction": {
+          "scenarioTabs": "Proposition selector, same source catalog IDs",
+          "encounterTimeline": "Ordered scenario chooser with matched participants and timed stages",
+          "pinAndPersonaFocus": "Selectable graph nodes and their relevant connections",
+          "pause": "Page content play and pause control while tickers continue"
+        }
+      }
+    },
+    {
+      "id": "around-02",
+      "label": "Moje město",
+      "headline": [
+        "Rozšiř oblast.",
+        "Najdi jiný důvod."
+      ],
+      "description": "Lidé i zájmy zůstávají stejní. Pin s dosahem po celém městě zahrne i čtvrť, kterou si vybral čtenář.",
+      "skin": "exploring",
+      "explore": {
+        "href": "/cs/geo/#editorial-content",
+        "label": "Podívej se, jak se mění dosah"
+      },
+      "scenarios": [
+        {
+          "id": "around-02.encounter.01",
+          "label": "Knihy",
+          "scope": "reach",
+          "map": 0,
+          "context": "Dosah po celém městě · Východní čtvrť",
+          "topic": {
+            "id": "demo.topic.books",
+            "label": "Knihy"
+          },
+          "splitMap": false,
+          "identities": [
+            "experiences"
+          ],
+          "nodes": [
+            {
+              "id": "persona-u1",
+              "kind": "participant",
+              "label": "Ty",
+              "x": 19,
+              "y": 21,
+              "detail": "ZKUŠENOSTI",
+              "identity": "experiences",
+              "href": "/cs/roles/experiences/"
+            },
+            {
+              "id": "persona-b",
+              "kind": "participant",
+              "label": "Čtenář knih",
+              "x": 81,
+              "y": 21,
+              "detail": "ZKUŠENOSTI",
+              "identity": "experiences",
+              "href": "/cs/roles/experiences/"
+            },
+            {
+              "id": "pin-you",
+              "kind": "place",
+              "label": "Moje město",
+              "x": 35,
+              "y": 63,
+              "detail": "Vybraný Pin",
+              "range": 0.265
+            },
+            {
+              "id": "pin-near",
+              "kind": "place",
+              "label": "Západní čtvrť",
+              "x": 48,
+              "y": 55,
+              "detail": "Vybraný Pin",
+              "range": 0.105
+            },
+            {
+              "id": "pin-far",
+              "kind": "place",
+              "label": "Východní čtvrť",
+              "x": 65,
+              "y": 64,
+              "detail": "Vybraný Pin",
+              "range": 0.075
+            },
+            {
+              "id": "encounter-topic",
+              "kind": "topic",
+              "label": "Knihy",
+              "x": 50,
+              "y": 84,
+              "detail": "Osobně"
+            }
+          ],
+          "edges": [
+            {
+              "from": "persona-u1",
+              "to": "pin-you",
+              "state": "possible"
+            },
+            {
+              "from": "persona-b",
+              "to": "pin-far",
+              "state": "possible"
+            },
+            {
+              "from": "persona-u1",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "persona-b",
+              "to": "encounter-topic",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "Teď vás propojují i knihy.",
+            "detail": "Tvoje oblast po celém městě zasahuje do východní čtvrti čtenáře. Oba si chcete popovídat o tom, co jste četli."
+          },
+          "source": {
+            "catalog": "OZ-FOLD-CATALOG-001",
+            "section": "geo",
+            "scenario": "around-02",
+            "encounter": "around-02.encounter.01",
+            "wires": [
+              "wire0",
+              "wire2"
+            ],
+            "items": [
+              "around-02.tx.01-02",
+              "around-02.tx.03-01"
+            ],
+            "active": [
+              {
+                "txId": "around-02.tx.01-02",
+                "wire": "wire0",
+                "persona": "u1",
+                "human": "around-02.human.you",
+                "pin": "you",
+                "domain": "demo.metro",
+                "topic": "demo.topic.books",
+                "role": "experiences",
+                "part": "EXPLORE",
+                "mode": "LOCAL"
+              },
+              {
+                "txId": "around-02.tx.03-01",
+                "wire": "wire2",
+                "persona": "b",
+                "human": "around-02.human.b",
+                "pin": "far",
+                "domain": "demo.metro",
+                "topic": "demo.topic.books",
+                "role": "experiences",
+                "part": "EXPLORE",
+                "mode": "LOCAL"
+              }
+            ]
+          },
+          "notes": [],
+          "durationMs": 3600,
+          "stages": [
+            {
+              "id": "participation",
+              "label": "Účast",
+              "durationMs": 1200,
+              "edges": [
+                {
+                  "from": "persona-u1",
+                  "to": "pin-you",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-b",
+                  "to": "pin-far",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Oblast je vybraná.",
+                "detail": "Obrysy znázorňují zvolené Piny. Jejich překryv může upozornit na vhodný společný zájem."
+              }
+            },
+            {
+              "id": "possibility",
+              "label": "Příležitost",
+              "durationMs": 2400,
+              "edges": [
+                {
+                  "from": "persona-u1",
+                  "to": "pin-you",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-b",
+                  "to": "pin-far",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-u1",
+                  "to": "encounter-topic",
+                  "state": "match"
+                },
+                {
+                  "from": "persona-b",
+                  "to": "encounter-topic",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "Teď vás propojují i knihy.",
+                "detail": "Tvoje oblast po celém městě zasahuje do východní čtvrti čtenáře. Oba si chcete popovídat o tom, co jste četli."
+              }
+            }
+          ]
+        },
+        {
+          "id": "around-02.encounter.02",
+          "label": "Venčení psa",
+          "scope": "reach",
+          "map": 0,
+          "context": "Dosah po celém městě · Západní čtvrť",
+          "topic": {
+            "id": "demo.topic.dog-walk",
+            "label": "Venčení psa",
+            "catalogId": "oz:activity:walk-the-dogs",
+            "catalogLabel": "Vyvenčit psy",
+            "href": "/app/?topic=oz%3Aactivity%3Awalk-the-dogs"
+          },
+          "splitMap": false,
+          "identities": [
+            "companionship"
+          ],
+          "nodes": [
+            {
+              "id": "persona-u1",
+              "kind": "participant",
+              "label": "Ty",
+              "x": 19,
+              "y": 21,
+              "detail": "SPOLEČNOST",
+              "identity": "companionship",
+              "href": "/cs/roles/companionship/"
+            },
+            {
+              "id": "persona-a",
+              "kind": "participant",
+              "label": "Člověk venčící psa",
+              "x": 81,
+              "y": 21,
+              "detail": "SPOLEČNOST",
+              "identity": "companionship",
+              "href": "/cs/roles/companionship/"
+            },
+            {
+              "id": "pin-you",
+              "kind": "place",
+              "label": "Moje město",
+              "x": 35,
+              "y": 63,
+              "detail": "Vybraný Pin",
+              "range": 0.265
+            },
+            {
+              "id": "pin-near",
+              "kind": "place",
+              "label": "Západní čtvrť",
+              "x": 48,
+              "y": 55,
+              "detail": "Vybraný Pin",
+              "range": 0.105
+            },
+            {
+              "id": "pin-far",
+              "kind": "place",
+              "label": "Východní čtvrť",
+              "x": 65,
+              "y": 64,
+              "detail": "Vybraný Pin",
+              "range": 0.075
+            },
+            {
+              "id": "encounter-topic",
+              "kind": "topic",
+              "label": "Venčení psa",
+              "x": 50,
+              "y": 84,
+              "detail": "Osobně",
+              "href": "/app/?topic=oz%3Aactivity%3Awalk-the-dogs"
+            }
+          ],
+          "edges": [
+            {
+              "from": "persona-u1",
+              "to": "pin-you",
+              "state": "possible"
+            },
+            {
+              "from": "persona-a",
+              "to": "pin-near",
+              "state": "possible"
+            },
+            {
+              "from": "persona-u1",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "persona-a",
+              "to": "encounter-topic",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "Procházka pořád vyhovuje.",
+            "detail": "Tvoje větší oblast zahrnuje i západní čtvrť, kde druhá osoba venčí psa."
+          },
+          "source": {
+            "catalog": "OZ-FOLD-CATALOG-001",
+            "section": "geo",
+            "scenario": "around-02",
+            "encounter": "around-02.encounter.02",
+            "wires": [
+              "wire0",
+              "wire1"
+            ],
+            "items": [
+              "around-02.tx.01-01",
+              "around-02.tx.02-01"
+            ],
+            "active": [
+              {
+                "txId": "around-02.tx.01-01",
+                "wire": "wire0",
+                "persona": "u1",
+                "human": "around-02.human.you",
+                "pin": "you",
+                "domain": "demo.metro",
+                "topic": "demo.topic.dog-walk",
+                "role": "companionship",
+                "part": "DO",
+                "mode": "LOCAL"
+              },
+              {
+                "txId": "around-02.tx.02-01",
+                "wire": "wire1",
+                "persona": "a",
+                "human": "around-02.human.a",
+                "pin": "near",
+                "domain": "demo.metro",
+                "topic": "demo.topic.dog-walk",
+                "role": "companionship",
+                "part": "DO",
+                "mode": "LOCAL"
+              }
+            ]
+          },
+          "notes": [],
+          "durationMs": 3600,
+          "stages": [
+            {
+              "id": "participation",
+              "label": "Účast",
+              "durationMs": 1200,
+              "edges": [
+                {
+                  "from": "persona-u1",
+                  "to": "pin-you",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-a",
+                  "to": "pin-near",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Oblast je vybraná.",
+                "detail": "Obrysy znázorňují zvolené Piny. Jejich překryv může upozornit na vhodný společný zájem."
+              }
+            },
+            {
+              "id": "possibility",
+              "label": "Příležitost",
+              "durationMs": 2400,
+              "edges": [
+                {
+                  "from": "persona-u1",
+                  "to": "pin-you",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-a",
+                  "to": "pin-near",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-u1",
+                  "to": "encounter-topic",
+                  "state": "match"
+                },
+                {
+                  "from": "persona-a",
+                  "to": "encounter-topic",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "Procházka pořád vyhovuje.",
+                "detail": "Tvoje větší oblast zahrnuje i západní čtvrť, kde druhá osoba venčí psa."
+              }
+            }
+          ]
+        }
+      ],
+      "source": {
+        "catalog": "OZ-FOLD-CATALOG-001",
+        "section": "geo",
+        "scenario": "around-02",
+        "configuration": {
+          "seed": 419,
+          "personas": [
+            {
+              "id": "u1",
+              "color": "#e4d59e",
+              "side": "left",
+              "face": null,
+              "variant": 0,
+              "owner": "you",
+              "index": 1,
+              "labelKey": "around-02.persona.u1.name"
+            },
+            {
+              "id": "a",
+              "color": "#b7cda7",
+              "side": "right",
+              "face": 4,
+              "variant": 2,
+              "owner": "a",
+              "index": 1,
+              "labelKey": "around-02.persona.a.name"
+            },
+            {
+              "id": "b",
+              "color": "#c9b9f0",
+              "side": "right",
+              "face": 1,
+              "variant": 3,
+              "owner": "b",
+              "index": 2,
+              "labelKey": "around-02.persona.b.name"
+            }
+          ],
+          "pins": [
+            {
+              "id": "you",
+              "land": "park",
+              "icon": "",
+              "r": 0.265,
+              "labelKey": "around-02.pin.you.label"
+            },
+            {
+              "id": "near",
+              "land": "cafe",
+              "icon": "",
+              "r": 0.105,
+              "labelKey": "around-02.pin.near.label"
+            },
+            {
+              "id": "far",
+              "land": "school",
+              "icon": "",
+              "r": 0.075,
+              "labelKey": "around-02.pin.far.label"
+            }
+          ],
+          "order": [
+            "you",
+            "near",
+            "far"
+          ],
+          "links": [
+            {
+              "id": "wire0",
+              "person": "u1",
+              "pin": "you",
+              "side": "left",
+              "items": [
+                {
+                  "what": "DOG WALK",
+                  "role": "connecting",
+                  "sym": "friends",
+                  "color": "#e3c481",
+                  "mode": "LOCAL",
+                  "refinement": "COMPANIONSHIP",
+                  "txId": "around-02.tx.01-01",
+                  "topicId": "demo.topic.dog-walk",
+                  "interest": "DO",
+                  "participation": "LOCAL"
+                },
+                {
+                  "what": "BOOKS",
+                  "role": "expressing",
+                  "sym": "learn",
+                  "color": "#8cd4e9",
+                  "mode": "LOCAL",
+                  "refinement": "EXPERIENCES",
+                  "txId": "around-02.tx.01-02",
+                  "topicId": "demo.topic.books",
+                  "interest": "EXPLORE",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "around-02.human.you"
+            },
+            {
+              "id": "wire1",
+              "person": "a",
+              "pin": "near",
+              "side": "right",
+              "items": [
+                {
+                  "what": "DOG WALK",
+                  "role": "connecting",
+                  "sym": "friends",
+                  "color": "#e3c481",
+                  "mode": "LOCAL",
+                  "refinement": "COMPANIONSHIP",
+                  "txId": "around-02.tx.02-01",
+                  "topicId": "demo.topic.dog-walk",
+                  "interest": "DO",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "around-02.human.a"
+            },
+            {
+              "id": "wire2",
+              "person": "b",
+              "pin": "far",
+              "side": "right",
+              "items": [
+                {
+                  "what": "BOOKS",
+                  "role": "expressing",
+                  "sym": "learn",
+                  "color": "#8cd4e9",
+                  "mode": "LOCAL",
+                  "refinement": "EXPERIENCES",
+                  "txId": "around-02.tx.03-01",
+                  "topicId": "demo.topic.books",
+                  "interest": "EXPLORE",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "around-02.human.b"
+            }
+          ],
+          "extended": "around",
+          "scale": 1,
+          "catalogId": "around-02",
+          "editorial": {
+            "title_key": "around-02.title",
+            "caption_key": "around-02.caption",
+            "secondary_caption_key": "around-02.secondary-caption",
+            "story_key": "around-02.story",
+            "realization_key": "around-02.realization",
+            "selection_reason_key": "around-02.selection-reason",
+            "accessible_summary_key": "around-02.accessible-summary"
+          },
+          "encounterOrder": [
+            {
+              "id": "around-02.encounter.01",
+              "items": [
+                "around-02.tx.01-02",
+                "around-02.tx.03-01"
+              ],
+              "wires": [
+                "wire0",
+                "wire2"
+              ]
+            },
+            {
+              "id": "around-02.encounter.02",
+              "items": [
+                "around-02.tx.01-01",
+                "around-02.tx.02-01"
+              ],
+              "wires": [
+                "wire0",
+                "wire1"
+              ]
+            }
+          ]
+        },
+        "editorial": {
+          "title": "My city",
+          "caption": "Widen the area. Another person becomes relevant.",
+          "secondary_caption": "Illustrative possibilities · not live participants.",
+          "story": "The same people, Topics and peer areas remain. You widen your participation from neighbourhood to city; the book reader’s selected east district now overlaps yours too.",
+          "realization": "Changing only your coverage can enable an additional compatible encounter.",
+          "selection_reason": "A controlled comparison with the previous tab isolates the effect of geography.",
+          "accessible_summary": "The same people, Topics and peer areas remain. You widen your participation from neighbourhood to city; the book reader’s selected east district now overlaps yours too. This is a fictional illustration, not live network activity."
+        },
+        "humanLabels": {
+          "you": "You",
+          "a": "Dog walker",
+          "b": "Book reader"
+        },
+        "personaLabels": {
+          "u1": "You",
+          "a": "Dog walker",
+          "b": "Book reader"
+        },
+        "placeLabels": {
+          "you": "My city",
+          "near": "West district",
+          "far": "East district"
+        },
+        "branches": [],
+        "participation": [
+          {
+            "txId": "around-02.tx.01-01",
+            "wire": "wire0",
+            "persona": "u1",
+            "human": "around-02.human.you",
+            "pin": "you",
+            "domain": "demo.metro",
+            "topic": "demo.topic.dog-walk",
+            "role": "companionship",
+            "part": "DO",
+            "mode": "LOCAL"
+          },
+          {
+            "txId": "around-02.tx.01-02",
+            "wire": "wire0",
+            "persona": "u1",
+            "human": "around-02.human.you",
+            "pin": "you",
+            "domain": "demo.metro",
+            "topic": "demo.topic.books",
+            "role": "experiences",
+            "part": "EXPLORE",
+            "mode": "LOCAL"
+          },
+          {
+            "txId": "around-02.tx.02-01",
+            "wire": "wire1",
+            "persona": "a",
+            "human": "around-02.human.a",
+            "pin": "near",
+            "domain": "demo.metro",
+            "topic": "demo.topic.dog-walk",
+            "role": "companionship",
+            "part": "DO",
+            "mode": "LOCAL"
+          },
+          {
+            "txId": "around-02.tx.03-01",
+            "wire": "wire2",
+            "persona": "b",
+            "human": "around-02.human.b",
+            "pin": "far",
+            "domain": "demo.metro",
+            "topic": "demo.topic.books",
+            "role": "experiences",
+            "part": "EXPLORE",
+            "mode": "LOCAL"
+          }
+        ],
+        "interaction": {
+          "scenarioTabs": "Proposition selector, same source catalog IDs",
+          "encounterTimeline": "Ordered scenario chooser with matched participants and timed stages",
+          "pinAndPersonaFocus": "Selectable graph nodes and their relevant connections",
+          "pause": "Page content play and pause control while tickers continue"
+        }
+      }
+    },
+    {
+      "id": "around-03",
+      "label": "Můj region",
+      "headline": [
+        "O kousek dál.",
+        "Je co dalšího sdílet."
+      ],
+      "description": "Vyber si region pro činnosti, které dávají smysl i mimo jednu čtvrť.",
+      "skin": "off-leash",
+      "explore": {
+        "href": "/cs/geo/#editorial-content",
+        "label": "Prozkoumej regionální dosah"
+      },
+      "scenarios": [
+        {
+          "id": "around-03.encounter.01",
+          "label": "Turistika",
+          "scope": "reach",
+          "map": 3,
+          "context": "Regionální dosah · Říční údolí",
+          "topic": {
+            "id": "demo.topic.hiking",
+            "label": "Turistika",
+            "catalogId": "oz:od:90070300000000000",
+            "catalogLabel": "Pěší turistika",
+            "href": "/app/?topic=oz%3Aod%3A90070300000000000"
+          },
+          "splitMap": false,
+          "identities": [
+            "companionship"
+          ],
+          "nodes": [
+            {
+              "id": "persona-u1",
+              "kind": "participant",
+              "label": "Ty",
+              "x": 19,
+              "y": 21,
+              "detail": "SPOLEČNOST",
+              "identity": "companionship",
+              "href": "/cs/roles/companionship/"
+            },
+            {
+              "id": "persona-a",
+              "kind": "participant",
+              "label": "Společník na túry",
+              "x": 81,
+              "y": 21,
+              "detail": "SPOLEČNOST",
+              "identity": "companionship",
+              "href": "/cs/roles/companionship/"
+            },
+            {
+              "id": "pin-you",
+              "kind": "place",
+              "label": "Můj region",
+              "x": 35,
+              "y": 63,
+              "detail": "Vybraný Pin",
+              "range": 0.265
+            },
+            {
+              "id": "pin-near",
+              "kind": "place",
+              "label": "Říční údolí",
+              "x": 48,
+              "y": 55,
+              "detail": "Vybraný Pin",
+              "range": 0.105
+            },
+            {
+              "id": "pin-far",
+              "kind": "place",
+              "label": "Severní kopce",
+              "x": 65,
+              "y": 64,
+              "detail": "Vybraný Pin",
+              "range": 0.075
+            },
+            {
+              "id": "encounter-topic",
+              "kind": "topic",
+              "label": "Turistika",
+              "x": 50,
+              "y": 84,
+              "detail": "Osobně",
+              "href": "/app/?topic=oz%3Aod%3A90070300000000000"
+            }
+          ],
+          "edges": [
+            {
+              "from": "persona-u1",
+              "to": "pin-you",
+              "state": "possible"
+            },
+            {
+              "from": "persona-a",
+              "to": "pin-near",
+              "state": "possible"
+            },
+            {
+              "from": "persona-u1",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "persona-a",
+              "to": "encounter-topic",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "Procházka údolím.",
+            "detail": "Údolí řeky spadá do vybraného regionu. Někdo další tam chce vyrazit na túru."
+          },
+          "source": {
+            "catalog": "OZ-FOLD-CATALOG-001",
+            "section": "geo",
+            "scenario": "around-03",
+            "encounter": "around-03.encounter.01",
+            "wires": [
+              "wire0",
+              "wire1"
+            ],
+            "items": [
+              "around-03.tx.01-01",
+              "around-03.tx.02-01"
+            ],
+            "active": [
+              {
+                "txId": "around-03.tx.01-01",
+                "wire": "wire0",
+                "persona": "u1",
+                "human": "around-03.human.you",
+                "pin": "you",
+                "domain": "demo.region",
+                "topic": "demo.topic.hiking",
+                "role": "companionship",
+                "part": "DO",
+                "mode": "LOCAL"
+              },
+              {
+                "txId": "around-03.tx.02-01",
+                "wire": "wire1",
+                "persona": "a",
+                "human": "around-03.human.a",
+                "pin": "near",
+                "domain": "demo.region",
+                "topic": "demo.topic.hiking",
+                "role": "companionship",
+                "part": "DO",
+                "mode": "LOCAL"
+              }
+            ]
+          },
+          "notes": [],
+          "durationMs": 3600,
+          "stages": [
+            {
+              "id": "participation",
+              "label": "Účast",
+              "durationMs": 1200,
+              "edges": [
+                {
+                  "from": "persona-u1",
+                  "to": "pin-you",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-a",
+                  "to": "pin-near",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Oblast je vybraná.",
+                "detail": "Obrysy znázorňují zvolené Piny. Jejich překryv může upozornit na vhodný společný zájem."
+              }
+            },
+            {
+              "id": "possibility",
+              "label": "Příležitost",
+              "durationMs": 2400,
+              "edges": [
+                {
+                  "from": "persona-u1",
+                  "to": "pin-you",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-a",
+                  "to": "pin-near",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-u1",
+                  "to": "encounter-topic",
+                  "state": "match"
+                },
+                {
+                  "from": "persona-a",
+                  "to": "encounter-topic",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "Procházka údolím.",
+                "detail": "Údolí řeky spadá do vybraného regionu. Někdo další tam chce vyrazit na túru."
+              }
+            }
+          ]
+        },
+        {
+          "id": "around-03.encounter.02",
+          "label": "Pozorování ptáků",
+          "scope": "reach",
+          "map": 3,
+          "context": "Regionální dosah · Severní kopce",
+          "topic": {
+            "id": "demo.topic.birdwatching",
+            "label": "Pozorování ptáků",
+            "catalogId": "oz:activity:go-birdwatching",
+            "catalogLabel": "Jít pozorovat ptáky",
+            "href": "/app/?topic=oz%3Aactivity%3Ago-birdwatching"
+          },
+          "splitMap": false,
+          "identities": [
+            "learning",
+            "expertise"
+          ],
+          "nodes": [
+            {
+              "id": "persona-u1",
+              "kind": "participant",
+              "label": "Ty",
+              "x": 19,
+              "y": 21,
+              "detail": "UČÍM SE",
+              "identity": "learning",
+              "href": "/cs/roles/learning/"
+            },
+            {
+              "id": "persona-b",
+              "kind": "participant",
+              "label": "Pozorovatel ptáků",
+              "x": 81,
+              "y": 21,
+              "detail": "ODBORNOST",
+              "identity": "expertise",
+              "href": "/cs/roles/expertise/"
+            },
+            {
+              "id": "pin-you",
+              "kind": "place",
+              "label": "Můj region",
+              "x": 35,
+              "y": 63,
+              "detail": "Vybraný Pin",
+              "range": 0.265
+            },
+            {
+              "id": "pin-near",
+              "kind": "place",
+              "label": "Říční údolí",
+              "x": 48,
+              "y": 55,
+              "detail": "Vybraný Pin",
+              "range": 0.105
+            },
+            {
+              "id": "pin-far",
+              "kind": "place",
+              "label": "Severní kopce",
+              "x": 65,
+              "y": 64,
+              "detail": "Vybraný Pin",
+              "range": 0.075
+            },
+            {
+              "id": "encounter-topic",
+              "kind": "topic",
+              "label": "Pozorování ptáků",
+              "x": 50,
+              "y": 84,
+              "detail": "Osobně",
+              "href": "/app/?topic=oz%3Aactivity%3Ago-birdwatching"
+            }
+          ],
+          "edges": [
+            {
+              "from": "persona-u1",
+              "to": "pin-you",
+              "state": "possible"
+            },
+            {
+              "from": "persona-b",
+              "to": "pin-far",
+              "state": "possible"
+            },
+            {
+              "from": "persona-u1",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "persona-b",
+              "to": "encounter-topic",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "Nauč se rozpoznávat ptáky.",
+            "detail": "Severní kopce se také překrývají s vybraným regionem. Tamní pozorovatel ptáků nabízí své zkušenosti."
+          },
+          "source": {
+            "catalog": "OZ-FOLD-CATALOG-001",
+            "section": "geo",
+            "scenario": "around-03",
+            "encounter": "around-03.encounter.02",
+            "wires": [
+              "wire0",
+              "wire2"
+            ],
+            "items": [
+              "around-03.tx.01-02",
+              "around-03.tx.03-01"
+            ],
+            "active": [
+              {
+                "txId": "around-03.tx.01-02",
+                "wire": "wire0",
+                "persona": "u1",
+                "human": "around-03.human.you",
+                "pin": "you",
+                "domain": "demo.region",
+                "topic": "demo.topic.birdwatching",
+                "role": "learning",
+                "part": "EXPLORE",
+                "mode": "LOCAL"
+              },
+              {
+                "txId": "around-03.tx.03-01",
+                "wire": "wire2",
+                "persona": "b",
+                "human": "around-03.human.b",
+                "pin": "far",
+                "domain": "demo.region",
+                "topic": "demo.topic.birdwatching",
+                "role": "expertise",
+                "part": "EXPLORE",
+                "mode": "LOCAL"
+              }
+            ]
+          },
+          "notes": [],
+          "durationMs": 3600,
+          "stages": [
+            {
+              "id": "participation",
+              "label": "Účast",
+              "durationMs": 1200,
+              "edges": [
+                {
+                  "from": "persona-u1",
+                  "to": "pin-you",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-b",
+                  "to": "pin-far",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Oblast je vybraná.",
+                "detail": "Obrysy znázorňují zvolené Piny. Jejich překryv může upozornit na vhodný společný zájem."
+              }
+            },
+            {
+              "id": "possibility",
+              "label": "Příležitost",
+              "durationMs": 2400,
+              "edges": [
+                {
+                  "from": "persona-u1",
+                  "to": "pin-you",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-b",
+                  "to": "pin-far",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-u1",
+                  "to": "encounter-topic",
+                  "state": "match"
+                },
+                {
+                  "from": "persona-b",
+                  "to": "encounter-topic",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "Nauč se rozpoznávat ptáky.",
+                "detail": "Severní kopce se také překrývají s vybraným regionem. Tamní pozorovatel ptáků nabízí své zkušenosti."
+              }
+            }
+          ]
+        }
+      ],
+      "source": {
+        "catalog": "OZ-FOLD-CATALOG-001",
+        "section": "geo",
+        "scenario": "around-03",
+        "configuration": {
+          "seed": 1476,
+          "personas": [
+            {
+              "id": "u1",
+              "color": "#e4d59e",
+              "side": "left",
+              "face": null,
+              "variant": 0,
+              "owner": "you",
+              "index": 1,
+              "labelKey": "around-03.persona.u1.name"
+            },
+            {
+              "id": "a",
+              "color": "#b7cda7",
+              "side": "right",
+              "face": 0,
+              "variant": 2,
+              "owner": "a",
+              "index": 1,
+              "labelKey": "around-03.persona.a.name"
+            },
+            {
+              "id": "b",
+              "color": "#c9b9f0",
+              "side": "right",
+              "face": 3,
+              "variant": 3,
+              "owner": "b",
+              "index": 2,
+              "labelKey": "around-03.persona.b.name"
+            }
+          ],
+          "pins": [
+            {
+              "id": "you",
+              "land": "park",
+              "icon": "",
+              "r": 0.265,
+              "labelKey": "around-03.pin.you.label"
+            },
+            {
+              "id": "near",
+              "land": "park",
+              "icon": "",
+              "r": 0.105,
+              "labelKey": "around-03.pin.near.label"
+            },
+            {
+              "id": "far",
+              "land": "park",
+              "icon": "",
+              "r": 0.075,
+              "labelKey": "around-03.pin.far.label"
+            }
+          ],
+          "order": [
+            "you",
+            "near",
+            "far"
+          ],
+          "links": [
+            {
+              "id": "wire0",
+              "person": "u1",
+              "pin": "you",
+              "side": "left",
+              "items": [
+                {
+                  "what": "HIKING",
+                  "role": "connecting",
+                  "sym": "sport",
+                  "color": "#efad80",
+                  "mode": "LOCAL",
+                  "refinement": "COMPANIONSHIP",
+                  "txId": "around-03.tx.01-01",
+                  "topicId": "demo.topic.hiking",
+                  "interest": "DO",
+                  "participation": "LOCAL"
+                },
+                {
+                  "what": "BIRDWATCHING",
+                  "role": "exploring",
+                  "sym": "learn",
+                  "color": "#8cd4e9",
+                  "mode": "LOCAL",
+                  "refinement": "LEARNING",
+                  "txId": "around-03.tx.01-02",
+                  "topicId": "demo.topic.birdwatching",
+                  "interest": "EXPLORE",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.region",
+              "human": "around-03.human.you"
+            },
+            {
+              "id": "wire1",
+              "person": "a",
+              "pin": "near",
+              "side": "right",
+              "items": [
+                {
+                  "what": "HIKING",
+                  "role": "connecting",
+                  "sym": "sport",
+                  "color": "#efad80",
+                  "mode": "LOCAL",
+                  "refinement": "COMPANIONSHIP",
+                  "txId": "around-03.tx.02-01",
+                  "topicId": "demo.topic.hiking",
+                  "interest": "DO",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.region",
+              "human": "around-03.human.a"
+            },
+            {
+              "id": "wire2",
+              "person": "b",
+              "pin": "far",
+              "side": "right",
+              "items": [
+                {
+                  "what": "BIRDWATCHING",
+                  "role": "offering",
+                  "sym": "learn",
+                  "color": "#8cd4e9",
+                  "mode": "LOCAL",
+                  "refinement": "EXPERTISE",
+                  "txId": "around-03.tx.03-01",
+                  "topicId": "demo.topic.birdwatching",
+                  "interest": "EXPLORE",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.region",
+              "human": "around-03.human.b"
+            }
+          ],
+          "extended": "around",
+          "scale": 2,
+          "river": true,
+          "rural": true,
+          "catalogId": "around-03",
+          "editorial": {
+            "title_key": "around-03.title",
+            "caption_key": "around-03.caption",
+            "secondary_caption_key": "around-03.secondary-caption",
+            "story_key": "around-03.story",
+            "realization_key": "around-03.realization",
+            "selection_reason_key": "around-03.selection-reason",
+            "accessible_summary_key": "around-03.accessible-summary"
+          },
+          "encounterOrder": [
+            {
+              "id": "around-03.encounter.01",
+              "items": [
+                "around-03.tx.01-01",
+                "around-03.tx.02-01"
+              ],
+              "wires": [
+                "wire0",
+                "wire1"
+              ]
+            },
+            {
+              "id": "around-03.encounter.02",
+              "items": [
+                "around-03.tx.01-02",
+                "around-03.tx.03-01"
+              ],
+              "wires": [
+                "wire0",
+                "wire2"
+              ]
+            }
+          ]
+        },
+        "editorial": {
+          "title": "My region",
+          "caption": "Some interests need a wider area.",
+          "secondary_caption": "Illustrative possibilities · not live participants.",
+          "story": "You choose your region for hiking company and learning to recognize birds. A walker chooses the river valley; a knowledgeable birdwatcher chooses the northern hills. Both areas overlap your selected region.",
+          "realization": "Regional participation can connect interests spread across different local areas.",
+          "selection_reason": "Outdoor interests give a practical reason to widen coverage while the map remains schematic.",
+          "accessible_summary": "You choose your region for hiking company and learning to recognize birds. A walker chooses the river valley; a knowledgeable birdwatcher chooses the northern hills. Both areas overlap your selected region. This is a fictional illustration, not live network activity."
+        },
+        "humanLabels": {
+          "you": "You",
+          "a": "Hiking companion",
+          "b": "Birdwatcher"
+        },
+        "personaLabels": {
+          "u1": "You",
+          "a": "Hiking companion",
+          "b": "Birdwatcher"
+        },
+        "placeLabels": {
+          "you": "My region",
+          "near": "River valley",
+          "far": "Northern hills"
+        },
+        "branches": [],
+        "participation": [
+          {
+            "txId": "around-03.tx.01-01",
+            "wire": "wire0",
+            "persona": "u1",
+            "human": "around-03.human.you",
+            "pin": "you",
+            "domain": "demo.region",
+            "topic": "demo.topic.hiking",
+            "role": "companionship",
+            "part": "DO",
+            "mode": "LOCAL"
+          },
+          {
+            "txId": "around-03.tx.01-02",
+            "wire": "wire0",
+            "persona": "u1",
+            "human": "around-03.human.you",
+            "pin": "you",
+            "domain": "demo.region",
+            "topic": "demo.topic.birdwatching",
+            "role": "learning",
+            "part": "EXPLORE",
+            "mode": "LOCAL"
+          },
+          {
+            "txId": "around-03.tx.02-01",
+            "wire": "wire1",
+            "persona": "a",
+            "human": "around-03.human.a",
+            "pin": "near",
+            "domain": "demo.region",
+            "topic": "demo.topic.hiking",
+            "role": "companionship",
+            "part": "DO",
+            "mode": "LOCAL"
+          },
+          {
+            "txId": "around-03.tx.03-01",
+            "wire": "wire2",
+            "persona": "b",
+            "human": "around-03.human.b",
+            "pin": "far",
+            "domain": "demo.region",
+            "topic": "demo.topic.birdwatching",
+            "role": "expertise",
+            "part": "EXPLORE",
+            "mode": "LOCAL"
+          }
+        ],
+        "interaction": {
+          "scenarioTabs": "Proposition selector, same source catalog IDs",
+          "encounterTimeline": "Ordered scenario chooser with matched participants and timed stages",
+          "pinAndPersonaFocus": "Selectable graph nodes and their relevant connections",
+          "pause": "Page content play and pause control while tickers continue"
+        }
+      }
+    },
+    {
+      "id": "around-04",
+      "label": "Moje země",
+      "headline": [
+        "Celá země.",
+        "Místní znalost."
+      ],
+      "description": "Najdi lidi se zkušenostmi s železnicí z různých částí země a vyměňte si postřehy online.",
+      "skin": "networking",
+      "explore": {
+        "href": "/cs/local-virtual/",
+        "label": "Prozkoumej online účast"
+      },
+      "scenarios": [
+        {
+          "id": "around-04.encounter.01",
+          "label": "Cesty vlakem",
+          "scope": "virtual",
+          "map": 2,
+          "context": "Celostátní dosah · Online · Západní region",
+          "topic": {
+            "id": "demo.topic.train-trips",
+            "label": "Cesty vlakem",
+            "catalogId": "oz:od:90061000000000000",
+            "catalogLabel": "Železnice",
+            "href": "/app/?topic=oz%3Aod%3A90061000000000000"
+          },
+          "splitMap": false,
+          "identities": [
+            "experiences"
+          ],
+          "nodes": [
+            {
+              "id": "persona-u1",
+              "kind": "participant",
+              "label": "Ty",
+              "x": 19,
+              "y": 21,
+              "detail": "ZKUŠENOSTI",
+              "identity": "experiences",
+              "href": "/cs/roles/experiences/"
+            },
+            {
+              "id": "persona-a",
+              "kind": "participant",
+              "label": "Cestovatel západní trasou",
+              "x": 81,
+              "y": 21,
+              "detail": "ZKUŠENOSTI",
+              "identity": "experiences",
+              "href": "/cs/roles/experiences/"
+            },
+            {
+              "id": "pin-you",
+              "kind": "place",
+              "label": "Moje země",
+              "x": 35,
+              "y": 63,
+              "detail": "Vybraný Pin",
+              "range": 0.265
+            },
+            {
+              "id": "pin-near",
+              "kind": "place",
+              "label": "Západní region",
+              "x": 48,
+              "y": 55,
+              "detail": "Vybraný Pin",
+              "range": 0.105
+            },
+            {
+              "id": "pin-far",
+              "kind": "place",
+              "label": "Východní region",
+              "x": 65,
+              "y": 64,
+              "detail": "Vybraný Pin",
+              "range": 0.075
+            },
+            {
+              "id": "encounter-topic",
+              "kind": "topic",
+              "label": "Cesty vlakem",
+              "x": 50,
+              "y": 84,
+              "detail": "Online",
+              "href": "/app/?topic=oz%3Aod%3A90061000000000000"
+            }
+          ],
+          "edges": [
+            {
+              "from": "persona-u1",
+              "to": "pin-you",
+              "state": "possible"
+            },
+            {
+              "from": "persona-a",
+              "to": "pin-near",
+              "state": "possible"
+            },
+            {
+              "from": "persona-u1",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "persona-a",
+              "to": "encounter-topic",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "Najdi cestu na západ.",
+            "detail": "Porovnej cesty vlakem s někým, kdo si vybral západní region."
+          },
+          "source": {
+            "catalog": "OZ-FOLD-CATALOG-001",
+            "section": "geo",
+            "scenario": "around-04",
+            "encounter": "around-04.encounter.01",
+            "wires": [
+              "wire0",
+              "wire1"
+            ],
+            "items": [
+              "around-04.tx.01-01",
+              "around-04.tx.02-01"
+            ],
+            "active": [
+              {
+                "txId": "around-04.tx.01-01",
+                "wire": "wire0",
+                "persona": "u1",
+                "human": "around-04.human.you",
+                "pin": "you",
+                "domain": "demo.country",
+                "topic": "demo.topic.train-trips",
+                "role": "experiences",
+                "part": "EXPLORE",
+                "mode": "VIRTUAL"
+              },
+              {
+                "txId": "around-04.tx.02-01",
+                "wire": "wire1",
+                "persona": "a",
+                "human": "around-04.human.a",
+                "pin": "near",
+                "domain": "demo.country",
+                "topic": "demo.topic.train-trips",
+                "role": "experiences",
+                "part": "EXPLORE",
+                "mode": "VIRTUAL"
+              }
+            ]
+          },
+          "notes": [],
+          "durationMs": 3600,
+          "stages": [
+            {
+              "id": "participation",
+              "label": "Účast",
+              "durationMs": 1200,
+              "edges": [
+                {
+                  "from": "persona-u1",
+                  "to": "pin-you",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-a",
+                  "to": "pin-near",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Oblast je vybraná.",
+                "detail": "Obrysy znázorňují zvolené Piny. Jejich překryv může upozornit na vhodný společný zájem."
+              }
+            },
+            {
+              "id": "possibility",
+              "label": "Příležitost",
+              "durationMs": 2400,
+              "edges": [
+                {
+                  "from": "persona-u1",
+                  "to": "pin-you",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-a",
+                  "to": "pin-near",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-u1",
+                  "to": "encounter-topic",
+                  "state": "match"
+                },
+                {
+                  "from": "persona-a",
+                  "to": "encounter-topic",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "Najdi cestu na západ.",
+                "detail": "Porovnej cesty vlakem s někým, kdo si vybral západní region."
+              }
+            }
+          ]
+        },
+        {
+          "id": "around-04.encounter.02",
+          "label": "Cesty vlakem",
+          "scope": "virtual",
+          "map": 2,
+          "context": "Celostátní dosah · Online · Východní region",
+          "topic": {
+            "id": "demo.topic.train-trips",
+            "label": "Cesty vlakem",
+            "catalogId": "oz:od:90061000000000000",
+            "catalogLabel": "Železnice",
+            "href": "/app/?topic=oz%3Aod%3A90061000000000000"
+          },
+          "splitMap": false,
+          "identities": [
+            "experiences"
+          ],
+          "nodes": [
+            {
+              "id": "persona-u1",
+              "kind": "participant",
+              "label": "Ty",
+              "x": 19,
+              "y": 21,
+              "detail": "ZKUŠENOSTI",
+              "identity": "experiences",
+              "href": "/cs/roles/experiences/"
+            },
+            {
+              "id": "persona-b",
+              "kind": "participant",
+              "label": "Cestovatel východní trasou",
+              "x": 81,
+              "y": 21,
+              "detail": "ZKUŠENOSTI",
+              "identity": "experiences",
+              "href": "/cs/roles/experiences/"
+            },
+            {
+              "id": "pin-you",
+              "kind": "place",
+              "label": "Moje země",
+              "x": 35,
+              "y": 63,
+              "detail": "Vybraný Pin",
+              "range": 0.265
+            },
+            {
+              "id": "pin-near",
+              "kind": "place",
+              "label": "Západní region",
+              "x": 48,
+              "y": 55,
+              "detail": "Vybraný Pin",
+              "range": 0.105
+            },
+            {
+              "id": "pin-far",
+              "kind": "place",
+              "label": "Východní region",
+              "x": 65,
+              "y": 64,
+              "detail": "Vybraný Pin",
+              "range": 0.075
+            },
+            {
+              "id": "encounter-topic",
+              "kind": "topic",
+              "label": "Cesty vlakem",
+              "x": 50,
+              "y": 84,
+              "detail": "Online",
+              "href": "/app/?topic=oz%3Aod%3A90061000000000000"
+            }
+          ],
+          "edges": [
+            {
+              "from": "persona-u1",
+              "to": "pin-you",
+              "state": "possible"
+            },
+            {
+              "from": "persona-b",
+              "to": "pin-far",
+              "state": "possible"
+            },
+            {
+              "from": "persona-u1",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "persona-b",
+              "to": "encounter-topic",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "Najdi cestu na východ.",
+            "detail": "Výměna zkušeností s někým, kdo cestuje na východě, ti nabídne jiný pohled."
+          },
+          "source": {
+            "catalog": "OZ-FOLD-CATALOG-001",
+            "section": "geo",
+            "scenario": "around-04",
+            "encounter": "around-04.encounter.02",
+            "wires": [
+              "wire0",
+              "wire2"
+            ],
+            "items": [
+              "around-04.tx.01-01",
+              "around-04.tx.03-01"
+            ],
+            "active": [
+              {
+                "txId": "around-04.tx.01-01",
+                "wire": "wire0",
+                "persona": "u1",
+                "human": "around-04.human.you",
+                "pin": "you",
+                "domain": "demo.country",
+                "topic": "demo.topic.train-trips",
+                "role": "experiences",
+                "part": "EXPLORE",
+                "mode": "VIRTUAL"
+              },
+              {
+                "txId": "around-04.tx.03-01",
+                "wire": "wire2",
+                "persona": "b",
+                "human": "around-04.human.b",
+                "pin": "far",
+                "domain": "demo.country",
+                "topic": "demo.topic.train-trips",
+                "role": "experiences",
+                "part": "EXPLORE",
+                "mode": "VIRTUAL"
+              }
+            ]
+          },
+          "notes": [],
+          "durationMs": 3600,
+          "stages": [
+            {
+              "id": "participation",
+              "label": "Účast",
+              "durationMs": 1200,
+              "edges": [
+                {
+                  "from": "persona-u1",
+                  "to": "pin-you",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-b",
+                  "to": "pin-far",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Oblast je vybraná.",
+                "detail": "Obrysy znázorňují zvolené Piny. Jejich překryv může upozornit na vhodný společný zájem."
+              }
+            },
+            {
+              "id": "possibility",
+              "label": "Příležitost",
+              "durationMs": 2400,
+              "edges": [
+                {
+                  "from": "persona-u1",
+                  "to": "pin-you",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-b",
+                  "to": "pin-far",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-u1",
+                  "to": "encounter-topic",
+                  "state": "match"
+                },
+                {
+                  "from": "persona-b",
+                  "to": "encounter-topic",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "Najdi cestu na východ.",
+                "detail": "Výměna zkušeností s někým, kdo cestuje na východě, ti nabídne jiný pohled."
+              }
+            }
+          ]
+        }
+      ],
+      "source": {
+        "catalog": "OZ-FOLD-CATALOG-001",
+        "section": "geo",
+        "scenario": "around-04",
+        "configuration": {
+          "seed": 1493,
+          "personas": [
+            {
+              "id": "u1",
+              "color": "#e4d59e",
+              "side": "left",
+              "face": null,
+              "variant": 0,
+              "owner": "you",
+              "index": 1,
+              "labelKey": "around-04.persona.u1.name"
+            },
+            {
+              "id": "a",
+              "color": "#b7cda7",
+              "side": "right",
+              "face": 5,
+              "variant": 2,
+              "owner": "a",
+              "index": 1,
+              "labelKey": "around-04.persona.a.name"
+            },
+            {
+              "id": "b",
+              "color": "#c9b9f0",
+              "side": "right",
+              "face": 2,
+              "variant": 3,
+              "owner": "b",
+              "index": 2,
+              "labelKey": "around-04.persona.b.name"
+            }
+          ],
+          "pins": [
+            {
+              "id": "you",
+              "land": "business",
+              "icon": "",
+              "r": 0.265,
+              "labelKey": "around-04.pin.you.label"
+            },
+            {
+              "id": "near",
+              "land": "cafe",
+              "icon": "",
+              "r": 0.105,
+              "labelKey": "around-04.pin.near.label"
+            },
+            {
+              "id": "far",
+              "land": "school",
+              "icon": "",
+              "r": 0.075,
+              "labelKey": "around-04.pin.far.label"
+            }
+          ],
+          "order": [
+            "you",
+            "near",
+            "far"
+          ],
+          "links": [
+            {
+              "id": "wire0",
+              "person": "u1",
+              "pin": "you",
+              "side": "left",
+              "items": [
+                {
+                  "what": "TRAIN TRIPS",
+                  "role": "expressing",
+                  "sym": "learn",
+                  "color": "#8cd4e9",
+                  "mode": "VIRTUAL",
+                  "refinement": "EXPERIENCES",
+                  "txId": "around-04.tx.01-01",
+                  "topicId": "demo.topic.train-trips",
+                  "interest": "EXPLORE",
+                  "participation": "VIRTUAL"
+                }
+              ],
+              "domain": "demo.country",
+              "human": "around-04.human.you"
+            },
+            {
+              "id": "wire1",
+              "person": "a",
+              "pin": "near",
+              "side": "right",
+              "items": [
+                {
+                  "what": "TRAIN TRIPS",
+                  "role": "expressing",
+                  "sym": "learn",
+                  "color": "#8cd4e9",
+                  "mode": "VIRTUAL",
+                  "refinement": "EXPERIENCES",
+                  "txId": "around-04.tx.02-01",
+                  "topicId": "demo.topic.train-trips",
+                  "interest": "EXPLORE",
+                  "participation": "VIRTUAL"
+                }
+              ],
+              "domain": "demo.country",
+              "human": "around-04.human.a"
+            },
+            {
+              "id": "wire2",
+              "person": "b",
+              "pin": "far",
+              "side": "right",
+              "items": [
+                {
+                  "what": "TRAIN TRIPS",
+                  "role": "expressing",
+                  "sym": "learn",
+                  "color": "#8cd4e9",
+                  "mode": "VIRTUAL",
+                  "refinement": "EXPERIENCES",
+                  "txId": "around-04.tx.03-01",
+                  "topicId": "demo.topic.train-trips",
+                  "interest": "EXPLORE",
+                  "participation": "VIRTUAL"
+                }
+              ],
+              "domain": "demo.country",
+              "human": "around-04.human.b"
+            }
+          ],
+          "extended": "around",
+          "scale": 3,
+          "river": true,
+          "rural": true,
+          "catalogId": "around-04",
+          "editorial": {
+            "title_key": "around-04.title",
+            "caption_key": "around-04.caption",
+            "secondary_caption_key": "around-04.secondary-caption",
+            "story_key": "around-04.story",
+            "realization_key": "around-04.realization",
+            "selection_reason_key": "around-04.selection-reason",
+            "accessible_summary_key": "around-04.accessible-summary"
+          },
+          "encounterOrder": [
+            {
+              "id": "around-04.encounter.01",
+              "items": [
+                "around-04.tx.01-01",
+                "around-04.tx.02-01"
+              ],
+              "wires": [
+                "wire0",
+                "wire1"
+              ]
+            },
+            {
+              "id": "around-04.encounter.02",
+              "items": [
+                "around-04.tx.01-01",
+                "around-04.tx.03-01"
+              ],
+              "wires": [
+                "wire0",
+                "wire2"
+              ]
+            }
+          ]
+        },
+        "editorial": {
+          "title": "My country",
+          "caption": "Local knowledge can matter across the country.",
+          "secondary_caption": "Illustrative possibilities · not live participants.",
+          "story": "You want to exchange railway-trip experiences across your country online. One participant chooses the western region; another chooses the eastern region. Each has a compatible overlap with your country-wide interest.",
+          "realization": "A broad chosen area can bring together geographically relevant knowledge without claiming anyone is nearby.",
+          "selection_reason": "Planning a train trip provides an everyday reason for country-wide scope and keeps the geographic choice central.",
+          "accessible_summary": "You want to exchange railway-trip experiences across your country online. One participant chooses the western region; another chooses the eastern region. Each has a compatible overlap with your country-wide interest. This is a fictional illustration, not live network activity."
+        },
+        "humanLabels": {
+          "you": "You",
+          "a": "Western-route traveller",
+          "b": "Eastern-route traveller"
+        },
+        "personaLabels": {
+          "u1": "You",
+          "a": "Western-route traveller",
+          "b": "Eastern-route traveller"
+        },
+        "placeLabels": {
+          "you": "My country",
+          "near": "Western region",
+          "far": "Eastern region"
+        },
+        "branches": [],
+        "participation": [
+          {
+            "txId": "around-04.tx.01-01",
+            "wire": "wire0",
+            "persona": "u1",
+            "human": "around-04.human.you",
+            "pin": "you",
+            "domain": "demo.country",
+            "topic": "demo.topic.train-trips",
+            "role": "experiences",
+            "part": "EXPLORE",
+            "mode": "VIRTUAL"
+          },
+          {
+            "txId": "around-04.tx.02-01",
+            "wire": "wire1",
+            "persona": "a",
+            "human": "around-04.human.a",
+            "pin": "near",
+            "domain": "demo.country",
+            "topic": "demo.topic.train-trips",
+            "role": "experiences",
+            "part": "EXPLORE",
+            "mode": "VIRTUAL"
+          },
+          {
+            "txId": "around-04.tx.03-01",
+            "wire": "wire2",
+            "persona": "b",
+            "human": "around-04.human.b",
+            "pin": "far",
+            "domain": "demo.country",
+            "topic": "demo.topic.train-trips",
+            "role": "experiences",
+            "part": "EXPLORE",
+            "mode": "VIRTUAL"
+          }
+        ],
+        "interaction": {
+          "scenarioTabs": "Proposition selector, same source catalog IDs",
+          "encounterTimeline": "Ordered scenario chooser with matched participants and timed stages",
+          "pinAndPersonaFocus": "Selectable graph nodes and their relevant connections",
+          "pause": "Page content play and pause control while tickers continue"
+        }
+      }
+    }
+  ]
+}

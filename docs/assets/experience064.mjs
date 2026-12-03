@@ -1,7 +1,9 @@
 // Shared website scene continuity. The client and the host contract are unchanged.
+import {stageFor} from "../oz-031/oz-pnb-stage.mjs";
 export default function ({document, window, requestAnimationFrame, signal}) {
   const root = document.querySelector('.oz32-page');
   if (!root) return;
+  const stage=stageFor(root);
   const portals = [...root.querySelectorAll('[data-oz-context-entry]')].map(link => ({
     link, href: link.getAttribute('href'), label: link.getAttribute('aria-label'),
     word: link.querySelector('.portal-word'), wordHTML: link.querySelector('.portal-word')?.innerHTML,
@@ -20,7 +22,8 @@ export default function ({document, window, requestAnimationFrame, signal}) {
 
   function selectedScene() {
     try {
-      const anchor = root.querySelector('#' + CSS.escape(decodeURIComponent(location.hash.slice(1))));
+      const hash=stage && stage.phase!=='committed' && stage.destination ? new URL(stage.destination,location.href).hash : location.hash;
+      const anchor = root.querySelector('#' + CSS.escape(decodeURIComponent(hash.slice(1))));
       return anchor?.closest('[data-oz32-topic][data-oz-scene-label]') || null;
     } catch { return null; }
   }
@@ -55,7 +58,7 @@ export default function ({document, window, requestAnimationFrame, signal}) {
         if (first?.nodeType === 3 && first.nodeValue !== value) first.nodeValue = value;
       }
     }
-    if (scene?.classList.contains('oz64-scene-context')) scene.focus({preventScroll: true});
+    if ((!stage || stage.phase==='committed') && scene?.classList.contains('oz64-scene-context')) scene.focus({preventScroll: true});
   }
 
   function syncDynamic() {
@@ -79,6 +82,7 @@ export default function ({document, window, requestAnimationFrame, signal}) {
   syncDynamic();
   syncPosition();
   requestAnimationFrame(syncPosition);
+  if(stage)stage.defer(()=>({finalize(){if(!signal?.aborted)syncPosition();}}),{reversible:true});
 }
 
-/* OZ resource 065 */
+/* OZ resource 102 */

@@ -1,0 +1,653 @@
+{
+  "id": "moods",
+  "route": "/zh/moods/",
+  "label": "心情",
+  "propositions": [
+    {
+      "id": "different-response",
+      "label": "同一时刻",
+      "headline": [
+        "一次安静的聊天。",
+        "两种感受。"
+      ],
+      "description": "同一时刻，可以有两种很不同的感受。",
+      "skin": "nosy",
+      "explore": {
+        "href": "/zh/moods/#editorial-content",
+        "label": "看看心情会带来什么变化"
+      },
+      "scenarios": [
+        {
+          "id": "nosy",
+          "label": "🔍好奇",
+          "scope": "concept",
+          "map": 0,
+          "context": "群聊突然安静下来。",
+          "identities": [
+            "nosy"
+          ],
+          "nodes": [
+            {
+              "id": "moment",
+              "kind": "topic",
+              "label": "安静的群聊",
+              "x": 24,
+              "y": 52,
+              "detail": "群聊突然安静下来。"
+            },
+            {
+              "id": "choice",
+              "kind": "persona",
+              "label": "你的回应",
+              "x": 64,
+              "y": 29,
+              "detail": "问问发生了什么",
+              "href": "/zh/moods/nosy/",
+              "identity": "nosy"
+            },
+            {
+              "id": "direction",
+              "kind": "possibility",
+              "label": "问问发生了什么",
+              "x": 74,
+              "y": 74,
+              "detail": "先从好奇心开始。"
+            }
+          ],
+          "edges": [
+            {
+              "from": "moment",
+              "to": "choice",
+              "state": "possible"
+            },
+            {
+              "from": "choice",
+              "to": "direction",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "等等，我错过什么了？跟我说说。",
+            "detail": "先从好奇心开始。",
+            "href": "/zh/moods/nosy/"
+          },
+          "source": {
+            "html": "/moods/index.html [data-oz33-micro=\"mood\"]",
+            "option": "0",
+            "identity": "nosy",
+            "identityHref": "/moods/nosy/"
+          }
+        },
+        {
+          "id": "locked-in",
+          "label": "🎯专注",
+          "scope": "concept",
+          "map": 1,
+          "context": "群聊突然安静下来。",
+          "identities": [
+            "locked-in"
+          ],
+          "nodes": [
+            {
+              "id": "moment",
+              "kind": "topic",
+              "label": "安静的群聊",
+              "x": 24,
+              "y": 52,
+              "detail": "群聊突然安静下来。"
+            },
+            {
+              "id": "choice",
+              "kind": "persona",
+              "label": "你的回应",
+              "x": 64,
+              "y": 29,
+              "detail": "保留你的关注点",
+              "href": "/zh/moods/locked-in/",
+              "identity": "locked-in"
+            },
+            {
+              "id": "direction",
+              "kind": "possibility",
+              "label": "保留你的关注点",
+              "x": 74,
+              "y": 74,
+              "detail": "安静也可以是难得的停顿。"
+            }
+          ],
+          "edges": [
+            {
+              "from": "moment",
+              "to": "choice",
+              "state": "possible"
+            },
+            {
+              "from": "choice",
+              "to": "direction",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "太好了，终于没有打扰。",
+            "detail": "安静也可以是难得的停顿。",
+            "href": "/zh/moods/locked-in/"
+          },
+          "source": {
+            "html": "/moods/index.html [data-oz33-micro=\"mood\"]",
+            "option": "1",
+            "identity": "locked-in",
+            "identityHref": "/moods/locked-in/"
+          }
+        }
+      ]
+    },
+    {
+      "id": "room-for-feeling",
+      "label": "感受如何",
+      "headline": [
+        "带着今天的心情",
+        "来见面。"
+      ],
+      "description": "一起玩、一起做，或只是坐在一起，按你当下的状态来。",
+      "skin": "soft",
+      "explore": {
+        "href": "/zh/moods/#editorial-content",
+        "label": "查看所有示例"
+      },
+      "scenarios": [
+        {
+          "id": "spark-1",
+          "label": "一起做一首歌",
+          "scope": "concept",
+          "map": 0,
+          "context": "难熬的一天",
+          "identities": [
+            "in-my-feels"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "你",
+              "x": 19,
+              "y": 32,
+              "detail": "难熬的一天",
+              "identity": "in-my-feels"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "一起做一首歌",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Amake-a-track-together"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "一位鼓手",
+              "x": 81,
+              "y": 32,
+              "detail": "音乐可以装下那种感受"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "有位鼓手能听出你糟糕的一天里藏着一首歌。",
+            "href": "/app/?topic=oz%3Aactivity%3Amake-a-track-together"
+          },
+          "source": {
+            "html": "/moods/index.html#spark-1",
+            "topicId": "oz:activity:make-a-track-together",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Amake-a-track-together"
+          },
+          "topic": "oz:activity:make-a-track-together"
+        },
+        {
+          "id": "spark-2",
+          "label": "在星空下过一晚",
+          "scope": "local",
+          "map": 1,
+          "context": "感觉四面墙都在逼近",
+          "identities": [
+            "itchy"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "你",
+              "x": 19,
+              "y": 32,
+              "detail": "感觉四面墙都在逼近",
+              "identity": "itchy"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "在星空下过一晚",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Aspend-a-night-under-the-stars"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "另一个夜猫子",
+              "x": 81,
+              "y": 32,
+              "detail": "他们也想换个环境"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "当四面墙都像在逼近时，有个人和你一起出城。",
+            "href": "/app/?topic=oz%3Aactivity%3Aspend-a-night-under-the-stars"
+          },
+          "source": {
+            "html": "/moods/index.html#spark-2",
+            "topicId": "oz:activity:spend-a-night-under-the-stars",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Aspend-a-night-under-the-stars"
+          },
+          "topic": "oz:activity:spend-a-night-under-the-stars"
+        },
+        {
+          "id": "spark-3",
+          "label": "体验陶艺",
+          "scope": "local",
+          "map": 2,
+          "context": "能放开手脚的空间",
+          "identities": [
+            "soft"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "你",
+              "x": 19,
+              "y": 32,
+              "detail": "能放开手脚的空间",
+              "identity": "soft"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "体验陶艺",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Atry-pottery"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "另一个玩陶泥的人",
+              "x": 81,
+              "y": 32,
+              "detail": "对方也喜欢慢慢来"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "陶泥、同伴，还有把东西做得歪歪扭扭的自由。",
+            "href": "/app/?topic=oz%3Aactivity%3Atry-pottery"
+          },
+          "source": {
+            "html": "/moods/index.html#spark-3",
+            "topicId": "oz:activity:try-pottery",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Atry-pottery"
+          },
+          "topic": "oz:activity:try-pottery"
+        },
+        {
+          "id": "spark-4",
+          "label": "在 OZ 打开“打一场临时组队的篮球赛”",
+          "scope": "local",
+          "map": 3,
+          "context": "有劲儿没处使",
+          "identities": [
+            "heated"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "你",
+              "x": 19,
+              "y": 32,
+              "detail": "有劲儿没处使",
+              "identity": "heated"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "在 OZ 打开“打一场临时组队的篮球赛”",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Aplay-pickup-basketball"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "另一位玩家",
+              "x": 81,
+              "y": 32,
+              "detail": "他们想要一整块球场"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "一整块球场，好让无处释放的精力有处可去。",
+            "href": "/app/?topic=oz%3Aactivity%3Aplay-pickup-basketball"
+          },
+          "source": {
+            "html": "/moods/index.html#spark-4",
+            "topicId": "oz:activity:play-pickup-basketball",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Aplay-pickup-basketball"
+          },
+          "topic": "oz:activity:play-pickup-basketball"
+        }
+      ]
+    },
+    {
+      "id": "the-energy-you-bring",
+      "label": "不一样的劲头",
+      "headline": [
+        "换一种感受。",
+        "改变相遇的方式。"
+      ],
+      "description": "话题给了你参与的理由，心情让别人知道这次相遇大概会是什么感觉。",
+      "skin": "yolo",
+      "explore": {
+        "href": "/zh/moods/#editorial-content",
+        "label": "查看所有示例"
+      },
+      "scenarios": [
+        {
+          "id": "spark-5",
+          "label": "一起度过一阵尴尬的沉默",
+          "scope": "local",
+          "map": 0,
+          "context": "安静也很好",
+          "identities": [
+            "soft"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "你",
+              "x": 19,
+              "y": 32,
+              "detail": "安静也很好",
+              "identity": "soft"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "一起度过一阵尴尬的沉默",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Ashare-an-awkward-silence"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "长椅上的伙伴",
+              "x": 81,
+              "y": 32,
+              "detail": "他们不急着打破安静"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "一位坐在长椅上陪你、不急着打破安静的人。",
+            "href": "/app/?topic=oz%3Aactivity%3Ashare-an-awkward-silence"
+          },
+          "source": {
+            "html": "/moods/index.html#spark-5",
+            "topicId": "oz:activity:share-an-awkward-silence",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Ashare-an-awkward-silence"
+          },
+          "topic": "oz:activity:share-an-awkward-silence"
+        },
+        {
+          "id": "spark-6",
+          "label": "向我推介一部电影构想",
+          "scope": "concept",
+          "map": 1,
+          "context": "故事需要听众",
+          "identities": [
+            "delulu"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "你",
+              "x": 19,
+              "y": 32,
+              "detail": "故事需要听众",
+              "identity": "delulu"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "向我推介一部电影构想",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Apitch-me-a-movie"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "一位影迷",
+              "x": 81,
+              "y": 32,
+              "detail": "他们愿意听听你的第一个提案"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "给你在公交车上脑补出来的电影找一位观众。",
+            "href": "/app/?topic=oz%3Aactivity%3Apitch-me-a-movie"
+          },
+          "source": {
+            "html": "/moods/index.html#spark-6",
+            "topicId": "oz:activity:pitch-me-a-movie",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Apitch-me-a-movie"
+          },
+          "topic": "oz:activity:pitch-me-a-movie"
+        },
+        {
+          "id": "spark-7",
+          "label": "修复旧家具",
+          "scope": "local",
+          "map": 2,
+          "context": "一份让人沉浸的活儿",
+          "identities": [
+            "locked-in"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "你",
+              "x": 19,
+              "y": 32,
+              "detail": "一份让人沉浸的活儿",
+              "identity": "locked-in"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "修复旧家具",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Arestore-old-furniture"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "修家具的人",
+              "x": 81,
+              "y": 32,
+              "detail": "他们喜欢认真动手一下午"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "两个人，一把坏椅子，一个特别有成就感的下午。",
+            "href": "/app/?topic=oz%3Aactivity%3Arestore-old-furniture"
+          },
+          "source": {
+            "html": "/moods/index.html#spark-7",
+            "topicId": "oz:activity:restore-old-furniture",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Arestore-old-furniture"
+          },
+          "topic": "oz:activity:restore-old-furniture"
+        },
+        {
+          "id": "spark-8",
+          "label": "逗我笑",
+          "scope": "concept",
+          "map": 3,
+          "context": "你想到了俏皮的回话",
+          "identities": [
+            "gremlin"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "你",
+              "x": 19,
+              "y": 32,
+              "detail": "你想到了俏皮的回话",
+              "identity": "gremlin"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "逗我笑",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Amake-me-laugh"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "有同样幽默感的人",
+              "x": 81,
+              "y": 32,
+              "detail": "他们跟上了节奏"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "对方的笑声一响，你就忍不住接个梗。",
+            "href": "/app/?topic=oz%3Aactivity%3Amake-me-laugh"
+          },
+          "source": {
+            "html": "/moods/index.html#spark-8",
+            "topicId": "oz:activity:make-me-laugh",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Amake-me-laugh"
+          },
+          "topic": "oz:activity:make-me-laugh"
+        }
+      ]
+    }
+  ],
+  "timing": {
+    "scenarioMs": 2000,
+    "propositionMs": 6000
+  }
+}

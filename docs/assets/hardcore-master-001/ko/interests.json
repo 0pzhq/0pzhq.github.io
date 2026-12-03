@@ -1,0 +1,929 @@
+{
+  "id": "interests",
+  "route": "/ko/interests/",
+  "label": "관심사",
+  "propositions": [
+    {
+      "id": "intersections",
+      "label": "공통 관심사",
+      "headline": [
+        "서로 다른 삶.",
+        "같은 한 가지에 매료돼요."
+      ],
+      "description": "같은 관심사가 서로 다른 삶을 사는 사람들에게 대화를 시작할 이유가 돼요.",
+      "skin": "exploring",
+      "explore": {
+        "href": "/ko/open-horizons/",
+        "label": "서로 다른 삶이 겹치는 곳 보기"
+      },
+      "scenarios": [
+        {
+          "id": "shared-subjects",
+          "label": "프로그래머와 음악가가 만나요",
+          "scope": "concept",
+          "map": 0,
+          "context": "서로 다른 배경, 같은 관심사",
+          "identities": [
+            "exploring"
+          ],
+          "nodes": [
+            {
+              "id": "one",
+              "kind": "participant",
+              "label": "프로그래머",
+              "x": 21,
+              "y": 32
+            },
+            {
+              "id": "two",
+              "kind": "participant",
+              "label": "음악가",
+              "x": 80,
+              "y": 32
+            },
+            {
+              "id": "ai",
+              "kind": "topic",
+              "label": "인공지능",
+              "x": 41,
+              "y": 65,
+              "href": "/app/?topic=oz%3Aod%3A60050303001000000"
+            },
+            {
+              "id": "track",
+              "kind": "topic",
+              "label": "함께 곡 만들기",
+              "x": 69,
+              "y": 81,
+              "href": "/app/?topic=oz%3Aactivity%3Amake-a-track-together"
+            }
+          ],
+          "edges": [
+            {
+              "from": "one",
+              "to": "ai",
+              "state": "possible"
+            },
+            {
+              "from": "two",
+              "to": "ai",
+              "state": "possible"
+            },
+            {
+              "from": "one",
+              "to": "track",
+              "state": "possible"
+            },
+            {
+              "from": "two",
+              "to": "track",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "대화를 시작할 두 가지 방법.",
+            "detail": "프로그래머와 음악가를 상상해 보세요. 두 사람 모두 인공지능과 함께 음악 트랙 만들기를 탐색하기 좋아합니다.",
+            "href": "/ko/open-horizons/"
+          },
+          "source": {
+            "html": "/interests/index.html #home-hardcore",
+            "point": "0",
+            "question": "Where do your worlds cross?",
+            "heading": "Meet at an intersection.",
+            "subtitle": "The same interest can connect very different lives.",
+            "panelText": "Imagine a programmer and a musician. They both enjoy exploring Artificial intelligence and Make a Track Together.",
+            "explore": "/open-horizons/",
+            "originalTopicId": "oz:activity:hack-a-musical-instrument",
+            "originalPossibility": "A violinist curious enough to let you solder something onto it.",
+            "originalPossibilityHref": "/world-of-possibilities/technology/#scene-982c0e394e88be79"
+          }
+        },
+        {
+          "id": "spark-1",
+          "label": "OZ에서 ‘악기 개조하기’ 열기",
+          "scope": "concept",
+          "map": 0,
+          "context": "탐색할 가능성",
+          "identities": [
+            "exploring"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "나",
+              "x": 19,
+              "y": 32,
+              "detail": "탐색할 가능성",
+              "identity": "exploring"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "OZ에서 ‘악기 개조하기’ 열기",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Ahack-a-musical-instrument"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "그 일에 똑같이 매료된 사람",
+              "x": 81,
+              "y": 32,
+              "detail": "공통 관심사가 대화할 이유가 돼요."
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "악기에 무언가를 납땜해 보게 할 만큼 호기심 많은 바이올리니스트.",
+            "href": "/ko/world-of-possibilities/technology/#scene-982c0e394e88be79"
+          },
+          "source": {
+            "html": "/interests/index.html #home-hardcore",
+            "topicId": "oz:activity:hack-a-musical-instrument",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Ahack-a-musical-instrument",
+            "point": "0",
+            "question": "Where do your worlds cross?",
+            "heading": "Meet at an intersection.",
+            "subtitle": "The same interest can connect very different lives.",
+            "panelText": "Imagine a programmer and a musician. They both enjoy exploring Artificial intelligence and Make a Track Together.",
+            "explore": "/open-horizons/",
+            "originalTopicId": "oz:activity:hack-a-musical-instrument",
+            "originalPossibility": "A violinist curious enough to let you solder something onto it.",
+            "originalPossibilityHref": "/world-of-possibilities/technology/#scene-982c0e394e88be79"
+          },
+          "topic": "oz:activity:hack-a-musical-instrument"
+        },
+        {
+          "id": "spark-5",
+          "label": "시민 과학 프로젝트 만들기",
+          "scope": "concept",
+          "map": 1,
+          "context": "교차점을 찾기",
+          "identities": [
+            "exploring"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "나",
+              "x": 19,
+              "y": 32,
+              "detail": "교차점을 찾기",
+              "identity": "exploring"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "시민 과학 프로젝트 만들기",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Abuild-a-citizen-science-project"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "다른 관점을 가져오는 사람",
+              "x": 81,
+              "y": 32,
+              "detail": "그 사람도 해 보고 싶어 해요."
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "동네 새들의 울음소리를 측정하고 싶은 엔지니어.",
+            "href": "/app/?topic=oz%3Aactivity%3Abuild-a-citizen-science-project"
+          },
+          "source": {
+            "html": "/interests/index.html#spark-5",
+            "topicId": "oz:activity:build-a-citizen-science-project",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Abuild-a-citizen-science-project"
+          },
+          "topic": "oz:activity:build-a-citizen-science-project"
+        }
+      ]
+    },
+    {
+      "id": "several-crossings",
+      "label": "여러 가지 공통점",
+      "headline": [
+        "겹치는 한 가지가 시작이에요.",
+        "더 많은 공통점은 관계를 이어 줘요."
+      ],
+      "description": "학생과 경험 많은 제작자는 둘 다 원하는 여러 활동을 중심으로 만날 수 있어요.",
+      "skin": "nosy",
+      "explore": {
+        "href": "/ko/world-of-possibilities/",
+        "label": "주제의 세계 둘러보기"
+      },
+      "scenarios": [
+        {
+          "id": "several-shared-subjects",
+          "label": "학생과 제작자가 만나요",
+          "scope": "concept",
+          "map": 1,
+          "context": "교차할 수 있는 여러 지점",
+          "identities": [
+            "nosy"
+          ],
+          "nodes": [
+            {
+              "id": "one",
+              "kind": "participant",
+              "label": "학생",
+              "x": 19,
+              "y": 30
+            },
+            {
+              "id": "two",
+              "kind": "participant",
+              "label": "경험 많은 제작자",
+              "x": 81,
+              "y": 30
+            },
+            {
+              "id": "embedded",
+              "kind": "topic",
+              "label": "임베디드 시스템",
+              "x": 24,
+              "y": 78,
+              "href": "/app/?topic=oz%3Aod%3A20040605000000000"
+            },
+            {
+              "id": "robot",
+              "kind": "topic",
+              "label": "로봇 만들기",
+              "x": 52,
+              "y": 64,
+              "href": "/app/?topic=oz%3Aactivity%3Abuild-a-robot"
+            },
+            {
+              "id": "computer",
+              "kind": "topic",
+              "label": "오래된 컴퓨터 되살리기",
+              "x": 79,
+              "y": 80,
+              "href": "/app/?topic=oz%3Aactivity%3Arevive-an-old-computer"
+            }
+          ],
+          "edges": [
+            {
+              "from": "one",
+              "to": "embedded",
+              "state": "possible"
+            },
+            {
+              "from": "one",
+              "to": "robot",
+              "state": "possible"
+            },
+            {
+              "from": "one",
+              "to": "computer",
+              "state": "possible"
+            },
+            {
+              "from": "two",
+              "to": "embedded",
+              "state": "possible"
+            },
+            {
+              "from": "two",
+              "to": "robot",
+              "state": "possible"
+            },
+            {
+              "from": "two",
+              "to": "computer",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "시작할 이유를 골라요.",
+            "detail": "학생과 경험 많은 제작자가 임베디드 시스템, 로봇 만들기, 오래된 컴퓨터 되살리기에 함께 관심을 가질 수 있습니다.",
+            "href": "/ko/world-of-possibilities/"
+          },
+          "source": {
+            "html": "/interests/index.html #home-hardcore",
+            "point": "1",
+            "question": "What if one thing is not enough?",
+            "heading": "More than one intersection.",
+            "subtitle": "Every common point gives another reason to meet.",
+            "panelText": "A student and an experienced maker may share Embedded Systems, Build a Robot and Revive an Old Computer.",
+            "explore": "/world-of-possibilities/",
+            "originalTopicId": "oz:activity:ferment-something",
+            "originalPossibility": "A scientist who treats your pickle jars like tiny universes.",
+            "originalPossibilityHref": "/world-of-possibilities/food-drink/#scene-f46369153582d33c"
+          }
+        },
+        {
+          "id": "spark-2",
+          "label": "OZ에서 ‘발효 음식 만들어보기’ 열기",
+          "scope": "concept",
+          "map": 1,
+          "context": "탐색할 가능성",
+          "identities": [
+            "nosy"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "나",
+              "x": 19,
+              "y": 32,
+              "detail": "탐색할 가능성",
+              "identity": "nosy"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "OZ에서 ‘발효 음식 만들어보기’ 열기",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Aferment-something"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "그 일에 똑같이 매료된 사람",
+              "x": 81,
+              "y": 32,
+              "detail": "공통 관심사가 대화할 이유가 돼요."
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "피클 병을 작은 우주처럼 다루는 과학자.",
+            "href": "/ko/world-of-possibilities/food-drink/#scene-f46369153582d33c"
+          },
+          "source": {
+            "html": "/interests/index.html #home-hardcore",
+            "topicId": "oz:activity:ferment-something",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Aferment-something",
+            "point": "1",
+            "question": "What if one thing is not enough?",
+            "heading": "More than one intersection.",
+            "subtitle": "Every common point gives another reason to meet.",
+            "panelText": "A student and an experienced maker may share Embedded Systems, Build a Robot and Revive an Old Computer.",
+            "explore": "/world-of-possibilities/",
+            "originalTopicId": "oz:activity:ferment-something",
+            "originalPossibility": "A scientist who treats your pickle jars like tiny universes.",
+            "originalPossibilityHref": "/world-of-possibilities/food-drink/#scene-f46369153582d33c"
+          },
+          "topic": "oz:activity:ferment-something"
+        },
+        {
+          "id": "spark-6",
+          "label": "단편 영화 만들기",
+          "scope": "concept",
+          "map": 2,
+          "context": "교차점을 찾기",
+          "identities": [
+            "nosy"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "나",
+              "x": 19,
+              "y": 32,
+              "detail": "교차점을 찾기",
+              "identity": "nosy"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "단편 영화 만들기",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Amake-a-short-film"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "다른 관점을 가져오는 사람",
+              "x": 81,
+              "y": 32,
+              "detail": "그 사람도 해 보고 싶어 해요."
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "당신의 무성영화가 말하게 해 줄 댄서.",
+            "href": "/app/?topic=oz%3Aactivity%3Amake-a-short-film"
+          },
+          "source": {
+            "html": "/interests/index.html#spark-6",
+            "topicId": "oz:activity:make-a-short-film",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Amake-a-short-film"
+          },
+          "topic": "oz:activity:make-a-short-film"
+        }
+      ]
+    },
+    {
+      "id": "unexpected",
+      "label": "뜻밖의 연결",
+      "headline": [
+        "그것을 가져와요",
+        "평소에는 말하지 않는 그것을."
+      ],
+      "description": "잘 알려지지 않은 관심사가 전혀 다른 배경의 사람에게 다가갈 이유를 줄 수 있어요.",
+      "skin": "off-leash",
+      "explore": {
+        "href": "/ko/discovery/",
+        "label": "뜻밖의 발견을 살펴보기"
+      },
+      "scenarios": [
+        {
+          "id": "spark-3",
+          "label": "오래된 가구 복원하기",
+          "scope": "concept",
+          "map": 2,
+          "context": "뜻밖의 공통 관심사",
+          "identities": [
+            "off-leash"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "나",
+              "x": 19,
+              "y": 32,
+              "detail": "뜻밖의 공통 관심사",
+              "identity": "off-leash"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "오래된 가구 복원하기",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Arestore-old-furniture"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "가구를 고치는 또 다른 사람",
+              "x": 81,
+              "y": 32,
+              "detail": "그 사람도 그 의자가 어떻게 달라질지 상상해요."
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "길가에서 주운 물건에서 아름다운 의자를 보는 사람.",
+            "href": "/ko/world-of-possibilities/home-living/share-a-renovation/#scene-10408adb275f46e1"
+          },
+          "source": {
+            "html": "/interests/index.html #home-hardcore",
+            "topicId": "oz:activity:restore-old-furniture",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Arestore-old-furniture",
+            "point": "2",
+            "question": "What have you never told anyone you love?",
+            "heading": "Start with the unexpected.",
+            "subtitle": "The obscure thing might be the best thing.",
+            "panelText": "You do not need the same background to share a fascination.",
+            "explore": "/discovery/",
+            "originalTopicId": "oz:activity:restore-old-furniture",
+            "originalPossibility": "Someone who sees a beautiful chair in your pavement find.",
+            "originalPossibilityHref": "/world-of-possibilities/home-living/share-a-renovation/#scene-10408adb275f46e1"
+          },
+          "topic": "oz:activity:restore-old-furniture"
+        },
+        {
+          "id": "spark-7",
+          "label": "OZ에서 ‘가족 레시피 배우기’ 열기",
+          "scope": "concept",
+          "map": 3,
+          "context": "교차점을 찾기",
+          "identities": [
+            "off-leash"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "나",
+              "x": 19,
+              "y": 32,
+              "detail": "교차점을 찾기",
+              "identity": "off-leash"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "OZ에서 ‘가족 레시피 배우기’ 열기",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Alearn-a-family-recipe"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "다른 관점을 가져오는 사람",
+              "x": 81,
+              "y": 32,
+              "detail": "그 사람도 해 보고 싶어 해요."
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "할머니의 수프에 담긴 이야기가 궁금한 역사가.",
+            "href": "/app/?topic=oz%3Aactivity%3Alearn-a-family-recipe"
+          },
+          "source": {
+            "html": "/interests/index.html#spark-7",
+            "topicId": "oz:activity:learn-a-family-recipe",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Alearn-a-family-recipe"
+          },
+          "topic": "oz:activity:learn-a-family-recipe"
+        }
+      ]
+    },
+    {
+      "id": "keep-private",
+      "label": "비공개로 두기",
+      "headline": [
+        "좋아하는 것은 간직해요.",
+        "어울리는 것만 나눠요."
+      ],
+      "description": "관심사를 저장하는 일은 비공개예요. 참여할 때는 관련 관심사를 골라요.",
+      "skin": "soft",
+      "explore": {
+        "href": "/ko/personas/",
+        "label": "페르소나가 맥락을 어떻게 나누는지 보기"
+      },
+      "scenarios": [
+        {
+          "id": "private-collection",
+          "label": "비공개로 저장",
+          "scope": "concept",
+          "map": 3,
+          "context": "페르소나 하나에 담긴 관심사",
+          "identities": [
+            "soft"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "나",
+              "x": 17,
+              "y": 32
+            },
+            {
+              "id": "private",
+              "kind": "persona",
+              "label": "비공개 모음",
+              "x": 46,
+              "y": 65
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "서예",
+              "x": 81,
+              "y": 33,
+              "href": "/app/?topic=oz%3Aod%3A50011010001000000"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "private",
+              "state": "possible"
+            },
+            {
+              "from": "private",
+              "to": "topic",
+              "state": "blocked"
+            }
+          ],
+          "outcome": {
+            "title": "나만의 선택.",
+            "detail": "관심사를 저장한다고 공개되는 것은 아닙니다. 참여할 때 해당 맥락에 중요한 관심사를 선택하세요.",
+            "href": "/ko/discovery/shared-curiosity/#scene-947e599b994ecf6d"
+          },
+          "source": {
+            "html": "/interests/index.html #home-hardcore",
+            "point": "3",
+            "question": "Want to keep some things private?",
+            "heading": "Choose which intersections to reveal.",
+            "subtitle": "Your interests are yours.",
+            "panelText": "Saving an interest does not publish it. When you participate, select the interests that matter in that context.",
+            "explore": "/personas/",
+            "originalTopicId": "oz:od:50011010001000000",
+            "originalPossibility": "A calligrapher for the words you want to keep forever.",
+            "originalPossibilityHref": "/discovery/shared-curiosity/#scene-947e599b994ecf6d",
+            "demo": "save",
+            "options": [
+              "NOT SAVED",
+              "SAVED ★"
+            ]
+          },
+          "topic": "oz:od:50011010001000000",
+          "stages": [
+            {
+              "id": "interest-demo-0",
+              "label": "저장되지 않음",
+              "nodes": [
+                {
+                  "id": "you",
+                  "kind": "participant",
+                  "label": "나",
+                  "x": 17,
+                  "y": 32
+                },
+                {
+                  "id": "private",
+                  "kind": "persona",
+                  "label": "비공개 모음",
+                  "x": 46,
+                  "y": 65
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "서예",
+                  "x": 81,
+                  "y": 33,
+                  "href": "/app/?topic=oz%3Aod%3A50011010001000000"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "you",
+                  "to": "private",
+                  "state": "possible"
+                },
+                {
+                  "from": "private",
+                  "to": "topic",
+                  "state": "blocked"
+                }
+              ],
+              "outcome": {
+                "title": "비공개 관심사",
+                "detail": "예시: 이 주제는 비공개 모음에 들어가지 않아요.",
+                "href": "/app/?topic=oz%3Aod%3A50011010001000000"
+              },
+              "durationMs": 2200,
+              "context": "페르소나 하나에 담긴 관심사"
+            },
+            {
+              "id": "interest-demo-1",
+              "label": "저장됨 ★",
+              "nodes": [
+                {
+                  "id": "you",
+                  "kind": "participant",
+                  "label": "나",
+                  "x": 17,
+                  "y": 32
+                },
+                {
+                  "id": "private",
+                  "kind": "persona",
+                  "label": "비공개 모음",
+                  "x": 46,
+                  "y": 65
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "서예",
+                  "x": 81,
+                  "y": 33,
+                  "href": "/app/?topic=oz%3Aod%3A50011010001000000"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "you",
+                  "to": "private",
+                  "state": "possible"
+                },
+                {
+                  "from": "private",
+                  "to": "topic",
+                  "state": "match",
+                  "label": "저장됨"
+                }
+              ],
+              "outcome": {
+                "title": "비공개 관심사",
+                "detail": "예시: 주제에 별표를 누르면 페르소나의 비공개 모음에 추가돼요. 저장해도 참여는 공개되지 않아요.",
+                "href": "/app/?topic=oz%3Aod%3A50011010001000000"
+              },
+              "durationMs": 2200,
+              "context": "페르소나 하나에 담긴 관심사"
+            }
+          ]
+        },
+        {
+          "id": "spark-4",
+          "label": "서예",
+          "scope": "concept",
+          "map": 3,
+          "context": "탐색할 가능성",
+          "identities": [
+            "soft"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "나",
+              "x": 19,
+              "y": 32,
+              "detail": "탐색할 가능성",
+              "identity": "soft"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "서예",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aod%3A50011010001000000"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "그 일에 똑같이 매료된 사람",
+              "x": 81,
+              "y": 32,
+              "detail": "공통 관심사가 대화할 이유가 돼요."
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "영원히 간직하고 싶은 말을 써 줄 서예가.",
+            "href": "/ko/discovery/shared-curiosity/#scene-947e599b994ecf6d"
+          },
+          "source": {
+            "html": "/interests/index.html #home-hardcore",
+            "topicId": "oz:od:50011010001000000",
+            "topicHref": "/app/?topic=oz%3Aod%3A50011010001000000",
+            "point": "3",
+            "question": "Want to keep some things private?",
+            "heading": "Choose which intersections to reveal.",
+            "subtitle": "Your interests are yours.",
+            "panelText": "Saving an interest does not publish it. When you participate, select the interests that matter in that context.",
+            "explore": "/personas/",
+            "originalTopicId": "oz:od:50011010001000000",
+            "originalPossibility": "A calligrapher for the words you want to keep forever.",
+            "originalPossibilityHref": "/discovery/shared-curiosity/#scene-947e599b994ecf6d"
+          },
+          "topic": "oz:od:50011010001000000"
+        },
+        {
+          "id": "spark-8",
+          "label": "OZ에서 ‘모형 만들기’ 열기",
+          "scope": "concept",
+          "map": 0,
+          "context": "교차점을 찾기",
+          "identities": [
+            "soft"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "나",
+              "x": 19,
+              "y": 32,
+              "detail": "교차점을 찾기",
+              "identity": "soft"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "OZ에서 ‘모형 만들기’ 열기",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Abuild-a-model"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "다른 관점을 가져오는 사람",
+              "x": 81,
+              "y": 32,
+              "detail": "그 사람도 해 보고 싶어 해요."
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "당신의 미니어처 산골 마을을 위한 철도 애호가.",
+            "href": "/app/?topic=oz%3Aactivity%3Abuild-a-model"
+          },
+          "source": {
+            "html": "/interests/index.html#spark-8",
+            "topicId": "oz:activity:build-a-model",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Abuild-a-model"
+          },
+          "topic": "oz:activity:build-a-model"
+        }
+      ]
+    }
+  ],
+  "timing": {
+    "scenarioMs": 2000,
+    "propositionMs": 6000
+  }
+}

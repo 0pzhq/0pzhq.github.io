@@ -1,0 +1,653 @@
+{
+  "id": "moods",
+  "route": "/hi/moods/",
+  "label": "मनोभाव",
+  "propositions": [
+    {
+      "id": "different-response",
+      "label": "एक ही पल",
+      "headline": [
+        "एक शांत समूह चैट।",
+        "महसूस करने के दो ढंग।"
+      ],
+      "description": "एक ही पल दो अलग ढंग से बीत सकता है।",
+      "skin": "nosy",
+      "explore": {
+        "href": "/hi/moods/#editorial-content",
+        "label": "देखें मनोभाव क्या बदलता है"
+      },
+      "scenarios": [
+        {
+          "id": "nosy",
+          "label": "🔍टोह लेना",
+          "scope": "concept",
+          "map": 0,
+          "context": "समूह की बातचीत शांत हो जाती है।",
+          "identities": [
+            "nosy"
+          ],
+          "nodes": [
+            {
+              "id": "moment",
+              "kind": "topic",
+              "label": "शांत समूह चैट",
+              "x": 24,
+              "y": 52,
+              "detail": "समूह की बातचीत शांत हो जाती है।"
+            },
+            {
+              "id": "choice",
+              "kind": "persona",
+              "label": "आपकी प्रतिक्रिया",
+              "x": 64,
+              "y": 29,
+              "detail": "क्या हुआ, पूछिए",
+              "href": "/hi/moods/nosy/",
+              "identity": "nosy"
+            },
+            {
+              "id": "direction",
+              "kind": "possibility",
+              "label": "क्या हुआ, पूछिए",
+              "x": 74,
+              "y": 74,
+              "detail": "पहले जिज्ञासा।"
+            }
+          ],
+          "edges": [
+            {
+              "from": "moment",
+              "to": "choice",
+              "state": "possible"
+            },
+            {
+              "from": "choice",
+              "to": "direction",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "रुकिए, मुझसे क्या छूट गया? बताइए।",
+            "detail": "पहले जिज्ञासा।",
+            "href": "/hi/moods/nosy/"
+          },
+          "source": {
+            "html": "/moods/index.html [data-oz33-micro=\"mood\"]",
+            "option": "0",
+            "identity": "nosy",
+            "identityHref": "/moods/nosy/"
+          }
+        },
+        {
+          "id": "locked-in",
+          "label": "🎯पूरा फ़ोकस",
+          "scope": "concept",
+          "map": 1,
+          "context": "समूह की बातचीत शांत हो जाती है।",
+          "identities": [
+            "locked-in"
+          ],
+          "nodes": [
+            {
+              "id": "moment",
+              "kind": "topic",
+              "label": "शांत समूह चैट",
+              "x": 24,
+              "y": 52,
+              "detail": "समूह की बातचीत शांत हो जाती है।"
+            },
+            {
+              "id": "choice",
+              "kind": "persona",
+              "label": "आपकी प्रतिक्रिया",
+              "x": 64,
+              "y": 29,
+              "detail": "ध्यान बनाए रखें",
+              "href": "/hi/moods/locked-in/",
+              "identity": "locked-in"
+            },
+            {
+              "id": "direction",
+              "kind": "possibility",
+              "label": "ध्यान बनाए रखें",
+              "x": 74,
+              "y": 74,
+              "detail": "चुप्पी एक सुकूनभरा ठहराव हो सकती है।"
+            }
+          ],
+          "edges": [
+            {
+              "from": "moment",
+              "to": "choice",
+              "state": "possible"
+            },
+            {
+              "from": "choice",
+              "to": "direction",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "बढ़िया। अब कोई ध्यान नहीं भटकाएगा।",
+            "detail": "चुप्पी एक सुकूनभरा ठहराव हो सकती है।",
+            "href": "/hi/moods/locked-in/"
+          },
+          "source": {
+            "html": "/moods/index.html [data-oz33-micro=\"mood\"]",
+            "option": "1",
+            "identity": "locked-in",
+            "identityHref": "/moods/locked-in/"
+          }
+        }
+      ]
+    },
+    {
+      "id": "room-for-feeling",
+      "label": "कैसा लगता है",
+      "headline": [
+        "आज का मन",
+        "जैसा है, साथ लाइए।"
+      ],
+      "description": "खेलें, कुछ बनाएँ या साथ बैठें, जैसा आज की ऊर्जा को जँचे।",
+      "skin": "soft",
+      "explore": {
+        "href": "/hi/moods/#editorial-content",
+        "label": "सभी तैयार की गई संभावनाएँ देखें"
+      },
+      "scenarios": [
+        {
+          "id": "spark-1",
+          "label": "साथ मिलकर संगीत ट्रैक बनाएँ",
+          "scope": "concept",
+          "map": 0,
+          "context": "मुश्किल दिन",
+          "identities": [
+            "in-my-feels"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "आप",
+              "x": 19,
+              "y": 32,
+              "detail": "मुश्किल दिन",
+              "identity": "in-my-feels"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "साथ मिलकर संगीत ट्रैक बनाएँ",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Amake-a-track-together"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "ड्रम बजाने वाला",
+              "x": 81,
+              "y": 32,
+              "detail": "संगीत उस एहसास को थाम सकता है"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "एक ड्रमर जिसे आपके सबसे बुरे दिन में भी एक धुन सुनाई दे।",
+            "href": "/app/?topic=oz%3Aactivity%3Amake-a-track-together"
+          },
+          "source": {
+            "html": "/moods/index.html#spark-1",
+            "topicId": "oz:activity:make-a-track-together",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Amake-a-track-together"
+          },
+          "topic": "oz:activity:make-a-track-together"
+        },
+        {
+          "id": "spark-2",
+          "label": "सितारों के नीचे एक रात बिताएँ",
+          "scope": "local",
+          "map": 1,
+          "context": "कमरे की दीवारें जैसे पास आ रही हों",
+          "identities": [
+            "itchy"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "आप",
+              "x": 19,
+              "y": 32,
+              "detail": "कमरे की दीवारें जैसे पास आ रही हों",
+              "identity": "itchy"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "सितारों के नीचे एक रात बिताएँ",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Aspend-a-night-under-the-stars"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "एक और रतजगा करने वाला",
+              "x": 81,
+              "y": 32,
+              "detail": "उन्हें भी माहौल बदलना है"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "दीवारें घेरने लगें तो कोई, जिसके साथ शहर से बाहर निकल सकें।",
+            "href": "/app/?topic=oz%3Aactivity%3Aspend-a-night-under-the-stars"
+          },
+          "source": {
+            "html": "/moods/index.html#spark-2",
+            "topicId": "oz:activity:spend-a-night-under-the-stars",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Aspend-a-night-under-the-stars"
+          },
+          "topic": "oz:activity:spend-a-night-under-the-stars"
+        },
+        {
+          "id": "spark-3",
+          "label": "मिट्टी के बर्तन बनाना आज़माएँ",
+          "scope": "local",
+          "map": 2,
+          "context": "जहाँ थोड़ा बिखेर सकें",
+          "identities": [
+            "soft"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "आप",
+              "x": 19,
+              "y": 32,
+              "detail": "जहाँ थोड़ा बिखेर सकें",
+              "identity": "soft"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "मिट्टी के बर्तन बनाना आज़माएँ",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Atry-pottery"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "मिट्टी के साथ एक और व्यक्ति",
+              "x": 81,
+              "y": 32,
+              "detail": "उन्हें धीमी रफ़्तार अच्छी लगती है"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "मिट्टी, साथ और कुछ शानदार टेढ़ा-मेढ़ा बनाने की आज़ादी।",
+            "href": "/app/?topic=oz%3Aactivity%3Atry-pottery"
+          },
+          "source": {
+            "html": "/moods/index.html#spark-3",
+            "topicId": "oz:activity:try-pottery",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Atry-pottery"
+          },
+          "topic": "oz:activity:try-pottery"
+        },
+        {
+          "id": "spark-4",
+          "label": "बिना औपचारिक टीम के बास्केटबॉल खेलें",
+          "scope": "local",
+          "map": 3,
+          "context": "खर्च करने को ताक़त",
+          "identities": [
+            "heated"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "आप",
+              "x": 19,
+              "y": 32,
+              "detail": "खर्च करने को ताक़त",
+              "identity": "heated"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "बिना औपचारिक टीम के बास्केटबॉल खेलें",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Aplay-pickup-basketball"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "एक और खिलाड़ी",
+              "x": 81,
+              "y": 32,
+              "detail": "उन्हें पूरा कोर्ट चाहिए"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "जमा हुई सारी ऊर्जा के लिए पूरा खेल का मैदान।",
+            "href": "/app/?topic=oz%3Aactivity%3Aplay-pickup-basketball"
+          },
+          "source": {
+            "html": "/moods/index.html#spark-4",
+            "topicId": "oz:activity:play-pickup-basketball",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Aplay-pickup-basketball"
+          },
+          "topic": "oz:activity:play-pickup-basketball"
+        }
+      ]
+    },
+    {
+      "id": "the-energy-you-bring",
+      "label": "अलग ऊर्जा",
+      "headline": [
+        "मन बदलता है।",
+        "मुलाकात बदल जाती है।"
+      ],
+      "description": "विषय बताता है कि आप वहाँ क्यों हैं। मनोभाव से दूसरे को अंदाज़ा मिलता है कि मुलाकात कैसी हो सकती है।",
+      "skin": "yolo",
+      "explore": {
+        "href": "/hi/moods/#editorial-content",
+        "label": "सभी तैयार की गई संभावनाएँ देखें"
+      },
+      "scenarios": [
+        {
+          "id": "spark-5",
+          "label": "एक अटपटी चुप्पी साथ बिताएँ",
+          "scope": "local",
+          "map": 0,
+          "context": "ख़ामोशी भी अच्छी लगती है",
+          "identities": [
+            "soft"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "आप",
+              "x": 19,
+              "y": 32,
+              "detail": "ख़ामोशी भी अच्छी लगती है",
+              "identity": "soft"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "एक अटपटी चुप्पी साथ बिताएँ",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Ashare-an-awkward-silence"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "बेंच पर बैठने का साथी",
+              "x": 81,
+              "y": 32,
+              "detail": "वे चुप्पी को रहने देते हैं"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "बेंच पर कोई साथी, जिसे चुप्पी भरने की जल्दी नहीं।",
+            "href": "/app/?topic=oz%3Aactivity%3Ashare-an-awkward-silence"
+          },
+          "source": {
+            "html": "/moods/index.html#spark-5",
+            "topicId": "oz:activity:share-an-awkward-silence",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Ashare-an-awkward-silence"
+          },
+          "topic": "oz:activity:share-an-awkward-silence"
+        },
+        {
+          "id": "spark-6",
+          "label": "मुझे अपनी फ़िल्म का विचार पिच करें",
+          "scope": "concept",
+          "map": 1,
+          "context": "कहानी को श्रोता चाहिए",
+          "identities": [
+            "delulu"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "आप",
+              "x": 19,
+              "y": 32,
+              "detail": "कहानी को श्रोता चाहिए",
+              "identity": "delulu"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "मुझे अपनी फ़िल्म का विचार पिच करें",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Apitch-me-a-movie"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "फ़िल्म प्रेमी",
+              "x": 81,
+              "y": 32,
+              "detail": "वे शुरुआती प्रस्ताव सुनने के लिए तैयार हैं"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "उस फ़िल्म के लिए दर्शक जिसे आपने बस में बैठे-बैठे सोचा था।",
+            "href": "/app/?topic=oz%3Aactivity%3Apitch-me-a-movie"
+          },
+          "source": {
+            "html": "/moods/index.html#spark-6",
+            "topicId": "oz:activity:pitch-me-a-movie",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Apitch-me-a-movie"
+          },
+          "topic": "oz:activity:pitch-me-a-movie"
+        },
+        {
+          "id": "spark-7",
+          "label": "पुराना फ़र्नीचर सँवारना",
+          "scope": "local",
+          "map": 2,
+          "context": "ऐसा काम जिसमें डूब जाएँ",
+          "identities": [
+            "locked-in"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "आप",
+              "x": 19,
+              "y": 32,
+              "detail": "ऐसा काम जिसमें डूब जाएँ",
+              "identity": "locked-in"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "पुराना फ़र्नीचर सँवारना",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Arestore-old-furniture"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "फ़र्नीचर ठीक करने वाला",
+              "x": 81,
+              "y": 32,
+              "detail": "उन्हें दोपहर भर लगकर काम करना पसंद है"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "दो लोग, एक टूटी कुर्सी और बेहद संतोष देने वाली दोपहर।",
+            "href": "/app/?topic=oz%3Aactivity%3Arestore-old-furniture"
+          },
+          "source": {
+            "html": "/moods/index.html#spark-7",
+            "topicId": "oz:activity:restore-old-furniture",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Arestore-old-furniture"
+          },
+          "topic": "oz:activity:restore-old-furniture"
+        },
+        {
+          "id": "spark-8",
+          "label": "मुझे हँसाओ",
+          "scope": "concept",
+          "map": 3,
+          "context": "आपके पास मज़ेदार जवाब है",
+          "identities": [
+            "gremlin"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "आप",
+              "x": 19,
+              "y": 32,
+              "detail": "आपके पास मज़ेदार जवाब है",
+              "identity": "gremlin"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "मुझे हँसाओ",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Amake-me-laugh"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "कोई जिसकी हँसी-मज़ाक की समझ आपकी जैसी है",
+              "x": 81,
+              "y": 32,
+              "detail": "वे लय पकड़ लेते हैं"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "किसी की हँसी जो आपको मज़ेदार जवाब देने पर मजबूर कर दे।",
+            "href": "/app/?topic=oz%3Aactivity%3Amake-me-laugh"
+          },
+          "source": {
+            "html": "/moods/index.html#spark-8",
+            "topicId": "oz:activity:make-me-laugh",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Amake-me-laugh"
+          },
+          "topic": "oz:activity:make-me-laugh"
+        }
+      ]
+    }
+  ],
+  "timing": {
+    "scenarioMs": 2000,
+    "propositionMs": 6000
+  }
+}

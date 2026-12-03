@@ -1,0 +1,1188 @@
+{
+  "id": "how-it-works",
+  "route": "/hi/how-it-works/",
+  "label": "यह कैसे काम करता है",
+  "propositions": [
+    {
+      "id": "reason",
+      "label": "एक वजह ढूँढ़िए",
+      "headline": [
+        "कुछ करना चाहते हैं?",
+        "उसी से शुरू कीजिए।"
+      ],
+      "description": "विषय शुरुआत की साझा जगह है। कोई गतिविधि, सवाल या पेशकश चुनें।",
+      "skin": "exploring",
+      "explore": {
+        "href": "/hi/how-it-works/choose-a-topic/",
+        "label": "देखें विषय कैसे चुनें"
+      },
+      "scenarios": [
+        {
+          "id": "reason-example",
+          "label": "मिलने की वजह खोजिए।",
+          "scope": "concept",
+          "map": 0,
+          "context": "शुरुआत कहाँ करें?",
+          "identities": [
+            "exploring"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "आप",
+              "x": 18,
+              "y": 29
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "शतरंज",
+              "x": 51,
+              "y": 79,
+              "href": "/app/?topic=oz%3Aactivity%3Aplay-chess"
+            },
+            {
+              "id": "move",
+              "kind": "action",
+              "label": "एक विषय चुनें",
+              "x": 50,
+              "y": 39,
+              "href": "/hi/how-it-works/choose-a-topic/"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "एक और शतरंज खिलाड़ी",
+              "x": 81,
+              "y": 29
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "move",
+              "state": "possible"
+            },
+            {
+              "from": "move",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "किसी ऐसे के साथ पहला खेल, जो दूसरा भी चाहे।",
+            "detail": "अपनी पसंद, ज़रूरत, पेशकश या कोई करने लायक काम चुनें।",
+            "href": "/hi/world-of-possibilities/games-hobbies/#scene-8933bccc2ac739d1"
+          },
+          "source": {
+            "html": "/how-it-works/index.html #home-hardcore",
+            "point": "0",
+            "question": "Where do you start?",
+            "heading": "Find a reason to meet.",
+            "subtitle": "A new possibility.",
+            "panelText": "Choose something you like, need, want to offer or want to do.",
+            "explore": "/how-it-works/choose-a-topic/",
+            "originalTopicId": "oz:activity:play-chess",
+            "originalPossibility": "A first game with someone who wants a second.",
+            "originalPossibilityHref": "/world-of-possibilities/games-hobbies/#scene-8933bccc2ac739d1"
+          },
+          "topic": "oz:activity:play-chess",
+          "stages": [
+            {
+              "id": "name-a-reason",
+              "label": "अपनी पसंद की चीज़ चुनें",
+              "nodes": [
+                {
+                  "id": "you",
+                  "kind": "participant",
+                  "label": "आप",
+                  "x": 18,
+                  "y": 29
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "शतरंज",
+                  "x": 51,
+                  "y": 79,
+                  "href": "/app/?topic=oz%3Aactivity%3Aplay-chess"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "you",
+                  "to": "topic",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "एक विषय विचार को नाम देता है।",
+                "href": "/app/?topic=oz%3Aactivity%3Aplay-chess"
+              },
+              "durationMs": 2200
+            },
+            {
+              "id": "find-the-topic",
+              "label": "सही विषय ढूँढ़ें",
+              "nodes": [
+                {
+                  "id": "you",
+                  "kind": "participant",
+                  "label": "आप",
+                  "x": 18,
+                  "y": 29
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "शतरंज",
+                  "x": 51,
+                  "y": 79,
+                  "href": "/app/?topic=oz%3Aactivity%3Aplay-chess"
+                },
+                {
+                  "id": "move",
+                  "kind": "action",
+                  "label": "एक विषय चुनें",
+                  "x": 50,
+                  "y": 39,
+                  "href": "/hi/how-it-works/choose-a-topic/"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "you",
+                  "to": "move",
+                  "state": "possible"
+                },
+                {
+                  "from": "move",
+                  "to": "topic",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "बाज़ी खेलने का मन हो तो शतरंज खोलें।",
+                "href": "/app/?topic=oz%3Aactivity%3Aplay-chess"
+              },
+              "durationMs": 2200
+            },
+            {
+              "id": "someone-wants-a-game",
+              "label": "एक मुमकिन मुलाकात",
+              "nodes": [
+                {
+                  "id": "you",
+                  "kind": "participant",
+                  "label": "आप",
+                  "x": 18,
+                  "y": 29
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "शतरंज",
+                  "x": 51,
+                  "y": 79,
+                  "href": "/app/?topic=oz%3Aactivity%3Aplay-chess"
+                },
+                {
+                  "id": "move",
+                  "kind": "action",
+                  "label": "एक विषय चुनें",
+                  "x": 50,
+                  "y": 39,
+                  "href": "/hi/how-it-works/choose-a-topic/"
+                },
+                {
+                  "id": "other",
+                  "kind": "participant",
+                  "label": "एक और शतरंज खिलाड़ी",
+                  "x": 81,
+                  "y": 29
+                }
+              ],
+              "edges": [
+                {
+                  "from": "you",
+                  "to": "move",
+                  "state": "possible"
+                },
+                {
+                  "from": "move",
+                  "to": "topic",
+                  "state": "possible"
+                },
+                {
+                  "from": "other",
+                  "to": "topic",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "किसी ऐसे के साथ पहला खेल, जो दूसरा भी चाहे।",
+                "detail": "अपनी पसंद, ज़रूरत, पेशकश या कोई करने लायक काम चुनें।",
+                "href": "/hi/world-of-possibilities/games-hobbies/#scene-8933bccc2ac739d1"
+              },
+              "durationMs": 2200
+            }
+          ]
+        },
+        {
+          "id": "spark-5",
+          "label": "टेनिस का साथी खोजें",
+          "scope": "concept",
+          "map": 1,
+          "context": "मिलने की एक और वजह",
+          "identities": [
+            "exploring"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "आप",
+              "x": 19,
+              "y": 32,
+              "detail": "मिलने की एक और वजह",
+              "identity": "exploring"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "टेनिस का साथी खोजें",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Afind-a-tennis-partner"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "एक संभावित साथी",
+              "x": 81,
+              "y": 32,
+              "detail": "वे उसी गतिविधि की तलाश में हैं।"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "अतिरिक्त रैकेट, हर रविवार की आदत बन जाए।",
+            "href": "/app/?topic=oz%3Aactivity%3Afind-a-tennis-partner"
+          },
+          "source": {
+            "html": "/how-it-works/index.html#spark-5",
+            "topicId": "oz:activity:find-a-tennis-partner",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Afind-a-tennis-partner"
+          },
+          "topic": "oz:activity:find-a-tennis-partner"
+        }
+      ]
+    },
+    {
+      "id": "share",
+      "label": "जो जमे वही दिखाएँ",
+      "headline": [
+        "दूसरे को बताइए",
+        "आप वहाँ किसलिए हैं।"
+      ],
+      "description": "इस विषय के लिए पर्सोना और उससे मेल खाती रुचियाँ, मनोभाव या इरादा चुनें।",
+      "skin": "connecting",
+      "explore": {
+        "href": "/hi/how-it-works/express-your-intention/",
+        "label": "देखें इरादा कैसे जताते हैं"
+      },
+      "scenarios": [
+        {
+          "id": "share-example",
+          "label": "दूसरों को बताएँ आप किसलिए आए हैं।",
+          "scope": "concept",
+          "map": 1,
+          "context": "क्या साझा कर सकते हैं?",
+          "identities": [
+            "connecting"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "आप",
+              "x": 18,
+              "y": 29
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "सह-संस्थापक खोजें",
+              "x": 51,
+              "y": 79,
+              "href": "/app/?topic=oz%3Aactivity%3Afind-a-cofounder"
+            },
+            {
+              "id": "move",
+              "kind": "action",
+              "label": "क्या जताना है, चुनिए",
+              "x": 50,
+              "y": 39,
+              "href": "/hi/how-it-works/express-your-intention/"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "साथ काम कर सकने वाला व्यक्ति",
+              "x": 81,
+              "y": 29
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "move",
+              "state": "possible"
+            },
+            {
+              "from": "move",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "वह व्यक्ति, जो आपका नमूना देखना चाहे।",
+            "detail": "वे प्रासंगिक रुचियाँ, मूड या इरादे दिखाएँ जिन्हें साझा करना चाहते हैं।",
+            "href": "/hi/opportunities/find-a-cofounder/#scene-048e27764636f34e"
+          },
+          "source": {
+            "html": "/how-it-works/index.html #home-hardcore",
+            "point": "1",
+            "question": "What can you share?",
+            "heading": "Let others know what you are there for.",
+            "subtitle": "A reason to meet.",
+            "panelText": "Show the relevant interests, mood or intentions you choose to share.",
+            "explore": "/how-it-works/express-your-intention/",
+            "originalTopicId": "oz:activity:find-a-cofounder",
+            "originalPossibility": "The person who asks to see your prototype.",
+            "originalPossibilityHref": "/opportunities/find-a-cofounder/#scene-048e27764636f34e",
+            "demo": "enrol",
+            "options": [
+              "OFF",
+              "ENROLLED"
+            ]
+          },
+          "topic": "oz:activity:find-a-cofounder",
+          "stages": [
+            {
+              "id": "participation-0",
+              "label": "बंद",
+              "nodes": [
+                {
+                  "id": "you",
+                  "kind": "participant",
+                  "label": "आप",
+                  "x": 18,
+                  "y": 29
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "सह-संस्थापक खोजें",
+                  "x": 51,
+                  "y": 79,
+                  "href": "/app/?topic=oz%3Aactivity%3Afind-a-cofounder"
+                },
+                {
+                  "id": "move",
+                  "kind": "action",
+                  "label": "क्या जताना है, चुनिए",
+                  "x": 50,
+                  "y": 39,
+                  "href": "/hi/how-it-works/express-your-intention/"
+                },
+                {
+                  "id": "other",
+                  "kind": "participant",
+                  "label": "साथ काम कर सकने वाला व्यक्ति",
+                  "x": 81,
+                  "y": 29
+                }
+              ],
+              "edges": [
+                {
+                  "from": "you",
+                  "to": "move",
+                  "state": "possible"
+                },
+                {
+                  "from": "move",
+                  "to": "topic",
+                  "state": "possible"
+                },
+                {
+                  "from": "other",
+                  "to": "topic",
+                  "state": "blocked"
+                }
+              ],
+              "outcome": {
+                "title": "भागीदारी बंद रहती है।",
+                "detail": "उदाहरण: हिस्सा लेना बंद हो तो इस विषय के ज़रिए दूसरे इसे नहीं खोज पाएँगे।",
+                "href": "/app/?topic=oz%3Aactivity%3Afind-a-cofounder"
+              },
+              "durationMs": 2200
+            },
+            {
+              "id": "participation-1",
+              "label": "भागीदारी दर्ज",
+              "nodes": [
+                {
+                  "id": "you",
+                  "kind": "participant",
+                  "label": "आप",
+                  "x": 18,
+                  "y": 29
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "सह-संस्थापक खोजें",
+                  "x": 51,
+                  "y": 79,
+                  "href": "/app/?topic=oz%3Aactivity%3Afind-a-cofounder"
+                },
+                {
+                  "id": "move",
+                  "kind": "action",
+                  "label": "क्या जताना है, चुनिए",
+                  "x": 50,
+                  "y": 39,
+                  "href": "/hi/how-it-works/express-your-intention/"
+                },
+                {
+                  "id": "other",
+                  "kind": "participant",
+                  "label": "साथ काम कर सकने वाला व्यक्ति",
+                  "x": 81,
+                  "y": 29
+                }
+              ],
+              "edges": [
+                {
+                  "from": "you",
+                  "to": "move",
+                  "state": "possible"
+                },
+                {
+                  "from": "move",
+                  "to": "topic",
+                  "state": "possible"
+                },
+                {
+                  "from": "other",
+                  "to": "topic",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "दूसरे लोग यह अभिव्यक्ति खोज सकते हैं।",
+                "detail": "उदाहरण: सक्रिय हिस्सा लेने पर इस विषय में चुनी हुई अभिव्यक्ति दिख सकती है।",
+                "href": "/app/?topic=oz%3Aactivity%3Afind-a-cofounder"
+              },
+              "durationMs": 2200
+            }
+          ]
+        },
+        {
+          "id": "spark-6",
+          "label": "साथ मिलकर संगीत ट्रैक बनाएँ",
+          "scope": "concept",
+          "map": 2,
+          "context": "मिलने की एक और वजह",
+          "identities": [
+            "connecting"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "आप",
+              "x": 19,
+              "y": 32,
+              "detail": "मिलने की एक और वजह",
+              "identity": "connecting"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "साथ मिलकर संगीत ट्रैक बनाएँ",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Amake-a-track-together"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "एक संभावित साथी",
+              "x": 81,
+              "y": 32,
+              "detail": "वे उसी गतिविधि की तलाश में हैं।"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "अधूरा मुखड़ा उसे भेजें जिसे उसमें बास सुनाई दे।",
+            "href": "/app/?topic=oz%3Aactivity%3Amake-a-track-together"
+          },
+          "source": {
+            "html": "/how-it-works/index.html#spark-6",
+            "topicId": "oz:activity:make-a-track-together",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Amake-a-track-together"
+          },
+          "topic": "oz:activity:make-a-track-together"
+        }
+      ]
+    },
+    {
+      "id": "spot",
+      "label": "स्पॉट बनाना",
+      "headline": [
+        "अपने विचार को जगह दें,",
+        "जहाँ किसी की उस पर नज़र पड़े।"
+      ],
+      "description": "स्पॉट ऐसा निमंत्रण है जिसे दूसरे खोज सकते हैं। जो आप करना चाहते हैं उसे सामने रखें और दूसरों को तय करने दें कि वे उसमें रुचि रखते हैं या नहीं।",
+      "skin": "offering",
+      "explore": {
+        "href": "/hi/how-it-works/create-a-spot/",
+        "label": "देखें स्पॉट कैसे बनाते हैं"
+      },
+      "scenarios": [
+        {
+          "id": "spot-example",
+          "label": "किसी को आपको ढूँढ़ने की वजह दें।",
+          "scope": "concept",
+          "map": 2,
+          "context": "मुलाकात कैसे होती है?",
+          "identities": [
+            "organizing"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "आप",
+              "x": 18,
+              "y": 29
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "जादू का करतब सीखें",
+              "x": 51,
+              "y": 79,
+              "href": "/app/?topic=oz%3Aactivity%3Alearn-a-magic-trick"
+            },
+            {
+              "id": "move",
+              "kind": "action",
+              "label": "स्पॉट बनाना",
+              "x": 50,
+              "y": 39,
+              "href": "/hi/how-it-works/create-a-spot/"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "धैर्यवान शिक्षक",
+              "x": 81,
+              "y": 29
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "move",
+              "state": "possible"
+            },
+            {
+              "from": "move",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "एक करतब, एक धैर्यवान शिक्षक, और बाद में एक हैरान मित्र।",
+            "detail": "किसी विचार या गतिविधि को स्पॉट बनाकर दुनिया के सामने लाएँ।",
+            "href": "/hi/world-of-possibilities/a-world-of-play/#scene-d396acf614854a94"
+          },
+          "source": {
+            "html": "/how-it-works/index.html #home-hardcore",
+            "point": "2",
+            "question": "How do you meet?",
+            "heading": "Create a reason for someone to find you.",
+            "subtitle": "A different perspective.",
+            "panelText": "Put an idea or activity into the world as a Spot.",
+            "explore": "/how-it-works/create-a-spot/",
+            "originalTopicId": "oz:activity:learn-a-magic-trick",
+            "originalPossibility": "One trick, one patient teacher, one astonished friend later.",
+            "originalPossibilityHref": "/world-of-possibilities/a-world-of-play/#scene-d396acf614854a94"
+          },
+          "topic": "oz:activity:learn-a-magic-trick",
+          "stages": [
+            {
+              "id": "think-of-a-spot",
+              "label": "काम चुनें",
+              "nodes": [
+                {
+                  "id": "you",
+                  "kind": "participant",
+                  "label": "आप",
+                  "x": 18,
+                  "y": 29
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "जादू का करतब सीखें",
+                  "x": 51,
+                  "y": 79,
+                  "href": "/app/?topic=oz%3Aactivity%3Alearn-a-magic-trick"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "you",
+                  "to": "topic",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "एक तरकीब से शुरुआत करें जिसे आप सीखना चाहते हैं।",
+                "href": "/app/?topic=oz%3Aactivity%3Alearn-a-magic-trick"
+              },
+              "durationMs": 2200
+            },
+            {
+              "id": "place-the-invitation",
+              "label": "स्पॉट ऐसा बनाएँ कि और लोग उसे ढूँढ़ सकें",
+              "nodes": [
+                {
+                  "id": "you",
+                  "kind": "participant",
+                  "label": "आप",
+                  "x": 18,
+                  "y": 29
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "जादू का करतब सीखें",
+                  "x": 51,
+                  "y": 79,
+                  "href": "/app/?topic=oz%3Aactivity%3Alearn-a-magic-trick"
+                },
+                {
+                  "id": "move",
+                  "kind": "action",
+                  "label": "स्पॉट बनाना",
+                  "x": 50,
+                  "y": 39,
+                  "href": "/hi/how-it-works/create-a-spot/"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "you",
+                  "to": "move",
+                  "state": "possible"
+                },
+                {
+                  "from": "move",
+                  "to": "topic",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "उस गतिविधि के लिए न्योता बनाएँ।",
+                "href": "/hi/how-it-works/create-a-spot/"
+              },
+              "durationMs": 2200
+            },
+            {
+              "id": "spot-discovered",
+              "label": "किसी की इस पर नज़र पड़ती है",
+              "nodes": [
+                {
+                  "id": "you",
+                  "kind": "participant",
+                  "label": "आप",
+                  "x": 18,
+                  "y": 29
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "जादू का करतब सीखें",
+                  "x": 51,
+                  "y": 79,
+                  "href": "/app/?topic=oz%3Aactivity%3Alearn-a-magic-trick"
+                },
+                {
+                  "id": "move",
+                  "kind": "action",
+                  "label": "स्पॉट बनाना",
+                  "x": 50,
+                  "y": 39,
+                  "href": "/hi/how-it-works/create-a-spot/"
+                },
+                {
+                  "id": "other",
+                  "kind": "participant",
+                  "label": "धैर्यवान शिक्षक",
+                  "x": 81,
+                  "y": 29
+                }
+              ],
+              "edges": [
+                {
+                  "from": "you",
+                  "to": "move",
+                  "state": "possible"
+                },
+                {
+                  "from": "move",
+                  "to": "topic",
+                  "state": "possible"
+                },
+                {
+                  "from": "other",
+                  "to": "topic",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "एक करतब, एक धैर्यवान शिक्षक, और बाद में एक हैरान मित्र।",
+                "detail": "किसी विचार या गतिविधि को स्पॉट बनाकर दुनिया के सामने लाएँ।",
+                "href": "/hi/world-of-possibilities/a-world-of-play/#scene-d396acf614854a94"
+              },
+              "durationMs": 2200
+            }
+          ]
+        },
+        {
+          "id": "spark-7",
+          "label": "कॉफ़ी पर मिलें",
+          "scope": "concept",
+          "map": 3,
+          "context": "मिलने की एक और वजह",
+          "identities": [
+            "organizing"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "आप",
+              "x": 19,
+              "y": 32,
+              "detail": "मिलने की एक और वजह",
+              "identity": "organizing"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "कॉफ़ी पर मिलें",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Ameet-for-coffee"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "एक संभावित साथी",
+              "x": 81,
+              "y": 32,
+              "detail": "वे उसी गतिविधि की तलाश में हैं।"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "ऐसी बातचीत जिसे दूसरी प्याली चाहिए।",
+            "href": "/app/?topic=oz%3Aactivity%3Ameet-for-coffee"
+          },
+          "source": {
+            "html": "/how-it-works/index.html#spark-7",
+            "topicId": "oz:activity:meet-for-coffee",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Ameet-for-coffee"
+          },
+          "topic": "oz:activity:meet-for-coffee"
+        }
+      ]
+    },
+    {
+      "id": "connection",
+      "label": "बातचीत आगे बढ़ाएँ",
+      "headline": [
+        "अच्छी मुलाकात",
+        "आगे बढ़ सकती है।"
+      ],
+      "description": "जिससे मिलना चाहें, उससे परिचय का रास्ता चुनें। आप दोनों तैयार हों तो बातचीत आगे बढ़ा सकते हैं।",
+      "skin": "soft",
+      "explore": {
+        "href": "/hi/how-it-works/meet-and-continue/",
+        "label": "मिलने और बात आगे बढ़ाने के तरीके देखें"
+      },
+      "scenarios": [
+        {
+          "id": "connection-example",
+          "label": "अच्छी मुलाक़ात को आगे बढ़ने दें।",
+          "scope": "concept",
+          "map": 3,
+          "context": "आगे क्या होता है?",
+          "identities": [
+            "get-close"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "आप",
+              "x": 18,
+              "y": 29
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "छोटी स्वतंत्र पत्रिका बनाएँ",
+              "x": 51,
+              "y": 79,
+              "href": "/app/?topic=oz%3Aactivity%3Amake-a-zine"
+            },
+            {
+              "id": "move",
+              "kind": "action",
+              "label": "परिचय कराना",
+              "x": 50,
+              "y": 39,
+              "href": "/hi/how-it-works/meet-and-continue/"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "कोई जिसे वही धुन सवार है",
+              "x": 81,
+              "y": 29
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "move",
+              "state": "possible"
+            },
+            {
+              "from": "move",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "कोई, जो कहे कि आपके अजीब जुनून का पहला अंक निकलना चाहिए।",
+            "detail": "किसी दिलचस्प व्यक्ति से मिलने पर परिचय दें। संपर्क बनाए रखें और जब दोनों तैयार हों, बात आगे बढ़ाएँ।",
+            "href": "/hi/world-of-possibilities/a-world-of-creation/#scene-391ba9125b7ada5c"
+          },
+          "source": {
+            "html": "/how-it-works/index.html #home-hardcore",
+            "point": "3",
+            "question": "What happens next?",
+            "heading": "Give a good encounter a future.",
+            "subtitle": "A place to begin.",
+            "panelText": "When you meet somebody interesting, make an introduction. Keep the connection and continue the conversation when both of you are ready.",
+            "explore": "/how-it-works/meet-and-continue/",
+            "originalTopicId": "oz:activity:make-a-zine",
+            "originalPossibility": "Someone who says your strange obsession deserves a first issue.",
+            "originalPossibilityHref": "/world-of-possibilities/a-world-of-creation/#scene-391ba9125b7ada5c"
+          },
+          "topic": "oz:activity:make-a-zine",
+          "stages": [
+            {
+              "id": "see-the-possibility",
+              "label": "किसी को खोजें",
+              "nodes": [
+                {
+                  "id": "you",
+                  "kind": "participant",
+                  "label": "आप",
+                  "x": 18,
+                  "y": 29
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "छोटी स्वतंत्र पत्रिका बनाएँ",
+                  "x": 51,
+                  "y": 79,
+                  "href": "/app/?topic=oz%3Aactivity%3Amake-a-zine"
+                },
+                {
+                  "id": "other",
+                  "kind": "participant",
+                  "label": "कोई जिसे वही धुन सवार है",
+                  "x": 81,
+                  "y": 29
+                }
+              ],
+              "edges": [
+                {
+                  "from": "you",
+                  "to": "topic",
+                  "state": "possible"
+                },
+                {
+                  "from": "other",
+                  "to": "topic",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "आप दोनों के पास बात करने की वजह है।",
+                "href": "/app/?topic=oz%3Aactivity%3Amake-a-zine"
+              },
+              "durationMs": 2200
+            },
+            {
+              "id": "approach",
+              "label": "परिचय कराना",
+              "nodes": [
+                {
+                  "id": "you",
+                  "kind": "participant",
+                  "label": "आप",
+                  "x": 18,
+                  "y": 29
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "छोटी स्वतंत्र पत्रिका बनाएँ",
+                  "x": 51,
+                  "y": 79,
+                  "href": "/app/?topic=oz%3Aactivity%3Amake-a-zine"
+                },
+                {
+                  "id": "move",
+                  "kind": "action",
+                  "label": "परिचय कराना",
+                  "x": 50,
+                  "y": 39,
+                  "href": "/hi/how-it-works/meet-and-continue/"
+                },
+                {
+                  "id": "other",
+                  "kind": "participant",
+                  "label": "कोई जिसे वही धुन सवार है",
+                  "x": 81,
+                  "y": 29
+                }
+              ],
+              "edges": [
+                {
+                  "from": "you",
+                  "to": "move",
+                  "state": "possible"
+                },
+                {
+                  "from": "move",
+                  "to": "other",
+                  "state": "possible"
+                },
+                {
+                  "from": "other",
+                  "to": "topic",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "जिसमें आपकी रुचि हो, उससे बात शुरू करें।",
+                "href": "/hi/how-it-works/meet-and-continue/"
+              },
+              "durationMs": 2200
+            },
+            {
+              "id": "continue",
+              "label": "दोनों आगे बढ़ना चुनते हैं",
+              "nodes": [
+                {
+                  "id": "you",
+                  "kind": "participant",
+                  "label": "आप",
+                  "x": 18,
+                  "y": 29
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "छोटी स्वतंत्र पत्रिका बनाएँ",
+                  "x": 51,
+                  "y": 79,
+                  "href": "/app/?topic=oz%3Aactivity%3Amake-a-zine"
+                },
+                {
+                  "id": "move",
+                  "kind": "action",
+                  "label": "परिचय कराना",
+                  "x": 50,
+                  "y": 39,
+                  "href": "/hi/how-it-works/meet-and-continue/"
+                },
+                {
+                  "id": "other",
+                  "kind": "participant",
+                  "label": "कोई जिसे वही धुन सवार है",
+                  "x": 81,
+                  "y": 29
+                }
+              ],
+              "edges": [
+                {
+                  "from": "you",
+                  "to": "move",
+                  "state": "match"
+                },
+                {
+                  "from": "move",
+                  "to": "other",
+                  "state": "match"
+                },
+                {
+                  "from": "other",
+                  "to": "topic",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "कोई, जो कहे कि आपके अजीब जुनून का पहला अंक निकलना चाहिए।",
+                "detail": "किसी दिलचस्प व्यक्ति से मिलने पर परिचय दें। संपर्क बनाए रखें और जब दोनों तैयार हों, बात आगे बढ़ाएँ।",
+                "href": "/hi/world-of-possibilities/a-world-of-creation/#scene-391ba9125b7ada5c"
+              },
+              "durationMs": 2200
+            }
+          ]
+        },
+        {
+          "id": "spark-8",
+          "label": "सामुदायिक बगीचा लगाएँ",
+          "scope": "concept",
+          "map": 0,
+          "context": "मिलने की एक और वजह",
+          "identities": [
+            "get-close"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "आप",
+              "x": 19,
+              "y": 32,
+              "detail": "मिलने की एक और वजह",
+              "identity": "get-close"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "सामुदायिक बगीचा लगाएँ",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Aplant-a-community-garden"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "एक संभावित साथी",
+              "x": 81,
+              "y": 32,
+              "detail": "वे उसी गतिविधि की तलाश में हैं।"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "मिट्टी का एक साझा टुकड़ा, जानने के लिए एक गर्मी का मौसम।",
+            "href": "/app/?topic=oz%3Aactivity%3Aplant-a-community-garden"
+          },
+          "source": {
+            "html": "/how-it-works/index.html#spark-8",
+            "topicId": "oz:activity:plant-a-community-garden",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Aplant-a-community-garden"
+          },
+          "topic": "oz:activity:plant-a-community-garden"
+        }
+      ]
+    }
+  ],
+  "timing": {
+    "scenarioMs": 2000,
+    "propositionMs": 6000
+  }
+}

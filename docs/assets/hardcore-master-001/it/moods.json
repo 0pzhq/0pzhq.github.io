@@ -1,0 +1,653 @@
+{
+  "id": "moods",
+  "route": "/it/moods/",
+  "label": "Stati d’animo",
+  "propositions": [
+    {
+      "id": "different-response",
+      "label": "Lo stesso momento",
+      "headline": [
+        "Una chiacchierata tranquilla.",
+        "Due modi di sentire."
+      ],
+      "description": "Lo stesso momento può andare in due direzioni.",
+      "skin": "nosy",
+      "explore": {
+        "href": "/it/moods/#editorial-content",
+        "label": "Scopri che cosa cambia un umore"
+      },
+      "scenarios": [
+        {
+          "id": "nosy",
+          "label": "🔍Impiccione",
+          "scope": "concept",
+          "map": 0,
+          "context": "Una chat di gruppo si fa silenziosa.",
+          "identities": [
+            "nosy"
+          ],
+          "nodes": [
+            {
+              "id": "moment",
+              "kind": "topic",
+              "label": "Una chat di gruppo tranquilla",
+              "x": 24,
+              "y": 52,
+              "detail": "Una chat di gruppo si fa silenziosa."
+            },
+            {
+              "id": "choice",
+              "kind": "persona",
+              "label": "La tua risposta",
+              "x": 64,
+              "y": 29,
+              "detail": "Chiedi com'è andata",
+              "href": "/it/moods/nosy/",
+              "identity": "nosy"
+            },
+            {
+              "id": "direction",
+              "kind": "possibility",
+              "label": "Chiedi com'è andata",
+              "x": 74,
+              "y": 74,
+              "detail": "Prima viene la curiosità."
+            }
+          ],
+          "edges": [
+            {
+              "from": "moment",
+              "to": "choice",
+              "state": "possible"
+            },
+            {
+              "from": "choice",
+              "to": "direction",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Aspetta, che cosa mi sono perso? Racconta.",
+            "detail": "Prima viene la curiosità.",
+            "href": "/it/moods/nosy/"
+          },
+          "source": {
+            "html": "/moods/index.html [data-oz33-micro=\"mood\"]",
+            "option": "0",
+            "identity": "nosy",
+            "identityHref": "/moods/nosy/"
+          }
+        },
+        {
+          "id": "locked-in",
+          "label": "🎯Concentrato",
+          "scope": "concept",
+          "map": 1,
+          "context": "Una chat di gruppo si fa silenziosa.",
+          "identities": [
+            "locked-in"
+          ],
+          "nodes": [
+            {
+              "id": "moment",
+              "kind": "topic",
+              "label": "Una chat di gruppo tranquilla",
+              "x": 24,
+              "y": 52,
+              "detail": "Una chat di gruppo si fa silenziosa."
+            },
+            {
+              "id": "choice",
+              "kind": "persona",
+              "label": "La tua risposta",
+              "x": 64,
+              "y": 29,
+              "detail": "Resta concentrato",
+              "href": "/it/moods/locked-in/",
+              "identity": "locked-in"
+            },
+            {
+              "id": "direction",
+              "kind": "possibility",
+              "label": "Resta concentrato",
+              "x": 74,
+              "y": 74,
+              "detail": "Il silenzio può essere una pausa gradita."
+            }
+          ],
+          "edges": [
+            {
+              "from": "moment",
+              "to": "choice",
+              "state": "possible"
+            },
+            {
+              "from": "choice",
+              "to": "direction",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Perfetto. Niente più distrazioni.",
+            "detail": "Il silenzio può essere una pausa gradita.",
+            "href": "/it/moods/locked-in/"
+          },
+          "source": {
+            "html": "/moods/index.html [data-oz33-micro=\"mood\"]",
+            "option": "1",
+            "identity": "locked-in",
+            "identityHref": "/moods/locked-in/"
+          }
+        }
+      ]
+    },
+    {
+      "id": "room-for-feeling",
+      "label": "Come ci si sente",
+      "headline": [
+        "Porta con te la giornata",
+        "che stai vivendo."
+      ],
+      "description": "Giocate, create o sedetevi insieme in un modo adatto alla tua energia.",
+      "skin": "soft",
+      "explore": {
+        "href": "/it/moods/#editorial-content",
+        "label": "Scopri tutte le possibilità illustrate"
+      },
+      "scenarios": [
+        {
+          "id": "spark-1",
+          "label": "Produrre una traccia insieme",
+          "scope": "concept",
+          "map": 0,
+          "context": "Una giornata difficile",
+          "identities": [
+            "in-my-feels"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "Tu",
+              "x": 19,
+              "y": 32,
+              "detail": "Una giornata difficile",
+              "identity": "in-my-feels"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Produrre una traccia insieme",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Amake-a-track-together"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "Un batterista",
+              "x": 81,
+              "y": 32,
+              "detail": "La musica può accogliere quella sensazione"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Un batterista che sente la canzone dentro la tua giornata terribile.",
+            "href": "/app/?topic=oz%3Aactivity%3Amake-a-track-together"
+          },
+          "source": {
+            "html": "/moods/index.html#spark-1",
+            "topicId": "oz:activity:make-a-track-together",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Amake-a-track-together"
+          },
+          "topic": "oz:activity:make-a-track-together"
+        },
+        {
+          "id": "spark-2",
+          "label": "Passa la notte sotto le stelle",
+          "scope": "local",
+          "map": 1,
+          "context": "Le pareti sembrano stringersi",
+          "identities": [
+            "itchy"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "Tu",
+              "x": 19,
+              "y": 32,
+              "detail": "Le pareti sembrano stringersi",
+              "identity": "itchy"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Passa la notte sotto le stelle",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Aspend-a-night-under-the-stars"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "Un altro nottambulo",
+              "x": 81,
+              "y": 32,
+              "detail": "Anche loro vogliono cambiare aria"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Qualcuno con cui uscire dalla città quando le pareti sembrano stringersi.",
+            "href": "/app/?topic=oz%3Aactivity%3Aspend-a-night-under-the-stars"
+          },
+          "source": {
+            "html": "/moods/index.html#spark-2",
+            "topicId": "oz:activity:spend-a-night-under-the-stars",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Aspend-a-night-under-the-stars"
+          },
+          "topic": "oz:activity:spend-a-night-under-the-stars"
+        },
+        {
+          "id": "spark-3",
+          "label": "Provare la ceramica",
+          "scope": "local",
+          "map": 2,
+          "context": "Spazio per fare un po' di disordine",
+          "identities": [
+            "soft"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "Tu",
+              "x": 19,
+              "y": 32,
+              "detail": "Spazio per fare un po' di disordine",
+              "identity": "soft"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Provare la ceramica",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Atry-pottery"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "Qualcun altro con l'argilla",
+              "x": 81,
+              "y": 32,
+              "detail": "Apprezzano un ritmo tranquillo"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Argilla, compagnia e libertà di fare qualcosa di meravigliosamente storto.",
+            "href": "/app/?topic=oz%3Aactivity%3Atry-pottery"
+          },
+          "source": {
+            "html": "/moods/index.html#spark-3",
+            "topicId": "oz:activity:try-pottery",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Atry-pottery"
+          },
+          "topic": "oz:activity:try-pottery"
+        },
+        {
+          "id": "spark-4",
+          "label": "Giocare una partita informale di basket",
+          "scope": "local",
+          "map": 3,
+          "context": "Energia da spendere",
+          "identities": [
+            "heated"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "Tu",
+              "x": 19,
+              "y": 32,
+              "detail": "Energia da spendere",
+              "identity": "heated"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Giocare una partita informale di basket",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Aplay-pickup-basketball"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "Un altro giocatore",
+              "x": 81,
+              "y": 32,
+              "detail": "Vogliono usare tutto il campo"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Un campo intero per tutta quell'energia inutilizzata.",
+            "href": "/app/?topic=oz%3Aactivity%3Aplay-pickup-basketball"
+          },
+          "source": {
+            "html": "/moods/index.html#spark-4",
+            "topicId": "oz:activity:play-pickup-basketball",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Aplay-pickup-basketball"
+          },
+          "topic": "oz:activity:play-pickup-basketball"
+        }
+      ]
+    },
+    {
+      "id": "the-energy-you-bring",
+      "label": "Un'energia diversa",
+      "headline": [
+        "Cambia l'atmosfera.",
+        "Cambia l'incontro."
+      ],
+      "description": "Un Tema ti dà un motivo per esserci. Uno Stato d'animo fa intuire agli altri come potrebbe essere l'incontro.",
+      "skin": "yolo",
+      "explore": {
+        "href": "/it/moods/#editorial-content",
+        "label": "Scopri tutte le possibilità illustrate"
+      },
+      "scenarios": [
+        {
+          "id": "spark-5",
+          "label": "Condividi un silenzio imbarazzante",
+          "scope": "local",
+          "map": 0,
+          "context": "Il silenzio è benvenuto",
+          "identities": [
+            "soft"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "Tu",
+              "x": 19,
+              "y": 32,
+              "detail": "Il silenzio è benvenuto",
+              "identity": "soft"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Condividi un silenzio imbarazzante",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Ashare-an-awkward-silence"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "Compagnia in panchina",
+              "x": 81,
+              "y": 32,
+              "detail": "Lasciano spazio al silenzio"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Compagnia in panchina senza fretta di riempire il silenzio.",
+            "href": "/app/?topic=oz%3Aactivity%3Ashare-an-awkward-silence"
+          },
+          "source": {
+            "html": "/moods/index.html#spark-5",
+            "topicId": "oz:activity:share-an-awkward-silence",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Ashare-an-awkward-silence"
+          },
+          "topic": "oz:activity:share-an-awkward-silence"
+        },
+        {
+          "id": "spark-6",
+          "label": "Proponimi un film",
+          "scope": "concept",
+          "map": 1,
+          "context": "Una storia ha bisogno di pubblico",
+          "identities": [
+            "delulu"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "Tu",
+              "x": 19,
+              "y": 32,
+              "detail": "Una storia ha bisogno di pubblico",
+              "identity": "delulu"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Proponimi un film",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Apitch-me-a-movie"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "Un appassionato di cinema",
+              "x": 81,
+              "y": 32,
+              "detail": "Danno spazio a una prima presentazione"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Un pubblico per il film che hai immaginato sull'autobus.",
+            "href": "/app/?topic=oz%3Aactivity%3Apitch-me-a-movie"
+          },
+          "source": {
+            "html": "/moods/index.html#spark-6",
+            "topicId": "oz:activity:pitch-me-a-movie",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Apitch-me-a-movie"
+          },
+          "topic": "oz:activity:pitch-me-a-movie"
+        },
+        {
+          "id": "spark-7",
+          "label": "Restaura vecchi mobili",
+          "scope": "local",
+          "map": 2,
+          "context": "Un lavoro che ti assorbe",
+          "identities": [
+            "locked-in"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "Tu",
+              "x": 19,
+              "y": 32,
+              "detail": "Un lavoro che ti assorbe",
+              "identity": "locked-in"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Restaura vecchi mobili",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Arestore-old-furniture"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "Chi ripara mobili",
+              "x": 81,
+              "y": 32,
+              "detail": "A loro piace un pomeriggio di lavoro fatto bene"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Due persone, una sedia rovinata, un pomeriggio che dà soddisfazione.",
+            "href": "/app/?topic=oz%3Aactivity%3Arestore-old-furniture"
+          },
+          "source": {
+            "html": "/moods/index.html#spark-7",
+            "topicId": "oz:activity:restore-old-furniture",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Arestore-old-furniture"
+          },
+          "topic": "oz:activity:restore-old-furniture"
+        },
+        {
+          "id": "spark-8",
+          "label": "Fammi ridere",
+          "scope": "concept",
+          "map": 3,
+          "context": "Hai la battuta pronta",
+          "identities": [
+            "gremlin"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "Tu",
+              "x": 19,
+              "y": 32,
+              "detail": "Hai la battuta pronta",
+              "identity": "gremlin"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Fammi ridere",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Amake-me-laugh"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "Qualcuno con lo stesso senso dell'umorismo",
+              "x": 81,
+              "y": 32,
+              "detail": "Prendono il ritmo"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Qualcuno la cui risata ti fa venire subito la battuta pronta.",
+            "href": "/app/?topic=oz%3Aactivity%3Amake-me-laugh"
+          },
+          "source": {
+            "html": "/moods/index.html#spark-8",
+            "topicId": "oz:activity:make-me-laugh",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Amake-me-laugh"
+          },
+          "topic": "oz:activity:make-me-laugh"
+        }
+      ]
+    }
+  ],
+  "timing": {
+    "scenarioMs": 2000,
+    "propositionMs": 6000
+  }
+}

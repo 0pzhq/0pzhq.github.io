@@ -1,0 +1,2827 @@
+{
+  "id": "open-horizons",
+  "route": "/ja/open-horizons/",
+  "label": "新しい地平",
+  "propositions": [
+    {
+      "id": "horizons-01",
+      "label": "鳥の巣箱を作る",
+      "headline": [
+        "何かを作る。",
+        "やりながら学ぶ。"
+      ],
+      "description": "ふたりで巣箱を作り始める。そのうちひとりの木工の知恵は、街の別の場所にいる人にも役立つ。",
+      "skin": "offering",
+      "explore": {
+        "href": "/ja/open-horizons/#editorial-content",
+        "label": "共通の技能を探る"
+      },
+      "scenarios": [
+        {
+          "id": "horizons-01.encounter.01",
+          "label": "巣箱",
+          "scope": "local",
+          "map": 0,
+          "context": "近所 · 対面",
+          "topic": {
+            "id": "demo.topic.birdhouse",
+            "label": "巣箱"
+          },
+          "identities": [
+            "collaborating"
+          ],
+          "nodes": [
+            {
+              "id": "persona-u1",
+              "kind": "participant",
+              "label": "あなた",
+              "x": 19,
+              "y": 22,
+              "detail": "一緒につくる",
+              "identity": "collaborating",
+              "href": "/ja/roles/collaborating/"
+            },
+            {
+              "id": "persona-a",
+              "kind": "participant",
+              "label": "ラフィ・ものづくり",
+              "x": 81,
+              "y": 22,
+              "detail": "一緒につくる",
+              "identity": "collaborating",
+              "href": "/ja/roles/collaborating/"
+            },
+            {
+              "id": "pin-local",
+              "kind": "place",
+              "label": "私の近所",
+              "x": 50,
+              "y": 57,
+              "detail": "選んだピン"
+            },
+            {
+              "id": "encounter-topic",
+              "kind": "topic",
+              "label": "巣箱",
+              "x": 50,
+              "y": 82,
+              "detail": "対面"
+            }
+          ],
+          "edges": [
+            {
+              "from": "persona-u1",
+              "to": "pin-local",
+              "state": "possible"
+            },
+            {
+              "from": "persona-a",
+              "to": "pin-local",
+              "state": "possible"
+            },
+            {
+              "from": "persona-u1",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "persona-a",
+              "to": "encounter-topic",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "巣箱を作る。",
+            "detail": "あなたとラフィは、近所で一緒にそれを作りたい。"
+          },
+          "source": {
+            "catalog": "OZ-FOLD-CATALOG-001",
+            "section": "open-horizons",
+            "scenario": "horizons-01",
+            "encounter": "horizons-01.encounter.01",
+            "wires": [
+              "wire0",
+              "wire1"
+            ],
+            "items": [
+              "horizons-01.tx.01-01",
+              "horizons-01.tx.02-01"
+            ],
+            "active": [
+              {
+                "txId": "horizons-01.tx.01-01",
+                "wire": "wire0",
+                "persona": "u1",
+                "human": "horizons-01.human.you",
+                "pin": "local",
+                "domain": "demo.metro",
+                "topic": "demo.topic.birdhouse",
+                "role": "collaborating",
+                "part": "DO",
+                "mode": "LOCAL"
+              },
+              {
+                "txId": "horizons-01.tx.02-01",
+                "wire": "wire1",
+                "persona": "a",
+                "human": "horizons-01.human.a",
+                "pin": "local",
+                "domain": "demo.metro",
+                "topic": "demo.topic.birdhouse",
+                "role": "collaborating",
+                "part": "DO",
+                "mode": "LOCAL"
+              }
+            ]
+          },
+          "notes": []
+        },
+        {
+          "id": "horizons-01.encounter.02",
+          "label": "木工",
+          "scope": "local",
+          "map": 0,
+          "context": "西地区 · 対面",
+          "topic": {
+            "id": "demo.topic.woodwork",
+            "label": "木工",
+            "catalogId": "oz:od:90031000000000000",
+            "catalogLabel": "木工",
+            "href": "/app/?topic=oz%3Aod%3A90031000000000000"
+          },
+          "identities": [
+            "expertise",
+            "learning"
+          ],
+          "nodes": [
+            {
+              "id": "persona-a",
+              "kind": "participant",
+              "label": "ラフィ・ものづくり",
+              "x": 19,
+              "y": 22,
+              "detail": "知恵を貸す",
+              "identity": "expertise",
+              "href": "/ja/roles/expertise/"
+            },
+            {
+              "id": "persona-b",
+              "kind": "participant",
+              "label": "木工を学ぶ人",
+              "x": 81,
+              "y": 22,
+              "detail": "学びたい",
+              "identity": "learning",
+              "href": "/ja/roles/learning/"
+            },
+            {
+              "id": "pin-west",
+              "kind": "place",
+              "label": "西地区",
+              "x": 50,
+              "y": 57,
+              "detail": "選んだピン"
+            },
+            {
+              "id": "encounter-topic",
+              "kind": "topic",
+              "label": "木工",
+              "x": 50,
+              "y": 82,
+              "detail": "対面",
+              "href": "/app/?topic=oz%3Aod%3A90031000000000000"
+            }
+          ],
+          "edges": [
+            {
+              "from": "persona-a",
+              "to": "pin-west",
+              "state": "possible"
+            },
+            {
+              "from": "persona-b",
+              "to": "pin-west",
+              "state": "possible"
+            },
+            {
+              "from": "persona-a",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "persona-b",
+              "to": "encounter-topic",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "木工の話は場所を越える。",
+            "detail": "ラフィは西地区で、学びたい人に知恵を貸す。"
+          },
+          "source": {
+            "catalog": "OZ-FOLD-CATALOG-001",
+            "section": "open-horizons",
+            "scenario": "horizons-01",
+            "encounter": "horizons-01.encounter.02",
+            "wires": [
+              "wire2",
+              "wire3"
+            ],
+            "items": [
+              "horizons-01.tx.03-01",
+              "horizons-01.tx.04-01"
+            ],
+            "active": [
+              {
+                "txId": "horizons-01.tx.03-01",
+                "wire": "wire2",
+                "persona": "a",
+                "human": "horizons-01.human.a",
+                "pin": "west",
+                "domain": "demo.metro",
+                "topic": "demo.topic.woodwork",
+                "role": "expertise",
+                "part": "EXPLORE",
+                "mode": "LOCAL"
+              },
+              {
+                "txId": "horizons-01.tx.04-01",
+                "wire": "wire3",
+                "persona": "b",
+                "human": "horizons-01.human.b",
+                "pin": "west",
+                "domain": "demo.metro",
+                "topic": "demo.topic.woodwork",
+                "role": "learning",
+                "part": "EXPLORE",
+                "mode": "LOCAL"
+              }
+            ]
+          },
+          "notes": [
+            "ラフィの木工の機会は、あなたの巣箱づくりとは別にある。"
+          ]
+        }
+      ],
+      "source": {
+        "catalog": "OZ-FOLD-CATALOG-001",
+        "section": "open-horizons",
+        "scenario": "horizons-01",
+        "configuration": {
+          "seed": 1102,
+          "personas": [
+            {
+              "id": "u1",
+              "color": "#e4d59e",
+              "side": "left",
+              "face": null,
+              "variant": 0,
+              "owner": "you",
+              "index": 1,
+              "labelKey": "horizons-01.persona.u1.name"
+            },
+            {
+              "id": "a",
+              "color": "#b7cda7",
+              "side": "right",
+              "face": 2,
+              "variant": 1,
+              "owner": "a",
+              "index": 1,
+              "labelKey": "horizons-01.persona.a.name"
+            },
+            {
+              "id": "b",
+              "color": "#c9b9f0",
+              "side": "right",
+              "face": 4,
+              "variant": 2,
+              "owner": "b",
+              "index": 2,
+              "labelKey": "horizons-01.persona.b.name"
+            }
+          ],
+          "pins": [
+            {
+              "id": "local",
+              "land": "park",
+              "icon": "",
+              "r": 0.2,
+              "labelKey": "horizons-01.pin.local.label"
+            },
+            {
+              "id": "west",
+              "land": "school",
+              "icon": "",
+              "r": 0.2,
+              "labelKey": "horizons-01.pin.west.label"
+            }
+          ],
+          "order": [
+            "local",
+            "west"
+          ],
+          "links": [
+            {
+              "id": "wire0",
+              "person": "u1",
+              "pin": "local",
+              "side": "left",
+              "items": [
+                {
+                  "what": "BIRDHOUSE",
+                  "role": "creating",
+                  "sym": "work",
+                  "color": "#94baff",
+                  "mode": "LOCAL",
+                  "refinement": "COLLABORATING",
+                  "txId": "horizons-01.tx.01-01",
+                  "topicId": "demo.topic.birdhouse",
+                  "interest": "DO",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "horizons-01.human.you"
+            },
+            {
+              "id": "wire1",
+              "person": "a",
+              "pin": "local",
+              "side": "right",
+              "items": [
+                {
+                  "what": "BIRDHOUSE",
+                  "role": "creating",
+                  "sym": "work",
+                  "color": "#94baff",
+                  "mode": "LOCAL",
+                  "refinement": "COLLABORATING",
+                  "txId": "horizons-01.tx.02-01",
+                  "topicId": "demo.topic.birdhouse",
+                  "interest": "DO",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "horizons-01.human.a"
+            },
+            {
+              "id": "wire2",
+              "person": "a",
+              "pin": "west",
+              "side": "right",
+              "items": [
+                {
+                  "what": "WOODWORK",
+                  "role": "offering",
+                  "sym": "learn",
+                  "color": "#8cd4e9",
+                  "mode": "LOCAL",
+                  "refinement": "EXPERTISE",
+                  "txId": "horizons-01.tx.03-01",
+                  "topicId": "demo.topic.woodwork",
+                  "interest": "EXPLORE",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "horizons-01.human.a"
+            },
+            {
+              "id": "wire3",
+              "person": "b",
+              "pin": "west",
+              "side": "right",
+              "items": [
+                {
+                  "what": "WOODWORK",
+                  "role": "exploring",
+                  "sym": "learn",
+                  "color": "#8cd4e9",
+                  "mode": "LOCAL",
+                  "refinement": "LEARNING",
+                  "txId": "horizons-01.tx.04-01",
+                  "topicId": "demo.topic.woodwork",
+                  "interest": "EXPLORE",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "horizons-01.human.b"
+            }
+          ],
+          "extended": "gallery",
+          "catalogId": "horizons-01",
+          "editorial": {
+            "title_key": "horizons-01.title",
+            "caption_key": "horizons-01.caption",
+            "secondary_caption_key": "horizons-01.secondary-caption",
+            "story_key": "horizons-01.story",
+            "realization_key": "horizons-01.realization",
+            "selection_reason_key": "horizons-01.selection-reason",
+            "accessible_summary_key": "horizons-01.accessible-summary"
+          },
+          "encounterOrder": [
+            {
+              "id": "horizons-01.encounter.01",
+              "items": [
+                "horizons-01.tx.01-01",
+                "horizons-01.tx.02-01"
+              ],
+              "wires": [
+                "wire0",
+                "wire1"
+              ]
+            },
+            {
+              "id": "horizons-01.encounter.02",
+              "items": [
+                "horizons-01.tx.03-01",
+                "horizons-01.tx.04-01"
+              ],
+              "wires": [
+                "wire2",
+                "wire3"
+              ]
+            }
+          ]
+        },
+        "editorial": {
+          "title": "Build a birdhouse",
+          "caption": "Your idea. Someone else’s know-how.",
+          "secondary_caption": "Illustrative possibilities · not live participants.",
+          "story": "You want to build a birdhouse with Rafi. Rafi also offers woodworking guidance to a learner in the west district. The second relationship is Rafi’s own participation.",
+          "realization": "A shared project can sit inside a wider world of complementary skills.",
+          "selection_reason": "A tangible object makes collaboration obvious; the third person adds a distinct learning opportunity.",
+          "accessible_summary": "You want to build a birdhouse with Rafi. Rafi also offers woodworking guidance to a learner in the west district. The second relationship is Rafi’s own participation. This is a fictional illustration, not live network activity."
+        },
+        "humanLabels": {
+          "you": "You",
+          "a": "Rafi",
+          "b": "Woodwork learner"
+        },
+        "personaLabels": {
+          "u1": "You",
+          "a": "Rafi · maker",
+          "b": "Woodwork learner"
+        },
+        "placeLabels": {
+          "local": "My neighbourhood",
+          "west": "West district"
+        },
+        "branches": [],
+        "participation": [
+          {
+            "txId": "horizons-01.tx.01-01",
+            "wire": "wire0",
+            "persona": "u1",
+            "human": "horizons-01.human.you",
+            "pin": "local",
+            "domain": "demo.metro",
+            "topic": "demo.topic.birdhouse",
+            "role": "collaborating",
+            "part": "DO",
+            "mode": "LOCAL"
+          },
+          {
+            "txId": "horizons-01.tx.02-01",
+            "wire": "wire1",
+            "persona": "a",
+            "human": "horizons-01.human.a",
+            "pin": "local",
+            "domain": "demo.metro",
+            "topic": "demo.topic.birdhouse",
+            "role": "collaborating",
+            "part": "DO",
+            "mode": "LOCAL"
+          },
+          {
+            "txId": "horizons-01.tx.03-01",
+            "wire": "wire2",
+            "persona": "a",
+            "human": "horizons-01.human.a",
+            "pin": "west",
+            "domain": "demo.metro",
+            "topic": "demo.topic.woodwork",
+            "role": "expertise",
+            "part": "EXPLORE",
+            "mode": "LOCAL"
+          },
+          {
+            "txId": "horizons-01.tx.04-01",
+            "wire": "wire3",
+            "persona": "b",
+            "human": "horizons-01.human.b",
+            "pin": "west",
+            "domain": "demo.metro",
+            "topic": "demo.topic.woodwork",
+            "role": "learning",
+            "part": "EXPLORE",
+            "mode": "LOCAL"
+          }
+        ],
+        "interaction": {
+          "scenarioTabs": "Proposition selector, same source catalog IDs",
+          "encounterTimeline": "Ordered scenario chooser with matched participants and timed stages",
+          "pinAndPersonaFocus": "Selectable graph nodes and their relevant connections",
+          "pause": "Page content play and pause control while tickers continue"
+        }
+      }
+    },
+    {
+      "id": "horizons-02",
+      "label": "知識は場所を越える",
+      "headline": [
+        "自分が知っていること",
+        "もっと遠くまで届く。"
+      ],
+      "description": "近所で自転車の修理を手伝い、まったく別の場所でオンラインのパソコン相談に乗る。",
+      "skin": "exploring",
+      "explore": {
+        "href": "/ja/local-virtual/",
+        "label": "近くでの参加とオンライン参加を見る"
+      },
+      "scenarios": [
+        {
+          "id": "horizons-02.encounter.01",
+          "label": "自転車修理",
+          "scope": "local",
+          "map": 0,
+          "context": "近所 · 対面",
+          "topic": {
+            "id": "demo.topic.bike-repair",
+            "label": "自転車修理"
+          },
+          "identities": [
+            "offer-help",
+            "seek-help"
+          ],
+          "nodes": [
+            {
+              "id": "persona-u1",
+              "kind": "participant",
+              "label": "あなた・修理好き",
+              "x": 19,
+              "y": 22,
+              "detail": "力になりたい",
+              "identity": "offer-help",
+              "href": "/ja/roles/offer-help/"
+            },
+            {
+              "id": "persona-a",
+              "kind": "participant",
+              "label": "自転車の持ち主",
+              "x": 81,
+              "y": 22,
+              "detail": "手を借りたい",
+              "identity": "seek-help",
+              "href": "/ja/roles/seek-help/"
+            },
+            {
+              "id": "pin-local",
+              "kind": "place",
+              "label": "私の近所",
+              "x": 39,
+              "y": 53,
+              "detail": "選んだピン"
+            },
+            {
+              "id": "pin-lisbon",
+              "kind": "place",
+              "label": "リスボン（ポルトガル）",
+              "x": 68,
+              "y": 53,
+              "detail": "選んだピン"
+            },
+            {
+              "id": "encounter-topic",
+              "kind": "topic",
+              "label": "自転車修理",
+              "x": 50,
+              "y": 82,
+              "detail": "対面"
+            },
+            {
+              "id": "persona-b",
+              "kind": "participant",
+              "label": "パソコンを学ぶ人",
+              "x": 78,
+              "y": 74,
+              "detail": "参加する場面を分ける"
+            }
+          ],
+          "edges": [
+            {
+              "from": "persona-u1",
+              "to": "pin-local",
+              "state": "possible"
+            },
+            {
+              "from": "persona-a",
+              "to": "pin-local",
+              "state": "possible"
+            },
+            {
+              "from": "persona-u1",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "persona-a",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "persona-b",
+              "to": "pin-lisbon",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "近くで手を貸す。",
+            "detail": "近所の人が自転車の修理を手伝ってほしい。"
+          },
+          "source": {
+            "catalog": "OZ-FOLD-CATALOG-001",
+            "section": "open-horizons",
+            "scenario": "horizons-02",
+            "encounter": "horizons-02.encounter.01",
+            "wires": [
+              "wire0",
+              "wire1"
+            ],
+            "items": [
+              "horizons-02.tx.01-01",
+              "horizons-02.tx.02-01"
+            ],
+            "active": [
+              {
+                "txId": "horizons-02.tx.01-01",
+                "wire": "wire0",
+                "persona": "u1",
+                "human": "horizons-02.human.you",
+                "pin": "local",
+                "domain": "demo.neighbourhood",
+                "topic": "demo.topic.bike-repair",
+                "role": "offer-help",
+                "part": "DO",
+                "mode": "LOCAL"
+              },
+              {
+                "txId": "horizons-02.tx.02-01",
+                "wire": "wire1",
+                "persona": "a",
+                "human": "horizons-02.human.a",
+                "pin": "local",
+                "domain": "demo.neighbourhood",
+                "topic": "demo.topic.bike-repair",
+                "role": "seek-help",
+                "part": "DO",
+                "mode": "LOCAL"
+              }
+            ]
+          },
+          "notes": [],
+          "durationMs": 3600,
+          "stages": [
+            {
+              "id": "participation",
+              "label": "参加",
+              "durationMs": 1200,
+              "edges": [
+                {
+                  "from": "persona-u1",
+                  "to": "pin-local",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-a",
+                  "to": "pin-local",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-b",
+                  "to": "pin-lisbon",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "参加する理由はそれぞれ。",
+                "detail": "話題、役割、エリア、参加方法は、一人ひとりが持ち寄る。"
+              }
+            },
+            {
+              "id": "possibility",
+              "label": "機会",
+              "durationMs": 2400,
+              "edges": [
+                {
+                  "from": "persona-u1",
+                  "to": "pin-local",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-a",
+                  "to": "pin-local",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-u1",
+                  "to": "encounter-topic",
+                  "state": "match"
+                },
+                {
+                  "from": "persona-a",
+                  "to": "encounter-topic",
+                  "state": "match"
+                },
+                {
+                  "from": "persona-b",
+                  "to": "pin-lisbon",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "近くで手を貸す。",
+                "detail": "近所の人が自転車の修理を手伝ってほしい。"
+              }
+            }
+          ]
+        },
+        {
+          "id": "horizons-02.encounter.02",
+          "label": "パソコン",
+          "scope": "virtual",
+          "map": 2,
+          "context": "ポルトガル、リスボン · オンライン",
+          "topic": {
+            "id": "demo.topic.computers",
+            "label": "パソコン"
+          },
+          "identities": [
+            "expertise",
+            "learning"
+          ],
+          "nodes": [
+            {
+              "id": "persona-u1",
+              "kind": "participant",
+              "label": "あなた・修理好き",
+              "x": 19,
+              "y": 22,
+              "detail": "知恵を貸す",
+              "identity": "expertise",
+              "href": "/ja/roles/expertise/"
+            },
+            {
+              "id": "persona-b",
+              "kind": "participant",
+              "label": "パソコンを学ぶ人",
+              "x": 81,
+              "y": 22,
+              "detail": "学びたい",
+              "identity": "learning",
+              "href": "/ja/roles/learning/"
+            },
+            {
+              "id": "pin-lisbon",
+              "kind": "place",
+              "label": "リスボン（ポルトガル）",
+              "x": 39,
+              "y": 53,
+              "detail": "選んだピン"
+            },
+            {
+              "id": "pin-local",
+              "kind": "place",
+              "label": "私の近所",
+              "x": 68,
+              "y": 53,
+              "detail": "選んだピン"
+            },
+            {
+              "id": "encounter-topic",
+              "kind": "topic",
+              "label": "パソコン",
+              "x": 50,
+              "y": 82,
+              "detail": "オンライン"
+            },
+            {
+              "id": "persona-a",
+              "kind": "participant",
+              "label": "自転車の持ち主",
+              "x": 78,
+              "y": 74,
+              "detail": "参加する場面を分ける"
+            }
+          ],
+          "edges": [
+            {
+              "from": "persona-u1",
+              "to": "pin-lisbon",
+              "state": "possible"
+            },
+            {
+              "from": "persona-b",
+              "to": "pin-lisbon",
+              "state": "possible"
+            },
+            {
+              "from": "persona-u1",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "persona-b",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "persona-a",
+              "to": "pin-local",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "リスボンで説明する。",
+            "detail": "リスボンの場では、誰かがオンラインでパソコンの助言を求めている。あなたなら教えられる。"
+          },
+          "source": {
+            "catalog": "OZ-FOLD-CATALOG-001",
+            "section": "open-horizons",
+            "scenario": "horizons-02",
+            "encounter": "horizons-02.encounter.02",
+            "wires": [
+              "wire2",
+              "wire3"
+            ],
+            "items": [
+              "horizons-02.tx.03-01",
+              "horizons-02.tx.04-01"
+            ],
+            "active": [
+              {
+                "txId": "horizons-02.tx.03-01",
+                "wire": "wire2",
+                "persona": "u1",
+                "human": "horizons-02.human.you",
+                "pin": "lisbon",
+                "domain": "pt.lisbon",
+                "topic": "demo.topic.computers",
+                "role": "expertise",
+                "part": "EXPLORE",
+                "mode": "VIRTUAL"
+              },
+              {
+                "txId": "horizons-02.tx.04-01",
+                "wire": "wire3",
+                "persona": "b",
+                "human": "horizons-02.human.b",
+                "pin": "lisbon",
+                "domain": "pt.lisbon",
+                "topic": "demo.topic.computers",
+                "role": "learning",
+                "part": "EXPLORE",
+                "mode": "VIRTUAL"
+              }
+            ]
+          },
+          "notes": [],
+          "durationMs": 3600,
+          "stages": [
+            {
+              "id": "participation",
+              "label": "参加",
+              "durationMs": 1200,
+              "edges": [
+                {
+                  "from": "persona-u1",
+                  "to": "pin-lisbon",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-b",
+                  "to": "pin-lisbon",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-a",
+                  "to": "pin-local",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "参加する理由はそれぞれ。",
+                "detail": "話題、役割、エリア、参加方法は、一人ひとりが持ち寄る。"
+              }
+            },
+            {
+              "id": "possibility",
+              "label": "機会",
+              "durationMs": 2400,
+              "edges": [
+                {
+                  "from": "persona-u1",
+                  "to": "pin-lisbon",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-b",
+                  "to": "pin-lisbon",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-u1",
+                  "to": "encounter-topic",
+                  "state": "match"
+                },
+                {
+                  "from": "persona-b",
+                  "to": "encounter-topic",
+                  "state": "match"
+                },
+                {
+                  "from": "persona-a",
+                  "to": "pin-local",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "リスボンで説明する。",
+                "detail": "リスボンの場では、誰かがオンラインでパソコンの助言を求めている。あなたなら教えられる。"
+              }
+            }
+          ]
+        }
+      ],
+      "source": {
+        "catalog": "OZ-FOLD-CATALOG-001",
+        "section": "open-horizons",
+        "scenario": "horizons-02",
+        "configuration": {
+          "seed": 1119,
+          "personas": [
+            {
+              "id": "u1",
+              "color": "#e4d59e",
+              "side": "left",
+              "face": 2,
+              "variant": 1,
+              "owner": "you",
+              "index": 1,
+              "labelKey": "horizons-02.persona.u1.name"
+            },
+            {
+              "id": "a",
+              "color": "#b7cda7",
+              "side": "right",
+              "face": 1,
+              "variant": 2,
+              "owner": "a",
+              "index": 1,
+              "labelKey": "horizons-02.persona.a.name"
+            },
+            {
+              "id": "b",
+              "color": "#c9b9f0",
+              "side": "right",
+              "face": 5,
+              "variant": 2,
+              "owner": "b",
+              "index": 2,
+              "labelKey": "horizons-02.persona.b.name"
+            }
+          ],
+          "pins": [
+            {
+              "id": "local",
+              "land": "park",
+              "icon": "",
+              "r": 0.2,
+              "labelKey": "horizons-02.pin.local.label"
+            },
+            {
+              "id": "lisbon",
+              "land": "cafe",
+              "icon": "",
+              "r": 0.2,
+              "labelKey": "horizons-02.pin.lisbon.label"
+            }
+          ],
+          "order": [
+            "local",
+            "lisbon"
+          ],
+          "links": [
+            {
+              "id": "wire0",
+              "person": "u1",
+              "pin": "local",
+              "side": "left",
+              "items": [
+                {
+                  "what": "BIKE REPAIR",
+                  "role": "offering",
+                  "sym": "learn",
+                  "color": "#8cd4e9",
+                  "mode": "LOCAL",
+                  "refinement": "OFFER HELP",
+                  "txId": "horizons-02.tx.01-01",
+                  "topicId": "demo.topic.bike-repair",
+                  "interest": "DO",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.neighbourhood",
+              "human": "horizons-02.human.you"
+            },
+            {
+              "id": "wire1",
+              "person": "a",
+              "pin": "local",
+              "side": "right",
+              "items": [
+                {
+                  "what": "BIKE REPAIR",
+                  "role": "looking-for",
+                  "sym": "learn",
+                  "color": "#8cd4e9",
+                  "mode": "LOCAL",
+                  "refinement": "SEEK HELP",
+                  "txId": "horizons-02.tx.02-01",
+                  "topicId": "demo.topic.bike-repair",
+                  "interest": "DO",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.neighbourhood",
+              "human": "horizons-02.human.a"
+            },
+            {
+              "id": "wire2",
+              "person": "u1",
+              "pin": "lisbon",
+              "side": "left",
+              "items": [
+                {
+                  "what": "COMPUTERS",
+                  "role": "offering",
+                  "sym": "learn",
+                  "color": "#8cd4e9",
+                  "mode": "VIRTUAL",
+                  "refinement": "EXPERTISE",
+                  "txId": "horizons-02.tx.03-01",
+                  "topicId": "demo.topic.computers",
+                  "interest": "EXPLORE",
+                  "participation": "VIRTUAL"
+                }
+              ],
+              "domain": "pt.lisbon",
+              "human": "horizons-02.human.you"
+            },
+            {
+              "id": "wire3",
+              "person": "b",
+              "pin": "lisbon",
+              "side": "right",
+              "items": [
+                {
+                  "what": "COMPUTERS",
+                  "role": "exploring",
+                  "sym": "learn",
+                  "color": "#8cd4e9",
+                  "mode": "VIRTUAL",
+                  "refinement": "LEARNING",
+                  "txId": "horizons-02.tx.04-01",
+                  "topicId": "demo.topic.computers",
+                  "interest": "EXPLORE",
+                  "participation": "VIRTUAL"
+                }
+              ],
+              "domain": "pt.lisbon",
+              "human": "horizons-02.human.b"
+            }
+          ],
+          "extended": "gallery",
+          "separateMaps": true,
+          "catalogId": "horizons-02",
+          "editorial": {
+            "title_key": "horizons-02.title",
+            "caption_key": "horizons-02.caption",
+            "secondary_caption_key": "horizons-02.secondary-caption",
+            "story_key": "horizons-02.story",
+            "realization_key": "horizons-02.realization",
+            "selection_reason_key": "horizons-02.selection-reason",
+            "accessible_summary_key": "horizons-02.accessible-summary"
+          },
+          "encounterOrder": [
+            {
+              "id": "horizons-02.encounter.01",
+              "items": [
+                "horizons-02.tx.01-01",
+                "horizons-02.tx.02-01"
+              ],
+              "wires": [
+                "wire0",
+                "wire1"
+              ]
+            },
+            {
+              "id": "horizons-02.encounter.02",
+              "items": [
+                "horizons-02.tx.03-01",
+                "horizons-02.tx.04-01"
+              ],
+              "wires": [
+                "wire2",
+                "wire3"
+              ]
+            }
+          ]
+        },
+        "editorial": {
+          "title": "Knowledge travels",
+          "caption": "Something you know can help in another place.",
+          "secondary_caption": "Illustrative possibilities · not live participants.",
+          "story": "You enjoy repairing bikes and explaining computers. A neighbour wants practical bicycle help; someone participating in Lisbon wants computer guidance online.",
+          "realization": "One person’s knowledge can matter in more than one geographic world.",
+          "selection_reason": "Two concrete skills keep the local and virtual enrolments distinct and avoid inventing per-Pin mode overrides.",
+          "accessible_summary": "You enjoy repairing bikes and explaining computers. A neighbour wants practical bicycle help; someone participating in Lisbon wants computer guidance online. This is a fictional illustration, not live network activity."
+        },
+        "humanLabels": {
+          "you": "You",
+          "a": "Bike owner",
+          "b": "Computer learner"
+        },
+        "personaLabels": {
+          "u1": "You · tinkerer",
+          "a": "Bike owner",
+          "b": "Computer learner"
+        },
+        "placeLabels": {
+          "local": "My neighbourhood",
+          "lisbon": "Lisbon, Portugal"
+        },
+        "branches": [],
+        "participation": [
+          {
+            "txId": "horizons-02.tx.01-01",
+            "wire": "wire0",
+            "persona": "u1",
+            "human": "horizons-02.human.you",
+            "pin": "local",
+            "domain": "demo.neighbourhood",
+            "topic": "demo.topic.bike-repair",
+            "role": "offer-help",
+            "part": "DO",
+            "mode": "LOCAL"
+          },
+          {
+            "txId": "horizons-02.tx.02-01",
+            "wire": "wire1",
+            "persona": "a",
+            "human": "horizons-02.human.a",
+            "pin": "local",
+            "domain": "demo.neighbourhood",
+            "topic": "demo.topic.bike-repair",
+            "role": "seek-help",
+            "part": "DO",
+            "mode": "LOCAL"
+          },
+          {
+            "txId": "horizons-02.tx.03-01",
+            "wire": "wire2",
+            "persona": "u1",
+            "human": "horizons-02.human.you",
+            "pin": "lisbon",
+            "domain": "pt.lisbon",
+            "topic": "demo.topic.computers",
+            "role": "expertise",
+            "part": "EXPLORE",
+            "mode": "VIRTUAL"
+          },
+          {
+            "txId": "horizons-02.tx.04-01",
+            "wire": "wire3",
+            "persona": "b",
+            "human": "horizons-02.human.b",
+            "pin": "lisbon",
+            "domain": "pt.lisbon",
+            "topic": "demo.topic.computers",
+            "role": "learning",
+            "part": "EXPLORE",
+            "mode": "VIRTUAL"
+          }
+        ],
+        "interaction": {
+          "scenarioTabs": "Proposition selector, same source catalog IDs",
+          "encounterTimeline": "Ordered scenario chooser with matched participants and timed stages",
+          "pinAndPersonaFocus": "Selectable graph nodes and their relevant connections",
+          "pause": "Page content play and pause control while tickers continue"
+        }
+      }
+    },
+    {
+      "id": "horizons-03",
+      "label": "バンドを組む",
+      "headline": [
+        "デュエットから、",
+        "バンドが始まる。"
+      ],
+      "description": "ギタリストと歌い手が出会う。ふたりはそれぞれ、音楽を作る人たちと別のつながりを持つ。",
+      "skin": "networking",
+      "explore": {
+        "href": "/ja/open-horizons/#editorial-content",
+        "label": "音楽のつながりをたどる"
+      },
+      "scenarios": [
+        {
+          "id": "horizons-03.encounter.01",
+          "label": "バンドを組む",
+          "scope": "local",
+          "map": 0,
+          "context": "近所 · 対面",
+          "topic": {
+            "id": "demo.topic.band",
+            "label": "バンドを組む",
+            "catalogId": "oz:activity:start-a-band",
+            "catalogLabel": "バンドを結成する",
+            "href": "/app/?topic=oz%3Aactivity%3Astart-a-band"
+          },
+          "identities": [
+            "collaborating"
+          ],
+          "nodes": [
+            {
+              "id": "persona-u1",
+              "kind": "participant",
+              "label": "あなた・ギタリスト",
+              "x": 19,
+              "y": 22,
+              "detail": "一緒につくる",
+              "identity": "collaborating",
+              "href": "/ja/roles/collaborating/"
+            },
+            {
+              "id": "persona-a",
+              "kind": "participant",
+              "label": "歌う人",
+              "x": 81,
+              "y": 22,
+              "detail": "一緒につくる",
+              "identity": "collaborating",
+              "href": "/ja/roles/collaborating/"
+            },
+            {
+              "id": "pin-z0",
+              "kind": "place",
+              "label": "私の近所",
+              "x": 39,
+              "y": 53,
+              "detail": "選んだピン"
+            },
+            {
+              "id": "pin-z1",
+              "kind": "place",
+              "label": "市の中心部",
+              "x": 68,
+              "y": 53,
+              "detail": "選んだピン"
+            },
+            {
+              "id": "encounter-topic",
+              "kind": "topic",
+              "label": "バンドを組む",
+              "x": 50,
+              "y": 82,
+              "detail": "対面",
+              "href": "/app/?topic=oz%3Aactivity%3Astart-a-band"
+            },
+            {
+              "id": "persona-b",
+              "kind": "participant",
+              "label": "ドラマー",
+              "x": 78,
+              "y": 74,
+              "detail": "参加する場面を分ける"
+            }
+          ],
+          "edges": [
+            {
+              "from": "persona-u1",
+              "to": "pin-z0",
+              "state": "possible"
+            },
+            {
+              "from": "persona-a",
+              "to": "pin-z0",
+              "state": "possible"
+            },
+            {
+              "from": "persona-u1",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "persona-a",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "persona-b",
+              "to": "pin-z1",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "ギターと歌声。",
+            "detail": "あなたと歌い手は、近所でバンドを始められる。"
+          },
+          "source": {
+            "catalog": "OZ-FOLD-CATALOG-001",
+            "section": "open-horizons",
+            "scenario": "horizons-03",
+            "encounter": "horizons-03.encounter.01",
+            "wires": [
+              "wire0",
+              "wire1"
+            ],
+            "items": [
+              "horizons-03.tx.01-01",
+              "horizons-03.tx.02-01"
+            ],
+            "active": [
+              {
+                "txId": "horizons-03.tx.01-01",
+                "wire": "wire0",
+                "persona": "u1",
+                "human": "horizons-03.human.you",
+                "pin": "z0",
+                "domain": "demo.metro",
+                "topic": "demo.topic.band",
+                "role": "collaborating",
+                "part": "DO",
+                "mode": "LOCAL"
+              },
+              {
+                "txId": "horizons-03.tx.02-01",
+                "wire": "wire1",
+                "persona": "a",
+                "human": "horizons-03.human.a",
+                "pin": "z0",
+                "domain": "demo.metro",
+                "topic": "demo.topic.band",
+                "role": "collaborating",
+                "part": "DO",
+                "mode": "LOCAL"
+              }
+            ]
+          },
+          "notes": [],
+          "durationMs": 4100,
+          "stages": [
+            {
+              "id": "participation",
+              "label": "音楽の世界が広がる",
+              "durationMs": 1700,
+              "edges": [
+                {
+                  "from": "persona-u1",
+                  "to": "persona-a",
+                  "state": "possible",
+                  "label": "近所"
+                },
+                {
+                  "from": "persona-a",
+                  "to": "persona-b",
+                  "state": "possible",
+                  "label": "街の中心"
+                },
+                {
+                  "from": "persona-b",
+                  "to": "persona-c",
+                  "state": "possible",
+                  "label": "北地区"
+                }
+              ],
+              "outcome": {
+                "title": "別々のつながりが三つ。",
+                "detail": "ひとつの共同プロジェクトと、別の協力や学びの誘いは並行できる。"
+              },
+              "nodes": [
+                {
+                  "id": "persona-u1",
+                  "kind": "participant",
+                  "label": "あなた・ギタリスト",
+                  "x": 18,
+                  "y": 25
+                },
+                {
+                  "id": "persona-a",
+                  "kind": "participant",
+                  "label": "歌う人",
+                  "x": 49,
+                  "y": 25
+                },
+                {
+                  "id": "persona-b",
+                  "kind": "participant",
+                  "label": "ドラマー",
+                  "x": 80,
+                  "y": 25
+                },
+                {
+                  "id": "persona-c",
+                  "kind": "participant",
+                  "label": "ドラムを習う人",
+                  "x": 80,
+                  "y": 76
+                }
+              ]
+            },
+            {
+              "id": "possibility",
+              "label": "機会",
+              "durationMs": 2400,
+              "edges": [
+                {
+                  "from": "persona-u1",
+                  "to": "pin-z0",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-a",
+                  "to": "pin-z0",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-u1",
+                  "to": "encounter-topic",
+                  "state": "match"
+                },
+                {
+                  "from": "persona-a",
+                  "to": "encounter-topic",
+                  "state": "match"
+                },
+                {
+                  "from": "persona-b",
+                  "to": "pin-z1",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "ギターと歌声。",
+                "detail": "あなたと歌い手は、近所でバンドを始められる。"
+              }
+            }
+          ]
+        },
+        {
+          "id": "horizons-03.encounter.02",
+          "label": "バンドを組む",
+          "scope": "local",
+          "map": 1,
+          "context": "街の中心 · 対面",
+          "topic": {
+            "id": "demo.topic.band",
+            "label": "バンドを組む",
+            "catalogId": "oz:activity:start-a-band",
+            "catalogLabel": "バンドを結成する",
+            "href": "/app/?topic=oz%3Aactivity%3Astart-a-band"
+          },
+          "identities": [
+            "collaborating"
+          ],
+          "nodes": [
+            {
+              "id": "persona-a",
+              "kind": "participant",
+              "label": "歌う人",
+              "x": 19,
+              "y": 22,
+              "detail": "一緒につくる",
+              "identity": "collaborating",
+              "href": "/ja/roles/collaborating/"
+            },
+            {
+              "id": "persona-b",
+              "kind": "participant",
+              "label": "ドラマー",
+              "x": 81,
+              "y": 22,
+              "detail": "一緒につくる",
+              "identity": "collaborating",
+              "href": "/ja/roles/collaborating/"
+            },
+            {
+              "id": "pin-z1",
+              "kind": "place",
+              "label": "市の中心部",
+              "x": 39,
+              "y": 53,
+              "detail": "選んだピン"
+            },
+            {
+              "id": "pin-z0",
+              "kind": "place",
+              "label": "私の近所",
+              "x": 68,
+              "y": 53,
+              "detail": "選んだピン"
+            },
+            {
+              "id": "encounter-topic",
+              "kind": "topic",
+              "label": "バンドを組む",
+              "x": 50,
+              "y": 82,
+              "detail": "対面",
+              "href": "/app/?topic=oz%3Aactivity%3Astart-a-band"
+            },
+            {
+              "id": "persona-u1",
+              "kind": "participant",
+              "label": "あなた・ギタリスト",
+              "x": 78,
+              "y": 74,
+              "detail": "参加する場面を分ける"
+            }
+          ],
+          "edges": [
+            {
+              "from": "persona-a",
+              "to": "pin-z1",
+              "state": "possible"
+            },
+            {
+              "from": "persona-b",
+              "to": "pin-z1",
+              "state": "possible"
+            },
+            {
+              "from": "persona-a",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "persona-b",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "persona-u1",
+              "to": "pin-z0",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "声とドラム。",
+            "detail": "歌い手も、街の中心でドラマーと一緒に演奏したい。"
+          },
+          "source": {
+            "catalog": "OZ-FOLD-CATALOG-001",
+            "section": "open-horizons",
+            "scenario": "horizons-03",
+            "encounter": "horizons-03.encounter.02",
+            "wires": [
+              "wire2",
+              "wire3"
+            ],
+            "items": [
+              "horizons-03.tx.03-01",
+              "horizons-03.tx.04-01"
+            ],
+            "active": [
+              {
+                "txId": "horizons-03.tx.03-01",
+                "wire": "wire2",
+                "persona": "a",
+                "human": "horizons-03.human.a",
+                "pin": "z1",
+                "domain": "demo.metro",
+                "topic": "demo.topic.band",
+                "role": "collaborating",
+                "part": "DO",
+                "mode": "LOCAL"
+              },
+              {
+                "txId": "horizons-03.tx.04-01",
+                "wire": "wire3",
+                "persona": "b",
+                "human": "horizons-03.human.b",
+                "pin": "z1",
+                "domain": "demo.metro",
+                "topic": "demo.topic.band",
+                "role": "collaborating",
+                "part": "DO",
+                "mode": "LOCAL"
+              }
+            ]
+          },
+          "notes": [],
+          "durationMs": 4100,
+          "stages": [
+            {
+              "id": "participation",
+              "label": "音楽の世界が広がる",
+              "durationMs": 1700,
+              "edges": [
+                {
+                  "from": "persona-u1",
+                  "to": "persona-a",
+                  "state": "possible",
+                  "label": "近所"
+                },
+                {
+                  "from": "persona-a",
+                  "to": "persona-b",
+                  "state": "possible",
+                  "label": "街の中心"
+                },
+                {
+                  "from": "persona-b",
+                  "to": "persona-c",
+                  "state": "possible",
+                  "label": "北地区"
+                }
+              ],
+              "outcome": {
+                "title": "別々のつながりが三つ。",
+                "detail": "ひとつの共同プロジェクトと、別の協力や学びの誘いは並行できる。"
+              },
+              "nodes": [
+                {
+                  "id": "persona-u1",
+                  "kind": "participant",
+                  "label": "あなた・ギタリスト",
+                  "x": 18,
+                  "y": 25
+                },
+                {
+                  "id": "persona-a",
+                  "kind": "participant",
+                  "label": "歌う人",
+                  "x": 49,
+                  "y": 25
+                },
+                {
+                  "id": "persona-b",
+                  "kind": "participant",
+                  "label": "ドラマー",
+                  "x": 80,
+                  "y": 25
+                },
+                {
+                  "id": "persona-c",
+                  "kind": "participant",
+                  "label": "ドラムを習う人",
+                  "x": 80,
+                  "y": 76
+                }
+              ]
+            },
+            {
+              "id": "possibility",
+              "label": "機会",
+              "durationMs": 2400,
+              "edges": [
+                {
+                  "from": "persona-a",
+                  "to": "pin-z1",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-b",
+                  "to": "pin-z1",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-a",
+                  "to": "encounter-topic",
+                  "state": "match"
+                },
+                {
+                  "from": "persona-b",
+                  "to": "encounter-topic",
+                  "state": "match"
+                },
+                {
+                  "from": "persona-u1",
+                  "to": "pin-z0",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "声とドラム。",
+                "detail": "歌い手も、街の中心でドラマーと一緒に演奏したい。"
+              }
+            }
+          ]
+        },
+        {
+          "id": "horizons-03.encounter.03",
+          "label": "ドラム",
+          "scope": "local",
+          "map": 2,
+          "context": "北地区 · 対面",
+          "topic": {
+            "id": "demo.topic.drums",
+            "label": "ドラム",
+            "catalogId": "oz:od:40070501000000000",
+            "catalogLabel": "ドラム・打楽器",
+            "href": "/app/?topic=oz%3Aod%3A40070501000000000"
+          },
+          "identities": [
+            "expertise",
+            "learning"
+          ],
+          "nodes": [
+            {
+              "id": "persona-b",
+              "kind": "participant",
+              "label": "ドラマー",
+              "x": 19,
+              "y": 22,
+              "detail": "知恵を貸す",
+              "identity": "expertise",
+              "href": "/ja/roles/expertise/"
+            },
+            {
+              "id": "persona-c",
+              "kind": "participant",
+              "label": "ドラムを習う人",
+              "x": 81,
+              "y": 22,
+              "detail": "学びたい",
+              "identity": "learning",
+              "href": "/ja/roles/learning/"
+            },
+            {
+              "id": "pin-z2",
+              "kind": "place",
+              "label": "北地区",
+              "x": 39,
+              "y": 53,
+              "detail": "選んだピン"
+            },
+            {
+              "id": "pin-z0",
+              "kind": "place",
+              "label": "私の近所",
+              "x": 68,
+              "y": 53,
+              "detail": "選んだピン"
+            },
+            {
+              "id": "encounter-topic",
+              "kind": "topic",
+              "label": "ドラム",
+              "x": 50,
+              "y": 82,
+              "detail": "対面",
+              "href": "/app/?topic=oz%3Aod%3A40070501000000000"
+            },
+            {
+              "id": "persona-u1",
+              "kind": "participant",
+              "label": "あなた・ギタリスト",
+              "x": 78,
+              "y": 74,
+              "detail": "参加する場面を分ける"
+            }
+          ],
+          "edges": [
+            {
+              "from": "persona-b",
+              "to": "pin-z2",
+              "state": "possible"
+            },
+            {
+              "from": "persona-c",
+              "to": "pin-z2",
+              "state": "possible"
+            },
+            {
+              "from": "persona-b",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "persona-c",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "persona-u1",
+              "to": "pin-z0",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "ドラマーが教えてくれる。",
+            "detail": "ドラマーは別に、北地区で学びたい人にも教えようとしている。"
+          },
+          "source": {
+            "catalog": "OZ-FOLD-CATALOG-001",
+            "section": "open-horizons",
+            "scenario": "horizons-03",
+            "encounter": "horizons-03.encounter.03",
+            "wires": [
+              "wire4",
+              "wire5"
+            ],
+            "items": [
+              "horizons-03.tx.05-01",
+              "horizons-03.tx.06-01"
+            ],
+            "active": [
+              {
+                "txId": "horizons-03.tx.05-01",
+                "wire": "wire4",
+                "persona": "b",
+                "human": "horizons-03.human.b",
+                "pin": "z2",
+                "domain": "demo.metro",
+                "topic": "demo.topic.drums",
+                "role": "expertise",
+                "part": "EXPLORE",
+                "mode": "LOCAL"
+              },
+              {
+                "txId": "horizons-03.tx.06-01",
+                "wire": "wire5",
+                "persona": "c",
+                "human": "horizons-03.human.c",
+                "pin": "z2",
+                "domain": "demo.metro",
+                "topic": "demo.topic.drums",
+                "role": "learning",
+                "part": "EXPLORE",
+                "mode": "LOCAL"
+              }
+            ]
+          },
+          "notes": [
+            "共通の活動ひとつひとつが別の機会。連絡や紹介を選ぶのは本人。"
+          ],
+          "durationMs": 4100,
+          "stages": [
+            {
+              "id": "participation",
+              "label": "音楽の世界が広がる",
+              "durationMs": 1700,
+              "edges": [
+                {
+                  "from": "persona-u1",
+                  "to": "persona-a",
+                  "state": "possible",
+                  "label": "近所"
+                },
+                {
+                  "from": "persona-a",
+                  "to": "persona-b",
+                  "state": "possible",
+                  "label": "街の中心"
+                },
+                {
+                  "from": "persona-b",
+                  "to": "persona-c",
+                  "state": "possible",
+                  "label": "北地区"
+                }
+              ],
+              "outcome": {
+                "title": "別々のつながりが三つ。",
+                "detail": "ひとつの共同プロジェクトと、別の協力や学びの誘いは並行できる。"
+              },
+              "nodes": [
+                {
+                  "id": "persona-u1",
+                  "kind": "participant",
+                  "label": "あなた・ギタリスト",
+                  "x": 18,
+                  "y": 25
+                },
+                {
+                  "id": "persona-a",
+                  "kind": "participant",
+                  "label": "歌う人",
+                  "x": 49,
+                  "y": 25
+                },
+                {
+                  "id": "persona-b",
+                  "kind": "participant",
+                  "label": "ドラマー",
+                  "x": 80,
+                  "y": 25
+                },
+                {
+                  "id": "persona-c",
+                  "kind": "participant",
+                  "label": "ドラムを習う人",
+                  "x": 80,
+                  "y": 76
+                }
+              ]
+            },
+            {
+              "id": "possibility",
+              "label": "機会",
+              "durationMs": 2400,
+              "edges": [
+                {
+                  "from": "persona-b",
+                  "to": "pin-z2",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-c",
+                  "to": "pin-z2",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-b",
+                  "to": "encounter-topic",
+                  "state": "match"
+                },
+                {
+                  "from": "persona-c",
+                  "to": "encounter-topic",
+                  "state": "match"
+                },
+                {
+                  "from": "persona-u1",
+                  "to": "pin-z0",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "ドラマーが教えてくれる。",
+                "detail": "ドラマーは別に、北地区で学びたい人にも教えようとしている。"
+              }
+            }
+          ]
+        }
+      ],
+      "source": {
+        "catalog": "OZ-FOLD-CATALOG-001",
+        "section": "open-horizons",
+        "scenario": "horizons-03",
+        "configuration": {
+          "seed": 1136,
+          "personas": [
+            {
+              "id": "u1",
+              "color": "#e4d59e",
+              "side": "left",
+              "face": null,
+              "variant": 0,
+              "owner": "you",
+              "index": 1,
+              "labelKey": "horizons-03.persona.u1.name"
+            },
+            {
+              "id": "a",
+              "color": "#b7cda7",
+              "side": "right",
+              "face": 4,
+              "variant": 3,
+              "owner": "a",
+              "index": 1,
+              "labelKey": "horizons-03.persona.a.name"
+            },
+            {
+              "id": "b",
+              "color": "#c9b9f0",
+              "side": "right",
+              "face": 3,
+              "variant": 2,
+              "owner": "b",
+              "index": 2,
+              "labelKey": "horizons-03.persona.b.name"
+            },
+            {
+              "id": "c",
+              "color": "#a0c5d9",
+              "side": "right",
+              "face": 0,
+              "variant": 1,
+              "owner": "c",
+              "index": 3,
+              "labelKey": "horizons-03.persona.c.name"
+            }
+          ],
+          "pins": [
+            {
+              "id": "z0",
+              "land": "park",
+              "icon": "",
+              "r": 0.18,
+              "labelKey": "horizons-03.pin.z0.label"
+            },
+            {
+              "id": "z1",
+              "land": "cafe",
+              "icon": "",
+              "r": 0.18,
+              "labelKey": "horizons-03.pin.z1.label"
+            },
+            {
+              "id": "z2",
+              "land": "school",
+              "icon": "",
+              "r": 0.18,
+              "labelKey": "horizons-03.pin.z2.label"
+            }
+          ],
+          "order": [
+            "z0",
+            "z1",
+            "z2"
+          ],
+          "links": [
+            {
+              "id": "wire0",
+              "person": "u1",
+              "pin": "z0",
+              "side": "left",
+              "items": [
+                {
+                  "what": "BAND",
+                  "role": "creating",
+                  "sym": "work",
+                  "color": "#94baff",
+                  "mode": "LOCAL",
+                  "refinement": "COLLABORATING",
+                  "txId": "horizons-03.tx.01-01",
+                  "topicId": "demo.topic.band",
+                  "interest": "DO",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "horizons-03.human.you"
+            },
+            {
+              "id": "wire1",
+              "person": "a",
+              "pin": "z0",
+              "side": "right",
+              "items": [
+                {
+                  "what": "BAND",
+                  "role": "creating",
+                  "sym": "work",
+                  "color": "#94baff",
+                  "mode": "LOCAL",
+                  "refinement": "COLLABORATING",
+                  "txId": "horizons-03.tx.02-01",
+                  "topicId": "demo.topic.band",
+                  "interest": "DO",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "horizons-03.human.a"
+            },
+            {
+              "id": "wire2",
+              "person": "a",
+              "pin": "z1",
+              "side": "right",
+              "items": [
+                {
+                  "what": "BAND",
+                  "role": "creating",
+                  "sym": "work",
+                  "color": "#94baff",
+                  "mode": "LOCAL",
+                  "refinement": "COLLABORATING",
+                  "txId": "horizons-03.tx.03-01",
+                  "topicId": "demo.topic.band",
+                  "interest": "DO",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "horizons-03.human.a"
+            },
+            {
+              "id": "wire3",
+              "person": "b",
+              "pin": "z1",
+              "side": "right",
+              "items": [
+                {
+                  "what": "BAND",
+                  "role": "creating",
+                  "sym": "work",
+                  "color": "#94baff",
+                  "mode": "LOCAL",
+                  "refinement": "COLLABORATING",
+                  "txId": "horizons-03.tx.04-01",
+                  "topicId": "demo.topic.band",
+                  "interest": "DO",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "horizons-03.human.b"
+            },
+            {
+              "id": "wire4",
+              "person": "b",
+              "pin": "z2",
+              "side": "right",
+              "items": [
+                {
+                  "what": "DRUMS",
+                  "role": "offering",
+                  "sym": "work",
+                  "color": "#94baff",
+                  "mode": "LOCAL",
+                  "refinement": "EXPERTISE",
+                  "txId": "horizons-03.tx.05-01",
+                  "topicId": "demo.topic.drums",
+                  "interest": "EXPLORE",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "horizons-03.human.b"
+            },
+            {
+              "id": "wire5",
+              "person": "c",
+              "pin": "z2",
+              "side": "right",
+              "items": [
+                {
+                  "what": "DRUMS",
+                  "role": "exploring",
+                  "sym": "work",
+                  "color": "#94baff",
+                  "mode": "LOCAL",
+                  "refinement": "LEARNING",
+                  "txId": "horizons-03.tx.06-01",
+                  "topicId": "demo.topic.drums",
+                  "interest": "EXPLORE",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "horizons-03.human.c"
+            }
+          ],
+          "extended": "topology",
+          "topology": true,
+          "topologyLayout": "chain",
+          "catalogId": "horizons-03",
+          "editorial": {
+            "title_key": "horizons-03.title",
+            "caption_key": "horizons-03.caption",
+            "secondary_caption_key": "horizons-03.secondary-caption",
+            "story_key": "horizons-03.story",
+            "realization_key": "horizons-03.realization",
+            "selection_reason_key": "horizons-03.selection-reason",
+            "accessible_summary_key": "horizons-03.accessible-summary"
+          },
+          "encounterOrder": [
+            {
+              "id": "horizons-03.encounter.01",
+              "items": [
+                "horizons-03.tx.01-01",
+                "horizons-03.tx.02-01"
+              ],
+              "wires": [
+                "wire0",
+                "wire1"
+              ]
+            },
+            {
+              "id": "horizons-03.encounter.02",
+              "items": [
+                "horizons-03.tx.03-01",
+                "horizons-03.tx.04-01"
+              ],
+              "wires": [
+                "wire2",
+                "wire3"
+              ]
+            },
+            {
+              "id": "horizons-03.encounter.03",
+              "items": [
+                "horizons-03.tx.05-01",
+                "horizons-03.tx.06-01"
+              ],
+              "wires": [
+                "wire4",
+                "wire5"
+              ]
+            }
+          ]
+        },
+        "editorial": {
+          "title": "Start a band",
+          "caption": "A guitarist. A singer. A wider music world.",
+          "secondary_caption": "Illustrative possibilities · not live participants.",
+          "story": "You play guitar and want to make a band with a singer. The singer also collaborates with a drummer in the city centre. The drummer separately offers drum guidance to a learner in the north district.",
+          "realization": "Different individual relationships can compose into a wider network of possibilities.",
+          "selection_reason": "Four people have four clear contributions; no edge means automatic introductions, membership or contact access.",
+          "accessible_summary": "You play guitar and want to make a band with a singer. The singer also collaborates with a drummer in the city centre. The drummer separately offers drum guidance to a learner in the north district. This is a fictional illustration, not live network activity."
+        },
+        "humanLabels": {
+          "you": "You",
+          "a": "Singer",
+          "b": "Drummer",
+          "c": "Drum learner"
+        },
+        "personaLabels": {
+          "u1": "You · guitarist",
+          "a": "Singer",
+          "b": "Drummer",
+          "c": "Drum learner"
+        },
+        "placeLabels": {
+          "z0": "My neighbourhood",
+          "z1": "City centre",
+          "z2": "North district"
+        },
+        "branches": [],
+        "participation": [
+          {
+            "txId": "horizons-03.tx.01-01",
+            "wire": "wire0",
+            "persona": "u1",
+            "human": "horizons-03.human.you",
+            "pin": "z0",
+            "domain": "demo.metro",
+            "topic": "demo.topic.band",
+            "role": "collaborating",
+            "part": "DO",
+            "mode": "LOCAL"
+          },
+          {
+            "txId": "horizons-03.tx.02-01",
+            "wire": "wire1",
+            "persona": "a",
+            "human": "horizons-03.human.a",
+            "pin": "z0",
+            "domain": "demo.metro",
+            "topic": "demo.topic.band",
+            "role": "collaborating",
+            "part": "DO",
+            "mode": "LOCAL"
+          },
+          {
+            "txId": "horizons-03.tx.03-01",
+            "wire": "wire2",
+            "persona": "a",
+            "human": "horizons-03.human.a",
+            "pin": "z1",
+            "domain": "demo.metro",
+            "topic": "demo.topic.band",
+            "role": "collaborating",
+            "part": "DO",
+            "mode": "LOCAL"
+          },
+          {
+            "txId": "horizons-03.tx.04-01",
+            "wire": "wire3",
+            "persona": "b",
+            "human": "horizons-03.human.b",
+            "pin": "z1",
+            "domain": "demo.metro",
+            "topic": "demo.topic.band",
+            "role": "collaborating",
+            "part": "DO",
+            "mode": "LOCAL"
+          },
+          {
+            "txId": "horizons-03.tx.05-01",
+            "wire": "wire4",
+            "persona": "b",
+            "human": "horizons-03.human.b",
+            "pin": "z2",
+            "domain": "demo.metro",
+            "topic": "demo.topic.drums",
+            "role": "expertise",
+            "part": "EXPLORE",
+            "mode": "LOCAL"
+          },
+          {
+            "txId": "horizons-03.tx.06-01",
+            "wire": "wire5",
+            "persona": "c",
+            "human": "horizons-03.human.c",
+            "pin": "z2",
+            "domain": "demo.metro",
+            "topic": "demo.topic.drums",
+            "role": "learning",
+            "part": "EXPLORE",
+            "mode": "LOCAL"
+          }
+        ],
+        "interaction": {
+          "scenarioTabs": "Proposition selector, same source catalog IDs",
+          "encounterTimeline": "Ordered scenario chooser with matched participants and timed stages",
+          "pinAndPersonaFocus": "Selectable graph nodes and their relevant connections",
+          "pause": "Page content play and pause control while tickers continue"
+        }
+      }
+    },
+    {
+      "id": "horizons-04",
+      "label": "教えて、教わる",
+      "headline": [
+        "あなたの英語。",
+        "相手のイタリア語。"
+      ],
+      "description": "すでに知っていることが、誰かの練習したいことかもしれない。同じ人が教えも学びもできる。",
+      "skin": "connecting",
+      "explore": {
+        "href": "/ja/open-horizons/#editorial-content",
+        "label": "交換の形を探る"
+      },
+      "scenarios": [
+        {
+          "id": "horizons-04.encounter.01",
+          "label": "英語",
+          "scope": "virtual",
+          "map": 1,
+          "context": "自分の街 · オンライン",
+          "topic": {
+            "id": "demo.topic.english",
+            "label": "英語",
+            "catalogId": "oz:od:50060605000000000",
+            "catalogLabel": "英語",
+            "href": "/app/?topic=oz%3Aod%3A50060605000000000"
+          },
+          "identities": [
+            "expertise",
+            "learning"
+          ],
+          "nodes": [
+            {
+              "id": "persona-u1",
+              "kind": "participant",
+              "label": "あなた",
+              "x": 19,
+              "y": 22,
+              "detail": "知恵を貸す",
+              "identity": "expertise",
+              "href": "/ja/roles/expertise/"
+            },
+            {
+              "id": "persona-a",
+              "kind": "participant",
+              "label": "ルカ",
+              "x": 81,
+              "y": 22,
+              "detail": "学びたい",
+              "identity": "learning",
+              "href": "/ja/roles/learning/"
+            },
+            {
+              "id": "pin-city",
+              "kind": "place",
+              "label": "私の街",
+              "x": 50,
+              "y": 57,
+              "detail": "選んだピン"
+            },
+            {
+              "id": "encounter-topic",
+              "kind": "topic",
+              "label": "英語",
+              "x": 50,
+              "y": 82,
+              "detail": "オンライン",
+              "href": "/app/?topic=oz%3Aod%3A50060605000000000"
+            }
+          ],
+          "edges": [
+            {
+              "from": "persona-u1",
+              "to": "pin-city",
+              "state": "possible"
+            },
+            {
+              "from": "persona-a",
+              "to": "pin-city",
+              "state": "possible"
+            },
+            {
+              "from": "persona-u1",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "persona-a",
+              "to": "encounter-topic",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "あなたは英語を教える。",
+            "detail": "ルカはあなたとオンラインで英語を練習したい。"
+          },
+          "source": {
+            "catalog": "OZ-FOLD-CATALOG-001",
+            "section": "open-horizons",
+            "scenario": "horizons-04",
+            "encounter": "horizons-04.encounter.01",
+            "wires": [
+              "wire0",
+              "wire1"
+            ],
+            "items": [
+              "horizons-04.tx.01-01",
+              "horizons-04.tx.02-01"
+            ],
+            "active": [
+              {
+                "txId": "horizons-04.tx.01-01",
+                "wire": "wire0",
+                "persona": "u1",
+                "human": "horizons-04.human.you",
+                "pin": "city",
+                "domain": "demo.metro",
+                "topic": "demo.topic.english",
+                "role": "expertise",
+                "part": "EXPLORE",
+                "mode": "VIRTUAL"
+              },
+              {
+                "txId": "horizons-04.tx.02-01",
+                "wire": "wire1",
+                "persona": "a",
+                "human": "horizons-04.human.a",
+                "pin": "city",
+                "domain": "demo.metro",
+                "topic": "demo.topic.english",
+                "role": "learning",
+                "part": "EXPLORE",
+                "mode": "VIRTUAL"
+              }
+            ]
+          },
+          "notes": []
+        },
+        {
+          "id": "horizons-04.encounter.02",
+          "label": "イタリア語",
+          "scope": "virtual",
+          "map": 1,
+          "context": "自分の街 · オンライン",
+          "topic": {
+            "id": "demo.topic.italian",
+            "label": "イタリア語",
+            "catalogId": "oz:od:50060609000000000",
+            "catalogLabel": "イタリア語",
+            "href": "/app/?topic=oz%3Aod%3A50060609000000000"
+          },
+          "identities": [
+            "learning",
+            "expertise"
+          ],
+          "nodes": [
+            {
+              "id": "persona-u1",
+              "kind": "participant",
+              "label": "あなた",
+              "x": 19,
+              "y": 22,
+              "detail": "学びたい",
+              "identity": "learning",
+              "href": "/ja/roles/learning/"
+            },
+            {
+              "id": "persona-a",
+              "kind": "participant",
+              "label": "ルカ",
+              "x": 81,
+              "y": 22,
+              "detail": "知恵を貸す",
+              "identity": "expertise",
+              "href": "/ja/roles/expertise/"
+            },
+            {
+              "id": "pin-city",
+              "kind": "place",
+              "label": "私の街",
+              "x": 50,
+              "y": 57,
+              "detail": "選んだピン"
+            },
+            {
+              "id": "encounter-topic",
+              "kind": "topic",
+              "label": "イタリア語",
+              "x": 50,
+              "y": 82,
+              "detail": "オンライン",
+              "href": "/app/?topic=oz%3Aod%3A50060609000000000"
+            }
+          ],
+          "edges": [
+            {
+              "from": "persona-u1",
+              "to": "pin-city",
+              "state": "possible"
+            },
+            {
+              "from": "persona-a",
+              "to": "pin-city",
+              "state": "possible"
+            },
+            {
+              "from": "persona-u1",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "persona-a",
+              "to": "encounter-topic",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "ルカはイタリア語を教える。",
+            "detail": "あなたはイタリア語を学びたい。ルカが教えてくれる。"
+          },
+          "source": {
+            "catalog": "OZ-FOLD-CATALOG-001",
+            "section": "open-horizons",
+            "scenario": "horizons-04",
+            "encounter": "horizons-04.encounter.02",
+            "wires": [
+              "wire0",
+              "wire1"
+            ],
+            "items": [
+              "horizons-04.tx.01-02",
+              "horizons-04.tx.02-02"
+            ],
+            "active": [
+              {
+                "txId": "horizons-04.tx.01-02",
+                "wire": "wire0",
+                "persona": "u1",
+                "human": "horizons-04.human.you",
+                "pin": "city",
+                "domain": "demo.metro",
+                "topic": "demo.topic.italian",
+                "role": "learning",
+                "part": "EXPLORE",
+                "mode": "VIRTUAL"
+              },
+              {
+                "txId": "horizons-04.tx.02-02",
+                "wire": "wire1",
+                "persona": "a",
+                "human": "horizons-04.human.a",
+                "pin": "city",
+                "domain": "demo.metro",
+                "topic": "demo.topic.italian",
+                "role": "expertise",
+                "part": "EXPLORE",
+                "mode": "VIRTUAL"
+              }
+            ]
+          },
+          "notes": []
+        }
+      ],
+      "source": {
+        "catalog": "OZ-FOLD-CATALOG-001",
+        "section": "open-horizons",
+        "scenario": "horizons-04",
+        "configuration": {
+          "seed": 1153,
+          "personas": [
+            {
+              "id": "u1",
+              "color": "#e4d59e",
+              "side": "left",
+              "face": null,
+              "variant": 0,
+              "owner": "you",
+              "index": 1,
+              "labelKey": "horizons-04.persona.u1.name"
+            },
+            {
+              "id": "a",
+              "color": "#b7cda7",
+              "side": "right",
+              "face": 3,
+              "variant": 3,
+              "owner": "a",
+              "index": 1,
+              "labelKey": "horizons-04.persona.a.name"
+            }
+          ],
+          "pins": [
+            {
+              "id": "city",
+              "land": "cafe",
+              "icon": "",
+              "r": 0.3,
+              "labelKey": "horizons-04.pin.city.label"
+            }
+          ],
+          "order": [
+            "city"
+          ],
+          "links": [
+            {
+              "id": "wire0",
+              "person": "u1",
+              "pin": "city",
+              "side": "left",
+              "items": [
+                {
+                  "what": "ENGLISH",
+                  "role": "offering",
+                  "sym": "learn",
+                  "color": "#8cd4e9",
+                  "mode": "VIRTUAL",
+                  "refinement": "EXPERTISE",
+                  "txId": "horizons-04.tx.01-01",
+                  "topicId": "demo.topic.english",
+                  "interest": "EXPLORE",
+                  "participation": "VIRTUAL"
+                },
+                {
+                  "what": "ITALIAN",
+                  "role": "exploring",
+                  "sym": "learn",
+                  "color": "#8cd4e9",
+                  "mode": "VIRTUAL",
+                  "refinement": "LEARNING",
+                  "txId": "horizons-04.tx.01-02",
+                  "topicId": "demo.topic.italian",
+                  "interest": "EXPLORE",
+                  "participation": "VIRTUAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "horizons-04.human.you"
+            },
+            {
+              "id": "wire1",
+              "person": "a",
+              "pin": "city",
+              "side": "right",
+              "items": [
+                {
+                  "what": "ENGLISH",
+                  "role": "exploring",
+                  "sym": "learn",
+                  "color": "#8cd4e9",
+                  "mode": "VIRTUAL",
+                  "refinement": "LEARNING",
+                  "txId": "horizons-04.tx.02-01",
+                  "topicId": "demo.topic.english",
+                  "interest": "EXPLORE",
+                  "participation": "VIRTUAL"
+                },
+                {
+                  "what": "ITALIAN",
+                  "role": "offering",
+                  "sym": "learn",
+                  "color": "#8cd4e9",
+                  "mode": "VIRTUAL",
+                  "refinement": "EXPERTISE",
+                  "txId": "horizons-04.tx.02-02",
+                  "topicId": "demo.topic.italian",
+                  "interest": "EXPLORE",
+                  "participation": "VIRTUAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "horizons-04.human.a"
+            }
+          ],
+          "extended": "gallery",
+          "catalogId": "horizons-04",
+          "editorial": {
+            "title_key": "horizons-04.title",
+            "caption_key": "horizons-04.caption",
+            "secondary_caption_key": "horizons-04.secondary-caption",
+            "story_key": "horizons-04.story",
+            "realization_key": "horizons-04.realization",
+            "selection_reason_key": "horizons-04.selection-reason",
+            "accessible_summary_key": "horizons-04.accessible-summary"
+          },
+          "encounterOrder": [
+            {
+              "id": "horizons-04.encounter.01",
+              "items": [
+                "horizons-04.tx.01-01",
+                "horizons-04.tx.02-01"
+              ],
+              "wires": [
+                "wire0",
+                "wire1"
+              ]
+            },
+            {
+              "id": "horizons-04.encounter.02",
+              "items": [
+                "horizons-04.tx.01-02",
+                "horizons-04.tx.02-02"
+              ],
+              "wires": [
+                "wire0",
+                "wire1"
+              ]
+            }
+          ]
+        },
+        "editorial": {
+          "title": "Give one, learn one",
+          "caption": "Your English. Their Italian.",
+          "secondary_caption": "Illustrative possibilities · not live participants.",
+          "story": "You can help with English and want to learn Italian. Luca wants English practice and offers Italian expertise. Either contribution can be the reason for an encounter.",
+          "realization": "What you already know may be the counterpart someone else needs.",
+          "selection_reason": "The two directions of a language exchange are familiar enough to understand at once.",
+          "accessible_summary": "You can help with English and want to learn Italian. Luca wants English practice and offers Italian expertise. Either contribution can be the reason for an encounter. This is a fictional illustration, not live network activity."
+        },
+        "humanLabels": {
+          "you": "You",
+          "a": "Luca"
+        },
+        "personaLabels": {
+          "u1": "You",
+          "a": "Luca"
+        },
+        "placeLabels": {
+          "city": "My city"
+        },
+        "branches": [],
+        "participation": [
+          {
+            "txId": "horizons-04.tx.01-01",
+            "wire": "wire0",
+            "persona": "u1",
+            "human": "horizons-04.human.you",
+            "pin": "city",
+            "domain": "demo.metro",
+            "topic": "demo.topic.english",
+            "role": "expertise",
+            "part": "EXPLORE",
+            "mode": "VIRTUAL"
+          },
+          {
+            "txId": "horizons-04.tx.01-02",
+            "wire": "wire0",
+            "persona": "u1",
+            "human": "horizons-04.human.you",
+            "pin": "city",
+            "domain": "demo.metro",
+            "topic": "demo.topic.italian",
+            "role": "learning",
+            "part": "EXPLORE",
+            "mode": "VIRTUAL"
+          },
+          {
+            "txId": "horizons-04.tx.02-01",
+            "wire": "wire1",
+            "persona": "a",
+            "human": "horizons-04.human.a",
+            "pin": "city",
+            "domain": "demo.metro",
+            "topic": "demo.topic.english",
+            "role": "learning",
+            "part": "EXPLORE",
+            "mode": "VIRTUAL"
+          },
+          {
+            "txId": "horizons-04.tx.02-02",
+            "wire": "wire1",
+            "persona": "a",
+            "human": "horizons-04.human.a",
+            "pin": "city",
+            "domain": "demo.metro",
+            "topic": "demo.topic.italian",
+            "role": "expertise",
+            "part": "EXPLORE",
+            "mode": "VIRTUAL"
+          }
+        ],
+        "interaction": {
+          "scenarioTabs": "Proposition selector, same source catalog IDs",
+          "encounterTimeline": "Ordered scenario chooser with matched participants and timed stages",
+          "pinAndPersonaFocus": "Selectable graph nodes and their relevant connections",
+          "pause": "Page content play and pause control while tickers continue"
+        }
+      }
+    }
+  ]
+}

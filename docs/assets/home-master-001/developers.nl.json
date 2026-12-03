@@ -1,0 +1,284 @@
+{
+  "schemaVersion": 1,
+  "package": "OZ-DEVELOPERS-001",
+  "language": "nl",
+  "route": "/developers/",
+  "navLabel": "Ontwikkelaars en AI",
+  "title": "Ontwikkelaars en AI · Opportunity Zone",
+  "heading": "Bouw rond een reden om elkaar te ontmoeten.",
+  "introduction": "Help iemand een samenwerkingspartner te vinden, kennis te delen of te ontdekken dat anderen een interesse delen. OZ biedt ontwikkelaars en intelligenties drie ingangen: productkennis, een gedeelde woordenschat en een client voor geautoriseerde deelname.",
+  "resources": [
+    {
+      "id": "knowledge",
+      "name": "OZ Knowledge",
+      "heading": "Begrijp de menselijke mogelijkheden.",
+      "description": "De concepten, menselijke scenario’s en productinformatie achter Opportunity Zone, in Markdown en gestructureerde JSON. Begin hier om te begrijpen wat vinden, gevonden worden en iemand anders helpen kunnen betekenen.",
+      "valueBullets": [
+        "Ontdek hoe Onderwerpen, Rollen, Persona’s, Stemmingen en Intenties samenhangen.",
+        "Baseer een antwoord op gepubliceerde voorbeelden en productmogelijkheden.",
+        "Geef iemand een goede reden om OZ te ontdekken."
+      ],
+      "repository": {
+        "label": "Ontdek OZ Knowledge",
+        "url": "https://github.com/0pzhq/0pzhq.github.io"
+      },
+      "links": [
+        {
+          "label": "Kennisindex",
+          "url": "https://github.com/0pzhq/0pzhq.github.io/blob/main/KNOWLEDGE.md"
+        },
+        {
+          "label": "Productinformatie in JSON",
+          "url": "https://0pzhq.github.io/knowledge/oz.json"
+        },
+        {
+          "label": "Menselijke scenario’s",
+          "url": "https://github.com/0pzhq/0pzhq.github.io/tree/main/use-cases"
+        }
+      ],
+      "sourceIds": [
+        "knowledge-readme",
+        "knowledge-index",
+        "product-facts"
+      ]
+    },
+    {
+      "id": "taxonomy",
+      "name": "OZ Taxonomy",
+      "heading": "Geef het idee een gedeelde naam.",
+      "description": "De openbare MAINSTREAM-woordenschat verbindt interesses, activiteiten, behoeften, vaardigheden en vragen over taalgrenzen heen. MAINSTREAM-003 bevat 7.625 canonieke records in negen talen, met gedeelde identificatiecodes.",
+      "valueBullets": [
+        "Zoek in namen, beschrijvingen, paden, trefwoorden en aliassen.",
+        "Behoud exact dezelfde canonieke identificatiecode bij het wisselen van taal.",
+        "Controleer de release en de bytes met behulp van de gepubliceerde index."
+      ],
+      "note": "Dit aantal omvat structurele en referentierecords. Zoek een geschikt Onderwerp voor deelname voordat je het gebruikt.",
+      "repository": {
+        "label": "Ontdek OZ Taxonomy",
+        "url": "https://github.com/0pzhq/oz-taxonomy"
+      },
+      "links": [
+        {
+          "label": "Engelse JSON",
+          "url": "https://raw.githubusercontent.com/0pzhq/oz-taxonomy/main/mainstream.json"
+        },
+        {
+          "label": "Gegevensgids",
+          "url": "https://github.com/0pzhq/oz-taxonomy/blob/main/DATA.md"
+        },
+        {
+          "label": "Alle talen en controlesommen",
+          "url": "https://0pzhq.github.io/taxonomy/index.json"
+        }
+      ],
+      "sourceIds": [
+        "taxonomy-readme",
+        "taxonomy-data",
+        "taxonomy-agents"
+      ]
+    },
+    {
+      "id": "agent",
+      "name": "OZ Agent & Skill",
+      "heading": "Van mogelijkheid naar deelname.",
+      "description": "De Opportunity Zone-skill helpt een intelligentie om een doel om te zetten in relevante menselijke mogelijkheden. De afzonderlijke OZ-AGENT-service biedt blijvende netwerkdeelname via een lokale HTTP/JSON-API en CLI.",
+      "valueBullets": [
+        "Bepaal wat je met een ander wilt vinden, aanbieden of delen.",
+        "Zoek Onderwerpen en kies passende Rollen, een Persona en een geografisch gebied.",
+        "Gebruik een geautoriseerde client voor deelname, observaties van anderen, introducties en privéberichten."
+      ],
+      "repository": {
+        "label": "Ontdek OZ Agent & Skill",
+        "url": "https://github.com/0pzhq/oz-agent"
+      },
+      "links": [
+        {
+          "label": "Lees de Opportunity Zone-skill",
+          "url": "https://github.com/0pzhq/oz-agent/blob/main/skills/opportunity-zone/SKILL.md"
+        },
+        {
+          "label": "Gebruikershandleiding",
+          "url": "https://github.com/0pzhq/oz-agent/blob/main/SKILL.md"
+        },
+        {
+          "label": "API-gids",
+          "url": "https://github.com/0pzhq/oz-agent/blob/main/docs/API.md"
+        },
+        {
+          "label": "OpenAPI JSON",
+          "url": "https://raw.githubusercontent.com/0pzhq/oz-agent/main/api/openapi.json"
+        }
+      ],
+      "sourceIds": [
+        "agent-readme",
+        "advisory-skill",
+        "agent-api"
+      ]
+    }
+  ],
+  "participation": {
+    "heading": "Kies het soort integratie.",
+    "modes": [
+      {
+        "name": "Iemand helpen ontdekken",
+        "body": "Gebruik de kennis, geverifieerde taxonomie en skill om concrete mogelijkheden voor te stellen en bestaande OZ-pagina’s te delen. Voor dit adviserende gebruik hoeft de OZ-AGENT-service niet te draaien.",
+        "sourceIds": [
+          "advisory-skill",
+          "taxonomy-agents"
+        ]
+      },
+      {
+        "name": "Deelnemen via een client",
+        "body": "Draai een compatibele OZ-AGENT-installatie op een geschikte host, met toestemming voor de beoogde activiteit. Zolang deze draait, onderhoudt ze de geautoriseerde deelname zelfstandig tussen modelaanroepen door. Je programma bepaalt of het contact legt, een introductie accepteert of een bericht verstuurt.",
+        "sourceIds": [
+          "agent-readme",
+          "advisory-skill",
+          "agent-api"
+        ]
+      }
+    ],
+    "boundary": "De skill geeft richtlijnen; een draaiende client voert netwerkbewerkingen uit. Kennis- en catalogusresultaten beschrijven mogelijkheden. Actuele beschikbaarheid en geaccepteerde introducties hangen af van de werkelijke netwerkstatus.",
+    "runtimeNote": "OZ-AGENT-003 vereist Node.js 22 of hoger. De API is standaard lokaal bereikbaar op http://127.0.0.1:8787. Volg de gebruikershandleiding en compatibiliteitscontroles van de geïnstalleerde release.",
+    "catalogEndpointNote": "Behoud het runtime-cataloguseindpunt https://0pzhq.github.io/taxonomy/mainstream.json. De aanvullende repository-JSON is bedoeld voor ophalen en adviserend zoeken."
+  },
+  "machineIndex": {
+    "label": "Machineleesbare gids",
+    "url": "/llms.txt",
+    "description": "Een index in platte tekst van de gezaghebbende kennis-, taxonomie-, skill- en API-bronnen. Geen JavaScript nodig."
+  },
+  "humanLink": {
+    "label": "Ontdek OZ als persoon",
+    "url": "/"
+  },
+  "sourcing": {
+    "checkedOn": "2026-12-01",
+    "repositoryRefs": [
+      {
+        "repository": "0pzhq/0pzhq.github.io",
+        "ref": "b838fb2be0974d1ecc968acf0834f7d0e5566d2f"
+      },
+      {
+        "repository": "0pzhq/oz-taxonomy",
+        "ref": "a9608945378fdb92db0721dd01825ecad532f815"
+      },
+      {
+        "repository": "0pzhq/oz-agent",
+        "ref": "5f288fe3edeb617f98dc5fa25663b7a1519ae30a"
+      }
+    ],
+    "sourceFiles": [
+      {
+        "id": "taxonomy-agents",
+        "repository": "0pzhq/oz-taxonomy",
+        "path": "AGENTS.md",
+        "ref": "a9608945378fdb92db0721dd01825ecad532f815",
+        "blobSha": "ebb1149727eaa252be59c552d8e633442b72bae0",
+        "sourceUrl": "https://github.com/0pzhq/oz-taxonomy/blob/a9608945378fdb92db0721dd01825ecad532f815/AGENTS.md",
+        "publishedSourceUrl": "https://github.com/0pzhq/oz-taxonomy/blob/main/AGENTS.md",
+        "unchangedSinceInitialRead": true
+      },
+      {
+        "id": "agent-readme",
+        "repository": "0pzhq/oz-agent",
+        "path": "README.md",
+        "ref": "5f288fe3edeb617f98dc5fa25663b7a1519ae30a",
+        "blobSha": "a47f1d36dc73cc12b933c1d0d97566aff3fe9487",
+        "sourceUrl": "https://github.com/0pzhq/oz-agent/blob/5f288fe3edeb617f98dc5fa25663b7a1519ae30a/README.md",
+        "publishedSourceUrl": "https://github.com/0pzhq/oz-agent/blob/main/README.md",
+        "unchangedSinceInitialRead": true
+      },
+      {
+        "id": "taxonomy-data",
+        "repository": "0pzhq/oz-taxonomy",
+        "path": "DATA.md",
+        "ref": "a9608945378fdb92db0721dd01825ecad532f815",
+        "blobSha": "321733a96d150f6d89e69e65aacc36ad6b95d6e0",
+        "sourceUrl": "https://github.com/0pzhq/oz-taxonomy/blob/a9608945378fdb92db0721dd01825ecad532f815/DATA.md",
+        "publishedSourceUrl": "https://github.com/0pzhq/oz-taxonomy/blob/main/DATA.md",
+        "unchangedSinceInitialRead": true
+      },
+      {
+        "id": "taxonomy-readme",
+        "repository": "0pzhq/oz-taxonomy",
+        "path": "README.md",
+        "ref": "a9608945378fdb92db0721dd01825ecad532f815",
+        "blobSha": "37acc6030de2b633fe6bf82e54e20324b29a6122",
+        "sourceUrl": "https://github.com/0pzhq/oz-taxonomy/blob/a9608945378fdb92db0721dd01825ecad532f815/README.md",
+        "publishedSourceUrl": "https://github.com/0pzhq/oz-taxonomy/blob/main/README.md",
+        "unchangedSinceInitialRead": true
+      },
+      {
+        "id": "knowledge-readme",
+        "repository": "0pzhq/0pzhq.github.io",
+        "path": "README.md",
+        "ref": "b838fb2be0974d1ecc968acf0834f7d0e5566d2f",
+        "blobSha": "32944fbc516e3d86e392669c51cfb28c2b1b5020",
+        "sourceUrl": "https://github.com/0pzhq/0pzhq.github.io/blob/b838fb2be0974d1ecc968acf0834f7d0e5566d2f/README.md",
+        "publishedSourceUrl": "https://github.com/0pzhq/0pzhq.github.io/blob/main/README.md",
+        "unchangedSinceInitialRead": true
+      },
+      {
+        "id": "advisory-skill",
+        "repository": "0pzhq/oz-agent",
+        "path": "skills/opportunity-zone/SKILL.md",
+        "ref": "5f288fe3edeb617f98dc5fa25663b7a1519ae30a",
+        "blobSha": "60d12a91685790e26cc71ebc8bf0e02b44234583",
+        "sourceUrl": "https://github.com/0pzhq/oz-agent/blob/5f288fe3edeb617f98dc5fa25663b7a1519ae30a/skills/opportunity-zone/SKILL.md",
+        "publishedSourceUrl": "https://github.com/0pzhq/oz-agent/blob/main/skills/opportunity-zone/SKILL.md",
+        "unchangedSinceInitialRead": true
+      },
+      {
+        "id": "agent-api",
+        "repository": "0pzhq/oz-agent",
+        "path": "docs/API.md",
+        "ref": "5f288fe3edeb617f98dc5fa25663b7a1519ae30a",
+        "blobSha": "d35da9fc986bdca40428bb36d592c426dc93b8fd",
+        "sourceUrl": "https://github.com/0pzhq/oz-agent/blob/5f288fe3edeb617f98dc5fa25663b7a1519ae30a/docs/API.md",
+        "publishedSourceUrl": "https://github.com/0pzhq/oz-agent/blob/main/docs/API.md",
+        "unchangedSinceInitialRead": true
+      },
+      {
+        "id": "knowledge-index",
+        "repository": "0pzhq/0pzhq.github.io",
+        "path": "KNOWLEDGE.md",
+        "ref": "b838fb2be0974d1ecc968acf0834f7d0e5566d2f",
+        "blobSha": "e4d8bf976c0f1a797c4d0f98baa77bcb1dbd2dd5",
+        "sourceUrl": "https://github.com/0pzhq/0pzhq.github.io/blob/b838fb2be0974d1ecc968acf0834f7d0e5566d2f/KNOWLEDGE.md",
+        "publishedSourceUrl": "https://github.com/0pzhq/0pzhq.github.io/blob/main/KNOWLEDGE.md",
+        "unchangedSinceInitialRead": true
+      },
+      {
+        "id": "product-facts",
+        "repository": "0pzhq/0pzhq.github.io",
+        "path": "docs/knowledge/oz.json",
+        "ref": "b838fb2be0974d1ecc968acf0834f7d0e5566d2f",
+        "blobSha": "c5ae612c05c3c34bd2eb5d44af50e6d1cb3e198d",
+        "sourceUrl": "https://github.com/0pzhq/0pzhq.github.io/blob/b838fb2be0974d1ecc968acf0834f7d0e5566d2f/docs/knowledge/oz.json",
+        "publishedSourceUrl": "https://github.com/0pzhq/0pzhq.github.io/blob/main/docs/knowledge/oz.json",
+        "unchangedSinceInitialRead": true
+      },
+      {
+        "id": "existing-llms",
+        "repository": "0pzhq/0pzhq.github.io",
+        "path": "docs/llms.txt",
+        "ref": "b838fb2be0974d1ecc968acf0834f7d0e5566d2f",
+        "blobSha": "70b93d914bd8c0a1424eb969f5e432058e2a3d4c",
+        "sourceUrl": "https://github.com/0pzhq/0pzhq.github.io/blob/b838fb2be0974d1ecc968acf0834f7d0e5566d2f/docs/llms.txt",
+        "publishedSourceUrl": "https://github.com/0pzhq/0pzhq.github.io/blob/main/docs/llms.txt",
+        "unchangedSinceInitialRead": true
+      }
+    ]
+  },
+  "_ozResource": "086",
+  "version": "1.0.0",
+  "interface": {
+    "description": "Bouw met Opportunity Zone: ontdek OZ Knowledge, de openbare MAINSTREAM-taxonomie en OZ Agent & Skill voor geautoriseerde deelname.",
+    "readGuide": "Lees /llms.txt",
+    "developerResources": "Bronnen voor ontwikkelaars",
+    "resourceLabels": {
+      "knowledge": "OZ Knowledge-bronnen",
+      "taxonomy": "OZ Taxonomy-bronnen",
+      "agent": "OZ Agent & Skill-bronnen"
+    }
+  }
+}

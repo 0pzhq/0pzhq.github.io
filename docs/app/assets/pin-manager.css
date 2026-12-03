@@ -46,3 +46,38 @@
 #area #pin-delete-confirm { border-top:1px solid var(--oz40-line,#47463e); padding-top:5px; font-size:13px; }
 
 /* OZ resource 060 */
+
+/* Contextual Pin editor uses the existing layout and form ownership. */
+#pin-editor[data-hud-context="pin"] [hidden] { display:none !important; }
+#pin-editor[data-hud-context="pin"] .oz-pin-head, #pin-editor[data-hud-context="pin"] .oz-pin-row, .oz-pin-form header, .oz-pin-buttons, .oz-pin-map-tools, .oz-pin-map-start, .oz-pin-city { display:flex; align-items:center; gap:10px; }
+#pin-editor[data-hud-context="pin"] .oz-pin-head, #pin-editor[data-hud-context="pin"] .oz-pin-row, .oz-pin-form header, .oz-pin-map-tools { justify-content:space-between; }
+#pin-editor[data-hud-context="pin"] button:not(.oz-pin-edit) { font:500 13px/1.2 var(--oz40-font,system-ui,sans-serif); padding:7px 11px; min-height:32px; border-radius:8px; background:transparent; color:var(--oz40-ink,#eee9e0); border:1px solid var(--oz40-line,#48463e); cursor:pointer; }
+#pin-editor[data-hud-context="pin"] button.oz-pin-accent { color:var(--oz40-amber,#ffce4a); border-color:#a5833e; }
+#pin-editor[data-hud-context="pin"] .oz-pin-note, #pin-editor[data-hud-context="pin"] .oz-pin-form small, #pin-editor[data-hud-context="pin"] .oz-pin-feedback { margin:5px 0 9px; color:var(--oz40-muted,#b4afa4); font-size:12px; }
+#pin-editor[data-hud-context="pin"] .oz-pin-feedback:empty { display:none; }
+#pin-editor[data-hud-context="pin"] .oz-pin-details { border:0; background:none; padding:0; margin:12px 0 0; }
+#pin-editor[data-hud-context="pin"] .oz-pin-details summary { text-align:start; cursor:pointer; color:var(--oz40-muted,#b4afa4); font-size:13px; }
+#pin-editor[data-hud-context="pin"] .oz-pin-details[open] > summary { margin-bottom:8px; }
+#pin-editor[data-hud-context="pin"] .oz-pin-details input:not([type="checkbox"]), #pin-editor[data-hud-context="pin"] .oz-pin-form input:not([type="checkbox"]), #pin-editor[data-hud-context="pin"] .oz-pin-form select { min-width:0; width:100%; box-sizing:border-box; font:inherit; padding:7px 9px; border:1px solid var(--oz40-line,#47463e); border-radius:6px; color:inherit; background:var(--oz40-surface,#1b1c1b); }
+#pin-editor[data-hud-context="pin"] .oz-pin-actions, .oz-pin-coords { display:flex; align-items:center; flex-wrap:wrap; gap:6px; }
+#pin-editor[data-hud-context="pin"] .oz-pin-actions button, #pin-editor[data-hud-context="pin"] .oz-pin-map-start button { flex-shrink:0; }
+#pin-editor[data-hud-context="pin"] .oz-pin-form { margin:0; padding:0; border:0; display:grid; gap:10px; }
+#pin-editor[data-hud-context="pin"] .oz-pin-form header { position:static; }
+#pin-editor[data-hud-context="pin"] .oz-pin-form header .oz-pin-close { padding:2px 8px; font-size:20px; border:0; }
+#pin-editor[data-hud-context="pin"] .oz-pin-field { display:grid; grid-template-columns: minmax(75px,auto) minmax(0,1fr); align-items:center; gap:8px; }
+#pin-editor[data-hud-context="pin"] .oz-pin-form label { color:inherit; font-size:13px; }
+#pin-editor[data-hud-context="pin"] .oz-pin-coords { flex-wrap:nowrap; }
+#pin-editor[data-hud-context="pin"] .oz-pin-coords label { flex:1; min-width:0; }
+#pin-editor[data-hud-context="pin"] .oz-pin-form .oz-pin-details { margin:0; }
+#pin-editor[data-hud-context="pin"] .oz-pin-buttons { justify-content:flex-end; flex-wrap:wrap; }
+#pin-editor[data-hud-context="pin"] .oz-pin-buttons .oz-pin-quiet { margin-inline-end:auto; color:var(--oz40-muted,#b4afa4); border:0; }
+#pin-editor[data-hud-context="pin"] .oz-pin-map-start small, #pin-editor[data-hud-context="pin"] .oz-pin-map-tools small { margin:0; }
+#pin-editor[data-hud-context="pin"] #pin-map { position:relative; z-index:0; isolation:isolate; height:clamp(175px,33vh,280px); width:100%; border-radius:8px; background:#d5ddd9; margin:6px 0; color:#222; direction:ltr; }
+#pin-editor[data-hud-context="pin"] #pin-map .leaflet-tile { max-width:none !important; max-height:none !important; margin:0; border:0; }
+#pin-editor[data-hud-context="pin"] #pin-map .leaflet-control-zoom a { color:#252525; font-family:system-ui,sans-serif; }
+#pin-editor[data-hud-context="pin"] #pin-map .leaflet-control-attribution { color:#222; background:rgba(255,255,255,.92); }
+#pin-editor[data-hud-context="pin"] #pin-map .leaflet-control-attribution a { color:#075887; }
+#pin-editor[data-hud-context="pin"] #pin-position { font-size:11px; }
+#pin-editor[data-hud-context="pin"] #pin-delete-confirm { border-top:1px solid var(--oz40-line,#47463e); padding-top:5px; font-size:13px; }
+
+/* OZ resource 094 */

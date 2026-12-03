@@ -1,0 +1,653 @@
+{
+  "id": "intentions",
+  "route": "/uk/intentions/",
+  "label": "Наміри",
+  "propositions": [
+    {
+      "id": "different-response",
+      "label": "Та сама знахідка",
+      "headline": [
+        "Одна стара мапа.",
+        "Куди далі?"
+      ],
+      "description": "Одна знахідка може повести у двох напрямках.",
+      "skin": "nosy",
+      "explore": {
+        "href": "/uk/intentions/#editorial-content",
+        "label": "Дізнатися, що змінює намір"
+      },
+      "scenarios": [
+        {
+          "id": "rabbit-hole",
+          "label": "🧭Кроляча нора",
+          "scope": "concept",
+          "map": 0,
+          "context": "Ви знаходите стару мапу.",
+          "identities": [
+            "rabbit-hole"
+          ],
+          "nodes": [
+            {
+              "id": "moment",
+              "kind": "topic",
+              "label": "Стара мапа",
+              "x": 24,
+              "y": 52,
+              "detail": "Ви знаходите стару мапу."
+            },
+            {
+              "id": "choice",
+              "kind": "persona",
+              "label": "Ваша відповідь",
+              "x": 64,
+              "y": 29,
+              "detail": "Простежити позначки",
+              "href": "/uk/intentions/rabbit-hole/",
+              "identity": "rabbit-hole"
+            },
+            {
+              "id": "direction",
+              "kind": "possibility",
+              "label": "Простежити позначки",
+              "x": 74,
+              "y": 74,
+              "detail": "Дослідіть саму підказку."
+            }
+          ],
+          "edges": [
+            {
+              "from": "moment",
+              "to": "choice",
+              "state": "possible"
+            },
+            {
+              "from": "choice",
+              "to": "direction",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Що це за позначки? З’ясуймо.",
+            "detail": "Дослідіть саму підказку.",
+            "href": "/uk/intentions/rabbit-hole/"
+          },
+          "source": {
+            "html": "/intentions/index.html [data-oz33-micro=\"intention\"]",
+            "option": "0",
+            "identity": "rabbit-hole",
+            "identityHref": "/intentions/rabbit-hole/"
+          }
+        },
+        {
+          "id": "ally-up",
+          "label": "🕯️Об’єднатися",
+          "scope": "concept",
+          "map": 1,
+          "context": "Ви знаходите стару мапу.",
+          "identities": [
+            "ally-up"
+          ],
+          "nodes": [
+            {
+              "id": "moment",
+              "kind": "topic",
+              "label": "Стара мапа",
+              "x": 24,
+              "y": 52,
+              "detail": "Ви знаходите стару мапу."
+            },
+            {
+              "id": "choice",
+              "kind": "persona",
+              "label": "Ваша відповідь",
+              "x": 64,
+              "y": 29,
+              "detail": "Знайти супутника",
+              "href": "/uk/intentions/ally-up/",
+              "identity": "ally-up"
+            },
+            {
+              "id": "direction",
+              "kind": "possibility",
+              "label": "Знайти супутника",
+              "x": 74,
+              "y": 74,
+              "detail": "Зробіть пошук спільною справою."
+            }
+          ],
+          "edges": [
+            {
+              "from": "moment",
+              "to": "choice",
+              "state": "possible"
+            },
+            {
+              "from": "choice",
+              "to": "direction",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Хто хоче дослідити це зі мною?",
+            "detail": "Зробіть пошук спільною справою.",
+            "href": "/uk/intentions/ally-up/"
+          },
+          "source": {
+            "html": "/intentions/index.html [data-oz33-micro=\"intention\"]",
+            "option": "1",
+            "identity": "ally-up",
+            "identityHref": "/intentions/ally-up/"
+          }
+        }
+      ]
+    },
+    {
+      "id": "choose-direction",
+      "label": "Виберіть напрямок",
+      "headline": [
+        "Спільний інтерес.",
+        "Хід за вами."
+      ],
+      "description": "Виберіть напрямок: вивчіть танець або створіть щось разом з іншою людиною.",
+      "skin": "networking",
+      "explore": {
+        "href": "/uk/intentions/#editorial-content",
+        "label": "Переглянути всі приклади"
+      },
+      "scenarios": [
+        {
+          "id": "spark-1",
+          "label": "Знайти співзасновника",
+          "scope": "concept",
+          "map": 0,
+          "context": "Я хочу це створити",
+          "identities": [
+            "ally-up"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "Ви",
+              "x": 19,
+              "y": 32,
+              "detail": "Я хочу це створити",
+              "identity": "ally-up"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Знайти співзасновника",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Afind-a-cofounder"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "Можливий співзасновник",
+              "x": 81,
+              "y": 32,
+              "detail": "Допоможе втілити ескіз"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Ваш шалений ескіз. Чийсь інженерний розум. Одна дуже пізня розмова.",
+            "href": "/app/?topic=oz%3Aactivity%3Afind-a-cofounder"
+          },
+          "source": {
+            "html": "/intentions/index.html#spark-1",
+            "topicId": "oz:activity:find-a-cofounder",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Afind-a-cofounder"
+          },
+          "topic": "oz:activity:find-a-cofounder"
+        },
+        {
+          "id": "spark-2",
+          "label": "Вивчити танець",
+          "scope": "local",
+          "map": 1,
+          "context": "Я хочу навчитися",
+          "identities": [
+            "dissect"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "Ви",
+              "x": 19,
+              "y": 32,
+              "detail": "Я хочу навчитися",
+              "identity": "dissect"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Вивчити танець",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Alearn-a-dance"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "Викладач танців",
+              "x": 81,
+              "y": 32,
+              "detail": "Перші кроки можна робити повільно"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Нехай хтось навчить ваші ноги нової мови.",
+            "href": "/app/?topic=oz%3Aactivity%3Alearn-a-dance"
+          },
+          "source": {
+            "html": "/intentions/index.html#spark-2",
+            "topicId": "oz:activity:learn-a-dance",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Alearn-a-dance"
+          },
+          "topic": "oz:activity:learn-a-dance"
+        },
+        {
+          "id": "spark-3",
+          "label": "Розкрий мій блеф",
+          "scope": "local",
+          "map": 2,
+          "context": "Перетворити це на гру",
+          "identities": [
+            "provoke"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "Ви",
+              "x": 19,
+              "y": 32,
+              "detail": "Перетворити це на гру",
+              "identity": "provoke"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Розкрий мій блеф",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Acall-my-bluff"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "Суперник у покері",
+              "x": 81,
+              "y": 32,
+              "detail": "Цінує переконливий блеф"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Гідний суперник для вашого найневиннішого покерфейсу.",
+            "href": "/app/?topic=oz%3Aactivity%3Acall-my-bluff"
+          },
+          "source": {
+            "html": "/intentions/index.html#spark-3",
+            "topicId": "oz:activity:call-my-bluff",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Acall-my-bluff"
+          },
+          "topic": "oz:activity:call-my-bluff"
+        },
+        {
+          "id": "spark-4",
+          "label": "Зняти короткометражний фільм",
+          "scope": "concept",
+          "map": 3,
+          "context": "Я хочу, щоб це сталося",
+          "identities": [
+            "main-character"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "Ви",
+              "x": 19,
+              "y": 32,
+              "detail": "Я хочу, щоб це сталося",
+              "identity": "main-character"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Зняти короткометражний фільм",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Amake-a-short-film"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "Актор",
+              "x": 81,
+              "y": 32,
+              "detail": "Хоче спробувати ще не написану роль"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Актор, достатньо сміливий для фільму, який ви ще не наважилися написати.",
+            "href": "/app/?topic=oz%3Aactivity%3Amake-a-short-film"
+          },
+          "source": {
+            "html": "/intentions/index.html#spark-4",
+            "topicId": "oz:activity:make-a-short-film",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Amake-a-short-film"
+          },
+          "topic": "oz:activity:make-a-short-film"
+        }
+      ]
+    },
+    {
+      "id": "what-you-ask-for",
+      "label": "Висловіть це чітко",
+      "headline": [
+        "Скажіть, чого хочете",
+        "від цієї миті."
+      ],
+      "description": "Коли напрямок зрозумілий, інша людина може вирішити, як хоче долучитися.",
+      "skin": "exploring",
+      "explore": {
+        "href": "/uk/intentions/#editorial-content",
+        "label": "Переглянути всі приклади"
+      },
+      "scenarios": [
+        {
+          "id": "spark-5",
+          "label": "Перекласти розмову",
+          "scope": "concept",
+          "map": 0,
+          "context": "Допоможіть їм порозумітися",
+          "identities": [
+            "guard-dog"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "Ви",
+              "x": 19,
+              "y": 32,
+              "detail": "Допоможіть їм порозумітися",
+              "identity": "guard-dog"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Перекласти розмову",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Atranslate-a-conversation"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "Двоє співрозмовників",
+              "x": 81,
+              "y": 32,
+              "detail": "Їм може знадобитися перекладач"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Допоможіть двом людям нарешті зрозуміти одне одного.",
+            "href": "/app/?topic=oz%3Aactivity%3Atranslate-a-conversation"
+          },
+          "source": {
+            "html": "/intentions/index.html#spark-5",
+            "topicId": "oz:activity:translate-a-conversation",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Atranslate-a-conversation"
+          },
+          "topic": "oz:activity:translate-a-conversation"
+        },
+        {
+          "id": "spark-6",
+          "label": "Поділитися таємницею",
+          "scope": "concept",
+          "map": 1,
+          "context": "Я хочу це сказати",
+          "identities": [
+            "spill"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "Ви",
+              "x": 19,
+              "y": 32,
+              "detail": "Я хочу це сказати",
+              "identity": "spill"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Поділитися таємницею",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Ashare-a-secret"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "Слухач, якому можна довіряти",
+              "x": 81,
+              "y": 32,
+              "detail": "Готовий вислухати історію"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Розмова, неможлива з тими, хто вже вас знає.",
+            "href": "/app/?topic=oz%3Aactivity%3Ashare-a-secret"
+          },
+          "source": {
+            "html": "/intentions/index.html#spark-6",
+            "topicId": "oz:activity:share-a-secret",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Ashare-a-secret"
+          },
+          "topic": "oz:activity:share-a-secret"
+        },
+        {
+          "id": "spark-7",
+          "label": "Позичити інструмент",
+          "scope": "local",
+          "map": 2,
+          "context": "Розібратися, як це працює",
+          "identities": [
+            "dissect"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "Ви",
+              "x": 19,
+              "y": 32,
+              "detail": "Розібратися, як це працює",
+              "identity": "dissect"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Позичити інструмент",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Aborrow-a-tool"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "Власник інструмента",
+              "x": 81,
+              "y": 32,
+              "detail": "Знає інструмент і його хитрощі"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Відповідний інструмент і хтось, хто знає його хитрощі.",
+            "href": "/app/?topic=oz%3Aactivity%3Aborrow-a-tool"
+          },
+          "source": {
+            "html": "/intentions/index.html#spark-7",
+            "topicId": "oz:activity:borrow-a-tool",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Aborrow-a-tool"
+          },
+          "topic": "oz:activity:borrow-a-tool"
+        },
+        {
+          "id": "spark-8",
+          "label": "Поставити неможливе запитання",
+          "scope": "local",
+          "map": 3,
+          "context": "Піти за запитанням",
+          "identities": [
+            "rabbit-hole"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "Ви",
+              "x": 19,
+              "y": 32,
+              "detail": "Піти за запитанням",
+              "identity": "rabbit-hole"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Поставити неможливе запитання",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Aask-an-impossible-question"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "Гарний співрозмовник за вечерею",
+              "x": 81,
+              "y": 32,
+              "detail": "Любить ідеї без готової відповіді"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Хтось готовий провести всю вечерю за запитанням, на яке немає відповіді.",
+            "href": "/app/?topic=oz%3Aactivity%3Aask-an-impossible-question"
+          },
+          "source": {
+            "html": "/intentions/index.html#spark-8",
+            "topicId": "oz:activity:ask-an-impossible-question",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Aask-an-impossible-question"
+          },
+          "topic": "oz:activity:ask-an-impossible-question"
+        }
+      ]
+    }
+  ],
+  "timing": {
+    "scenarioMs": 2000,
+    "propositionMs": 6000
+  }
+}

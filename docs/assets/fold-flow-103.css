@@ -1,0 +1,95 @@
+/* The existing folds retain their complete compositions and independent controls. */
+#oz-web-root [data-oz-fold-flow="easy-expert-content"] [data-oz-fold-easy] {
+  --oz-flow-arrow-width: 64px;
+  --oz-flow-arrow-height: 210px;
+  --oz-flow-gutter: 88px;
+  position: relative;
+  box-sizing: border-box;
+  padding-inline-end: var(--oz-flow-gutter);
+  background-color: var(--oz-flow-paper, #19282f);
+}
+#oz-web-root [data-oz-fold-flow="easy-expert-content"] [data-oz-hardcore] {
+  scroll-margin-block-start: var(--oz-flow-scroll-offset, 12px);
+  clear: both;
+}
+#oz-web-root [data-oz-fold-flow="easy-expert-content"] .oz-fold-more {
+  position: absolute;
+  z-index: 8;
+  inset-inline-end: 12px;
+  inset-block-end: 12px;
+  display: block;
+  inline-size: var(--oz-flow-arrow-width);
+  block-size: var(--oz-flow-arrow-height);
+  min-inline-size: 44px;
+  min-block-size: 44px;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--oz-flow-ink, #f1eedb);
+  text-decoration: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 160ms ease;
+}
+#oz-web-root [data-oz-fold-flow="easy-expert-content"] .oz-fold-more::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(135deg,
+    var(--oz-flow-accent, #d8c17e) 0 8px,
+    color-mix(in srgb, var(--oz-flow-accent, #d8c17e) 36%, var(--oz-flow-paper, #19282f)) 8px 15px);
+  clip-path: polygon(22% 0, 78% 0, 78% 74%, 100% 74%, 50% 100%, 0 74%, 22% 74%);
+  pointer-events: none;
+}
+#oz-web-root [data-oz-fold-flow="easy-expert-content"] .oz-fold-more-label {
+  position: absolute;
+  top: 37%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(90deg);
+  padding: .18em .4em;
+  direction: ltr;
+  writing-mode: horizontal-tb;
+  white-space: nowrap;
+  background: var(--oz-flow-paper, #19282f);
+  color: var(--oz-flow-ink, #f1eedb);
+  font: 900 20px/1.15 system-ui, Arial, sans-serif;
+  letter-spacing: .15em;
+  text-align: center;
+  pointer-events: none;
+}
+#oz-web-root [data-oz-fold-flow="easy-expert-content"] .oz-fold-more:hover {
+  transform: translateY(4px);
+  filter: none;
+}
+#oz-web-root [data-oz-fold-flow="easy-expert-content"] .oz-fold-more:focus-visible {
+  outline: 3px solid var(--oz-flow-ink, #f1eedb);
+  outline-offset: 4px;
+}
+@media (max-width: 720px) {
+  #oz-web-root [data-oz-fold-flow="easy-expert-content"] [data-oz-fold-easy] {
+    --oz-flow-arrow-width: 48px;
+    --oz-flow-arrow-height: 164px;
+    --oz-flow-gutter: 64px;
+  }
+  #oz-web-root [data-oz-fold-flow="easy-expert-content"] .oz-fold-more {
+    inset-inline-end: 8px;
+    inset-block-end: 10px;
+  }
+  #oz-web-root [data-oz-fold-flow="easy-expert-content"] .oz-fold-more-label {
+    font-size: 16px;
+    padding: .13em .3em;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #oz-web-root [data-oz-fold-flow="easy-expert-content"] .oz-fold-more {transition: none}
+  #oz-web-root [data-oz-fold-flow="easy-expert-content"] .oz-fold-more:hover {transform: none}
+}
+@media (forced-colors: active) {
+  #oz-web-root [data-oz-fold-flow="easy-expert-content"] .oz-fold-more::before {background: LinkText}
+  #oz-web-root [data-oz-fold-flow="easy-expert-content"] .oz-fold-more-label {background: Canvas; color: LinkText}
+}
+
+/* OZ resource 103 */

@@ -1,0 +1,1088 @@
+{
+  "id": "for-humans",
+  "route": "/hi/for-humans/",
+  "label": "लोगों के लिए",
+  "propositions": [
+    {
+      "id": "look-around",
+      "label": "पहले देखिए",
+      "headline": [
+        "देखिए कौन-कौन है।",
+        "फ़ैसला बाद में।"
+      ],
+      "skin": "nosy",
+      "description": "ब्राउज़र में ऐप खोलें और खोजें। नया अकाउंट बनाने की ज़रूरत नहीं।",
+      "explore": {
+        "href": "/hi/for-humans/just-enter/",
+        "label": "OZ में देखिए"
+      },
+      "scenarios": [
+        {
+          "id": "look-around-illustration",
+          "label": "फ़ैसला करने से पहले देखें कि क्या है।",
+          "scope": "concept",
+          "map": 0,
+          "context": "भाग लेने से पहले ब्राउज़र में खोजें",
+          "topic": {
+            "id": "oz:activity:make-me-laugh",
+            "label": "मुझे हँसाएँ",
+            "href": "/hi/world-of-possibilities/people-relationships/meet-for-coffee/#scene-3977b2a326677cd4"
+          },
+          "identities": [],
+          "nodes": [
+            {
+              "id": "visitor",
+              "kind": "person",
+              "label": "आप, कुछ तलाशते हुए",
+              "x": 18,
+              "y": 34
+            },
+            {
+              "id": "browser",
+              "kind": "step",
+              "label": "ब्राउज़र में OZ",
+              "x": 50,
+              "y": 23
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "मुझे हँसाओ",
+              "x": 75,
+              "y": 43,
+              "href": "/hi/world-of-possibilities/people-relationships/meet-for-coffee/#scene-3977b2a326677cd4"
+            },
+            {
+              "id": "connection",
+              "kind": "opportunity",
+              "label": "कॉफ़ी और हँसी",
+              "x": 56,
+              "y": 76
+            }
+          ],
+          "edges": [
+            {
+              "from": "visitor",
+              "to": "browser",
+              "label": "खोलें",
+              "state": "possible"
+            },
+            {
+              "from": "browser",
+              "to": "topic",
+              "label": "खोजिए",
+              "state": "possible"
+            },
+            {
+              "from": "topic",
+              "to": "connection",
+              "label": "मिलने की वजह",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "कॉफ़ी और हँसी।",
+            "detail": "आप पहले देख-परख सकते हैं, फिर हिस्सा लेने का फ़ैसला करें।",
+            "href": "/hi/world-of-possibilities/people-relationships/meet-for-coffee/#scene-3977b2a326677cd4"
+          },
+          "notes": [
+            "कोई, जिसकी हँसी आपका ख़राब चुटकुला पूरा होने से पहले ही शुरू हो जाए।"
+          ],
+          "stages": [
+            {
+              "id": "open",
+              "label": "OZ खोलें",
+              "nodes": [
+                {
+                  "id": "visitor",
+                  "kind": "person",
+                  "label": "आप, कुछ तलाशते हुए",
+                  "x": 18,
+                  "y": 34
+                },
+                {
+                  "id": "browser",
+                  "kind": "step",
+                  "label": "ब्राउज़र में OZ",
+                  "x": 50,
+                  "y": 23
+                }
+              ],
+              "edges": [
+                {
+                  "from": "visitor",
+                  "to": "browser",
+                  "label": "खोलें",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "ज़रा देखिए।",
+                "detail": "नया खाता बनाए बिना ब्राउज़र में शुरू करें।"
+              }
+            },
+            {
+              "id": "notice",
+              "label": "किसी काम पर नज़र पड़ना",
+              "nodes": [
+                {
+                  "id": "visitor",
+                  "kind": "person",
+                  "label": "आप, कुछ तलाशते हुए",
+                  "x": 18,
+                  "y": 34
+                },
+                {
+                  "id": "browser",
+                  "kind": "step",
+                  "label": "ब्राउज़र में OZ",
+                  "x": 50,
+                  "y": 23
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "मुझे हँसाओ",
+                  "x": 75,
+                  "y": 43,
+                  "href": "/hi/world-of-possibilities/people-relationships/meet-for-coffee/#scene-3977b2a326677cd4"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "visitor",
+                  "to": "browser",
+                  "label": "खोलें",
+                  "state": "possible"
+                },
+                {
+                  "from": "browser",
+                  "to": "topic",
+                  "label": "खोजिए",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "देखें क्या आप जैसा लगता है।",
+                "detail": "एक साधारण रुचि से शुरुआत हो सकती है।"
+              }
+            },
+            {
+              "id": "decide",
+              "label": "तय करें कि शामिल होना है या नहीं",
+              "nodes": [
+                {
+                  "id": "visitor",
+                  "kind": "person",
+                  "label": "आप, कुछ तलाशते हुए",
+                  "x": 18,
+                  "y": 34
+                },
+                {
+                  "id": "browser",
+                  "kind": "step",
+                  "label": "ब्राउज़र में OZ",
+                  "x": 50,
+                  "y": 23
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "मुझे हँसाओ",
+                  "x": 75,
+                  "y": 43,
+                  "href": "/hi/world-of-possibilities/people-relationships/meet-for-coffee/#scene-3977b2a326677cd4"
+                },
+                {
+                  "id": "connection",
+                  "kind": "opportunity",
+                  "label": "कॉफ़ी और हँसी",
+                  "x": 56,
+                  "y": 76
+                }
+              ],
+              "edges": [
+                {
+                  "from": "visitor",
+                  "to": "browser",
+                  "label": "खोलें",
+                  "state": "possible"
+                },
+                {
+                  "from": "browser",
+                  "to": "topic",
+                  "label": "खोजिए",
+                  "state": "possible"
+                },
+                {
+                  "from": "topic",
+                  "to": "connection",
+                  "label": "मिलने की वजह",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "कॉफ़ी और हँसी।",
+                "detail": "आप पहले देख-परख सकते हैं, फिर हिस्सा लेने का फ़ैसला करें।",
+                "href": "/hi/world-of-possibilities/people-relationships/meet-for-coffee/#scene-3977b2a326677cd4"
+              }
+            }
+          ],
+          "source": {
+            "route": "/for-humans/",
+            "dom": "template[data-fold-template='0']",
+            "legacyQuestion": "Want to just look around?",
+            "legacyTitle": "See what is there before making a commitment.",
+            "legacyExplanation": "Open the application in your browser and explore. No new account to open.",
+            "legacyExplore": "/for-humans/just-enter/",
+            "legacyScenario": {
+              "id": "oz:activity:make-me-laugh",
+              "href": "/world-of-possibilities/people-relationships/meet-for-coffee/#scene-3977b2a326677cd4",
+              "label": "Someone whose laugh starts before you finish the terrible joke.",
+              "anchor": "scene-3977b2a326677cd4"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "many-sides",
+      "label": "अलग-अलग पहलुओं के लिए जगह बनाएँ",
+      "headline": [
+        "आपके अलग-अलग पहलू।",
+        "अलग संगत।"
+      ],
+      "skin": "connecting",
+      "description": "अलग रुचियों और जुड़ावों के लिए अलग पर्सोना इस्तेमाल करें।",
+      "explore": {
+        "href": "/hi/for-humans/your-own-worlds/",
+        "label": "पर्सोना के बारे में जानें"
+      },
+      "scenarios": [
+        {
+          "id": "many-sides-illustration",
+          "label": "अपनी ज़िंदगी के एक से ज़्यादा पहलू सक्रिय रखें।",
+          "scope": "concept",
+          "map": 1,
+          "context": "फ़िल्म के लिए सामने आने वाला पर्सोना चुनें",
+          "topic": {
+            "id": "oz:activity:watch-a-terrible-movie",
+            "label": "बेहद ख़राब फ़िल्म देखें",
+            "href": "/hi/opportunities/find-your-people/#scene-12a65ca982669fbe"
+          },
+          "identities": [
+            "connecting"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "person",
+              "label": "एक इंसान",
+              "x": 50,
+              "y": 14
+            },
+            {
+              "id": "active",
+              "kind": "persona",
+              "label": "फ़िल्म वाला पर्सोना",
+              "x": 22,
+              "y": 48
+            },
+            {
+              "id": "other",
+              "kind": "persona",
+              "label": "आपका एक और पहलू",
+              "x": 79,
+              "y": 47
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "एक बहुत खराब फ़िल्म",
+              "x": 24,
+              "y": 80,
+              "href": "/hi/opportunities/find-your-people/#scene-12a65ca982669fbe"
+            },
+            {
+              "id": "peer",
+              "kind": "person",
+              "label": "एक संभावित साथी",
+              "x": 76,
+              "y": 81
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "active",
+              "label": "आपकी पसंद",
+              "state": "match"
+            },
+            {
+              "from": "you",
+              "to": "other",
+              "label": "अलग संदर्भ",
+              "state": "possible"
+            },
+            {
+              "from": "active",
+              "to": "topic",
+              "label": "आपकी साझी बात",
+              "state": "match"
+            },
+            {
+              "from": "topic",
+              "to": "peer",
+              "label": "साझी वजह",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "फ़िल्म बनाने का साथ।",
+            "detail": "कोई और वह फ़िल्म देखना चाहता है जिसे आपके दोस्त दोबारा देखने से मना करते हैं।",
+            "href": "/hi/opportunities/find-your-people/#scene-12a65ca982669fbe"
+          },
+          "notes": [
+            "उस फ़िल्म के लिए साथी, जिसे आपके मित्र दोबारा देखने से मना कर चुके हैं।"
+          ],
+          "stages": [
+            {
+              "id": "choose",
+              "label": "पर्सोना चुनें",
+              "nodes": [
+                {
+                  "id": "you",
+                  "kind": "person",
+                  "label": "एक इंसान",
+                  "x": 50,
+                  "y": 14
+                },
+                {
+                  "id": "active",
+                  "kind": "persona",
+                  "label": "फ़िल्म वाला पर्सोना",
+                  "x": 22,
+                  "y": 48
+                },
+                {
+                  "id": "other",
+                  "kind": "persona",
+                  "label": "आपका एक और पहलू",
+                  "x": 79,
+                  "y": 47
+                }
+              ],
+              "edges": [
+                {
+                  "from": "you",
+                  "to": "active",
+                  "label": "आपकी पसंद",
+                  "state": "match"
+                },
+                {
+                  "from": "you",
+                  "to": "other",
+                  "label": "अलग संदर्भ",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "एक व्यक्ति, अलग-अलग संदर्भ।",
+                "detail": "इस मुलाक़ात के लिए सही पर्सोना चुनें।"
+              }
+            },
+            {
+              "id": "share",
+              "label": "क्या साझा करें, चुनिए",
+              "nodes": [
+                {
+                  "id": "you",
+                  "kind": "person",
+                  "label": "एक इंसान",
+                  "x": 50,
+                  "y": 14
+                },
+                {
+                  "id": "active",
+                  "kind": "persona",
+                  "label": "फ़िल्म वाला पर्सोना",
+                  "x": 22,
+                  "y": 48
+                },
+                {
+                  "id": "other",
+                  "kind": "persona",
+                  "label": "आपका एक और पहलू",
+                  "x": 79,
+                  "y": 47
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "एक बहुत खराब फ़िल्म",
+                  "x": 24,
+                  "y": 80,
+                  "href": "/hi/opportunities/find-your-people/#scene-12a65ca982669fbe"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "you",
+                  "to": "active",
+                  "label": "आपकी पसंद",
+                  "state": "match"
+                },
+                {
+                  "from": "you",
+                  "to": "other",
+                  "label": "अलग संदर्भ",
+                  "state": "possible"
+                },
+                {
+                  "from": "active",
+                  "to": "topic",
+                  "label": "आपकी साझी बात",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "केवल काम की बात रखें।",
+                "detail": "इस मुलाकात से जुड़ा संदर्भ साझा करें।"
+              }
+            },
+            {
+              "id": "meet",
+              "label": "मिलने की वजह",
+              "nodes": [
+                {
+                  "id": "you",
+                  "kind": "person",
+                  "label": "एक इंसान",
+                  "x": 50,
+                  "y": 14
+                },
+                {
+                  "id": "active",
+                  "kind": "persona",
+                  "label": "फ़िल्म वाला पर्सोना",
+                  "x": 22,
+                  "y": 48
+                },
+                {
+                  "id": "other",
+                  "kind": "persona",
+                  "label": "आपका एक और पहलू",
+                  "x": 79,
+                  "y": 47
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "एक बहुत खराब फ़िल्म",
+                  "x": 24,
+                  "y": 80,
+                  "href": "/hi/opportunities/find-your-people/#scene-12a65ca982669fbe"
+                },
+                {
+                  "id": "peer",
+                  "kind": "person",
+                  "label": "एक संभावित साथी",
+                  "x": 76,
+                  "y": 81
+                }
+              ],
+              "edges": [
+                {
+                  "from": "you",
+                  "to": "active",
+                  "label": "आपकी पसंद",
+                  "state": "match"
+                },
+                {
+                  "from": "you",
+                  "to": "other",
+                  "label": "अलग संदर्भ",
+                  "state": "possible"
+                },
+                {
+                  "from": "active",
+                  "to": "topic",
+                  "label": "आपकी साझी बात",
+                  "state": "match"
+                },
+                {
+                  "from": "topic",
+                  "to": "peer",
+                  "label": "साझी वजह",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "फ़िल्म बनाने का साथ।",
+                "detail": "कोई और वह फ़िल्म देखना चाहता है जिसे आपके दोस्त दोबारा देखने से मना करते हैं।",
+                "href": "/hi/opportunities/find-your-people/#scene-12a65ca982669fbe"
+              }
+            }
+          ],
+          "source": {
+            "route": "/for-humans/",
+            "dom": "template[data-fold-template='1']",
+            "legacyQuestion": "Who do you want to be?",
+            "legacyTitle": "Keep more than one side of your life active.",
+            "legacyExplanation": "Use different Personas for different interests and connections.",
+            "legacyExplore": "/for-humans/your-own-worlds/",
+            "legacyScenario": {
+              "id": "oz:activity:watch-a-terrible-movie",
+              "href": "/opportunities/find-your-people/#scene-12a65ca982669fbe",
+              "label": "A companion for the film your friends refuse to watch again.",
+              "anchor": "scene-12a65ca982669fbe"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "something-to-do",
+      "label": "कुछ करने को ढूँढ़ना",
+      "headline": [
+        "खाली शाम।",
+        "बेहतर संगत।"
+      ],
+      "skin": "exploring",
+      "description": "कोई सवाल, गतिविधि या खेलने का इच्छुक साथी खोजें।",
+      "explore": {
+        "href": "/hi/for-humans/something-to-do/",
+        "label": "कुछ करने को ढूँढ़ना"
+      },
+      "scenarios": [
+        {
+          "id": "something-to-do-illustration",
+          "label": "खाली शाम बिताने का बेहतर तरीका।",
+          "scope": "local",
+          "map": 0,
+          "context": "एक शाम, साथ आने की एक वजह",
+          "topic": {
+            "id": "oz:activity:brew-coffee-together",
+            "label": "साथ कॉफ़ी बनाएँ",
+            "href": "/hi/world-of-possibilities/food-drink/#scene-51f2acd9b964abd3"
+          },
+          "identities": [],
+          "nodes": [
+            {
+              "id": "left",
+              "kind": "person",
+              "label": "आप, जिनके पास आज शाम समय है",
+              "x": 18,
+              "y": 24
+            },
+            {
+              "id": "right",
+              "kind": "person",
+              "label": "कॉफ़ी प्रेमी",
+              "x": 82,
+              "y": 23
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "साथ कॉफ़ी बनाना",
+              "x": 50,
+              "y": 48,
+              "href": "/hi/world-of-possibilities/food-drink/#scene-51f2acd9b964abd3"
+            },
+            {
+              "id": "result",
+              "kind": "opportunity",
+              "label": "कॉफ़ी के स्वाद मिलाकर देखें",
+              "x": 50,
+              "y": 79
+            }
+          ],
+          "edges": [
+            {
+              "from": "left",
+              "to": "topic",
+              "label": "उनकी वजह",
+              "state": "possible"
+            },
+            {
+              "from": "right",
+              "to": "topic",
+              "label": "उनकी वजह",
+              "state": "possible"
+            },
+            {
+              "from": "topic",
+              "to": "result",
+              "label": "साथ मिलकर",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "बेहतर शाम की शुरुआत यहाँ है।",
+            "detail": "वही गतिविधि चुनें जिसे आप सच में साथ करना चाहेंगे।",
+            "href": "/hi/world-of-possibilities/food-drink/#scene-51f2acd9b964abd3"
+          },
+          "notes": [
+            "कॉफ़ी का दीवाना, जो आपको स्वाद का फ़र्क चखने दे।"
+          ],
+          "stages": [
+            {
+              "id": "start",
+              "label": "कहानी का एक पहलू",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "आप, जिनके पास आज शाम समय है",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "साथ कॉफ़ी बनाना",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/hi/world-of-possibilities/food-drink/#scene-51f2acd9b964abd3"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "उनकी वजह",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "बात शुरू करने की वजह।",
+                "detail": "कोई गतिविधि, सवाल या खेलने का निमंत्रण ढूँढ़ें।"
+              }
+            },
+            {
+              "id": "reveal",
+              "label": "मेल खाती वजह",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "आप, जिनके पास आज शाम समय है",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "right",
+                  "kind": "person",
+                  "label": "कॉफ़ी प्रेमी",
+                  "x": 82,
+                  "y": 23
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "साथ कॉफ़ी बनाना",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/hi/world-of-possibilities/food-drink/#scene-51f2acd9b964abd3"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "उनकी वजह",
+                  "state": "possible"
+                },
+                {
+                  "from": "right",
+                  "to": "topic",
+                  "label": "उनकी वजह",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "एक और व्यक्ति से मेल बैठता है।",
+                "detail": "कोई शौकीन बता सकता है कि दो अलग तरीकों से बना पेय अलग क्यों लगता है।"
+              }
+            },
+            {
+              "id": "opportunity",
+              "label": "क्या मुमकिन हो जाता है",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "आप, जिनके पास आज शाम समय है",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "right",
+                  "kind": "person",
+                  "label": "कॉफ़ी प्रेमी",
+                  "x": 82,
+                  "y": 23
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "साथ कॉफ़ी बनाना",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/hi/world-of-possibilities/food-drink/#scene-51f2acd9b964abd3"
+                },
+                {
+                  "id": "result",
+                  "kind": "opportunity",
+                  "label": "कॉफ़ी के स्वाद मिलाकर देखें",
+                  "x": 50,
+                  "y": 79
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "उनकी वजह",
+                  "state": "possible"
+                },
+                {
+                  "from": "right",
+                  "to": "topic",
+                  "label": "उनकी वजह",
+                  "state": "possible"
+                },
+                {
+                  "from": "topic",
+                  "to": "result",
+                  "label": "साथ मिलकर",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "बेहतर शाम की शुरुआत यहाँ है।",
+                "detail": "वही गतिविधि चुनें जिसे आप सच में साथ करना चाहेंगे।",
+                "href": "/hi/world-of-possibilities/food-drink/#scene-51f2acd9b964abd3"
+              }
+            }
+          ],
+          "source": {
+            "route": "/for-humans/",
+            "dom": "template[data-fold-template='2']",
+            "legacyQuestion": "Ready to meet?",
+            "legacyTitle": "A better way to spend a spare evening.",
+            "legacyExplanation": "Find a question, an activity or somebody who wants to play.",
+            "legacyExplore": "/for-humans/something-to-do/",
+            "legacyScenario": {
+              "id": "oz:activity:brew-coffee-together",
+              "href": "/world-of-possibilities/food-drink/#scene-51f2acd9b964abd3",
+              "label": "A coffee obsessive who lets you taste the difference.",
+              "anchor": "scene-51f2acd9b964abd3"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "your-choice",
+      "label": "अपनी शर्तों पर साझा करें",
+      "headline": [
+        "अपना वही पहलू दिखाइए",
+        "जो इस मौके से मेल खाए।"
+      ],
+      "skin": "soft",
+      "description": "तय करें कि मुलाकात के लिए कौन-सा पर्सोना और कौन-सी जानकारी प्रासंगिक है।",
+      "explore": {
+        "href": "/hi/for-humans/your-choice/",
+        "label": "देखें आपके बीच क्या साझा है"
+      },
+      "scenarios": [
+        {
+          "id": "your-choice-illustration",
+          "label": "दुनिया को सब कुछ बताए बिना शुरू करें।",
+          "scope": "concept",
+          "map": 0,
+          "context": "तय करें इस मुलाक़ात में क्या मायने रखता है",
+          "topic": {
+            "id": "oz:activity:share-an-awkward-silence",
+            "label": "असहज ख़ामोशी साथ महसूस करें",
+            "href": "/hi/opportunities/feel-good-together/quiet-company/#scene-223a5cb5f33c4cdd"
+          },
+          "identities": [
+            "soft"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "person",
+              "label": "एक इंसान",
+              "x": 50,
+              "y": 14
+            },
+            {
+              "id": "active",
+              "kind": "persona",
+              "label": "ख़ामोश संगत वाला पर्सोना",
+              "x": 22,
+              "y": 48
+            },
+            {
+              "id": "other",
+              "kind": "persona",
+              "label": "आपका एक और पहलू",
+              "x": 79,
+              "y": 47
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "ख़ामोशी का साथी",
+              "x": 24,
+              "y": 80,
+              "href": "/hi/opportunities/feel-good-together/quiet-company/#scene-223a5cb5f33c4cdd"
+            },
+            {
+              "id": "peer",
+              "kind": "person",
+              "label": "एक संभावित साथी",
+              "x": 76,
+              "y": 81
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "active",
+              "label": "आपकी पसंद",
+              "state": "match"
+            },
+            {
+              "from": "you",
+              "to": "other",
+              "label": "अलग संदर्भ",
+              "state": "possible"
+            },
+            {
+              "from": "active",
+              "to": "topic",
+              "label": "आपकी साझी बात",
+              "state": "match"
+            },
+            {
+              "from": "topic",
+              "to": "peer",
+              "label": "साझी वजह",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "सुकून भरी ख़ामोशी।",
+            "detail": "ऐसे किसी से मिलें जिसे चुप्पी भरने की जल्दी न हो।",
+            "href": "/hi/opportunities/feel-good-together/quiet-company/#scene-223a5cb5f33c4cdd"
+          },
+          "notes": [
+            "कोई, जिसे ख़ामोशी भरने की जल्दी न हो।"
+          ],
+          "stages": [
+            {
+              "id": "choose",
+              "label": "पर्सोना चुनें",
+              "nodes": [
+                {
+                  "id": "you",
+                  "kind": "person",
+                  "label": "एक इंसान",
+                  "x": 50,
+                  "y": 14
+                },
+                {
+                  "id": "active",
+                  "kind": "persona",
+                  "label": "ख़ामोश संगत वाला पर्सोना",
+                  "x": 22,
+                  "y": 48
+                },
+                {
+                  "id": "other",
+                  "kind": "persona",
+                  "label": "आपका एक और पहलू",
+                  "x": 79,
+                  "y": 47
+                }
+              ],
+              "edges": [
+                {
+                  "from": "you",
+                  "to": "active",
+                  "label": "आपकी पसंद",
+                  "state": "match"
+                },
+                {
+                  "from": "you",
+                  "to": "other",
+                  "label": "अलग संदर्भ",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "एक व्यक्ति, अलग-अलग संदर्भ।",
+                "detail": "इस मुलाक़ात के लिए सही पर्सोना चुनें।"
+              }
+            },
+            {
+              "id": "share",
+              "label": "क्या साझा करें, चुनिए",
+              "nodes": [
+                {
+                  "id": "you",
+                  "kind": "person",
+                  "label": "एक इंसान",
+                  "x": 50,
+                  "y": 14
+                },
+                {
+                  "id": "active",
+                  "kind": "persona",
+                  "label": "ख़ामोश संगत वाला पर्सोना",
+                  "x": 22,
+                  "y": 48
+                },
+                {
+                  "id": "other",
+                  "kind": "persona",
+                  "label": "आपका एक और पहलू",
+                  "x": 79,
+                  "y": 47
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "ख़ामोशी का साथी",
+                  "x": 24,
+                  "y": 80,
+                  "href": "/hi/opportunities/feel-good-together/quiet-company/#scene-223a5cb5f33c4cdd"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "you",
+                  "to": "active",
+                  "label": "आपकी पसंद",
+                  "state": "match"
+                },
+                {
+                  "from": "you",
+                  "to": "other",
+                  "label": "अलग संदर्भ",
+                  "state": "possible"
+                },
+                {
+                  "from": "active",
+                  "to": "topic",
+                  "label": "आपकी साझी बात",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "केवल काम की बात रखें।",
+                "detail": "इस मुलाकात से जुड़ा संदर्भ साझा करें।"
+              }
+            },
+            {
+              "id": "meet",
+              "label": "मिलने की वजह",
+              "nodes": [
+                {
+                  "id": "you",
+                  "kind": "person",
+                  "label": "एक इंसान",
+                  "x": 50,
+                  "y": 14
+                },
+                {
+                  "id": "active",
+                  "kind": "persona",
+                  "label": "ख़ामोश संगत वाला पर्सोना",
+                  "x": 22,
+                  "y": 48
+                },
+                {
+                  "id": "other",
+                  "kind": "persona",
+                  "label": "आपका एक और पहलू",
+                  "x": 79,
+                  "y": 47
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "ख़ामोशी का साथी",
+                  "x": 24,
+                  "y": 80,
+                  "href": "/hi/opportunities/feel-good-together/quiet-company/#scene-223a5cb5f33c4cdd"
+                },
+                {
+                  "id": "peer",
+                  "kind": "person",
+                  "label": "एक संभावित साथी",
+                  "x": 76,
+                  "y": 81
+                }
+              ],
+              "edges": [
+                {
+                  "from": "you",
+                  "to": "active",
+                  "label": "आपकी पसंद",
+                  "state": "match"
+                },
+                {
+                  "from": "you",
+                  "to": "other",
+                  "label": "अलग संदर्भ",
+                  "state": "possible"
+                },
+                {
+                  "from": "active",
+                  "to": "topic",
+                  "label": "आपकी साझी बात",
+                  "state": "match"
+                },
+                {
+                  "from": "topic",
+                  "to": "peer",
+                  "label": "साझी वजह",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "सुकून भरी ख़ामोशी।",
+                "detail": "ऐसे किसी से मिलें जिसे चुप्पी भरने की जल्दी न हो।",
+                "href": "/hi/opportunities/feel-good-together/quiet-company/#scene-223a5cb5f33c4cdd"
+              }
+            }
+          ],
+          "source": {
+            "route": "/for-humans/",
+            "dom": "template[data-fold-template='3']",
+            "legacyQuestion": "Can you begin today?",
+            "legacyTitle": "Start without telling the world everything.",
+            "legacyExplanation": "Decide which Persona and which details are relevant to the encounter.",
+            "legacyExplore": "/for-humans/your-choice/",
+            "legacyScenario": {
+              "id": "oz:activity:share-an-awkward-silence",
+              "href": "/opportunities/feel-good-together/quiet-company/#scene-223a5cb5f33c4cdd",
+              "label": "A person who doesn't rush to fill the quiet.",
+              "anchor": "scene-223a5cb5f33c4cdd"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "timing": {
+    "scenarioMs": 2000,
+    "propositionMs": 6000
+  }
+}

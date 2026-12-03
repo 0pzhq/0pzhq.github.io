@@ -1,0 +1,82 @@
+/* The Roles pages use the common creative fold and existing OZ shell. */
+.oz-roles .role-main{margin:0!important;padding:0!important;width:100%;max-width:none!important;overflow:visible}
+.oz-roles .role-reading{padding:clamp(36px,7vw,100px) clamp(20px,6vw,92px);background:#151e27;color:#eef3ed;max-width:1680px;margin:auto;box-sizing:border-box}
+.oz-roles .role-reading *{box-sizing:border-box}
+.oz-roles .role-reading a{color:inherit;text-decoration:none}
+.oz-roles .role-reading a:hover{text-decoration:underline;text-underline-offset:4px}
+.oz-roles .role-reading :is(a,button,summary):focus-visible{outline:3px solid #ffe57b;outline-offset:5px}
+.oz-roles .role-intro{max-width:1000px;margin-bottom:58px}
+.oz-roles .role-kicker{font:800 14px/1.4 Arial,sans-serif;text-transform:uppercase;letter-spacing:.1em;color:#efce7b;margin:0 0 15px}
+.oz-roles .role-intro h2,.oz-roles .role-combination-intro h2{font:650 clamp(36px,5.2vw,78px)/1.06 "Ex Fraunces",Georgia,serif;letter-spacing:-.045em;margin:0 0 25px;color:#f3f5eb;text-wrap:balance}
+.oz-roles .role-intro>p:not(.role-kicker),.oz-roles .role-combination-intro>p:not(.role-kicker){font:400 clamp(18px,1.65vw,24px)/1.6 system-ui,sans-serif;max-width:65ch;color:#dce5df;margin:0 0 18px}
+.oz-roles .role-group-nav{display:flex;gap:10px;flex-wrap:wrap;margin:26px 0}
+.oz-roles .role-group-nav a,.oz-roles .role-motion{padding:12px 16px;border:1px solid #9baea6;background:transparent;color:#eef3ed;font:650 15px/1.3 system-ui,sans-serif;border-radius:2px;min-height:44px;cursor:pointer}
+.oz-roles .role-motion[aria-pressed=true]{background:#f8da80;color:#151e27;border-color:#f8da80}
+.oz-home-master:not([data-home-mounted=true]) [data-creative-tile-pause]{display:none}
+.oz-roles .role-group{margin:0 0 55px;scroll-margin-top:24px}
+.oz-roles .role-group>h2{font:600 clamp(23px,2.2vw,32px)/1.2 "Ex Fraunces",Georgia,serif;margin:0 0 19px;color:#e6eeea}
+.oz-roles .role-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.oz-roles .role-tile{container-type:inline-size;min-width:0;min-height:350px;position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;justify-content:center;padding:30px 26px 55px;background:var(--ex-paper);color:var(--ex-ink)!important;border:1px solid var(--ex-muted);border-radius:2px;transition:translate .18s}
+.oz-roles .role-tile:hover{translate:0 -4px;text-decoration:none!important}
+.oz-roles .role-tile img{position:absolute;z-index:-1;inset:0;width:100%;height:100%;object-fit:cover;opacity:.45;pointer-events:none}
+.oz-roles .role-tile::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--ex-paper),transparent 60%);z-index:-1}
+.oz-roles .role-tile-family{position:absolute;inset:20px 25px auto;font:750 12px/1.4 Arial,sans-serif;text-transform:uppercase;letter-spacing:.09em;color:var(--ex-accent)}
+.oz-roles .role-tile h3{font-family:var(--ex-type);font-style:var(--ex-slant);font-weight:var(--ex-weight);font-size:clamp(24px,var(--ex-size),60px);letter-spacing:-.055em;line-height:1.02;margin:24px 0 17px;max-width:100%;transform:rotate(clamp(-4deg,var(--ex-angle),4deg));text-wrap:balance}
+.oz-roles .role-tile p{font:600 18px/1.4 "Ex Fraunces",Georgia,serif;margin:0;min-height:76px;color:var(--ex-accent);background:color-mix(in srgb,var(--ex-paper) 88%,transparent);width:fit-content}
+.oz-roles .role-tile-more{position:absolute;inset:auto 26px 20px;font:700 14px/1.4 Arial,sans-serif;color:var(--ex-ink);text-decoration:underline;text-underline-offset:4px}
+.oz-roles .role-tile:is([data-compose=diagonal],[data-compose=banner]) h3{background:var(--ex-accent);color:var(--ex-paper);padding:7px 9px;align-self:flex-start}
+.oz-roles .role-tile[data-compose=frame] h3{border-inline-start:5px solid var(--ex-accent);padding-inline-start:12px}
+.oz-roles .role-tile[data-compose=ticket] h3{border-block:2px dashed var(--ex-accent);padding-block:10px}
+.oz-roles .role-tile[data-compose=margin]{padding-inline-start:38px}
+.oz-roles .role-tile[data-compose=split] h3{border-bottom:3px solid var(--ex-accent);padding-bottom:10px}
+.oz-roles .role-combination-intro{padding-block:40px 18px;border-top:1px solid #667c7d;margin-top:70px}
+.oz-roles .role-combination-book{border-bottom:1px solid #607577;margin:0 0 18px}
+.oz-roles .role-combination-book>summary{font:650 clamp(20px,2vw,30px)/1.3 "Ex Fraunces",Georgia,serif;cursor:pointer;padding:22px 5px}
+.oz-roles .role-combination-book>summary>span,.oz-roles .role-copybook>summary>span{font:500 14px/1.4 Arial,sans-serif;color:#b7cbc5;margin-inline-start:15px;white-space:nowrap}
+.oz-roles .role-combinations,.oz-roles .role-cases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-bottom:30px}
+.oz-roles .role-combination-card,.oz-roles .role-case{background:#1d2933;border:1px solid #506672;padding:24px;min-width:0;scroll-margin-top:20px}
+.oz-roles .role-combination-card h3,.oz-roles .role-case h3{font:600 26px/1.18 "Ex Fraunces",Georgia,serif;letter-spacing:-.02em;color:#f1f4eb;margin:18px 0 14px;text-wrap:balance}
+.oz-roles .role-combination-card p,.oz-roles .role-case p{font:400 17px/1.58 system-ui,sans-serif;color:#d7e2df;margin:0 0 21px}
+.oz-roles .role-chip-set{display:inline-flex;gap:6px;align-items:center;flex-wrap:wrap;max-width:100%}
+.oz-roles .role-chip{display:inline-block;font:750 13px/1.3 Arial,sans-serif;color:var(--ex-ink)!important;background:var(--ex-paper);padding:7px 9px;border:1px solid var(--ex-muted);overflow-wrap:anywhere}
+.oz-roles .role-join{font:700 14px/1 Arial,sans-serif}
+.oz-roles .role-pair{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+.oz-roles .role-pair-word{font:italic 15px/1.4 Georgia,serif;color:#cfddd5}
+.oz-roles .role-topic{font:700 16px/1.4 system-ui,sans-serif;color:#f9d780!important;display:inline-block;border-bottom:1px solid #f9d780;padding:4px 0}
+.oz-roles .role-families{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;border-top:1px solid #607577;margin-top:60px;padding-top:35px}
+.oz-roles .role-families a{display:flex;flex-direction:column;gap:10px;padding:23px 20px;background:#1e2c35;border:1px solid #506672}
+.oz-roles .role-families small{font:600 14px/1.4 Arial,sans-serif;color:#c9d5ce}
+.oz-roles .role-families strong{font:600 clamp(28px,3vw,43px)/1.15 "Ex Fraunces",Georgia,serif;color:#f9db82}
+.oz-roles .role-families span{font:400 16px/1.4 system-ui,sans-serif}
+.oz-roles .role-breadcrumb{display:flex;gap:22px;flex-wrap:wrap;font:650 14px/1.4 Arial,sans-serif;margin:0 0 38px;color:#d8e4dc}
+.oz-roles .role-breadcrumb>a{border-bottom:1px solid}
+.oz-roles .role-section{margin-block:64px}
+.oz-roles .role-section>h2{font:600 clamp(30px,3.4vw,49px)/1.12 "Ex Fraunces",Georgia,serif;letter-spacing:-.035em;color:#eef2e9;margin:0 0 27px;text-wrap:balance}
+.oz-roles .role-intro>.role-flexible{font-size:17px!important;max-width:75ch!important;color:#bbcdc4!important;border-inline-start:3px solid var(--ex-accent,#f7d97b);padding-inline-start:18px;margin-top:25px!important}
+.oz-roles .role-recall{font:600 27px/1.3 "Ex Fraunces",Georgia,serif;color:#f3dc95;margin:25px 0 8px}
+.oz-roles .role-save-note{font:400 16px/1.5 system-ui,sans-serif;color:#cfdbd4;margin:0}
+.oz-roles .role-copybook{border-bottom:1px solid #526973;padding:0 0 8px;margin-bottom:10px}
+.oz-roles .role-copybook summary{cursor:pointer;padding:17px 4px;font:600 21px/1.4 "Ex Fraunces",Georgia,serif;color:#eef3eb}
+.oz-roles .role-copybook ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 40px;margin:10px 0 25px;padding-inline-start:25px}
+.oz-roles .role-copybook li{font:400 17px/1.55 system-ui,sans-serif;color:#dbe6df;padding-inline-start:5px}
+.oz-roles .role-related{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:25px 0;border-block:1px solid #647a7d}
+.oz-roles .role-related>.role-kicker{grid-column:1/-1}
+.oz-roles .role-related a{display:flex;flex-direction:column;gap:10px;padding:15px}
+.oz-roles .role-related strong{font:650 30px/1.2 "Ex Fraunces",Georgia,serif;color:#f9dc89}
+.oz-roles .role-related span{font:400 17px/1.5 system-ui,sans-serif}
+.oz-roles .role-next{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-top:40px;flex-wrap:wrap}
+.oz-roles .role-next a{font:700 16px/1.4 Arial,sans-serif;padding:14px 0}
+.oz-roles .role-next small{display:block;color:#bdcdc7;font:500 14px/1.5 Arial,sans-serif;margin-bottom:6px}
+.oz-role-page .ohm-rail-track{display:none}
+.oz-role-page .ohm-rail-index{display:block!important}
+.oz-role-page .ohm-rail-label{display:block!important}
+.oz-role-page .ohm-rail-window{min-width:0}
+.oz-role-page .ohm-rail{justify-content:center}
+.oz-roles .oz-topic-pair{display:inline-flex;max-width:100%;align-items:center;gap:8px;flex-wrap:wrap}
+.oz-roles .oz-bookmark{color:#f7d97b!important;background:#151e27!important;border-color:#879e97!important;min-height:40px;min-width:40px}
+.oz-roles .web-footer{padding-top:36px}
+@media(max-width:1100px){.oz-roles .role-grid,.oz-roles .role-combinations,.oz-roles .role-cases{grid-template-columns:repeat(2,minmax(0,1fr))}.oz-roles .role-tile{min-height:340px}.oz-roles .role-reading{padding-inline:28px}}
+@media(max-width:720px){.oz-roles .role-grid,.oz-roles .role-combinations,.oz-roles .role-cases,.oz-roles .role-families{grid-template-columns:1fr}.oz-roles .role-reading{padding:36px 20px}.oz-roles .role-tile{min-height:340px}.oz-roles .role-intro{margin-bottom:40px}.oz-roles .role-copybook ul{grid-template-columns:1fr}.oz-roles .role-combination-card,.oz-roles .role-case{padding:21px}.oz-roles .role-related{grid-template-columns:1fr}.oz-roles .role-related>.role-kicker{grid-column:1}.oz-roles .role-families a{padding:24px}.oz-roles .role-group-nav{gap:8px}.oz-roles .role-group-nav a{font-size:14px;padding:11px 12px}.oz-roles .role-combination-book>summary>span{display:block;margin:7px 0 0 20px}.oz-roles .role-intro h2{font-size:40px}}
+@media(max-width:360px){.oz-roles .role-reading{padding-inline:16px}.oz-roles .role-tile{padding-inline:22px}.oz-role-page .ohm-rail-label{font-size:10px;white-space:normal;max-width:8ch}}
+@media(prefers-reduced-motion:reduce){.oz-roles *, .oz-roles *::before,.oz-roles *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+/* OZ resource 085 */

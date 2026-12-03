@@ -1,0 +1,1088 @@
+{
+  "id": "for-humans",
+  "route": "/ja/for-humans/",
+  "label": "人間の参加者へ",
+  "propositions": [
+    {
+      "id": "look-around",
+      "label": "まずは見て回る",
+      "headline": [
+        "どんな人がいるか見る。",
+        "後で決める。"
+      ],
+      "skin": "nosy",
+      "description": "ブラウザーでアプリを開いて探索する。新しいアカウントは不要です。",
+      "explore": {
+        "href": "/ja/for-humans/just-enter/",
+        "label": "OZを見てみる"
+      },
+      "scenarios": [
+        {
+          "id": "look-around-illustration",
+          "label": "参加を決める前に、何があるか見る。",
+          "scope": "concept",
+          "map": 0,
+          "context": "参加前にブラウザで見て回る",
+          "topic": {
+            "id": "oz:activity:make-me-laugh",
+            "label": "笑わせてもらう",
+            "href": "/ja/world-of-possibilities/people-relationships/meet-for-coffee/#scene-3977b2a326677cd4"
+          },
+          "identities": [],
+          "nodes": [
+            {
+              "id": "visitor",
+              "kind": "person",
+              "label": "見て回っているあなた",
+              "x": 18,
+              "y": 34
+            },
+            {
+              "id": "browser",
+              "kind": "step",
+              "label": "ブラウザでOZ",
+              "x": 50,
+              "y": 23
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "笑わせて",
+              "x": 75,
+              "y": 43,
+              "href": "/ja/world-of-possibilities/people-relationships/meet-for-coffee/#scene-3977b2a326677cd4"
+            },
+            {
+              "id": "connection",
+              "kind": "opportunity",
+              "label": "コーヒーを飲んで笑い合う",
+              "x": 56,
+              "y": 76
+            }
+          ],
+          "edges": [
+            {
+              "from": "visitor",
+              "to": "browser",
+              "label": "開く",
+              "state": "possible"
+            },
+            {
+              "from": "browser",
+              "to": "topic",
+              "label": "見つける",
+              "state": "possible"
+            },
+            {
+              "from": "topic",
+              "to": "connection",
+              "label": "会う理由",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "コーヒーを飲んで笑い合う。",
+            "detail": "まず見て回ってから、参加するか選べる。",
+            "href": "/ja/world-of-possibilities/people-relationships/meet-for-coffee/#scene-3977b2a326677cd4"
+          },
+          "notes": [
+            "ひどい冗談を言い終わる前に、笑い始めてくれる人。"
+          ],
+          "stages": [
+            {
+              "id": "open",
+              "label": "OZを開く",
+              "nodes": [
+                {
+                  "id": "visitor",
+                  "kind": "person",
+                  "label": "見て回っているあなた",
+                  "x": 18,
+                  "y": 34
+                },
+                {
+                  "id": "browser",
+                  "kind": "step",
+                  "label": "ブラウザでOZ",
+                  "x": 50,
+                  "y": 23
+                }
+              ],
+              "edges": [
+                {
+                  "from": "visitor",
+                  "to": "browser",
+                  "label": "開く",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "見てみよう。",
+                "detail": "新しいアカウントを作らず、ブラウザから始める。"
+              }
+            },
+            {
+              "id": "notice",
+              "label": "活動に気づく",
+              "nodes": [
+                {
+                  "id": "visitor",
+                  "kind": "person",
+                  "label": "見て回っているあなた",
+                  "x": 18,
+                  "y": 34
+                },
+                {
+                  "id": "browser",
+                  "kind": "step",
+                  "label": "ブラウザでOZ",
+                  "x": 50,
+                  "y": 23
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "笑わせて",
+                  "x": 75,
+                  "y": 43,
+                  "href": "/ja/world-of-possibilities/people-relationships/meet-for-coffee/#scene-3977b2a326677cd4"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "visitor",
+                  "to": "browser",
+                  "label": "開く",
+                  "state": "possible"
+                },
+                {
+                  "from": "browser",
+                  "to": "topic",
+                  "label": "見つける",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "自分にしっくりくるものを探す。",
+                "detail": "何気ない関心から始められる。"
+              }
+            },
+            {
+              "id": "decide",
+              "label": "参加したいか決める",
+              "nodes": [
+                {
+                  "id": "visitor",
+                  "kind": "person",
+                  "label": "見て回っているあなた",
+                  "x": 18,
+                  "y": 34
+                },
+                {
+                  "id": "browser",
+                  "kind": "step",
+                  "label": "ブラウザでOZ",
+                  "x": 50,
+                  "y": 23
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "笑わせて",
+                  "x": 75,
+                  "y": 43,
+                  "href": "/ja/world-of-possibilities/people-relationships/meet-for-coffee/#scene-3977b2a326677cd4"
+                },
+                {
+                  "id": "connection",
+                  "kind": "opportunity",
+                  "label": "コーヒーを飲んで笑い合う",
+                  "x": 56,
+                  "y": 76
+                }
+              ],
+              "edges": [
+                {
+                  "from": "visitor",
+                  "to": "browser",
+                  "label": "開く",
+                  "state": "possible"
+                },
+                {
+                  "from": "browser",
+                  "to": "topic",
+                  "label": "見つける",
+                  "state": "possible"
+                },
+                {
+                  "from": "topic",
+                  "to": "connection",
+                  "label": "会う理由",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "コーヒーを飲んで笑い合う。",
+                "detail": "まず見て回ってから、参加するか選べる。",
+                "href": "/ja/world-of-possibilities/people-relationships/meet-for-coffee/#scene-3977b2a326677cd4"
+              }
+            }
+          ],
+          "source": {
+            "route": "/for-humans/",
+            "dom": "template[data-fold-template='0']",
+            "legacyQuestion": "Want to just look around?",
+            "legacyTitle": "See what is there before making a commitment.",
+            "legacyExplanation": "Open the application in your browser and explore. No new account to open.",
+            "legacyExplore": "/for-humans/just-enter/",
+            "legacyScenario": {
+              "id": "oz:activity:make-me-laugh",
+              "href": "/world-of-possibilities/people-relationships/meet-for-coffee/#scene-3977b2a326677cd4",
+              "label": "Someone whose laugh starts before you finish the terrible joke.",
+              "anchor": "scene-3977b2a326677cd4"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "many-sides",
+      "label": "いろんな一面を出せる余地を",
+      "headline": [
+        "自分のいろんな面。",
+        "いつもと違う仲間。"
+      ],
+      "skin": "connecting",
+      "description": "関心やつながりに合わせて異なるペルソナを使う。",
+      "explore": {
+        "href": "/ja/for-humans/your-own-worlds/",
+        "label": "ペルソナを見てみる"
+      },
+      "scenarios": [
+        {
+          "id": "many-sides-illustration",
+          "label": "自分の複数の一面を有効にしておく。",
+          "scope": "concept",
+          "map": 1,
+          "context": "映画でどのペルソナを使うか決める",
+          "topic": {
+            "id": "oz:activity:watch-a-terrible-movie",
+            "label": "とんでもない駄作映画を見る",
+            "href": "/ja/opportunities/find-your-people/#scene-12a65ca982669fbe"
+          },
+          "identities": [
+            "connecting"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "person",
+              "label": "ひとりの人",
+              "x": 50,
+              "y": 14
+            },
+            {
+              "id": "active",
+              "kind": "persona",
+              "label": "映画のペルソナ",
+              "x": 22,
+              "y": 48
+            },
+            {
+              "id": "other",
+              "kind": "persona",
+              "label": "自分の別の一面",
+              "x": 79,
+              "y": 47
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "ひどい映画",
+              "x": 24,
+              "y": 80,
+              "href": "/ja/opportunities/find-your-people/#scene-12a65ca982669fbe"
+            },
+            {
+              "id": "peer",
+              "kind": "person",
+              "label": "仲間の候補",
+              "x": 76,
+              "y": 81
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "active",
+              "label": "自分で選ぶ",
+              "state": "match"
+            },
+            {
+              "from": "you",
+              "to": "other",
+              "label": "別々の場面",
+              "state": "possible"
+            },
+            {
+              "from": "active",
+              "to": "topic",
+              "label": "共通点",
+              "state": "match"
+            },
+            {
+              "from": "topic",
+              "to": "peer",
+              "label": "共通の理由",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "映画を一緒に作る仲間。",
+            "detail": "友だちが二度と観たくない映画を、観たがる人はほかにいる。",
+            "href": "/ja/opportunities/find-your-people/#scene-12a65ca982669fbe"
+          },
+          "notes": [
+            "友人たちには、もう一度見るのを断られた映画のための相手。"
+          ],
+          "stages": [
+            {
+              "id": "choose",
+              "label": "ペルソナを選ぶ",
+              "nodes": [
+                {
+                  "id": "you",
+                  "kind": "person",
+                  "label": "ひとりの人",
+                  "x": 50,
+                  "y": 14
+                },
+                {
+                  "id": "active",
+                  "kind": "persona",
+                  "label": "映画のペルソナ",
+                  "x": 22,
+                  "y": 48
+                },
+                {
+                  "id": "other",
+                  "kind": "persona",
+                  "label": "自分の別の一面",
+                  "x": 79,
+                  "y": 47
+                }
+              ],
+              "edges": [
+                {
+                  "from": "you",
+                  "to": "active",
+                  "label": "自分で選ぶ",
+                  "state": "match"
+                },
+                {
+                  "from": "you",
+                  "to": "other",
+                  "label": "別々の場面",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "ひとりの人に、別々の場面。",
+                "detail": "その出会いに合うペルソナを選ぶ。"
+              }
+            },
+            {
+              "id": "share",
+              "label": "共有する内容を選ぶ",
+              "nodes": [
+                {
+                  "id": "you",
+                  "kind": "person",
+                  "label": "ひとりの人",
+                  "x": 50,
+                  "y": 14
+                },
+                {
+                  "id": "active",
+                  "kind": "persona",
+                  "label": "映画のペルソナ",
+                  "x": 22,
+                  "y": 48
+                },
+                {
+                  "id": "other",
+                  "kind": "persona",
+                  "label": "自分の別の一面",
+                  "x": 79,
+                  "y": 47
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "ひどい映画",
+                  "x": 24,
+                  "y": 80,
+                  "href": "/ja/opportunities/find-your-people/#scene-12a65ca982669fbe"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "you",
+                  "to": "active",
+                  "label": "自分で選ぶ",
+                  "state": "match"
+                },
+                {
+                  "from": "you",
+                  "to": "other",
+                  "label": "別々の場面",
+                  "state": "possible"
+                },
+                {
+                  "from": "active",
+                  "to": "topic",
+                  "label": "共通点",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "関係のあることだけに。",
+                "detail": "この出会いに合う事情を共有する。"
+              }
+            },
+            {
+              "id": "meet",
+              "label": "会う理由",
+              "nodes": [
+                {
+                  "id": "you",
+                  "kind": "person",
+                  "label": "ひとりの人",
+                  "x": 50,
+                  "y": 14
+                },
+                {
+                  "id": "active",
+                  "kind": "persona",
+                  "label": "映画のペルソナ",
+                  "x": 22,
+                  "y": 48
+                },
+                {
+                  "id": "other",
+                  "kind": "persona",
+                  "label": "自分の別の一面",
+                  "x": 79,
+                  "y": 47
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "ひどい映画",
+                  "x": 24,
+                  "y": 80,
+                  "href": "/ja/opportunities/find-your-people/#scene-12a65ca982669fbe"
+                },
+                {
+                  "id": "peer",
+                  "kind": "person",
+                  "label": "仲間の候補",
+                  "x": 76,
+                  "y": 81
+                }
+              ],
+              "edges": [
+                {
+                  "from": "you",
+                  "to": "active",
+                  "label": "自分で選ぶ",
+                  "state": "match"
+                },
+                {
+                  "from": "you",
+                  "to": "other",
+                  "label": "別々の場面",
+                  "state": "possible"
+                },
+                {
+                  "from": "active",
+                  "to": "topic",
+                  "label": "共通点",
+                  "state": "match"
+                },
+                {
+                  "from": "topic",
+                  "to": "peer",
+                  "label": "共通の理由",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "映画を一緒に作る仲間。",
+                "detail": "友だちが二度と観たくない映画を、観たがる人はほかにいる。",
+                "href": "/ja/opportunities/find-your-people/#scene-12a65ca982669fbe"
+              }
+            }
+          ],
+          "source": {
+            "route": "/for-humans/",
+            "dom": "template[data-fold-template='1']",
+            "legacyQuestion": "Who do you want to be?",
+            "legacyTitle": "Keep more than one side of your life active.",
+            "legacyExplanation": "Use different Personas for different interests and connections.",
+            "legacyExplore": "/for-humans/your-own-worlds/",
+            "legacyScenario": {
+              "id": "oz:activity:watch-a-terrible-movie",
+              "href": "/opportunities/find-your-people/#scene-12a65ca982669fbe",
+              "label": "A companion for the film your friends refuse to watch again.",
+              "anchor": "scene-12a65ca982669fbe"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "something-to-do",
+      "label": "やることを見つける",
+      "headline": [
+        "空いた夜。",
+        "もっと気の合う相手。"
+      ],
+      "skin": "exploring",
+      "description": "問い、活動、一緒に遊びたい人を見つける。",
+      "explore": {
+        "href": "/ja/for-humans/something-to-do/",
+        "label": "やることを見つける"
+      },
+      "scenarios": [
+        {
+          "id": "something-to-do-illustration",
+          "label": "空いた夜をもっと楽しく。",
+          "scope": "local",
+          "map": 0,
+          "context": "集まる理由がある夜",
+          "topic": {
+            "id": "oz:activity:brew-coffee-together",
+            "label": "一緒にコーヒーを淹れる",
+            "href": "/ja/world-of-possibilities/food-drink/#scene-51f2acd9b964abd3"
+          },
+          "identities": [],
+          "nodes": [
+            {
+              "id": "left",
+              "kind": "person",
+              "label": "今夜、時間のあるあなた",
+              "x": 18,
+              "y": 24
+            },
+            {
+              "id": "right",
+              "kind": "person",
+              "label": "コーヒー好き",
+              "x": 82,
+              "y": 23
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "一緒にコーヒーを淹れる",
+              "x": 50,
+              "y": 48,
+              "href": "/ja/world-of-possibilities/food-drink/#scene-51f2acd9b964abd3"
+            },
+            {
+              "id": "result",
+              "kind": "opportunity",
+              "label": "醸造したものを飲み比べる",
+              "x": 50,
+              "y": 79
+            }
+          ],
+          "edges": [
+            {
+              "from": "left",
+              "to": "topic",
+              "label": "相手の理由",
+              "state": "possible"
+            },
+            {
+              "from": "right",
+              "to": "topic",
+              "label": "相手の理由",
+              "state": "possible"
+            },
+            {
+              "from": "topic",
+              "to": "result",
+              "label": "一緒に",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "いい夜はここから始まる。",
+            "detail": "本当に一緒にやってみたい活動を選ぶ。",
+            "href": "/ja/world-of-possibilities/food-drink/#scene-51f2acd9b964abd3"
+          },
+          "notes": [
+            "味の違いを体験させてくれる、コーヒーに夢中な人。"
+          ],
+          "stages": [
+            {
+              "id": "start",
+              "label": "物語の一面",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "今夜、時間のあるあなた",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "一緒にコーヒーを淹れる",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/ja/world-of-possibilities/food-drink/#scene-51f2acd9b964abd3"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "相手の理由",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "声をかける理由。",
+                "detail": "活動や問い、一緒に遊ぶ誘いを探す。"
+              }
+            },
+            {
+              "id": "reveal",
+              "label": "ぴったりの理由",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "今夜、時間のあるあなた",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "right",
+                  "kind": "person",
+                  "label": "コーヒー好き",
+                  "x": 82,
+                  "y": 23
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "一緒にコーヒーを淹れる",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/ja/world-of-possibilities/food-drink/#scene-51f2acd9b964abd3"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "相手の理由",
+                  "state": "possible"
+                },
+                {
+                  "from": "right",
+                  "to": "topic",
+                  "label": "相手の理由",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "もうひとり、合う人がいる。",
+                "detail": "味の違いがどこから来るか、詳しい人が教えてくれる。"
+              }
+            },
+            {
+              "id": "opportunity",
+              "label": "何ができるようになるか",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "今夜、時間のあるあなた",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "right",
+                  "kind": "person",
+                  "label": "コーヒー好き",
+                  "x": 82,
+                  "y": 23
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "一緒にコーヒーを淹れる",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/ja/world-of-possibilities/food-drink/#scene-51f2acd9b964abd3"
+                },
+                {
+                  "id": "result",
+                  "kind": "opportunity",
+                  "label": "醸造したものを飲み比べる",
+                  "x": 50,
+                  "y": 79
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "相手の理由",
+                  "state": "possible"
+                },
+                {
+                  "from": "right",
+                  "to": "topic",
+                  "label": "相手の理由",
+                  "state": "possible"
+                },
+                {
+                  "from": "topic",
+                  "to": "result",
+                  "label": "一緒に",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "いい夜はここから始まる。",
+                "detail": "本当に一緒にやってみたい活動を選ぶ。",
+                "href": "/ja/world-of-possibilities/food-drink/#scene-51f2acd9b964abd3"
+              }
+            }
+          ],
+          "source": {
+            "route": "/for-humans/",
+            "dom": "template[data-fold-template='2']",
+            "legacyQuestion": "Ready to meet?",
+            "legacyTitle": "A better way to spend a spare evening.",
+            "legacyExplanation": "Find a question, an activity or somebody who wants to play.",
+            "legacyExplore": "/for-humans/something-to-do/",
+            "legacyScenario": {
+              "id": "oz:activity:brew-coffee-together",
+              "href": "/world-of-possibilities/food-drink/#scene-51f2acd9b964abd3",
+              "label": "A coffee obsessive who lets you taste the difference.",
+              "anchor": "scene-51f2acd9b964abd3"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "your-choice",
+      "label": "共有する範囲は自分で決める",
+      "headline": [
+        "その場に合う",
+        "自分の一面を見せる。"
+      ],
+      "skin": "soft",
+      "description": "その出会いに合うペルソナと、伝える情報を選ぶ。",
+      "explore": {
+        "href": "/ja/for-humans/your-choice/",
+        "label": "何が共通しているかを見る"
+      },
+      "scenarios": [
+        {
+          "id": "your-choice-illustration",
+          "label": "すべてを世界に伝えなくても始められる。",
+          "scope": "concept",
+          "map": 0,
+          "context": "この出会いで大事なことを選ぶ",
+          "topic": {
+            "id": "oz:activity:share-an-awkward-silence",
+            "label": "気まずい沈黙を共有する",
+            "href": "/ja/opportunities/feel-good-together/quiet-company/#scene-223a5cb5f33c4cdd"
+          },
+          "identities": [
+            "soft"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "person",
+              "label": "ひとりの人",
+              "x": 50,
+              "y": 14
+            },
+            {
+              "id": "active",
+              "kind": "persona",
+              "label": "静かに過ごすペルソナ",
+              "x": 22,
+              "y": 48
+            },
+            {
+              "id": "other",
+              "kind": "persona",
+              "label": "自分の別の一面",
+              "x": 79,
+              "y": 47
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "静かに過ごす相手",
+              "x": 24,
+              "y": 80,
+              "href": "/ja/opportunities/feel-good-together/quiet-company/#scene-223a5cb5f33c4cdd"
+            },
+            {
+              "id": "peer",
+              "kind": "person",
+              "label": "仲間の候補",
+              "x": 76,
+              "y": 81
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "active",
+              "label": "自分で選ぶ",
+              "state": "match"
+            },
+            {
+              "from": "you",
+              "to": "other",
+              "label": "別々の場面",
+              "state": "possible"
+            },
+            {
+              "from": "active",
+              "to": "topic",
+              "label": "共通点",
+              "state": "match"
+            },
+            {
+              "from": "topic",
+              "to": "peer",
+              "label": "共通の理由",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "心地よい沈黙。",
+            "detail": "静けさを無理に埋めようとしない人に出会う。",
+            "href": "/ja/opportunities/feel-good-together/quiet-company/#scene-223a5cb5f33c4cdd"
+          },
+          "notes": [
+            "沈黙を急いで埋めようとしない人。"
+          ],
+          "stages": [
+            {
+              "id": "choose",
+              "label": "ペルソナを選ぶ",
+              "nodes": [
+                {
+                  "id": "you",
+                  "kind": "person",
+                  "label": "ひとりの人",
+                  "x": 50,
+                  "y": 14
+                },
+                {
+                  "id": "active",
+                  "kind": "persona",
+                  "label": "静かに過ごすペルソナ",
+                  "x": 22,
+                  "y": 48
+                },
+                {
+                  "id": "other",
+                  "kind": "persona",
+                  "label": "自分の別の一面",
+                  "x": 79,
+                  "y": 47
+                }
+              ],
+              "edges": [
+                {
+                  "from": "you",
+                  "to": "active",
+                  "label": "自分で選ぶ",
+                  "state": "match"
+                },
+                {
+                  "from": "you",
+                  "to": "other",
+                  "label": "別々の場面",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "ひとりの人に、別々の場面。",
+                "detail": "その出会いに合うペルソナを選ぶ。"
+              }
+            },
+            {
+              "id": "share",
+              "label": "共有する内容を選ぶ",
+              "nodes": [
+                {
+                  "id": "you",
+                  "kind": "person",
+                  "label": "ひとりの人",
+                  "x": 50,
+                  "y": 14
+                },
+                {
+                  "id": "active",
+                  "kind": "persona",
+                  "label": "静かに過ごすペルソナ",
+                  "x": 22,
+                  "y": 48
+                },
+                {
+                  "id": "other",
+                  "kind": "persona",
+                  "label": "自分の別の一面",
+                  "x": 79,
+                  "y": 47
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "静かに過ごす相手",
+                  "x": 24,
+                  "y": 80,
+                  "href": "/ja/opportunities/feel-good-together/quiet-company/#scene-223a5cb5f33c4cdd"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "you",
+                  "to": "active",
+                  "label": "自分で選ぶ",
+                  "state": "match"
+                },
+                {
+                  "from": "you",
+                  "to": "other",
+                  "label": "別々の場面",
+                  "state": "possible"
+                },
+                {
+                  "from": "active",
+                  "to": "topic",
+                  "label": "共通点",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "関係のあることだけに。",
+                "detail": "この出会いに合う事情を共有する。"
+              }
+            },
+            {
+              "id": "meet",
+              "label": "会う理由",
+              "nodes": [
+                {
+                  "id": "you",
+                  "kind": "person",
+                  "label": "ひとりの人",
+                  "x": 50,
+                  "y": 14
+                },
+                {
+                  "id": "active",
+                  "kind": "persona",
+                  "label": "静かに過ごすペルソナ",
+                  "x": 22,
+                  "y": 48
+                },
+                {
+                  "id": "other",
+                  "kind": "persona",
+                  "label": "自分の別の一面",
+                  "x": 79,
+                  "y": 47
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "静かに過ごす相手",
+                  "x": 24,
+                  "y": 80,
+                  "href": "/ja/opportunities/feel-good-together/quiet-company/#scene-223a5cb5f33c4cdd"
+                },
+                {
+                  "id": "peer",
+                  "kind": "person",
+                  "label": "仲間の候補",
+                  "x": 76,
+                  "y": 81
+                }
+              ],
+              "edges": [
+                {
+                  "from": "you",
+                  "to": "active",
+                  "label": "自分で選ぶ",
+                  "state": "match"
+                },
+                {
+                  "from": "you",
+                  "to": "other",
+                  "label": "別々の場面",
+                  "state": "possible"
+                },
+                {
+                  "from": "active",
+                  "to": "topic",
+                  "label": "共通点",
+                  "state": "match"
+                },
+                {
+                  "from": "topic",
+                  "to": "peer",
+                  "label": "共通の理由",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "心地よい沈黙。",
+                "detail": "静けさを無理に埋めようとしない人に出会う。",
+                "href": "/ja/opportunities/feel-good-together/quiet-company/#scene-223a5cb5f33c4cdd"
+              }
+            }
+          ],
+          "source": {
+            "route": "/for-humans/",
+            "dom": "template[data-fold-template='3']",
+            "legacyQuestion": "Can you begin today?",
+            "legacyTitle": "Start without telling the world everything.",
+            "legacyExplanation": "Decide which Persona and which details are relevant to the encounter.",
+            "legacyExplore": "/for-humans/your-choice/",
+            "legacyScenario": {
+              "id": "oz:activity:share-an-awkward-silence",
+              "href": "/opportunities/feel-good-together/quiet-company/#scene-223a5cb5f33c4cdd",
+              "label": "A person who doesn't rush to fill the quiet.",
+              "anchor": "scene-223a5cb5f33c4cdd"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "timing": {
+    "scenarioMs": 2000,
+    "propositionMs": 6000
+  }
+}

@@ -1,0 +1,653 @@
+{
+  "id": "moods",
+  "route": "/uk/moods/",
+  "label": "Настрої",
+  "propositions": [
+    {
+      "id": "different-response",
+      "label": "Одна мить",
+      "headline": [
+        "Один стихлий чат.",
+        "Два настрої."
+      ],
+      "description": "Одну й ту саму мить можна сприйняти по-різному.",
+      "skin": "nosy",
+      "explore": {
+        "href": "/uk/moods/#editorial-content",
+        "label": "Дізнатися, що змінює настрій"
+      },
+      "scenarios": [
+        {
+          "id": "nosy",
+          "label": "🔍Допитливість",
+          "scope": "concept",
+          "map": 0,
+          "context": "Груповий чат стихає.",
+          "identities": [
+            "nosy"
+          ],
+          "nodes": [
+            {
+              "id": "moment",
+              "kind": "topic",
+              "label": "Стихлий груповий чат",
+              "x": 24,
+              "y": 52,
+              "detail": "Груповий чат стихає."
+            },
+            {
+              "id": "choice",
+              "kind": "persona",
+              "label": "Ваша відповідь",
+              "x": 64,
+              "y": 29,
+              "detail": "Спитати, що сталося",
+              "href": "/uk/moods/nosy/",
+              "identity": "nosy"
+            },
+            {
+              "id": "direction",
+              "kind": "possibility",
+              "label": "Спитати, що сталося",
+              "x": 74,
+              "y": 74,
+              "detail": "Першою озивається цікавість."
+            }
+          ],
+          "edges": [
+            {
+              "from": "moment",
+              "to": "choice",
+              "state": "possible"
+            },
+            {
+              "from": "choice",
+              "to": "direction",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Зачекайте, а що я пропустив? Розкажіть.",
+            "detail": "Першою озивається цікавість.",
+            "href": "/uk/moods/nosy/"
+          },
+          "source": {
+            "html": "/moods/index.html [data-oz33-micro=\"mood\"]",
+            "option": "0",
+            "identity": "nosy",
+            "identityHref": "/moods/nosy/"
+          }
+        },
+        {
+          "id": "locked-in",
+          "label": "🎯Повна зосередженість",
+          "scope": "concept",
+          "map": 1,
+          "context": "Груповий чат стихає.",
+          "identities": [
+            "locked-in"
+          ],
+          "nodes": [
+            {
+              "id": "moment",
+              "kind": "topic",
+              "label": "Стихлий груповий чат",
+              "x": 24,
+              "y": 52,
+              "detail": "Груповий чат стихає."
+            },
+            {
+              "id": "choice",
+              "kind": "persona",
+              "label": "Ваша відповідь",
+              "x": 64,
+              "y": 29,
+              "detail": "Залишатися зосередженим",
+              "href": "/uk/moods/locked-in/",
+              "identity": "locked-in"
+            },
+            {
+              "id": "direction",
+              "kind": "possibility",
+              "label": "Залишатися зосередженим",
+              "x": 74,
+              "y": 74,
+              "detail": "Тиша може стати бажаною паузою."
+            }
+          ],
+          "edges": [
+            {
+              "from": "moment",
+              "to": "choice",
+              "state": "possible"
+            },
+            {
+              "from": "choice",
+              "to": "direction",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Чудово. Більше ніщо не відволікає.",
+            "detail": "Тиша може стати бажаною паузою.",
+            "href": "/uk/moods/locked-in/"
+          },
+          "source": {
+            "html": "/moods/index.html [data-oz33-micro=\"mood\"]",
+            "option": "1",
+            "identity": "locked-in",
+            "identityHref": "/moods/locked-in/"
+          }
+        }
+      ]
+    },
+    {
+      "id": "room-for-feeling",
+      "label": "Як це відчувається",
+      "headline": [
+        "Принесіть із собою",
+        "свій сьогоднішній день."
+      ],
+      "description": "Грайте, майструйте чи просто побудьте разом у ритмі, який вам пасує.",
+      "skin": "soft",
+      "explore": {
+        "href": "/uk/moods/#editorial-content",
+        "label": "Переглянути всі приклади"
+      },
+      "scenarios": [
+        {
+          "id": "spark-1",
+          "label": "Разом створити трек",
+          "scope": "concept",
+          "map": 0,
+          "context": "Важкий день",
+          "identities": [
+            "in-my-feels"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "Ви",
+              "x": 19,
+              "y": 32,
+              "detail": "Важкий день",
+              "identity": "in-my-feels"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Разом створити трек",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Amake-a-track-together"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "Барабанщик",
+              "x": 81,
+              "y": 32,
+              "detail": "Музика може вмістити це відчуття"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Барабанщик, який почує музику навіть у вашому жахливому дні.",
+            "href": "/app/?topic=oz%3Aactivity%3Amake-a-track-together"
+          },
+          "source": {
+            "html": "/moods/index.html#spark-1",
+            "topicId": "oz:activity:make-a-track-together",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Amake-a-track-together"
+          },
+          "topic": "oz:activity:make-a-track-together"
+        },
+        {
+          "id": "spark-2",
+          "label": "Провести ніч під зорями",
+          "scope": "local",
+          "map": 1,
+          "context": "Стіни ніби зсуваються",
+          "identities": [
+            "itchy"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "Ви",
+              "x": 19,
+              "y": 32,
+              "detail": "Стіни ніби зсуваються",
+              "identity": "itchy"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Провести ніч під зорями",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Aspend-a-night-under-the-stars"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "Інша нічна сова",
+              "x": 81,
+              "y": 32,
+              "detail": "Теж хоче змінити обстановку"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Хтось, із ким можна виїхати з міста, коли стіни ніби зсуваються.",
+            "href": "/app/?topic=oz%3Aactivity%3Aspend-a-night-under-the-stars"
+          },
+          "source": {
+            "html": "/moods/index.html#spark-2",
+            "topicId": "oz:activity:spend-a-night-under-the-stars",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Aspend-a-night-under-the-stars"
+          },
+          "topic": "oz:activity:spend-a-night-under-the-stars"
+        },
+        {
+          "id": "spark-3",
+          "label": "Спробувати гончарство",
+          "scope": "local",
+          "map": 2,
+          "context": "Місце для творчого безладу",
+          "identities": [
+            "soft"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "Ви",
+              "x": 19,
+              "y": 32,
+              "detail": "Місце для творчого безладу",
+              "identity": "soft"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Спробувати гончарство",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Atry-pottery"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "Ще хтось із глиною",
+              "x": 81,
+              "y": 32,
+              "detail": "Підтримує спокійний темп"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Глина, компанія й можливість зліпити щось чудово криве.",
+            "href": "/app/?topic=oz%3Aactivity%3Atry-pottery"
+          },
+          "source": {
+            "html": "/moods/index.html#spark-3",
+            "topicId": "oz:activity:try-pottery",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Atry-pottery"
+          },
+          "topic": "oz:activity:try-pottery"
+        },
+        {
+          "id": "spark-4",
+          "label": "Зіграти в неформальний баскетбол",
+          "scope": "local",
+          "map": 3,
+          "context": "Є куди подіти енергію",
+          "identities": [
+            "heated"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "Ви",
+              "x": 19,
+              "y": 32,
+              "detail": "Є куди подіти енергію",
+              "identity": "heated"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Зіграти в неформальний баскетбол",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Aplay-pickup-basketball"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "Інший гравець",
+              "x": 81,
+              "y": 32,
+              "detail": "Хоче зіграти на всьому майданчику"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Цілий майданчик для всієї невитраченої енергії.",
+            "href": "/app/?topic=oz%3Aactivity%3Aplay-pickup-basketball"
+          },
+          "source": {
+            "html": "/moods/index.html#spark-4",
+            "topicId": "oz:activity:play-pickup-basketball",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Aplay-pickup-basketball"
+          },
+          "topic": "oz:activity:play-pickup-basketball"
+        }
+      ]
+    },
+    {
+      "id": "the-energy-you-bring",
+      "label": "Інша енергія",
+      "headline": [
+        "Змініть настрій.",
+        "Зміниться зустріч."
+      ],
+      "description": "Тема дає привід бути там. Настрій підказує іншій людині, якою може бути зустріч.",
+      "skin": "yolo",
+      "explore": {
+        "href": "/uk/moods/#editorial-content",
+        "label": "Переглянути всі приклади"
+      },
+      "scenarios": [
+        {
+          "id": "spark-5",
+          "label": "Помовчати разом",
+          "scope": "local",
+          "map": 0,
+          "context": "Тиша доречна",
+          "identities": [
+            "soft"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "Ви",
+              "x": 19,
+              "y": 32,
+              "detail": "Тиша доречна",
+              "identity": "soft"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Помовчати разом",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Ashare-an-awkward-silence"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "Сусід на лавці",
+              "x": 81,
+              "y": 32,
+              "detail": "Не поспішає порушувати тишу"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Хтось, хто посидить поруч і не поспішатиме заповнювати тишу.",
+            "href": "/app/?topic=oz%3Aactivity%3Ashare-an-awkward-silence"
+          },
+          "source": {
+            "html": "/moods/index.html#spark-5",
+            "topicId": "oz:activity:share-an-awkward-silence",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Ashare-an-awkward-silence"
+          },
+          "topic": "oz:activity:share-an-awkward-silence"
+        },
+        {
+          "id": "spark-6",
+          "label": "Презентуй мені ідею фільму",
+          "scope": "concept",
+          "map": 1,
+          "context": "Історії потрібні слухачі",
+          "identities": [
+            "delulu"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "Ви",
+              "x": 19,
+              "y": 32,
+              "detail": "Історії потрібні слухачі",
+              "identity": "delulu"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Презентуй мені ідею фільму",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Apitch-me-a-movie"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "Шанувальник кіно",
+              "x": 81,
+              "y": 32,
+              "detail": "Готовий вислухати першу ідею"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Слухач для фільму, що народився у вашій голові в автобусі.",
+            "href": "/app/?topic=oz%3Aactivity%3Apitch-me-a-movie"
+          },
+          "source": {
+            "html": "/moods/index.html#spark-6",
+            "topicId": "oz:activity:pitch-me-a-movie",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Apitch-me-a-movie"
+          },
+          "topic": "oz:activity:pitch-me-a-movie"
+        },
+        {
+          "id": "spark-7",
+          "label": "Відновити старі меблі",
+          "scope": "local",
+          "map": 2,
+          "context": "Робота, у яку можна зануритися",
+          "identities": [
+            "locked-in"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "Ви",
+              "x": 19,
+              "y": 32,
+              "detail": "Робота, у яку можна зануритися",
+              "identity": "locked-in"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Відновити старі меблі",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Arestore-old-furniture"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "Майстер із ремонту меблів",
+              "x": 81,
+              "y": 32,
+              "detail": "Любить як слід попрацювати цілий день"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Двоє людей, один поламаний стілець і день, яким можна пишатися.",
+            "href": "/app/?topic=oz%3Aactivity%3Arestore-old-furniture"
+          },
+          "source": {
+            "html": "/moods/index.html#spark-7",
+            "topicId": "oz:activity:restore-old-furniture",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Arestore-old-furniture"
+          },
+          "topic": "oz:activity:restore-old-furniture"
+        },
+        {
+          "id": "spark-8",
+          "label": "Розсміши мене",
+          "scope": "concept",
+          "map": 3,
+          "context": "У вас є дотепна відповідь",
+          "identities": [
+            "gremlin"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "Ви",
+              "x": 19,
+              "y": 32,
+              "detail": "У вас є дотепна відповідь",
+              "identity": "gremlin"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Розсміши мене",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Amake-me-laugh"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "Хтось із таким самим почуттям гумору",
+              "x": 81,
+              "y": 32,
+              "detail": "Підхоплює ритм"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Хтось сміється так, що ви не можете втриматися від наступного жарту.",
+            "href": "/app/?topic=oz%3Aactivity%3Amake-me-laugh"
+          },
+          "source": {
+            "html": "/moods/index.html#spark-8",
+            "topicId": "oz:activity:make-me-laugh",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Amake-me-laugh"
+          },
+          "topic": "oz:activity:make-me-laugh"
+        }
+      ]
+    }
+  ],
+  "timing": {
+    "scenarioMs": 2000,
+    "propositionMs": 6000
+  }
+}

@@ -1,0 +1,1161 @@
+{
+  "id": "taxonomy",
+  "route": "/ru/taxonomy/",
+  "label": "Мир возможностей",
+  "propositions": [
+    {
+      "id": "follow-the-branch",
+      "label": "Углубитесь в тему",
+      "headline": [
+        "Начните с области интересов.",
+        "Найдите конкретное занятие."
+      ],
+      "skin": "exploring",
+      "description": "Перейдите от широкой категории к чему-то, что даст вам настоящий повод встретиться.",
+      "explore": {
+        "href": "/ru/opportunities/build-something-together/",
+        "label": "Посмотреть, что можно создать"
+      },
+      "scenarios": [
+        {
+          "id": "follow-the-branch-illustration",
+          "label": "Углубитесь в область интересов.",
+          "scope": "concept",
+          "map": 1,
+          "context": "От категории к конкретному поводу встретиться",
+          "topic": {
+            "id": "oz:activity:sail-somewhere",
+            "label": "Отправиться куда-нибудь под парусом",
+            "href": "/ru/world-of-possibilities/travel-places/#scene-b3f0a07307a834db"
+          },
+          "identities": [
+            "exploring"
+          ],
+          "nodes": [
+            {
+              "id": "area",
+              "kind": "step",
+              "label": "Мир возможностей",
+              "x": 50,
+              "y": 12
+            },
+            {
+              "id": "tech",
+              "kind": "topic",
+              "label": "Технологии",
+              "x": 20,
+              "y": 47,
+              "href": "/ru/world-of-possibilities/technology/"
+            },
+            {
+              "id": "travel",
+              "kind": "topic",
+              "label": "Путешествия и места",
+              "x": 80,
+              "y": 46
+            },
+            {
+              "id": "make",
+              "kind": "opportunity",
+              "label": "Создавать вместе",
+              "x": 21,
+              "y": 80,
+              "href": "/ru/opportunities/build-something-together/"
+            },
+            {
+              "id": "sail",
+              "kind": "opportunity",
+              "label": "Компания для прогулки под парусом",
+              "x": 78,
+              "y": 79,
+              "href": "/ru/world-of-possibilities/travel-places/#scene-b3f0a07307a834db"
+            }
+          ],
+          "edges": [
+            {
+              "from": "area",
+              "to": "tech",
+              "label": "Перейти",
+              "state": "possible"
+            },
+            {
+              "from": "area",
+              "to": "travel",
+              "label": "Другой вход",
+              "state": "possible"
+            },
+            {
+              "from": "tech",
+              "to": "make",
+              "label": "Конкретизировать",
+              "state": "match"
+            },
+            {
+              "from": "travel",
+              "to": "sail",
+              "label": "Конкретизировать",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "Один моряк. Ещё один остров.",
+            "detail": "Другая ветвь может привести к конкретному поводу встретиться — например, к яхтсмену, который ищет компанию.",
+            "href": "/ru/world-of-possibilities/travel-places/#scene-b3f0a07307a834db"
+          },
+          "notes": [
+            "Мореплаватель, которому нужна компания до следующего острова."
+          ],
+          "stages": [
+            {
+              "id": "category",
+              "label": "Откройте основную категорию",
+              "nodes": [
+                {
+                  "id": "area",
+                  "kind": "step",
+                  "label": "Мир возможностей",
+                  "x": 50,
+                  "y": 12
+                },
+                {
+                  "id": "tech",
+                  "kind": "topic",
+                  "label": "Технологии",
+                  "x": 20,
+                  "y": 47,
+                  "href": "/ru/world-of-possibilities/technology/"
+                },
+                {
+                  "id": "travel",
+                  "kind": "topic",
+                  "label": "Путешествия и места",
+                  "x": 80,
+                  "y": 46
+                }
+              ],
+              "edges": [
+                {
+                  "from": "area",
+                  "to": "tech",
+                  "label": "Перейти",
+                  "state": "possible"
+                },
+                {
+                  "from": "area",
+                  "to": "travel",
+                  "label": "Другой вход",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Выберите широкую тему.",
+                "detail": "Технологии и путешествия открывают разные ветви."
+              }
+            },
+            {
+              "id": "branch",
+              "label": "Углубитесь",
+              "nodes": [
+                {
+                  "id": "area",
+                  "kind": "step",
+                  "label": "Мир возможностей",
+                  "x": 50,
+                  "y": 12
+                },
+                {
+                  "id": "tech",
+                  "kind": "topic",
+                  "label": "Технологии",
+                  "x": 20,
+                  "y": 47,
+                  "href": "/ru/world-of-possibilities/technology/"
+                },
+                {
+                  "id": "travel",
+                  "kind": "topic",
+                  "label": "Путешествия и места",
+                  "x": 80,
+                  "y": 46
+                },
+                {
+                  "id": "make",
+                  "kind": "opportunity",
+                  "label": "Создавать вместе",
+                  "x": 21,
+                  "y": 80,
+                  "href": "/ru/opportunities/build-something-together/"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "area",
+                  "to": "tech",
+                  "label": "Перейти",
+                  "state": "possible"
+                },
+                {
+                  "from": "area",
+                  "to": "travel",
+                  "label": "Другой вход",
+                  "state": "possible"
+                },
+                {
+                  "from": "tech",
+                  "to": "make",
+                  "label": "Конкретизировать",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "Придайте теме конкретику.",
+                "detail": "Технологии могут привести к занятию, которым кто-то хочет заняться вместе с вами."
+              }
+            },
+            {
+              "id": "specific",
+              "label": "Найдите повод встретиться",
+              "nodes": [
+                {
+                  "id": "area",
+                  "kind": "step",
+                  "label": "Мир возможностей",
+                  "x": 50,
+                  "y": 12
+                },
+                {
+                  "id": "tech",
+                  "kind": "topic",
+                  "label": "Технологии",
+                  "x": 20,
+                  "y": 47,
+                  "href": "/ru/world-of-possibilities/technology/"
+                },
+                {
+                  "id": "travel",
+                  "kind": "topic",
+                  "label": "Путешествия и места",
+                  "x": 80,
+                  "y": 46
+                },
+                {
+                  "id": "make",
+                  "kind": "opportunity",
+                  "label": "Создавать вместе",
+                  "x": 21,
+                  "y": 80,
+                  "href": "/ru/opportunities/build-something-together/"
+                },
+                {
+                  "id": "sail",
+                  "kind": "opportunity",
+                  "label": "Компания для прогулки под парусом",
+                  "x": 78,
+                  "y": 79,
+                  "href": "/ru/world-of-possibilities/travel-places/#scene-b3f0a07307a834db"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "area",
+                  "to": "tech",
+                  "label": "Перейти",
+                  "state": "possible"
+                },
+                {
+                  "from": "area",
+                  "to": "travel",
+                  "label": "Другой вход",
+                  "state": "possible"
+                },
+                {
+                  "from": "tech",
+                  "to": "make",
+                  "label": "Конкретизировать",
+                  "state": "match"
+                },
+                {
+                  "from": "travel",
+                  "to": "sail",
+                  "label": "Конкретизировать",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "Один моряк. Ещё один остров.",
+                "detail": "Другая ветвь может привести к конкретному поводу встретиться — например, к яхтсмену, который ищет компанию.",
+                "href": "/ru/world-of-possibilities/travel-places/#scene-b3f0a07307a834db"
+              }
+            }
+          ],
+          "source": {
+            "route": "/taxonomy/",
+            "dom": "template[data-fold-template='0']",
+            "legacyQuestion": "What is hiding inside technology?",
+            "legacyTitle": "Follow the subject deeper.",
+            "legacyExplanation": "Go from a broad category to something that gives you a real reason to meet.",
+            "legacyExplore": "/opportunities/build-something-together/",
+            "legacyScenario": {
+              "id": "oz:activity:sail-somewhere",
+              "href": "/world-of-possibilities/travel-places/#scene-b3f0a07307a834db",
+              "label": "A sailor who needs company for the next island.",
+              "anchor": "scene-b3f0a07307a834db"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "make-something",
+      "label": "Создайте что-нибудь",
+      "headline": [
+        "Идея может найти вас,",
+        "пока вы ищете."
+      ],
+      "skin": "yolo",
+      "description": "Необязательно находить идею до того, как войти в OZ.",
+      "explore": {
+        "href": "/ru/opportunities/play-games-together/",
+        "label": "Посмотреть, во что можно сыграть вместе"
+      },
+      "scenarios": [
+        {
+          "id": "make-something-illustration",
+          "label": "Создать своё, а не только потреблять.",
+          "scope": "concept",
+          "map": 3,
+          "context": "Поиск может привести к занятию, о котором вы раньше и не думали.",
+          "topic": {
+            "id": "oz:activity:learn-a-dance",
+            "label": "Разучить танец",
+            "href": "/ru/opportunities/share-your-curiosity/try-it-together/#scene-77eeefb7e896df67"
+          },
+          "identities": [],
+          "nodes": [
+            {
+              "id": "source",
+              "kind": "step",
+              "label": "Исследовать ветвь",
+              "x": 50,
+              "y": 14
+            },
+            {
+              "id": "play",
+              "kind": "topic",
+              "label": "Поиграть вместе",
+              "x": 21,
+              "y": 47,
+              "href": "/ru/opportunities/play-games-together/"
+            },
+            {
+              "id": "dance",
+              "kind": "topic",
+              "label": "Разучить танец",
+              "x": 79,
+              "y": 48,
+              "href": "/ru/opportunities/share-your-curiosity/try-it-together/#scene-77eeefb7e896df67"
+            },
+            {
+              "id": "partner",
+              "kind": "opportunity",
+              "label": "Найти партнёра для танго",
+              "x": 75,
+              "y": 79
+            }
+          ],
+          "edges": [
+            {
+              "from": "source",
+              "to": "play",
+              "label": "Попробуйте одну ветвь",
+              "state": "possible"
+            },
+            {
+              "from": "source",
+              "to": "dance",
+              "label": "Найти другое занятие",
+              "state": "possible"
+            },
+            {
+              "from": "dance",
+              "to": "partner",
+              "label": "Заняться этим вместе",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "Найдите того, кто попробует это с вами.",
+            "detail": "Например, можно разучить танец с человеком, который тоже хочет попробовать.",
+            "href": "/ru/opportunities/share-your-curiosity/try-it-together/#scene-77eeefb7e896df67"
+          },
+          "notes": [
+            "Партнёр по танго, с которым даже ходьба кажется опасной."
+          ],
+          "stages": [
+            {
+              "id": "explore",
+              "label": "Выберите ветвь",
+              "nodes": [
+                {
+                  "id": "source",
+                  "kind": "step",
+                  "label": "Исследовать ветвь",
+                  "x": 50,
+                  "y": 14
+                },
+                {
+                  "id": "play",
+                  "kind": "topic",
+                  "label": "Поиграть вместе",
+                  "x": 21,
+                  "y": 47,
+                  "href": "/ru/opportunities/play-games-together/"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "source",
+                  "to": "play",
+                  "label": "Попробуйте одну ветвь",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Начните с того, что бросилось в глаза.",
+                "detail": "Можно поискать игру, даже если у вас пока нет конкретной идеи."
+              }
+            },
+            {
+              "id": "notice",
+              "label": "Находится занятие",
+              "nodes": [
+                {
+                  "id": "source",
+                  "kind": "step",
+                  "label": "Исследовать ветвь",
+                  "x": 50,
+                  "y": 14
+                },
+                {
+                  "id": "play",
+                  "kind": "topic",
+                  "label": "Поиграть вместе",
+                  "x": 21,
+                  "y": 47,
+                  "href": "/ru/opportunities/play-games-together/"
+                },
+                {
+                  "id": "dance",
+                  "kind": "topic",
+                  "label": "Разучить танец",
+                  "x": 79,
+                  "y": 48,
+                  "href": "/ru/opportunities/share-your-curiosity/try-it-together/#scene-77eeefb7e896df67"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "source",
+                  "to": "play",
+                  "label": "Попробуйте одну ветвь",
+                  "state": "possible"
+                },
+                {
+                  "from": "source",
+                  "to": "dance",
+                  "label": "Найти другое занятие",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Оставьте место сюрпризу.",
+                "detail": "Другая ветвь может предложить более неожиданное занятие."
+              }
+            },
+            {
+              "id": "act",
+              "label": "Встретьтесь за общим делом",
+              "nodes": [
+                {
+                  "id": "source",
+                  "kind": "step",
+                  "label": "Исследовать ветвь",
+                  "x": 50,
+                  "y": 14
+                },
+                {
+                  "id": "play",
+                  "kind": "topic",
+                  "label": "Поиграть вместе",
+                  "x": 21,
+                  "y": 47,
+                  "href": "/ru/opportunities/play-games-together/"
+                },
+                {
+                  "id": "dance",
+                  "kind": "topic",
+                  "label": "Разучить танец",
+                  "x": 79,
+                  "y": 48,
+                  "href": "/ru/opportunities/share-your-curiosity/try-it-together/#scene-77eeefb7e896df67"
+                },
+                {
+                  "id": "partner",
+                  "kind": "opportunity",
+                  "label": "Найти партнёра для танго",
+                  "x": 75,
+                  "y": 79
+                }
+              ],
+              "edges": [
+                {
+                  "from": "source",
+                  "to": "play",
+                  "label": "Попробуйте одну ветвь",
+                  "state": "possible"
+                },
+                {
+                  "from": "source",
+                  "to": "dance",
+                  "label": "Найти другое занятие",
+                  "state": "possible"
+                },
+                {
+                  "from": "dance",
+                  "to": "partner",
+                  "label": "Заняться этим вместе",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "Найдите того, кто попробует это с вами.",
+                "detail": "Например, можно разучить танец с человеком, который тоже хочет попробовать.",
+                "href": "/ru/opportunities/share-your-curiosity/try-it-together/#scene-77eeefb7e896df67"
+              }
+            }
+          ],
+          "source": {
+            "route": "/taxonomy/",
+            "dom": "template[data-fold-template='1']",
+            "legacyQuestion": "Ever wanted to invent something?",
+            "legacyTitle": "Create, rather than consume.",
+            "legacyExplanation": "You do not have to find the idea before you enter OZ.",
+            "legacyExplore": "/opportunities/play-games-together/",
+            "legacyScenario": {
+              "id": "oz:activity:learn-a-dance",
+              "href": "/opportunities/share-your-curiosity/try-it-together/#scene-77eeefb7e896df67",
+              "label": "A tango partner who can make walking feel dangerous.",
+              "anchor": "scene-77eeefb7e896df67"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "a-small-curiosity",
+      "label": "Пойдите за небольшим любопытством",
+      "headline": [
+        "Проект за кухонным столом.",
+        "Возможность покрупнее."
+      ],
+      "skin": "nosy",
+      "description": "Иногда конкретное занятие звучит увлекательно только тогда, когда вы его увидите.",
+      "explore": {
+        "href": "/ru/interests/",
+        "label": "Посмотреть интересы"
+      },
+      "scenarios": [
+        {
+          "id": "a-small-curiosity-illustration",
+          "label": "Пойдите за небольшим любопытством.",
+          "scope": "concept",
+          "map": 2,
+          "context": "Тема, которая увлекает, когда видишь конкретное занятие",
+          "topic": {
+            "id": "oz:activity:find-a-cofounder",
+            "label": "Найти сооснователя",
+            "href": "/ru/opportunities/find-a-cofounder/#scene-37aa715efc0dab49"
+          },
+          "identities": [
+            "nosy"
+          ],
+          "nodes": [
+            {
+              "id": "left",
+              "kind": "person",
+              "label": "Человек с прототипом",
+              "x": 18,
+              "y": 24
+            },
+            {
+              "id": "right",
+              "kind": "person",
+              "label": "Возможный сооснователь",
+              "x": 82,
+              "y": 23
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Идея маленькой фабрики",
+              "x": 50,
+              "y": 48,
+              "href": "/ru/opportunities/find-a-cofounder/#scene-37aa715efc0dab49"
+            },
+            {
+              "id": "result",
+              "kind": "opportunity",
+              "label": "Рассмотреть бизнес вместе",
+              "x": 50,
+              "y": 79
+            }
+          ],
+          "edges": [
+            {
+              "from": "left",
+              "to": "topic",
+              "label": "Повод другого человека",
+              "state": "possible"
+            },
+            {
+              "from": "right",
+              "to": "topic",
+              "label": "Повод другого человека",
+              "state": "possible"
+            },
+            {
+              "from": "topic",
+              "to": "result",
+              "label": "Вместе",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "Посмотрите, во что может вырасти идея.",
+            "detail": "Человек из другого уголка каталога видит в вашем прототипе маленькую фабрику.",
+            "href": "/ru/opportunities/find-a-cofounder/#scene-37aa715efc0dab49"
+          },
+          "notes": [
+            "Сооснователь, который видит маленькую фабрику в прототипе на вашем кухонном столе."
+          ],
+          "stages": [
+            {
+              "id": "start",
+              "label": "Одна сторона истории",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "Человек с прототипом",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Идея маленькой фабрики",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/ru/opportunities/find-a-cofounder/#scene-37aa715efc0dab49"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "Повод другого человека",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Повод обратиться к кому-то.",
+                "detail": "Иногда занятие увлекает лишь тогда, когда видишь конкретный пример."
+              }
+            },
+            {
+              "id": "reveal",
+              "label": "Общий повод",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "Человек с прототипом",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "right",
+                  "kind": "person",
+                  "label": "Возможный сооснователь",
+                  "x": 82,
+                  "y": 23
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Идея маленькой фабрики",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/ru/opportunities/find-a-cofounder/#scene-37aa715efc0dab49"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "Повод другого человека",
+                  "state": "possible"
+                },
+                {
+                  "from": "right",
+                  "to": "topic",
+                  "label": "Повод другого человека",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Находится подходящий человек.",
+                "detail": "Кто-то ещё может увидеть возможность в прототипе, над которым вы уже работаете."
+              }
+            },
+            {
+              "id": "opportunity",
+              "label": "Новые возможности",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "Человек с прототипом",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "right",
+                  "kind": "person",
+                  "label": "Возможный сооснователь",
+                  "x": 82,
+                  "y": 23
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Идея маленькой фабрики",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/ru/opportunities/find-a-cofounder/#scene-37aa715efc0dab49"
+                },
+                {
+                  "id": "result",
+                  "kind": "opportunity",
+                  "label": "Рассмотреть бизнес вместе",
+                  "x": 50,
+                  "y": 79
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "Повод другого человека",
+                  "state": "possible"
+                },
+                {
+                  "from": "right",
+                  "to": "topic",
+                  "label": "Повод другого человека",
+                  "state": "possible"
+                },
+                {
+                  "from": "topic",
+                  "to": "result",
+                  "label": "Вместе",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "Посмотрите, во что может вырасти идея.",
+                "detail": "Человек из другого уголка каталога видит в вашем прототипе маленькую фабрику.",
+                "href": "/ru/opportunities/find-a-cofounder/#scene-37aa715efc0dab49"
+              }
+            }
+          ],
+          "source": {
+            "route": "/taxonomy/",
+            "dom": "template[data-fold-template='2']",
+            "legacyQuestion": "What do you not know you love yet?",
+            "legacyTitle": "Follow a small curiosity.",
+            "legacyExplanation": "Sometimes a specific activity sounds exciting only when you see it.",
+            "legacyExplore": "/interests/",
+            "legacyScenario": {
+              "id": "oz:activity:find-a-cofounder",
+              "href": "/opportunities/find-a-cofounder/#scene-37aa715efc0dab49",
+              "label": "A cofounder who sees a small factory inside your kitchen-table prototype.",
+              "anchor": "scene-37aa715efc0dab49"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "seventeen-entrances",
+      "label": "Откройте разные ветви",
+      "headline": [
+        "Семнадцать входов.",
+        "Свой повод."
+      ],
+      "skin": "networking",
+      "description": "От людей и отношений до технологий, искусства и культуры, обучения и идей. Здесь — небольшая подборка, а не весь действующий каталог.",
+      "explore": {
+        "href": "/ru/discovery/",
+        "label": "Пройти путь поиска"
+      },
+      "scenarios": [
+        {
+          "id": "seventeen-entrances-illustration",
+          "label": "17 главных входов. Под каждым — много уровней.",
+          "scope": "concept",
+          "map": 2,
+          "context": "Небольшая часть обширного каталога OZ",
+          "topic": {
+            "id": "oz:od:60020601001000000",
+            "label": "Ископаемые остатки",
+            "href": "/ru/opportunities/get-outside/notice-more/#scene-95534f4a6e1451d2"
+          },
+          "identities": [],
+          "nodes": [
+            {
+              "id": "catalog",
+              "kind": "step",
+              "label": "17 главных входов",
+              "x": 50,
+              "y": 13
+            },
+            {
+              "id": "relationships",
+              "kind": "topic",
+              "label": "Люди и отношения",
+              "x": 16,
+              "y": 45,
+              "href": "/ru/world-of-possibilities/people-relationships/"
+            },
+            {
+              "id": "technology",
+              "kind": "topic",
+              "label": "Технологии",
+              "x": 50,
+              "y": 45,
+              "href": "/ru/world-of-possibilities/technology/"
+            },
+            {
+              "id": "arts",
+              "kind": "topic",
+              "label": "Искусство и культура",
+              "x": 83,
+              "y": 45,
+              "href": "/ru/world-of-possibilities/arts-culture/"
+            },
+            {
+              "id": "learning",
+              "kind": "topic",
+              "label": "Обучение и идеи",
+              "x": 24,
+              "y": 78
+            },
+            {
+              "id": "fossils",
+              "kind": "opportunity",
+              "label": "Отправиться на поиски окаменелостей",
+              "x": 77,
+              "y": 78,
+              "href": "/ru/opportunities/get-outside/notice-more/#scene-95534f4a6e1451d2"
+            }
+          ],
+          "edges": [
+            {
+              "from": "catalog",
+              "to": "relationships",
+              "label": "Один вход",
+              "state": "possible"
+            },
+            {
+              "from": "catalog",
+              "to": "technology",
+              "label": "Один вход",
+              "state": "possible"
+            },
+            {
+              "from": "catalog",
+              "to": "arts",
+              "label": "Один вход",
+              "state": "possible"
+            },
+            {
+              "from": "catalog",
+              "to": "learning",
+              "label": "Один вход",
+              "state": "possible"
+            },
+            {
+              "from": "learning",
+              "to": "fossils",
+              "label": "Занятие в качестве примера",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "Встретьте того, кто знает, какие камни перевернуть.",
+            "detail": "Большой мир тем может привести к конкретному приглашению.",
+            "href": "/ru/opportunities/get-outside/notice-more/#scene-95534f4a6e1451d2"
+          },
+          "notes": [
+            "Охотник за окаменелостями, который знает, какие камни переворачивать."
+          ],
+          "stages": [
+            {
+              "id": "overview",
+              "label": "Посмотрите несколько входов",
+              "nodes": [
+                {
+                  "id": "catalog",
+                  "kind": "step",
+                  "label": "17 главных входов",
+                  "x": 50,
+                  "y": 13
+                },
+                {
+                  "id": "relationships",
+                  "kind": "topic",
+                  "label": "Люди и отношения",
+                  "x": 16,
+                  "y": 45,
+                  "href": "/ru/world-of-possibilities/people-relationships/"
+                },
+                {
+                  "id": "technology",
+                  "kind": "topic",
+                  "label": "Технологии",
+                  "x": 50,
+                  "y": 45,
+                  "href": "/ru/world-of-possibilities/technology/"
+                },
+                {
+                  "id": "arts",
+                  "kind": "topic",
+                  "label": "Искусство и культура",
+                  "x": 83,
+                  "y": 45,
+                  "href": "/ru/world-of-possibilities/arts-culture/"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "catalog",
+                  "to": "relationships",
+                  "label": "Один вход",
+                  "state": "possible"
+                },
+                {
+                  "from": "catalog",
+                  "to": "technology",
+                  "label": "Один вход",
+                  "state": "possible"
+                },
+                {
+                  "from": "catalog",
+                  "to": "arts",
+                  "label": "Один вход",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Дверей больше одной.",
+                "detail": "Люди, технологии и искусство ведут в разные части каталога."
+              }
+            },
+            {
+              "id": "browse",
+              "label": "Найдите другую область",
+              "nodes": [
+                {
+                  "id": "catalog",
+                  "kind": "step",
+                  "label": "17 главных входов",
+                  "x": 50,
+                  "y": 13
+                },
+                {
+                  "id": "relationships",
+                  "kind": "topic",
+                  "label": "Люди и отношения",
+                  "x": 16,
+                  "y": 45,
+                  "href": "/ru/world-of-possibilities/people-relationships/"
+                },
+                {
+                  "id": "technology",
+                  "kind": "topic",
+                  "label": "Технологии",
+                  "x": 50,
+                  "y": 45,
+                  "href": "/ru/world-of-possibilities/technology/"
+                },
+                {
+                  "id": "arts",
+                  "kind": "topic",
+                  "label": "Искусство и культура",
+                  "x": 83,
+                  "y": 45,
+                  "href": "/ru/world-of-possibilities/arts-culture/"
+                },
+                {
+                  "id": "learning",
+                  "kind": "topic",
+                  "label": "Обучение и идеи",
+                  "x": 24,
+                  "y": 78
+                }
+              ],
+              "edges": [
+                {
+                  "from": "catalog",
+                  "to": "relationships",
+                  "label": "Один вход",
+                  "state": "possible"
+                },
+                {
+                  "from": "catalog",
+                  "to": "technology",
+                  "label": "Один вход",
+                  "state": "possible"
+                },
+                {
+                  "from": "catalog",
+                  "to": "arts",
+                  "label": "Один вход",
+                  "state": "possible"
+                },
+                {
+                  "from": "catalog",
+                  "to": "learning",
+                  "label": "Один вход",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Под каждым входом есть уровни.",
+                "detail": "Это небольшая часть каталога."
+              }
+            },
+            {
+              "id": "find",
+              "label": "Одно конкретное занятие",
+              "nodes": [
+                {
+                  "id": "catalog",
+                  "kind": "step",
+                  "label": "17 главных входов",
+                  "x": 50,
+                  "y": 13
+                },
+                {
+                  "id": "relationships",
+                  "kind": "topic",
+                  "label": "Люди и отношения",
+                  "x": 16,
+                  "y": 45,
+                  "href": "/ru/world-of-possibilities/people-relationships/"
+                },
+                {
+                  "id": "technology",
+                  "kind": "topic",
+                  "label": "Технологии",
+                  "x": 50,
+                  "y": 45,
+                  "href": "/ru/world-of-possibilities/technology/"
+                },
+                {
+                  "id": "arts",
+                  "kind": "topic",
+                  "label": "Искусство и культура",
+                  "x": 83,
+                  "y": 45,
+                  "href": "/ru/world-of-possibilities/arts-culture/"
+                },
+                {
+                  "id": "learning",
+                  "kind": "topic",
+                  "label": "Обучение и идеи",
+                  "x": 24,
+                  "y": 78
+                },
+                {
+                  "id": "fossils",
+                  "kind": "opportunity",
+                  "label": "Отправиться на поиски окаменелостей",
+                  "x": 77,
+                  "y": 78,
+                  "href": "/ru/opportunities/get-outside/notice-more/#scene-95534f4a6e1451d2"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "catalog",
+                  "to": "relationships",
+                  "label": "Один вход",
+                  "state": "possible"
+                },
+                {
+                  "from": "catalog",
+                  "to": "technology",
+                  "label": "Один вход",
+                  "state": "possible"
+                },
+                {
+                  "from": "catalog",
+                  "to": "arts",
+                  "label": "Один вход",
+                  "state": "possible"
+                },
+                {
+                  "from": "catalog",
+                  "to": "learning",
+                  "label": "Один вход",
+                  "state": "possible"
+                },
+                {
+                  "from": "learning",
+                  "to": "fossils",
+                  "label": "Занятие в качестве примера",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "Встретьте того, кто знает, какие камни перевернуть.",
+                "detail": "Большой мир тем может привести к конкретному приглашению.",
+                "href": "/ru/opportunities/get-outside/notice-more/#scene-95534f4a6e1451d2"
+              }
+            }
+          ],
+          "source": {
+            "route": "/taxonomy/",
+            "dom": "template[data-fold-template='3']",
+            "legacyQuestion": "How many worlds are there?",
+            "legacyTitle": "17 main entrances. Many layers beneath.",
+            "legacyExplanation": "From People & Relationships to Technology, Arts & Culture and Learning & Ideas. Here is a small sample, not the entire live catalog.",
+            "legacyExplore": "/discovery/",
+            "legacyScenario": {
+              "id": "oz:od:60020601001000000",
+              "href": "/opportunities/get-outside/notice-more/#scene-95534f4a6e1451d2",
+              "label": "A fossil hunter who knows which stones to turn.",
+              "anchor": "scene-95534f4a6e1451d2"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "timing": {
+    "scenarioMs": 2000,
+    "propositionMs": 6000
+  }
+}

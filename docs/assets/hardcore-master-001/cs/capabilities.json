@@ -1,0 +1,991 @@
+{
+  "id": "capabilities",
+  "route": "/cs/capabilities/",
+  "label": "Otevřené obzory",
+  "propositions": [
+    {
+      "id": "build-together",
+      "label": "Spoj dvě dovednosti",
+      "headline": [
+        "Náčrt.",
+        "Někdo, kdo to dokáže rozezpívat."
+      ],
+      "skin": "glitching",
+      "description": "Možná tvému nápadu chybí jen jiná dovednost.",
+      "explore": {
+        "href": "/cs/opportunities/build-something-together/",
+        "label": "Zjisti, jak stavět společně"
+      },
+      "scenarios": [
+        {
+          "id": "build-together-illustration",
+          "label": "Od náčrtu k něčemu skutečnému.",
+          "scope": "local",
+          "map": 0,
+          "context": "Dvě různé dovednosti se setkávají u prototypu",
+          "topic": {
+            "id": "oz:activity:hack-a-musical-instrument",
+            "label": "Upravit hudební nástroj",
+            "href": "/cs/world-of-possibilities/technology/#scene-94d2353c5ea22c6f"
+          },
+          "identities": [
+            "collaborating"
+          ],
+          "nodes": [
+            {
+              "id": "left",
+              "kind": "person",
+              "label": "Výrobce nástrojů",
+              "x": 18,
+              "y": 24
+            },
+            {
+              "id": "right",
+              "kind": "person",
+              "label": "Inženýr",
+              "x": 82,
+              "y": 23
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Upravit hudební nástroj",
+              "x": 50,
+              "y": 48,
+              "href": "/cs/world-of-possibilities/technology/#scene-94d2353c5ea22c6f"
+            },
+            {
+              "id": "result",
+              "kind": "opportunity",
+              "label": "Postavit prototyp",
+              "x": 50,
+              "y": 79
+            }
+          ],
+          "edges": [
+            {
+              "from": "left",
+              "to": "topic",
+              "label": "Jejich důvod",
+              "state": "possible"
+            },
+            {
+              "from": "right",
+              "to": "topic",
+              "label": "Jejich důvod",
+              "state": "possible"
+            },
+            {
+              "from": "topic",
+              "to": "result",
+              "label": "Společně",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "Dvě silné stránky stvoří něco skutečného.",
+            "detail": "Chybějící dovednost může proměnit skicu v nástroj, který vyrobíte společně.",
+            "href": "/cs/world-of-possibilities/technology/#scene-94d2353c5ea22c6f"
+          },
+          "notes": [
+            "Tvoje staré technické dovednosti v něčím nemožném novém nástroji."
+          ],
+          "stages": [
+            {
+              "id": "start",
+              "label": "Jedna stránka příběhu",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "Výrobce nástrojů",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Upravit hudební nástroj",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/cs/world-of-possibilities/technology/#scene-94d2353c5ea22c6f"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "Jejich důvod",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Důvod se ozvat.",
+                "detail": "Tvůrce má nápad na nástroj, který zatím neexistuje."
+              }
+            },
+            {
+              "id": "reveal",
+              "label": "Důvody, které ladí",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "Výrobce nástrojů",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "right",
+                  "kind": "person",
+                  "label": "Inženýr",
+                  "x": 82,
+                  "y": 23
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Upravit hudební nástroj",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/cs/world-of-possibilities/technology/#scene-94d2353c5ea22c6f"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "Jejich důvod",
+                  "state": "possible"
+                },
+                {
+                  "from": "right",
+                  "to": "topic",
+                  "label": "Jejich důvod",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Hodí se i další člověk.",
+                "detail": "Tvoje zkušenosti z techniky mohou vyřešit část, kterou druhá osoba sama nezvládne."
+              }
+            },
+            {
+              "id": "opportunity",
+              "label": "Co se otevírá",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "Výrobce nástrojů",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "right",
+                  "kind": "person",
+                  "label": "Inženýr",
+                  "x": 82,
+                  "y": 23
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Upravit hudební nástroj",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/cs/world-of-possibilities/technology/#scene-94d2353c5ea22c6f"
+                },
+                {
+                  "id": "result",
+                  "kind": "opportunity",
+                  "label": "Postavit prototyp",
+                  "x": 50,
+                  "y": 79
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "Jejich důvod",
+                  "state": "possible"
+                },
+                {
+                  "from": "right",
+                  "to": "topic",
+                  "label": "Jejich důvod",
+                  "state": "possible"
+                },
+                {
+                  "from": "topic",
+                  "to": "result",
+                  "label": "Společně",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "Dvě silné stránky stvoří něco skutečného.",
+                "detail": "Chybějící dovednost může proměnit skicu v nástroj, který vyrobíte společně.",
+                "href": "/cs/world-of-possibilities/technology/#scene-94d2353c5ea22c6f"
+              }
+            }
+          ],
+          "source": {
+            "route": "/capabilities/",
+            "dom": "template[data-fold-template='0']",
+            "legacyQuestion": "What could you build with another mind?",
+            "legacyTitle": "From a sketch to something real.",
+            "legacyExplanation": "Perhaps the only thing missing from your idea is a different skill.",
+            "legacyExplore": "/opportunities/build-something-together/",
+            "legacyScenario": {
+              "id": "oz:activity:hack-a-musical-instrument",
+              "href": "/world-of-possibilities/technology/#scene-94d2353c5ea22c6f",
+              "label": "Your old engineering skills, inside somebody's impossible new instrument.",
+              "anchor": "scene-94d2353c5ea22c6f"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "offer-skills",
+      "label": "Využij to, co umíš",
+      "headline": [
+        "Něco, co umíš.",
+        "Něco, co někdo potřebuje."
+      ],
+      "skin": "offering",
+      "description": "K nabídnutí něčeho užitečného nepotřebuješ působivý titul.",
+      "explore": {
+        "href": "/cs/opportunities/offer-your-skills/",
+        "label": "Prozkoumej, jak nabídnout dovednosti"
+      },
+      "scenarios": [
+        {
+          "id": "offer-skills-illustration",
+          "label": "Ať to, co umíš, dojde dál.",
+          "scope": "reach",
+          "map": 1,
+          "context": "Dva různé druhy každodenního umu",
+          "topic": {
+            "id": "oz:activity:find-a-cofounder",
+            "label": "Najít spoluzakladatele",
+            "href": "/cs/opportunities/find-a-cofounder/#scene-160c39bfbf27a8a0"
+          },
+          "identities": [
+            "offering"
+          ],
+          "nodes": [
+            {
+              "id": "left",
+              "kind": "person",
+              "label": "Pekař",
+              "x": 18,
+              "y": 24
+            },
+            {
+              "id": "right",
+              "kind": "person",
+              "label": "Programátor",
+              "x": 82,
+              "y": 23
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Nepravděpodobný podnikatelský nápad",
+              "x": 50,
+              "y": 48,
+              "href": "/cs/opportunities/find-a-cofounder/#scene-160c39bfbf27a8a0"
+            },
+            {
+              "id": "result",
+              "kind": "opportunity",
+              "label": "Najít spoluzakladatele",
+              "x": 50,
+              "y": 79
+            }
+          ],
+          "edges": [
+            {
+              "from": "left",
+              "to": "topic",
+              "label": "Jejich důvod",
+              "state": "possible"
+            },
+            {
+              "from": "right",
+              "to": "topic",
+              "label": "Jejich důvod",
+              "state": "possible"
+            },
+            {
+              "from": "topic",
+              "to": "result",
+              "label": "Společně",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "Běžné dovednosti najdou nové využití.",
+            "detail": "Jejich dovednosti se doplňují, a tak mají důvod společně prozkoumat podnikatelský nápad.",
+            "href": "/cs/opportunities/find-a-cofounder/#scene-160c39bfbf27a8a0"
+          },
+          "notes": [
+            "Pekař a programátor se stejným nepravděpodobným podnikatelským nápadem."
+          ],
+          "stages": [
+            {
+              "id": "start",
+              "label": "Jedna stránka příběhu",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "Pekař",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Nepravděpodobný podnikatelský nápad",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/cs/opportunities/find-a-cofounder/#scene-160c39bfbf27a8a0"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "Jejich důvod",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Důvod se ozvat.",
+                "detail": "Pekař zná své řemeslo a vidí nápad, který stojí za zkoušku."
+              }
+            },
+            {
+              "id": "reveal",
+              "label": "Důvody, které ladí",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "Pekař",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "right",
+                  "kind": "person",
+                  "label": "Programátor",
+                  "x": 82,
+                  "y": 23
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Nepravděpodobný podnikatelský nápad",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/cs/opportunities/find-a-cofounder/#scene-160c39bfbf27a8a0"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "Jejich důvod",
+                  "state": "possible"
+                },
+                {
+                  "from": "right",
+                  "to": "topic",
+                  "label": "Jejich důvod",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Hodí se i další člověk.",
+                "detail": "Někdo, kdo programuje, přináší jinou dovednost a všimne si stejné možnosti."
+              }
+            },
+            {
+              "id": "opportunity",
+              "label": "Co se otevírá",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "Pekař",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "right",
+                  "kind": "person",
+                  "label": "Programátor",
+                  "x": 82,
+                  "y": 23
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Nepravděpodobný podnikatelský nápad",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/cs/opportunities/find-a-cofounder/#scene-160c39bfbf27a8a0"
+                },
+                {
+                  "id": "result",
+                  "kind": "opportunity",
+                  "label": "Najít spoluzakladatele",
+                  "x": 50,
+                  "y": 79
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "Jejich důvod",
+                  "state": "possible"
+                },
+                {
+                  "from": "right",
+                  "to": "topic",
+                  "label": "Jejich důvod",
+                  "state": "possible"
+                },
+                {
+                  "from": "topic",
+                  "to": "result",
+                  "label": "Společně",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "Běžné dovednosti najdou nové využití.",
+                "detail": "Jejich dovednosti se doplňují, a tak mají důvod společně prozkoumat podnikatelský nápad.",
+                "href": "/cs/opportunities/find-a-cofounder/#scene-160c39bfbf27a8a0"
+              }
+            }
+          ],
+          "source": {
+            "route": "/capabilities/",
+            "dom": "template[data-fold-template='1']",
+            "legacyQuestion": "Could your knowledge open a door?",
+            "legacyTitle": "Let what you know travel further.",
+            "legacyExplanation": "You do not need an impressive title to offer something useful.",
+            "legacyExplore": "/opportunities/offer-your-skills/",
+            "legacyScenario": {
+              "id": "oz:activity:find-a-cofounder",
+              "href": "/opportunities/find-a-cofounder/#scene-160c39bfbf27a8a0",
+              "label": "A baker and a programmer with the same unlikely business idea.",
+              "anchor": "scene-160c39bfbf27a8a0"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "outside-your-circle",
+      "label": "Poznej jiný pohled",
+      "headline": [
+        "Tvůj obvyklý okruh",
+        "neví všechno."
+      ],
+      "skin": "nosy",
+      "description": "Nové spojení může přinést nový způsob myšlení, nejen další kontakt.",
+      "explore": {
+        "href": "/cs/interests/",
+        "label": "Sleduj společný zájem"
+      },
+      "scenarios": [
+        {
+          "id": "outside-your-circle-illustration",
+          "label": "Potkej někoho mimo svůj známý svět.",
+          "scope": "virtual",
+          "map": 3,
+          "context": "Rozhovor mezi dvěma světy",
+          "topic": {
+            "id": "oz:activity:debate-a-scientific-mystery",
+            "label": "Debatovat o vědecké záhadě",
+            "href": "/cs/opportunities/explore-unusual-ideas/hear-me-out/#scene-d8a27a6178cda52e"
+          },
+          "identities": [
+            "nosy"
+          ],
+          "nodes": [
+            {
+              "id": "left",
+              "kind": "person",
+              "label": "Zvídavý člověk",
+              "x": 18,
+              "y": 24
+            },
+            {
+              "id": "right",
+              "kind": "person",
+              "label": "Mořský biolog",
+              "x": 82,
+              "y": 23
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Vědecká záhada",
+              "x": 50,
+              "y": 48,
+              "href": "/cs/opportunities/explore-unusual-ideas/hear-me-out/#scene-d8a27a6178cda52e"
+            },
+            {
+              "id": "result",
+              "kind": "opportunity",
+              "label": "Mluvit o mimozemském životě",
+              "x": 50,
+              "y": 79
+            }
+          ],
+          "edges": [
+            {
+              "from": "left",
+              "to": "topic",
+              "label": "Jejich důvod",
+              "state": "possible"
+            },
+            {
+              "from": "right",
+              "to": "topic",
+              "label": "Jejich důvod",
+              "state": "possible"
+            },
+            {
+              "from": "topic",
+              "to": "result",
+              "label": "Společně",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "Někdo tě přiměje přemýšlet znovu.",
+            "detail": "Společná otázka může v jednom rozhovoru spojit velmi odlišné způsoby uvažování.",
+            "href": "/cs/opportunities/explore-unusual-ideas/hear-me-out/#scene-d8a27a6178cda52e"
+          },
+          "notes": [
+            "Mořská bioložka ochotná debatovat s tebou o mimozemském životě."
+          ],
+          "stages": [
+            {
+              "id": "start",
+              "label": "Jedna stránka příběhu",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "Zvídavý člověk",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Vědecká záhada",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/cs/opportunities/explore-unusual-ideas/hear-me-out/#scene-d8a27a6178cda52e"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "Jejich důvod",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Důvod se ozvat.",
+                "detail": "Máš otázku, na kterou ve tvém obvyklém okruhu nikdy nepřijde řeč."
+              }
+            },
+            {
+              "id": "reveal",
+              "label": "Důvody, které ladí",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "Zvídavý člověk",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "right",
+                  "kind": "person",
+                  "label": "Mořský biolog",
+                  "x": 82,
+                  "y": 23
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Vědecká záhada",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/cs/opportunities/explore-unusual-ideas/hear-me-out/#scene-d8a27a6178cda52e"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "Jejich důvod",
+                  "state": "possible"
+                },
+                {
+                  "from": "right",
+                  "to": "topic",
+                  "label": "Jejich důvod",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Hodí se i další člověk.",
+                "detail": "Někdo, kdo zkoumá život v oceánu, chce tu otázku slyšet taky."
+              }
+            },
+            {
+              "id": "opportunity",
+              "label": "Co se otevírá",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "Zvídavý člověk",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "right",
+                  "kind": "person",
+                  "label": "Mořský biolog",
+                  "x": 82,
+                  "y": 23
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Vědecká záhada",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/cs/opportunities/explore-unusual-ideas/hear-me-out/#scene-d8a27a6178cda52e"
+                },
+                {
+                  "id": "result",
+                  "kind": "opportunity",
+                  "label": "Mluvit o mimozemském životě",
+                  "x": 50,
+                  "y": 79
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "Jejich důvod",
+                  "state": "possible"
+                },
+                {
+                  "from": "right",
+                  "to": "topic",
+                  "label": "Jejich důvod",
+                  "state": "possible"
+                },
+                {
+                  "from": "topic",
+                  "to": "result",
+                  "label": "Společně",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "Někdo tě přiměje přemýšlet znovu.",
+                "detail": "Společná otázka může v jednom rozhovoru spojit velmi odlišné způsoby uvažování.",
+                "href": "/cs/opportunities/explore-unusual-ideas/hear-me-out/#scene-d8a27a6178cda52e"
+              }
+            }
+          ],
+          "source": {
+            "route": "/capabilities/",
+            "dom": "template[data-fold-template='2']",
+            "legacyQuestion": "Who might take you somewhere new?",
+            "legacyTitle": "Meet outside your familiar world.",
+            "legacyExplanation": "A new connection can bring a new way of thinking, not just another contact.",
+            "legacyExplore": "/interests/",
+            "legacyScenario": {
+              "id": "oz:activity:debate-a-scientific-mystery",
+              "href": "/opportunities/explore-unusual-ideas/hear-me-out/#scene-d8a27a6178cda52e",
+              "label": "A marine biologist willing to argue about alien life with you.",
+              "anchor": "scene-d8a27a6178cda52e"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "missing-piece",
+      "label": "Doplň, co chybí na druhé straně",
+      "headline": [
+        "Někdo potřebuje",
+        "co přicházíš nabídnout."
+      ],
+      "skin": "connecting",
+      "description": "Při přihlášení si zvol vhodnou roli. Spojení tak může začít ze skutečného důvodu.",
+      "explore": {
+        "href": "/cs/opportunities/",
+        "label": "Objev příležitosti"
+      },
+      "scenarios": [
+        {
+          "id": "missing-piece-illustration",
+          "label": "Na jedné straně potřeba. Na druhé nabídka.",
+          "scope": "local",
+          "map": 2,
+          "context": "Místnost, někdo, kdo vystoupí, a lidé, kteří chtějí poslouchat",
+          "topic": {
+            "id": "oz:activity:play-a-tiny-living-room-concert",
+            "label": "Zahrát malý koncert v obýváku",
+            "href": "/cs/world-of-possibilities/arts-culture/#scene-92950f5cdcdfdb66"
+          },
+          "identities": [
+            "connecting"
+          ],
+          "nodes": [
+            {
+              "id": "left",
+              "kind": "person",
+              "label": "Někdo, kdo hledá písně",
+              "x": 18,
+              "y": 24
+            },
+            {
+              "id": "right",
+              "kind": "person",
+              "label": "Někdo s písněmi ke sdílení",
+              "x": 82,
+              "y": 23
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Koncert v obýváku",
+              "x": 50,
+              "y": 48,
+              "href": "/cs/world-of-possibilities/arts-culture/#scene-92950f5cdcdfdb66"
+            },
+            {
+              "id": "result",
+              "kind": "opportunity",
+              "label": "Místnost plná posluchačů",
+              "x": 50,
+              "y": 79
+            }
+          ],
+          "edges": [
+            {
+              "from": "left",
+              "to": "topic",
+              "label": "Jejich důvod",
+              "state": "possible"
+            },
+            {
+              "from": "right",
+              "to": "topic",
+              "label": "Jejich důvod",
+              "state": "possible"
+            },
+            {
+              "from": "topic",
+              "to": "result",
+              "label": "Společně",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "Může vzniknout malý koncert.",
+            "detail": "Můžeš si vybrat vhodnou roli a společně dát příležitosti vzniknout.",
+            "href": "/cs/world-of-possibilities/arts-culture/#scene-92950f5cdcdfdb66"
+          },
+          "notes": [
+            "Obývák plný lidí, kteří přišli slyšet tvoje písně."
+          ],
+          "stages": [
+            {
+              "id": "start",
+              "label": "Jedna stránka příběhu",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "Někdo, kdo hledá písně",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Koncert v obýváku",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/cs/world-of-possibilities/arts-culture/#scene-92950f5cdcdfdb66"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "Jejich důvod",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Důvod se ozvat.",
+                "detail": "Vyber si roli, která odpovídá tomu, co při zapojení hledáš."
+              }
+            },
+            {
+              "id": "reveal",
+              "label": "Důvody, které ladí",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "Někdo, kdo hledá písně",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "right",
+                  "kind": "person",
+                  "label": "Někdo s písněmi ke sdílení",
+                  "x": 82,
+                  "y": 23
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Koncert v obýváku",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/cs/world-of-possibilities/arts-culture/#scene-92950f5cdcdfdb66"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "Jejich důvod",
+                  "state": "possible"
+                },
+                {
+                  "from": "right",
+                  "to": "topic",
+                  "label": "Jejich důvod",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Hodí se i další člověk.",
+                "detail": "Někdo další se přihlásí s nabídkou, která odpovídá tomu, co hledáš."
+              }
+            },
+            {
+              "id": "opportunity",
+              "label": "Co se otevírá",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "Někdo, kdo hledá písně",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "right",
+                  "kind": "person",
+                  "label": "Někdo s písněmi ke sdílení",
+                  "x": 82,
+                  "y": 23
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Koncert v obýváku",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/cs/world-of-possibilities/arts-culture/#scene-92950f5cdcdfdb66"
+                },
+                {
+                  "id": "result",
+                  "kind": "opportunity",
+                  "label": "Místnost plná posluchačů",
+                  "x": 50,
+                  "y": 79
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "Jejich důvod",
+                  "state": "possible"
+                },
+                {
+                  "from": "right",
+                  "to": "topic",
+                  "label": "Jejich důvod",
+                  "state": "possible"
+                },
+                {
+                  "from": "topic",
+                  "to": "result",
+                  "label": "Společně",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "Může vzniknout malý koncert.",
+                "detail": "Můžeš si vybrat vhodnou roli a společně dát příležitosti vzniknout.",
+                "href": "/cs/world-of-possibilities/arts-culture/#scene-92950f5cdcdfdb66"
+              }
+            }
+          ],
+          "source": {
+            "route": "/capabilities/",
+            "dom": "template[data-fold-template='3']",
+            "legacyQuestion": "What if you are the missing piece?",
+            "legacyTitle": "A need on one side. An offer on the other.",
+            "legacyExplanation": "Choose the appropriate role when you enrol. Let a connection begin with a real reason.",
+            "legacyExplore": "/opportunities/",
+            "legacyScenario": {
+              "id": "oz:activity:play-a-tiny-living-room-concert",
+              "href": "/world-of-possibilities/arts-culture/#scene-92950f5cdcdfdb66",
+              "label": "A living room full of people who came to hear your songs.",
+              "anchor": "scene-92950f5cdcdfdb66"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "timing": {
+    "scenarioMs": 2000,
+    "propositionMs": 6000
+  }
+}

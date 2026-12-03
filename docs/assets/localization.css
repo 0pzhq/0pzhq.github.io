@@ -37,3 +37,9 @@ header.oz-mast {direction:ltr;gap:clamp(7px,1vw,16px)}
 @media(max-width:1260px){.oz-mast .oz-edition-picker summary{padding:8px 0}}
 
 /* OZ resource 060 */
+/* Keep the open website language menu above the floating workspace controls. */
+header.oz-mast:has(.oz-edition-picker[open]) { z-index: 1000; }
+
+/* Keep the open picker above same-header basket controls. */
+header.oz-mast .oz-edition-picker[open] { z-index: 1001; }
+/* OZ resource 096 */

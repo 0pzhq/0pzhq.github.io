@@ -1,0 +1,1188 @@
+{
+  "id": "how-it-works",
+  "route": "/ja/how-it-works/",
+  "label": "OZの仕組み",
+  "propositions": [
+    {
+      "id": "reason",
+      "label": "理由を見つける",
+      "headline": [
+        "やってみたいこと",
+        "ひとつから。"
+      ],
+      "description": "話題は共通の出発点。活動、問い、提供したいものからひとつ選ぶ。",
+      "skin": "exploring",
+      "explore": {
+        "href": "/ja/how-it-works/choose-a-topic/",
+        "label": "話題を選ぶ方法を見る"
+      },
+      "scenarios": [
+        {
+          "id": "reason-example",
+          "label": "会う理由を見つける。",
+          "scope": "concept",
+          "map": 0,
+          "context": "どこから始める？",
+          "identities": [
+            "exploring"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "あなた",
+              "x": 18,
+              "y": 29
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "チェス",
+              "x": 51,
+              "y": 79,
+              "href": "/app/?topic=oz%3Aactivity%3Aplay-chess"
+            },
+            {
+              "id": "move",
+              "kind": "action",
+              "label": "話題を選ぶ",
+              "x": 50,
+              "y": 39,
+              "href": "/ja/how-it-works/choose-a-topic/"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "別のチェスプレイヤー",
+              "x": 81,
+              "y": 29
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "move",
+              "state": "possible"
+            },
+            {
+              "from": "move",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "もう一戦したい相手と、初めてのゲーム。",
+            "detail": "好きなこと、必要なこと、提供したいこと、やってみたいことを選ぶ。",
+            "href": "/ja/world-of-possibilities/games-hobbies/#scene-8933bccc2ac739d1"
+          },
+          "source": {
+            "html": "/how-it-works/index.html #home-hardcore",
+            "point": "0",
+            "question": "Where do you start?",
+            "heading": "Find a reason to meet.",
+            "subtitle": "A new possibility.",
+            "panelText": "Choose something you like, need, want to offer or want to do.",
+            "explore": "/how-it-works/choose-a-topic/",
+            "originalTopicId": "oz:activity:play-chess",
+            "originalPossibility": "A first game with someone who wants a second.",
+            "originalPossibilityHref": "/world-of-possibilities/games-hobbies/#scene-8933bccc2ac739d1"
+          },
+          "topic": "oz:activity:play-chess",
+          "stages": [
+            {
+              "id": "name-a-reason",
+              "label": "好きなことを選ぶ",
+              "nodes": [
+                {
+                  "id": "you",
+                  "kind": "participant",
+                  "label": "あなた",
+                  "x": 18,
+                  "y": 29
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "チェス",
+                  "x": 51,
+                  "y": 79,
+                  "href": "/app/?topic=oz%3Aactivity%3Aplay-chess"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "you",
+                  "to": "topic",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "話題にすると、アイデアに名前がつく。",
+                "href": "/app/?topic=oz%3Aactivity%3Aplay-chess"
+              },
+              "durationMs": 2200
+            },
+            {
+              "id": "find-the-topic",
+              "label": "関連する話題を見つける",
+              "nodes": [
+                {
+                  "id": "you",
+                  "kind": "participant",
+                  "label": "あなた",
+                  "x": 18,
+                  "y": 29
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "チェス",
+                  "x": 51,
+                  "y": 79,
+                  "href": "/app/?topic=oz%3Aactivity%3Aplay-chess"
+                },
+                {
+                  "id": "move",
+                  "kind": "action",
+                  "label": "話題を選ぶ",
+                  "x": 50,
+                  "y": 39,
+                  "href": "/ja/how-it-works/choose-a-topic/"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "you",
+                  "to": "move",
+                  "state": "possible"
+                },
+                {
+                  "from": "move",
+                  "to": "topic",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "対局したいときに「チェス」を開く。",
+                "href": "/app/?topic=oz%3Aactivity%3Aplay-chess"
+              },
+              "durationMs": 2200
+            },
+            {
+              "id": "someone-wants-a-game",
+              "label": "出会いの可能性",
+              "nodes": [
+                {
+                  "id": "you",
+                  "kind": "participant",
+                  "label": "あなた",
+                  "x": 18,
+                  "y": 29
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "チェス",
+                  "x": 51,
+                  "y": 79,
+                  "href": "/app/?topic=oz%3Aactivity%3Aplay-chess"
+                },
+                {
+                  "id": "move",
+                  "kind": "action",
+                  "label": "話題を選ぶ",
+                  "x": 50,
+                  "y": 39,
+                  "href": "/ja/how-it-works/choose-a-topic/"
+                },
+                {
+                  "id": "other",
+                  "kind": "participant",
+                  "label": "別のチェスプレイヤー",
+                  "x": 81,
+                  "y": 29
+                }
+              ],
+              "edges": [
+                {
+                  "from": "you",
+                  "to": "move",
+                  "state": "possible"
+                },
+                {
+                  "from": "move",
+                  "to": "topic",
+                  "state": "possible"
+                },
+                {
+                  "from": "other",
+                  "to": "topic",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "もう一戦したい相手と、初めてのゲーム。",
+                "detail": "好きなこと、必要なこと、提供したいこと、やってみたいことを選ぶ。",
+                "href": "/ja/world-of-possibilities/games-hobbies/#scene-8933bccc2ac739d1"
+              },
+              "durationMs": 2200
+            }
+          ]
+        },
+        {
+          "id": "spark-5",
+          "label": "テニスの相手を探す",
+          "scope": "concept",
+          "map": 1,
+          "context": "会う別の理由",
+          "identities": [
+            "exploring"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "あなた",
+              "x": 19,
+              "y": 32,
+              "detail": "会う別の理由",
+              "identity": "exploring"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "テニスの相手を探す",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Afind-a-tennis-partner"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "パートナー候補",
+              "x": 81,
+              "y": 32,
+              "detail": "同じ活動を探している。"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "余っていたラケットが、いつもの日曜日になる。",
+            "href": "/app/?topic=oz%3Aactivity%3Afind-a-tennis-partner"
+          },
+          "source": {
+            "html": "/how-it-works/index.html#spark-5",
+            "topicId": "oz:activity:find-a-tennis-partner",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Afind-a-tennis-partner"
+          },
+          "topic": "oz:activity:find-a-tennis-partner"
+        }
+      ]
+    },
+    {
+      "id": "share",
+      "label": "合うものを見せる",
+      "headline": [
+        "何をしに来たのか、",
+        "相手にも伝える。"
+      ],
+      "description": "この話題に合うペルソナと、関心、気分、意図のうち見せたいものを選ぶ。",
+      "skin": "connecting",
+      "explore": {
+        "href": "/ja/how-it-works/express-your-intention/",
+        "label": "意図を表す方法を見る"
+      },
+      "scenarios": [
+        {
+          "id": "share-example",
+          "label": "何をしに来たのかを伝える。",
+          "scope": "concept",
+          "map": 1,
+          "context": "何を共有できる？",
+          "identities": [
+            "connecting"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "あなた",
+              "x": 18,
+              "y": 29
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "共同創業者を見つける",
+              "x": 51,
+              "y": 79,
+              "href": "/app/?topic=oz%3Aactivity%3Afind-a-cofounder"
+            },
+            {
+              "id": "move",
+              "kind": "action",
+              "label": "表現することを選ぶ",
+              "x": 50,
+              "y": 39,
+              "href": "/ja/how-it-works/express-your-intention/"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "一緒に取り組めそうな人",
+              "x": 81,
+              "y": 29
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "move",
+              "state": "possible"
+            },
+            {
+              "from": "move",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "試作品を見せて、と言ってくれる人。",
+            "detail": "共有したい関心事、気分、意図を選んで示す。",
+            "href": "/ja/opportunities/find-a-cofounder/#scene-048e27764636f34e"
+          },
+          "source": {
+            "html": "/how-it-works/index.html #home-hardcore",
+            "point": "1",
+            "question": "What can you share?",
+            "heading": "Let others know what you are there for.",
+            "subtitle": "A reason to meet.",
+            "panelText": "Show the relevant interests, mood or intentions you choose to share.",
+            "explore": "/how-it-works/express-your-intention/",
+            "originalTopicId": "oz:activity:find-a-cofounder",
+            "originalPossibility": "The person who asks to see your prototype.",
+            "originalPossibilityHref": "/opportunities/find-a-cofounder/#scene-048e27764636f34e",
+            "demo": "enrol",
+            "options": [
+              "OFF",
+              "ENROLLED"
+            ]
+          },
+          "topic": "oz:activity:find-a-cofounder",
+          "stages": [
+            {
+              "id": "participation-0",
+              "label": "オフ",
+              "nodes": [
+                {
+                  "id": "you",
+                  "kind": "participant",
+                  "label": "あなた",
+                  "x": 18,
+                  "y": 29
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "共同創業者を見つける",
+                  "x": 51,
+                  "y": 79,
+                  "href": "/app/?topic=oz%3Aactivity%3Afind-a-cofounder"
+                },
+                {
+                  "id": "move",
+                  "kind": "action",
+                  "label": "表現することを選ぶ",
+                  "x": 50,
+                  "y": 39,
+                  "href": "/ja/how-it-works/express-your-intention/"
+                },
+                {
+                  "id": "other",
+                  "kind": "participant",
+                  "label": "一緒に取り組めそうな人",
+                  "x": 81,
+                  "y": 29
+                }
+              ],
+              "edges": [
+                {
+                  "from": "you",
+                  "to": "move",
+                  "state": "possible"
+                },
+                {
+                  "from": "move",
+                  "to": "topic",
+                  "state": "possible"
+                },
+                {
+                  "from": "other",
+                  "to": "topic",
+                  "state": "blocked"
+                }
+              ],
+              "outcome": {
+                "title": "参加はオフのまま。",
+                "detail": "例：参加をオフにしている間は、ほかの人がこの話題を通じて見つけることはできない。",
+                "href": "/app/?topic=oz%3Aactivity%3Afind-a-cofounder"
+              },
+              "durationMs": 2200
+            },
+            {
+              "id": "participation-1",
+              "label": "参加登録済み",
+              "nodes": [
+                {
+                  "id": "you",
+                  "kind": "participant",
+                  "label": "あなた",
+                  "x": 18,
+                  "y": 29
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "共同創業者を見つける",
+                  "x": 51,
+                  "y": 79,
+                  "href": "/app/?topic=oz%3Aactivity%3Afind-a-cofounder"
+                },
+                {
+                  "id": "move",
+                  "kind": "action",
+                  "label": "表現することを選ぶ",
+                  "x": 50,
+                  "y": 39,
+                  "href": "/ja/how-it-works/express-your-intention/"
+                },
+                {
+                  "id": "other",
+                  "kind": "participant",
+                  "label": "一緒に取り組めそうな人",
+                  "x": 81,
+                  "y": 29
+                }
+              ],
+              "edges": [
+                {
+                  "from": "you",
+                  "to": "move",
+                  "state": "possible"
+                },
+                {
+                  "from": "move",
+                  "to": "topic",
+                  "state": "possible"
+                },
+                {
+                  "from": "other",
+                  "to": "topic",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "ほかの人がこの表現を見つけられる。",
+                "detail": "例：参加が有効なら、この話題で選んだ表現がほかの人に見える場合がある。",
+                "href": "/app/?topic=oz%3Aactivity%3Afind-a-cofounder"
+              },
+              "durationMs": 2200
+            }
+          ]
+        },
+        {
+          "id": "spark-6",
+          "label": "一緒に曲を作る",
+          "scope": "concept",
+          "map": 2,
+          "context": "会う別の理由",
+          "identities": [
+            "connecting"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "あなた",
+              "x": 19,
+              "y": 32,
+              "detail": "会う別の理由",
+              "identity": "connecting"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "一緒に曲を作る",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Amake-a-track-together"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "パートナー候補",
+              "x": 81,
+              "y": 32,
+              "detail": "同じ活動を探している。"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "書きかけのサビを、そこにベースラインを聴く人へ送る。",
+            "href": "/app/?topic=oz%3Aactivity%3Amake-a-track-together"
+          },
+          "source": {
+            "html": "/how-it-works/index.html#spark-6",
+            "topicId": "oz:activity:make-a-track-together",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Amake-a-track-together"
+          },
+          "topic": "oz:activity:make-a-track-together"
+        }
+      ]
+    },
+    {
+      "id": "spot",
+      "label": "スポットを作る",
+      "headline": [
+        "そのアイデアを",
+        "誰かが見つけられる場所に。"
+      ],
+      "description": "スポットは、誰かが見つけられる招待。やってみたいことを出して、興味があるかどうかは相手に選んでもらう。",
+      "skin": "offering",
+      "explore": {
+        "href": "/ja/how-it-works/create-a-spot/",
+        "label": "スポットを作る方法を見る"
+      },
+      "scenarios": [
+        {
+          "id": "spot-example",
+          "label": "誰かがあなたを見つけるきっかけを作る。",
+          "scope": "concept",
+          "map": 2,
+          "context": "どうやって出会う？",
+          "identities": [
+            "organizing"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "あなた",
+              "x": 18,
+              "y": 29
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "OZで「手品を一つ覚える」を開く",
+              "x": 51,
+              "y": 79,
+              "href": "/app/?topic=oz%3Aactivity%3Alearn-a-magic-trick"
+            },
+            {
+              "id": "move",
+              "kind": "action",
+              "label": "スポットを作る",
+              "x": 50,
+              "y": 39,
+              "href": "/ja/how-it-works/create-a-spot/"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "辛抱強い先生",
+              "x": 81,
+              "y": 29
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "move",
+              "state": "possible"
+            },
+            {
+              "from": "move",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "ひとつの手品、根気強い先生。その先に、驚く友人が一人。",
+            "detail": "アイデアや活動をスポットとして表に出す。",
+            "href": "/ja/world-of-possibilities/a-world-of-play/#scene-d396acf614854a94"
+          },
+          "source": {
+            "html": "/how-it-works/index.html #home-hardcore",
+            "point": "2",
+            "question": "How do you meet?",
+            "heading": "Create a reason for someone to find you.",
+            "subtitle": "A different perspective.",
+            "panelText": "Put an idea or activity into the world as a Spot.",
+            "explore": "/how-it-works/create-a-spot/",
+            "originalTopicId": "oz:activity:learn-a-magic-trick",
+            "originalPossibility": "One trick, one patient teacher, one astonished friend later.",
+            "originalPossibilityHref": "/world-of-possibilities/a-world-of-play/#scene-d396acf614854a94"
+          },
+          "topic": "oz:activity:learn-a-magic-trick",
+          "stages": [
+            {
+              "id": "think-of-a-spot",
+              "label": "活動を選ぶ",
+              "nodes": [
+                {
+                  "id": "you",
+                  "kind": "participant",
+                  "label": "あなた",
+                  "x": 18,
+                  "y": 29
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "OZで「手品を一つ覚える」を開く",
+                  "x": 51,
+                  "y": 79,
+                  "href": "/app/?topic=oz%3Aactivity%3Alearn-a-magic-trick"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "you",
+                  "to": "topic",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "覚えたいコツをひとつ選ぶ。",
+                "href": "/app/?topic=oz%3Aactivity%3Alearn-a-magic-trick"
+              },
+              "durationMs": 2200
+            },
+            {
+              "id": "place-the-invitation",
+              "label": "スポットを見つけてもらえるようにする",
+              "nodes": [
+                {
+                  "id": "you",
+                  "kind": "participant",
+                  "label": "あなた",
+                  "x": 18,
+                  "y": 29
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "OZで「手品を一つ覚える」を開く",
+                  "x": 51,
+                  "y": 79,
+                  "href": "/app/?topic=oz%3Aactivity%3Alearn-a-magic-trick"
+                },
+                {
+                  "id": "move",
+                  "kind": "action",
+                  "label": "スポットを作る",
+                  "x": 50,
+                  "y": 39,
+                  "href": "/ja/how-it-works/create-a-spot/"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "you",
+                  "to": "move",
+                  "state": "possible"
+                },
+                {
+                  "from": "move",
+                  "to": "topic",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "その活動への招待を作る。",
+                "href": "/ja/how-it-works/create-a-spot/"
+              },
+              "durationMs": 2200
+            },
+            {
+              "id": "spot-discovered",
+              "label": "見つける人がいる",
+              "nodes": [
+                {
+                  "id": "you",
+                  "kind": "participant",
+                  "label": "あなた",
+                  "x": 18,
+                  "y": 29
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "OZで「手品を一つ覚える」を開く",
+                  "x": 51,
+                  "y": 79,
+                  "href": "/app/?topic=oz%3Aactivity%3Alearn-a-magic-trick"
+                },
+                {
+                  "id": "move",
+                  "kind": "action",
+                  "label": "スポットを作る",
+                  "x": 50,
+                  "y": 39,
+                  "href": "/ja/how-it-works/create-a-spot/"
+                },
+                {
+                  "id": "other",
+                  "kind": "participant",
+                  "label": "辛抱強い先生",
+                  "x": 81,
+                  "y": 29
+                }
+              ],
+              "edges": [
+                {
+                  "from": "you",
+                  "to": "move",
+                  "state": "possible"
+                },
+                {
+                  "from": "move",
+                  "to": "topic",
+                  "state": "possible"
+                },
+                {
+                  "from": "other",
+                  "to": "topic",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "ひとつの手品、根気強い先生。その先に、驚く友人が一人。",
+                "detail": "アイデアや活動をスポットとして表に出す。",
+                "href": "/ja/world-of-possibilities/a-world-of-play/#scene-d396acf614854a94"
+              },
+              "durationMs": 2200
+            }
+          ]
+        },
+        {
+          "id": "spark-7",
+          "label": "コーヒーを飲みに会う",
+          "scope": "concept",
+          "map": 3,
+          "context": "会う別の理由",
+          "identities": [
+            "organizing"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "あなた",
+              "x": 19,
+              "y": 32,
+              "detail": "会う別の理由",
+              "identity": "organizing"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "コーヒーを飲みに会う",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Ameet-for-coffee"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "パートナー候補",
+              "x": 81,
+              "y": 32,
+              "detail": "同じ活動を探している。"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "もう一杯が必要になる会話。",
+            "href": "/app/?topic=oz%3Aactivity%3Ameet-for-coffee"
+          },
+          "source": {
+            "html": "/how-it-works/index.html#spark-7",
+            "topicId": "oz:activity:meet-for-coffee",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Ameet-for-coffee"
+          },
+          "topic": "oz:activity:meet-for-coffee"
+        }
+      ]
+    },
+    {
+      "id": "connection",
+      "label": "会話を続ける",
+      "headline": [
+        "いい出会いには、",
+        "続きがある。"
+      ],
+      "description": "会いたい人を見つけたら、紹介を使う。ふたりの準備ができたら、会話を続けられる。",
+      "skin": "soft",
+      "explore": {
+        "href": "/ja/how-it-works/meet-and-continue/",
+        "label": "会ってから次につなげる方法を見る"
+      },
+      "scenarios": [
+        {
+          "id": "connection-example",
+          "label": "いい出会いを次につなげる。",
+          "scope": "concept",
+          "map": 3,
+          "context": "その次は？",
+          "identities": [
+            "get-close"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "あなた",
+              "x": 18,
+              "y": 29
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "OZで「自主制作の小冊子（ZINE）を作る」を開く",
+              "x": 51,
+              "y": 79,
+              "href": "/app/?topic=oz%3Aactivity%3Amake-a-zine"
+            },
+            {
+              "id": "move",
+              "kind": "action",
+              "label": "人を紹介する",
+              "x": 50,
+              "y": 39,
+              "href": "/ja/how-it-works/meet-and-continue/"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "同じことに夢中な人",
+              "x": 81,
+              "y": 29
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "move",
+              "state": "possible"
+            },
+            {
+              "from": "move",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "その変わった熱中には、創刊号を作る価値があると言う人。",
+            "detail": "気になる相手に出会ったら、自己紹介をしてみましょう。つながりを保ち、双方が望むときに会話を続けられます。",
+            "href": "/ja/world-of-possibilities/a-world-of-creation/#scene-391ba9125b7ada5c"
+          },
+          "source": {
+            "html": "/how-it-works/index.html #home-hardcore",
+            "point": "3",
+            "question": "What happens next?",
+            "heading": "Give a good encounter a future.",
+            "subtitle": "A place to begin.",
+            "panelText": "When you meet somebody interesting, make an introduction. Keep the connection and continue the conversation when both of you are ready.",
+            "explore": "/how-it-works/meet-and-continue/",
+            "originalTopicId": "oz:activity:make-a-zine",
+            "originalPossibility": "Someone who says your strange obsession deserves a first issue.",
+            "originalPossibilityHref": "/world-of-possibilities/a-world-of-creation/#scene-391ba9125b7ada5c"
+          },
+          "topic": "oz:activity:make-a-zine",
+          "stages": [
+            {
+              "id": "see-the-possibility",
+              "label": "誰かを見つける",
+              "nodes": [
+                {
+                  "id": "you",
+                  "kind": "participant",
+                  "label": "あなた",
+                  "x": 18,
+                  "y": 29
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "OZで「自主制作の小冊子（ZINE）を作る」を開く",
+                  "x": 51,
+                  "y": 79,
+                  "href": "/app/?topic=oz%3Aactivity%3Amake-a-zine"
+                },
+                {
+                  "id": "other",
+                  "kind": "participant",
+                  "label": "同じことに夢中な人",
+                  "x": 81,
+                  "y": 29
+                }
+              ],
+              "edges": [
+                {
+                  "from": "you",
+                  "to": "topic",
+                  "state": "possible"
+                },
+                {
+                  "from": "other",
+                  "to": "topic",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "ふたりとも、話す理由がある。",
+                "href": "/app/?topic=oz%3Aactivity%3Amake-a-zine"
+              },
+              "durationMs": 2200
+            },
+            {
+              "id": "approach",
+              "label": "人を紹介する",
+              "nodes": [
+                {
+                  "id": "you",
+                  "kind": "participant",
+                  "label": "あなた",
+                  "x": 18,
+                  "y": 29
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "OZで「自主制作の小冊子（ZINE）を作る」を開く",
+                  "x": 51,
+                  "y": 79,
+                  "href": "/app/?topic=oz%3Aactivity%3Amake-a-zine"
+                },
+                {
+                  "id": "move",
+                  "kind": "action",
+                  "label": "人を紹介する",
+                  "x": 50,
+                  "y": 39,
+                  "href": "/ja/how-it-works/meet-and-continue/"
+                },
+                {
+                  "id": "other",
+                  "kind": "participant",
+                  "label": "同じことに夢中な人",
+                  "x": 81,
+                  "y": 29
+                }
+              ],
+              "edges": [
+                {
+                  "from": "you",
+                  "to": "move",
+                  "state": "possible"
+                },
+                {
+                  "from": "move",
+                  "to": "other",
+                  "state": "possible"
+                },
+                {
+                  "from": "other",
+                  "to": "topic",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "気になった人に声をかける。",
+                "href": "/ja/how-it-works/meet-and-continue/"
+              },
+              "durationMs": 2200
+            },
+            {
+              "id": "continue",
+              "label": "ふたりとも続けることを選ぶ",
+              "nodes": [
+                {
+                  "id": "you",
+                  "kind": "participant",
+                  "label": "あなた",
+                  "x": 18,
+                  "y": 29
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "OZで「自主制作の小冊子（ZINE）を作る」を開く",
+                  "x": 51,
+                  "y": 79,
+                  "href": "/app/?topic=oz%3Aactivity%3Amake-a-zine"
+                },
+                {
+                  "id": "move",
+                  "kind": "action",
+                  "label": "人を紹介する",
+                  "x": 50,
+                  "y": 39,
+                  "href": "/ja/how-it-works/meet-and-continue/"
+                },
+                {
+                  "id": "other",
+                  "kind": "participant",
+                  "label": "同じことに夢中な人",
+                  "x": 81,
+                  "y": 29
+                }
+              ],
+              "edges": [
+                {
+                  "from": "you",
+                  "to": "move",
+                  "state": "match"
+                },
+                {
+                  "from": "move",
+                  "to": "other",
+                  "state": "match"
+                },
+                {
+                  "from": "other",
+                  "to": "topic",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "その変わった熱中には、創刊号を作る価値があると言う人。",
+                "detail": "気になる相手に出会ったら、自己紹介をしてみましょう。つながりを保ち、双方が望むときに会話を続けられます。",
+                "href": "/ja/world-of-possibilities/a-world-of-creation/#scene-391ba9125b7ada5c"
+              },
+              "durationMs": 2200
+            }
+          ]
+        },
+        {
+          "id": "spark-8",
+          "label": "みんなで使う庭をつくる",
+          "scope": "concept",
+          "map": 0,
+          "context": "会う別の理由",
+          "identities": [
+            "get-close"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "あなた",
+              "x": 19,
+              "y": 32,
+              "detail": "会う別の理由",
+              "identity": "get-close"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "みんなで使う庭をつくる",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Aplant-a-community-garden"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "パートナー候補",
+              "x": 81,
+              "y": 32,
+              "detail": "同じ活動を探している。"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "ひと区画の土を分かち合い、ひと夏かけて確かめる。",
+            "href": "/app/?topic=oz%3Aactivity%3Aplant-a-community-garden"
+          },
+          "source": {
+            "html": "/how-it-works/index.html#spark-8",
+            "topicId": "oz:activity:plant-a-community-garden",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Aplant-a-community-garden"
+          },
+          "topic": "oz:activity:plant-a-community-garden"
+        }
+      ]
+    }
+  ],
+  "timing": {
+    "scenarioMs": 2000,
+    "propositionMs": 6000
+  }
+}

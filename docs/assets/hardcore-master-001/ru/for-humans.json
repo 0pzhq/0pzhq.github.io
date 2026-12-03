@@ -1,0 +1,1088 @@
+{
+  "id": "for-humans",
+  "route": "/ru/for-humans/",
+  "label": "Для людей",
+  "propositions": [
+    {
+      "id": "look-around",
+      "label": "Сначала осмотритесь",
+      "headline": [
+        "Посмотрите, кто здесь.",
+        "Решите потом."
+      ],
+      "skin": "nosy",
+      "description": "Откройте приложение в браузере и исследуйте. Новый аккаунт не нужен.",
+      "explore": {
+        "href": "/ru/for-humans/just-enter/",
+        "label": "Попробовать изучить OZ"
+      },
+      "scenarios": [
+        {
+          "id": "look-around-illustration",
+          "label": "Посмотрите, что есть, прежде чем брать на себя обязательства.",
+          "scope": "concept",
+          "map": 0,
+          "context": "Поиск в браузере перед участием",
+          "topic": {
+            "id": "oz:activity:make-me-laugh",
+            "label": "Рассмешить меня",
+            "href": "/ru/world-of-possibilities/people-relationships/meet-for-coffee/#scene-3977b2a326677cd4"
+          },
+          "identities": [],
+          "nodes": [
+            {
+              "id": "visitor",
+              "kind": "person",
+              "label": "Вы изучаете варианты",
+              "x": 18,
+              "y": 34
+            },
+            {
+              "id": "browser",
+              "kind": "step",
+              "label": "OZ в вашем браузере",
+              "x": 50,
+              "y": 23
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Рассмешите меня",
+              "x": 75,
+              "y": 43,
+              "href": "/ru/world-of-possibilities/people-relationships/meet-for-coffee/#scene-3977b2a326677cd4"
+            },
+            {
+              "id": "connection",
+              "kind": "opportunity",
+              "label": "Посмеяться за кофе",
+              "x": 56,
+              "y": 76
+            }
+          ],
+          "edges": [
+            {
+              "from": "visitor",
+              "to": "browser",
+              "label": "Открыть",
+              "state": "possible"
+            },
+            {
+              "from": "browser",
+              "to": "topic",
+              "label": "Посмотреть",
+              "state": "possible"
+            },
+            {
+              "from": "topic",
+              "to": "connection",
+              "label": "Повод встретиться",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "Кофе и смех.",
+            "detail": "Сначала можно осмотреться и потом решить, участвовать ли.",
+            "href": "/ru/world-of-possibilities/people-relationships/meet-for-coffee/#scene-3977b2a326677cd4"
+          },
+          "notes": [
+            "Кто-то начинает смеяться ещё до конца вашей ужасной шутки."
+          ],
+          "stages": [
+            {
+              "id": "open",
+              "label": "Открыть OZ",
+              "nodes": [
+                {
+                  "id": "visitor",
+                  "kind": "person",
+                  "label": "Вы изучаете варианты",
+                  "x": 18,
+                  "y": 34
+                },
+                {
+                  "id": "browser",
+                  "kind": "step",
+                  "label": "OZ в вашем браузере",
+                  "x": 50,
+                  "y": 23
+                }
+              ],
+              "edges": [
+                {
+                  "from": "visitor",
+                  "to": "browser",
+                  "label": "Открыть",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Присмотритесь.",
+                "detail": "Начните в браузере без создания нового аккаунта."
+              }
+            },
+            {
+              "id": "notice",
+              "label": "Обратите внимание на занятие",
+              "nodes": [
+                {
+                  "id": "visitor",
+                  "kind": "person",
+                  "label": "Вы изучаете варианты",
+                  "x": 18,
+                  "y": 34
+                },
+                {
+                  "id": "browser",
+                  "kind": "step",
+                  "label": "OZ в вашем браузере",
+                  "x": 50,
+                  "y": 23
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Рассмешите меня",
+                  "x": 75,
+                  "y": 43,
+                  "href": "/ru/world-of-possibilities/people-relationships/meet-for-coffee/#scene-3977b2a326677cd4"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "visitor",
+                  "to": "browser",
+                  "label": "Открыть",
+                  "state": "possible"
+                },
+                {
+                  "from": "browser",
+                  "to": "topic",
+                  "label": "Посмотреть",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Посмотрите, что вам близко.",
+                "detail": "Простой интерес даёт точку входа."
+              }
+            },
+            {
+              "id": "decide",
+              "label": "Решите, хотите ли присоединиться",
+              "nodes": [
+                {
+                  "id": "visitor",
+                  "kind": "person",
+                  "label": "Вы изучаете варианты",
+                  "x": 18,
+                  "y": 34
+                },
+                {
+                  "id": "browser",
+                  "kind": "step",
+                  "label": "OZ в вашем браузере",
+                  "x": 50,
+                  "y": 23
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Рассмешите меня",
+                  "x": 75,
+                  "y": 43,
+                  "href": "/ru/world-of-possibilities/people-relationships/meet-for-coffee/#scene-3977b2a326677cd4"
+                },
+                {
+                  "id": "connection",
+                  "kind": "opportunity",
+                  "label": "Посмеяться за кофе",
+                  "x": 56,
+                  "y": 76
+                }
+              ],
+              "edges": [
+                {
+                  "from": "visitor",
+                  "to": "browser",
+                  "label": "Открыть",
+                  "state": "possible"
+                },
+                {
+                  "from": "browser",
+                  "to": "topic",
+                  "label": "Посмотреть",
+                  "state": "possible"
+                },
+                {
+                  "from": "topic",
+                  "to": "connection",
+                  "label": "Повод встретиться",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "Кофе и смех.",
+                "detail": "Сначала можно осмотреться и потом решить, участвовать ли.",
+                "href": "/ru/world-of-possibilities/people-relationships/meet-for-coffee/#scene-3977b2a326677cd4"
+              }
+            }
+          ],
+          "source": {
+            "route": "/for-humans/",
+            "dom": "template[data-fold-template='0']",
+            "legacyQuestion": "Want to just look around?",
+            "legacyTitle": "See what is there before making a commitment.",
+            "legacyExplanation": "Open the application in your browser and explore. No new account to open.",
+            "legacyExplore": "/for-humans/just-enter/",
+            "legacyScenario": {
+              "id": "oz:activity:make-me-laugh",
+              "href": "/world-of-possibilities/people-relationships/meet-for-coffee/#scene-3977b2a326677cd4",
+              "label": "Someone whose laugh starts before you finish the terrible joke.",
+              "anchor": "scene-3977b2a326677cd4"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "many-sides",
+      "label": "Дайте место разным сторонам жизни",
+      "headline": [
+        "Разные стороны вас.",
+        "Разная компания."
+      ],
+      "skin": "connecting",
+      "description": "Используйте разные персоны для разных интересов и связей.",
+      "explore": {
+        "href": "/ru/for-humans/your-own-worlds/",
+        "label": "Познакомиться с персонами"
+      },
+      "scenarios": [
+        {
+          "id": "many-sides-illustration",
+          "label": "Оставьте место для разных сторон своей жизни.",
+          "scope": "concept",
+          "map": 1,
+          "context": "Выберите персону для встречи на просмотре фильма.",
+          "topic": {
+            "id": "oz:activity:watch-a-terrible-movie",
+            "label": "Посмотреть ужасно плохой фильм",
+            "href": "/ru/opportunities/find-your-people/#scene-12a65ca982669fbe"
+          },
+          "identities": [
+            "connecting"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "person",
+              "label": "Один человек",
+              "x": 50,
+              "y": 14
+            },
+            {
+              "id": "active",
+              "kind": "persona",
+              "label": "Персона для кино",
+              "x": 22,
+              "y": 48
+            },
+            {
+              "id": "other",
+              "kind": "persona",
+              "label": "Другая сторона вас",
+              "x": 79,
+              "y": 47
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Ужасный фильм",
+              "x": 24,
+              "y": 80,
+              "href": "/ru/opportunities/find-your-people/#scene-12a65ca982669fbe"
+            },
+            {
+              "id": "peer",
+              "kind": "person",
+              "label": "Один возможный участник",
+              "x": 76,
+              "y": 81
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "active",
+              "label": "Ваш выбор",
+              "state": "match"
+            },
+            {
+              "from": "you",
+              "to": "other",
+              "label": "Отдельный контекст",
+              "state": "possible"
+            },
+            {
+              "from": "active",
+              "to": "topic",
+              "label": "Чем вы делитесь",
+              "state": "match"
+            },
+            {
+              "from": "topic",
+              "to": "peer",
+              "label": "Общий повод",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "Компания для просмотра фильма.",
+            "detail": "Кто-то ещё хочет посмотреть фильм, который друзья отказываются пересматривать.",
+            "href": "/ru/opportunities/find-your-people/#scene-12a65ca982669fbe"
+          },
+          "notes": [
+            "Спутник для фильма, который друзья отказываются смотреть снова."
+          ],
+          "stages": [
+            {
+              "id": "choose",
+              "label": "Выберите персону",
+              "nodes": [
+                {
+                  "id": "you",
+                  "kind": "person",
+                  "label": "Один человек",
+                  "x": 50,
+                  "y": 14
+                },
+                {
+                  "id": "active",
+                  "kind": "persona",
+                  "label": "Персона для кино",
+                  "x": 22,
+                  "y": 48
+                },
+                {
+                  "id": "other",
+                  "kind": "persona",
+                  "label": "Другая сторона вас",
+                  "x": 79,
+                  "y": 47
+                }
+              ],
+              "edges": [
+                {
+                  "from": "you",
+                  "to": "active",
+                  "label": "Ваш выбор",
+                  "state": "match"
+                },
+                {
+                  "from": "you",
+                  "to": "other",
+                  "label": "Отдельный контекст",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Один человек, разные контексты.",
+                "detail": "Выберите персону для этой встречи."
+              }
+            },
+            {
+              "id": "share",
+              "label": "Выберите, чем поделиться",
+              "nodes": [
+                {
+                  "id": "you",
+                  "kind": "person",
+                  "label": "Один человек",
+                  "x": 50,
+                  "y": 14
+                },
+                {
+                  "id": "active",
+                  "kind": "persona",
+                  "label": "Персона для кино",
+                  "x": 22,
+                  "y": 48
+                },
+                {
+                  "id": "other",
+                  "kind": "persona",
+                  "label": "Другая сторона вас",
+                  "x": 79,
+                  "y": 47
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Ужасный фильм",
+                  "x": 24,
+                  "y": 80,
+                  "href": "/ru/opportunities/find-your-people/#scene-12a65ca982669fbe"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "you",
+                  "to": "active",
+                  "label": "Ваш выбор",
+                  "state": "match"
+                },
+                {
+                  "from": "you",
+                  "to": "other",
+                  "label": "Отдельный контекст",
+                  "state": "possible"
+                },
+                {
+                  "from": "active",
+                  "to": "topic",
+                  "label": "Чем вы делитесь",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "Только то, что к месту.",
+                "detail": "Поделитесь тем, что относится к этой встрече."
+              }
+            },
+            {
+              "id": "meet",
+              "label": "Повод встретиться",
+              "nodes": [
+                {
+                  "id": "you",
+                  "kind": "person",
+                  "label": "Один человек",
+                  "x": 50,
+                  "y": 14
+                },
+                {
+                  "id": "active",
+                  "kind": "persona",
+                  "label": "Персона для кино",
+                  "x": 22,
+                  "y": 48
+                },
+                {
+                  "id": "other",
+                  "kind": "persona",
+                  "label": "Другая сторона вас",
+                  "x": 79,
+                  "y": 47
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Ужасный фильм",
+                  "x": 24,
+                  "y": 80,
+                  "href": "/ru/opportunities/find-your-people/#scene-12a65ca982669fbe"
+                },
+                {
+                  "id": "peer",
+                  "kind": "person",
+                  "label": "Один возможный участник",
+                  "x": 76,
+                  "y": 81
+                }
+              ],
+              "edges": [
+                {
+                  "from": "you",
+                  "to": "active",
+                  "label": "Ваш выбор",
+                  "state": "match"
+                },
+                {
+                  "from": "you",
+                  "to": "other",
+                  "label": "Отдельный контекст",
+                  "state": "possible"
+                },
+                {
+                  "from": "active",
+                  "to": "topic",
+                  "label": "Чем вы делитесь",
+                  "state": "match"
+                },
+                {
+                  "from": "topic",
+                  "to": "peer",
+                  "label": "Общий повод",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "Компания для просмотра фильма.",
+                "detail": "Кто-то ещё хочет посмотреть фильм, который друзья отказываются пересматривать.",
+                "href": "/ru/opportunities/find-your-people/#scene-12a65ca982669fbe"
+              }
+            }
+          ],
+          "source": {
+            "route": "/for-humans/",
+            "dom": "template[data-fold-template='1']",
+            "legacyQuestion": "Who do you want to be?",
+            "legacyTitle": "Keep more than one side of your life active.",
+            "legacyExplanation": "Use different Personas for different interests and connections.",
+            "legacyExplore": "/for-humans/your-own-worlds/",
+            "legacyScenario": {
+              "id": "oz:activity:watch-a-terrible-movie",
+              "href": "/opportunities/find-your-people/#scene-12a65ca982669fbe",
+              "label": "A companion for the film your friends refuse to watch again.",
+              "anchor": "scene-12a65ca982669fbe"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "something-to-do",
+      "label": "Найти занятие",
+      "headline": [
+        "Свободный вечер.",
+        "Приятная компания."
+      ],
+      "skin": "exploring",
+      "description": "Найдите вопрос, занятие или кого-то, кому хочется поиграть.",
+      "explore": {
+        "href": "/ru/for-humans/something-to-do/",
+        "label": "Найти занятие"
+      },
+      "scenarios": [
+        {
+          "id": "something-to-do-illustration",
+          "label": "Есть способ провести свободный вечер лучше.",
+          "scope": "local",
+          "map": 0,
+          "context": "Вечер с поводом собраться",
+          "topic": {
+            "id": "oz:activity:brew-coffee-together",
+            "label": "Вместе сварить кофе",
+            "href": "/ru/world-of-possibilities/food-drink/#scene-51f2acd9b964abd3"
+          },
+          "identities": [],
+          "nodes": [
+            {
+              "id": "left",
+              "kind": "person",
+              "label": "Вы свободны сегодня вечером",
+              "x": 18,
+              "y": 24
+            },
+            {
+              "id": "right",
+              "kind": "person",
+              "label": "Любитель кофе",
+              "x": 82,
+              "y": 23
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Заварить кофе вместе",
+              "x": 50,
+              "y": 48,
+              "href": "/ru/world-of-possibilities/food-drink/#scene-51f2acd9b964abd3"
+            },
+            {
+              "id": "result",
+              "kind": "opportunity",
+              "label": "Сравнить способы заваривания",
+              "x": 50,
+              "y": 79
+            }
+          ],
+          "edges": [
+            {
+              "from": "left",
+              "to": "topic",
+              "label": "Повод другого человека",
+              "state": "possible"
+            },
+            {
+              "from": "right",
+              "to": "topic",
+              "label": "Повод другого человека",
+              "state": "possible"
+            },
+            {
+              "from": "topic",
+              "to": "result",
+              "label": "Вместе",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "Хороший вечер начинается здесь.",
+            "detail": "Выберите занятие, которым вам действительно приятно заняться вместе.",
+            "href": "/ru/world-of-possibilities/food-drink/#scene-51f2acd9b964abd3"
+          },
+          "notes": [
+            "Одержимый кофе человек даёт попробовать разницу."
+          ],
+          "stages": [
+            {
+              "id": "start",
+              "label": "Одна сторона истории",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "Вы свободны сегодня вечером",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Заварить кофе вместе",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/ru/world-of-possibilities/food-drink/#scene-51f2acd9b964abd3"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "Повод другого человека",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Повод обратиться к кому-то.",
+                "detail": "Поищите занятие, вопрос или приглашение сыграть."
+              }
+            },
+            {
+              "id": "reveal",
+              "label": "Общий повод",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "Вы свободны сегодня вечером",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "right",
+                  "kind": "person",
+                  "label": "Любитель кофе",
+                  "x": 82,
+                  "y": 23
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Заварить кофе вместе",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/ru/world-of-possibilities/food-drink/#scene-51f2acd9b964abd3"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "Повод другого человека",
+                  "state": "possible"
+                },
+                {
+                  "from": "right",
+                  "to": "topic",
+                  "label": "Повод другого человека",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Находится подходящий человек.",
+                "detail": "Знаток может объяснить, почему разный способ заваривания меняет вкус."
+              }
+            },
+            {
+              "id": "opportunity",
+              "label": "Новые возможности",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "Вы свободны сегодня вечером",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "right",
+                  "kind": "person",
+                  "label": "Любитель кофе",
+                  "x": 82,
+                  "y": 23
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Заварить кофе вместе",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/ru/world-of-possibilities/food-drink/#scene-51f2acd9b964abd3"
+                },
+                {
+                  "id": "result",
+                  "kind": "opportunity",
+                  "label": "Сравнить способы заваривания",
+                  "x": 50,
+                  "y": 79
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "Повод другого человека",
+                  "state": "possible"
+                },
+                {
+                  "from": "right",
+                  "to": "topic",
+                  "label": "Повод другого человека",
+                  "state": "possible"
+                },
+                {
+                  "from": "topic",
+                  "to": "result",
+                  "label": "Вместе",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "Хороший вечер начинается здесь.",
+                "detail": "Выберите занятие, которым вам действительно приятно заняться вместе.",
+                "href": "/ru/world-of-possibilities/food-drink/#scene-51f2acd9b964abd3"
+              }
+            }
+          ],
+          "source": {
+            "route": "/for-humans/",
+            "dom": "template[data-fold-template='2']",
+            "legacyQuestion": "Ready to meet?",
+            "legacyTitle": "A better way to spend a spare evening.",
+            "legacyExplanation": "Find a question, an activity or somebody who wants to play.",
+            "legacyExplore": "/for-humans/something-to-do/",
+            "legacyScenario": {
+              "id": "oz:activity:brew-coffee-together",
+              "href": "/world-of-possibilities/food-drink/#scene-51f2acd9b964abd3",
+              "label": "A coffee obsessive who lets you taste the difference.",
+              "anchor": "scene-51f2acd9b964abd3"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "your-choice",
+      "label": "Делитесь на своих условиях",
+      "headline": [
+        "Покажите ту сторону себя,",
+        "которая подходит к встрече."
+      ],
+      "skin": "soft",
+      "description": "Решите, какая персона и какие сведения уместны для этой встречи.",
+      "explore": {
+        "href": "/ru/for-humans/your-choice/",
+        "label": "Посмотреть, чем можно поделиться"
+      },
+      "scenarios": [
+        {
+          "id": "your-choice-illustration",
+          "label": "Для начала не нужно рассказывать о себе всё.",
+          "scope": "concept",
+          "map": 0,
+          "context": "Выберите то, что важно для этой встречи.",
+          "topic": {
+            "id": "oz:activity:share-an-awkward-silence",
+            "label": "Разделить неловкое молчание",
+            "href": "/ru/opportunities/feel-good-together/quiet-company/#scene-223a5cb5f33c4cdd"
+          },
+          "identities": [
+            "soft"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "person",
+              "label": "Один человек",
+              "x": 50,
+              "y": 14
+            },
+            {
+              "id": "active",
+              "kind": "persona",
+              "label": "Персона для тихой компании",
+              "x": 22,
+              "y": 48
+            },
+            {
+              "id": "other",
+              "kind": "persona",
+              "label": "Другая сторона вас",
+              "x": 79,
+              "y": 47
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Тихая компания",
+              "x": 24,
+              "y": 80,
+              "href": "/ru/opportunities/feel-good-together/quiet-company/#scene-223a5cb5f33c4cdd"
+            },
+            {
+              "id": "peer",
+              "kind": "person",
+              "label": "Один возможный участник",
+              "x": 76,
+              "y": 81
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "active",
+              "label": "Ваш выбор",
+              "state": "match"
+            },
+            {
+              "from": "you",
+              "to": "other",
+              "label": "Отдельный контекст",
+              "state": "possible"
+            },
+            {
+              "from": "active",
+              "to": "topic",
+              "label": "Чем вы делитесь",
+              "state": "match"
+            },
+            {
+              "from": "topic",
+              "to": "peer",
+              "label": "Общий повод",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "Уютная тишина.",
+            "detail": "Встретьтесь с тем, кто не торопится нарушить тишину.",
+            "href": "/ru/opportunities/feel-good-together/quiet-company/#scene-223a5cb5f33c4cdd"
+          },
+          "notes": [
+            "Человек, который не торопится заполнять тишину."
+          ],
+          "stages": [
+            {
+              "id": "choose",
+              "label": "Выберите персону",
+              "nodes": [
+                {
+                  "id": "you",
+                  "kind": "person",
+                  "label": "Один человек",
+                  "x": 50,
+                  "y": 14
+                },
+                {
+                  "id": "active",
+                  "kind": "persona",
+                  "label": "Персона для тихой компании",
+                  "x": 22,
+                  "y": 48
+                },
+                {
+                  "id": "other",
+                  "kind": "persona",
+                  "label": "Другая сторона вас",
+                  "x": 79,
+                  "y": 47
+                }
+              ],
+              "edges": [
+                {
+                  "from": "you",
+                  "to": "active",
+                  "label": "Ваш выбор",
+                  "state": "match"
+                },
+                {
+                  "from": "you",
+                  "to": "other",
+                  "label": "Отдельный контекст",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Один человек, разные контексты.",
+                "detail": "Выберите персону для этой встречи."
+              }
+            },
+            {
+              "id": "share",
+              "label": "Выберите, чем поделиться",
+              "nodes": [
+                {
+                  "id": "you",
+                  "kind": "person",
+                  "label": "Один человек",
+                  "x": 50,
+                  "y": 14
+                },
+                {
+                  "id": "active",
+                  "kind": "persona",
+                  "label": "Персона для тихой компании",
+                  "x": 22,
+                  "y": 48
+                },
+                {
+                  "id": "other",
+                  "kind": "persona",
+                  "label": "Другая сторона вас",
+                  "x": 79,
+                  "y": 47
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Тихая компания",
+                  "x": 24,
+                  "y": 80,
+                  "href": "/ru/opportunities/feel-good-together/quiet-company/#scene-223a5cb5f33c4cdd"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "you",
+                  "to": "active",
+                  "label": "Ваш выбор",
+                  "state": "match"
+                },
+                {
+                  "from": "you",
+                  "to": "other",
+                  "label": "Отдельный контекст",
+                  "state": "possible"
+                },
+                {
+                  "from": "active",
+                  "to": "topic",
+                  "label": "Чем вы делитесь",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "Только то, что к месту.",
+                "detail": "Поделитесь тем, что относится к этой встрече."
+              }
+            },
+            {
+              "id": "meet",
+              "label": "Повод встретиться",
+              "nodes": [
+                {
+                  "id": "you",
+                  "kind": "person",
+                  "label": "Один человек",
+                  "x": 50,
+                  "y": 14
+                },
+                {
+                  "id": "active",
+                  "kind": "persona",
+                  "label": "Персона для тихой компании",
+                  "x": 22,
+                  "y": 48
+                },
+                {
+                  "id": "other",
+                  "kind": "persona",
+                  "label": "Другая сторона вас",
+                  "x": 79,
+                  "y": 47
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Тихая компания",
+                  "x": 24,
+                  "y": 80,
+                  "href": "/ru/opportunities/feel-good-together/quiet-company/#scene-223a5cb5f33c4cdd"
+                },
+                {
+                  "id": "peer",
+                  "kind": "person",
+                  "label": "Один возможный участник",
+                  "x": 76,
+                  "y": 81
+                }
+              ],
+              "edges": [
+                {
+                  "from": "you",
+                  "to": "active",
+                  "label": "Ваш выбор",
+                  "state": "match"
+                },
+                {
+                  "from": "you",
+                  "to": "other",
+                  "label": "Отдельный контекст",
+                  "state": "possible"
+                },
+                {
+                  "from": "active",
+                  "to": "topic",
+                  "label": "Чем вы делитесь",
+                  "state": "match"
+                },
+                {
+                  "from": "topic",
+                  "to": "peer",
+                  "label": "Общий повод",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "Уютная тишина.",
+                "detail": "Встретьтесь с тем, кто не торопится нарушить тишину.",
+                "href": "/ru/opportunities/feel-good-together/quiet-company/#scene-223a5cb5f33c4cdd"
+              }
+            }
+          ],
+          "source": {
+            "route": "/for-humans/",
+            "dom": "template[data-fold-template='3']",
+            "legacyQuestion": "Can you begin today?",
+            "legacyTitle": "Start without telling the world everything.",
+            "legacyExplanation": "Decide which Persona and which details are relevant to the encounter.",
+            "legacyExplore": "/for-humans/your-choice/",
+            "legacyScenario": {
+              "id": "oz:activity:share-an-awkward-silence",
+              "href": "/opportunities/feel-good-together/quiet-company/#scene-223a5cb5f33c4cdd",
+              "label": "A person who doesn't rush to fill the quiet.",
+              "anchor": "scene-223a5cb5f33c4cdd"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "timing": {
+    "scenarioMs": 2000,
+    "propositionMs": 6000
+  }
+}

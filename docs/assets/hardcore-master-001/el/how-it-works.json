@@ -1,0 +1,1188 @@
+{
+  "id": "how-it-works",
+  "route": "/el/how-it-works/",
+  "label": "Πώς λειτουργεί",
+  "propositions": [
+    {
+      "id": "reason",
+      "label": "Βρες έναν λόγο",
+      "headline": [
+        "Ξεκίνα από κάτι",
+        "που θέλεις να κάνεις."
+      ],
+      "description": "Το θέμα είναι ένα κοινό σημείο εκκίνησης. Διάλεξε μια δραστηριότητα, μια ερώτηση ή κάτι που αξίζει να προσφέρεις.",
+      "skin": "exploring",
+      "explore": {
+        "href": "/el/how-it-works/choose-a-topic/",
+        "label": "Δες πώς να διαλέξεις ένα θέμα"
+      },
+      "scenarios": [
+        {
+          "id": "reason-example",
+          "label": "Βρες έναν λόγο να συναντηθείτε.",
+          "scope": "concept",
+          "map": 0,
+          "context": "Από πού ξεκινάς;",
+          "identities": [
+            "exploring"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "Εσύ",
+              "x": 18,
+              "y": 29
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Σκάκι",
+              "x": 51,
+              "y": 79,
+              "href": "/app/?topic=oz%3Aactivity%3Aplay-chess"
+            },
+            {
+              "id": "move",
+              "kind": "action",
+              "label": "Διάλεξε ένα θέμα",
+              "x": 50,
+              "y": 39,
+              "href": "/el/how-it-works/choose-a-topic/"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "Άλλος ένας σκακιστής",
+              "x": 81,
+              "y": 29
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "move",
+              "state": "possible"
+            },
+            {
+              "from": "move",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Μια πρώτη παρτίδα με κάποιον που θέλει και δεύτερη.",
+            "detail": "Επίλεξε κάτι που σου αρέσει, χρειάζεσαι, θέλεις να προσφέρεις ή να κάνεις.",
+            "href": "/el/world-of-possibilities/games-hobbies/#scene-8933bccc2ac739d1"
+          },
+          "source": {
+            "html": "/how-it-works/index.html #home-hardcore",
+            "point": "0",
+            "question": "Where do you start?",
+            "heading": "Find a reason to meet.",
+            "subtitle": "A new possibility.",
+            "panelText": "Choose something you like, need, want to offer or want to do.",
+            "explore": "/how-it-works/choose-a-topic/",
+            "originalTopicId": "oz:activity:play-chess",
+            "originalPossibility": "A first game with someone who wants a second.",
+            "originalPossibilityHref": "/world-of-possibilities/games-hobbies/#scene-8933bccc2ac739d1"
+          },
+          "topic": "oz:activity:play-chess",
+          "stages": [
+            {
+              "id": "name-a-reason",
+              "label": "Διάλεξε κάτι που σου αρέσει",
+              "nodes": [
+                {
+                  "id": "you",
+                  "kind": "participant",
+                  "label": "Εσύ",
+                  "x": 18,
+                  "y": 29
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Σκάκι",
+                  "x": 51,
+                  "y": 79,
+                  "href": "/app/?topic=oz%3Aactivity%3Aplay-chess"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "you",
+                  "to": "topic",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Ένα θέμα δίνει όνομα στην ιδέα.",
+                "href": "/app/?topic=oz%3Aactivity%3Aplay-chess"
+              },
+              "durationMs": 2200
+            },
+            {
+              "id": "find-the-topic",
+              "label": "Βρες το σχετικό θέμα",
+              "nodes": [
+                {
+                  "id": "you",
+                  "kind": "participant",
+                  "label": "Εσύ",
+                  "x": 18,
+                  "y": 29
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Σκάκι",
+                  "x": 51,
+                  "y": 79,
+                  "href": "/app/?topic=oz%3Aactivity%3Aplay-chess"
+                },
+                {
+                  "id": "move",
+                  "kind": "action",
+                  "label": "Διάλεξε ένα θέμα",
+                  "x": 50,
+                  "y": 39,
+                  "href": "/el/how-it-works/choose-a-topic/"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "you",
+                  "to": "move",
+                  "state": "possible"
+                },
+                {
+                  "from": "move",
+                  "to": "topic",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Άνοιξε το θέμα για το σκάκι όταν θες μια παρτίδα.",
+                "href": "/app/?topic=oz%3Aactivity%3Aplay-chess"
+              },
+              "durationMs": 2200
+            },
+            {
+              "id": "someone-wants-a-game",
+              "label": "Μια πιθανή συνάντηση",
+              "nodes": [
+                {
+                  "id": "you",
+                  "kind": "participant",
+                  "label": "Εσύ",
+                  "x": 18,
+                  "y": 29
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Σκάκι",
+                  "x": 51,
+                  "y": 79,
+                  "href": "/app/?topic=oz%3Aactivity%3Aplay-chess"
+                },
+                {
+                  "id": "move",
+                  "kind": "action",
+                  "label": "Διάλεξε ένα θέμα",
+                  "x": 50,
+                  "y": 39,
+                  "href": "/el/how-it-works/choose-a-topic/"
+                },
+                {
+                  "id": "other",
+                  "kind": "participant",
+                  "label": "Άλλος ένας σκακιστής",
+                  "x": 81,
+                  "y": 29
+                }
+              ],
+              "edges": [
+                {
+                  "from": "you",
+                  "to": "move",
+                  "state": "possible"
+                },
+                {
+                  "from": "move",
+                  "to": "topic",
+                  "state": "possible"
+                },
+                {
+                  "from": "other",
+                  "to": "topic",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Μια πρώτη παρτίδα με κάποιον που θέλει και δεύτερη.",
+                "detail": "Επίλεξε κάτι που σου αρέσει, χρειάζεσαι, θέλεις να προσφέρεις ή να κάνεις.",
+                "href": "/el/world-of-possibilities/games-hobbies/#scene-8933bccc2ac739d1"
+              },
+              "durationMs": 2200
+            }
+          ]
+        },
+        {
+          "id": "spark-5",
+          "label": "Βρείτε συμπαίκτη για τένις",
+          "scope": "concept",
+          "map": 1,
+          "context": "Άλλος ένας λόγος να συναντηθείτε",
+          "identities": [
+            "exploring"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "Εσύ",
+              "x": 19,
+              "y": 32,
+              "detail": "Άλλος ένας λόγος να συναντηθείτε",
+              "identity": "exploring"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Βρείτε συμπαίκτη για τένις",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Afind-a-tennis-partner"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "Ένας πιθανός συνεργάτης",
+              "x": 81,
+              "y": 32,
+              "detail": "Ψάχνουν την ίδια δραστηριότητα."
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Μια επιπλέον ρακέτα γίνεται σταθερό κυριακάτικο ραντεβού.",
+            "href": "/app/?topic=oz%3Aactivity%3Afind-a-tennis-partner"
+          },
+          "source": {
+            "html": "/how-it-works/index.html#spark-5",
+            "topicId": "oz:activity:find-a-tennis-partner",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Afind-a-tennis-partner"
+          },
+          "topic": "oz:activity:find-a-tennis-partner"
+        }
+      ]
+    },
+    {
+      "id": "share",
+      "label": "Δείξε ό,τι ταιριάζει",
+      "headline": [
+        "Άφησε κάποιον να δει",
+        "γιατί είσαι εκεί."
+      ],
+      "description": "Διάλεξε την περσόνα και όσα από τα ενδιαφέροντα, τη διάθεση ή την πρόθεσή σου ταιριάζουν στο θέμα.",
+      "skin": "connecting",
+      "explore": {
+        "href": "/el/how-it-works/express-your-intention/",
+        "label": "Δες πώς να εκφράσεις μια πρόθεση"
+      },
+      "scenarios": [
+        {
+          "id": "share-example",
+          "label": "Πες στους άλλους γιατί βρίσκεσαι εκεί.",
+          "scope": "concept",
+          "map": 1,
+          "context": "Τι μπορείς να μοιραστείς;",
+          "identities": [
+            "connecting"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "Εσύ",
+              "x": 18,
+              "y": 29
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Βρείτε συνιδρυτή",
+              "x": 51,
+              "y": 79,
+              "href": "/app/?topic=oz%3Aactivity%3Afind-a-cofounder"
+            },
+            {
+              "id": "move",
+              "kind": "action",
+              "label": "Διάλεξε τι θα εκφράσεις",
+              "x": 50,
+              "y": 39,
+              "href": "/el/how-it-works/express-your-intention/"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "Ένας πιθανός συνεργάτης",
+              "x": 81,
+              "y": 29
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "move",
+              "state": "possible"
+            },
+            {
+              "from": "move",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Το άτομο που ζητά να δει το πρωτότυπό σου.",
+            "detail": "Δείξε τα σχετικά ενδιαφέροντα, τη διάθεση ή τις προθέσεις που επιλέγεις να μοιραστείς.",
+            "href": "/el/opportunities/find-a-cofounder/#scene-048e27764636f34e"
+          },
+          "source": {
+            "html": "/how-it-works/index.html #home-hardcore",
+            "point": "1",
+            "question": "What can you share?",
+            "heading": "Let others know what you are there for.",
+            "subtitle": "A reason to meet.",
+            "panelText": "Show the relevant interests, mood or intentions you choose to share.",
+            "explore": "/how-it-works/express-your-intention/",
+            "originalTopicId": "oz:activity:find-a-cofounder",
+            "originalPossibility": "The person who asks to see your prototype.",
+            "originalPossibilityHref": "/opportunities/find-a-cofounder/#scene-048e27764636f34e",
+            "demo": "enrol",
+            "options": [
+              "OFF",
+              "ENROLLED"
+            ]
+          },
+          "topic": "oz:activity:find-a-cofounder",
+          "stages": [
+            {
+              "id": "participation-0",
+              "label": "ΑΝΕΝΕΡΓΟ",
+              "nodes": [
+                {
+                  "id": "you",
+                  "kind": "participant",
+                  "label": "Εσύ",
+                  "x": 18,
+                  "y": 29
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Βρείτε συνιδρυτή",
+                  "x": 51,
+                  "y": 79,
+                  "href": "/app/?topic=oz%3Aactivity%3Afind-a-cofounder"
+                },
+                {
+                  "id": "move",
+                  "kind": "action",
+                  "label": "Διάλεξε τι θα εκφράσεις",
+                  "x": 50,
+                  "y": 39,
+                  "href": "/el/how-it-works/express-your-intention/"
+                },
+                {
+                  "id": "other",
+                  "kind": "participant",
+                  "label": "Ένας πιθανός συνεργάτης",
+                  "x": 81,
+                  "y": 29
+                }
+              ],
+              "edges": [
+                {
+                  "from": "you",
+                  "to": "move",
+                  "state": "possible"
+                },
+                {
+                  "from": "move",
+                  "to": "topic",
+                  "state": "possible"
+                },
+                {
+                  "from": "other",
+                  "to": "topic",
+                  "state": "blocked"
+                }
+              ],
+              "outcome": {
+                "title": "Η συμμετοχή παραμένει ανενεργή.",
+                "detail": "Παράδειγμα. Αν η συμμετοχή είναι ανενεργή, οι άλλοι δεν μπορούν να τη βρουν μέσα από αυτό το θέμα.",
+                "href": "/app/?topic=oz%3Aactivity%3Afind-a-cofounder"
+              },
+              "durationMs": 2200
+            },
+            {
+              "id": "participation-1",
+              "label": "ΕΓΓΕΓΡΑΜΜΕΝΟΣ",
+              "nodes": [
+                {
+                  "id": "you",
+                  "kind": "participant",
+                  "label": "Εσύ",
+                  "x": 18,
+                  "y": 29
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Βρείτε συνιδρυτή",
+                  "x": 51,
+                  "y": 79,
+                  "href": "/app/?topic=oz%3Aactivity%3Afind-a-cofounder"
+                },
+                {
+                  "id": "move",
+                  "kind": "action",
+                  "label": "Διάλεξε τι θα εκφράσεις",
+                  "x": 50,
+                  "y": 39,
+                  "href": "/el/how-it-works/express-your-intention/"
+                },
+                {
+                  "id": "other",
+                  "kind": "participant",
+                  "label": "Ένας πιθανός συνεργάτης",
+                  "x": 81,
+                  "y": 29
+                }
+              ],
+              "edges": [
+                {
+                  "from": "you",
+                  "to": "move",
+                  "state": "possible"
+                },
+                {
+                  "from": "move",
+                  "to": "topic",
+                  "state": "possible"
+                },
+                {
+                  "from": "other",
+                  "to": "topic",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Άλλοι μπορούν να ανακαλύψουν αυτή την έκφραση.",
+                "detail": "Παράδειγμα. Η ενεργή συμμετοχή μπορεί να κάνει την επιλεγμένη έκφραση ορατή σε αυτό το θέμα.",
+                "href": "/app/?topic=oz%3Aactivity%3Afind-a-cofounder"
+              },
+              "durationMs": 2200
+            }
+          ]
+        },
+        {
+          "id": "spark-6",
+          "label": "Φτιάξτε ένα μουσικό κομμάτι μαζί",
+          "scope": "concept",
+          "map": 2,
+          "context": "Άλλος ένας λόγος να συναντηθείτε",
+          "identities": [
+            "connecting"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "Εσύ",
+              "x": 19,
+              "y": 32,
+              "detail": "Άλλος ένας λόγος να συναντηθείτε",
+              "identity": "connecting"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Φτιάξτε ένα μουσικό κομμάτι μαζί",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Amake-a-track-together"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "Ένας πιθανός συνεργάτης",
+              "x": 81,
+              "y": 32,
+              "detail": "Ψάχνουν την ίδια δραστηριότητα."
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Στείλε το ημιτελές ρεφρέν σου σε κάποιον που ακούει μια γραμμή μπάσου.",
+            "href": "/app/?topic=oz%3Aactivity%3Amake-a-track-together"
+          },
+          "source": {
+            "html": "/how-it-works/index.html#spark-6",
+            "topicId": "oz:activity:make-a-track-together",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Amake-a-track-together"
+          },
+          "topic": "oz:activity:make-a-track-together"
+        }
+      ]
+    },
+    {
+      "id": "spot",
+      "label": "Δημιούργησε ένα Spot",
+      "headline": [
+        "Δώσε χώρο σε κάποιον",
+        "για να βρείτε την ιδέα."
+      ],
+      "description": "Ένα Spot είναι μια πρόσκληση που μπορούν να ανακαλύψουν άλλοι. Βγάλε προς τα έξω κάτι που θέλεις να κάνεις και άσε κάποιον να δει αν τον ενδιαφέρει.",
+      "skin": "offering",
+      "explore": {
+        "href": "/el/how-it-works/create-a-spot/",
+        "label": "Δες πώς να δημιουργήσεις ένα Spot"
+      },
+      "scenarios": [
+        {
+          "id": "spot-example",
+          "label": "Δώσε σε κάποιον έναν λόγο να σε βρει.",
+          "scope": "concept",
+          "map": 2,
+          "context": "Πώς συναντιέστε;",
+          "identities": [
+            "organizing"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "Εσύ",
+              "x": 18,
+              "y": 29
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Μάθετε ένα μαγικό κόλπο",
+              "x": 51,
+              "y": 79,
+              "href": "/app/?topic=oz%3Aactivity%3Alearn-a-magic-trick"
+            },
+            {
+              "id": "move",
+              "kind": "action",
+              "label": "Δημιούργησε ένα Spot",
+              "x": 50,
+              "y": 39,
+              "href": "/el/how-it-works/create-a-spot/"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "Ένας υπομονετικός δάσκαλος",
+              "x": 81,
+              "y": 29
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "move",
+              "state": "possible"
+            },
+            {
+              "from": "move",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Ένα κόλπο, ένας υπομονετικός δάσκαλος και μετά ένας έκπληκτος φίλος.",
+            "detail": "Μοιράσου μια ιδέα ή δραστηριότητα ως Spot.",
+            "href": "/el/world-of-possibilities/a-world-of-play/#scene-d396acf614854a94"
+          },
+          "source": {
+            "html": "/how-it-works/index.html #home-hardcore",
+            "point": "2",
+            "question": "How do you meet?",
+            "heading": "Create a reason for someone to find you.",
+            "subtitle": "A different perspective.",
+            "panelText": "Put an idea or activity into the world as a Spot.",
+            "explore": "/how-it-works/create-a-spot/",
+            "originalTopicId": "oz:activity:learn-a-magic-trick",
+            "originalPossibility": "One trick, one patient teacher, one astonished friend later.",
+            "originalPossibilityHref": "/world-of-possibilities/a-world-of-play/#scene-d396acf614854a94"
+          },
+          "topic": "oz:activity:learn-a-magic-trick",
+          "stages": [
+            {
+              "id": "think-of-a-spot",
+              "label": "Διάλεξε μια δραστηριότητα",
+              "nodes": [
+                {
+                  "id": "you",
+                  "kind": "participant",
+                  "label": "Εσύ",
+                  "x": 18,
+                  "y": 29
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Μάθετε ένα μαγικό κόλπο",
+                  "x": 51,
+                  "y": 79,
+                  "href": "/app/?topic=oz%3Aactivity%3Alearn-a-magic-trick"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "you",
+                  "to": "topic",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Ξεκίνα από ένα κόλπο που θέλεις να μάθεις.",
+                "href": "/app/?topic=oz%3Aactivity%3Alearn-a-magic-trick"
+              },
+              "durationMs": 2200
+            },
+            {
+              "id": "place-the-invitation",
+              "label": "Κάνε το Spot ορατό στην αναζήτηση",
+              "nodes": [
+                {
+                  "id": "you",
+                  "kind": "participant",
+                  "label": "Εσύ",
+                  "x": 18,
+                  "y": 29
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Μάθετε ένα μαγικό κόλπο",
+                  "x": 51,
+                  "y": 79,
+                  "href": "/app/?topic=oz%3Aactivity%3Alearn-a-magic-trick"
+                },
+                {
+                  "id": "move",
+                  "kind": "action",
+                  "label": "Δημιούργησε ένα Spot",
+                  "x": 50,
+                  "y": 39,
+                  "href": "/el/how-it-works/create-a-spot/"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "you",
+                  "to": "move",
+                  "state": "possible"
+                },
+                {
+                  "from": "move",
+                  "to": "topic",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Φτιάξε μια πρόσκληση για τη δραστηριότητα.",
+                "href": "/el/how-it-works/create-a-spot/"
+              },
+              "durationMs": 2200
+            },
+            {
+              "id": "spot-discovered",
+              "label": "Κάποιος το ανακαλύπτει",
+              "nodes": [
+                {
+                  "id": "you",
+                  "kind": "participant",
+                  "label": "Εσύ",
+                  "x": 18,
+                  "y": 29
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Μάθετε ένα μαγικό κόλπο",
+                  "x": 51,
+                  "y": 79,
+                  "href": "/app/?topic=oz%3Aactivity%3Alearn-a-magic-trick"
+                },
+                {
+                  "id": "move",
+                  "kind": "action",
+                  "label": "Δημιούργησε ένα Spot",
+                  "x": 50,
+                  "y": 39,
+                  "href": "/el/how-it-works/create-a-spot/"
+                },
+                {
+                  "id": "other",
+                  "kind": "participant",
+                  "label": "Ένας υπομονετικός δάσκαλος",
+                  "x": 81,
+                  "y": 29
+                }
+              ],
+              "edges": [
+                {
+                  "from": "you",
+                  "to": "move",
+                  "state": "possible"
+                },
+                {
+                  "from": "move",
+                  "to": "topic",
+                  "state": "possible"
+                },
+                {
+                  "from": "other",
+                  "to": "topic",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Ένα κόλπο, ένας υπομονετικός δάσκαλος και μετά ένας έκπληκτος φίλος.",
+                "detail": "Μοιράσου μια ιδέα ή δραστηριότητα ως Spot.",
+                "href": "/el/world-of-possibilities/a-world-of-play/#scene-d396acf614854a94"
+              },
+              "durationMs": 2200
+            }
+          ]
+        },
+        {
+          "id": "spark-7",
+          "label": "Συναντηθείτε για καφέ",
+          "scope": "concept",
+          "map": 3,
+          "context": "Άλλος ένας λόγος να συναντηθείτε",
+          "identities": [
+            "organizing"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "Εσύ",
+              "x": 19,
+              "y": 32,
+              "detail": "Άλλος ένας λόγος να συναντηθείτε",
+              "identity": "organizing"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Συναντηθείτε για καφέ",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Ameet-for-coffee"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "Ένας πιθανός συνεργάτης",
+              "x": 81,
+              "y": 32,
+              "detail": "Ψάχνουν την ίδια δραστηριότητα."
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Μια συζήτηση που χρειάζεται δεύτερο φλιτζάνι.",
+            "href": "/app/?topic=oz%3Aactivity%3Ameet-for-coffee"
+          },
+          "source": {
+            "html": "/how-it-works/index.html#spark-7",
+            "topicId": "oz:activity:meet-for-coffee",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Ameet-for-coffee"
+          },
+          "topic": "oz:activity:meet-for-coffee"
+        }
+      ]
+    },
+    {
+      "id": "connection",
+      "label": "Συνέχισε μια συζήτηση",
+      "headline": [
+        "Μια καλή συνάντηση",
+        "μπορεί να συνεχιστεί."
+      ],
+      "description": "Αν βρεις κάποιον που θέλεις να γνωρίσεις, ξεκίνα με μια σύσταση. Μπορείτε να συνεχίσετε την κουβέντα όταν είστε και οι δύο έτοιμοι.",
+      "skin": "soft",
+      "explore": {
+        "href": "/el/how-it-works/meet-and-continue/",
+        "label": "Δες πώς να συναντηθείτε και να συνεχίσετε"
+      },
+      "scenarios": [
+        {
+          "id": "connection-example",
+          "label": "Δώσε συνέχεια σε μια καλή συνάντηση.",
+          "scope": "concept",
+          "map": 3,
+          "context": "Τι γίνεται μετά;",
+          "identities": [
+            "get-close"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "Εσύ",
+              "x": 18,
+              "y": 29
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Φτιάξτε ένα αυτοσχέδιο περιοδικό",
+              "x": 51,
+              "y": 79,
+              "href": "/app/?topic=oz%3Aactivity%3Amake-a-zine"
+            },
+            {
+              "id": "move",
+              "kind": "action",
+              "label": "Σύστησε δύο ανθρώπους",
+              "x": 50,
+              "y": 39,
+              "href": "/el/how-it-works/meet-and-continue/"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "Κάποιος με την ίδια εμμονή",
+              "x": 81,
+              "y": 29
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "move",
+              "state": "possible"
+            },
+            {
+              "from": "move",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Κάποιος που λέει ότι η παράξενη εμμονή σου αξίζει ένα πρώτο τεύχος.",
+            "detail": "Όταν συναντήσεις κάποιον ενδιαφέροντα, κάνε μια σύσταση. Κράτησε την επαφή και συνέχισε τη συζήτηση όταν είστε και οι δύο έτοιμοι.",
+            "href": "/el/world-of-possibilities/a-world-of-creation/#scene-391ba9125b7ada5c"
+          },
+          "source": {
+            "html": "/how-it-works/index.html #home-hardcore",
+            "point": "3",
+            "question": "What happens next?",
+            "heading": "Give a good encounter a future.",
+            "subtitle": "A place to begin.",
+            "panelText": "When you meet somebody interesting, make an introduction. Keep the connection and continue the conversation when both of you are ready.",
+            "explore": "/how-it-works/meet-and-continue/",
+            "originalTopicId": "oz:activity:make-a-zine",
+            "originalPossibility": "Someone who says your strange obsession deserves a first issue.",
+            "originalPossibilityHref": "/world-of-possibilities/a-world-of-creation/#scene-391ba9125b7ada5c"
+          },
+          "topic": "oz:activity:make-a-zine",
+          "stages": [
+            {
+              "id": "see-the-possibility",
+              "label": "Ανακάλυψε κάποιον",
+              "nodes": [
+                {
+                  "id": "you",
+                  "kind": "participant",
+                  "label": "Εσύ",
+                  "x": 18,
+                  "y": 29
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Φτιάξτε ένα αυτοσχέδιο περιοδικό",
+                  "x": 51,
+                  "y": 79,
+                  "href": "/app/?topic=oz%3Aactivity%3Amake-a-zine"
+                },
+                {
+                  "id": "other",
+                  "kind": "participant",
+                  "label": "Κάποιος με την ίδια εμμονή",
+                  "x": 81,
+                  "y": 29
+                }
+              ],
+              "edges": [
+                {
+                  "from": "you",
+                  "to": "topic",
+                  "state": "possible"
+                },
+                {
+                  "from": "other",
+                  "to": "topic",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Έχετε και οι δύο έναν λόγο να μιλήσετε.",
+                "href": "/app/?topic=oz%3Aactivity%3Amake-a-zine"
+              },
+              "durationMs": 2200
+            },
+            {
+              "id": "approach",
+              "label": "Σύστησε δύο ανθρώπους",
+              "nodes": [
+                {
+                  "id": "you",
+                  "kind": "participant",
+                  "label": "Εσύ",
+                  "x": 18,
+                  "y": 29
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Φτιάξτε ένα αυτοσχέδιο περιοδικό",
+                  "x": 51,
+                  "y": 79,
+                  "href": "/app/?topic=oz%3Aactivity%3Amake-a-zine"
+                },
+                {
+                  "id": "move",
+                  "kind": "action",
+                  "label": "Σύστησε δύο ανθρώπους",
+                  "x": 50,
+                  "y": 39,
+                  "href": "/el/how-it-works/meet-and-continue/"
+                },
+                {
+                  "id": "other",
+                  "kind": "participant",
+                  "label": "Κάποιος με την ίδια εμμονή",
+                  "x": 81,
+                  "y": 29
+                }
+              ],
+              "edges": [
+                {
+                  "from": "you",
+                  "to": "move",
+                  "state": "possible"
+                },
+                {
+                  "from": "move",
+                  "to": "other",
+                  "state": "possible"
+                },
+                {
+                  "from": "other",
+                  "to": "topic",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Πλησίασε κάποιον που σου κινεί το ενδιαφέρον.",
+                "href": "/el/how-it-works/meet-and-continue/"
+              },
+              "durationMs": 2200
+            },
+            {
+              "id": "continue",
+              "label": "Και οι δύο επιλέγουν να συνεχίσουν",
+              "nodes": [
+                {
+                  "id": "you",
+                  "kind": "participant",
+                  "label": "Εσύ",
+                  "x": 18,
+                  "y": 29
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Φτιάξτε ένα αυτοσχέδιο περιοδικό",
+                  "x": 51,
+                  "y": 79,
+                  "href": "/app/?topic=oz%3Aactivity%3Amake-a-zine"
+                },
+                {
+                  "id": "move",
+                  "kind": "action",
+                  "label": "Σύστησε δύο ανθρώπους",
+                  "x": 50,
+                  "y": 39,
+                  "href": "/el/how-it-works/meet-and-continue/"
+                },
+                {
+                  "id": "other",
+                  "kind": "participant",
+                  "label": "Κάποιος με την ίδια εμμονή",
+                  "x": 81,
+                  "y": 29
+                }
+              ],
+              "edges": [
+                {
+                  "from": "you",
+                  "to": "move",
+                  "state": "match"
+                },
+                {
+                  "from": "move",
+                  "to": "other",
+                  "state": "match"
+                },
+                {
+                  "from": "other",
+                  "to": "topic",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Κάποιος που λέει ότι η παράξενη εμμονή σου αξίζει ένα πρώτο τεύχος.",
+                "detail": "Όταν συναντήσεις κάποιον ενδιαφέροντα, κάνε μια σύσταση. Κράτησε την επαφή και συνέχισε τη συζήτηση όταν είστε και οι δύο έτοιμοι.",
+                "href": "/el/world-of-possibilities/a-world-of-creation/#scene-391ba9125b7ada5c"
+              },
+              "durationMs": 2200
+            }
+          ]
+        },
+        {
+          "id": "spark-8",
+          "label": "Δημιουργήστε έναν κοινοτικό κήπο",
+          "scope": "concept",
+          "map": 0,
+          "context": "Άλλος ένας λόγος να συναντηθείτε",
+          "identities": [
+            "get-close"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "Εσύ",
+              "x": 19,
+              "y": 32,
+              "detail": "Άλλος ένας λόγος να συναντηθείτε",
+              "identity": "get-close"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Δημιουργήστε έναν κοινοτικό κήπο",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Aplant-a-community-garden"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "Ένας πιθανός συνεργάτης",
+              "x": 81,
+              "y": 32,
+              "detail": "Ψάχνουν την ίδια δραστηριότητα."
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Ένα κοινό κομμάτι γης, ένα καλοκαίρι για να δείτε τι θα γίνει.",
+            "href": "/app/?topic=oz%3Aactivity%3Aplant-a-community-garden"
+          },
+          "source": {
+            "html": "/how-it-works/index.html#spark-8",
+            "topicId": "oz:activity:plant-a-community-garden",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Aplant-a-community-garden"
+          },
+          "topic": "oz:activity:plant-a-community-garden"
+        }
+      ]
+    }
+  ],
+  "timing": {
+    "scenarioMs": 2000,
+    "propositionMs": 6000
+  }
+}

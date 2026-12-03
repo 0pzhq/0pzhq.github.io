@@ -1,0 +1,653 @@
+{
+  "id": "moods",
+  "route": "/ko/moods/",
+  "label": "기분",
+  "propositions": [
+    {
+      "id": "different-response",
+      "label": "같은 순간",
+      "headline": [
+        "조용해진 단체 채팅방.",
+        "느끼는 방식은 두 가지."
+      ],
+      "description": "같은 순간도 두 가지로 다가올 수 있어요.",
+      "skin": "nosy",
+      "explore": {
+        "href": "/ko/moods/#editorial-content",
+        "label": "기분에 따라 달라지는 것 보기"
+      },
+      "scenarios": [
+        {
+          "id": "nosy",
+          "label": "🔍호기심 폭발",
+          "scope": "concept",
+          "map": 0,
+          "context": "단체 채팅방이 조용해져요.",
+          "identities": [
+            "nosy"
+          ],
+          "nodes": [
+            {
+              "id": "moment",
+              "kind": "topic",
+              "label": "조용해진 단체 채팅방",
+              "x": 24,
+              "y": 52,
+              "detail": "단체 채팅방이 조용해져요."
+            },
+            {
+              "id": "choice",
+              "kind": "persona",
+              "label": "내 반응",
+              "x": 64,
+              "y": 29,
+              "detail": "무슨 일인지 묻기",
+              "href": "/ko/moods/nosy/",
+              "identity": "nosy"
+            },
+            {
+              "id": "direction",
+              "kind": "possibility",
+              "label": "무슨 일인지 묻기",
+              "x": 74,
+              "y": 74,
+              "detail": "호기심이 먼저예요."
+            }
+          ],
+          "edges": [
+            {
+              "from": "moment",
+              "to": "choice",
+              "state": "possible"
+            },
+            {
+              "from": "choice",
+              "to": "direction",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "잠깐, 무슨 일을 놓쳤지? 알려 줘.",
+            "detail": "호기심이 먼저예요.",
+            "href": "/ko/moods/nosy/"
+          },
+          "source": {
+            "html": "/moods/index.html [data-oz33-micro=\"mood\"]",
+            "option": "0",
+            "identity": "nosy",
+            "identityHref": "/moods/nosy/"
+          }
+        },
+        {
+          "id": "locked-in",
+          "label": "🎯초집중",
+          "scope": "concept",
+          "map": 1,
+          "context": "단체 채팅방이 조용해져요.",
+          "identities": [
+            "locked-in"
+          ],
+          "nodes": [
+            {
+              "id": "moment",
+              "kind": "topic",
+              "label": "조용해진 단체 채팅방",
+              "x": 24,
+              "y": 52,
+              "detail": "단체 채팅방이 조용해져요."
+            },
+            {
+              "id": "choice",
+              "kind": "persona",
+              "label": "내 반응",
+              "x": 64,
+              "y": 29,
+              "detail": "집중을 유지하기",
+              "href": "/ko/moods/locked-in/",
+              "identity": "locked-in"
+            },
+            {
+              "id": "direction",
+              "kind": "possibility",
+              "label": "집중을 유지하기",
+              "x": 74,
+              "y": 74,
+              "detail": "조용함은 반가운 쉼이 되기도 해요."
+            }
+          ],
+          "edges": [
+            {
+              "from": "moment",
+              "to": "choice",
+              "state": "possible"
+            },
+            {
+              "from": "choice",
+              "to": "direction",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "좋아요. 이제 방해받지 않아요.",
+            "detail": "조용함은 반가운 쉼이 되기도 해요.",
+            "href": "/ko/moods/locked-in/"
+          },
+          "source": {
+            "html": "/moods/index.html [data-oz33-micro=\"mood\"]",
+            "option": "1",
+            "identity": "locked-in",
+            "identityHref": "/moods/locked-in/"
+          }
+        }
+      ]
+    },
+    {
+      "id": "room-for-feeling",
+      "label": "어떤 기분인가요",
+      "headline": [
+        "오늘의 기분을",
+        "있는 그대로 가져와요."
+      ],
+      "description": "오늘의 기운에 맞게 함께 놀고, 만들거나, 가만히 앉아 있어요.",
+      "skin": "soft",
+      "explore": {
+        "href": "/ko/moods/#editorial-content",
+        "label": "준비된 모든 가능성 보기"
+      },
+      "scenarios": [
+        {
+          "id": "spark-1",
+          "label": "함께 곡 만들기",
+          "scope": "concept",
+          "map": 0,
+          "context": "힘든 하루",
+          "identities": [
+            "in-my-feels"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "나",
+              "x": 19,
+              "y": 32,
+              "detail": "힘든 하루",
+              "identity": "in-my-feels"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "함께 곡 만들기",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Amake-a-track-together"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "드러머",
+              "x": 81,
+              "y": 32,
+              "detail": "음악에 그 기분을 담을 수 있어요"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "엉망인 하루 속에 숨어 있는 노래를 들을 줄 아는 드러머.",
+            "href": "/app/?topic=oz%3Aactivity%3Amake-a-track-together"
+          },
+          "source": {
+            "html": "/moods/index.html#spark-1",
+            "topicId": "oz:activity:make-a-track-together",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Amake-a-track-together"
+          },
+          "topic": "oz:activity:make-a-track-together"
+        },
+        {
+          "id": "spark-2",
+          "label": "별빛 아래 하룻밤 보내기",
+          "scope": "local",
+          "map": 1,
+          "context": "방 안이 답답해요",
+          "identities": [
+            "itchy"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "나",
+              "x": 19,
+              "y": 32,
+              "detail": "방 안이 답답해요",
+              "identity": "itchy"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "별빛 아래 하룻밤 보내기",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Aspend-a-night-under-the-stars"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "또 다른 올빼미족",
+              "x": 81,
+              "y": 32,
+              "detail": "그 사람도 기분 전환을 원해요"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "방이 너무 답답할 때 함께 도시를 벗어날 사람.",
+            "href": "/app/?topic=oz%3Aactivity%3Aspend-a-night-under-the-stars"
+          },
+          "source": {
+            "html": "/moods/index.html#spark-2",
+            "topicId": "oz:activity:spend-a-night-under-the-stars",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Aspend-a-night-under-the-stars"
+          },
+          "topic": "oz:activity:spend-a-night-under-the-stars"
+        },
+        {
+          "id": "spark-3",
+          "label": "도예 체험하기",
+          "scope": "local",
+          "map": 2,
+          "context": "조금 어질러도 되는 공간",
+          "identities": [
+            "soft"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "나",
+              "x": 19,
+              "y": 32,
+              "detail": "조금 어질러도 되는 공간",
+              "identity": "soft"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "도예 체험하기",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Atry-pottery"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "점토를 가진 또 다른 사람",
+              "x": 81,
+              "y": 32,
+              "detail": "느긋한 속도를 반겨 줘요"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "점토와 함께할 사람. 마음껏 삐뚤빼뚤하게 만들어도 돼요.",
+            "href": "/app/?topic=oz%3Aactivity%3Atry-pottery"
+          },
+          "source": {
+            "html": "/moods/index.html#spark-3",
+            "topicId": "oz:activity:try-pottery",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Atry-pottery"
+          },
+          "topic": "oz:activity:try-pottery"
+        },
+        {
+          "id": "spark-4",
+          "label": "OZ에서 ‘즉석 농구 경기하기’ 열기",
+          "scope": "local",
+          "map": 3,
+          "context": "쏟고 싶은 에너지",
+          "identities": [
+            "heated"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "나",
+              "x": 19,
+              "y": 32,
+              "detail": "쏟고 싶은 에너지",
+              "identity": "heated"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "OZ에서 ‘즉석 농구 경기하기’ 열기",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Aplay-pickup-basketball"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "다른 선수",
+              "x": 81,
+              "y": 32,
+              "detail": "코트 전체를 쓰고 싶어 해요"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "남는 에너지를 모두 쏟을 코트.",
+            "href": "/app/?topic=oz%3Aactivity%3Aplay-pickup-basketball"
+          },
+          "source": {
+            "html": "/moods/index.html#spark-4",
+            "topicId": "oz:activity:play-pickup-basketball",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Aplay-pickup-basketball"
+          },
+          "topic": "oz:activity:play-pickup-basketball"
+        }
+      ]
+    },
+    {
+      "id": "the-energy-you-bring",
+      "label": "다른 활력",
+      "headline": [
+        "기분을 바꿔요.",
+        "만남이 달라져요."
+      ],
+      "description": "주제가 있으면 그 자리에 있을 이유가 돼요. 기분은 만남이 어떤 느낌일지 다른 사람에게 알려 줘요.",
+      "skin": "yolo",
+      "explore": {
+        "href": "/ko/moods/#editorial-content",
+        "label": "준비된 모든 가능성 보기"
+      },
+      "scenarios": [
+        {
+          "id": "spark-5",
+          "label": "어색한 침묵 함께 나누기",
+          "scope": "local",
+          "map": 0,
+          "context": "침묵도 편안해요",
+          "identities": [
+            "soft"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "나",
+              "x": 19,
+              "y": 32,
+              "detail": "침묵도 편안해요",
+              "identity": "soft"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "어색한 침묵 함께 나누기",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Ashare-an-awkward-silence"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "벤치에 함께 앉을 사람",
+              "x": 81,
+              "y": 32,
+              "detail": "침묵을 억지로 채우지 않아요"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "침묵을 서둘러 채우지 않는 벤치의 동반자.",
+            "href": "/app/?topic=oz%3Aactivity%3Ashare-an-awkward-silence"
+          },
+          "source": {
+            "html": "/moods/index.html#spark-5",
+            "topicId": "oz:activity:share-an-awkward-silence",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Ashare-an-awkward-silence"
+          },
+          "topic": "oz:activity:share-an-awkward-silence"
+        },
+        {
+          "id": "spark-6",
+          "label": "나에게 영화 아이디어 제안하기",
+          "scope": "concept",
+          "map": 1,
+          "context": "이야기를 들을 사람이 필요해요",
+          "identities": [
+            "delulu"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "나",
+              "x": 19,
+              "y": 32,
+              "detail": "이야기를 들을 사람이 필요해요",
+              "identity": "delulu"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "나에게 영화 아이디어 제안하기",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Apitch-me-a-movie"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "영화 팬",
+              "x": 81,
+              "y": 32,
+              "detail": "처음 들려주는 이야기에도 귀를 기울여요"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "버스 안에서 떠올린 영화 이야기를 들어 줄 사람.",
+            "href": "/app/?topic=oz%3Aactivity%3Apitch-me-a-movie"
+          },
+          "source": {
+            "html": "/moods/index.html#spark-6",
+            "topicId": "oz:activity:pitch-me-a-movie",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Apitch-me-a-movie"
+          },
+          "topic": "oz:activity:pitch-me-a-movie"
+        },
+        {
+          "id": "spark-7",
+          "label": "오래된 가구 복원하기",
+          "scope": "local",
+          "map": 2,
+          "context": "푹 빠질 수 있는 일",
+          "identities": [
+            "locked-in"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "나",
+              "x": 19,
+              "y": 32,
+              "detail": "푹 빠질 수 있는 일",
+              "identity": "locked-in"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "오래된 가구 복원하기",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Arestore-old-furniture"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "가구를 고치는 사람",
+              "x": 81,
+              "y": 32,
+              "detail": "오후를 온전히 써서 일하는 것을 즐겨요"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "두 사람, 망가진 의자 하나, 아주 뿌듯한 오후.",
+            "href": "/app/?topic=oz%3Aactivity%3Arestore-old-furniture"
+          },
+          "source": {
+            "html": "/moods/index.html#spark-7",
+            "topicId": "oz:activity:restore-old-furniture",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Arestore-old-furniture"
+          },
+          "topic": "oz:activity:restore-old-furniture"
+        },
+        {
+          "id": "spark-8",
+          "label": "날 웃겨 줘",
+          "scope": "concept",
+          "map": 3,
+          "context": "재치 있게 받아칠 말이 있어요",
+          "identities": [
+            "gremlin"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "나",
+              "x": 19,
+              "y": 32,
+              "detail": "재치 있게 받아칠 말이 있어요",
+              "identity": "gremlin"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "날 웃겨 줘",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Amake-me-laugh"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "유머 감각이 같은 사람",
+              "x": 81,
+              "y": 32,
+              "detail": "대화의 리듬에 호응해요"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "그 사람의 웃음은 내 재치 있는 답을 절로 끌어내요.",
+            "href": "/app/?topic=oz%3Aactivity%3Amake-me-laugh"
+          },
+          "source": {
+            "html": "/moods/index.html#spark-8",
+            "topicId": "oz:activity:make-me-laugh",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Amake-me-laugh"
+          },
+          "topic": "oz:activity:make-me-laugh"
+        }
+      ]
+    }
+  ],
+  "timing": {
+    "scenarioMs": 2000,
+    "propositionMs": 6000
+  }
+}

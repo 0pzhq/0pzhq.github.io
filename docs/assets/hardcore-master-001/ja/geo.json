@@ -1,0 +1,2569 @@
+{
+  "id": "geo",
+  "route": "/ja/geo/",
+  "label": "あなたの近く",
+  "propositions": [
+    {
+      "id": "around-01",
+      "label": "私の近所",
+      "headline": [
+        "散歩が",
+        "会う理由になる。"
+      ],
+      "description": "近所を選び、同じことをしたい人とエリアがどこで重なるかを見る。",
+      "skin": "connecting",
+      "explore": {
+        "href": "/ja/geo/#editorial-content",
+        "label": "近所で届く範囲を探る"
+      },
+      "scenarios": [
+        {
+          "id": "around-01.encounter.01",
+          "label": "犬の散歩",
+          "scope": "reach",
+          "map": 0,
+          "context": "近所で届く範囲 · 対面",
+          "topic": {
+            "id": "demo.topic.dog-walk",
+            "label": "犬の散歩",
+            "catalogId": "oz:activity:walk-the-dogs",
+            "catalogLabel": "犬の散歩をする",
+            "href": "/app/?topic=oz%3Aactivity%3Awalk-the-dogs"
+          },
+          "splitMap": false,
+          "identities": [
+            "companionship"
+          ],
+          "nodes": [
+            {
+              "id": "persona-u1",
+              "kind": "participant",
+              "label": "あなた",
+              "x": 19,
+              "y": 21,
+              "detail": "一緒に過ごす",
+              "identity": "companionship",
+              "href": "/ja/roles/companionship/"
+            },
+            {
+              "id": "persona-a",
+              "kind": "participant",
+              "label": "犬と散歩する人",
+              "x": 81,
+              "y": 21,
+              "detail": "一緒に過ごす",
+              "identity": "companionship",
+              "href": "/ja/roles/companionship/"
+            },
+            {
+              "id": "pin-you",
+              "kind": "place",
+              "label": "私の近所",
+              "x": 35,
+              "y": 63,
+              "detail": "選んだピン",
+              "range": 0.105
+            },
+            {
+              "id": "pin-near",
+              "kind": "place",
+              "label": "西地区",
+              "x": 48,
+              "y": 55,
+              "detail": "選んだピン",
+              "range": 0.105
+            },
+            {
+              "id": "pin-far",
+              "kind": "place",
+              "label": "東地区",
+              "x": 65,
+              "y": 64,
+              "detail": "選んだピン",
+              "range": 0.075
+            },
+            {
+              "id": "encounter-topic",
+              "kind": "topic",
+              "label": "犬の散歩",
+              "x": 50,
+              "y": 84,
+              "detail": "対面",
+              "href": "/app/?topic=oz%3Aactivity%3Awalk-the-dogs"
+            },
+            {
+              "id": "persona-b",
+              "kind": "participant",
+              "label": "読書好き",
+              "x": 80,
+              "y": 43,
+              "detail": "本 · 範囲外"
+            }
+          ],
+          "edges": [
+            {
+              "from": "persona-u1",
+              "to": "pin-you",
+              "state": "possible"
+            },
+            {
+              "from": "persona-a",
+              "to": "pin-near",
+              "state": "possible"
+            },
+            {
+              "from": "persona-u1",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "persona-a",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "persona-b",
+              "to": "pin-far",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "散歩に出られるほど近く。",
+            "detail": "選んだエリアは犬を散歩させる人のエリアと重なる。読書をする人は選んだ範囲の外。"
+          },
+          "source": {
+            "catalog": "OZ-FOLD-CATALOG-001",
+            "section": "geo",
+            "scenario": "around-01",
+            "encounter": "around-01.encounter.01",
+            "wires": [
+              "wire0",
+              "wire1"
+            ],
+            "items": [
+              "around-01.tx.01-01",
+              "around-01.tx.02-01"
+            ],
+            "active": [
+              {
+                "txId": "around-01.tx.01-01",
+                "wire": "wire0",
+                "persona": "u1",
+                "human": "around-01.human.you",
+                "pin": "you",
+                "domain": "demo.metro",
+                "topic": "demo.topic.dog-walk",
+                "role": "companionship",
+                "part": "DO",
+                "mode": "LOCAL"
+              },
+              {
+                "txId": "around-01.tx.02-01",
+                "wire": "wire1",
+                "persona": "a",
+                "human": "around-01.human.a",
+                "pin": "near",
+                "domain": "demo.metro",
+                "topic": "demo.topic.dog-walk",
+                "role": "companionship",
+                "part": "DO",
+                "mode": "LOCAL"
+              }
+            ]
+          },
+          "notes": [],
+          "durationMs": 4200,
+          "stages": [
+            {
+              "id": "participation",
+              "label": "範囲外",
+              "durationMs": 1800,
+              "edges": [
+                {
+                  "from": "persona-u1",
+                  "to": "pin-you",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-b",
+                  "to": "pin-far",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-u1",
+                  "to": "book-choice",
+                  "state": "blocked"
+                },
+                {
+                  "from": "persona-b",
+                  "to": "book-choice",
+                  "state": "blocked"
+                }
+              ],
+              "outcome": {
+                "title": "同じ本、別のエリア。",
+                "detail": "あなたも読み手も本について話したい。ただし、東地区は選んだ範囲の外にある。"
+              },
+              "topic": {
+                "id": "demo.topic.books",
+                "label": "本"
+              },
+              "context": "近所で届く範囲 · 東地区",
+              "nodes": [
+                {
+                  "id": "pin-you",
+                  "kind": "place",
+                  "label": "私の近所",
+                  "x": 35,
+                  "y": 63,
+                  "detail": "選んだピン",
+                  "range": 0.105
+                },
+                {
+                  "id": "pin-near",
+                  "kind": "place",
+                  "label": "西地区",
+                  "x": 48,
+                  "y": 55,
+                  "detail": "選んだピン",
+                  "range": 0.105
+                },
+                {
+                  "id": "pin-far",
+                  "kind": "place",
+                  "label": "東地区",
+                  "x": 65,
+                  "y": 64,
+                  "detail": "選んだピン",
+                  "range": 0.075
+                },
+                {
+                  "id": "persona-u1",
+                  "kind": "participant",
+                  "label": "あなた",
+                  "x": 19,
+                  "y": 19,
+                  "detail": "本の感想を共有する"
+                },
+                {
+                  "id": "persona-b",
+                  "kind": "participant",
+                  "label": "読書好き",
+                  "x": 81,
+                  "y": 19,
+                  "detail": "本の感想を共有する"
+                },
+                {
+                  "id": "book-choice",
+                  "kind": "topic",
+                  "label": "本",
+                  "x": 50,
+                  "y": 84,
+                  "detail": "共通のエリアがない"
+                }
+              ]
+            },
+            {
+              "id": "possibility",
+              "label": "機会",
+              "durationMs": 2400,
+              "edges": [
+                {
+                  "from": "persona-u1",
+                  "to": "pin-you",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-a",
+                  "to": "pin-near",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-u1",
+                  "to": "encounter-topic",
+                  "state": "match"
+                },
+                {
+                  "from": "persona-a",
+                  "to": "encounter-topic",
+                  "state": "match"
+                },
+                {
+                  "from": "persona-b",
+                  "to": "pin-far",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "散歩に出られるほど近く。",
+                "detail": "選んだエリアは犬を散歩させる人のエリアと重なる。読書をする人は選んだ範囲の外。"
+              }
+            }
+          ]
+        }
+      ],
+      "source": {
+        "catalog": "OZ-FOLD-CATALOG-001",
+        "section": "geo",
+        "scenario": "around-01",
+        "configuration": {
+          "seed": 419,
+          "personas": [
+            {
+              "id": "u1",
+              "color": "#e4d59e",
+              "side": "left",
+              "face": null,
+              "variant": 0,
+              "owner": "you",
+              "index": 1,
+              "labelKey": "around-01.persona.u1.name"
+            },
+            {
+              "id": "a",
+              "color": "#b7cda7",
+              "side": "right",
+              "face": 4,
+              "variant": 2,
+              "owner": "a",
+              "index": 1,
+              "labelKey": "around-01.persona.a.name"
+            },
+            {
+              "id": "b",
+              "color": "#c9b9f0",
+              "side": "right",
+              "face": 1,
+              "variant": 3,
+              "owner": "b",
+              "index": 2,
+              "labelKey": "around-01.persona.b.name"
+            }
+          ],
+          "pins": [
+            {
+              "id": "you",
+              "land": "park",
+              "icon": "",
+              "r": 0.105,
+              "labelKey": "around-01.pin.you.label"
+            },
+            {
+              "id": "near",
+              "land": "cafe",
+              "icon": "",
+              "r": 0.105,
+              "labelKey": "around-01.pin.near.label"
+            },
+            {
+              "id": "far",
+              "land": "school",
+              "icon": "",
+              "r": 0.075,
+              "labelKey": "around-01.pin.far.label"
+            }
+          ],
+          "order": [
+            "you",
+            "near",
+            "far"
+          ],
+          "links": [
+            {
+              "id": "wire0",
+              "person": "u1",
+              "pin": "you",
+              "side": "left",
+              "items": [
+                {
+                  "what": "DOG WALK",
+                  "role": "connecting",
+                  "sym": "friends",
+                  "color": "#e3c481",
+                  "mode": "LOCAL",
+                  "refinement": "COMPANIONSHIP",
+                  "txId": "around-01.tx.01-01",
+                  "topicId": "demo.topic.dog-walk",
+                  "interest": "DO",
+                  "participation": "LOCAL"
+                },
+                {
+                  "what": "BOOKS",
+                  "role": "expressing",
+                  "sym": "learn",
+                  "color": "#8cd4e9",
+                  "mode": "LOCAL",
+                  "refinement": "EXPERIENCES",
+                  "txId": "around-01.tx.01-02",
+                  "topicId": "demo.topic.books",
+                  "interest": "EXPLORE",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "around-01.human.you"
+            },
+            {
+              "id": "wire1",
+              "person": "a",
+              "pin": "near",
+              "side": "right",
+              "items": [
+                {
+                  "what": "DOG WALK",
+                  "role": "connecting",
+                  "sym": "friends",
+                  "color": "#e3c481",
+                  "mode": "LOCAL",
+                  "refinement": "COMPANIONSHIP",
+                  "txId": "around-01.tx.02-01",
+                  "topicId": "demo.topic.dog-walk",
+                  "interest": "DO",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "around-01.human.a"
+            },
+            {
+              "id": "wire2",
+              "person": "b",
+              "pin": "far",
+              "side": "right",
+              "items": [
+                {
+                  "what": "BOOKS",
+                  "role": "expressing",
+                  "sym": "learn",
+                  "color": "#8cd4e9",
+                  "mode": "LOCAL",
+                  "refinement": "EXPERIENCES",
+                  "txId": "around-01.tx.03-01",
+                  "topicId": "demo.topic.books",
+                  "interest": "EXPLORE",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "around-01.human.b"
+            }
+          ],
+          "extended": "around",
+          "scale": 0,
+          "catalogId": "around-01",
+          "editorial": {
+            "title_key": "around-01.title",
+            "caption_key": "around-01.caption",
+            "secondary_caption_key": "around-01.secondary-caption",
+            "story_key": "around-01.story",
+            "realization_key": "around-01.realization",
+            "selection_reason_key": "around-01.selection-reason",
+            "accessible_summary_key": "around-01.accessible-summary"
+          },
+          "encounterOrder": [
+            {
+              "id": "around-01.encounter.01",
+              "items": [
+                "around-01.tx.01-01",
+                "around-01.tx.02-01"
+              ],
+              "wires": [
+                "wire0",
+                "wire1"
+              ]
+            }
+          ]
+        },
+        "editorial": {
+          "title": "My neighbourhood",
+          "caption": "A walk within the area you chose.",
+          "secondary_caption": "Illustrative possibilities · not live participants.",
+          "story": "You want a dog walk and enjoy talking about books. Your neighbourhood coverage overlaps the dog walker’s chosen west district. The book reader’s east district does not overlap it.",
+          "realization": "A compatible interest outside relevant coverage is not an encounter yet.",
+          "selection_reason": "A real blocked counterpart makes geographic coverage causal rather than decorative.",
+          "accessible_summary": "You want a dog walk and enjoy talking about books. Your neighbourhood coverage overlaps the dog walker’s chosen west district. The book reader’s east district does not overlap it. This is a fictional illustration, not live network activity."
+        },
+        "humanLabels": {
+          "you": "You",
+          "a": "Dog walker",
+          "b": "Book reader"
+        },
+        "personaLabels": {
+          "u1": "You",
+          "a": "Dog walker",
+          "b": "Book reader"
+        },
+        "placeLabels": {
+          "you": "My neighbourhood",
+          "near": "West district",
+          "far": "East district"
+        },
+        "branches": [],
+        "participation": [
+          {
+            "txId": "around-01.tx.01-01",
+            "wire": "wire0",
+            "persona": "u1",
+            "human": "around-01.human.you",
+            "pin": "you",
+            "domain": "demo.metro",
+            "topic": "demo.topic.dog-walk",
+            "role": "companionship",
+            "part": "DO",
+            "mode": "LOCAL"
+          },
+          {
+            "txId": "around-01.tx.01-02",
+            "wire": "wire0",
+            "persona": "u1",
+            "human": "around-01.human.you",
+            "pin": "you",
+            "domain": "demo.metro",
+            "topic": "demo.topic.books",
+            "role": "experiences",
+            "part": "EXPLORE",
+            "mode": "LOCAL"
+          },
+          {
+            "txId": "around-01.tx.02-01",
+            "wire": "wire1",
+            "persona": "a",
+            "human": "around-01.human.a",
+            "pin": "near",
+            "domain": "demo.metro",
+            "topic": "demo.topic.dog-walk",
+            "role": "companionship",
+            "part": "DO",
+            "mode": "LOCAL"
+          },
+          {
+            "txId": "around-01.tx.03-01",
+            "wire": "wire2",
+            "persona": "b",
+            "human": "around-01.human.b",
+            "pin": "far",
+            "domain": "demo.metro",
+            "topic": "demo.topic.books",
+            "role": "experiences",
+            "part": "EXPLORE",
+            "mode": "LOCAL"
+          }
+        ],
+        "interaction": {
+          "scenarioTabs": "Proposition selector, same source catalog IDs",
+          "encounterTimeline": "Ordered scenario chooser with matched participants and timed stages",
+          "pinAndPersonaFocus": "Selectable graph nodes and their relevant connections",
+          "pause": "Page content play and pause control while tickers continue"
+        }
+      }
+    },
+    {
+      "id": "around-02",
+      "label": "私の街",
+      "headline": [
+        "範囲を広げる。",
+        "別の理由を見つける。"
+      ],
+      "description": "人も関心も変わらない。市内全域のピンを選ぶと、読み手が選んだ地区まで届く。",
+      "skin": "exploring",
+      "explore": {
+        "href": "/ja/geo/#editorial-content",
+        "label": "範囲がどう変わるかを見る"
+      },
+      "scenarios": [
+        {
+          "id": "around-02.encounter.01",
+          "label": "本",
+          "scope": "reach",
+          "map": 0,
+          "context": "市内全域 · 東地区",
+          "topic": {
+            "id": "demo.topic.books",
+            "label": "本"
+          },
+          "splitMap": false,
+          "identities": [
+            "experiences"
+          ],
+          "nodes": [
+            {
+              "id": "persona-u1",
+              "kind": "participant",
+              "label": "あなた",
+              "x": 19,
+              "y": 21,
+              "detail": "体験を語る",
+              "identity": "experiences",
+              "href": "/ja/roles/experiences/"
+            },
+            {
+              "id": "persona-b",
+              "kind": "participant",
+              "label": "読書好き",
+              "x": 81,
+              "y": 21,
+              "detail": "体験を語る",
+              "identity": "experiences",
+              "href": "/ja/roles/experiences/"
+            },
+            {
+              "id": "pin-you",
+              "kind": "place",
+              "label": "私の街",
+              "x": 35,
+              "y": 63,
+              "detail": "選んだピン",
+              "range": 0.265
+            },
+            {
+              "id": "pin-near",
+              "kind": "place",
+              "label": "西地区",
+              "x": 48,
+              "y": 55,
+              "detail": "選んだピン",
+              "range": 0.105
+            },
+            {
+              "id": "pin-far",
+              "kind": "place",
+              "label": "東地区",
+              "x": 65,
+              "y": 64,
+              "detail": "選んだピン",
+              "range": 0.075
+            },
+            {
+              "id": "encounter-topic",
+              "kind": "topic",
+              "label": "本",
+              "x": 50,
+              "y": 84,
+              "detail": "対面"
+            }
+          ],
+          "edges": [
+            {
+              "from": "persona-u1",
+              "to": "pin-you",
+              "state": "possible"
+            },
+            {
+              "from": "persona-b",
+              "to": "pin-far",
+              "state": "possible"
+            },
+            {
+              "from": "persona-u1",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "persona-b",
+              "to": "encounter-topic",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "今度は本でもつながる。",
+            "detail": "選んだ市内全域のエリアには、読み手が選んだ東地区も入る。ふたりとも読んだ本を語りたい。"
+          },
+          "source": {
+            "catalog": "OZ-FOLD-CATALOG-001",
+            "section": "geo",
+            "scenario": "around-02",
+            "encounter": "around-02.encounter.01",
+            "wires": [
+              "wire0",
+              "wire2"
+            ],
+            "items": [
+              "around-02.tx.01-02",
+              "around-02.tx.03-01"
+            ],
+            "active": [
+              {
+                "txId": "around-02.tx.01-02",
+                "wire": "wire0",
+                "persona": "u1",
+                "human": "around-02.human.you",
+                "pin": "you",
+                "domain": "demo.metro",
+                "topic": "demo.topic.books",
+                "role": "experiences",
+                "part": "EXPLORE",
+                "mode": "LOCAL"
+              },
+              {
+                "txId": "around-02.tx.03-01",
+                "wire": "wire2",
+                "persona": "b",
+                "human": "around-02.human.b",
+                "pin": "far",
+                "domain": "demo.metro",
+                "topic": "demo.topic.books",
+                "role": "experiences",
+                "part": "EXPLORE",
+                "mode": "LOCAL"
+              }
+            ]
+          },
+          "notes": [],
+          "durationMs": 3600,
+          "stages": [
+            {
+              "id": "participation",
+              "label": "参加",
+              "durationMs": 1200,
+              "edges": [
+                {
+                  "from": "persona-u1",
+                  "to": "pin-you",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-b",
+                  "to": "pin-far",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "エリアは選択済み。",
+                "detail": "輪郭で囲んだエリアは、選んだピン。重なる範囲があると、関心が合う人と出会える可能性がある。"
+              }
+            },
+            {
+              "id": "possibility",
+              "label": "機会",
+              "durationMs": 2400,
+              "edges": [
+                {
+                  "from": "persona-u1",
+                  "to": "pin-you",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-b",
+                  "to": "pin-far",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-u1",
+                  "to": "encounter-topic",
+                  "state": "match"
+                },
+                {
+                  "from": "persona-b",
+                  "to": "encounter-topic",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "今度は本でもつながる。",
+                "detail": "選んだ市内全域のエリアには、読み手が選んだ東地区も入る。ふたりとも読んだ本を語りたい。"
+              }
+            }
+          ]
+        },
+        {
+          "id": "around-02.encounter.02",
+          "label": "犬の散歩",
+          "scope": "reach",
+          "map": 0,
+          "context": "市内全域 · 西地区",
+          "topic": {
+            "id": "demo.topic.dog-walk",
+            "label": "犬の散歩",
+            "catalogId": "oz:activity:walk-the-dogs",
+            "catalogLabel": "犬の散歩をする",
+            "href": "/app/?topic=oz%3Aactivity%3Awalk-the-dogs"
+          },
+          "splitMap": false,
+          "identities": [
+            "companionship"
+          ],
+          "nodes": [
+            {
+              "id": "persona-u1",
+              "kind": "participant",
+              "label": "あなた",
+              "x": 19,
+              "y": 21,
+              "detail": "一緒に過ごす",
+              "identity": "companionship",
+              "href": "/ja/roles/companionship/"
+            },
+            {
+              "id": "persona-a",
+              "kind": "participant",
+              "label": "犬と散歩する人",
+              "x": 81,
+              "y": 21,
+              "detail": "一緒に過ごす",
+              "identity": "companionship",
+              "href": "/ja/roles/companionship/"
+            },
+            {
+              "id": "pin-you",
+              "kind": "place",
+              "label": "私の街",
+              "x": 35,
+              "y": 63,
+              "detail": "選んだピン",
+              "range": 0.265
+            },
+            {
+              "id": "pin-near",
+              "kind": "place",
+              "label": "西地区",
+              "x": 48,
+              "y": 55,
+              "detail": "選んだピン",
+              "range": 0.105
+            },
+            {
+              "id": "pin-far",
+              "kind": "place",
+              "label": "東地区",
+              "x": 65,
+              "y": 64,
+              "detail": "選んだピン",
+              "range": 0.075
+            },
+            {
+              "id": "encounter-topic",
+              "kind": "topic",
+              "label": "犬の散歩",
+              "x": 50,
+              "y": 84,
+              "detail": "対面",
+              "href": "/app/?topic=oz%3Aactivity%3Awalk-the-dogs"
+            }
+          ],
+          "edges": [
+            {
+              "from": "persona-u1",
+              "to": "pin-you",
+              "state": "possible"
+            },
+            {
+              "from": "persona-a",
+              "to": "pin-near",
+              "state": "possible"
+            },
+            {
+              "from": "persona-u1",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "persona-a",
+              "to": "encounter-topic",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "その散歩にはまだ行ける。",
+            "detail": "範囲を広げると、犬を散歩させる人が選んだ西地区も入る。"
+          },
+          "source": {
+            "catalog": "OZ-FOLD-CATALOG-001",
+            "section": "geo",
+            "scenario": "around-02",
+            "encounter": "around-02.encounter.02",
+            "wires": [
+              "wire0",
+              "wire1"
+            ],
+            "items": [
+              "around-02.tx.01-01",
+              "around-02.tx.02-01"
+            ],
+            "active": [
+              {
+                "txId": "around-02.tx.01-01",
+                "wire": "wire0",
+                "persona": "u1",
+                "human": "around-02.human.you",
+                "pin": "you",
+                "domain": "demo.metro",
+                "topic": "demo.topic.dog-walk",
+                "role": "companionship",
+                "part": "DO",
+                "mode": "LOCAL"
+              },
+              {
+                "txId": "around-02.tx.02-01",
+                "wire": "wire1",
+                "persona": "a",
+                "human": "around-02.human.a",
+                "pin": "near",
+                "domain": "demo.metro",
+                "topic": "demo.topic.dog-walk",
+                "role": "companionship",
+                "part": "DO",
+                "mode": "LOCAL"
+              }
+            ]
+          },
+          "notes": [],
+          "durationMs": 3600,
+          "stages": [
+            {
+              "id": "participation",
+              "label": "参加",
+              "durationMs": 1200,
+              "edges": [
+                {
+                  "from": "persona-u1",
+                  "to": "pin-you",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-a",
+                  "to": "pin-near",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "エリアは選択済み。",
+                "detail": "輪郭で囲んだエリアは、選んだピン。重なる範囲があると、関心が合う人と出会える可能性がある。"
+              }
+            },
+            {
+              "id": "possibility",
+              "label": "機会",
+              "durationMs": 2400,
+              "edges": [
+                {
+                  "from": "persona-u1",
+                  "to": "pin-you",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-a",
+                  "to": "pin-near",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-u1",
+                  "to": "encounter-topic",
+                  "state": "match"
+                },
+                {
+                  "from": "persona-a",
+                  "to": "encounter-topic",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "その散歩にはまだ行ける。",
+                "detail": "範囲を広げると、犬を散歩させる人が選んだ西地区も入る。"
+              }
+            }
+          ]
+        }
+      ],
+      "source": {
+        "catalog": "OZ-FOLD-CATALOG-001",
+        "section": "geo",
+        "scenario": "around-02",
+        "configuration": {
+          "seed": 419,
+          "personas": [
+            {
+              "id": "u1",
+              "color": "#e4d59e",
+              "side": "left",
+              "face": null,
+              "variant": 0,
+              "owner": "you",
+              "index": 1,
+              "labelKey": "around-02.persona.u1.name"
+            },
+            {
+              "id": "a",
+              "color": "#b7cda7",
+              "side": "right",
+              "face": 4,
+              "variant": 2,
+              "owner": "a",
+              "index": 1,
+              "labelKey": "around-02.persona.a.name"
+            },
+            {
+              "id": "b",
+              "color": "#c9b9f0",
+              "side": "right",
+              "face": 1,
+              "variant": 3,
+              "owner": "b",
+              "index": 2,
+              "labelKey": "around-02.persona.b.name"
+            }
+          ],
+          "pins": [
+            {
+              "id": "you",
+              "land": "park",
+              "icon": "",
+              "r": 0.265,
+              "labelKey": "around-02.pin.you.label"
+            },
+            {
+              "id": "near",
+              "land": "cafe",
+              "icon": "",
+              "r": 0.105,
+              "labelKey": "around-02.pin.near.label"
+            },
+            {
+              "id": "far",
+              "land": "school",
+              "icon": "",
+              "r": 0.075,
+              "labelKey": "around-02.pin.far.label"
+            }
+          ],
+          "order": [
+            "you",
+            "near",
+            "far"
+          ],
+          "links": [
+            {
+              "id": "wire0",
+              "person": "u1",
+              "pin": "you",
+              "side": "left",
+              "items": [
+                {
+                  "what": "DOG WALK",
+                  "role": "connecting",
+                  "sym": "friends",
+                  "color": "#e3c481",
+                  "mode": "LOCAL",
+                  "refinement": "COMPANIONSHIP",
+                  "txId": "around-02.tx.01-01",
+                  "topicId": "demo.topic.dog-walk",
+                  "interest": "DO",
+                  "participation": "LOCAL"
+                },
+                {
+                  "what": "BOOKS",
+                  "role": "expressing",
+                  "sym": "learn",
+                  "color": "#8cd4e9",
+                  "mode": "LOCAL",
+                  "refinement": "EXPERIENCES",
+                  "txId": "around-02.tx.01-02",
+                  "topicId": "demo.topic.books",
+                  "interest": "EXPLORE",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "around-02.human.you"
+            },
+            {
+              "id": "wire1",
+              "person": "a",
+              "pin": "near",
+              "side": "right",
+              "items": [
+                {
+                  "what": "DOG WALK",
+                  "role": "connecting",
+                  "sym": "friends",
+                  "color": "#e3c481",
+                  "mode": "LOCAL",
+                  "refinement": "COMPANIONSHIP",
+                  "txId": "around-02.tx.02-01",
+                  "topicId": "demo.topic.dog-walk",
+                  "interest": "DO",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "around-02.human.a"
+            },
+            {
+              "id": "wire2",
+              "person": "b",
+              "pin": "far",
+              "side": "right",
+              "items": [
+                {
+                  "what": "BOOKS",
+                  "role": "expressing",
+                  "sym": "learn",
+                  "color": "#8cd4e9",
+                  "mode": "LOCAL",
+                  "refinement": "EXPERIENCES",
+                  "txId": "around-02.tx.03-01",
+                  "topicId": "demo.topic.books",
+                  "interest": "EXPLORE",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "around-02.human.b"
+            }
+          ],
+          "extended": "around",
+          "scale": 1,
+          "catalogId": "around-02",
+          "editorial": {
+            "title_key": "around-02.title",
+            "caption_key": "around-02.caption",
+            "secondary_caption_key": "around-02.secondary-caption",
+            "story_key": "around-02.story",
+            "realization_key": "around-02.realization",
+            "selection_reason_key": "around-02.selection-reason",
+            "accessible_summary_key": "around-02.accessible-summary"
+          },
+          "encounterOrder": [
+            {
+              "id": "around-02.encounter.01",
+              "items": [
+                "around-02.tx.01-02",
+                "around-02.tx.03-01"
+              ],
+              "wires": [
+                "wire0",
+                "wire2"
+              ]
+            },
+            {
+              "id": "around-02.encounter.02",
+              "items": [
+                "around-02.tx.01-01",
+                "around-02.tx.02-01"
+              ],
+              "wires": [
+                "wire0",
+                "wire1"
+              ]
+            }
+          ]
+        },
+        "editorial": {
+          "title": "My city",
+          "caption": "Widen the area. Another person becomes relevant.",
+          "secondary_caption": "Illustrative possibilities · not live participants.",
+          "story": "The same people, Topics and peer areas remain. You widen your participation from neighbourhood to city; the book reader’s selected east district now overlaps yours too.",
+          "realization": "Changing only your coverage can enable an additional compatible encounter.",
+          "selection_reason": "A controlled comparison with the previous tab isolates the effect of geography.",
+          "accessible_summary": "The same people, Topics and peer areas remain. You widen your participation from neighbourhood to city; the book reader’s selected east district now overlaps yours too. This is a fictional illustration, not live network activity."
+        },
+        "humanLabels": {
+          "you": "You",
+          "a": "Dog walker",
+          "b": "Book reader"
+        },
+        "personaLabels": {
+          "u1": "You",
+          "a": "Dog walker",
+          "b": "Book reader"
+        },
+        "placeLabels": {
+          "you": "My city",
+          "near": "West district",
+          "far": "East district"
+        },
+        "branches": [],
+        "participation": [
+          {
+            "txId": "around-02.tx.01-01",
+            "wire": "wire0",
+            "persona": "u1",
+            "human": "around-02.human.you",
+            "pin": "you",
+            "domain": "demo.metro",
+            "topic": "demo.topic.dog-walk",
+            "role": "companionship",
+            "part": "DO",
+            "mode": "LOCAL"
+          },
+          {
+            "txId": "around-02.tx.01-02",
+            "wire": "wire0",
+            "persona": "u1",
+            "human": "around-02.human.you",
+            "pin": "you",
+            "domain": "demo.metro",
+            "topic": "demo.topic.books",
+            "role": "experiences",
+            "part": "EXPLORE",
+            "mode": "LOCAL"
+          },
+          {
+            "txId": "around-02.tx.02-01",
+            "wire": "wire1",
+            "persona": "a",
+            "human": "around-02.human.a",
+            "pin": "near",
+            "domain": "demo.metro",
+            "topic": "demo.topic.dog-walk",
+            "role": "companionship",
+            "part": "DO",
+            "mode": "LOCAL"
+          },
+          {
+            "txId": "around-02.tx.03-01",
+            "wire": "wire2",
+            "persona": "b",
+            "human": "around-02.human.b",
+            "pin": "far",
+            "domain": "demo.metro",
+            "topic": "demo.topic.books",
+            "role": "experiences",
+            "part": "EXPLORE",
+            "mode": "LOCAL"
+          }
+        ],
+        "interaction": {
+          "scenarioTabs": "Proposition selector, same source catalog IDs",
+          "encounterTimeline": "Ordered scenario chooser with matched participants and timed stages",
+          "pinAndPersonaFocus": "Selectable graph nodes and their relevant connections",
+          "pause": "Page content play and pause control while tickers continue"
+        }
+      }
+    },
+    {
+      "id": "around-03",
+      "label": "私の地域",
+      "headline": [
+        "もう少し遠くへ。",
+        "もっと共有できる。"
+      ],
+      "description": "ひとつの近所に収まらない活動には、地域を選ぶ。",
+      "skin": "off-leash",
+      "explore": {
+        "href": "/ja/geo/#editorial-content",
+        "label": "地域で届く範囲を探る"
+      },
+      "scenarios": [
+        {
+          "id": "around-03.encounter.01",
+          "label": "ハイキング",
+          "scope": "reach",
+          "map": 3,
+          "context": "地域で届く範囲 · 川の谷",
+          "topic": {
+            "id": "demo.topic.hiking",
+            "label": "ハイキング",
+            "catalogId": "oz:od:90070300000000000",
+            "catalogLabel": "ハイキング",
+            "href": "/app/?topic=oz%3Aod%3A90070300000000000"
+          },
+          "splitMap": false,
+          "identities": [
+            "companionship"
+          ],
+          "nodes": [
+            {
+              "id": "persona-u1",
+              "kind": "participant",
+              "label": "あなた",
+              "x": 19,
+              "y": 21,
+              "detail": "一緒に過ごす",
+              "identity": "companionship",
+              "href": "/ja/roles/companionship/"
+            },
+            {
+              "id": "persona-a",
+              "kind": "participant",
+              "label": "ハイキング仲間",
+              "x": 81,
+              "y": 21,
+              "detail": "一緒に過ごす",
+              "identity": "companionship",
+              "href": "/ja/roles/companionship/"
+            },
+            {
+              "id": "pin-you",
+              "kind": "place",
+              "label": "私の地域",
+              "x": 35,
+              "y": 63,
+              "detail": "選んだピン",
+              "range": 0.265
+            },
+            {
+              "id": "pin-near",
+              "kind": "place",
+              "label": "川の流域",
+              "x": 48,
+              "y": 55,
+              "detail": "選んだピン",
+              "range": 0.105
+            },
+            {
+              "id": "pin-far",
+              "kind": "place",
+              "label": "北の丘陵",
+              "x": 65,
+              "y": 64,
+              "detail": "選んだピン",
+              "range": 0.075
+            },
+            {
+              "id": "encounter-topic",
+              "kind": "topic",
+              "label": "ハイキング",
+              "x": 50,
+              "y": 84,
+              "detail": "対面",
+              "href": "/app/?topic=oz%3Aod%3A90070300000000000"
+            }
+          ],
+          "edges": [
+            {
+              "from": "persona-u1",
+              "to": "pin-you",
+              "state": "possible"
+            },
+            {
+              "from": "persona-a",
+              "to": "pin-near",
+              "state": "possible"
+            },
+            {
+              "from": "persona-u1",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "persona-a",
+              "to": "encounter-topic",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "谷を散歩する。",
+            "detail": "川の谷は選んだ地域の中にある。一緒にハイキングに行きたい人がいる。"
+          },
+          "source": {
+            "catalog": "OZ-FOLD-CATALOG-001",
+            "section": "geo",
+            "scenario": "around-03",
+            "encounter": "around-03.encounter.01",
+            "wires": [
+              "wire0",
+              "wire1"
+            ],
+            "items": [
+              "around-03.tx.01-01",
+              "around-03.tx.02-01"
+            ],
+            "active": [
+              {
+                "txId": "around-03.tx.01-01",
+                "wire": "wire0",
+                "persona": "u1",
+                "human": "around-03.human.you",
+                "pin": "you",
+                "domain": "demo.region",
+                "topic": "demo.topic.hiking",
+                "role": "companionship",
+                "part": "DO",
+                "mode": "LOCAL"
+              },
+              {
+                "txId": "around-03.tx.02-01",
+                "wire": "wire1",
+                "persona": "a",
+                "human": "around-03.human.a",
+                "pin": "near",
+                "domain": "demo.region",
+                "topic": "demo.topic.hiking",
+                "role": "companionship",
+                "part": "DO",
+                "mode": "LOCAL"
+              }
+            ]
+          },
+          "notes": [],
+          "durationMs": 3600,
+          "stages": [
+            {
+              "id": "participation",
+              "label": "参加",
+              "durationMs": 1200,
+              "edges": [
+                {
+                  "from": "persona-u1",
+                  "to": "pin-you",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-a",
+                  "to": "pin-near",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "エリアは選択済み。",
+                "detail": "輪郭で囲んだエリアは、選んだピン。重なる範囲があると、関心が合う人と出会える可能性がある。"
+              }
+            },
+            {
+              "id": "possibility",
+              "label": "機会",
+              "durationMs": 2400,
+              "edges": [
+                {
+                  "from": "persona-u1",
+                  "to": "pin-you",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-a",
+                  "to": "pin-near",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-u1",
+                  "to": "encounter-topic",
+                  "state": "match"
+                },
+                {
+                  "from": "persona-a",
+                  "to": "encounter-topic",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "谷を散歩する。",
+                "detail": "川の谷は選んだ地域の中にある。一緒にハイキングに行きたい人がいる。"
+              }
+            }
+          ]
+        },
+        {
+          "id": "around-03.encounter.02",
+          "label": "野鳥観察",
+          "scope": "reach",
+          "map": 3,
+          "context": "地域で届く範囲 · 北の丘",
+          "topic": {
+            "id": "demo.topic.birdwatching",
+            "label": "野鳥観察",
+            "catalogId": "oz:activity:go-birdwatching",
+            "catalogLabel": "野鳥観察に行く",
+            "href": "/app/?topic=oz%3Aactivity%3Ago-birdwatching"
+          },
+          "splitMap": false,
+          "identities": [
+            "learning",
+            "expertise"
+          ],
+          "nodes": [
+            {
+              "id": "persona-u1",
+              "kind": "participant",
+              "label": "あなた",
+              "x": 19,
+              "y": 21,
+              "detail": "学びたい",
+              "identity": "learning",
+              "href": "/ja/roles/learning/"
+            },
+            {
+              "id": "persona-b",
+              "kind": "participant",
+              "label": "野鳥に詳しい人",
+              "x": 81,
+              "y": 21,
+              "detail": "知恵を貸す",
+              "identity": "expertise",
+              "href": "/ja/roles/expertise/"
+            },
+            {
+              "id": "pin-you",
+              "kind": "place",
+              "label": "私の地域",
+              "x": 35,
+              "y": 63,
+              "detail": "選んだピン",
+              "range": 0.265
+            },
+            {
+              "id": "pin-near",
+              "kind": "place",
+              "label": "川の流域",
+              "x": 48,
+              "y": 55,
+              "detail": "選んだピン",
+              "range": 0.105
+            },
+            {
+              "id": "pin-far",
+              "kind": "place",
+              "label": "北の丘陵",
+              "x": 65,
+              "y": 64,
+              "detail": "選んだピン",
+              "range": 0.075
+            },
+            {
+              "id": "encounter-topic",
+              "kind": "topic",
+              "label": "野鳥観察",
+              "x": 50,
+              "y": 84,
+              "detail": "対面",
+              "href": "/app/?topic=oz%3Aactivity%3Ago-birdwatching"
+            }
+          ],
+          "edges": [
+            {
+              "from": "persona-u1",
+              "to": "pin-you",
+              "state": "possible"
+            },
+            {
+              "from": "persona-b",
+              "to": "pin-far",
+              "state": "possible"
+            },
+            {
+              "from": "persona-u1",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "persona-b",
+              "to": "encounter-topic",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "鳥の見分け方を学ぶ。",
+            "detail": "北の丘も選んだ地域に入っている。そこの野鳥観察に詳しい人が教えてくれる。"
+          },
+          "source": {
+            "catalog": "OZ-FOLD-CATALOG-001",
+            "section": "geo",
+            "scenario": "around-03",
+            "encounter": "around-03.encounter.02",
+            "wires": [
+              "wire0",
+              "wire2"
+            ],
+            "items": [
+              "around-03.tx.01-02",
+              "around-03.tx.03-01"
+            ],
+            "active": [
+              {
+                "txId": "around-03.tx.01-02",
+                "wire": "wire0",
+                "persona": "u1",
+                "human": "around-03.human.you",
+                "pin": "you",
+                "domain": "demo.region",
+                "topic": "demo.topic.birdwatching",
+                "role": "learning",
+                "part": "EXPLORE",
+                "mode": "LOCAL"
+              },
+              {
+                "txId": "around-03.tx.03-01",
+                "wire": "wire2",
+                "persona": "b",
+                "human": "around-03.human.b",
+                "pin": "far",
+                "domain": "demo.region",
+                "topic": "demo.topic.birdwatching",
+                "role": "expertise",
+                "part": "EXPLORE",
+                "mode": "LOCAL"
+              }
+            ]
+          },
+          "notes": [],
+          "durationMs": 3600,
+          "stages": [
+            {
+              "id": "participation",
+              "label": "参加",
+              "durationMs": 1200,
+              "edges": [
+                {
+                  "from": "persona-u1",
+                  "to": "pin-you",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-b",
+                  "to": "pin-far",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "エリアは選択済み。",
+                "detail": "輪郭で囲んだエリアは、選んだピン。重なる範囲があると、関心が合う人と出会える可能性がある。"
+              }
+            },
+            {
+              "id": "possibility",
+              "label": "機会",
+              "durationMs": 2400,
+              "edges": [
+                {
+                  "from": "persona-u1",
+                  "to": "pin-you",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-b",
+                  "to": "pin-far",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-u1",
+                  "to": "encounter-topic",
+                  "state": "match"
+                },
+                {
+                  "from": "persona-b",
+                  "to": "encounter-topic",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "鳥の見分け方を学ぶ。",
+                "detail": "北の丘も選んだ地域に入っている。そこの野鳥観察に詳しい人が教えてくれる。"
+              }
+            }
+          ]
+        }
+      ],
+      "source": {
+        "catalog": "OZ-FOLD-CATALOG-001",
+        "section": "geo",
+        "scenario": "around-03",
+        "configuration": {
+          "seed": 1476,
+          "personas": [
+            {
+              "id": "u1",
+              "color": "#e4d59e",
+              "side": "left",
+              "face": null,
+              "variant": 0,
+              "owner": "you",
+              "index": 1,
+              "labelKey": "around-03.persona.u1.name"
+            },
+            {
+              "id": "a",
+              "color": "#b7cda7",
+              "side": "right",
+              "face": 0,
+              "variant": 2,
+              "owner": "a",
+              "index": 1,
+              "labelKey": "around-03.persona.a.name"
+            },
+            {
+              "id": "b",
+              "color": "#c9b9f0",
+              "side": "right",
+              "face": 3,
+              "variant": 3,
+              "owner": "b",
+              "index": 2,
+              "labelKey": "around-03.persona.b.name"
+            }
+          ],
+          "pins": [
+            {
+              "id": "you",
+              "land": "park",
+              "icon": "",
+              "r": 0.265,
+              "labelKey": "around-03.pin.you.label"
+            },
+            {
+              "id": "near",
+              "land": "park",
+              "icon": "",
+              "r": 0.105,
+              "labelKey": "around-03.pin.near.label"
+            },
+            {
+              "id": "far",
+              "land": "park",
+              "icon": "",
+              "r": 0.075,
+              "labelKey": "around-03.pin.far.label"
+            }
+          ],
+          "order": [
+            "you",
+            "near",
+            "far"
+          ],
+          "links": [
+            {
+              "id": "wire0",
+              "person": "u1",
+              "pin": "you",
+              "side": "left",
+              "items": [
+                {
+                  "what": "HIKING",
+                  "role": "connecting",
+                  "sym": "sport",
+                  "color": "#efad80",
+                  "mode": "LOCAL",
+                  "refinement": "COMPANIONSHIP",
+                  "txId": "around-03.tx.01-01",
+                  "topicId": "demo.topic.hiking",
+                  "interest": "DO",
+                  "participation": "LOCAL"
+                },
+                {
+                  "what": "BIRDWATCHING",
+                  "role": "exploring",
+                  "sym": "learn",
+                  "color": "#8cd4e9",
+                  "mode": "LOCAL",
+                  "refinement": "LEARNING",
+                  "txId": "around-03.tx.01-02",
+                  "topicId": "demo.topic.birdwatching",
+                  "interest": "EXPLORE",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.region",
+              "human": "around-03.human.you"
+            },
+            {
+              "id": "wire1",
+              "person": "a",
+              "pin": "near",
+              "side": "right",
+              "items": [
+                {
+                  "what": "HIKING",
+                  "role": "connecting",
+                  "sym": "sport",
+                  "color": "#efad80",
+                  "mode": "LOCAL",
+                  "refinement": "COMPANIONSHIP",
+                  "txId": "around-03.tx.02-01",
+                  "topicId": "demo.topic.hiking",
+                  "interest": "DO",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.region",
+              "human": "around-03.human.a"
+            },
+            {
+              "id": "wire2",
+              "person": "b",
+              "pin": "far",
+              "side": "right",
+              "items": [
+                {
+                  "what": "BIRDWATCHING",
+                  "role": "offering",
+                  "sym": "learn",
+                  "color": "#8cd4e9",
+                  "mode": "LOCAL",
+                  "refinement": "EXPERTISE",
+                  "txId": "around-03.tx.03-01",
+                  "topicId": "demo.topic.birdwatching",
+                  "interest": "EXPLORE",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.region",
+              "human": "around-03.human.b"
+            }
+          ],
+          "extended": "around",
+          "scale": 2,
+          "river": true,
+          "rural": true,
+          "catalogId": "around-03",
+          "editorial": {
+            "title_key": "around-03.title",
+            "caption_key": "around-03.caption",
+            "secondary_caption_key": "around-03.secondary-caption",
+            "story_key": "around-03.story",
+            "realization_key": "around-03.realization",
+            "selection_reason_key": "around-03.selection-reason",
+            "accessible_summary_key": "around-03.accessible-summary"
+          },
+          "encounterOrder": [
+            {
+              "id": "around-03.encounter.01",
+              "items": [
+                "around-03.tx.01-01",
+                "around-03.tx.02-01"
+              ],
+              "wires": [
+                "wire0",
+                "wire1"
+              ]
+            },
+            {
+              "id": "around-03.encounter.02",
+              "items": [
+                "around-03.tx.01-02",
+                "around-03.tx.03-01"
+              ],
+              "wires": [
+                "wire0",
+                "wire2"
+              ]
+            }
+          ]
+        },
+        "editorial": {
+          "title": "My region",
+          "caption": "Some interests need a wider area.",
+          "secondary_caption": "Illustrative possibilities · not live participants.",
+          "story": "You choose your region for hiking company and learning to recognize birds. A walker chooses the river valley; a knowledgeable birdwatcher chooses the northern hills. Both areas overlap your selected region.",
+          "realization": "Regional participation can connect interests spread across different local areas.",
+          "selection_reason": "Outdoor interests give a practical reason to widen coverage while the map remains schematic.",
+          "accessible_summary": "You choose your region for hiking company and learning to recognize birds. A walker chooses the river valley; a knowledgeable birdwatcher chooses the northern hills. Both areas overlap your selected region. This is a fictional illustration, not live network activity."
+        },
+        "humanLabels": {
+          "you": "You",
+          "a": "Hiking companion",
+          "b": "Birdwatcher"
+        },
+        "personaLabels": {
+          "u1": "You",
+          "a": "Hiking companion",
+          "b": "Birdwatcher"
+        },
+        "placeLabels": {
+          "you": "My region",
+          "near": "River valley",
+          "far": "Northern hills"
+        },
+        "branches": [],
+        "participation": [
+          {
+            "txId": "around-03.tx.01-01",
+            "wire": "wire0",
+            "persona": "u1",
+            "human": "around-03.human.you",
+            "pin": "you",
+            "domain": "demo.region",
+            "topic": "demo.topic.hiking",
+            "role": "companionship",
+            "part": "DO",
+            "mode": "LOCAL"
+          },
+          {
+            "txId": "around-03.tx.01-02",
+            "wire": "wire0",
+            "persona": "u1",
+            "human": "around-03.human.you",
+            "pin": "you",
+            "domain": "demo.region",
+            "topic": "demo.topic.birdwatching",
+            "role": "learning",
+            "part": "EXPLORE",
+            "mode": "LOCAL"
+          },
+          {
+            "txId": "around-03.tx.02-01",
+            "wire": "wire1",
+            "persona": "a",
+            "human": "around-03.human.a",
+            "pin": "near",
+            "domain": "demo.region",
+            "topic": "demo.topic.hiking",
+            "role": "companionship",
+            "part": "DO",
+            "mode": "LOCAL"
+          },
+          {
+            "txId": "around-03.tx.03-01",
+            "wire": "wire2",
+            "persona": "b",
+            "human": "around-03.human.b",
+            "pin": "far",
+            "domain": "demo.region",
+            "topic": "demo.topic.birdwatching",
+            "role": "expertise",
+            "part": "EXPLORE",
+            "mode": "LOCAL"
+          }
+        ],
+        "interaction": {
+          "scenarioTabs": "Proposition selector, same source catalog IDs",
+          "encounterTimeline": "Ordered scenario chooser with matched participants and timed stages",
+          "pinAndPersonaFocus": "Selectable graph nodes and their relevant connections",
+          "pause": "Page content play and pause control while tickers continue"
+        }
+      }
+    },
+    {
+      "id": "around-04",
+      "label": "私の国",
+      "headline": [
+        "全国に広がる、",
+        "地元ならではの知恵。"
+      ],
+      "description": "国内の別々の地域に関心のある人から鉄道の経験を聞き、オンラインで情報を交換する。",
+      "skin": "networking",
+      "explore": {
+        "href": "/ja/local-virtual/",
+        "label": "オンライン参加を見てみる"
+      },
+      "scenarios": [
+        {
+          "id": "around-04.encounter.01",
+          "label": "鉄道旅行",
+          "scope": "virtual",
+          "map": 2,
+          "context": "全国に届く · オンライン · 西部",
+          "topic": {
+            "id": "demo.topic.train-trips",
+            "label": "鉄道旅行",
+            "catalogId": "oz:od:90061000000000000",
+            "catalogLabel": "鉄道",
+            "href": "/app/?topic=oz%3Aod%3A90061000000000000"
+          },
+          "splitMap": false,
+          "identities": [
+            "experiences"
+          ],
+          "nodes": [
+            {
+              "id": "persona-u1",
+              "kind": "participant",
+              "label": "あなた",
+              "x": 19,
+              "y": 21,
+              "detail": "体験を語る",
+              "identity": "experiences",
+              "href": "/ja/roles/experiences/"
+            },
+            {
+              "id": "persona-a",
+              "kind": "participant",
+              "label": "西部を旅する人",
+              "x": 81,
+              "y": 21,
+              "detail": "体験を語る",
+              "identity": "experiences",
+              "href": "/ja/roles/experiences/"
+            },
+            {
+              "id": "pin-you",
+              "kind": "place",
+              "label": "私の国",
+              "x": 35,
+              "y": 63,
+              "detail": "選んだピン",
+              "range": 0.265
+            },
+            {
+              "id": "pin-near",
+              "kind": "place",
+              "label": "西部地方",
+              "x": 48,
+              "y": 55,
+              "detail": "選んだピン",
+              "range": 0.105
+            },
+            {
+              "id": "pin-far",
+              "kind": "place",
+              "label": "東部地方",
+              "x": 65,
+              "y": 64,
+              "detail": "選んだピン",
+              "range": 0.075
+            },
+            {
+              "id": "encounter-topic",
+              "kind": "topic",
+              "label": "鉄道旅行",
+              "x": 50,
+              "y": 84,
+              "detail": "オンライン",
+              "href": "/app/?topic=oz%3Aod%3A90061000000000000"
+            }
+          ],
+          "edges": [
+            {
+              "from": "persona-u1",
+              "to": "pin-you",
+              "state": "possible"
+            },
+            {
+              "from": "persona-a",
+              "to": "pin-near",
+              "state": "possible"
+            },
+            {
+              "from": "persona-u1",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "persona-a",
+              "to": "encounter-topic",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "西へ向かうルートを探す。",
+            "detail": "西部を選んだ人と、鉄道の旅について意見を交わす。"
+          },
+          "source": {
+            "catalog": "OZ-FOLD-CATALOG-001",
+            "section": "geo",
+            "scenario": "around-04",
+            "encounter": "around-04.encounter.01",
+            "wires": [
+              "wire0",
+              "wire1"
+            ],
+            "items": [
+              "around-04.tx.01-01",
+              "around-04.tx.02-01"
+            ],
+            "active": [
+              {
+                "txId": "around-04.tx.01-01",
+                "wire": "wire0",
+                "persona": "u1",
+                "human": "around-04.human.you",
+                "pin": "you",
+                "domain": "demo.country",
+                "topic": "demo.topic.train-trips",
+                "role": "experiences",
+                "part": "EXPLORE",
+                "mode": "VIRTUAL"
+              },
+              {
+                "txId": "around-04.tx.02-01",
+                "wire": "wire1",
+                "persona": "a",
+                "human": "around-04.human.a",
+                "pin": "near",
+                "domain": "demo.country",
+                "topic": "demo.topic.train-trips",
+                "role": "experiences",
+                "part": "EXPLORE",
+                "mode": "VIRTUAL"
+              }
+            ]
+          },
+          "notes": [],
+          "durationMs": 3600,
+          "stages": [
+            {
+              "id": "participation",
+              "label": "参加",
+              "durationMs": 1200,
+              "edges": [
+                {
+                  "from": "persona-u1",
+                  "to": "pin-you",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-a",
+                  "to": "pin-near",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "エリアは選択済み。",
+                "detail": "輪郭で囲んだエリアは、選んだピン。重なる範囲があると、関心が合う人と出会える可能性がある。"
+              }
+            },
+            {
+              "id": "possibility",
+              "label": "機会",
+              "durationMs": 2400,
+              "edges": [
+                {
+                  "from": "persona-u1",
+                  "to": "pin-you",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-a",
+                  "to": "pin-near",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-u1",
+                  "to": "encounter-topic",
+                  "state": "match"
+                },
+                {
+                  "from": "persona-a",
+                  "to": "encounter-topic",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "西へ向かうルートを探す。",
+                "detail": "西部を選んだ人と、鉄道の旅について意見を交わす。"
+              }
+            }
+          ]
+        },
+        {
+          "id": "around-04.encounter.02",
+          "label": "鉄道旅行",
+          "scope": "virtual",
+          "map": 2,
+          "context": "全国に届く · オンライン · 東部",
+          "topic": {
+            "id": "demo.topic.train-trips",
+            "label": "鉄道旅行",
+            "catalogId": "oz:od:90061000000000000",
+            "catalogLabel": "鉄道",
+            "href": "/app/?topic=oz%3Aod%3A90061000000000000"
+          },
+          "splitMap": false,
+          "identities": [
+            "experiences"
+          ],
+          "nodes": [
+            {
+              "id": "persona-u1",
+              "kind": "participant",
+              "label": "あなた",
+              "x": 19,
+              "y": 21,
+              "detail": "体験を語る",
+              "identity": "experiences",
+              "href": "/ja/roles/experiences/"
+            },
+            {
+              "id": "persona-b",
+              "kind": "participant",
+              "label": "東部を旅する人",
+              "x": 81,
+              "y": 21,
+              "detail": "体験を語る",
+              "identity": "experiences",
+              "href": "/ja/roles/experiences/"
+            },
+            {
+              "id": "pin-you",
+              "kind": "place",
+              "label": "私の国",
+              "x": 35,
+              "y": 63,
+              "detail": "選んだピン",
+              "range": 0.265
+            },
+            {
+              "id": "pin-near",
+              "kind": "place",
+              "label": "西部地方",
+              "x": 48,
+              "y": 55,
+              "detail": "選んだピン",
+              "range": 0.105
+            },
+            {
+              "id": "pin-far",
+              "kind": "place",
+              "label": "東部地方",
+              "x": 65,
+              "y": 64,
+              "detail": "選んだピン",
+              "range": 0.075
+            },
+            {
+              "id": "encounter-topic",
+              "kind": "topic",
+              "label": "鉄道旅行",
+              "x": 50,
+              "y": 84,
+              "detail": "オンライン",
+              "href": "/app/?topic=oz%3Aod%3A90061000000000000"
+            }
+          ],
+          "edges": [
+            {
+              "from": "persona-u1",
+              "to": "pin-you",
+              "state": "possible"
+            },
+            {
+              "from": "persona-b",
+              "to": "pin-far",
+              "state": "possible"
+            },
+            {
+              "from": "persona-u1",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "persona-b",
+              "to": "encounter-topic",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "東へ向かうルートを探す。",
+            "detail": "東から来た旅人と情報を交換すると、違う視点が手に入る。"
+          },
+          "source": {
+            "catalog": "OZ-FOLD-CATALOG-001",
+            "section": "geo",
+            "scenario": "around-04",
+            "encounter": "around-04.encounter.02",
+            "wires": [
+              "wire0",
+              "wire2"
+            ],
+            "items": [
+              "around-04.tx.01-01",
+              "around-04.tx.03-01"
+            ],
+            "active": [
+              {
+                "txId": "around-04.tx.01-01",
+                "wire": "wire0",
+                "persona": "u1",
+                "human": "around-04.human.you",
+                "pin": "you",
+                "domain": "demo.country",
+                "topic": "demo.topic.train-trips",
+                "role": "experiences",
+                "part": "EXPLORE",
+                "mode": "VIRTUAL"
+              },
+              {
+                "txId": "around-04.tx.03-01",
+                "wire": "wire2",
+                "persona": "b",
+                "human": "around-04.human.b",
+                "pin": "far",
+                "domain": "demo.country",
+                "topic": "demo.topic.train-trips",
+                "role": "experiences",
+                "part": "EXPLORE",
+                "mode": "VIRTUAL"
+              }
+            ]
+          },
+          "notes": [],
+          "durationMs": 3600,
+          "stages": [
+            {
+              "id": "participation",
+              "label": "参加",
+              "durationMs": 1200,
+              "edges": [
+                {
+                  "from": "persona-u1",
+                  "to": "pin-you",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-b",
+                  "to": "pin-far",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "エリアは選択済み。",
+                "detail": "輪郭で囲んだエリアは、選んだピン。重なる範囲があると、関心が合う人と出会える可能性がある。"
+              }
+            },
+            {
+              "id": "possibility",
+              "label": "機会",
+              "durationMs": 2400,
+              "edges": [
+                {
+                  "from": "persona-u1",
+                  "to": "pin-you",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-b",
+                  "to": "pin-far",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-u1",
+                  "to": "encounter-topic",
+                  "state": "match"
+                },
+                {
+                  "from": "persona-b",
+                  "to": "encounter-topic",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "東へ向かうルートを探す。",
+                "detail": "東から来た旅人と情報を交換すると、違う視点が手に入る。"
+              }
+            }
+          ]
+        }
+      ],
+      "source": {
+        "catalog": "OZ-FOLD-CATALOG-001",
+        "section": "geo",
+        "scenario": "around-04",
+        "configuration": {
+          "seed": 1493,
+          "personas": [
+            {
+              "id": "u1",
+              "color": "#e4d59e",
+              "side": "left",
+              "face": null,
+              "variant": 0,
+              "owner": "you",
+              "index": 1,
+              "labelKey": "around-04.persona.u1.name"
+            },
+            {
+              "id": "a",
+              "color": "#b7cda7",
+              "side": "right",
+              "face": 5,
+              "variant": 2,
+              "owner": "a",
+              "index": 1,
+              "labelKey": "around-04.persona.a.name"
+            },
+            {
+              "id": "b",
+              "color": "#c9b9f0",
+              "side": "right",
+              "face": 2,
+              "variant": 3,
+              "owner": "b",
+              "index": 2,
+              "labelKey": "around-04.persona.b.name"
+            }
+          ],
+          "pins": [
+            {
+              "id": "you",
+              "land": "business",
+              "icon": "",
+              "r": 0.265,
+              "labelKey": "around-04.pin.you.label"
+            },
+            {
+              "id": "near",
+              "land": "cafe",
+              "icon": "",
+              "r": 0.105,
+              "labelKey": "around-04.pin.near.label"
+            },
+            {
+              "id": "far",
+              "land": "school",
+              "icon": "",
+              "r": 0.075,
+              "labelKey": "around-04.pin.far.label"
+            }
+          ],
+          "order": [
+            "you",
+            "near",
+            "far"
+          ],
+          "links": [
+            {
+              "id": "wire0",
+              "person": "u1",
+              "pin": "you",
+              "side": "left",
+              "items": [
+                {
+                  "what": "TRAIN TRIPS",
+                  "role": "expressing",
+                  "sym": "learn",
+                  "color": "#8cd4e9",
+                  "mode": "VIRTUAL",
+                  "refinement": "EXPERIENCES",
+                  "txId": "around-04.tx.01-01",
+                  "topicId": "demo.topic.train-trips",
+                  "interest": "EXPLORE",
+                  "participation": "VIRTUAL"
+                }
+              ],
+              "domain": "demo.country",
+              "human": "around-04.human.you"
+            },
+            {
+              "id": "wire1",
+              "person": "a",
+              "pin": "near",
+              "side": "right",
+              "items": [
+                {
+                  "what": "TRAIN TRIPS",
+                  "role": "expressing",
+                  "sym": "learn",
+                  "color": "#8cd4e9",
+                  "mode": "VIRTUAL",
+                  "refinement": "EXPERIENCES",
+                  "txId": "around-04.tx.02-01",
+                  "topicId": "demo.topic.train-trips",
+                  "interest": "EXPLORE",
+                  "participation": "VIRTUAL"
+                }
+              ],
+              "domain": "demo.country",
+              "human": "around-04.human.a"
+            },
+            {
+              "id": "wire2",
+              "person": "b",
+              "pin": "far",
+              "side": "right",
+              "items": [
+                {
+                  "what": "TRAIN TRIPS",
+                  "role": "expressing",
+                  "sym": "learn",
+                  "color": "#8cd4e9",
+                  "mode": "VIRTUAL",
+                  "refinement": "EXPERIENCES",
+                  "txId": "around-04.tx.03-01",
+                  "topicId": "demo.topic.train-trips",
+                  "interest": "EXPLORE",
+                  "participation": "VIRTUAL"
+                }
+              ],
+              "domain": "demo.country",
+              "human": "around-04.human.b"
+            }
+          ],
+          "extended": "around",
+          "scale": 3,
+          "river": true,
+          "rural": true,
+          "catalogId": "around-04",
+          "editorial": {
+            "title_key": "around-04.title",
+            "caption_key": "around-04.caption",
+            "secondary_caption_key": "around-04.secondary-caption",
+            "story_key": "around-04.story",
+            "realization_key": "around-04.realization",
+            "selection_reason_key": "around-04.selection-reason",
+            "accessible_summary_key": "around-04.accessible-summary"
+          },
+          "encounterOrder": [
+            {
+              "id": "around-04.encounter.01",
+              "items": [
+                "around-04.tx.01-01",
+                "around-04.tx.02-01"
+              ],
+              "wires": [
+                "wire0",
+                "wire1"
+              ]
+            },
+            {
+              "id": "around-04.encounter.02",
+              "items": [
+                "around-04.tx.01-01",
+                "around-04.tx.03-01"
+              ],
+              "wires": [
+                "wire0",
+                "wire2"
+              ]
+            }
+          ]
+        },
+        "editorial": {
+          "title": "My country",
+          "caption": "Local knowledge can matter across the country.",
+          "secondary_caption": "Illustrative possibilities · not live participants.",
+          "story": "You want to exchange railway-trip experiences across your country online. One participant chooses the western region; another chooses the eastern region. Each has a compatible overlap with your country-wide interest.",
+          "realization": "A broad chosen area can bring together geographically relevant knowledge without claiming anyone is nearby.",
+          "selection_reason": "Planning a train trip provides an everyday reason for country-wide scope and keeps the geographic choice central.",
+          "accessible_summary": "You want to exchange railway-trip experiences across your country online. One participant chooses the western region; another chooses the eastern region. Each has a compatible overlap with your country-wide interest. This is a fictional illustration, not live network activity."
+        },
+        "humanLabels": {
+          "you": "You",
+          "a": "Western-route traveller",
+          "b": "Eastern-route traveller"
+        },
+        "personaLabels": {
+          "u1": "You",
+          "a": "Western-route traveller",
+          "b": "Eastern-route traveller"
+        },
+        "placeLabels": {
+          "you": "My country",
+          "near": "Western region",
+          "far": "Eastern region"
+        },
+        "branches": [],
+        "participation": [
+          {
+            "txId": "around-04.tx.01-01",
+            "wire": "wire0",
+            "persona": "u1",
+            "human": "around-04.human.you",
+            "pin": "you",
+            "domain": "demo.country",
+            "topic": "demo.topic.train-trips",
+            "role": "experiences",
+            "part": "EXPLORE",
+            "mode": "VIRTUAL"
+          },
+          {
+            "txId": "around-04.tx.02-01",
+            "wire": "wire1",
+            "persona": "a",
+            "human": "around-04.human.a",
+            "pin": "near",
+            "domain": "demo.country",
+            "topic": "demo.topic.train-trips",
+            "role": "experiences",
+            "part": "EXPLORE",
+            "mode": "VIRTUAL"
+          },
+          {
+            "txId": "around-04.tx.03-01",
+            "wire": "wire2",
+            "persona": "b",
+            "human": "around-04.human.b",
+            "pin": "far",
+            "domain": "demo.country",
+            "topic": "demo.topic.train-trips",
+            "role": "experiences",
+            "part": "EXPLORE",
+            "mode": "VIRTUAL"
+          }
+        ],
+        "interaction": {
+          "scenarioTabs": "Proposition selector, same source catalog IDs",
+          "encounterTimeline": "Ordered scenario chooser with matched participants and timed stages",
+          "pinAndPersonaFocus": "Selectable graph nodes and their relevant connections",
+          "pause": "Page content play and pause control while tickers continue"
+        }
+      }
+    }
+  ]
+}

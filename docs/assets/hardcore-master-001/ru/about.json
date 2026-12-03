@@ -1,0 +1,1038 @@
+{
+  "id": "about",
+  "route": "/ru/about/",
+  "label": "О",
+  "propositions": [
+    {
+      "id": "the-idea",
+      "label": "Начать с общего повода",
+      "headline": [
+        "Чего ещё не хватает?",
+        "Того, кто тоже этого хочет."
+      ],
+      "skin": "connecting",
+      "description": "Иногда в проекте, увлечении или тихом вечере не хватает всего одного — человека, которому хочется того же.",
+      "explore": {
+        "href": "/ru/about/the-idea/",
+        "label": "Рассмотреть идею"
+      },
+      "scenarios": [
+        {
+          "id": "the-idea-illustration",
+          "label": "Люди встречаются благодаря общим возможностям.",
+          "scope": "local",
+          "map": 0,
+          "context": "Прогулка по району",
+          "topic": {
+            "id": "oz:activity:meet-someone-new",
+            "label": "Познакомиться с новым человеком",
+            "href": "/ru/world-of-possibilities/people-relationships/walk-and-talk/#scene-e4c1ec8e3fa0f350"
+          },
+          "identities": [
+            "connecting"
+          ],
+          "nodes": [
+            {
+              "id": "left",
+              "kind": "person",
+              "label": "Вы",
+              "x": 18,
+              "y": 24
+            },
+            {
+              "id": "right",
+              "kind": "person",
+              "label": "Новый знакомый",
+              "x": 82,
+              "y": 23
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Погулять и поговорить",
+              "x": 50,
+              "y": 48,
+              "href": "/ru/world-of-possibilities/people-relationships/walk-and-talk/#scene-e4c1ec8e3fa0f350"
+            },
+            {
+              "id": "result",
+              "kind": "opportunity",
+              "label": "Задержаться ещё немного",
+              "x": 50,
+              "y": 79
+            }
+          ],
+          "edges": [
+            {
+              "from": "left",
+              "to": "topic",
+              "label": "Повод другого человека",
+              "state": "possible"
+            },
+            {
+              "from": "right",
+              "to": "topic",
+              "label": "Повод другого человека",
+              "state": "possible"
+            },
+            {
+              "from": "topic",
+              "to": "result",
+              "label": "Вместе",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "Прогулка продлевается ещё на час.",
+            "detail": "Вы оба хотели прогуляться. Разговор даёт повод задержаться.",
+            "href": "/ru/world-of-possibilities/people-relationships/walk-and-talk/#scene-e4c1ec8e3fa0f350"
+          },
+          "notes": [
+            "Незнакомец, из-за которого вы остаётесь ещё на час."
+          ],
+          "stages": [
+            {
+              "id": "start",
+              "label": "Одна сторона истории",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "Вы",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Погулять и поговорить",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/ru/world-of-possibilities/people-relationships/walk-and-talk/#scene-e4c1ec8e3fa0f350"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "Повод другого человека",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Повод обратиться к кому-то.",
+                "detail": "Проект, хобби или тихий вечер могут начаться с простого желания что-то сделать."
+              }
+            },
+            {
+              "id": "reveal",
+              "label": "Общий повод",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "Вы",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "right",
+                  "kind": "person",
+                  "label": "Новый знакомый",
+                  "x": 82,
+                  "y": 23
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Погулять и поговорить",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/ru/world-of-possibilities/people-relationships/walk-and-talk/#scene-e4c1ec8e3fa0f350"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "Повод другого человека",
+                  "state": "possible"
+                },
+                {
+                  "from": "right",
+                  "to": "topic",
+                  "label": "Повод другого человека",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Находится подходящий человек.",
+                "detail": "Другой человек может помочь превратить тот же повод в конкретное дело."
+              }
+            },
+            {
+              "id": "opportunity",
+              "label": "Новые возможности",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "Вы",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "right",
+                  "kind": "person",
+                  "label": "Новый знакомый",
+                  "x": 82,
+                  "y": 23
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Погулять и поговорить",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/ru/world-of-possibilities/people-relationships/walk-and-talk/#scene-e4c1ec8e3fa0f350"
+                },
+                {
+                  "id": "result",
+                  "kind": "opportunity",
+                  "label": "Задержаться ещё немного",
+                  "x": 50,
+                  "y": 79
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "Повод другого человека",
+                  "state": "possible"
+                },
+                {
+                  "from": "right",
+                  "to": "topic",
+                  "label": "Повод другого человека",
+                  "state": "possible"
+                },
+                {
+                  "from": "topic",
+                  "to": "result",
+                  "label": "Вместе",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "Прогулка продлевается ещё на час.",
+                "detail": "Вы оба хотели прогуляться. Разговор даёт повод задержаться.",
+                "href": "/ru/world-of-possibilities/people-relationships/walk-and-talk/#scene-e4c1ec8e3fa0f350"
+              }
+            }
+          ],
+          "source": {
+            "route": "/about/",
+            "dom": "template[data-fold-template='0']",
+            "legacyQuestion": "What if the right person is out there?",
+            "legacyTitle": "People meet around possibilities.",
+            "legacyExplanation": "Sometimes the missing ingredient in a project, a hobby or a quiet evening is someone who wants the same thing.",
+            "legacyExplore": "/about/the-idea/",
+            "legacyScenario": {
+              "id": "oz:activity:meet-someone-new",
+              "href": "/world-of-possibilities/people-relationships/walk-and-talk/#scene-e4c1ec8e3fa0f350",
+              "label": "The stranger who becomes the reason you stay another hour.",
+              "anchor": "scene-e4c1ec8e3fa0f350"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "your-own-identity",
+      "label": "Покажите подходящую сторону себя",
+      "headline": [
+        "Один человек.",
+        "Больше одного контекста."
+      ],
+      "skin": "glitching",
+      "description": "Можно участвовать в разных контекстах, не показывая все стороны своей жизни сразу.",
+      "explore": {
+        "href": "/ru/about/your-own-identity/",
+        "label": "Посмотреть грани своей личности"
+      },
+      "scenarios": [
+        {
+          "id": "your-own-identity-illustration",
+          "label": "Человек не сводится к одному профилю.",
+          "scope": "concept",
+          "map": 1,
+          "context": "Человек, которому есть что предложить своему району",
+          "topic": {
+            "id": "oz:activity:solve-a-neighborhood-problem",
+            "label": "Решить проблему в своём районе",
+            "href": "/ru/world-of-possibilities/community-causes/#scene-d16434509bdf06bd"
+          },
+          "identities": [
+            "glitching"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "person",
+              "label": "Один человек",
+              "x": 50,
+              "y": 14
+            },
+            {
+              "id": "active",
+              "kind": "persona",
+              "label": "Персона для соседских дел",
+              "x": 22,
+              "y": 48
+            },
+            {
+              "id": "other",
+              "kind": "persona",
+              "label": "Другая сторона вас",
+              "x": 79,
+              "y": 47
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Местная проблема",
+              "x": 24,
+              "y": 80,
+              "href": "/ru/world-of-possibilities/community-causes/#scene-d16434509bdf06bd"
+            },
+            {
+              "id": "peer",
+              "kind": "person",
+              "label": "Один возможный участник",
+              "x": 76,
+              "y": 81
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "active",
+              "label": "Ваш выбор",
+              "state": "match"
+            },
+            {
+              "from": "you",
+              "to": "other",
+              "label": "Отдельный контекст",
+              "state": "possible"
+            },
+            {
+              "from": "active",
+              "to": "topic",
+              "label": "Чем вы делитесь",
+              "state": "match"
+            },
+            {
+              "from": "topic",
+              "to": "peer",
+              "label": "Общий повод",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "Сосед, который тоже это заметил.",
+            "detail": "Свяжитесь с человеком, который тоже хочет решить эту проблему.",
+            "href": "/ru/world-of-possibilities/community-causes/#scene-d16434509bdf06bd"
+          },
+          "notes": [
+            "Сосед, который тоже давно мечтал, чтобы это кто-нибудь починил."
+          ],
+          "stages": [
+            {
+              "id": "choose",
+              "label": "Выберите персону",
+              "nodes": [
+                {
+                  "id": "you",
+                  "kind": "person",
+                  "label": "Один человек",
+                  "x": 50,
+                  "y": 14
+                },
+                {
+                  "id": "active",
+                  "kind": "persona",
+                  "label": "Персона для соседских дел",
+                  "x": 22,
+                  "y": 48
+                },
+                {
+                  "id": "other",
+                  "kind": "persona",
+                  "label": "Другая сторона вас",
+                  "x": 79,
+                  "y": 47
+                }
+              ],
+              "edges": [
+                {
+                  "from": "you",
+                  "to": "active",
+                  "label": "Ваш выбор",
+                  "state": "match"
+                },
+                {
+                  "from": "you",
+                  "to": "other",
+                  "label": "Отдельный контекст",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Один человек, разные контексты.",
+                "detail": "Выберите персону для этой встречи."
+              }
+            },
+            {
+              "id": "share",
+              "label": "Выберите, чем поделиться",
+              "nodes": [
+                {
+                  "id": "you",
+                  "kind": "person",
+                  "label": "Один человек",
+                  "x": 50,
+                  "y": 14
+                },
+                {
+                  "id": "active",
+                  "kind": "persona",
+                  "label": "Персона для соседских дел",
+                  "x": 22,
+                  "y": 48
+                },
+                {
+                  "id": "other",
+                  "kind": "persona",
+                  "label": "Другая сторона вас",
+                  "x": 79,
+                  "y": 47
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Местная проблема",
+                  "x": 24,
+                  "y": 80,
+                  "href": "/ru/world-of-possibilities/community-causes/#scene-d16434509bdf06bd"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "you",
+                  "to": "active",
+                  "label": "Ваш выбор",
+                  "state": "match"
+                },
+                {
+                  "from": "you",
+                  "to": "other",
+                  "label": "Отдельный контекст",
+                  "state": "possible"
+                },
+                {
+                  "from": "active",
+                  "to": "topic",
+                  "label": "Чем вы делитесь",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "Только то, что к месту.",
+                "detail": "Поделитесь тем, что относится к этой встрече."
+              }
+            },
+            {
+              "id": "meet",
+              "label": "Повод встретиться",
+              "nodes": [
+                {
+                  "id": "you",
+                  "kind": "person",
+                  "label": "Один человек",
+                  "x": 50,
+                  "y": 14
+                },
+                {
+                  "id": "active",
+                  "kind": "persona",
+                  "label": "Персона для соседских дел",
+                  "x": 22,
+                  "y": 48
+                },
+                {
+                  "id": "other",
+                  "kind": "persona",
+                  "label": "Другая сторона вас",
+                  "x": 79,
+                  "y": 47
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Местная проблема",
+                  "x": 24,
+                  "y": 80,
+                  "href": "/ru/world-of-possibilities/community-causes/#scene-d16434509bdf06bd"
+                },
+                {
+                  "id": "peer",
+                  "kind": "person",
+                  "label": "Один возможный участник",
+                  "x": 76,
+                  "y": 81
+                }
+              ],
+              "edges": [
+                {
+                  "from": "you",
+                  "to": "active",
+                  "label": "Ваш выбор",
+                  "state": "match"
+                },
+                {
+                  "from": "you",
+                  "to": "other",
+                  "label": "Отдельный контекст",
+                  "state": "possible"
+                },
+                {
+                  "from": "active",
+                  "to": "topic",
+                  "label": "Чем вы делитесь",
+                  "state": "match"
+                },
+                {
+                  "from": "topic",
+                  "to": "peer",
+                  "label": "Общий повод",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "Сосед, который тоже это заметил.",
+                "detail": "Свяжитесь с человеком, который тоже хочет решить эту проблему.",
+                "href": "/ru/world-of-possibilities/community-causes/#scene-d16434509bdf06bd"
+              }
+            }
+          ],
+          "source": {
+            "route": "/about/",
+            "dom": "template[data-fold-template='1']",
+            "legacyQuestion": "What do you love?",
+            "legacyTitle": "A person is not a single profile.",
+            "legacyExplanation": "You can participate in different contexts without presenting every side of your life at once.",
+            "legacyExplore": "/about/your-own-identity/",
+            "legacyScenario": {
+              "id": "oz:activity:solve-a-neighborhood-problem",
+              "href": "/world-of-possibilities/community-causes/#scene-d16434509bdf06bd",
+              "label": "A neighbour who has been wishing someone would fix that too.",
+              "anchor": "scene-d16434509bdf06bd"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "your-own-discovery",
+      "label": "Следуйте за любопытством",
+      "headline": [
+        "Выберите свой",
+        "способ начать."
+      ],
+      "skin": "nosy",
+      "description": "Исследуйте интересы, занятия и возможности. Когда решите участвовать, выберите, чем поделиться.",
+      "explore": {
+        "href": "/ru/about/your-own-discovery/",
+        "label": "Посмотреть, как находить новое"
+      },
+      "scenarios": [
+        {
+          "id": "your-own-discovery-illustration",
+          "label": "Вы сами решаете, что исследовать.",
+          "scope": "concept",
+          "map": 2,
+          "context": "Изучите интерес, прежде чем решать, чем делиться.",
+          "topic": {
+            "id": "oz:activity:make-a-new-friend",
+            "label": "Завести нового друга",
+            "href": "/ru/world-of-possibilities/people-relationships/#scene-1d483c4a422e80c3"
+          },
+          "identities": [],
+          "nodes": [
+            {
+              "id": "left",
+              "kind": "person",
+              "label": "Вы изучаете варианты",
+              "x": 18,
+              "y": 24
+            },
+            {
+              "id": "right",
+              "kind": "person",
+              "label": "Кто-то столь же любознательный",
+              "x": 82,
+              "y": 23
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Редкое увлечение",
+              "x": 50,
+              "y": 48,
+              "href": "/ru/world-of-possibilities/people-relationships/#scene-1d483c4a422e80c3"
+            },
+            {
+              "id": "result",
+              "kind": "opportunity",
+              "label": "Новая дружба",
+              "x": 50,
+              "y": 79
+            }
+          ],
+          "edges": [
+            {
+              "from": "left",
+              "to": "topic",
+              "label": "Повод другого человека",
+              "state": "possible"
+            },
+            {
+              "from": "right",
+              "to": "topic",
+              "label": "Повод другого человека",
+              "state": "possible"
+            },
+            {
+              "from": "topic",
+              "to": "result",
+              "label": "Вместе",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "Дружба начинается с мелочи.",
+            "detail": "Решив участвовать, поделитесь тем, что уместно.",
+            "href": "/ru/world-of-possibilities/people-relationships/#scene-1d483c4a422e80c3"
+          },
+          "notes": [
+            "Дружба, которая начинается с одного редкого увлечения."
+          ],
+          "stages": [
+            {
+              "id": "start",
+              "label": "Одна сторона истории",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "Вы изучаете варианты",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Редкое увлечение",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/ru/world-of-possibilities/people-relationships/#scene-1d483c4a422e80c3"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "Повод другого человека",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Повод обратиться к кому-то.",
+                "detail": "Просмотрите интересы, занятия и возможности, прежде чем решать, чем поделиться."
+              }
+            },
+            {
+              "id": "reveal",
+              "label": "Общий повод",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "Вы изучаете варианты",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "right",
+                  "kind": "person",
+                  "label": "Кто-то столь же любознательный",
+                  "x": 82,
+                  "y": 23
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Редкое увлечение",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/ru/world-of-possibilities/people-relationships/#scene-1d483c4a422e80c3"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "Повод другого человека",
+                  "state": "possible"
+                },
+                {
+                  "from": "right",
+                  "to": "topic",
+                  "label": "Повод другого человека",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Находится подходящий человек.",
+                "detail": "Необычное увлечение может оказаться именно тем, что привлечёт внимание другого человека."
+              }
+            },
+            {
+              "id": "opportunity",
+              "label": "Новые возможности",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "Вы изучаете варианты",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "right",
+                  "kind": "person",
+                  "label": "Кто-то столь же любознательный",
+                  "x": 82,
+                  "y": 23
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Редкое увлечение",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/ru/world-of-possibilities/people-relationships/#scene-1d483c4a422e80c3"
+                },
+                {
+                  "id": "result",
+                  "kind": "opportunity",
+                  "label": "Новая дружба",
+                  "x": 50,
+                  "y": 79
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "Повод другого человека",
+                  "state": "possible"
+                },
+                {
+                  "from": "right",
+                  "to": "topic",
+                  "label": "Повод другого человека",
+                  "state": "possible"
+                },
+                {
+                  "from": "topic",
+                  "to": "result",
+                  "label": "Вместе",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "Дружба начинается с мелочи.",
+                "detail": "Решив участвовать, поделитесь тем, что уместно.",
+                "href": "/ru/world-of-possibilities/people-relationships/#scene-1d483c4a422e80c3"
+              }
+            }
+          ],
+          "source": {
+            "route": "/about/",
+            "dom": "template[data-fold-template='2']",
+            "legacyQuestion": "What could happen next?",
+            "legacyTitle": "You choose what to explore.",
+            "legacyExplanation": "Browse interests, activities and opportunities. Decide what to share when you participate.",
+            "legacyExplore": "/about/your-own-discovery/",
+            "legacyScenario": {
+              "id": "oz:activity:make-a-new-friend",
+              "href": "/world-of-possibilities/people-relationships/#scene-1d483c4a422e80c3",
+              "label": "A friendship that begins with the same obscure enthusiasm.",
+              "anchor": "scene-1d483c4a422e80c3"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "a-shared-world",
+      "label": "Составьте план вместе",
+      "headline": [
+        "Два человека.",
+        "Одно далёкое место."
+      ],
+      "skin": "networking",
+      "description": "Люди могут находить общие интересы и занятия, знакомиться через темы и решать, чем заняться вместе.",
+      "explore": {
+        "href": "/ru/about/a-shared-world/",
+        "label": "Посмотреть общий мир"
+      },
+      "scenarios": [
+        {
+          "id": "a-shared-world-illustration",
+          "label": "Ум проявляется по-разному.",
+          "scope": "reach",
+          "map": 3,
+          "context": "Далёкое место, которое можно исследовать вдвоём",
+          "topic": {
+            "id": "oz:activity:find-a-travel-buddy",
+            "label": "Найти попутчика",
+            "href": "/ru/world-of-possibilities/travel-places/travel-without-an-itinerary/#scene-33a9fa9768905600"
+          },
+          "identities": [],
+          "nodes": [
+            {
+              "id": "left",
+              "kind": "person",
+              "label": "Вы думаете о поездке",
+              "x": 18,
+              "y": 24
+            },
+            {
+              "id": "right",
+              "kind": "person",
+              "label": "Другой путешественник",
+              "x": 82,
+              "y": 23
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Найти попутчика",
+              "x": 50,
+              "y": 48,
+              "href": "/ru/world-of-possibilities/travel-places/travel-without-an-itinerary/#scene-33a9fa9768905600"
+            },
+            {
+              "id": "result",
+              "kind": "opportunity",
+              "label": "Решить, куда поехать",
+              "x": 50,
+              "y": 79
+            }
+          ],
+          "edges": [
+            {
+              "from": "left",
+              "to": "topic",
+              "label": "Повод другого человека",
+              "state": "possible"
+            },
+            {
+              "from": "right",
+              "to": "topic",
+              "label": "Повод другого человека",
+              "state": "possible"
+            },
+            {
+              "from": "topic",
+              "to": "result",
+              "label": "Вместе",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "Посмотрите, что можно сделать вместе.",
+            "detail": "Общая тема даёт возможность связаться. Оба решают, что делать дальше.",
+            "href": "/ru/world-of-possibilities/travel-places/travel-without-an-itinerary/#scene-33a9fa9768905600"
+          },
+          "notes": [
+            "Ещё один человек мечтает о том же далёком месте."
+          ],
+          "stages": [
+            {
+              "id": "start",
+              "label": "Одна сторона истории",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "Вы думаете о поездке",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Найти попутчика",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/ru/world-of-possibilities/travel-places/travel-without-an-itinerary/#scene-33a9fa9768905600"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "Повод другого человека",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Повод обратиться к кому-то.",
+                "detail": "Найдите намерение или занятие, которое хотите исследовать вместе с кем-то."
+              }
+            },
+            {
+              "id": "reveal",
+              "label": "Общий повод",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "Вы думаете о поездке",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "right",
+                  "kind": "person",
+                  "label": "Другой путешественник",
+                  "x": 82,
+                  "y": 23
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Найти попутчика",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/ru/world-of-possibilities/travel-places/travel-without-an-itinerary/#scene-33a9fa9768905600"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "Повод другого человека",
+                  "state": "possible"
+                },
+                {
+                  "from": "right",
+                  "to": "topic",
+                  "label": "Повод другого человека",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Находится подходящий человек.",
+                "detail": "Кто-то уже думает о том же далёком месте."
+              }
+            },
+            {
+              "id": "opportunity",
+              "label": "Новые возможности",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "Вы думаете о поездке",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "right",
+                  "kind": "person",
+                  "label": "Другой путешественник",
+                  "x": 82,
+                  "y": 23
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Найти попутчика",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/ru/world-of-possibilities/travel-places/travel-without-an-itinerary/#scene-33a9fa9768905600"
+                },
+                {
+                  "id": "result",
+                  "kind": "opportunity",
+                  "label": "Решить, куда поехать",
+                  "x": 50,
+                  "y": 79
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "Повод другого человека",
+                  "state": "possible"
+                },
+                {
+                  "from": "right",
+                  "to": "topic",
+                  "label": "Повод другого человека",
+                  "state": "possible"
+                },
+                {
+                  "from": "topic",
+                  "to": "result",
+                  "label": "Вместе",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "Посмотрите, что можно сделать вместе.",
+                "detail": "Общая тема даёт возможность связаться. Оба решают, что делать дальше.",
+                "href": "/ru/world-of-possibilities/travel-places/travel-without-an-itinerary/#scene-33a9fa9768905600"
+              }
+            }
+          ],
+          "source": {
+            "route": "/about/",
+            "dom": "template[data-fold-template='3']",
+            "legacyQuestion": "How do you begin?",
+            "legacyTitle": "More than one kind of intelligence.",
+            "legacyExplanation": "People can explore shared interests and activities, meet through Topics and decide what to do together.",
+            "legacyExplore": "/about/a-shared-world/",
+            "legacyScenario": {
+              "id": "oz:activity:find-a-travel-buddy",
+              "href": "/world-of-possibilities/travel-places/travel-without-an-itinerary/#scene-33a9fa9768905600",
+              "label": "Another person with the same faraway place in mind.",
+              "anchor": "scene-33a9fa9768905600"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "timing": {
+    "scenarioMs": 2000,
+    "propositionMs": 6000
+  }
+}

@@ -1,0 +1,1088 @@
+{
+  "id": "for-humans",
+  "route": "/zh/for-humans/",
+  "label": "面向人类",
+  "propositions": [
+    {
+      "id": "look-around",
+      "label": "先四处看看",
+      "headline": [
+        "看看有哪些人。",
+        "回头再决定。"
+      ],
+      "skin": "nosy",
+      "description": "在浏览器中打开应用，开始探索。无需开设新账号。",
+      "explore": {
+        "href": "/zh/for-humans/just-enter/",
+        "label": "试着逛逛 OZ"
+      },
+      "scenarios": [
+        {
+          "id": "look-around-illustration",
+          "label": "先看看有什么，再决定是否参与。",
+          "scope": "concept",
+          "map": 0,
+          "context": "先用浏览器看看，再决定是否参与",
+          "topic": {
+            "id": "oz:activity:make-me-laugh",
+            "label": "逗我笑",
+            "href": "/zh/world-of-possibilities/people-relationships/meet-for-coffee/#scene-3977b2a326677cd4"
+          },
+          "identities": [],
+          "nodes": [
+            {
+              "id": "visitor",
+              "kind": "person",
+              "label": "正在浏览的你",
+              "x": 18,
+              "y": 34
+            },
+            {
+              "id": "browser",
+              "kind": "step",
+              "label": "在浏览器中打开 OZ",
+              "x": 50,
+              "y": 23
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "逗我笑",
+              "x": 75,
+              "y": 43,
+              "href": "/zh/world-of-possibilities/people-relationships/meet-for-coffee/#scene-3977b2a326677cd4"
+            },
+            {
+              "id": "connection",
+              "kind": "opportunity",
+              "label": "喝杯咖啡，笑一场",
+              "x": 56,
+              "y": 76
+            }
+          ],
+          "edges": [
+            {
+              "from": "visitor",
+              "to": "browser",
+              "label": "打开",
+              "state": "possible"
+            },
+            {
+              "from": "browser",
+              "to": "topic",
+              "label": "去发现",
+              "state": "possible"
+            },
+            {
+              "from": "topic",
+              "to": "connection",
+              "label": "一个见面的理由",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "一杯咖啡，一阵笑声。",
+            "detail": "你可以先逛逛，再决定要不要参与。",
+            "href": "/zh/world-of-possibilities/people-relationships/meet-for-coffee/#scene-3977b2a326677cd4"
+          },
+          "notes": [
+            "有人还没等你讲完那个烂笑话，就已经笑了。"
+          ],
+          "stages": [
+            {
+              "id": "open",
+              "label": "打开 OZ",
+              "nodes": [
+                {
+                  "id": "visitor",
+                  "kind": "person",
+                  "label": "正在浏览的你",
+                  "x": 18,
+                  "y": 34
+                },
+                {
+                  "id": "browser",
+                  "kind": "step",
+                  "label": "在浏览器中打开 OZ",
+                  "x": 50,
+                  "y": 23
+                }
+              ],
+              "edges": [
+                {
+                  "from": "visitor",
+                  "to": "browser",
+                  "label": "打开",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "先看看。",
+                "detail": "用浏览器就能开始，无需开新账号。"
+              }
+            },
+            {
+              "id": "notice",
+              "label": "留意一项活动",
+              "nodes": [
+                {
+                  "id": "visitor",
+                  "kind": "person",
+                  "label": "正在浏览的你",
+                  "x": 18,
+                  "y": 34
+                },
+                {
+                  "id": "browser",
+                  "kind": "step",
+                  "label": "在浏览器中打开 OZ",
+                  "x": 50,
+                  "y": 23
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "逗我笑",
+                  "x": 75,
+                  "y": 43,
+                  "href": "/zh/world-of-possibilities/people-relationships/meet-for-coffee/#scene-3977b2a326677cd4"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "visitor",
+                  "to": "browser",
+                  "label": "打开",
+                  "state": "possible"
+                },
+                {
+                  "from": "browser",
+                  "to": "topic",
+                  "label": "去发现",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "看看哪样像你会喜欢的。",
+                "detail": "一个平常的兴趣也可以是起点。"
+              }
+            },
+            {
+              "id": "decide",
+              "label": "决定要不要加入",
+              "nodes": [
+                {
+                  "id": "visitor",
+                  "kind": "person",
+                  "label": "正在浏览的你",
+                  "x": 18,
+                  "y": 34
+                },
+                {
+                  "id": "browser",
+                  "kind": "step",
+                  "label": "在浏览器中打开 OZ",
+                  "x": 50,
+                  "y": 23
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "逗我笑",
+                  "x": 75,
+                  "y": 43,
+                  "href": "/zh/world-of-possibilities/people-relationships/meet-for-coffee/#scene-3977b2a326677cd4"
+                },
+                {
+                  "id": "connection",
+                  "kind": "opportunity",
+                  "label": "喝杯咖啡，笑一场",
+                  "x": 56,
+                  "y": 76
+                }
+              ],
+              "edges": [
+                {
+                  "from": "visitor",
+                  "to": "browser",
+                  "label": "打开",
+                  "state": "possible"
+                },
+                {
+                  "from": "browser",
+                  "to": "topic",
+                  "label": "去发现",
+                  "state": "possible"
+                },
+                {
+                  "from": "topic",
+                  "to": "connection",
+                  "label": "一个见面的理由",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "一杯咖啡，一阵笑声。",
+                "detail": "你可以先逛逛，再决定要不要参与。",
+                "href": "/zh/world-of-possibilities/people-relationships/meet-for-coffee/#scene-3977b2a326677cd4"
+              }
+            }
+          ],
+          "source": {
+            "route": "/for-humans/",
+            "dom": "template[data-fold-template='0']",
+            "legacyQuestion": "Want to just look around?",
+            "legacyTitle": "See what is there before making a commitment.",
+            "legacyExplanation": "Open the application in your browser and explore. No new account to open.",
+            "legacyExplore": "/for-humans/just-enter/",
+            "legacyScenario": {
+              "id": "oz:activity:make-me-laugh",
+              "href": "/world-of-possibilities/people-relationships/meet-for-coffee/#scene-3977b2a326677cd4",
+              "label": "Someone whose laugh starts before you finish the terrible joke.",
+              "anchor": "scene-3977b2a326677cd4"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "many-sides",
+      "label": "为不同的一面留出空间",
+      "headline": [
+        "你的不同面。",
+        "不一样的陪伴。"
+      ],
+      "skin": "connecting",
+      "description": "不同兴趣与联系，使用不同的身份。",
+      "explore": {
+        "href": "/zh/for-humans/your-own-worlds/",
+        "label": "探索不同身份"
+      },
+      "scenarios": [
+        {
+          "id": "many-sides-illustration",
+          "label": "让生活中不止一面保持活跃。",
+          "scope": "concept",
+          "map": 1,
+          "context": "选择用哪个身份参与拍片",
+          "topic": {
+            "id": "oz:activity:watch-a-terrible-movie",
+            "label": "一起看一部烂片",
+            "href": "/zh/opportunities/find-your-people/#scene-12a65ca982669fbe"
+          },
+          "identities": [
+            "connecting"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "person",
+              "label": "同一个人",
+              "x": 50,
+              "y": 14
+            },
+            {
+              "id": "active",
+              "kind": "persona",
+              "label": "电影身份",
+              "x": 22,
+              "y": 48
+            },
+            {
+              "id": "other",
+              "kind": "persona",
+              "label": "你的另一面",
+              "x": 79,
+              "y": 47
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "一部烂片",
+              "x": 24,
+              "y": 80,
+              "href": "/zh/opportunities/find-your-people/#scene-12a65ca982669fbe"
+            },
+            {
+              "id": "peer",
+              "kind": "person",
+              "label": "一个可能合拍的人",
+              "x": 76,
+              "y": 81
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "active",
+              "label": "由你选择",
+              "state": "match"
+            },
+            {
+              "from": "you",
+              "to": "other",
+              "label": "独立的情境",
+              "state": "possible"
+            },
+            {
+              "from": "active",
+              "to": "topic",
+              "label": "你分享的东西",
+              "state": "match"
+            },
+            {
+              "from": "topic",
+              "to": "peer",
+              "label": "共同的理由",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "找人一起看片。",
+            "detail": "有人想看那部你朋友怎么都不肯再看的电影。",
+            "href": "/zh/opportunities/find-your-people/#scene-12a65ca982669fbe"
+          },
+          "notes": [
+            "一个同伴，愿意陪你再看朋友们都拒绝重看的那部电影。"
+          ],
+          "stages": [
+            {
+              "id": "choose",
+              "label": "选一个身份",
+              "nodes": [
+                {
+                  "id": "you",
+                  "kind": "person",
+                  "label": "同一个人",
+                  "x": 50,
+                  "y": 14
+                },
+                {
+                  "id": "active",
+                  "kind": "persona",
+                  "label": "电影身份",
+                  "x": 22,
+                  "y": 48
+                },
+                {
+                  "id": "other",
+                  "kind": "persona",
+                  "label": "你的另一面",
+                  "x": 79,
+                  "y": 47
+                }
+              ],
+              "edges": [
+                {
+                  "from": "you",
+                  "to": "active",
+                  "label": "由你选择",
+                  "state": "match"
+                },
+                {
+                  "from": "you",
+                  "to": "other",
+                  "label": "独立的情境",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "同一个人，不同的情境。",
+                "detail": "选一个适合这次相遇的身份。"
+              }
+            },
+            {
+              "id": "share",
+              "label": "选好要分享什么",
+              "nodes": [
+                {
+                  "id": "you",
+                  "kind": "person",
+                  "label": "同一个人",
+                  "x": 50,
+                  "y": 14
+                },
+                {
+                  "id": "active",
+                  "kind": "persona",
+                  "label": "电影身份",
+                  "x": 22,
+                  "y": 48
+                },
+                {
+                  "id": "other",
+                  "kind": "persona",
+                  "label": "你的另一面",
+                  "x": 79,
+                  "y": 47
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "一部烂片",
+                  "x": 24,
+                  "y": 80,
+                  "href": "/zh/opportunities/find-your-people/#scene-12a65ca982669fbe"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "you",
+                  "to": "active",
+                  "label": "由你选择",
+                  "state": "match"
+                },
+                {
+                  "from": "you",
+                  "to": "other",
+                  "label": "独立的情境",
+                  "state": "possible"
+                },
+                {
+                  "from": "active",
+                  "to": "topic",
+                  "label": "你分享的东西",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "保留相关的内容。",
+                "detail": "分享和这次相遇有关的背景。"
+              }
+            },
+            {
+              "id": "meet",
+              "label": "一个见面的理由",
+              "nodes": [
+                {
+                  "id": "you",
+                  "kind": "person",
+                  "label": "同一个人",
+                  "x": 50,
+                  "y": 14
+                },
+                {
+                  "id": "active",
+                  "kind": "persona",
+                  "label": "电影身份",
+                  "x": 22,
+                  "y": 48
+                },
+                {
+                  "id": "other",
+                  "kind": "persona",
+                  "label": "你的另一面",
+                  "x": 79,
+                  "y": 47
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "一部烂片",
+                  "x": 24,
+                  "y": 80,
+                  "href": "/zh/opportunities/find-your-people/#scene-12a65ca982669fbe"
+                },
+                {
+                  "id": "peer",
+                  "kind": "person",
+                  "label": "一个可能合拍的人",
+                  "x": 76,
+                  "y": 81
+                }
+              ],
+              "edges": [
+                {
+                  "from": "you",
+                  "to": "active",
+                  "label": "由你选择",
+                  "state": "match"
+                },
+                {
+                  "from": "you",
+                  "to": "other",
+                  "label": "独立的情境",
+                  "state": "possible"
+                },
+                {
+                  "from": "active",
+                  "to": "topic",
+                  "label": "你分享的东西",
+                  "state": "match"
+                },
+                {
+                  "from": "topic",
+                  "to": "peer",
+                  "label": "共同的理由",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "找人一起看片。",
+                "detail": "有人想看那部你朋友怎么都不肯再看的电影。",
+                "href": "/zh/opportunities/find-your-people/#scene-12a65ca982669fbe"
+              }
+            }
+          ],
+          "source": {
+            "route": "/for-humans/",
+            "dom": "template[data-fold-template='1']",
+            "legacyQuestion": "Who do you want to be?",
+            "legacyTitle": "Keep more than one side of your life active.",
+            "legacyExplanation": "Use different Personas for different interests and connections.",
+            "legacyExplore": "/for-humans/your-own-worlds/",
+            "legacyScenario": {
+              "id": "oz:activity:watch-a-terrible-movie",
+              "href": "/opportunities/find-your-people/#scene-12a65ca982669fbe",
+              "label": "A companion for the film your friends refuse to watch again.",
+              "anchor": "scene-12a65ca982669fbe"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "something-to-do",
+      "label": "找点事做",
+      "headline": [
+        "空闲的晚上。",
+        "更合拍的陪伴。"
+      ],
+      "skin": "exploring",
+      "description": "找到一个问题、一项活动，或想一起玩的人。",
+      "explore": {
+        "href": "/zh/for-humans/something-to-do/",
+        "label": "找点事做"
+      },
+      "scenarios": [
+        {
+          "id": "something-to-do-illustration",
+          "label": "给空闲的晚上找个更好的过法。",
+          "scope": "local",
+          "map": 0,
+          "context": "一个有理由聚在一起的晚上",
+          "topic": {
+            "id": "oz:activity:brew-coffee-together",
+            "label": "一起冲煮咖啡",
+            "href": "/zh/world-of-possibilities/food-drink/#scene-51f2acd9b964abd3"
+          },
+          "identities": [],
+          "nodes": [
+            {
+              "id": "left",
+              "kind": "person",
+              "label": "你今晚正好有空",
+              "x": 18,
+              "y": 24
+            },
+            {
+              "id": "right",
+              "kind": "person",
+              "label": "咖啡爱好者",
+              "x": 82,
+              "y": 23
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "一起冲杯咖啡",
+              "x": 50,
+              "y": 48,
+              "href": "/zh/world-of-possibilities/food-drink/#scene-51f2acd9b964abd3"
+            },
+            {
+              "id": "result",
+              "kind": "opportunity",
+              "label": "比较不同的冲泡方式",
+              "x": 50,
+              "y": 79
+            }
+          ],
+          "edges": [
+            {
+              "from": "left",
+              "to": "topic",
+              "label": "对方的理由",
+              "state": "possible"
+            },
+            {
+              "from": "right",
+              "to": "topic",
+              "label": "对方的理由",
+              "state": "possible"
+            },
+            {
+              "from": "topic",
+              "to": "result",
+              "label": "一起",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "更好的一个晚上，从这里开始。",
+            "detail": "选一项你们确实会喜欢一起做的活动。",
+            "href": "/zh/world-of-possibilities/food-drink/#scene-51f2acd9b964abd3"
+          },
+          "notes": [
+            "一位咖啡迷，让你尝出其中的区别。"
+          ],
+          "stages": [
+            {
+              "id": "start",
+              "label": "故事的一面",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "你今晚正好有空",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "一起冲杯咖啡",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/zh/world-of-possibilities/food-drink/#scene-51f2acd9b964abd3"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "对方的理由",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "一个主动联系的理由。",
+                "detail": "找一项活动、一个问题，或一份一起玩的邀请。"
+              }
+            },
+            {
+              "id": "reveal",
+              "label": "一个彼此合适的理由",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "你今晚正好有空",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "right",
+                  "kind": "person",
+                  "label": "咖啡爱好者",
+                  "x": 82,
+                  "y": 23
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "一起冲杯咖啡",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/zh/world-of-possibilities/food-drink/#scene-51f2acd9b964abd3"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "对方的理由",
+                  "state": "possible"
+                },
+                {
+                  "from": "right",
+                  "to": "topic",
+                  "label": "对方的理由",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "又有一个人合适。",
+                "detail": "一位爱好者可以告诉你，为何不同的冲泡方式会有不同味道。"
+              }
+            },
+            {
+              "id": "opportunity",
+              "label": "有哪些可能",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "你今晚正好有空",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "right",
+                  "kind": "person",
+                  "label": "咖啡爱好者",
+                  "x": 82,
+                  "y": 23
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "一起冲杯咖啡",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/zh/world-of-possibilities/food-drink/#scene-51f2acd9b964abd3"
+                },
+                {
+                  "id": "result",
+                  "kind": "opportunity",
+                  "label": "比较不同的冲泡方式",
+                  "x": 50,
+                  "y": 79
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "对方的理由",
+                  "state": "possible"
+                },
+                {
+                  "from": "right",
+                  "to": "topic",
+                  "label": "对方的理由",
+                  "state": "possible"
+                },
+                {
+                  "from": "topic",
+                  "to": "result",
+                  "label": "一起",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "更好的一个晚上，从这里开始。",
+                "detail": "选一项你们确实会喜欢一起做的活动。",
+                "href": "/zh/world-of-possibilities/food-drink/#scene-51f2acd9b964abd3"
+              }
+            }
+          ],
+          "source": {
+            "route": "/for-humans/",
+            "dom": "template[data-fold-template='2']",
+            "legacyQuestion": "Ready to meet?",
+            "legacyTitle": "A better way to spend a spare evening.",
+            "legacyExplanation": "Find a question, an activity or somebody who wants to play.",
+            "legacyExplore": "/for-humans/something-to-do/",
+            "legacyScenario": {
+              "id": "oz:activity:brew-coffee-together",
+              "href": "/world-of-possibilities/food-drink/#scene-51f2acd9b964abd3",
+              "label": "A coffee obsessive who lets you taste the difference.",
+              "anchor": "scene-51f2acd9b964abd3"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "your-choice",
+      "label": "按你的方式分享",
+      "headline": [
+        "让合适的一面",
+        "逐一显现。"
+      ],
+      "skin": "soft",
+      "description": "决定哪一个身份、哪些细节与这次相遇相关。",
+      "explore": {
+        "href": "/zh/for-humans/your-choice/",
+        "label": "看看你可以分享什么"
+      },
+      "scenarios": [
+        {
+          "id": "your-choice-illustration",
+          "label": "一开始不用把什么都告诉所有人。",
+          "scope": "concept",
+          "map": 0,
+          "context": "选择对这次相遇重要的内容",
+          "topic": {
+            "id": "oz:activity:share-an-awkward-silence",
+            "label": "一起经历尴尬的沉默",
+            "href": "/zh/opportunities/feel-good-together/quiet-company/#scene-223a5cb5f33c4cdd"
+          },
+          "identities": [
+            "soft"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "person",
+              "label": "同一个人",
+              "x": 50,
+              "y": 14
+            },
+            {
+              "id": "active",
+              "kind": "persona",
+              "label": "寻求安静陪伴的身份",
+              "x": 22,
+              "y": 48
+            },
+            {
+              "id": "other",
+              "kind": "persona",
+              "label": "你的另一面",
+              "x": 79,
+              "y": 47
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "安静的陪伴",
+              "x": 24,
+              "y": 80,
+              "href": "/zh/opportunities/feel-good-together/quiet-company/#scene-223a5cb5f33c4cdd"
+            },
+            {
+              "id": "peer",
+              "kind": "person",
+              "label": "一个可能合拍的人",
+              "x": 76,
+              "y": 81
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "active",
+              "label": "由你选择",
+              "state": "match"
+            },
+            {
+              "from": "you",
+              "to": "other",
+              "label": "独立的情境",
+              "state": "possible"
+            },
+            {
+              "from": "active",
+              "to": "topic",
+              "label": "你分享的东西",
+              "state": "match"
+            },
+            {
+              "from": "topic",
+              "to": "peer",
+              "label": "共同的理由",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "舒服的沉默。",
+            "detail": "见一个不会急着打破安静的人。",
+            "href": "/zh/opportunities/feel-good-together/quiet-company/#scene-223a5cb5f33c4cdd"
+          },
+          "notes": [
+            "一个人，不急着填满安静的空隙。"
+          ],
+          "stages": [
+            {
+              "id": "choose",
+              "label": "选一个身份",
+              "nodes": [
+                {
+                  "id": "you",
+                  "kind": "person",
+                  "label": "同一个人",
+                  "x": 50,
+                  "y": 14
+                },
+                {
+                  "id": "active",
+                  "kind": "persona",
+                  "label": "寻求安静陪伴的身份",
+                  "x": 22,
+                  "y": 48
+                },
+                {
+                  "id": "other",
+                  "kind": "persona",
+                  "label": "你的另一面",
+                  "x": 79,
+                  "y": 47
+                }
+              ],
+              "edges": [
+                {
+                  "from": "you",
+                  "to": "active",
+                  "label": "由你选择",
+                  "state": "match"
+                },
+                {
+                  "from": "you",
+                  "to": "other",
+                  "label": "独立的情境",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "同一个人，不同的情境。",
+                "detail": "选一个适合这次相遇的身份。"
+              }
+            },
+            {
+              "id": "share",
+              "label": "选好要分享什么",
+              "nodes": [
+                {
+                  "id": "you",
+                  "kind": "person",
+                  "label": "同一个人",
+                  "x": 50,
+                  "y": 14
+                },
+                {
+                  "id": "active",
+                  "kind": "persona",
+                  "label": "寻求安静陪伴的身份",
+                  "x": 22,
+                  "y": 48
+                },
+                {
+                  "id": "other",
+                  "kind": "persona",
+                  "label": "你的另一面",
+                  "x": 79,
+                  "y": 47
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "安静的陪伴",
+                  "x": 24,
+                  "y": 80,
+                  "href": "/zh/opportunities/feel-good-together/quiet-company/#scene-223a5cb5f33c4cdd"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "you",
+                  "to": "active",
+                  "label": "由你选择",
+                  "state": "match"
+                },
+                {
+                  "from": "you",
+                  "to": "other",
+                  "label": "独立的情境",
+                  "state": "possible"
+                },
+                {
+                  "from": "active",
+                  "to": "topic",
+                  "label": "你分享的东西",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "保留相关的内容。",
+                "detail": "分享和这次相遇有关的背景。"
+              }
+            },
+            {
+              "id": "meet",
+              "label": "一个见面的理由",
+              "nodes": [
+                {
+                  "id": "you",
+                  "kind": "person",
+                  "label": "同一个人",
+                  "x": 50,
+                  "y": 14
+                },
+                {
+                  "id": "active",
+                  "kind": "persona",
+                  "label": "寻求安静陪伴的身份",
+                  "x": 22,
+                  "y": 48
+                },
+                {
+                  "id": "other",
+                  "kind": "persona",
+                  "label": "你的另一面",
+                  "x": 79,
+                  "y": 47
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "安静的陪伴",
+                  "x": 24,
+                  "y": 80,
+                  "href": "/zh/opportunities/feel-good-together/quiet-company/#scene-223a5cb5f33c4cdd"
+                },
+                {
+                  "id": "peer",
+                  "kind": "person",
+                  "label": "一个可能合拍的人",
+                  "x": 76,
+                  "y": 81
+                }
+              ],
+              "edges": [
+                {
+                  "from": "you",
+                  "to": "active",
+                  "label": "由你选择",
+                  "state": "match"
+                },
+                {
+                  "from": "you",
+                  "to": "other",
+                  "label": "独立的情境",
+                  "state": "possible"
+                },
+                {
+                  "from": "active",
+                  "to": "topic",
+                  "label": "你分享的东西",
+                  "state": "match"
+                },
+                {
+                  "from": "topic",
+                  "to": "peer",
+                  "label": "共同的理由",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "舒服的沉默。",
+                "detail": "见一个不会急着打破安静的人。",
+                "href": "/zh/opportunities/feel-good-together/quiet-company/#scene-223a5cb5f33c4cdd"
+              }
+            }
+          ],
+          "source": {
+            "route": "/for-humans/",
+            "dom": "template[data-fold-template='3']",
+            "legacyQuestion": "Can you begin today?",
+            "legacyTitle": "Start without telling the world everything.",
+            "legacyExplanation": "Decide which Persona and which details are relevant to the encounter.",
+            "legacyExplore": "/for-humans/your-choice/",
+            "legacyScenario": {
+              "id": "oz:activity:share-an-awkward-silence",
+              "href": "/opportunities/feel-good-together/quiet-company/#scene-223a5cb5f33c4cdd",
+              "label": "A person who doesn't rush to fill the quiet.",
+              "anchor": "scene-223a5cb5f33c4cdd"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "timing": {
+    "scenarioMs": 2000,
+    "propositionMs": 6000
+  }
+}

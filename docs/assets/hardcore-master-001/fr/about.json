@@ -1,0 +1,1038 @@
+{
+  "id": "about",
+  "route": "/fr/about/",
+  "label": "À propos",
+  "propositions": [
+    {
+      "id": "the-idea",
+      "label": "Commencez par une raison commune",
+      "headline": [
+        "Il manque quelque chose ?",
+        "Quelqu’un qui en a aussi envie."
+      ],
+      "skin": "connecting",
+      "description": "Parfois, l’ingrédient manquant à un projet, un passe-temps ou une soirée tranquille est quelqu’un qui souhaite la même chose.",
+      "explore": {
+        "href": "/fr/about/the-idea/",
+        "label": "Explorer l’idée"
+      },
+      "scenarios": [
+        {
+          "id": "the-idea-illustration",
+          "label": "Des gens se rencontrent autour de possibilités.",
+          "scope": "local",
+          "map": 0,
+          "context": "Une promenade dans le quartier",
+          "topic": {
+            "id": "oz:activity:meet-someone-new",
+            "label": "Rencontrer quelqu'un de nouveau",
+            "href": "/fr/world-of-possibilities/people-relationships/walk-and-talk/#scene-e4c1ec8e3fa0f350"
+          },
+          "identities": [
+            "connecting"
+          ],
+          "nodes": [
+            {
+              "id": "left",
+              "kind": "person",
+              "label": "Vous",
+              "x": 18,
+              "y": 24
+            },
+            {
+              "id": "right",
+              "kind": "person",
+              "label": "Une nouvelle rencontre",
+              "x": 82,
+              "y": 23
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Marcher et discuter",
+              "x": 50,
+              "y": 48,
+              "href": "/fr/world-of-possibilities/people-relationships/walk-and-talk/#scene-e4c1ec8e3fa0f350"
+            },
+            {
+              "id": "result",
+              "kind": "opportunity",
+              "label": "Rester dehors un peu plus longtemps",
+              "x": 50,
+              "y": 79
+            }
+          ],
+          "edges": [
+            {
+              "from": "left",
+              "to": "topic",
+              "label": "Leur raison",
+              "state": "possible"
+            },
+            {
+              "from": "right",
+              "to": "topic",
+              "label": "Leur raison",
+              "state": "possible"
+            },
+            {
+              "from": "topic",
+              "to": "result",
+              "label": "Ensemble",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "La promenade se prolonge d’une heure.",
+            "detail": "Vous vouliez tous les deux vous promener. La conversation vous donne une raison de rester.",
+            "href": "/fr/world-of-possibilities/people-relationships/walk-and-talk/#scene-e4c1ec8e3fa0f350"
+          },
+          "notes": [
+            "La personne inconnue qui vous donne envie de rester une heure de plus."
+          ],
+          "stages": [
+            {
+              "id": "start",
+              "label": "Une version de l’histoire",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "Vous",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Marcher et discuter",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/fr/world-of-possibilities/people-relationships/walk-and-talk/#scene-e4c1ec8e3fa0f350"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "Leur raison",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Une raison de prendre contact.",
+                "detail": "Un projet, un loisir ou une soirée tranquille peuvent commencer par une chose que vous avez envie de faire."
+              }
+            },
+            {
+              "id": "reveal",
+              "label": "Une raison qui se rejoint",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "Vous",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "right",
+                  "kind": "person",
+                  "label": "Une nouvelle rencontre",
+                  "x": 82,
+                  "y": 23
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Marcher et discuter",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/fr/world-of-possibilities/people-relationships/walk-and-talk/#scene-e4c1ec8e3fa0f350"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "Leur raison",
+                  "state": "possible"
+                },
+                {
+                  "from": "right",
+                  "to": "topic",
+                  "label": "Leur raison",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Quelqu’un d’autre s’y retrouve.",
+                "detail": "Une autre personne peut donner envie de concrétiser cette même idée."
+              }
+            },
+            {
+              "id": "opportunity",
+              "label": "Ce qui devient possible",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "Vous",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "right",
+                  "kind": "person",
+                  "label": "Une nouvelle rencontre",
+                  "x": 82,
+                  "y": 23
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Marcher et discuter",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/fr/world-of-possibilities/people-relationships/walk-and-talk/#scene-e4c1ec8e3fa0f350"
+                },
+                {
+                  "id": "result",
+                  "kind": "opportunity",
+                  "label": "Rester dehors un peu plus longtemps",
+                  "x": 50,
+                  "y": 79
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "Leur raison",
+                  "state": "possible"
+                },
+                {
+                  "from": "right",
+                  "to": "topic",
+                  "label": "Leur raison",
+                  "state": "possible"
+                },
+                {
+                  "from": "topic",
+                  "to": "result",
+                  "label": "Ensemble",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "La promenade se prolonge d’une heure.",
+                "detail": "Vous vouliez tous les deux vous promener. La conversation vous donne une raison de rester.",
+                "href": "/fr/world-of-possibilities/people-relationships/walk-and-talk/#scene-e4c1ec8e3fa0f350"
+              }
+            }
+          ],
+          "source": {
+            "route": "/about/",
+            "dom": "template[data-fold-template='0']",
+            "legacyQuestion": "What if the right person is out there?",
+            "legacyTitle": "People meet around possibilities.",
+            "legacyExplanation": "Sometimes the missing ingredient in a project, a hobby or a quiet evening is someone who wants the same thing.",
+            "legacyExplore": "/about/the-idea/",
+            "legacyScenario": {
+              "id": "oz:activity:meet-someone-new",
+              "href": "/world-of-possibilities/people-relationships/walk-and-talk/#scene-e4c1ec8e3fa0f350",
+              "label": "The stranger who becomes the reason you stay another hour.",
+              "anchor": "scene-e4c1ec8e3fa0f350"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "your-own-identity",
+      "label": "Montrez la facette qui convient",
+      "headline": [
+        "Une personne.",
+        "Plusieurs contextes."
+      ],
+      "skin": "glitching",
+      "description": "Vous pouvez participer dans différents contextes sans présenter toutes les facettes de votre vie à la fois.",
+      "explore": {
+        "href": "/fr/about/your-own-identity/",
+        "label": "Explorer votre propre identité"
+      },
+      "scenarios": [
+        {
+          "id": "your-own-identity-illustration",
+          "label": "Une personne ne se résume pas à un seul profil.",
+          "scope": "concept",
+          "map": 1,
+          "context": "Une personne qui peut apporter quelque chose à ce quartier",
+          "topic": {
+            "id": "oz:activity:solve-a-neighborhood-problem",
+            "label": "Résoudre un problème de quartier",
+            "href": "/fr/world-of-possibilities/community-causes/#scene-d16434509bdf06bd"
+          },
+          "identities": [
+            "glitching"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "person",
+              "label": "Une personne",
+              "x": 50,
+              "y": 14
+            },
+            {
+              "id": "active",
+              "kind": "persona",
+              "label": "Persona de quartier",
+              "x": 22,
+              "y": 48
+            },
+            {
+              "id": "other",
+              "kind": "persona",
+              "label": "Une autre facette de vous",
+              "x": 79,
+              "y": 47
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Un problème local",
+              "x": 24,
+              "y": 80,
+              "href": "/fr/world-of-possibilities/community-causes/#scene-d16434509bdf06bd"
+            },
+            {
+              "id": "peer",
+              "kind": "person",
+              "label": "Un contact possible",
+              "x": 76,
+              "y": 81
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "active",
+              "label": "Votre choix",
+              "state": "match"
+            },
+            {
+              "from": "you",
+              "to": "other",
+              "label": "Un contexte distinct",
+              "state": "possible"
+            },
+            {
+              "from": "active",
+              "to": "topic",
+              "label": "Ce que vous partagez",
+              "state": "match"
+            },
+            {
+              "from": "topic",
+              "to": "peer",
+              "label": "Une raison commune",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "La personne du voisinage qui l’a remarqué aussi.",
+            "detail": "Entrez en contact autour du problème que vous voulez tous les deux résoudre.",
+            "href": "/fr/world-of-possibilities/community-causes/#scene-d16434509bdf06bd"
+          },
+          "notes": [
+            "Une personne du voisinage qui souhaitait elle aussi que quelqu’un répare cela."
+          ],
+          "stages": [
+            {
+              "id": "choose",
+              "label": "Choisissez une Persona",
+              "nodes": [
+                {
+                  "id": "you",
+                  "kind": "person",
+                  "label": "Une personne",
+                  "x": 50,
+                  "y": 14
+                },
+                {
+                  "id": "active",
+                  "kind": "persona",
+                  "label": "Persona de quartier",
+                  "x": 22,
+                  "y": 48
+                },
+                {
+                  "id": "other",
+                  "kind": "persona",
+                  "label": "Une autre facette de vous",
+                  "x": 79,
+                  "y": 47
+                }
+              ],
+              "edges": [
+                {
+                  "from": "you",
+                  "to": "active",
+                  "label": "Votre choix",
+                  "state": "match"
+                },
+                {
+                  "from": "you",
+                  "to": "other",
+                  "label": "Un contexte distinct",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Une personne, des contextes distincts.",
+                "detail": "Choisissez la Persona adaptée à cette rencontre."
+              }
+            },
+            {
+              "id": "share",
+              "label": "Choisissez ce que vous partagez",
+              "nodes": [
+                {
+                  "id": "you",
+                  "kind": "person",
+                  "label": "Une personne",
+                  "x": 50,
+                  "y": 14
+                },
+                {
+                  "id": "active",
+                  "kind": "persona",
+                  "label": "Persona de quartier",
+                  "x": 22,
+                  "y": 48
+                },
+                {
+                  "id": "other",
+                  "kind": "persona",
+                  "label": "Une autre facette de vous",
+                  "x": 79,
+                  "y": 47
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Un problème local",
+                  "x": 24,
+                  "y": 80,
+                  "href": "/fr/world-of-possibilities/community-causes/#scene-d16434509bdf06bd"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "you",
+                  "to": "active",
+                  "label": "Votre choix",
+                  "state": "match"
+                },
+                {
+                  "from": "you",
+                  "to": "other",
+                  "label": "Un contexte distinct",
+                  "state": "possible"
+                },
+                {
+                  "from": "active",
+                  "to": "topic",
+                  "label": "Ce que vous partagez",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "Partagez ce qui compte.",
+                "detail": "Partagez le contexte qui convient à cette rencontre."
+              }
+            },
+            {
+              "id": "meet",
+              "label": "Une raison de se rencontrer",
+              "nodes": [
+                {
+                  "id": "you",
+                  "kind": "person",
+                  "label": "Une personne",
+                  "x": 50,
+                  "y": 14
+                },
+                {
+                  "id": "active",
+                  "kind": "persona",
+                  "label": "Persona de quartier",
+                  "x": 22,
+                  "y": 48
+                },
+                {
+                  "id": "other",
+                  "kind": "persona",
+                  "label": "Une autre facette de vous",
+                  "x": 79,
+                  "y": 47
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Un problème local",
+                  "x": 24,
+                  "y": 80,
+                  "href": "/fr/world-of-possibilities/community-causes/#scene-d16434509bdf06bd"
+                },
+                {
+                  "id": "peer",
+                  "kind": "person",
+                  "label": "Un contact possible",
+                  "x": 76,
+                  "y": 81
+                }
+              ],
+              "edges": [
+                {
+                  "from": "you",
+                  "to": "active",
+                  "label": "Votre choix",
+                  "state": "match"
+                },
+                {
+                  "from": "you",
+                  "to": "other",
+                  "label": "Un contexte distinct",
+                  "state": "possible"
+                },
+                {
+                  "from": "active",
+                  "to": "topic",
+                  "label": "Ce que vous partagez",
+                  "state": "match"
+                },
+                {
+                  "from": "topic",
+                  "to": "peer",
+                  "label": "Une raison commune",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "La personne du voisinage qui l’a remarqué aussi.",
+                "detail": "Entrez en contact autour du problème que vous voulez tous les deux résoudre.",
+                "href": "/fr/world-of-possibilities/community-causes/#scene-d16434509bdf06bd"
+              }
+            }
+          ],
+          "source": {
+            "route": "/about/",
+            "dom": "template[data-fold-template='1']",
+            "legacyQuestion": "What do you love?",
+            "legacyTitle": "A person is not a single profile.",
+            "legacyExplanation": "You can participate in different contexts without presenting every side of your life at once.",
+            "legacyExplore": "/about/your-own-identity/",
+            "legacyScenario": {
+              "id": "oz:activity:solve-a-neighborhood-problem",
+              "href": "/world-of-possibilities/community-causes/#scene-d16434509bdf06bd",
+              "label": "A neighbour who has been wishing someone would fix that too.",
+              "anchor": "scene-d16434509bdf06bd"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "your-own-discovery",
+      "label": "Suivez votre curiosité",
+      "headline": [
+        "Choisissez vous-même",
+        "par où commencer."
+      ],
+      "skin": "nosy",
+      "description": "Parcourez les centres d’intérêt, les activités et les possibilités. Décidez de ce que vous partagez lorsque vous participez.",
+      "explore": {
+        "href": "/fr/about/your-own-discovery/",
+        "label": "Explorer à votre façon"
+      },
+      "scenarios": [
+        {
+          "id": "your-own-discovery-illustration",
+          "label": "Vous choisissez ce que vous explorez.",
+          "scope": "concept",
+          "map": 2,
+          "context": "Découvrez un centre d’intérêt avant de choisir ce que vous partagez",
+          "topic": {
+            "id": "oz:activity:make-a-new-friend",
+            "label": "Se faire un nouvel ami",
+            "href": "/fr/world-of-possibilities/people-relationships/#scene-1d483c4a422e80c3"
+          },
+          "identities": [],
+          "nodes": [
+            {
+              "id": "left",
+              "kind": "person",
+              "label": "Vous, en train d’explorer",
+              "x": 18,
+              "y": 24
+            },
+            {
+              "id": "right",
+              "kind": "person",
+              "label": "Une personne tout aussi curieuse",
+              "x": 82,
+              "y": 23
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Une passion peu connue",
+              "x": 50,
+              "y": 48,
+              "href": "/fr/world-of-possibilities/people-relationships/#scene-1d483c4a422e80c3"
+            },
+            {
+              "id": "result",
+              "kind": "opportunity",
+              "label": "Une nouvelle amitié",
+              "x": 50,
+              "y": 79
+            }
+          ],
+          "edges": [
+            {
+              "from": "left",
+              "to": "topic",
+              "label": "Leur raison",
+              "state": "possible"
+            },
+            {
+              "from": "right",
+              "to": "topic",
+              "label": "Leur raison",
+              "state": "possible"
+            },
+            {
+              "from": "topic",
+              "to": "result",
+              "label": "Ensemble",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "Une petite chose fait naître une amitié.",
+            "detail": "Partagez ce qui vous semble pertinent lorsque vous décidez de participer.",
+            "href": "/fr/world-of-possibilities/people-relationships/#scene-1d483c4a422e80c3"
+          },
+          "notes": [
+            "Une amitié qui commence par le même enthousiasme pour un sujet obscur."
+          ],
+          "stages": [
+            {
+              "id": "start",
+              "label": "Une version de l’histoire",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "Vous, en train d’explorer",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Une passion peu connue",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/fr/world-of-possibilities/people-relationships/#scene-1d483c4a422e80c3"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "Leur raison",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Une raison de prendre contact.",
+                "detail": "Découvrez des centres d’intérêt, des activités et des possibilités avant de choisir ce que vous partagez."
+              }
+            },
+            {
+              "id": "reveal",
+              "label": "Une raison qui se rejoint",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "Vous, en train d’explorer",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "right",
+                  "kind": "person",
+                  "label": "Une personne tout aussi curieuse",
+                  "x": 82,
+                  "y": 23
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Une passion peu connue",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/fr/world-of-possibilities/people-relationships/#scene-1d483c4a422e80c3"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "Leur raison",
+                  "state": "possible"
+                },
+                {
+                  "from": "right",
+                  "to": "topic",
+                  "label": "Leur raison",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Quelqu’un d’autre s’y retrouve.",
+                "detail": "Une passion peu commune peut être précisément ce que quelqu’un d’autre reconnaît."
+              }
+            },
+            {
+              "id": "opportunity",
+              "label": "Ce qui devient possible",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "Vous, en train d’explorer",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "right",
+                  "kind": "person",
+                  "label": "Une personne tout aussi curieuse",
+                  "x": 82,
+                  "y": 23
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Une passion peu connue",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/fr/world-of-possibilities/people-relationships/#scene-1d483c4a422e80c3"
+                },
+                {
+                  "id": "result",
+                  "kind": "opportunity",
+                  "label": "Une nouvelle amitié",
+                  "x": 50,
+                  "y": 79
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "Leur raison",
+                  "state": "possible"
+                },
+                {
+                  "from": "right",
+                  "to": "topic",
+                  "label": "Leur raison",
+                  "state": "possible"
+                },
+                {
+                  "from": "topic",
+                  "to": "result",
+                  "label": "Ensemble",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "Une petite chose fait naître une amitié.",
+                "detail": "Partagez ce qui vous semble pertinent lorsque vous décidez de participer.",
+                "href": "/fr/world-of-possibilities/people-relationships/#scene-1d483c4a422e80c3"
+              }
+            }
+          ],
+          "source": {
+            "route": "/about/",
+            "dom": "template[data-fold-template='2']",
+            "legacyQuestion": "What could happen next?",
+            "legacyTitle": "You choose what to explore.",
+            "legacyExplanation": "Browse interests, activities and opportunities. Decide what to share when you participate.",
+            "legacyExplore": "/about/your-own-discovery/",
+            "legacyScenario": {
+              "id": "oz:activity:make-a-new-friend",
+              "href": "/world-of-possibilities/people-relationships/#scene-1d483c4a422e80c3",
+              "label": "A friendship that begins with the same obscure enthusiasm.",
+              "anchor": "scene-1d483c4a422e80c3"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "a-shared-world",
+      "label": "Préparez un projet ensemble",
+      "headline": [
+        "Deux personnes.",
+        "Un même lieu lointain."
+      ],
+      "skin": "networking",
+      "description": "Les personnes peuvent explorer des centres d’intérêt et des activités partagés, se rencontrer autour de Sujets et décider quoi faire ensemble.",
+      "explore": {
+        "href": "/fr/about/a-shared-world/",
+        "label": "Explorer un univers commun"
+      },
+      "scenarios": [
+        {
+          "id": "a-shared-world-illustration",
+          "label": "Il y a plusieurs façons de réfléchir.",
+          "scope": "reach",
+          "map": 3,
+          "context": "Une destination lointaine à découvrir ensemble",
+          "topic": {
+            "id": "oz:activity:find-a-travel-buddy",
+            "label": "Trouver un compagnon de voyage",
+            "href": "/fr/world-of-possibilities/travel-places/travel-without-an-itinerary/#scene-33a9fa9768905600"
+          },
+          "identities": [],
+          "nodes": [
+            {
+              "id": "left",
+              "kind": "person",
+              "label": "Vous, avec un voyage en tête",
+              "x": 18,
+              "y": 24
+            },
+            {
+              "id": "right",
+              "kind": "person",
+              "label": "Une autre personne qui voyage",
+              "x": 82,
+              "y": 23
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Trouvez quelqu’un avec qui voyager",
+              "x": 50,
+              "y": 48,
+              "href": "/fr/world-of-possibilities/travel-places/travel-without-an-itinerary/#scene-33a9fa9768905600"
+            },
+            {
+              "id": "result",
+              "kind": "opportunity",
+              "label": "Choisissez votre voyage",
+              "x": 50,
+              "y": 79
+            }
+          ],
+          "edges": [
+            {
+              "from": "left",
+              "to": "topic",
+              "label": "Leur raison",
+              "state": "possible"
+            },
+            {
+              "from": "right",
+              "to": "topic",
+              "label": "Leur raison",
+              "state": "possible"
+            },
+            {
+              "from": "topic",
+              "to": "result",
+              "label": "Ensemble",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "Voyez ce que vous pourriez faire ensemble.",
+            "detail": "Un Sujet commun rend la rencontre possible. À vous deux de décider de la suite.",
+            "href": "/fr/world-of-possibilities/travel-places/travel-without-an-itinerary/#scene-33a9fa9768905600"
+          },
+          "notes": [
+            "Une autre personne qui rêve du même lieu lointain."
+          ],
+          "stages": [
+            {
+              "id": "start",
+              "label": "Une version de l’histoire",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "Vous, avec un voyage en tête",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Trouvez quelqu’un avec qui voyager",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/fr/world-of-possibilities/travel-places/travel-without-an-itinerary/#scene-33a9fa9768905600"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "Leur raison",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Une raison de prendre contact.",
+                "detail": "Trouvez une Intention ou une activité à explorer avec quelqu’un."
+              }
+            },
+            {
+              "id": "reveal",
+              "label": "Une raison qui se rejoint",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "Vous, avec un voyage en tête",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "right",
+                  "kind": "person",
+                  "label": "Une autre personne qui voyage",
+                  "x": 82,
+                  "y": 23
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Trouvez quelqu’un avec qui voyager",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/fr/world-of-possibilities/travel-places/travel-without-an-itinerary/#scene-33a9fa9768905600"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "Leur raison",
+                  "state": "possible"
+                },
+                {
+                  "from": "right",
+                  "to": "topic",
+                  "label": "Leur raison",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Quelqu’un d’autre s’y retrouve.",
+                "detail": "Quelqu’un pense déjà à la même destination lointaine."
+              }
+            },
+            {
+              "id": "opportunity",
+              "label": "Ce qui devient possible",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "Vous, avec un voyage en tête",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "right",
+                  "kind": "person",
+                  "label": "Une autre personne qui voyage",
+                  "x": 82,
+                  "y": 23
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Trouvez quelqu’un avec qui voyager",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/fr/world-of-possibilities/travel-places/travel-without-an-itinerary/#scene-33a9fa9768905600"
+                },
+                {
+                  "id": "result",
+                  "kind": "opportunity",
+                  "label": "Choisissez votre voyage",
+                  "x": 50,
+                  "y": 79
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "Leur raison",
+                  "state": "possible"
+                },
+                {
+                  "from": "right",
+                  "to": "topic",
+                  "label": "Leur raison",
+                  "state": "possible"
+                },
+                {
+                  "from": "topic",
+                  "to": "result",
+                  "label": "Ensemble",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "Voyez ce que vous pourriez faire ensemble.",
+                "detail": "Un Sujet commun rend la rencontre possible. À vous deux de décider de la suite.",
+                "href": "/fr/world-of-possibilities/travel-places/travel-without-an-itinerary/#scene-33a9fa9768905600"
+              }
+            }
+          ],
+          "source": {
+            "route": "/about/",
+            "dom": "template[data-fold-template='3']",
+            "legacyQuestion": "How do you begin?",
+            "legacyTitle": "More than one kind of intelligence.",
+            "legacyExplanation": "People can explore shared interests and activities, meet through Topics and decide what to do together.",
+            "legacyExplore": "/about/a-shared-world/",
+            "legacyScenario": {
+              "id": "oz:activity:find-a-travel-buddy",
+              "href": "/world-of-possibilities/travel-places/travel-without-an-itinerary/#scene-33a9fa9768905600",
+              "label": "Another person with the same faraway place in mind.",
+              "anchor": "scene-33a9fa9768905600"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "timing": {
+    "scenarioMs": 2000,
+    "propositionMs": 6000
+  }
+}

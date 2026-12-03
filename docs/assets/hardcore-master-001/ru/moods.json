@@ -1,0 +1,653 @@
+{
+  "id": "moods",
+  "route": "/ru/moods/",
+  "label": "Настроения",
+  "propositions": [
+    {
+      "id": "different-response",
+      "label": "Один момент",
+      "headline": [
+        "Один затихший чат.",
+        "Два настроения."
+      ],
+      "description": "Один и тот же момент можно воспринять по-разному.",
+      "skin": "nosy",
+      "explore": {
+        "href": "/ru/moods/#editorial-content",
+        "label": "Посмотреть, что меняет настроение"
+      },
+      "scenarios": [
+        {
+          "id": "nosy",
+          "label": "🔍Любопытство",
+          "scope": "concept",
+          "map": 0,
+          "context": "Групповой чат затихает.",
+          "identities": [
+            "nosy"
+          ],
+          "nodes": [
+            {
+              "id": "moment",
+              "kind": "topic",
+              "label": "Затихший групповой чат",
+              "x": 24,
+              "y": 52,
+              "detail": "Групповой чат затихает."
+            },
+            {
+              "id": "choice",
+              "kind": "persona",
+              "label": "Ваш ответ",
+              "x": 64,
+              "y": 29,
+              "detail": "Спросить, что случилось",
+              "href": "/ru/moods/nosy/",
+              "identity": "nosy"
+            },
+            {
+              "id": "direction",
+              "kind": "possibility",
+              "label": "Спросить, что случилось",
+              "x": 74,
+              "y": 74,
+              "detail": "Берёт верх любопытство."
+            }
+          ],
+          "edges": [
+            {
+              "from": "moment",
+              "to": "choice",
+              "state": "possible"
+            },
+            {
+              "from": "choice",
+              "to": "direction",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Подождите, а что я пропустил? Расскажите.",
+            "detail": "Берёт верх любопытство.",
+            "href": "/ru/moods/nosy/"
+          },
+          "source": {
+            "html": "/moods/index.html [data-oz33-micro=\"mood\"]",
+            "option": "0",
+            "identity": "nosy",
+            "identityHref": "/moods/nosy/"
+          }
+        },
+        {
+          "id": "locked-in",
+          "label": "🎯Полная концентрация",
+          "scope": "concept",
+          "map": 1,
+          "context": "Групповой чат затихает.",
+          "identities": [
+            "locked-in"
+          ],
+          "nodes": [
+            {
+              "id": "moment",
+              "kind": "topic",
+              "label": "Затихший групповой чат",
+              "x": 24,
+              "y": 52,
+              "detail": "Групповой чат затихает."
+            },
+            {
+              "id": "choice",
+              "kind": "persona",
+              "label": "Ваш ответ",
+              "x": 64,
+              "y": 29,
+              "detail": "Сохранить сосредоточенность",
+              "href": "/ru/moods/locked-in/",
+              "identity": "locked-in"
+            },
+            {
+              "id": "direction",
+              "kind": "possibility",
+              "label": "Сохранить сосредоточенность",
+              "x": 74,
+              "y": 74,
+              "detail": "Тишина может стать желанной паузой."
+            }
+          ],
+          "edges": [
+            {
+              "from": "moment",
+              "to": "choice",
+              "state": "possible"
+            },
+            {
+              "from": "choice",
+              "to": "direction",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Отлично. Больше ничего не отвлекает.",
+            "detail": "Тишина может стать желанной паузой.",
+            "href": "/ru/moods/locked-in/"
+          },
+          "source": {
+            "html": "/moods/index.html [data-oz33-micro=\"mood\"]",
+            "option": "1",
+            "identity": "locked-in",
+            "identityHref": "/moods/locked-in/"
+          }
+        }
+      ]
+    },
+    {
+      "id": "room-for-feeling",
+      "label": "Как это ощущается",
+      "headline": [
+        "Принесите с собой",
+        "ваш сегодняшний день."
+      ],
+      "description": "Играйте, мастерите или просто посидите вместе — в ритме, который вам подходит.",
+      "skin": "soft",
+      "explore": {
+        "href": "/ru/moods/#editorial-content",
+        "label": "Посмотреть все примеры"
+      },
+      "scenarios": [
+        {
+          "id": "spark-1",
+          "label": "Вместе записать трек",
+          "scope": "concept",
+          "map": 0,
+          "context": "Трудный день",
+          "identities": [
+            "in-my-feels"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "Вы",
+              "x": 19,
+              "y": 32,
+              "detail": "Трудный день",
+              "identity": "in-my-feels"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Вместе записать трек",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Amake-a-track-together"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "Барабанщик",
+              "x": 81,
+              "y": 32,
+              "detail": "Музыка может вместить это чувство"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Барабанщик, который слышит музыку даже в вашем ужасном дне.",
+            "href": "/app/?topic=oz%3Aactivity%3Amake-a-track-together"
+          },
+          "source": {
+            "html": "/moods/index.html#spark-1",
+            "topicId": "oz:activity:make-a-track-together",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Amake-a-track-together"
+          },
+          "topic": "oz:activity:make-a-track-together"
+        },
+        {
+          "id": "spark-2",
+          "label": "Провести ночь под звёздами",
+          "scope": "local",
+          "map": 1,
+          "context": "Стены словно сдвигаются",
+          "identities": [
+            "itchy"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "Вы",
+              "x": 19,
+              "y": 32,
+              "detail": "Стены словно сдвигаются",
+              "identity": "itchy"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Провести ночь под звёздами",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Aspend-a-night-under-the-stars"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "Другой полуночник",
+              "x": 81,
+              "y": 32,
+              "detail": "Тоже хочет сменить обстановку"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Кто-то, с кем можно уехать из города, когда стены будто сдвигаются.",
+            "href": "/app/?topic=oz%3Aactivity%3Aspend-a-night-under-the-stars"
+          },
+          "source": {
+            "html": "/moods/index.html#spark-2",
+            "topicId": "oz:activity:spend-a-night-under-the-stars",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Aspend-a-night-under-the-stars"
+          },
+          "topic": "oz:activity:spend-a-night-under-the-stars"
+        },
+        {
+          "id": "spark-3",
+          "label": "Попробовать гончарное дело",
+          "scope": "local",
+          "map": 2,
+          "context": "Место для творческого беспорядка",
+          "identities": [
+            "soft"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "Вы",
+              "x": 19,
+              "y": 32,
+              "detail": "Место для творческого беспорядка",
+              "identity": "soft"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Попробовать гончарное дело",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Atry-pottery"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "Кто-то ещё с глиной",
+              "x": 81,
+              "y": 32,
+              "detail": "Поддерживает спокойный темп"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Глина, компания и возможность сделать что-то восхитительно кривое.",
+            "href": "/app/?topic=oz%3Aactivity%3Atry-pottery"
+          },
+          "source": {
+            "html": "/moods/index.html#spark-3",
+            "topicId": "oz:activity:try-pottery",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Atry-pottery"
+          },
+          "topic": "oz:activity:try-pottery"
+        },
+        {
+          "id": "spark-4",
+          "label": "Сыграть в баскетбол в сборной компании",
+          "scope": "local",
+          "map": 3,
+          "context": "Есть куда выплеснуть энергию",
+          "identities": [
+            "heated"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "Вы",
+              "x": 19,
+              "y": 32,
+              "detail": "Есть куда выплеснуть энергию",
+              "identity": "heated"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Сыграть в баскетбол в сборной компании",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Aplay-pickup-basketball"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "Другой игрок",
+              "x": 81,
+              "y": 32,
+              "detail": "Хочет сыграть на всей площадке"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Целая площадка, чтобы выплеснуть всю нерастраченную энергию.",
+            "href": "/app/?topic=oz%3Aactivity%3Aplay-pickup-basketball"
+          },
+          "source": {
+            "html": "/moods/index.html#spark-4",
+            "topicId": "oz:activity:play-pickup-basketball",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Aplay-pickup-basketball"
+          },
+          "topic": "oz:activity:play-pickup-basketball"
+        }
+      ]
+    },
+    {
+      "id": "the-energy-you-bring",
+      "label": "Другая энергия",
+      "headline": [
+        "Поменяйте настроение.",
+        "Изменится встреча."
+      ],
+      "description": "Тема даёт повод прийти. Настроение подсказывает другому человеку, какой может быть встреча.",
+      "skin": "yolo",
+      "explore": {
+        "href": "/ru/moods/#editorial-content",
+        "label": "Посмотреть все примеры"
+      },
+      "scenarios": [
+        {
+          "id": "spark-5",
+          "label": "Помолчать вместе",
+          "scope": "local",
+          "map": 0,
+          "context": "Тишина кстати",
+          "identities": [
+            "soft"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "Вы",
+              "x": 19,
+              "y": 32,
+              "detail": "Тишина кстати",
+              "identity": "soft"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Помолчать вместе",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Ashare-an-awkward-silence"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "Спутник на скамейке",
+              "x": 81,
+              "y": 32,
+              "detail": "Не торопится нарушать тишину"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Кто-то, кто посидит рядом и не спешит заполнить тишину.",
+            "href": "/app/?topic=oz%3Aactivity%3Ashare-an-awkward-silence"
+          },
+          "source": {
+            "html": "/moods/index.html#spark-5",
+            "topicId": "oz:activity:share-an-awkward-silence",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Ashare-an-awkward-silence"
+          },
+          "topic": "oz:activity:share-an-awkward-silence"
+        },
+        {
+          "id": "spark-6",
+          "label": "Предложить мне идею фильма",
+          "scope": "concept",
+          "map": 1,
+          "context": "Истории нужны слушатели",
+          "identities": [
+            "delulu"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "Вы",
+              "x": 19,
+              "y": 32,
+              "detail": "Истории нужны слушатели",
+              "identity": "delulu"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Предложить мне идею фильма",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Apitch-me-a-movie"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "Любитель кино",
+              "x": 81,
+              "y": 32,
+              "detail": "Готов выслушать первую идею"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Слушатель для фильма, который родился в вашей голове в автобусе.",
+            "href": "/app/?topic=oz%3Aactivity%3Apitch-me-a-movie"
+          },
+          "source": {
+            "html": "/moods/index.html#spark-6",
+            "topicId": "oz:activity:pitch-me-a-movie",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Apitch-me-a-movie"
+          },
+          "topic": "oz:activity:pitch-me-a-movie"
+        },
+        {
+          "id": "spark-7",
+          "label": "Восстановить старую мебель",
+          "scope": "local",
+          "map": 2,
+          "context": "Дело, в которое можно уйти с головой",
+          "identities": [
+            "locked-in"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "Вы",
+              "x": 19,
+              "y": 32,
+              "detail": "Дело, в которое можно уйти с головой",
+              "identity": "locked-in"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Восстановить старую мебель",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Arestore-old-furniture"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "Мастер по ремонту мебели",
+              "x": 81,
+              "y": 32,
+              "detail": "Любит как следует поработать весь день"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Двое, один развалившийся стул и день, которым можно гордиться.",
+            "href": "/app/?topic=oz%3Aactivity%3Arestore-old-furniture"
+          },
+          "source": {
+            "html": "/moods/index.html#spark-7",
+            "topicId": "oz:activity:restore-old-furniture",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Arestore-old-furniture"
+          },
+          "topic": "oz:activity:restore-old-furniture"
+        },
+        {
+          "id": "spark-8",
+          "label": "Рассмешите меня",
+          "scope": "concept",
+          "map": 3,
+          "context": "У вас есть остроумный ответ",
+          "identities": [
+            "gremlin"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "Вы",
+              "x": 19,
+              "y": 32,
+              "detail": "У вас есть остроумный ответ",
+              "identity": "gremlin"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Рассмешите меня",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Amake-me-laugh"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "Кто-то с таким же чувством юмора",
+              "x": 81,
+              "y": 32,
+              "detail": "Подхватывает ритм"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Кто-то смеётся так, что вы не можете удержаться от следующей шутки.",
+            "href": "/app/?topic=oz%3Aactivity%3Amake-me-laugh"
+          },
+          "source": {
+            "html": "/moods/index.html#spark-8",
+            "topicId": "oz:activity:make-me-laugh",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Amake-me-laugh"
+          },
+          "topic": "oz:activity:make-me-laugh"
+        }
+      ]
+    }
+  ],
+  "timing": {
+    "scenarioMs": 2000,
+    "propositionMs": 6000
+  }
+}

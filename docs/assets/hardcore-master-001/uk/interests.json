@@ -1,0 +1,929 @@
+{
+  "id": "interests",
+  "route": "/uk/interests/",
+  "label": "Інтереси",
+  "propositions": [
+    {
+      "id": "intersections",
+      "label": "Спільні інтереси",
+      "headline": [
+        "Різні життя.",
+        "Одне спільне захоплення."
+      ],
+      "description": "Ті самі інтереси дають людям із різним життям привід заговорити.",
+      "skin": "exploring",
+      "explore": {
+        "href": "/uk/open-horizons/",
+        "label": "Подивитися, де перетинаються життя"
+      },
+      "scenarios": [
+        {
+          "id": "shared-subjects",
+          "label": "Програміст зустрічає музиканта",
+          "scope": "concept",
+          "map": 0,
+          "context": "Різний досвід, спільні інтереси",
+          "identities": [
+            "exploring"
+          ],
+          "nodes": [
+            {
+              "id": "one",
+              "kind": "participant",
+              "label": "Програміст",
+              "x": 21,
+              "y": 32
+            },
+            {
+              "id": "two",
+              "kind": "participant",
+              "label": "Музикант",
+              "x": 80,
+              "y": 32
+            },
+            {
+              "id": "ai",
+              "kind": "topic",
+              "label": "Штучний інтелект",
+              "x": 41,
+              "y": 65,
+              "href": "/app/?topic=oz%3Aod%3A60050303001000000"
+            },
+            {
+              "id": "track",
+              "kind": "topic",
+              "label": "Разом створити трек",
+              "x": 69,
+              "y": 81,
+              "href": "/app/?topic=oz%3Aactivity%3Amake-a-track-together"
+            }
+          ],
+          "edges": [
+            {
+              "from": "one",
+              "to": "ai",
+              "state": "possible"
+            },
+            {
+              "from": "two",
+              "to": "ai",
+              "state": "possible"
+            },
+            {
+              "from": "one",
+              "to": "track",
+              "state": "possible"
+            },
+            {
+              "from": "two",
+              "to": "track",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Два приводи почати розмову.",
+            "detail": "Уявіть програміста й музиканта. Обом цікаво досліджувати штучний інтелект і створити трек разом.",
+            "href": "/uk/open-horizons/"
+          },
+          "source": {
+            "html": "/interests/index.html #home-hardcore",
+            "point": "0",
+            "question": "Where do your worlds cross?",
+            "heading": "Meet at an intersection.",
+            "subtitle": "The same interest can connect very different lives.",
+            "panelText": "Imagine a programmer and a musician. They both enjoy exploring Artificial intelligence and Make a Track Together.",
+            "explore": "/open-horizons/",
+            "originalTopicId": "oz:activity:hack-a-musical-instrument",
+            "originalPossibility": "A violinist curious enough to let you solder something onto it.",
+            "originalPossibilityHref": "/world-of-possibilities/technology/#scene-982c0e394e88be79"
+          }
+        },
+        {
+          "id": "spark-1",
+          "label": "Модифікувати музичний інструмент",
+          "scope": "concept",
+          "map": 0,
+          "context": "Можливість, яку можна дослідити",
+          "identities": [
+            "exploring"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "Ви",
+              "x": 19,
+              "y": 32,
+              "detail": "Можливість, яку можна дослідити",
+              "identity": "exploring"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Модифікувати музичний інструмент",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Ahack-a-musical-instrument"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "Хтось із таким самим захопленням",
+              "x": 81,
+              "y": 32,
+              "detail": "Спільний інтерес — привід поговорити."
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Скрипаль, якому достатньо цікаво, щоб дозволити вам щось припаяти до скрипки.",
+            "href": "/uk/world-of-possibilities/technology/#scene-982c0e394e88be79"
+          },
+          "source": {
+            "html": "/interests/index.html #home-hardcore",
+            "topicId": "oz:activity:hack-a-musical-instrument",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Ahack-a-musical-instrument",
+            "point": "0",
+            "question": "Where do your worlds cross?",
+            "heading": "Meet at an intersection.",
+            "subtitle": "The same interest can connect very different lives.",
+            "panelText": "Imagine a programmer and a musician. They both enjoy exploring Artificial intelligence and Make a Track Together.",
+            "explore": "/open-horizons/",
+            "originalTopicId": "oz:activity:hack-a-musical-instrument",
+            "originalPossibility": "A violinist curious enough to let you solder something onto it.",
+            "originalPossibilityHref": "/world-of-possibilities/technology/#scene-982c0e394e88be79"
+          },
+          "topic": "oz:activity:hack-a-musical-instrument"
+        },
+        {
+          "id": "spark-5",
+          "label": "Створити проєкт громадянської науки",
+          "scope": "concept",
+          "map": 1,
+          "context": "Знайти точку перетину",
+          "identities": [
+            "exploring"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "Ви",
+              "x": 19,
+              "y": 32,
+              "detail": "Знайти точку перетину",
+              "identity": "exploring"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Створити проєкт громадянської науки",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Abuild-a-citizen-science-project"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "Людина з іншим поглядом",
+              "x": 81,
+              "y": 32,
+              "detail": "Теж хоче спробувати."
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Інженер, який хоче виміряти пташині голоси у вашому районі.",
+            "href": "/app/?topic=oz%3Aactivity%3Abuild-a-citizen-science-project"
+          },
+          "source": {
+            "html": "/interests/index.html#spark-5",
+            "topicId": "oz:activity:build-a-citizen-science-project",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Abuild-a-citizen-science-project"
+          },
+          "topic": "oz:activity:build-a-citizen-science-project"
+        }
+      ]
+    },
+    {
+      "id": "several-crossings",
+      "label": "Кілька спільних точок",
+      "headline": [
+        "Один збіг дає початок.",
+        "Інші допомагають продовжити."
+      ],
+      "description": "Студент і досвідчений майстер можуть зустрітися довкола кількох речей, які обоє хочуть зробити.",
+      "skin": "nosy",
+      "explore": {
+        "href": "/uk/world-of-possibilities/",
+        "label": "Переглянути світ тем"
+      },
+      "scenarios": [
+        {
+          "id": "several-shared-subjects",
+          "label": "Студент зустрічає майстра",
+          "scope": "concept",
+          "map": 1,
+          "context": "Кілька можливих перетинів",
+          "identities": [
+            "nosy"
+          ],
+          "nodes": [
+            {
+              "id": "one",
+              "kind": "participant",
+              "label": "Студент",
+              "x": 19,
+              "y": 30
+            },
+            {
+              "id": "two",
+              "kind": "participant",
+              "label": "Досвідчений майстер",
+              "x": 81,
+              "y": 30
+            },
+            {
+              "id": "embedded",
+              "kind": "topic",
+              "label": "Вбудовані системи",
+              "x": 24,
+              "y": 78,
+              "href": "/app/?topic=oz%3Aod%3A20040605000000000"
+            },
+            {
+              "id": "robot",
+              "kind": "topic",
+              "label": "Зібрати робота",
+              "x": 52,
+              "y": 64,
+              "href": "/app/?topic=oz%3Aactivity%3Abuild-a-robot"
+            },
+            {
+              "id": "computer",
+              "kind": "topic",
+              "label": "Відновити старий комп'ютер",
+              "x": 79,
+              "y": 80,
+              "href": "/app/?topic=oz%3Aactivity%3Arevive-an-old-computer"
+            }
+          ],
+          "edges": [
+            {
+              "from": "one",
+              "to": "embedded",
+              "state": "possible"
+            },
+            {
+              "from": "one",
+              "to": "robot",
+              "state": "possible"
+            },
+            {
+              "from": "one",
+              "to": "computer",
+              "state": "possible"
+            },
+            {
+              "from": "two",
+              "to": "embedded",
+              "state": "possible"
+            },
+            {
+              "from": "two",
+              "to": "robot",
+              "state": "possible"
+            },
+            {
+              "from": "two",
+              "to": "computer",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Виберіть привід почати.",
+            "detail": "Студент і досвідчений майстер можуть поділяти інтерес до вбудованих систем, створення робота та відновлення старого комп’ютера.",
+            "href": "/uk/world-of-possibilities/"
+          },
+          "source": {
+            "html": "/interests/index.html #home-hardcore",
+            "point": "1",
+            "question": "What if one thing is not enough?",
+            "heading": "More than one intersection.",
+            "subtitle": "Every common point gives another reason to meet.",
+            "panelText": "A student and an experienced maker may share Embedded Systems, Build a Robot and Revive an Old Computer.",
+            "explore": "/world-of-possibilities/",
+            "originalTopicId": "oz:activity:ferment-something",
+            "originalPossibility": "A scientist who treats your pickle jars like tiny universes.",
+            "originalPossibilityHref": "/world-of-possibilities/food-drink/#scene-f46369153582d33c"
+          }
+        },
+        {
+          "id": "spark-2",
+          "label": "Збродити щось",
+          "scope": "concept",
+          "map": 1,
+          "context": "Можливість, яку можна дослідити",
+          "identities": [
+            "nosy"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "Ви",
+              "x": 19,
+              "y": 32,
+              "detail": "Можливість, яку можна дослідити",
+              "identity": "nosy"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Збродити щось",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Aferment-something"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "Хтось із таким самим захопленням",
+              "x": 81,
+              "y": 32,
+              "detail": "Спільний інтерес — привід поговорити."
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Науковець, який ставиться до ваших банок із соліннями як до крихітних всесвітів.",
+            "href": "/uk/world-of-possibilities/food-drink/#scene-f46369153582d33c"
+          },
+          "source": {
+            "html": "/interests/index.html #home-hardcore",
+            "topicId": "oz:activity:ferment-something",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Aferment-something",
+            "point": "1",
+            "question": "What if one thing is not enough?",
+            "heading": "More than one intersection.",
+            "subtitle": "Every common point gives another reason to meet.",
+            "panelText": "A student and an experienced maker may share Embedded Systems, Build a Robot and Revive an Old Computer.",
+            "explore": "/world-of-possibilities/",
+            "originalTopicId": "oz:activity:ferment-something",
+            "originalPossibility": "A scientist who treats your pickle jars like tiny universes.",
+            "originalPossibilityHref": "/world-of-possibilities/food-drink/#scene-f46369153582d33c"
+          },
+          "topic": "oz:activity:ferment-something"
+        },
+        {
+          "id": "spark-6",
+          "label": "Зняти короткометражний фільм",
+          "scope": "concept",
+          "map": 2,
+          "context": "Знайти точку перетину",
+          "identities": [
+            "nosy"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "Ви",
+              "x": 19,
+              "y": 32,
+              "detail": "Знайти точку перетину",
+              "identity": "nosy"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Зняти короткометражний фільм",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Amake-a-short-film"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "Людина з іншим поглядом",
+              "x": 81,
+              "y": 32,
+              "detail": "Теж хоче спробувати."
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Танцівниця, яка змусить ваш німий фільм заговорити.",
+            "href": "/app/?topic=oz%3Aactivity%3Amake-a-short-film"
+          },
+          "source": {
+            "html": "/interests/index.html#spark-6",
+            "topicId": "oz:activity:make-a-short-film",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Amake-a-short-film"
+          },
+          "topic": "oz:activity:make-a-short-film"
+        }
+      ]
+    },
+    {
+      "id": "unexpected",
+      "label": "Несподівані зв’язки",
+      "headline": [
+        "Принесіть те,",
+        "про що зазвичай мовчите."
+      ],
+      "description": "Рідкісне захоплення дає людині з іншим досвідом справжній привід звернутися.",
+      "skin": "off-leash",
+      "explore": {
+        "href": "/uk/discovery/",
+        "label": "Переглянути несподівані знахідки"
+      },
+      "scenarios": [
+        {
+          "id": "spark-3",
+          "label": "Відновити старі меблі",
+          "scope": "concept",
+          "map": 2,
+          "context": "Несподіваний спільний інтерес",
+          "identities": [
+            "off-leash"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "Ви",
+              "x": 19,
+              "y": 32,
+              "detail": "Несподіваний спільний інтерес",
+              "identity": "off-leash"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Відновити старі меблі",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Arestore-old-furniture"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "Інший любитель реставрації меблів",
+              "x": 81,
+              "y": 32,
+              "detail": "Також бачить, чим може стати цей стілець."
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Людина, яка побачить прекрасний стілець у вашій знахідці на тротуарі.",
+            "href": "/uk/world-of-possibilities/home-living/share-a-renovation/#scene-10408adb275f46e1"
+          },
+          "source": {
+            "html": "/interests/index.html #home-hardcore",
+            "topicId": "oz:activity:restore-old-furniture",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Arestore-old-furniture",
+            "point": "2",
+            "question": "What have you never told anyone you love?",
+            "heading": "Start with the unexpected.",
+            "subtitle": "The obscure thing might be the best thing.",
+            "panelText": "You do not need the same background to share a fascination.",
+            "explore": "/discovery/",
+            "originalTopicId": "oz:activity:restore-old-furniture",
+            "originalPossibility": "Someone who sees a beautiful chair in your pavement find.",
+            "originalPossibilityHref": "/world-of-possibilities/home-living/share-a-renovation/#scene-10408adb275f46e1"
+          },
+          "topic": "oz:activity:restore-old-furniture"
+        },
+        {
+          "id": "spark-7",
+          "label": "Навчитися готувати за родинним рецептом",
+          "scope": "concept",
+          "map": 3,
+          "context": "Знайти точку перетину",
+          "identities": [
+            "off-leash"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "Ви",
+              "x": 19,
+              "y": 32,
+              "detail": "Знайти точку перетину",
+              "identity": "off-leash"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Навчитися готувати за родинним рецептом",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Alearn-a-family-recipe"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "Людина з іншим поглядом",
+              "x": 81,
+              "y": 32,
+              "detail": "Теж хоче спробувати."
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Історик, який захоче дізнатися історію бабусиного супу.",
+            "href": "/app/?topic=oz%3Aactivity%3Alearn-a-family-recipe"
+          },
+          "source": {
+            "html": "/interests/index.html#spark-7",
+            "topicId": "oz:activity:learn-a-family-recipe",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Alearn-a-family-recipe"
+          },
+          "topic": "oz:activity:learn-a-family-recipe"
+        }
+      ]
+    },
+    {
+      "id": "keep-private",
+      "label": "Приватність за вашим вибором",
+      "headline": [
+        "Збережіть улюблене.",
+        "Поділіться доречним."
+      ],
+      "description": "Збережений інтерес лишається приватним. Виберіть доречні інтереси, коли вирішите долучитися.",
+      "skin": "soft",
+      "explore": {
+        "href": "/uk/personas/",
+        "label": "Подивитися, як персони розділяють контексти"
+      },
+      "scenarios": [
+        {
+          "id": "private-collection",
+          "label": "Зберегти для себе",
+          "scope": "concept",
+          "map": 3,
+          "context": "Один інтерес в одній персоні",
+          "identities": [
+            "soft"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "Ви",
+              "x": 17,
+              "y": 32
+            },
+            {
+              "id": "private",
+              "kind": "persona",
+              "label": "Приватна підбірка",
+              "x": 46,
+              "y": 65
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Каліграфія",
+              "x": 81,
+              "y": 33,
+              "href": "/app/?topic=oz%3Aod%3A50011010001000000"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "private",
+              "state": "possible"
+            },
+            {
+              "from": "private",
+              "to": "topic",
+              "state": "blocked"
+            }
+          ],
+          "outcome": {
+            "title": "Приватний вибір.",
+            "detail": "Збереження інтересу не публікує його. Коли берете участь, вибирайте інтереси, важливі саме в цьому контексті.",
+            "href": "/uk/discovery/shared-curiosity/#scene-947e599b994ecf6d"
+          },
+          "source": {
+            "html": "/interests/index.html #home-hardcore",
+            "point": "3",
+            "question": "Want to keep some things private?",
+            "heading": "Choose which intersections to reveal.",
+            "subtitle": "Your interests are yours.",
+            "panelText": "Saving an interest does not publish it. When you participate, select the interests that matter in that context.",
+            "explore": "/personas/",
+            "originalTopicId": "oz:od:50011010001000000",
+            "originalPossibility": "A calligrapher for the words you want to keep forever.",
+            "originalPossibilityHref": "/discovery/shared-curiosity/#scene-947e599b994ecf6d",
+            "demo": "save",
+            "options": [
+              "NOT SAVED",
+              "SAVED ★"
+            ]
+          },
+          "topic": "oz:od:50011010001000000",
+          "stages": [
+            {
+              "id": "interest-demo-0",
+              "label": "НЕ ЗБЕРЕЖЕНО",
+              "nodes": [
+                {
+                  "id": "you",
+                  "kind": "participant",
+                  "label": "Ви",
+                  "x": 17,
+                  "y": 32
+                },
+                {
+                  "id": "private",
+                  "kind": "persona",
+                  "label": "Приватна підбірка",
+                  "x": 46,
+                  "y": 65
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Каліграфія",
+                  "x": 81,
+                  "y": 33,
+                  "href": "/app/?topic=oz%3Aod%3A50011010001000000"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "you",
+                  "to": "private",
+                  "state": "possible"
+                },
+                {
+                  "from": "private",
+                  "to": "topic",
+                  "state": "blocked"
+                }
+              ],
+              "outcome": {
+                "title": "Приватний інтерес",
+                "detail": "Приклад: ця тема не потрапила б у приватну підбірку.",
+                "href": "/app/?topic=oz%3Aod%3A50011010001000000"
+              },
+              "durationMs": 2200,
+              "context": "Один інтерес в одній персоні"
+            },
+            {
+              "id": "interest-demo-1",
+              "label": "ЗБЕРЕЖЕНО ★",
+              "nodes": [
+                {
+                  "id": "you",
+                  "kind": "participant",
+                  "label": "Ви",
+                  "x": 17,
+                  "y": 32
+                },
+                {
+                  "id": "private",
+                  "kind": "persona",
+                  "label": "Приватна підбірка",
+                  "x": 46,
+                  "y": 65
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Каліграфія",
+                  "x": 81,
+                  "y": 33,
+                  "href": "/app/?topic=oz%3Aod%3A50011010001000000"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "you",
+                  "to": "private",
+                  "state": "possible"
+                },
+                {
+                  "from": "private",
+                  "to": "topic",
+                  "state": "match",
+                  "label": "Збережено"
+                }
+              ],
+              "outcome": {
+                "title": "Приватний інтерес",
+                "detail": "Приклад: зірочка на темі додасть її до приватної підбірки персони. Збереження не робить участь публічною.",
+                "href": "/app/?topic=oz%3Aod%3A50011010001000000"
+              },
+              "durationMs": 2200,
+              "context": "Один інтерес в одній персоні"
+            }
+          ]
+        },
+        {
+          "id": "spark-4",
+          "label": "Каліграфія",
+          "scope": "concept",
+          "map": 3,
+          "context": "Можливість, яку можна дослідити",
+          "identities": [
+            "soft"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "Ви",
+              "x": 19,
+              "y": 32,
+              "detail": "Можливість, яку можна дослідити",
+              "identity": "soft"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Каліграфія",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aod%3A50011010001000000"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "Хтось із таким самим захопленням",
+              "x": 81,
+              "y": 32,
+              "detail": "Спільний інтерес — привід поговорити."
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Каліграф для слів, які ви хочете зберегти назавжди.",
+            "href": "/uk/discovery/shared-curiosity/#scene-947e599b994ecf6d"
+          },
+          "source": {
+            "html": "/interests/index.html #home-hardcore",
+            "topicId": "oz:od:50011010001000000",
+            "topicHref": "/app/?topic=oz%3Aod%3A50011010001000000",
+            "point": "3",
+            "question": "Want to keep some things private?",
+            "heading": "Choose which intersections to reveal.",
+            "subtitle": "Your interests are yours.",
+            "panelText": "Saving an interest does not publish it. When you participate, select the interests that matter in that context.",
+            "explore": "/personas/",
+            "originalTopicId": "oz:od:50011010001000000",
+            "originalPossibility": "A calligrapher for the words you want to keep forever.",
+            "originalPossibilityHref": "/discovery/shared-curiosity/#scene-947e599b994ecf6d"
+          },
+          "topic": "oz:od:50011010001000000"
+        },
+        {
+          "id": "spark-8",
+          "label": "Зібрати модель",
+          "scope": "concept",
+          "map": 0,
+          "context": "Знайти точку перетину",
+          "identities": [
+            "soft"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "Ви",
+              "x": 19,
+              "y": 32,
+              "detail": "Знайти точку перетину",
+              "identity": "soft"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Зібрати модель",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Abuild-a-model"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "Людина з іншим поглядом",
+              "x": 81,
+              "y": 32,
+              "detail": "Теж хоче спробувати."
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Фанат залізниці для вашого мініатюрного гірського села.",
+            "href": "/app/?topic=oz%3Aactivity%3Abuild-a-model"
+          },
+          "source": {
+            "html": "/interests/index.html#spark-8",
+            "topicId": "oz:activity:build-a-model",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Abuild-a-model"
+          },
+          "topic": "oz:activity:build-a-model"
+        }
+      ]
+    }
+  ],
+  "timing": {
+    "scenarioMs": 2000,
+    "propositionMs": 6000
+  }
+}

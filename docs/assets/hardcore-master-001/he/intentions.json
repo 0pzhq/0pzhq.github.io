@@ -1,0 +1,653 @@
+{
+  "id": "intentions",
+  "route": "/he/intentions/",
+  "label": "כוונות",
+  "propositions": [
+    {
+      "id": "different-response",
+      "label": "אותו גילוי",
+      "headline": [
+        "מפה ישנה אחת.",
+        "לאן עכשיו?"
+      ],
+      "description": "תגלית אחת יכולה להוביל לשני כיוונים.",
+      "skin": "nosy",
+      "explore": {
+        "href": "/he/intentions/#editorial-content",
+        "label": "לראות מה כוונה משנה"
+      },
+      "scenarios": [
+        {
+          "id": "rabbit-hole",
+          "label": "🧭למחילת הארנב",
+          "scope": "concept",
+          "map": 0,
+          "context": "מצאתם מפה ישנה.",
+          "identities": [
+            "rabbit-hole"
+          ],
+          "nodes": [
+            {
+              "id": "moment",
+              "kind": "topic",
+              "label": "מפה ישנה",
+              "x": 24,
+              "y": 52,
+              "detail": "מצאתם מפה ישנה."
+            },
+            {
+              "id": "choice",
+              "kind": "persona",
+              "label": "התגובה שלכם",
+              "x": 64,
+              "y": 29,
+              "detail": "לעקוב אחר הסימונים",
+              "href": "/he/intentions/rabbit-hole/",
+              "identity": "rabbit-hole"
+            },
+            {
+              "id": "direction",
+              "kind": "possibility",
+              "label": "לעקוב אחר הסימונים",
+              "x": 74,
+              "y": 74,
+              "detail": "להסתכל על הרמז עצמו."
+            }
+          ],
+          "edges": [
+            {
+              "from": "moment",
+              "to": "choice",
+              "state": "possible"
+            },
+            {
+              "from": "choice",
+              "to": "direction",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "מהם הסימונים האלה? בואו נגלה.",
+            "detail": "להסתכל על הרמז עצמו.",
+            "href": "/he/intentions/rabbit-hole/"
+          },
+          "source": {
+            "html": "/intentions/index.html [data-oz33-micro=\"intention\"]",
+            "option": "0",
+            "identity": "rabbit-hole",
+            "identityHref": "/intentions/rabbit-hole/"
+          }
+        },
+        {
+          "id": "ally-up",
+          "label": "🕯️לצדכם",
+          "scope": "concept",
+          "map": 1,
+          "context": "מצאתם מפה ישנה.",
+          "identities": [
+            "ally-up"
+          ],
+          "nodes": [
+            {
+              "id": "moment",
+              "kind": "topic",
+              "label": "מפה ישנה",
+              "x": 24,
+              "y": 52,
+              "detail": "מצאתם מפה ישנה."
+            },
+            {
+              "id": "choice",
+              "kind": "persona",
+              "label": "התגובה שלכם",
+              "x": 64,
+              "y": 29,
+              "detail": "למצוא חברה",
+              "href": "/he/intentions/ally-up/",
+              "identity": "ally-up"
+            },
+            {
+              "id": "direction",
+              "kind": "possibility",
+              "label": "למצוא חברה",
+              "x": 74,
+              "y": 74,
+              "detail": "להפוך את החיפוש למשהו שעושים ביחד."
+            }
+          ],
+          "edges": [
+            {
+              "from": "moment",
+              "to": "choice",
+              "state": "possible"
+            },
+            {
+              "from": "choice",
+              "to": "direction",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "מי רוצה לגלות את זה איתי?",
+            "detail": "להפוך את החיפוש למשהו שעושים ביחד.",
+            "href": "/he/intentions/ally-up/"
+          },
+          "source": {
+            "html": "/intentions/index.html [data-oz33-micro=\"intention\"]",
+            "option": "1",
+            "identity": "ally-up",
+            "identityHref": "/intentions/ally-up/"
+          }
+        }
+      ]
+    },
+    {
+      "id": "choose-direction",
+      "label": "לבחור כיוון",
+      "headline": [
+        "תחום עניין משותף.",
+        "צעד שאתם בוחרים."
+      ],
+      "description": "מצאו את הכיוון שאתם רוצים, מלימוד ריקוד ועד יצירה משותפת עם אדם אחר.",
+      "skin": "networking",
+      "explore": {
+        "href": "/he/intentions/#editorial-content",
+        "label": "לראות את כל האפשרויות שהוכנו"
+      },
+      "scenarios": [
+        {
+          "id": "spark-1",
+          "label": "למצוא מייסד שותף",
+          "scope": "concept",
+          "map": 0,
+          "context": "אני רוצה לבנות את זה",
+          "identities": [
+            "ally-up"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "אתם",
+              "x": 19,
+              "y": 32,
+              "detail": "אני רוצה לבנות את זה",
+              "identity": "ally-up"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "למצוא מייסד שותף",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Afind-a-cofounder"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "שותף מייסד אפשרי",
+              "x": 81,
+              "y": 32,
+              "detail": "הם יכולים לעזור לסקיצה להתעורר לחיים"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "הסקיצה הפרועה שלכם. הראש ההנדסי שלהם. שיחה אחת עד שעה מאוחרת מאוד.",
+            "href": "/app/?topic=oz%3Aactivity%3Afind-a-cofounder"
+          },
+          "source": {
+            "html": "/intentions/index.html#spark-1",
+            "topicId": "oz:activity:find-a-cofounder",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Afind-a-cofounder"
+          },
+          "topic": "oz:activity:find-a-cofounder"
+        },
+        {
+          "id": "spark-2",
+          "label": "ללמוד ריקוד",
+          "scope": "local",
+          "map": 1,
+          "context": "אני רוצה ללמוד",
+          "identities": [
+            "dissect"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "אתם",
+              "x": 19,
+              "y": 32,
+              "detail": "אני רוצה ללמוד",
+              "identity": "dissect"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "ללמוד ריקוד",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Alearn-a-dance"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "מורה לריקוד",
+              "x": 81,
+              "y": 32,
+              "detail": "אפשר לעשות יחד את הצעדים הראשונים לאט"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "לתת למישהו ללמד את הרגליים שלכם שפה חדשה.",
+            "href": "/app/?topic=oz%3Aactivity%3Alearn-a-dance"
+          },
+          "source": {
+            "html": "/intentions/index.html#spark-2",
+            "topicId": "oz:activity:learn-a-dance",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Alearn-a-dance"
+          },
+          "topic": "oz:activity:learn-a-dance"
+        },
+        {
+          "id": "spark-3",
+          "label": "לחשוף את הבלוף שלי",
+          "scope": "local",
+          "map": 2,
+          "context": "להפוך את זה למשחק",
+          "identities": [
+            "provoke"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "אתם",
+              "x": 19,
+              "y": 32,
+              "detail": "להפוך את זה למשחק",
+              "identity": "provoke"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "לחשוף את הבלוף שלי",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Acall-my-bluff"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "יריב למשחק פוקר",
+              "x": 81,
+              "y": 32,
+              "detail": "בלוף משכנע מוצא חן בעיניהם"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "יריב ראוי לפרצוף הפוקר הכי תמים שלכם.",
+            "href": "/app/?topic=oz%3Aactivity%3Acall-my-bluff"
+          },
+          "source": {
+            "html": "/intentions/index.html#spark-3",
+            "topicId": "oz:activity:call-my-bluff",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Acall-my-bluff"
+          },
+          "topic": "oz:activity:call-my-bluff"
+        },
+        {
+          "id": "spark-4",
+          "label": "ליצור סרט קצר",
+          "scope": "concept",
+          "map": 3,
+          "context": "אני רוצה לגרום לזה לקרות",
+          "identities": [
+            "main-character"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "אתם",
+              "x": 19,
+              "y": 32,
+              "detail": "אני רוצה לגרום לזה לקרות",
+              "identity": "main-character"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "ליצור סרט קצר",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Amake-a-short-film"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "שחקן",
+              "x": 81,
+              "y": 32,
+              "detail": "הם רוצים לנסות את החלק שעוד לא נכתב"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "שחקן אמיץ מספיק בשביל הסרט שלא העזתם לכתוב.",
+            "href": "/app/?topic=oz%3Aactivity%3Amake-a-short-film"
+          },
+          "source": {
+            "html": "/intentions/index.html#spark-4",
+            "topicId": "oz:activity:make-a-short-film",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Amake-a-short-film"
+          },
+          "topic": "oz:activity:make-a-short-film"
+        }
+      ]
+    },
+    {
+      "id": "what-you-ask-for",
+      "label": "להבהיר מה צריך",
+      "headline": [
+        "לומר מה אתם רוצים",
+        "מהרגע הזה."
+      ],
+      "description": "כשאתם מראים מה הכיוון שלכם, האדם האחר יכול להחליט איך מתאים לו להשתתף.",
+      "skin": "exploring",
+      "explore": {
+        "href": "/he/intentions/#editorial-content",
+        "label": "לראות את כל האפשרויות שהוכנו"
+      },
+      "scenarios": [
+        {
+          "id": "spark-5",
+          "label": "לתרגם שיחה",
+          "scope": "concept",
+          "map": 0,
+          "context": "לעזור להם להבין",
+          "identities": [
+            "guard-dog"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "אתם",
+              "x": 19,
+              "y": 32,
+              "detail": "לעזור להם להבין",
+              "identity": "guard-dog"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "לתרגם שיחה",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Atranslate-a-conversation"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "שני אנשים בשיחה",
+              "x": 81,
+              "y": 32,
+              "detail": "הם זקוקים למתרגם"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "להיות הסיבה לכך ששני אנשים סוף סוף מבינים זה את זה.",
+            "href": "/app/?topic=oz%3Aactivity%3Atranslate-a-conversation"
+          },
+          "source": {
+            "html": "/intentions/index.html#spark-5",
+            "topicId": "oz:activity:translate-a-conversation",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Atranslate-a-conversation"
+          },
+          "topic": "oz:activity:translate-a-conversation"
+        },
+        {
+          "id": "spark-6",
+          "label": "לשתף סוד",
+          "scope": "concept",
+          "map": 1,
+          "context": "אני רוצה להגיד את זה",
+          "identities": [
+            "spill"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "אתם",
+              "x": 19,
+              "y": 32,
+              "detail": "אני רוצה להגיד את זה",
+              "identity": "spill"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "לשתף סוד",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Ashare-a-secret"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "מאזין שאפשר לסמוך עליו",
+              "x": 81,
+              "y": 32,
+              "detail": "הם יכולים לפנות מקום לסיפור"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "שיחה שלא הייתם יכולים לקיים עם מי שכבר מכיר אתכם.",
+            "href": "/app/?topic=oz%3Aactivity%3Ashare-a-secret"
+          },
+          "source": {
+            "html": "/intentions/index.html#spark-6",
+            "topicId": "oz:activity:share-a-secret",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Ashare-a-secret"
+          },
+          "topic": "oz:activity:share-a-secret"
+        },
+        {
+          "id": "spark-7",
+          "label": "לשאול כלי עבודה",
+          "scope": "local",
+          "map": 2,
+          "context": "לברר איך זה מתאים",
+          "identities": [
+            "dissect"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "אתם",
+              "x": 19,
+              "y": 32,
+              "detail": "לברר איך זה מתאים",
+              "identity": "dissect"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "לשאול כלי עבודה",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Aborrow-a-tool"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "בעל כלי עבודה",
+              "x": 81,
+              "y": 32,
+              "detail": "הם מכירים את הכלי ואת הטריקים שלו"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "הכלי הנכון, ומישהו שמכיר את כל הטריקים שלו.",
+            "href": "/app/?topic=oz%3Aactivity%3Aborrow-a-tool"
+          },
+          "source": {
+            "html": "/intentions/index.html#spark-7",
+            "topicId": "oz:activity:borrow-a-tool",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Aborrow-a-tool"
+          },
+          "topic": "oz:activity:borrow-a-tool"
+        },
+        {
+          "id": "spark-8",
+          "label": "לשאול שאלה בלתי אפשרית",
+          "scope": "local",
+          "map": 3,
+          "context": "ללכת בעקבות השאלה",
+          "identities": [
+            "rabbit-hole"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "אתם",
+              "x": 19,
+              "y": 32,
+              "detail": "ללכת בעקבות השאלה",
+              "identity": "rabbit-hole"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "לשאול שאלה בלתי אפשרית",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Aask-an-impossible-question"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "חברה טובה לארוחת ערב",
+              "x": 81,
+              "y": 32,
+              "detail": "הם אוהבים רעיון שעוד לא נפתר"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "מישהו שמוכן להקדיש ארוחת ערב לשאלה בלי תשובה.",
+            "href": "/app/?topic=oz%3Aactivity%3Aask-an-impossible-question"
+          },
+          "source": {
+            "html": "/intentions/index.html#spark-8",
+            "topicId": "oz:activity:ask-an-impossible-question",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Aask-an-impossible-question"
+          },
+          "topic": "oz:activity:ask-an-impossible-question"
+        }
+      ]
+    }
+  ],
+  "timing": {
+    "scenarioMs": 2000,
+    "propositionMs": 6000
+  }
+}

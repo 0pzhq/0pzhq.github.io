@@ -2,6 +2,8 @@ import {runtime as ozRuntime, navigator} from "../_host/runtime.mjs";
 import { aw as encodeGeoHash, at as cellSize, X as cellBounds } from "./index.js";
 import { s as selectedLanguage } from "./preference.js";
 import { widestPinPrecision } from "./pins.js";
+import {hudUxText093} from "./hud-ux-copy-093.js";
+const pinUx093=key=>hudUxText093(locale(),key);
 
 const translatedLocales = ["he", "ru", "es", "pt", "hi", "ja", "ko", "zh"];
 const translations = {
@@ -81,6 +83,747 @@ const translations = {
   "km": ["ק״מ", "км", "km", "km", "किमी", "km", "km", "公里"],
   "Close": ["סגירה", "Закрыть", "Cerrar", "Fechar", "बंद करें", "閉じる", "닫기", "关闭"],
 };
+// Additional locale strings; original editions retain their existing dictionaries.
+const europeanTranslations = {
+  "de": {
+    "Approximate country area": "Ungefähres Landesgebiet",
+    "Discovery area": "Entdeckungsgebiet",
+    "Finding approximate location…": "Ungefährer Standort wird ermittelt…",
+    "Waiting for connection…": "Warten auf Verbindung…",
+    "Retry location": "Standort erneut ermitteln",
+    "Location unavailable. Retry or choose on the map.": "Standort nicht verfügbar. Erneut versuchen oder auf der Karte auswählen.",
+    "Use city": "Stadt verwenden",
+    "Map tiles unavailable. You can still save this location or enter coordinates.": "Kartenkacheln nicht verfügbar. Du kannst diesen Standort dennoch speichern oder Koordinaten eingeben.",
+    "Approximate IP location": "Ungefährer IP-Standort",
+    "PINS": "PINS",
+    "Add Pin": "Pin hinzufügen",
+    "Edit Pin": "Pin bearbeiten",
+    "Listen in enabled areas. Choose where to participate in each ENROL or Spot.": "Empfange Informationen in aktivierten Gebieten. Wähle für jede ENROL oder jeden Spot, wo du teilnimmst.",
+    "Name": "Name",
+    "Enabled": "Aktiviert",
+    "Device location": "Gerätestandort",
+    "Manual area": "Manuell gewähltes Gebiet",
+    "Choose a location": "Standort auswählen",
+    "Fixed center": "Fester Mittelpunkt",
+    "Paused": "Pausiert",
+    "Finest area": "Kleinstes Gebiet",
+    "Region": "Region",
+    "District": "Bezirk",
+    "Local": "Lokal",
+    "Neighborhood": "Nachbarschaft",
+    "Change location": "Standort ändern",
+    "Place on map": "Auf der Karte platzieren",
+    "OpenStreetMap loads the area you view.": "OpenStreetMap lädt das angezeigte Gebiet.",
+    "Tap the map to place the Pin.": "Tippe auf die Karte, um den Pin zu setzen.",
+    "City shortcuts": "Städteauswahl",
+    "Go": "Los",
+    "Choose a city from the list.": "Wähle eine Stadt aus der Liste.",
+    "Map unavailable. Enter coordinates below.": "Karte nicht verfügbar. Gib unten Koordinaten ein.",
+    "Map center": "Kartenmitte",
+    "Zoom in": "Vergrößern",
+    "Zoom out": "Verkleinern",
+    "Coordinates": "Koordinaten",
+    "Latitude": "Breitengrad",
+    "Longitude": "Längengrad",
+    "Choose a point on the map or enter valid coordinates.": "Wähle einen Punkt auf der Karte oder gib gültige Koordinaten ein.",
+    "Save": "Speichern",
+    "Cancel": "Abbrechen",
+    "Remove": "Entfernen",
+    "Remove Pin? Linked enrolments and Spots will stop using this area.": "Pin entfernen? Verknüpfte Anmeldungen und Spots verwenden dieses Gebiet dann nicht mehr.",
+    "Save failed. Check the Pin and try again.": "Speichern fehlgeschlagen. Prüfe den Pin und versuche es erneut.",
+    "Device and manual location": "Gerätestandort und manuell gewählter Standort",
+    "Use device location": "Gerätestandort verwenden",
+    "Refresh device location": "Gerätestandort aktualisieren",
+    "Locating…": "Standort wird ermittelt…",
+    "Clear area": "Gebiet löschen",
+    "Cancel location request": "Standortanfrage abbrechen",
+    "Precise device coordinates stay on this device. OZ uses an approximate area.": "Genaue Gerätekoordinaten bleiben auf diesem Gerät. OZ verwendet ein ungefähres Gebiet.",
+    "Advanced": "Erweitert",
+    "GeoHash prefix": "GeoHash-Präfix",
+    "Set area manually": "Gebiet manuell festlegen",
+    "Use one to six valid GeoHash characters.": "Verwende ein bis sechs gültige GeoHash-Zeichen.",
+    "Use at least three characters for geographic routes.": "Verwende mindestens drei Zeichen für geografische Routen.",
+    "Copy": "Kopieren",
+    "Copied": "Kopiert",
+    "Use your browser’s copy command.": "Verwende den Kopierbefehl deines Browsers.",
+    "Updated": "Aktualisiert",
+    "Approximate cell": "Ungefähre Zelle",
+    "Spans multiple cells": "Erstreckt sich über mehrere Zellen",
+    "Location is stale. Refresh to update.": "Der Standort ist veraltet. Aktualisiere ihn.",
+    "Permission denied. You can choose a manual area.": "Berechtigung verweigert. Du kannst ein Gebiet manuell wählen.",
+    "Location unavailable. Try again or set a manual area.": "Standort nicht verfügbar. Versuche es erneut oder lege ein Gebiet manuell fest.",
+    "Device location requires HTTPS.": "Für den Gerätestandort ist HTTPS erforderlich.",
+    "Location request timed out.": "Die Standortanfrage hat zu lange gedauert.",
+    "Dismiss the previous location request, then retry.": "Schließe die vorherige Standortanfrage und versuche es erneut.",
+    "Geographic subscriptions": "Geografische Abonnements",
+    "Waiting for geographic subscriptions.": "Warten auf geografische Abonnements.",
+    "No enabled Pin has a current area.": "Kein aktivierter Pin hat ein aktuelles Gebiet.",
+    "Waiting": "Warten",
+    "km": "km",
+    "Close": "Schließen",
+    "Provisional IP location": "Vorläufiger IP-Standort",
+    "Country sources disagree; using an approximate country area.": "Länderquellen widersprechen sich; ein ungefähres Landesgebiet wird verwendet.",
+    "Different country estimate received; saved discovery area preserved.": "Eine andere Länderschätzung wurde empfangen; das gespeicherte Entdeckungsgebiet bleibt erhalten.",
+    "Country estimate is provisional.": "Die Länderschätzung ist vorläufig.",
+    "Location refresh failed. Retry or choose on the map.": "Standortaktualisierung fehlgeschlagen. Versuche es erneut oder wähle auf der Karte."
+  },
+  "fr": {
+    "Approximate country area": "Zone approximative du pays",
+    "Discovery area": "Zone de découverte",
+    "Finding approximate location…": "Recherche de la position approximative…",
+    "Waiting for connection…": "En attente de connexion…",
+    "Retry location": "Réessayer la localisation",
+    "Location unavailable. Retry or choose on the map.": "Position indisponible. Réessayez ou choisissez sur la carte.",
+    "Use city": "Utiliser cette ville",
+    "Map tiles unavailable. You can still save this location or enter coordinates.": "Les tuiles de la carte sont indisponibles. Vous pouvez enregistrer cette position ou saisir des coordonnées.",
+    "Approximate IP location": "Position IP approximative",
+    "PINS": "PINS",
+    "Add Pin": "Ajouter un Pin",
+    "Edit Pin": "Modifier le Pin",
+    "Listen in enabled areas. Choose where to participate in each ENROL or Spot.": "Écoutez dans les zones activées. Choisissez où participer pour chaque ENROL ou Spot.",
+    "Name": "Nom",
+    "Enabled": "Activé",
+    "Device location": "Position de l’appareil",
+    "Manual area": "Zone manuelle",
+    "Choose a location": "Choisir une position",
+    "Fixed center": "Centre fixe",
+    "Paused": "En pause",
+    "Finest area": "Zone la plus précise",
+    "Region": "Région",
+    "District": "District",
+    "Local": "Local",
+    "Neighborhood": "Quartier",
+    "Change location": "Changer de position",
+    "Place on map": "Placer sur la carte",
+    "OpenStreetMap loads the area you view.": "OpenStreetMap charge la zone affichée.",
+    "Tap the map to place the Pin.": "Touchez la carte pour placer le Pin.",
+    "City shortcuts": "Raccourcis vers les villes",
+    "Go": "Aller",
+    "Choose a city from the list.": "Choisissez une ville dans la liste.",
+    "Map unavailable. Enter coordinates below.": "Carte indisponible. Saisissez les coordonnées ci-dessous.",
+    "Map center": "Centre de la carte",
+    "Zoom in": "Zoom avant",
+    "Zoom out": "Zoom arrière",
+    "Coordinates": "Coordonnées",
+    "Latitude": "Latitude",
+    "Longitude": "Longitude",
+    "Choose a point on the map or enter valid coordinates.": "Choisissez un point sur la carte ou saisissez des coordonnées valides.",
+    "Save": "Enregistrer",
+    "Cancel": "Annuler",
+    "Remove": "Retirer",
+    "Remove Pin? Linked enrolments and Spots will stop using this area.": "Retirer le Pin ? Les inscriptions et Spots associés n’utiliseront plus cette zone.",
+    "Save failed. Check the Pin and try again.": "Échec de l’enregistrement. Vérifiez le Pin et réessayez.",
+    "Device and manual location": "Position de l’appareil et position manuelle",
+    "Use device location": "Utiliser la position de l’appareil",
+    "Refresh device location": "Actualiser la position de l’appareil",
+    "Locating…": "Localisation en cours…",
+    "Clear area": "Effacer la zone",
+    "Cancel location request": "Annuler la demande de localisation",
+    "Precise device coordinates stay on this device. OZ uses an approximate area.": "Les coordonnées précises restent sur cet appareil. OZ utilise une zone approximative.",
+    "Advanced": "Avancé",
+    "GeoHash prefix": "Préfixe GeoHash",
+    "Set area manually": "Définir la zone manuellement",
+    "Use one to six valid GeoHash characters.": "Utilisez un à six caractères GeoHash valides.",
+    "Use at least three characters for geographic routes.": "Utilisez au moins trois caractères pour les routes géographiques.",
+    "Copy": "Copier",
+    "Copied": "Copié",
+    "Use your browser’s copy command.": "Utilisez la commande de copie de votre navigateur.",
+    "Updated": "Mis à jour",
+    "Approximate cell": "Cellule approximative",
+    "Spans multiple cells": "Couvre plusieurs cellules",
+    "Location is stale. Refresh to update.": "La position n’est plus à jour. Actualisez-la.",
+    "Permission denied. You can choose a manual area.": "Autorisation refusée. Vous pouvez choisir une zone manuellement.",
+    "Location unavailable. Try again or set a manual area.": "Position indisponible. Réessayez ou définissez une zone manuellement.",
+    "Device location requires HTTPS.": "La position de l’appareil nécessite HTTPS.",
+    "Location request timed out.": "La demande de localisation a expiré.",
+    "Dismiss the previous location request, then retry.": "Fermez la demande de localisation précédente, puis réessayez.",
+    "Geographic subscriptions": "Abonnements géographiques",
+    "Waiting for geographic subscriptions.": "En attente des abonnements géographiques.",
+    "No enabled Pin has a current area.": "Aucun Pin activé n’a de zone actuelle.",
+    "Waiting": "En attente",
+    "km": "km",
+    "Close": "Fermer",
+    "Provisional IP location": "Position IP provisoire",
+    "Country sources disagree; using an approximate country area.": "Les sources de pays divergent ; une zone approximative du pays est utilisée.",
+    "Different country estimate received; saved discovery area preserved.": "Une autre estimation du pays a été reçue ; la zone de découverte enregistrée est conservée.",
+    "Country estimate is provisional.": "L’estimation du pays est provisoire.",
+    "Location refresh failed. Retry or choose on the map.": "Échec de l’actualisation de la position. Réessayez ou choisissez sur la carte."
+  },
+  "it": {
+    "Approximate country area": "Area approssimativa del Paese",
+    "Discovery area": "Area di scoperta",
+    "Finding approximate location…": "Ricerca della posizione approssimativa…",
+    "Waiting for connection…": "In attesa di connessione…",
+    "Retry location": "Riprova a localizzare",
+    "Location unavailable. Retry or choose on the map.": "Posizione non disponibile. Riprova o scegli sulla mappa.",
+    "Use city": "Usa città",
+    "Map tiles unavailable. You can still save this location or enter coordinates.": "Le sezioni della mappa non sono disponibili. Puoi comunque salvare questa posizione o inserire le coordinate.",
+    "Approximate IP location": "Posizione IP approssimativa",
+    "PINS": "PIN",
+    "Add Pin": "Aggiungi Pin",
+    "Edit Pin": "Modifica Pin",
+    "Listen in enabled areas. Choose where to participate in each ENROL or Spot.": "Ascolta nelle aree abilitate. Scegli dove partecipare per ogni ENROL o Spot.",
+    "Name": "Nome",
+    "Enabled": "Abilitato",
+    "Device location": "Posizione del dispositivo",
+    "Manual area": "Area manuale",
+    "Choose a location": "Scegli una posizione",
+    "Fixed center": "Centro fisso",
+    "Paused": "In pausa",
+    "Finest area": "Area più precisa",
+    "Region": "Regione",
+    "District": "Distretto",
+    "Local": "Locale",
+    "Neighborhood": "Quartiere",
+    "Change location": "Cambia posizione",
+    "Place on map": "Posiziona sulla mappa",
+    "OpenStreetMap loads the area you view.": "OpenStreetMap carica l’area visualizzata.",
+    "Tap the map to place the Pin.": "Tocca la mappa per posizionare il Pin.",
+    "City shortcuts": "Scorciatoie città",
+    "Go": "Vai",
+    "Choose a city from the list.": "Scegli una città dall’elenco.",
+    "Map unavailable. Enter coordinates below.": "Mappa non disponibile. Inserisci le coordinate qui sotto.",
+    "Map center": "Centro della mappa",
+    "Zoom in": "Ingrandisci",
+    "Zoom out": "Riduci",
+    "Coordinates": "Coordinate",
+    "Latitude": "Latitudine",
+    "Longitude": "Longitudine",
+    "Choose a point on the map or enter valid coordinates.": "Scegli un punto sulla mappa o inserisci coordinate valide.",
+    "Save": "Salva",
+    "Cancel": "Annulla",
+    "Remove": "Rimuovi",
+    "Remove Pin? Linked enrolments and Spots will stop using this area.": "Rimuovere il Pin? Le iscrizioni e gli Spot collegati non useranno più quest’area.",
+    "Save failed. Check the Pin and try again.": "Salvataggio non riuscito. Controlla il Pin e riprova.",
+    "Device and manual location": "Posizione del dispositivo e manuale",
+    "Use device location": "Usa la posizione del dispositivo",
+    "Refresh device location": "Aggiorna la posizione del dispositivo",
+    "Locating…": "Localizzazione in corso…",
+    "Clear area": "Cancella area",
+    "Cancel location request": "Annulla richiesta di posizione",
+    "Precise device coordinates stay on this device. OZ uses an approximate area.": "Le coordinate precise restano su questo dispositivo. OZ usa un’area approssimativa.",
+    "Advanced": "Avanzate",
+    "GeoHash prefix": "Prefisso GeoHash",
+    "Set area manually": "Imposta area manualmente",
+    "Use one to six valid GeoHash characters.": "Usa da uno a sei caratteri GeoHash validi.",
+    "Use at least three characters for geographic routes.": "Usa almeno tre caratteri per le rotte geografiche.",
+    "Copy": "Copia",
+    "Copied": "Copiato",
+    "Use your browser’s copy command.": "Usa il comando Copia del browser.",
+    "Updated": "Aggiornato",
+    "Approximate cell": "Cella approssimativa",
+    "Spans multiple cells": "Si estende su più celle",
+    "Location is stale. Refresh to update.": "La posizione non è aggiornata. Aggiornala.",
+    "Permission denied. You can choose a manual area.": "Autorizzazione negata. Puoi scegliere un’area manualmente.",
+    "Location unavailable. Try again or set a manual area.": "Posizione non disponibile. Riprova o imposta un’area manualmente.",
+    "Device location requires HTTPS.": "La posizione del dispositivo richiede HTTPS.",
+    "Location request timed out.": "La richiesta di posizione è scaduta.",
+    "Dismiss the previous location request, then retry.": "Chiudi la richiesta di posizione precedente, poi riprova.",
+    "Geographic subscriptions": "Abbonamenti geografici",
+    "Waiting for geographic subscriptions.": "In attesa degli abbonamenti geografici.",
+    "No enabled Pin has a current area.": "Nessun Pin abilitato ha un’area attuale.",
+    "Waiting": "In attesa",
+    "km": "km",
+    "Close": "Chiudi",
+    "Provisional IP location": "Posizione IP provvisoria",
+    "Country sources disagree; using an approximate country area.": "Le fonti sul Paese non concordano; viene usata un’area approssimativa del Paese.",
+    "Different country estimate received; saved discovery area preserved.": "È stata ricevuta una diversa stima del Paese; l’area di scoperta salvata viene mantenuta.",
+    "Country estimate is provisional.": "La stima del Paese è provvisoria.",
+    "Location refresh failed. Retry or choose on the map.": "Aggiornamento della posizione non riuscito. Riprova o scegli sulla mappa."
+  },
+  "pl": {
+    "Approximate country area": "Przybliżony obszar kraju",
+    "Discovery area": "Obszar odkrywania",
+    "Finding approximate location…": "Ustalanie przybliżonej lokalizacji…",
+    "Waiting for connection…": "Oczekiwanie na połączenie…",
+    "Retry location": "Ponów ustalanie lokalizacji",
+    "Location unavailable. Retry or choose on the map.": "Lokalizacja niedostępna. Spróbuj ponownie lub wybierz ją na mapie.",
+    "Use city": "Użyj miasta",
+    "Map tiles unavailable. You can still save this location or enter coordinates.": "Fragmenty mapy są niedostępne. Nadal możesz zapisać lokalizację lub wpisać współrzędne.",
+    "Approximate IP location": "Przybliżona lokalizacja IP",
+    "PINS": "PINY",
+    "Add Pin": "Dodaj Pin",
+    "Edit Pin": "Edytuj Pin",
+    "Listen in enabled areas. Choose where to participate in each ENROL or Spot.": "Nasłuchuj w aktywnych obszarach. Wybierz miejsce uczestnictwa dla każdego ENROL lub Spotu.",
+    "Name": "Nazwa",
+    "Enabled": "Włączony",
+    "Device location": "Lokalizacja urządzenia",
+    "Manual area": "Obszar ustawiony ręcznie",
+    "Choose a location": "Wybierz lokalizację",
+    "Fixed center": "Stały punkt centralny",
+    "Paused": "Wstrzymano",
+    "Finest area": "Najdokładniejszy obszar",
+    "Region": "Region",
+    "District": "Okręg",
+    "Local": "Lokalny",
+    "Neighborhood": "Okolica",
+    "Change location": "Zmień lokalizację",
+    "Place on map": "Umieść na mapie",
+    "OpenStreetMap loads the area you view.": "OpenStreetMap ładuje wyświetlany obszar.",
+    "Tap the map to place the Pin.": "Dotknij mapy, aby umieścić Pin.",
+    "City shortcuts": "Skróty do miast",
+    "Go": "Przejdź",
+    "Choose a city from the list.": "Wybierz miasto z listy.",
+    "Map unavailable. Enter coordinates below.": "Mapa niedostępna. Wpisz współrzędne poniżej.",
+    "Map center": "Środek mapy",
+    "Zoom in": "Powiększ",
+    "Zoom out": "Pomniejsz",
+    "Coordinates": "Współrzędne",
+    "Latitude": "Szerokość geograficzna",
+    "Longitude": "Długość geograficzna",
+    "Choose a point on the map or enter valid coordinates.": "Wybierz punkt na mapie lub wpisz prawidłowe współrzędne.",
+    "Save": "Zapisz",
+    "Cancel": "Anuluj",
+    "Remove": "Usuń",
+    "Remove Pin? Linked enrolments and Spots will stop using this area.": "Usunąć Pin? Powiązane zapisy i Spoty przestaną korzystać z tego obszaru.",
+    "Save failed. Check the Pin and try again.": "Nie udało się zapisać. Sprawdź Pin i spróbuj ponownie.",
+    "Device and manual location": "Lokalizacja urządzenia i ręczna",
+    "Use device location": "Użyj lokalizacji urządzenia",
+    "Refresh device location": "Odśwież lokalizację urządzenia",
+    "Locating…": "Ustalanie lokalizacji…",
+    "Clear area": "Wyczyść obszar",
+    "Cancel location request": "Anuluj żądanie lokalizacji",
+    "Precise device coordinates stay on this device. OZ uses an approximate area.": "Dokładne współrzędne pozostają na tym urządzeniu. OZ używa przybliżonego obszaru.",
+    "Advanced": "Zaawansowane",
+    "GeoHash prefix": "Prefiks GeoHash",
+    "Set area manually": "Ustaw obszar ręcznie",
+    "Use one to six valid GeoHash characters.": "Użyj od jednego do sześciu prawidłowych znaków GeoHash.",
+    "Use at least three characters for geographic routes.": "Dla tras geograficznych użyj co najmniej trzech znaków.",
+    "Copy": "Kopiuj",
+    "Copied": "Skopiowano",
+    "Use your browser’s copy command.": "Użyj polecenia kopiowania w przeglądarce.",
+    "Updated": "Zaktualizowano",
+    "Approximate cell": "Przybliżona komórka",
+    "Spans multiple cells": "Obejmuje wiele komórek",
+    "Location is stale. Refresh to update.": "Lokalizacja jest nieaktualna. Odśwież ją.",
+    "Permission denied. You can choose a manual area.": "Odmówiono dostępu. Możesz wybrać obszar ręcznie.",
+    "Location unavailable. Try again or set a manual area.": "Lokalizacja niedostępna. Spróbuj ponownie lub ustaw obszar ręcznie.",
+    "Device location requires HTTPS.": "Lokalizacja urządzenia wymaga HTTPS.",
+    "Location request timed out.": "Przekroczono czas żądania lokalizacji.",
+    "Dismiss the previous location request, then retry.": "Zamknij poprzednie żądanie lokalizacji i spróbuj ponownie.",
+    "Geographic subscriptions": "Subskrypcje geograficzne",
+    "Waiting for geographic subscriptions.": "Oczekiwanie na subskrypcje geograficzne.",
+    "No enabled Pin has a current area.": "Żaden włączony Pin nie ma aktualnego obszaru.",
+    "Waiting": "Oczekiwanie",
+    "km": "km",
+    "Close": "Zamknij",
+    "Provisional IP location": "Tymczasowa lokalizacja IP",
+    "Country sources disagree; using an approximate country area.": "Źródła kraju są niezgodne; używany jest przybliżony obszar kraju.",
+    "Different country estimate received; saved discovery area preserved.": "Otrzymano inne oszacowanie kraju; zapisany obszar odkrywania pozostaje bez zmian.",
+    "Country estimate is provisional.": "Oszacowanie kraju jest tymczasowe.",
+    "Location refresh failed. Retry or choose on the map.": "Nie udało się odświeżyć lokalizacji. Spróbuj ponownie lub wybierz na mapie."
+  },
+  "uk": {
+    "Approximate country area": "Приблизна область країни",
+    "Discovery area": "Область пошуку",
+    "Finding approximate location…": "Визначення приблизного місця…",
+    "Waiting for connection…": "Очікування з’єднання…",
+    "Retry location": "Повторити визначення місця",
+    "Location unavailable. Retry or choose on the map.": "Місцезнаходження недоступне. Спробуйте ще раз або виберіть на мапі.",
+    "Use city": "Вибрати місто",
+    "Map tiles unavailable. You can still save this location or enter coordinates.": "Фрагменти мапи недоступні. Ви можете зберегти це місце або ввести координати.",
+    "Approximate IP location": "Приблизне місце за IP",
+    "PINS": "ПІНИ",
+    "Add Pin": "Додати пін",
+    "Edit Pin": "Редагувати пін",
+    "Listen in enabled areas. Choose where to participate in each ENROL or Spot.": "Прослуховуйте ввімкнені області. Виберіть місце участі для кожного ENROL або Spot.",
+    "Name": "Назва",
+    "Enabled": "Увімкнено",
+    "Device location": "Місцезнаходження пристрою",
+    "Manual area": "Область вручну",
+    "Choose a location": "Виберіть місце",
+    "Fixed center": "Фіксований центр",
+    "Paused": "Призупинено",
+    "Finest area": "Найточніша область",
+    "Region": "Регіон",
+    "District": "Район",
+    "Local": "Місцевість",
+    "Neighborhood": "Околиці",
+    "Change location": "Змінити місце",
+    "Place on map": "Поставити на мапі",
+    "OpenStreetMap loads the area you view.": "OpenStreetMap завантажує область, яку ви переглядаєте.",
+    "Tap the map to place the Pin.": "Торкніться мапи, щоб поставити пін.",
+    "City shortcuts": "Швидкий перехід до міста",
+    "Go": "Перейти",
+    "Choose a city from the list.": "Виберіть місто зі списку.",
+    "Map unavailable. Enter coordinates below.": "Мапа недоступна. Введіть координати нижче.",
+    "Map center": "Центр мапи",
+    "Zoom in": "Збільшити",
+    "Zoom out": "Зменшити",
+    "Coordinates": "Координати",
+    "Latitude": "Широта",
+    "Longitude": "Довгота",
+    "Choose a point on the map or enter valid coordinates.": "Виберіть точку на мапі або введіть правильні координати.",
+    "Save": "Зберегти",
+    "Cancel": "Скасувати",
+    "Remove": "Видалити",
+    "Remove Pin? Linked enrolments and Spots will stop using this area.": "Видалити пін? Пов’язані участі та Spots більше не використовуватимуть цю область.",
+    "Save failed. Check the Pin and try again.": "Не вдалося зберегти. Перевірте пін і спробуйте знову.",
+    "Device and manual location": "Розташування пристрою та ручне введення",
+    "Use device location": "Використати розташування пристрою",
+    "Refresh device location": "Оновити розташування пристрою",
+    "Locating…": "Визначення місця…",
+    "Clear area": "Очистити область",
+    "Cancel location request": "Скасувати запит місцезнаходження",
+    "Precise device coordinates stay on this device. OZ uses an approximate area.": "Точні координати залишаються на цьому пристрої. OZ використовує приблизну область.",
+    "Advanced": "Додатково",
+    "GeoHash prefix": "Префікс GeoHash",
+    "Set area manually": "Задати область вручну",
+    "Use one to six valid GeoHash characters.": "Введіть від одного до шести правильних символів GeoHash.",
+    "Use at least three characters for geographic routes.": "Для географічних маршрутів введіть щонайменше три символи.",
+    "Copy": "Копіювати",
+    "Copied": "Скопійовано",
+    "Use your browser’s copy command.": "Скористайтеся командою копіювання браузера.",
+    "Updated": "Оновлено",
+    "Approximate cell": "Приблизна комірка",
+    "Spans multiple cells": "Охоплює кілька комірок",
+    "Location is stale. Refresh to update.": "Місце застаріло. Оновіть його.",
+    "Permission denied. You can choose a manual area.": "Доступ заборонено. Можна вибрати область вручну.",
+    "Location unavailable. Try again or set a manual area.": "Місцезнаходження недоступне. Спробуйте знову або задайте область вручну.",
+    "Device location requires HTTPS.": "Для визначення місця пристрою потрібен HTTPS.",
+    "Location request timed out.": "Час запиту місцезнаходження вичерпано.",
+    "Dismiss the previous location request, then retry.": "Закрийте попередній запит місцезнаходження та спробуйте знову.",
+    "Geographic subscriptions": "Географічні підписки",
+    "Waiting for geographic subscriptions.": "Очікування географічних підписок.",
+    "No enabled Pin has a current area.": "Жоден увімкнений пін не має поточної області.",
+    "Waiting": "Очікування",
+    "km": "км",
+    "Close": "Закрити",
+    "Provisional IP location": "Попереднє місце за IP",
+    "Country sources disagree; using an approximate country area.": "Джерела країни не збігаються; використовується приблизна область країни.",
+    "Different country estimate received; saved discovery area preserved.": "Отримано іншу оцінку країни; збережену область пошуку залишено без змін.",
+    "Country estimate is provisional.": "Оцінка країни попередня.",
+    "Location refresh failed. Retry or choose on the map.": "Не вдалося оновити місцезнаходження. Спробуйте знову або виберіть на мапі."
+  },
+  "nl": {
+    "Approximate country area": "Geschat landgebied",
+    "Discovery area": "Ontdekkingsgebied",
+    "Finding approximate location…": "Geschatte locatie bepalen…",
+    "Waiting for connection…": "Wachten op verbinding…",
+    "Retry location": "Locatie opnieuw bepalen",
+    "Location unavailable. Retry or choose on the map.": "Locatie niet beschikbaar. Probeer opnieuw of kies op de kaart.",
+    "Use city": "Stad gebruiken",
+    "Map tiles unavailable. You can still save this location or enter coordinates.": "Kaarttegels niet beschikbaar. Je kunt deze locatie nog steeds opslaan of coördinaten invoeren.",
+    "Approximate IP location": "Geschatte IP-locatie",
+    "PINS": "PINS",
+    "Add Pin": "Pin toevoegen",
+    "Edit Pin": "Pin bewerken",
+    "Listen in enabled areas. Choose where to participate in each ENROL or Spot.": "Luister in ingeschakelde gebieden. Kies waar je deelneemt voor elke ENROL of Spot.",
+    "Name": "Naam",
+    "Enabled": "Ingeschakeld",
+    "Device location": "Apparaatlocatie",
+    "Manual area": "Handmatig gebied",
+    "Choose a location": "Kies een locatie",
+    "Fixed center": "Vast middelpunt",
+    "Paused": "Gepauzeerd",
+    "Finest area": "Kleinste gebied",
+    "Region": "Regio",
+    "District": "District",
+    "Local": "Lokaal",
+    "Neighborhood": "Buurt",
+    "Change location": "Locatie wijzigen",
+    "Place on map": "Op kaart plaatsen",
+    "OpenStreetMap loads the area you view.": "OpenStreetMap laadt het gebied dat je bekijkt.",
+    "Tap the map to place the Pin.": "Tik op de kaart om de Pin te plaatsen.",
+    "City shortcuts": "Steden kiezen",
+    "Go": "Ga",
+    "Choose a city from the list.": "Kies een stad uit de lijst.",
+    "Map unavailable. Enter coordinates below.": "Kaart niet beschikbaar. Voer hieronder coördinaten in.",
+    "Map center": "Midden van de kaart",
+    "Zoom in": "Inzoomen",
+    "Zoom out": "Uitzoomen",
+    "Coordinates": "Coördinaten",
+    "Latitude": "Breedtegraad",
+    "Longitude": "Lengtegraad",
+    "Choose a point on the map or enter valid coordinates.": "Kies een punt op de kaart of voer geldige coördinaten in.",
+    "Save": "Opslaan",
+    "Cancel": "Annuleren",
+    "Remove": "Verwijderen",
+    "Remove Pin? Linked enrolments and Spots will stop using this area.": "Pin verwijderen? Gekoppelde deelnames en Spots gebruiken dit gebied dan niet meer.",
+    "Save failed. Check the Pin and try again.": "Opslaan mislukt. Controleer de Pin en probeer opnieuw.",
+    "Device and manual location": "Apparaatlocatie en handmatige locatie",
+    "Use device location": "Apparaatlocatie gebruiken",
+    "Refresh device location": "Apparaatlocatie vernieuwen",
+    "Locating…": "Locatie bepalen…",
+    "Clear area": "Gebied wissen",
+    "Cancel location request": "Locatieverzoek annuleren",
+    "Precise device coordinates stay on this device. OZ uses an approximate area.": "Nauwkeurige apparaatcoördinaten blijven op dit apparaat. OZ gebruikt een geschat gebied.",
+    "Advanced": "Geavanceerd",
+    "GeoHash prefix": "GeoHash-prefix",
+    "Set area manually": "Gebied handmatig instellen",
+    "Use one to six valid GeoHash characters.": "Gebruik één tot zes geldige GeoHash-tekens.",
+    "Use at least three characters for geographic routes.": "Gebruik ten minste drie tekens voor geografische routes.",
+    "Copy": "Kopiëren",
+    "Copied": "Gekopieerd",
+    "Use your browser’s copy command.": "Gebruik de kopieeropdracht van je browser.",
+    "Updated": "Bijgewerkt",
+    "Approximate cell": "Geschatte cel",
+    "Spans multiple cells": "Beslaat meerdere cellen",
+    "Location is stale. Refresh to update.": "Locatie is verouderd. Vernieuw om bij te werken.",
+    "Permission denied. You can choose a manual area.": "Toestemming geweigerd. Je kunt een gebied handmatig kiezen.",
+    "Location unavailable. Try again or set a manual area.": "Locatie niet beschikbaar. Probeer opnieuw of stel handmatig een gebied in.",
+    "Device location requires HTTPS.": "Apparaatlocatie vereist HTTPS.",
+    "Location request timed out.": "Locatieverzoek verlopen.",
+    "Dismiss the previous location request, then retry.": "Sluit het vorige locatieverzoek en probeer opnieuw.",
+    "Geographic subscriptions": "Geografische abonnementen",
+    "Waiting for geographic subscriptions.": "Wachten op geografische abonnementen.",
+    "No enabled Pin has a current area.": "Geen ingeschakelde Pin heeft een huidig gebied.",
+    "Waiting": "Wachten",
+    "km": "km",
+    "Close": "Sluiten",
+    "Provisional IP location": "Voorlopige IP-locatie",
+    "Country sources disagree; using an approximate country area.": "Landbronnen spreken elkaar tegen; een geschat landgebied wordt gebruikt.",
+    "Different country estimate received; saved discovery area preserved.": "Een andere landschatting ontvangen; het opgeslagen ontdekkingsgebied blijft behouden.",
+    "Country estimate is provisional.": "De landschatting is voorlopig.",
+    "Location refresh failed. Retry or choose on the map.": "Locatie vernieuwen mislukt. Probeer opnieuw of kies op de kaart."
+  },
+  "el": {
+    "Approximate country area": "Κατά προσέγγιση περιοχή χώρας",
+    "Discovery area": "Περιοχή ανακάλυψης",
+    "Finding approximate location…": "Εντοπισμός κατά προσέγγιση τοποθεσίας…",
+    "Waiting for connection…": "Αναμονή σύνδεσης…",
+    "Retry location": "Επανάληψη εντοπισμού",
+    "Location unavailable. Retry or choose on the map.": "Η τοποθεσία δεν είναι διαθέσιμη. Δοκιμάστε ξανά ή επιλέξτε στον χάρτη.",
+    "Use city": "Χρήση πόλης",
+    "Map tiles unavailable. You can still save this location or enter coordinates.": "Τα τμήματα του χάρτη δεν είναι διαθέσιμα. Μπορείτε να αποθηκεύσετε την τοποθεσία ή να εισαγάγετε συντεταγμένες.",
+    "Approximate IP location": "Κατά προσέγγιση τοποθεσία IP",
+    "PINS": "PINS",
+    "Add Pin": "Προσθήκη Pin",
+    "Edit Pin": "Επεξεργασία Pin",
+    "Listen in enabled areas. Choose where to participate in each ENROL or Spot.": "Ακούστε στις ενεργές περιοχές. Επιλέξτε πού θα συμμετέχετε για κάθε ENROL ή Spot.",
+    "Name": "Όνομα",
+    "Enabled": "Ενεργό",
+    "Device location": "Τοποθεσία συσκευής",
+    "Manual area": "Χειροκίνητη περιοχή",
+    "Choose a location": "Επιλέξτε τοποθεσία",
+    "Fixed center": "Σταθερό κέντρο",
+    "Paused": "Σε παύση",
+    "Finest area": "Μικρότερη περιοχή",
+    "Region": "Περιφέρεια",
+    "District": "Περιοχή",
+    "Local": "Τοπική",
+    "Neighborhood": "Γειτονιά",
+    "Change location": "Αλλαγή τοποθεσίας",
+    "Place on map": "Τοποθέτηση στον χάρτη",
+    "OpenStreetMap loads the area you view.": "Το OpenStreetMap φορτώνει την περιοχή που βλέπετε.",
+    "Tap the map to place the Pin.": "Πατήστε στον χάρτη για να τοποθετήσετε το Pin.",
+    "City shortcuts": "Συντομεύσεις πόλεων",
+    "Go": "Μετάβαση",
+    "Choose a city from the list.": "Επιλέξτε πόλη από τη λίστα.",
+    "Map unavailable. Enter coordinates below.": "Ο χάρτης δεν είναι διαθέσιμος. Εισαγάγετε συντεταγμένες παρακάτω.",
+    "Map center": "Κέντρο χάρτη",
+    "Zoom in": "Μεγέθυνση",
+    "Zoom out": "Σμίκρυνση",
+    "Coordinates": "Συντεταγμένες",
+    "Latitude": "Γεωγραφικό πλάτος",
+    "Longitude": "Γεωγραφικό μήκος",
+    "Choose a point on the map or enter valid coordinates.": "Επιλέξτε σημείο στον χάρτη ή εισαγάγετε έγκυρες συντεταγμένες.",
+    "Save": "Αποθήκευση",
+    "Cancel": "Ακύρωση",
+    "Remove": "Αφαίρεση",
+    "Remove Pin? Linked enrolments and Spots will stop using this area.": "Αφαίρεση Pin; Οι συνδεδεμένες συμμετοχές και τα Spots δεν θα χρησιμοποιούν πλέον αυτή την περιοχή.",
+    "Save failed. Check the Pin and try again.": "Η αποθήκευση απέτυχε. Ελέγξτε το Pin και δοκιμάστε ξανά.",
+    "Device and manual location": "Τοποθεσία συσκευής και χειροκίνητη τοποθεσία",
+    "Use device location": "Χρήση τοποθεσίας συσκευής",
+    "Refresh device location": "Ανανέωση τοποθεσίας συσκευής",
+    "Locating…": "Εντοπισμός…",
+    "Clear area": "Εκκαθάριση περιοχής",
+    "Cancel location request": "Ακύρωση αιτήματος τοποθεσίας",
+    "Precise device coordinates stay on this device. OZ uses an approximate area.": "Οι ακριβείς συντεταγμένες παραμένουν στη συσκευή. Το OZ χρησιμοποιεί κατά προσέγγιση περιοχή.",
+    "Advanced": "Σύνθετες επιλογές",
+    "GeoHash prefix": "Πρόθεμα GeoHash",
+    "Set area manually": "Χειροκίνητος ορισμός περιοχής",
+    "Use one to six valid GeoHash characters.": "Χρησιμοποιήστε έναν έως έξι έγκυρους χαρακτήρες GeoHash.",
+    "Use at least three characters for geographic routes.": "Χρησιμοποιήστε τουλάχιστον τρεις χαρακτήρες για γεωγραφικές διαδρομές.",
+    "Copy": "Αντιγραφή",
+    "Copied": "Αντιγράφηκε",
+    "Use your browser’s copy command.": "Χρησιμοποιήστε την εντολή αντιγραφής του προγράμματος περιήγησης.",
+    "Updated": "Ενημερώθηκε",
+    "Approximate cell": "Κατά προσέγγιση κελί",
+    "Spans multiple cells": "Εκτείνεται σε πολλά κελιά",
+    "Location is stale. Refresh to update.": "Η τοποθεσία είναι παλιά. Ανανεώστε την.",
+    "Permission denied. You can choose a manual area.": "Δεν δόθηκε άδεια. Μπορείτε να επιλέξετε περιοχή χειροκίνητα.",
+    "Location unavailable. Try again or set a manual area.": "Η τοποθεσία δεν είναι διαθέσιμη. Δοκιμάστε ξανά ή ορίστε περιοχή χειροκίνητα.",
+    "Device location requires HTTPS.": "Η τοποθεσία συσκευής απαιτεί HTTPS.",
+    "Location request timed out.": "Το αίτημα τοποθεσίας έληξε.",
+    "Dismiss the previous location request, then retry.": "Κλείστε το προηγούμενο αίτημα τοποθεσίας και δοκιμάστε ξανά.",
+    "Geographic subscriptions": "Γεωγραφικές συνδρομές",
+    "Waiting for geographic subscriptions.": "Αναμονή για γεωγραφικές συνδρομές.",
+    "No enabled Pin has a current area.": "Κανένα ενεργό Pin δεν έχει τρέχουσα περιοχή.",
+    "Waiting": "Αναμονή",
+    "km": "χλμ.",
+    "Close": "Κλείσιμο",
+    "Provisional IP location": "Προσωρινή τοποθεσία IP",
+    "Country sources disagree; using an approximate country area.": "Οι πηγές χώρας διαφωνούν· χρησιμοποιείται κατά προσέγγιση περιοχή χώρας.",
+    "Different country estimate received; saved discovery area preserved.": "Λήφθηκε διαφορετική εκτίμηση χώρας· η αποθηκευμένη περιοχή ανακάλυψης διατηρείται.",
+    "Country estimate is provisional.": "Η εκτίμηση χώρας είναι προσωρινή.",
+    "Location refresh failed. Retry or choose on the map.": "Η ανανέωση τοποθεσίας απέτυχε. Δοκιμάστε ξανά ή επιλέξτε στον χάρτη."
+  },
+  "cs": {
+    "Approximate country area": "Přibližná oblast země",
+    "Discovery area": "Oblast objevování",
+    "Finding approximate location…": "Zjišťování přibližné polohy…",
+    "Waiting for connection…": "Čekání na připojení…",
+    "Retry location": "Zkusit určit polohu znovu",
+    "Location unavailable. Retry or choose on the map.": "Poloha není dostupná. Zkuste to znovu nebo ji vyberte na mapě.",
+    "Use city": "Použít město",
+    "Map tiles unavailable. You can still save this location or enter coordinates.": "Dlaždice mapy nejsou dostupné. Polohu můžete uložit nebo zadat souřadnice.",
+    "Approximate IP location": "Přibližná poloha podle IP",
+    "PINS": "PINY",
+    "Add Pin": "Přidat Pin",
+    "Edit Pin": "Upravit Pin",
+    "Listen in enabled areas. Choose where to participate in each ENROL or Spot.": "Naslouchejte v povolených oblastech. U každého ENROL nebo Spotu vyberte místo účasti.",
+    "Name": "Název",
+    "Enabled": "Povoleno",
+    "Device location": "Poloha zařízení",
+    "Manual area": "Ručně zadaná oblast",
+    "Choose a location": "Vyberte polohu",
+    "Fixed center": "Pevný střed",
+    "Paused": "Pozastaveno",
+    "Finest area": "Nejmenší oblast",
+    "Region": "Region",
+    "District": "Okres",
+    "Local": "Místní",
+    "Neighborhood": "Sousedství",
+    "Change location": "Změnit polohu",
+    "Place on map": "Umístit na mapu",
+    "OpenStreetMap loads the area you view.": "OpenStreetMap načítá zobrazovanou oblast.",
+    "Tap the map to place the Pin.": "Klepnutím na mapu umístěte Pin.",
+    "City shortcuts": "Zkratky měst",
+    "Go": "Přejít",
+    "Choose a city from the list.": "Vyberte město ze seznamu.",
+    "Map unavailable. Enter coordinates below.": "Mapa není dostupná. Níže zadejte souřadnice.",
+    "Map center": "Střed mapy",
+    "Zoom in": "Přiblížit",
+    "Zoom out": "Oddálit",
+    "Coordinates": "Souřadnice",
+    "Latitude": "Zeměpisná šířka",
+    "Longitude": "Zeměpisná délka",
+    "Choose a point on the map or enter valid coordinates.": "Vyberte bod na mapě nebo zadejte platné souřadnice.",
+    "Save": "Uložit",
+    "Cancel": "Zrušit",
+    "Remove": "Odebrat",
+    "Remove Pin? Linked enrolments and Spots will stop using this area.": "Odebrat Pin? Propojené účasti a Spoty přestanou tuto oblast používat.",
+    "Save failed. Check the Pin and try again.": "Uložení se nezdařilo. Zkontrolujte Pin a zkuste to znovu.",
+    "Device and manual location": "Poloha zařízení a ruční poloha",
+    "Use device location": "Použít polohu zařízení",
+    "Refresh device location": "Obnovit polohu zařízení",
+    "Locating…": "Zjišťování polohy…",
+    "Clear area": "Vymazat oblast",
+    "Cancel location request": "Zrušit žádost o polohu",
+    "Precise device coordinates stay on this device. OZ uses an approximate area.": "Přesné souřadnice zůstávají v zařízení. OZ používá přibližnou oblast.",
+    "Advanced": "Pokročilé",
+    "GeoHash prefix": "Předpona GeoHash",
+    "Set area manually": "Nastavit oblast ručně",
+    "Use one to six valid GeoHash characters.": "Použijte jeden až šest platných znaků GeoHash.",
+    "Use at least three characters for geographic routes.": "Pro zeměpisné trasy použijte alespoň tři znaky.",
+    "Copy": "Kopírovat",
+    "Copied": "Zkopírováno",
+    "Use your browser’s copy command.": "Použijte příkaz kopírování v prohlížeči.",
+    "Updated": "Aktualizováno",
+    "Approximate cell": "Přibližná buňka",
+    "Spans multiple cells": "Zasahuje do více buněk",
+    "Location is stale. Refresh to update.": "Poloha je zastaralá. Obnovte ji.",
+    "Permission denied. You can choose a manual area.": "Přístup odepřen. Oblast můžete vybrat ručně.",
+    "Location unavailable. Try again or set a manual area.": "Poloha není dostupná. Zkuste to znovu nebo nastavte oblast ručně.",
+    "Device location requires HTTPS.": "Poloha zařízení vyžaduje HTTPS.",
+    "Location request timed out.": "Časový limit žádosti o polohu vypršel.",
+    "Dismiss the previous location request, then retry.": "Zavřete předchozí žádost o polohu a zkuste to znovu.",
+    "Geographic subscriptions": "Geografické odběry",
+    "Waiting for geographic subscriptions.": "Čekání na geografické odběry.",
+    "No enabled Pin has a current area.": "Žádný povolený Pin nemá aktuální oblast.",
+    "Waiting": "Čekání",
+    "km": "km",
+    "Close": "Zavřít",
+    "Provisional IP location": "Předběžná poloha podle IP",
+    "Country sources disagree; using an approximate country area.": "Zdroje země se neshodují; používá se přibližná oblast země.",
+    "Different country estimate received; saved discovery area preserved.": "Byl přijat jiný odhad země; uložená oblast objevování zůstává zachována.",
+    "Country estimate is provisional.": "Odhad země je předběžný.",
+    "Location refresh failed. Retry or choose on the map.": "Obnovení polohy selhalo. Zkuste to znovu nebo vyberte na mapě."
+  },
+  "sv": {
+    "Approximate country area": "Ungefärligt landsområde",
+    "Discovery area": "Upptäcktsområde",
+    "Finding approximate location…": "Söker ungefärlig plats…",
+    "Waiting for connection…": "Väntar på anslutning…",
+    "Retry location": "Försök hitta platsen igen",
+    "Location unavailable. Retry or choose on the map.": "Platsen är inte tillgänglig. Försök igen eller välj på kartan.",
+    "Use city": "Använd stad",
+    "Map tiles unavailable. You can still save this location or enter coordinates.": "Kartdelarna är inte tillgängliga. Du kan ändå spara platsen eller ange koordinater.",
+    "Approximate IP location": "Ungefärlig IP-plats",
+    "PINS": "PINS",
+    "Add Pin": "Lägg till Pin",
+    "Edit Pin": "Redigera Pin",
+    "Listen in enabled areas. Choose where to participate in each ENROL or Spot.": "Lyssna i aktiverade områden. Välj var du deltar för varje ENROL eller Spot.",
+    "Name": "Namn",
+    "Enabled": "Aktiverad",
+    "Device location": "Enhetens plats",
+    "Manual area": "Manuellt område",
+    "Choose a location": "Välj en plats",
+    "Fixed center": "Fast mittpunkt",
+    "Paused": "Pausad",
+    "Finest area": "Minsta område",
+    "Region": "Region",
+    "District": "Distrikt",
+    "Local": "Lokalt",
+    "Neighborhood": "Närområde",
+    "Change location": "Ändra plats",
+    "Place on map": "Placera på kartan",
+    "OpenStreetMap loads the area you view.": "OpenStreetMap läser in området du visar.",
+    "Tap the map to place the Pin.": "Tryck på kartan för att placera en Pin.",
+    "City shortcuts": "Genvägar till städer",
+    "Go": "Gå",
+    "Choose a city from the list.": "Välj en stad i listan.",
+    "Map unavailable. Enter coordinates below.": "Kartan är inte tillgänglig. Ange koordinater nedan.",
+    "Map center": "Kartans mitt",
+    "Zoom in": "Zooma in",
+    "Zoom out": "Zooma ut",
+    "Coordinates": "Koordinater",
+    "Latitude": "Latitud",
+    "Longitude": "Longitud",
+    "Choose a point on the map or enter valid coordinates.": "Välj en punkt på kartan eller ange giltiga koordinater.",
+    "Save": "Spara",
+    "Cancel": "Avbryt",
+    "Remove": "Ta bort",
+    "Remove Pin? Linked enrolments and Spots will stop using this area.": "Ta bort Pin? Kopplade deltaganden och Spots kommer inte längre att använda området.",
+    "Save failed. Check the Pin and try again.": "Det gick inte att spara. Kontrollera din Pin och försök igen.",
+    "Device and manual location": "Enhetens plats och manuell plats",
+    "Use device location": "Använd enhetens plats",
+    "Refresh device location": "Uppdatera enhetens plats",
+    "Locating…": "Söker plats…",
+    "Clear area": "Rensa område",
+    "Cancel location request": "Avbryt platsförfrågan",
+    "Precise device coordinates stay on this device. OZ uses an approximate area.": "Exakta koordinater stannar på enheten. OZ använder ett ungefärligt område.",
+    "Advanced": "Avancerat",
+    "GeoHash prefix": "GeoHash-prefix",
+    "Set area manually": "Ange område manuellt",
+    "Use one to six valid GeoHash characters.": "Använd ett till sex giltiga GeoHash-tecken.",
+    "Use at least three characters for geographic routes.": "Använd minst tre tecken för geografiska rutter.",
+    "Copy": "Kopiera",
+    "Copied": "Kopierat",
+    "Use your browser’s copy command.": "Använd webbläsarens kopieringskommando.",
+    "Updated": "Uppdaterad",
+    "Approximate cell": "Ungefärlig cell",
+    "Spans multiple cells": "Omfattar flera celler",
+    "Location is stale. Refresh to update.": "Platsen är gammal. Uppdatera den.",
+    "Permission denied. You can choose a manual area.": "Tillstånd nekades. Du kan välja ett område manuellt.",
+    "Location unavailable. Try again or set a manual area.": "Platsen är inte tillgänglig. Försök igen eller ange ett område manuellt.",
+    "Device location requires HTTPS.": "Enhetens plats kräver HTTPS.",
+    "Location request timed out.": "Platsförfrågan tog för lång tid.",
+    "Dismiss the previous location request, then retry.": "Stäng den föregående platsförfrågan och försök igen.",
+    "Geographic subscriptions": "Geografiska prenumerationer",
+    "Waiting for geographic subscriptions.": "Väntar på geografiska prenumerationer.",
+    "No enabled Pin has a current area.": "Ingen aktiverad Pin har ett aktuellt område.",
+    "Waiting": "Väntar",
+    "km": "km",
+    "Close": "Stäng",
+    "Provisional IP location": "Preliminär IP-plats",
+    "Country sources disagree; using an approximate country area.": "Landskällorna skiljer sig åt; ett ungefärligt landsområde används.",
+    "Different country estimate received; saved discovery area preserved.": "En annan landsuppskattning togs emot; det sparade upptäcktsområdet behålls.",
+    "Country estimate is provisional.": "Landsuppskattningen är preliminär.",
+    "Location refresh failed. Retry or choose on the map.": "Platsen kunde inte uppdateras. Försök igen eller välj på kartan."
+  }
+};
 const levels = ["Region", "District", "Local", "Neighborhood"];
 const areaIssues = {
   denied: "Permission denied. You can choose a manual area.",
@@ -94,14 +837,17 @@ function locale() {
 }
 function text(source) {
   const language = locale().split("-")[0];
-  return translations[source]?.[translatedLocales.indexOf(language)] ?? source;
+  return europeanTranslations[language]?.[source] ?? translations[source]?.[translatedLocales.indexOf(language)] ?? source;
 }
+const acquisition102={en:'Acquiring Pin',he:'מאתר מיקום לנעיצה',ru:'Получение метки',es:'Adquiriendo Pin',pt:'Obtendo Pin',hi:'पिन प्राप्त हो रहा है',ja:'ピンを取得中',ko:'핀 획득 중',zh:'正在获取图钉',de:'Pin wird ermittelt',fr:'Acquisition du Pin',it:'Acquisizione Pin',pl:'Pozyskiwanie pinu',uk:'Отримання піна',nl:'Pin ophalen',el:'Απόκτηση Pin',cs:'Získávání pinu',sv:'Hämtar Pin'};
+export function pinHudCopy102(key){return key==='Acquiring Pin'?(acquisition102[locale().split('-')[0]]??acquisition102.en):text(key);}
 function formatSize(hash) {
   const size = cellSize(hash);
   const formatter = new Intl.NumberFormat(locale(), { maximumSignificantDigits: 2 });
   return formatter.format(size.width) + " × " + formatter.format(size.height) + " " + text("km");
 }
 function localize(container) {
+  for (const node of container.querySelectorAll("[data-pin-ux]")) node.textContent=pinUx093(node.dataset.pinUx);
   for (const node of container.querySelectorAll("[data-pin-text]")) node.textContent = text(node.dataset.pinText);
   for (const node of container.querySelectorAll("[data-pin-label]")) node.setAttribute("aria-label", text(node.dataset.pinLabel));
   container.dir = locale() === "he" ? "rtl" : "ltr";
@@ -110,11 +856,11 @@ function locationLabel(location) {
   return location?.countryFallback ? "Approximate country area" : location?.coordinateSource === "discovery-grid" ? "Discovery area" : location?.countryEvidence === "host-trace" ? "Approximate IP location" : "Provisional IP location";
 }
 
-export function installPinManager({ root, pins, area, subscriptions, acquire, pause, geoip }) {
+export function installPinManager({ root, pins, area, subscriptions, acquire, pause, geoip, getDefault=()=>"", selectDefault=()=>{} }) {
   if (root.querySelector("#pin-list")) return;
   root.innerHTML = `
     <div class="oz-pin-head"><h2 data-pin-text="PINS"></h2><button type="button" id="pin-add" class="oz-pin-accent" data-pin-text="Add Pin"></button></div>
-    <p class="oz-pin-note" data-pin-text="Listen in enabled areas. Choose where to participate in each ENROL or Spot."></p>
+    <p class="oz-pin-note" data-pin-ux="discoveryNote"></p>
     <div id="pin-location-progress" class="oz-pin-actions"><p id="pin-location-status" class="oz-pin-feedback" role="status" aria-live="polite"></p><button type="button" id="pin-location-retry" data-pin-text="Retry location" hidden></button></div>
     <div id="pin-list" role="list"></div><p id="pin-geolocation-credit" class="oz-pin-note" hidden></p><p id="pin-action" class="oz-pin-feedback" role="status"></p>
     <details id="my-area" class="oz-pin-details"><summary><bdi id="home-location-name"></bdi><span aria-hidden="true"> · </span><span data-pin-text="Device and manual location"></span></summary>
@@ -151,10 +897,11 @@ export function installPinManager({ root, pins, area, subscriptions, acquire, pa
       row.className = "oz-pin-row";
       row.setAttribute("role", "listitem");
       row.dataset.pinId = pin.id;
+      row.dataset.selected=String(getDefault()===pin.id);
       const edit = document.createElement("button");
       edit.type = "button";
       edit.className = "oz-pin-edit";
-      edit.dataset.pinAction = "edit";
+      edit.dataset.pinAction = "select";
       const name = document.createElement("bdi");
       name.textContent = pin.name;
       name.translate = false;
@@ -164,8 +911,13 @@ export function installPinManager({ root, pins, area, subscriptions, acquire, pa
       const detail = !pin.enabled ? "Paused" : live ? levels[live.precision - 3] : "Choose a location";
       info.textContent = [text(source), text(detail ?? "Choose a location")].join(" · ");
       edit.append(name, info);
-      edit.setAttribute("aria-label", text("Edit Pin") + " · " + pin.name);
-      edit.onclick = () => openEditor(pin.id);
+      edit.setAttribute("aria-label", pinUx093(getDefault()===pin.id?'defaultPin':'useDefault') + " · " + pin.name);
+      edit.setAttribute('aria-pressed',String(getDefault()===pin.id));
+      edit.disabled=!pin.enabled||!live;
+      const selected=document.createElement('span');selected.className='oz93-pin-selected';selected.textContent=getDefault()===pin.id?'✓ '+pinUx093('defaultPin'):pinUx093('useDefault');
+      edit.append(selected);
+      edit.onclick=()=>{selectDefault(pin.id);renderRows();};
+      const configure=document.createElement('button');configure.type='button';configure.dataset.pinAction='edit';configure.className='oz93-pin-configure';configure.textContent=pinUx093('editPin');configure.setAttribute('aria-label',text('Edit Pin')+' · '+pin.name);configure.onclick=()=>openEditor(pin.id);
       const toggle = document.createElement("input");
       toggle.type = "checkbox";
       toggle.className = "oz-switch";
@@ -177,7 +929,9 @@ export function installPinManager({ root, pins, area, subscriptions, acquire, pa
         try { await pins.saveWithLock({ id: pin.id, enabled: toggle.checked }); }
         catch { action.textContent = text("Save failed. Check the Pin and try again."); renderRows(); }
       };
-      row.append(edit, toggle);
+      const listening=document.createElement('label');listening.className='oz93-pin-listening';
+      const state=document.createElement('span');state.textContent=pinUx093('listening');listening.append(state,toggle);
+      row.append(edit,configure,listening);
       list.append(row);
       if (focusId === pin.id && focusAction) row.querySelector('[data-pin-action="' + focusAction + '"]')?.focus({ preventScroll: true });
     }
@@ -257,26 +1011,33 @@ export function installPinManager({ root, pins, area, subscriptions, acquire, pa
     }
   }
 
-  function openEditor(id) {
+  function openEditor(id, anchor=null) {
     const pin = id && pins.get(id);
     editSession?.dispose();
     editSession = createEditor(editor, pins, pin, area, () => {
       editor.close();
-      homeSettings.open = true;
-      get("area-acquire").focus();
+      location.hash="#area";
+      requestAnimationFrame(()=>{homeSettings.open=true;get("area-acquire").focus();});
     }, geoip);
-    editor.showModal();
+    editor.dataset.openRoute=location.hash;
+    editor.dataset.hudContext=anchor?"pin":"";
+    if(anchor){document.getElementById("client-controls").append(editor);editor.show();}else{root.append(editor);editor.showModal();}
     editSession.opened();
     editor.querySelector("#pin-name").focus();
   }
+  editor.addEventListener("keydown",event=>{if(event.key==="Escape"&&editor.dataset.hudContext==="pin"){event.preventDefault();editor.close();}});
   editor.addEventListener("close", () => {
+    if(editor.dataset.hudContext==="pin")document.getElementById("oz51-pin-switch")?.focus({preventScroll:true});
     editSession?.dispose();
     editSession = undefined;
     editor.replaceChildren();
+    root.append(editor);
+    delete editor.dataset.hudContext;
   });
   window.addEventListener("hashchange", () => {
-    if (editor.open && !location.hash.startsWith("#area")) editor.close();
+    if (editor.open && location.hash!==editor.dataset.openRoute) editor.close();
   });
+  window.addEventListener("oz:pin-edit-context",event=>{const {id,anchor}=event.detail??{};if(!anchor?.isConnected||editor.open||id&&!pins.get(id))return;openEditor(id,anchor);});
   get("pin-add").onclick = () => openEditor();
   get("pin-location-retry").onclick = () => { geoip?.requestLocation({retry:true}); renderLocation(); };
   homeSettings.ontoggle = () => { if (homeSettings.open) area.explain(); };
@@ -325,6 +1086,7 @@ export function installPinManager({ root, pins, area, subscriptions, acquire, pa
   document.getElementById("catalog-language")?.addEventListener("change", refresh);
   window.addEventListener("oz:scoped-storage", event => { if (event.key === "oz.navigator.locale") refresh(); });
   get("pin-routes").ontoggle = renderRoutes;
+  window.addEventListener("oz:default-pin", renderRows);
   pins.addEventListener("change", () => { renderRows(); renderRoutes(); renderHome(); renderLocation(); });
   get("area-acquire").onclick = () => { deviceRequest = true; area.explain(); acquire(); };
   area.addEventListener("change", () => {
@@ -487,7 +1249,7 @@ function createEditor(dialog, pins, original, deviceArea, openDevice, geoip) {
       get("pin-map-center").onclick = mapView.chooseCenter;
       const city = get("pin-city"), choices = get("pin-cities"), lookup = new Map();
       for (const [name, country, latitude, longitude] of cityShortcuts) {
-        const label = name + " · " + country, point = { lat: latitude, lon: longitude };
+        const label = name + " · " + country, point = { lat: latitude, lon: longitude, name, label };
         choices.append(new Option(label));
         lookup.set(label.toLowerCase(), point);
         if (!lookup.has(name.toLowerCase())) lookup.set(name.toLowerCase(), point);
@@ -497,7 +1259,9 @@ function createEditor(dialog, pins, original, deviceArea, openDevice, geoip) {
         if (!point) { status.textContent = text("Choose a city from the list."); return; }
         status.textContent = "";
         setCenter(point);
+        name.value=point.name.slice(0,80); nameTouched=true; city.value=point.label;
         mapView.centerView(point, 11);
+        if(previewHash)mapView.fitArea(previewHash);
         get("pin-map").focus({ preventScroll: true });
       };
       get("pin-city-go").onclick = go;
@@ -553,4 +1317,4 @@ function createEditor(dialog, pins, original, deviceArea, openDevice, geoip) {
   }, dispose() { live = false; geoip?.removeEventListener("change", applyGeoIp); mapView?.dispose(); } };
 }
 
-/* OZ resource 079 */
+/* OZ resource 102 */

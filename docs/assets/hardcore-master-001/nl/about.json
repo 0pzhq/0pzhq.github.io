@@ -1,0 +1,1038 @@
+{
+  "id": "about",
+  "route": "/nl/about/",
+  "label": "Over",
+  "propositions": [
+    {
+      "id": "the-idea",
+      "label": "Begin met een gedeelde reden",
+      "headline": [
+        "Dat ontbrekende ingrediënt?",
+        "Iemand die het ook wil."
+      ],
+      "skin": "connecting",
+      "description": "Soms is het ontbrekende ingrediënt van een project, hobby of rustige avond iemand die hetzelfde wil.",
+      "explore": {
+        "href": "/nl/about/the-idea/",
+        "label": "Verken het idee"
+      },
+      "scenarios": [
+        {
+          "id": "the-idea-illustration",
+          "label": "Mensen ontmoeten elkaar rond mogelijkheden.",
+          "scope": "local",
+          "map": 0,
+          "context": "Een wandeling door de buurt",
+          "topic": {
+            "id": "oz:activity:meet-someone-new",
+            "label": "Iemand nieuws ontmoeten",
+            "href": "/nl/world-of-possibilities/people-relationships/walk-and-talk/#scene-e4c1ec8e3fa0f350"
+          },
+          "identities": [
+            "connecting"
+          ],
+          "nodes": [
+            {
+              "id": "left",
+              "kind": "person",
+              "label": "Jij",
+              "x": 18,
+              "y": 24
+            },
+            {
+              "id": "right",
+              "kind": "person",
+              "label": "Iemand die je nog niet kent",
+              "x": 82,
+              "y": 23
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Wandelen en praten",
+              "x": 50,
+              "y": 48,
+              "href": "/nl/world-of-possibilities/people-relationships/walk-and-talk/#scene-e4c1ec8e3fa0f350"
+            },
+            {
+              "id": "result",
+              "kind": "opportunity",
+              "label": "Blijf nog even buiten",
+              "x": 50,
+              "y": 79
+            }
+          ],
+          "edges": [
+            {
+              "from": "left",
+              "to": "topic",
+              "label": "Hun reden",
+              "state": "possible"
+            },
+            {
+              "from": "right",
+              "to": "topic",
+              "label": "Hun reden",
+              "state": "possible"
+            },
+            {
+              "from": "topic",
+              "to": "result",
+              "label": "Samen",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "De wandeling duurt ineens een uur langer.",
+            "detail": "Jullie wilden allebei wandelen. Het gesprek geeft jullie een reden om langer te blijven.",
+            "href": "/nl/world-of-possibilities/people-relationships/walk-and-talk/#scene-e4c1ec8e3fa0f350"
+          },
+          "notes": [
+            "De onbekende die de reden wordt dat je nog een uur blijft."
+          ],
+          "stages": [
+            {
+              "id": "start",
+              "label": "Eén kant van het verhaal",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "Jij",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Wandelen en praten",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/nl/world-of-possibilities/people-relationships/walk-and-talk/#scene-e4c1ec8e3fa0f350"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "Hun reden",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Een reden om contact te zoeken.",
+                "detail": "Een project, een hobby of een rustige avond kan beginnen met iets waar je zin in hebt."
+              }
+            },
+            {
+              "id": "reveal",
+              "label": "Een passende reden",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "Jij",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "right",
+                  "kind": "person",
+                  "label": "Iemand die je nog niet kent",
+                  "x": 82,
+                  "y": 23
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Wandelen en praten",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/nl/world-of-possibilities/people-relationships/walk-and-talk/#scene-e4c1ec8e3fa0f350"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "Hun reden",
+                  "state": "possible"
+                },
+                {
+                  "from": "right",
+                  "to": "topic",
+                  "label": "Hun reden",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Iemand anders past erbij.",
+                "detail": "Met iemand erbij kan diezelfde reden ineens het proberen waard zijn."
+              }
+            },
+            {
+              "id": "opportunity",
+              "label": "Wat er mogelijk wordt",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "Jij",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "right",
+                  "kind": "person",
+                  "label": "Iemand die je nog niet kent",
+                  "x": 82,
+                  "y": 23
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Wandelen en praten",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/nl/world-of-possibilities/people-relationships/walk-and-talk/#scene-e4c1ec8e3fa0f350"
+                },
+                {
+                  "id": "result",
+                  "kind": "opportunity",
+                  "label": "Blijf nog even buiten",
+                  "x": 50,
+                  "y": 79
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "Hun reden",
+                  "state": "possible"
+                },
+                {
+                  "from": "right",
+                  "to": "topic",
+                  "label": "Hun reden",
+                  "state": "possible"
+                },
+                {
+                  "from": "topic",
+                  "to": "result",
+                  "label": "Samen",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "De wandeling duurt ineens een uur langer.",
+                "detail": "Jullie wilden allebei wandelen. Het gesprek geeft jullie een reden om langer te blijven.",
+                "href": "/nl/world-of-possibilities/people-relationships/walk-and-talk/#scene-e4c1ec8e3fa0f350"
+              }
+            }
+          ],
+          "source": {
+            "route": "/about/",
+            "dom": "template[data-fold-template='0']",
+            "legacyQuestion": "What if the right person is out there?",
+            "legacyTitle": "People meet around possibilities.",
+            "legacyExplanation": "Sometimes the missing ingredient in a project, a hobby or a quiet evening is someone who wants the same thing.",
+            "legacyExplore": "/about/the-idea/",
+            "legacyScenario": {
+              "id": "oz:activity:meet-someone-new",
+              "href": "/world-of-possibilities/people-relationships/walk-and-talk/#scene-e4c1ec8e3fa0f350",
+              "label": "The stranger who becomes the reason you stay another hour.",
+              "anchor": "scene-e4c1ec8e3fa0f350"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "your-own-identity",
+      "label": "Laat de kant zien die past",
+      "headline": [
+        "Eén persoon.",
+        "Meer dan één context."
+      ],
+      "skin": "glitching",
+      "description": "Je kunt in verschillende contexten deelnemen zonder alle kanten van je leven tegelijk te laten zien.",
+      "explore": {
+        "href": "/nl/about/your-own-identity/",
+        "label": "Verken je eigen identiteit"
+      },
+      "scenarios": [
+        {
+          "id": "your-own-identity-illustration",
+          "label": "Een mens is meer dan één profiel.",
+          "scope": "concept",
+          "map": 1,
+          "context": "Iemand die iets kan bijdragen aan deze buurt",
+          "topic": {
+            "id": "oz:activity:solve-a-neighborhood-problem",
+            "label": "Een buurtprobleem oplossen",
+            "href": "/nl/world-of-possibilities/community-causes/#scene-d16434509bdf06bd"
+          },
+          "identities": [
+            "glitching"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "person",
+              "label": "Eén mens",
+              "x": 50,
+              "y": 14
+            },
+            {
+              "id": "active",
+              "kind": "persona",
+              "label": "Buurt-Persona",
+              "x": 22,
+              "y": 48
+            },
+            {
+              "id": "other",
+              "kind": "persona",
+              "label": "Een andere kant van jou",
+              "x": 79,
+              "y": 47
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Een lokaal probleem",
+              "x": 24,
+              "y": 80,
+              "href": "/nl/world-of-possibilities/community-causes/#scene-d16434509bdf06bd"
+            },
+            {
+              "id": "peer",
+              "kind": "person",
+              "label": "Een mogelijk contact",
+              "x": 76,
+              "y": 81
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "active",
+              "label": "Jouw keuze",
+              "state": "match"
+            },
+            {
+              "from": "you",
+              "to": "other",
+              "label": "Aparte context",
+              "state": "possible"
+            },
+            {
+              "from": "active",
+              "to": "topic",
+              "label": "Wat je deelt",
+              "state": "match"
+            },
+            {
+              "from": "topic",
+              "to": "peer",
+              "label": "Een gedeelde reden",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "De buur die het ook opmerkte.",
+            "detail": "Vind elkaar rond het probleem dat jullie allebei willen oplossen.",
+            "href": "/nl/world-of-possibilities/community-causes/#scene-d16434509bdf06bd"
+          },
+          "notes": [
+            "Een buur die ook wenste dat iemand dat zou repareren."
+          ],
+          "stages": [
+            {
+              "id": "choose",
+              "label": "Kies een Persona",
+              "nodes": [
+                {
+                  "id": "you",
+                  "kind": "person",
+                  "label": "Eén mens",
+                  "x": 50,
+                  "y": 14
+                },
+                {
+                  "id": "active",
+                  "kind": "persona",
+                  "label": "Buurt-Persona",
+                  "x": 22,
+                  "y": 48
+                },
+                {
+                  "id": "other",
+                  "kind": "persona",
+                  "label": "Een andere kant van jou",
+                  "x": 79,
+                  "y": 47
+                }
+              ],
+              "edges": [
+                {
+                  "from": "you",
+                  "to": "active",
+                  "label": "Jouw keuze",
+                  "state": "match"
+                },
+                {
+                  "from": "you",
+                  "to": "other",
+                  "label": "Aparte context",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Eén mens, aparte contexten.",
+                "detail": "Kies de Persona die bij deze ontmoeting past."
+              }
+            },
+            {
+              "id": "share",
+              "label": "Kies wat je deelt",
+              "nodes": [
+                {
+                  "id": "you",
+                  "kind": "person",
+                  "label": "Eén mens",
+                  "x": 50,
+                  "y": 14
+                },
+                {
+                  "id": "active",
+                  "kind": "persona",
+                  "label": "Buurt-Persona",
+                  "x": 22,
+                  "y": 48
+                },
+                {
+                  "id": "other",
+                  "kind": "persona",
+                  "label": "Een andere kant van jou",
+                  "x": 79,
+                  "y": 47
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Een lokaal probleem",
+                  "x": 24,
+                  "y": 80,
+                  "href": "/nl/world-of-possibilities/community-causes/#scene-d16434509bdf06bd"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "you",
+                  "to": "active",
+                  "label": "Jouw keuze",
+                  "state": "match"
+                },
+                {
+                  "from": "you",
+                  "to": "other",
+                  "label": "Aparte context",
+                  "state": "possible"
+                },
+                {
+                  "from": "active",
+                  "to": "topic",
+                  "label": "Wat je deelt",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "Houd het relevant.",
+                "detail": "Deel de context die bij deze ontmoeting hoort."
+              }
+            },
+            {
+              "id": "meet",
+              "label": "Een reden om af te spreken",
+              "nodes": [
+                {
+                  "id": "you",
+                  "kind": "person",
+                  "label": "Eén mens",
+                  "x": 50,
+                  "y": 14
+                },
+                {
+                  "id": "active",
+                  "kind": "persona",
+                  "label": "Buurt-Persona",
+                  "x": 22,
+                  "y": 48
+                },
+                {
+                  "id": "other",
+                  "kind": "persona",
+                  "label": "Een andere kant van jou",
+                  "x": 79,
+                  "y": 47
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Een lokaal probleem",
+                  "x": 24,
+                  "y": 80,
+                  "href": "/nl/world-of-possibilities/community-causes/#scene-d16434509bdf06bd"
+                },
+                {
+                  "id": "peer",
+                  "kind": "person",
+                  "label": "Een mogelijk contact",
+                  "x": 76,
+                  "y": 81
+                }
+              ],
+              "edges": [
+                {
+                  "from": "you",
+                  "to": "active",
+                  "label": "Jouw keuze",
+                  "state": "match"
+                },
+                {
+                  "from": "you",
+                  "to": "other",
+                  "label": "Aparte context",
+                  "state": "possible"
+                },
+                {
+                  "from": "active",
+                  "to": "topic",
+                  "label": "Wat je deelt",
+                  "state": "match"
+                },
+                {
+                  "from": "topic",
+                  "to": "peer",
+                  "label": "Een gedeelde reden",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "De buur die het ook opmerkte.",
+                "detail": "Vind elkaar rond het probleem dat jullie allebei willen oplossen.",
+                "href": "/nl/world-of-possibilities/community-causes/#scene-d16434509bdf06bd"
+              }
+            }
+          ],
+          "source": {
+            "route": "/about/",
+            "dom": "template[data-fold-template='1']",
+            "legacyQuestion": "What do you love?",
+            "legacyTitle": "A person is not a single profile.",
+            "legacyExplanation": "You can participate in different contexts without presenting every side of your life at once.",
+            "legacyExplore": "/about/your-own-identity/",
+            "legacyScenario": {
+              "id": "oz:activity:solve-a-neighborhood-problem",
+              "href": "/world-of-possibilities/community-causes/#scene-d16434509bdf06bd",
+              "label": "A neighbour who has been wishing someone would fix that too.",
+              "anchor": "scene-d16434509bdf06bd"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "your-own-discovery",
+      "label": "Volg je nieuwsgierigheid",
+      "headline": [
+        "Kies je eigen",
+        "ingang."
+      ],
+      "skin": "nosy",
+      "description": "Bekijk interesses, activiteiten en mogelijkheden. Bepaal wat je deelt wanneer je meedoet.",
+      "explore": {
+        "href": "/nl/about/your-own-discovery/",
+        "label": "Verken je eigen ontdekkingstocht"
+      },
+      "scenarios": [
+        {
+          "id": "your-own-discovery-illustration",
+          "label": "Jij kiest wat je verkent.",
+          "scope": "concept",
+          "map": 2,
+          "context": "Bekijk een interesse voordat je kiest wat je deelt",
+          "topic": {
+            "id": "oz:activity:make-a-new-friend",
+            "label": "Een nieuwe vriend maken",
+            "href": "/nl/world-of-possibilities/people-relationships/#scene-1d483c4a422e80c3"
+          },
+          "identities": [],
+          "nodes": [
+            {
+              "id": "left",
+              "kind": "person",
+              "label": "Jij, aan het rondkijken",
+              "x": 18,
+              "y": 24
+            },
+            {
+              "id": "right",
+              "kind": "person",
+              "label": "Iemand die net zo nieuwsgierig is",
+              "x": 82,
+              "y": 23
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Een bijzondere passie",
+              "x": 50,
+              "y": 48,
+              "href": "/nl/world-of-possibilities/people-relationships/#scene-1d483c4a422e80c3"
+            },
+            {
+              "id": "result",
+              "kind": "opportunity",
+              "label": "Een nieuwe vriendschap",
+              "x": 50,
+              "y": 79
+            }
+          ],
+          "edges": [
+            {
+              "from": "left",
+              "to": "topic",
+              "label": "Hun reden",
+              "state": "possible"
+            },
+            {
+              "from": "right",
+              "to": "topic",
+              "label": "Hun reden",
+              "state": "possible"
+            },
+            {
+              "from": "topic",
+              "to": "result",
+              "label": "Samen",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "Iets kleins wordt het begin van een vriendschap.",
+            "detail": "Deel wat relevant voelt wanneer je besluit mee te doen.",
+            "href": "/nl/world-of-possibilities/people-relationships/#scene-1d483c4a422e80c3"
+          },
+          "notes": [
+            "Een vriendschap die begint met hetzelfde obscure enthousiasme."
+          ],
+          "stages": [
+            {
+              "id": "start",
+              "label": "Eén kant van het verhaal",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "Jij, aan het rondkijken",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Een bijzondere passie",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/nl/world-of-possibilities/people-relationships/#scene-1d483c4a422e80c3"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "Hun reden",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Een reden om contact te zoeken.",
+                "detail": "Verken interesses, activiteiten en mogelijkheden voordat je kiest wat je deelt."
+              }
+            },
+            {
+              "id": "reveal",
+              "label": "Een passende reden",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "Jij, aan het rondkijken",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "right",
+                  "kind": "person",
+                  "label": "Iemand die net zo nieuwsgierig is",
+                  "x": 82,
+                  "y": 23
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Een bijzondere passie",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/nl/world-of-possibilities/people-relationships/#scene-1d483c4a422e80c3"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "Hun reden",
+                  "state": "possible"
+                },
+                {
+                  "from": "right",
+                  "to": "topic",
+                  "label": "Hun reden",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Iemand anders past erbij.",
+                "detail": "Een ongewone passie kan precies die ene interesse zijn die iemand anders herkent."
+              }
+            },
+            {
+              "id": "opportunity",
+              "label": "Wat er mogelijk wordt",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "Jij, aan het rondkijken",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "right",
+                  "kind": "person",
+                  "label": "Iemand die net zo nieuwsgierig is",
+                  "x": 82,
+                  "y": 23
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Een bijzondere passie",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/nl/world-of-possibilities/people-relationships/#scene-1d483c4a422e80c3"
+                },
+                {
+                  "id": "result",
+                  "kind": "opportunity",
+                  "label": "Een nieuwe vriendschap",
+                  "x": 50,
+                  "y": 79
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "Hun reden",
+                  "state": "possible"
+                },
+                {
+                  "from": "right",
+                  "to": "topic",
+                  "label": "Hun reden",
+                  "state": "possible"
+                },
+                {
+                  "from": "topic",
+                  "to": "result",
+                  "label": "Samen",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "Iets kleins wordt het begin van een vriendschap.",
+                "detail": "Deel wat relevant voelt wanneer je besluit mee te doen.",
+                "href": "/nl/world-of-possibilities/people-relationships/#scene-1d483c4a422e80c3"
+              }
+            }
+          ],
+          "source": {
+            "route": "/about/",
+            "dom": "template[data-fold-template='2']",
+            "legacyQuestion": "What could happen next?",
+            "legacyTitle": "You choose what to explore.",
+            "legacyExplanation": "Browse interests, activities and opportunities. Decide what to share when you participate.",
+            "legacyExplore": "/about/your-own-discovery/",
+            "legacyScenario": {
+              "id": "oz:activity:make-a-new-friend",
+              "href": "/world-of-possibilities/people-relationships/#scene-1d483c4a422e80c3",
+              "label": "A friendship that begins with the same obscure enthusiasm.",
+              "anchor": "scene-1d483c4a422e80c3"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "a-shared-world",
+      "label": "Maak samen een plan",
+      "headline": [
+        "Twee mensen.",
+        "Eén verre plek."
+      ],
+      "skin": "networking",
+      "description": "Mensen kunnen gedeelde interesses en activiteiten ontdekken, elkaar via Onderwerpen ontmoeten en besluiten wat ze samen doen.",
+      "explore": {
+        "href": "/nl/about/a-shared-world/",
+        "label": "Verken een gedeelde wereld"
+      },
+      "scenarios": [
+        {
+          "id": "a-shared-world-illustration",
+          "label": "Meer dan één soort intelligentie.",
+          "scope": "reach",
+          "map": 3,
+          "context": "Een verre plek die jullie allebei niet alleen hoeven te verkennen",
+          "topic": {
+            "id": "oz:activity:find-a-travel-buddy",
+            "label": "Een reisgenoot vinden",
+            "href": "/nl/world-of-possibilities/travel-places/travel-without-an-itinerary/#scene-33a9fa9768905600"
+          },
+          "identities": [],
+          "nodes": [
+            {
+              "id": "left",
+              "kind": "person",
+              "label": "Jij denkt aan een reis",
+              "x": 18,
+              "y": 24
+            },
+            {
+              "id": "right",
+              "kind": "person",
+              "label": "Nog een reiziger",
+              "x": 82,
+              "y": 23
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Vind een reisgenoot",
+              "x": 50,
+              "y": 48,
+              "href": "/nl/world-of-possibilities/travel-places/travel-without-an-itinerary/#scene-33a9fa9768905600"
+            },
+            {
+              "id": "result",
+              "kind": "opportunity",
+              "label": "Beslis over een reis",
+              "x": 50,
+              "y": 79
+            }
+          ],
+          "edges": [
+            {
+              "from": "left",
+              "to": "topic",
+              "label": "Hun reden",
+              "state": "possible"
+            },
+            {
+              "from": "right",
+              "to": "topic",
+              "label": "Hun reden",
+              "state": "possible"
+            },
+            {
+              "from": "topic",
+              "to": "result",
+              "label": "Samen",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "Kijk wat jullie samen zouden kunnen doen.",
+            "detail": "Een gedeeld onderwerp opent de deur naar contact. Jullie beslissen allebei wat er daarna gebeurt.",
+            "href": "/nl/world-of-possibilities/travel-places/travel-without-an-itinerary/#scene-33a9fa9768905600"
+          },
+          "notes": [
+            "Iemand anders die dezelfde verre plek in gedachten heeft."
+          ],
+          "stages": [
+            {
+              "id": "start",
+              "label": "Eén kant van het verhaal",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "Jij denkt aan een reis",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Vind een reisgenoot",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/nl/world-of-possibilities/travel-places/travel-without-an-itinerary/#scene-33a9fa9768905600"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "Hun reden",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Een reden om contact te zoeken.",
+                "detail": "Vind een intentie of activiteit die je met iemand anders wilt verkennen."
+              }
+            },
+            {
+              "id": "reveal",
+              "label": "Een passende reden",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "Jij denkt aan een reis",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "right",
+                  "kind": "person",
+                  "label": "Nog een reiziger",
+                  "x": 82,
+                  "y": 23
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Vind een reisgenoot",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/nl/world-of-possibilities/travel-places/travel-without-an-itinerary/#scene-33a9fa9768905600"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "Hun reden",
+                  "state": "possible"
+                },
+                {
+                  "from": "right",
+                  "to": "topic",
+                  "label": "Hun reden",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Iemand anders past erbij.",
+                "detail": "Iemand heeft dezelfde verre plek al in gedachten."
+              }
+            },
+            {
+              "id": "opportunity",
+              "label": "Wat er mogelijk wordt",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "Jij denkt aan een reis",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "right",
+                  "kind": "person",
+                  "label": "Nog een reiziger",
+                  "x": 82,
+                  "y": 23
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Vind een reisgenoot",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/nl/world-of-possibilities/travel-places/travel-without-an-itinerary/#scene-33a9fa9768905600"
+                },
+                {
+                  "id": "result",
+                  "kind": "opportunity",
+                  "label": "Beslis over een reis",
+                  "x": 50,
+                  "y": 79
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "Hun reden",
+                  "state": "possible"
+                },
+                {
+                  "from": "right",
+                  "to": "topic",
+                  "label": "Hun reden",
+                  "state": "possible"
+                },
+                {
+                  "from": "topic",
+                  "to": "result",
+                  "label": "Samen",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "Kijk wat jullie samen zouden kunnen doen.",
+                "detail": "Een gedeeld onderwerp opent de deur naar contact. Jullie beslissen allebei wat er daarna gebeurt.",
+                "href": "/nl/world-of-possibilities/travel-places/travel-without-an-itinerary/#scene-33a9fa9768905600"
+              }
+            }
+          ],
+          "source": {
+            "route": "/about/",
+            "dom": "template[data-fold-template='3']",
+            "legacyQuestion": "How do you begin?",
+            "legacyTitle": "More than one kind of intelligence.",
+            "legacyExplanation": "People can explore shared interests and activities, meet through Topics and decide what to do together.",
+            "legacyExplore": "/about/a-shared-world/",
+            "legacyScenario": {
+              "id": "oz:activity:find-a-travel-buddy",
+              "href": "/world-of-possibilities/travel-places/travel-without-an-itinerary/#scene-33a9fa9768905600",
+              "label": "Another person with the same faraway place in mind.",
+              "anchor": "scene-33a9fa9768905600"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "timing": {
+    "scenarioMs": 2000,
+    "propositionMs": 6000
+  }
+}

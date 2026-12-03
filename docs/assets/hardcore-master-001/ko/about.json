@@ -1,0 +1,1038 @@
+{
+  "id": "about",
+  "route": "/ko/about/",
+  "label": "OZ 소개",
+  "propositions": [
+    {
+      "id": "the-idea",
+      "label": "공통의 이유로 시작하기",
+      "headline": [
+        "빠진 것이 무엇일까요?",
+        "그 사람도 같은 것을 원해요."
+      ],
+      "skin": "connecting",
+      "description": "때로 프로젝트와 취미, 조용한 저녁에 필요한 것은 같은 것을 원하는 누군가입니다.",
+      "explore": {
+        "href": "/ko/about/the-idea/",
+        "label": "아이디어 살펴보기"
+      },
+      "scenarios": [
+        {
+          "id": "the-idea-illustration",
+          "label": "사람들이 가능성을 중심으로 만나요.",
+          "scope": "local",
+          "map": 0,
+          "context": "동네 산책",
+          "topic": {
+            "id": "oz:activity:meet-someone-new",
+            "label": "새로운 사람 만나기",
+            "href": "/ko/world-of-possibilities/people-relationships/walk-and-talk/#scene-e4c1ec8e3fa0f350"
+          },
+          "identities": [
+            "connecting"
+          ],
+          "nodes": [
+            {
+              "id": "left",
+              "kind": "person",
+              "label": "나",
+              "x": 18,
+              "y": 24
+            },
+            {
+              "id": "right",
+              "kind": "person",
+              "label": "새로운 사람",
+              "x": 82,
+              "y": 23
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "걸으며 이야기하기",
+              "x": 50,
+              "y": 48,
+              "href": "/ko/world-of-possibilities/people-relationships/walk-and-talk/#scene-e4c1ec8e3fa0f350"
+            },
+            {
+              "id": "result",
+              "kind": "opportunity",
+              "label": "조금 더 밖에 있어요",
+              "x": 50,
+              "y": 79
+            }
+          ],
+          "edges": [
+            {
+              "from": "left",
+              "to": "topic",
+              "label": "상대의 이유",
+              "state": "possible"
+            },
+            {
+              "from": "right",
+              "to": "topic",
+              "label": "상대의 이유",
+              "state": "possible"
+            },
+            {
+              "from": "topic",
+              "to": "result",
+              "label": "함께",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "산책이 한 시간 더 이어져요.",
+            "detail": "둘 다 산책을 원했어요. 대화가 계속 머물 이유가 돼요.",
+            "href": "/ko/world-of-possibilities/people-relationships/walk-and-talk/#scene-e4c1ec8e3fa0f350"
+          },
+          "notes": [
+            "한 시간 더 머물고 싶게 만드는 낯선 사람."
+          ],
+          "stages": [
+            {
+              "id": "start",
+              "label": "이야기의 한 면",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "나",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "걸으며 이야기하기",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/ko/world-of-possibilities/people-relationships/walk-and-talk/#scene-e4c1ec8e3fa0f350"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "상대의 이유",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "말을 걸 이유.",
+                "detail": "프로젝트, 취미, 조용한 저녁 모두 내가 하고 싶은 것에서 시작할 수 있어요."
+              }
+            },
+            {
+              "id": "reveal",
+              "label": "맞아떨어지는 이유",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "나",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "right",
+                  "kind": "person",
+                  "label": "새로운 사람",
+                  "x": 82,
+                  "y": 23
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "걸으며 이야기하기",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/ko/world-of-possibilities/people-relationships/walk-and-talk/#scene-e4c1ec8e3fa0f350"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "상대의 이유",
+                  "state": "possible"
+                },
+                {
+                  "from": "right",
+                  "to": "topic",
+                  "label": "상대의 이유",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "또 다른 사람과도 잘 맞아요.",
+                "detail": "다른 사람이 함께하면 같은 이유도 실행할 가치가 생겨요."
+              }
+            },
+            {
+              "id": "opportunity",
+              "label": "무엇이 가능해지나요",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "나",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "right",
+                  "kind": "person",
+                  "label": "새로운 사람",
+                  "x": 82,
+                  "y": 23
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "걸으며 이야기하기",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/ko/world-of-possibilities/people-relationships/walk-and-talk/#scene-e4c1ec8e3fa0f350"
+                },
+                {
+                  "id": "result",
+                  "kind": "opportunity",
+                  "label": "조금 더 밖에 있어요",
+                  "x": 50,
+                  "y": 79
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "상대의 이유",
+                  "state": "possible"
+                },
+                {
+                  "from": "right",
+                  "to": "topic",
+                  "label": "상대의 이유",
+                  "state": "possible"
+                },
+                {
+                  "from": "topic",
+                  "to": "result",
+                  "label": "함께",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "산책이 한 시간 더 이어져요.",
+                "detail": "둘 다 산책을 원했어요. 대화가 계속 머물 이유가 돼요.",
+                "href": "/ko/world-of-possibilities/people-relationships/walk-and-talk/#scene-e4c1ec8e3fa0f350"
+              }
+            }
+          ],
+          "source": {
+            "route": "/about/",
+            "dom": "template[data-fold-template='0']",
+            "legacyQuestion": "What if the right person is out there?",
+            "legacyTitle": "People meet around possibilities.",
+            "legacyExplanation": "Sometimes the missing ingredient in a project, a hobby or a quiet evening is someone who wants the same thing.",
+            "legacyExplore": "/about/the-idea/",
+            "legacyScenario": {
+              "id": "oz:activity:meet-someone-new",
+              "href": "/world-of-possibilities/people-relationships/walk-and-talk/#scene-e4c1ec8e3fa0f350",
+              "label": "The stranger who becomes the reason you stay another hour.",
+              "anchor": "scene-e4c1ec8e3fa0f350"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "your-own-identity",
+      "label": "어울리는 모습을 보여 줘요",
+      "headline": [
+        "한 사람.",
+        "하나 이상의 맥락."
+      ],
+      "skin": "glitching",
+      "description": "삶의 모든 모습을 한꺼번에 내보이지 않고 다양한 맥락에 참여할 수 있습니다.",
+      "explore": {
+        "href": "/ko/about/your-own-identity/",
+        "label": "내가 어떤 사람인지 살펴보기"
+      },
+      "scenarios": [
+        {
+          "id": "your-own-identity-illustration",
+          "label": "한 사람은 하나의 프로필에 다 담기지 않아요.",
+          "scope": "concept",
+          "map": 1,
+          "context": "이 동네에 보탤 것이 있는 한 사람",
+          "topic": {
+            "id": "oz:activity:solve-a-neighborhood-problem",
+            "label": "동네 문제 해결하기",
+            "href": "/ko/world-of-possibilities/community-causes/#scene-d16434509bdf06bd"
+          },
+          "identities": [
+            "glitching"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "person",
+              "label": "한 사람",
+              "x": 50,
+              "y": 14
+            },
+            {
+              "id": "active",
+              "kind": "persona",
+              "label": "동네 페르소나",
+              "x": 22,
+              "y": 48
+            },
+            {
+              "id": "other",
+              "kind": "persona",
+              "label": "나의 또 다른 면",
+              "x": 79,
+              "y": 47
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "동네의 문제",
+              "x": 24,
+              "y": 80,
+              "href": "/ko/world-of-possibilities/community-causes/#scene-d16434509bdf06bd"
+            },
+            {
+              "id": "peer",
+              "kind": "person",
+              "label": "만날 수 있는 한 사람",
+              "x": 76,
+              "y": 81
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "active",
+              "label": "내 선택",
+              "state": "match"
+            },
+            {
+              "from": "you",
+              "to": "other",
+              "label": "별개의 맥락",
+              "state": "possible"
+            },
+            {
+              "from": "active",
+              "to": "topic",
+              "label": "함께 나누는 것",
+              "state": "match"
+            },
+            {
+              "from": "topic",
+              "to": "peer",
+              "label": "공통의 이유",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "그것을 눈여겨본 이웃.",
+            "detail": "둘 다 풀고 싶은 문제를 중심으로 연결돼요.",
+            "href": "/ko/world-of-possibilities/community-causes/#scene-d16434509bdf06bd"
+          },
+          "notes": [
+            "그것 좀 누가 고쳤으면 하고 당신처럼 바라던 이웃."
+          ],
+          "stages": [
+            {
+              "id": "choose",
+              "label": "페르소나 고르기",
+              "nodes": [
+                {
+                  "id": "you",
+                  "kind": "person",
+                  "label": "한 사람",
+                  "x": 50,
+                  "y": 14
+                },
+                {
+                  "id": "active",
+                  "kind": "persona",
+                  "label": "동네 페르소나",
+                  "x": 22,
+                  "y": 48
+                },
+                {
+                  "id": "other",
+                  "kind": "persona",
+                  "label": "나의 또 다른 면",
+                  "x": 79,
+                  "y": 47
+                }
+              ],
+              "edges": [
+                {
+                  "from": "you",
+                  "to": "active",
+                  "label": "내 선택",
+                  "state": "match"
+                },
+                {
+                  "from": "you",
+                  "to": "other",
+                  "label": "별개의 맥락",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "한 사람, 별개의 맥락.",
+                "detail": "이 만남에 맞는 페르소나를 골라요."
+              }
+            },
+            {
+              "id": "share",
+              "label": "무엇을 공유할지 골라요",
+              "nodes": [
+                {
+                  "id": "you",
+                  "kind": "person",
+                  "label": "한 사람",
+                  "x": 50,
+                  "y": 14
+                },
+                {
+                  "id": "active",
+                  "kind": "persona",
+                  "label": "동네 페르소나",
+                  "x": 22,
+                  "y": 48
+                },
+                {
+                  "id": "other",
+                  "kind": "persona",
+                  "label": "나의 또 다른 면",
+                  "x": 79,
+                  "y": 47
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "동네의 문제",
+                  "x": 24,
+                  "y": 80,
+                  "href": "/ko/world-of-possibilities/community-causes/#scene-d16434509bdf06bd"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "you",
+                  "to": "active",
+                  "label": "내 선택",
+                  "state": "match"
+                },
+                {
+                  "from": "you",
+                  "to": "other",
+                  "label": "별개의 맥락",
+                  "state": "possible"
+                },
+                {
+                  "from": "active",
+                  "to": "topic",
+                  "label": "함께 나누는 것",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "이 만남에 맞는 것만.",
+                "detail": "이 만남에 맞는 맥락을 공유해요."
+              }
+            },
+            {
+              "id": "meet",
+              "label": "만날 이유",
+              "nodes": [
+                {
+                  "id": "you",
+                  "kind": "person",
+                  "label": "한 사람",
+                  "x": 50,
+                  "y": 14
+                },
+                {
+                  "id": "active",
+                  "kind": "persona",
+                  "label": "동네 페르소나",
+                  "x": 22,
+                  "y": 48
+                },
+                {
+                  "id": "other",
+                  "kind": "persona",
+                  "label": "나의 또 다른 면",
+                  "x": 79,
+                  "y": 47
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "동네의 문제",
+                  "x": 24,
+                  "y": 80,
+                  "href": "/ko/world-of-possibilities/community-causes/#scene-d16434509bdf06bd"
+                },
+                {
+                  "id": "peer",
+                  "kind": "person",
+                  "label": "만날 수 있는 한 사람",
+                  "x": 76,
+                  "y": 81
+                }
+              ],
+              "edges": [
+                {
+                  "from": "you",
+                  "to": "active",
+                  "label": "내 선택",
+                  "state": "match"
+                },
+                {
+                  "from": "you",
+                  "to": "other",
+                  "label": "별개의 맥락",
+                  "state": "possible"
+                },
+                {
+                  "from": "active",
+                  "to": "topic",
+                  "label": "함께 나누는 것",
+                  "state": "match"
+                },
+                {
+                  "from": "topic",
+                  "to": "peer",
+                  "label": "공통의 이유",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "그것을 눈여겨본 이웃.",
+                "detail": "둘 다 풀고 싶은 문제를 중심으로 연결돼요.",
+                "href": "/ko/world-of-possibilities/community-causes/#scene-d16434509bdf06bd"
+              }
+            }
+          ],
+          "source": {
+            "route": "/about/",
+            "dom": "template[data-fold-template='1']",
+            "legacyQuestion": "What do you love?",
+            "legacyTitle": "A person is not a single profile.",
+            "legacyExplanation": "You can participate in different contexts without presenting every side of your life at once.",
+            "legacyExplore": "/about/your-own-identity/",
+            "legacyScenario": {
+              "id": "oz:activity:solve-a-neighborhood-problem",
+              "href": "/world-of-possibilities/community-causes/#scene-d16434509bdf06bd",
+              "label": "A neighbour who has been wishing someone would fix that too.",
+              "anchor": "scene-d16434509bdf06bd"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "your-own-discovery",
+      "label": "호기심을 따라가요",
+      "headline": [
+        "내가 고르는",
+        "들어가는 길."
+      ],
+      "skin": "nosy",
+      "description": "관심사와 활동, 기회를 둘러보세요. 참여할 때 무엇을 공유할지 결정하세요.",
+      "explore": {
+        "href": "/ko/about/your-own-discovery/",
+        "label": "나만의 발견 방식 둘러보기"
+      },
+      "scenarios": [
+        {
+          "id": "your-own-discovery-illustration",
+          "label": "무엇을 둘러볼지는 내가 골라요.",
+          "scope": "concept",
+          "map": 2,
+          "context": "무엇을 공유할지 결정하기 전에 관심사를 둘러봐요",
+          "topic": {
+            "id": "oz:activity:make-a-new-friend",
+            "label": "새로운 친구 사귀기",
+            "href": "/ko/world-of-possibilities/people-relationships/#scene-1d483c4a422e80c3"
+          },
+          "identities": [],
+          "nodes": [
+            {
+              "id": "left",
+              "kind": "person",
+              "label": "둘러보는 나",
+              "x": 18,
+              "y": 24
+            },
+            {
+              "id": "right",
+              "kind": "person",
+              "label": "비슷한 호기심을 가진 사람",
+              "x": 82,
+              "y": 23
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "남들이 잘 모르는 열정",
+              "x": 50,
+              "y": 48,
+              "href": "/ko/world-of-possibilities/people-relationships/#scene-1d483c4a422e80c3"
+            },
+            {
+              "id": "result",
+              "kind": "opportunity",
+              "label": "새로운 우정",
+              "x": 50,
+              "y": 79
+            }
+          ],
+          "edges": [
+            {
+              "from": "left",
+              "to": "topic",
+              "label": "상대의 이유",
+              "state": "possible"
+            },
+            {
+              "from": "right",
+              "to": "topic",
+              "label": "상대의 이유",
+              "state": "possible"
+            },
+            {
+              "from": "topic",
+              "to": "result",
+              "label": "함께",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "작은 일이 우정의 시작이 돼요.",
+            "detail": "참여하기로 했다면 어울리는 것을 나눠요.",
+            "href": "/ko/world-of-possibilities/people-relationships/#scene-1d483c4a422e80c3"
+          },
+          "notes": [
+            "아주 드문 취향 하나가 같아서 시작되는 우정."
+          ],
+          "stages": [
+            {
+              "id": "start",
+              "label": "이야기의 한 면",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "둘러보는 나",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "남들이 잘 모르는 열정",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/ko/world-of-possibilities/people-relationships/#scene-1d483c4a422e80c3"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "상대의 이유",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "말을 걸 이유.",
+                "detail": "나눌 것을 고르기 전에 관심사, 활동, 기회를 둘러봐요."
+              }
+            },
+            {
+              "id": "reveal",
+              "label": "맞아떨어지는 이유",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "둘러보는 나",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "right",
+                  "kind": "person",
+                  "label": "비슷한 호기심을 가진 사람",
+                  "x": 82,
+                  "y": 23
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "남들이 잘 모르는 열정",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/ko/world-of-possibilities/people-relationships/#scene-1d483c4a422e80c3"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "상대의 이유",
+                  "state": "possible"
+                },
+                {
+                  "from": "right",
+                  "to": "topic",
+                  "label": "상대의 이유",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "또 다른 사람과도 잘 맞아요.",
+                "detail": "드문 열정도 다른 사람이 알아보는 한 가지 공통 관심사가 될 수 있어요."
+              }
+            },
+            {
+              "id": "opportunity",
+              "label": "무엇이 가능해지나요",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "둘러보는 나",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "right",
+                  "kind": "person",
+                  "label": "비슷한 호기심을 가진 사람",
+                  "x": 82,
+                  "y": 23
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "남들이 잘 모르는 열정",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/ko/world-of-possibilities/people-relationships/#scene-1d483c4a422e80c3"
+                },
+                {
+                  "id": "result",
+                  "kind": "opportunity",
+                  "label": "새로운 우정",
+                  "x": 50,
+                  "y": 79
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "상대의 이유",
+                  "state": "possible"
+                },
+                {
+                  "from": "right",
+                  "to": "topic",
+                  "label": "상대의 이유",
+                  "state": "possible"
+                },
+                {
+                  "from": "topic",
+                  "to": "result",
+                  "label": "함께",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "작은 일이 우정의 시작이 돼요.",
+                "detail": "참여하기로 했다면 어울리는 것을 나눠요.",
+                "href": "/ko/world-of-possibilities/people-relationships/#scene-1d483c4a422e80c3"
+              }
+            }
+          ],
+          "source": {
+            "route": "/about/",
+            "dom": "template[data-fold-template='2']",
+            "legacyQuestion": "What could happen next?",
+            "legacyTitle": "You choose what to explore.",
+            "legacyExplanation": "Browse interests, activities and opportunities. Decide what to share when you participate.",
+            "legacyExplore": "/about/your-own-discovery/",
+            "legacyScenario": {
+              "id": "oz:activity:make-a-new-friend",
+              "href": "/world-of-possibilities/people-relationships/#scene-1d483c4a422e80c3",
+              "label": "A friendship that begins with the same obscure enthusiasm.",
+              "anchor": "scene-1d483c4a422e80c3"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "a-shared-world",
+      "label": "함께 계획 세우기",
+      "headline": [
+        "두 사람.",
+        "멀리 있는 한 장소."
+      ],
+      "skin": "networking",
+      "description": "공통 관심사와 활동을 탐색하고, 주제를 통해 만나 함께 무엇을 할지 정할 수 있습니다.",
+      "explore": {
+        "href": "/ko/about/a-shared-world/",
+        "label": "함께하는 세계 둘러보기"
+      },
+      "scenarios": [
+        {
+          "id": "a-shared-world-illustration",
+          "label": "지혜는 한 종류만 있는 게 아니에요.",
+          "scope": "reach",
+          "map": 3,
+          "context": "두 사람이 굳이 혼자 탐험하지 않아도 되는 먼 곳",
+          "topic": {
+            "id": "oz:activity:find-a-travel-buddy",
+            "label": "여행 친구 찾기",
+            "href": "/ko/world-of-possibilities/travel-places/travel-without-an-itinerary/#scene-33a9fa9768905600"
+          },
+          "identities": [],
+          "nodes": [
+            {
+              "id": "left",
+              "kind": "person",
+              "label": "여행을 생각하는 나",
+              "x": 18,
+              "y": 24
+            },
+            {
+              "id": "right",
+              "kind": "person",
+              "label": "다른 여행자",
+              "x": 82,
+              "y": 23
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "여행 친구 찾기",
+              "x": 50,
+              "y": 48,
+              "href": "/ko/world-of-possibilities/travel-places/travel-without-an-itinerary/#scene-33a9fa9768905600"
+            },
+            {
+              "id": "result",
+              "kind": "opportunity",
+              "label": "여행을 결정하기",
+              "x": 50,
+              "y": 79
+            }
+          ],
+          "edges": [
+            {
+              "from": "left",
+              "to": "topic",
+              "label": "상대의 이유",
+              "state": "possible"
+            },
+            {
+              "from": "right",
+              "to": "topic",
+              "label": "상대의 이유",
+              "state": "possible"
+            },
+            {
+              "from": "topic",
+              "to": "result",
+              "label": "함께",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "함께 무엇을 할 수 있는지 봐요.",
+            "detail": "공통 주제가 관계의 가능성을 열어 줘요. 다음 일은 두 사람이 정해요.",
+            "href": "/ko/world-of-possibilities/travel-places/travel-without-an-itinerary/#scene-33a9fa9768905600"
+          },
+          "notes": [
+            "마음속에 같은 머나먼 곳을 품고 있는 또 한 사람."
+          ],
+          "stages": [
+            {
+              "id": "start",
+              "label": "이야기의 한 면",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "여행을 생각하는 나",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "여행 친구 찾기",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/ko/world-of-possibilities/travel-places/travel-without-an-itinerary/#scene-33a9fa9768905600"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "상대의 이유",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "말을 걸 이유.",
+                "detail": "다른 사람과 함께 알아보고 싶은 의도나 활동을 찾아요."
+              }
+            },
+            {
+              "id": "reveal",
+              "label": "맞아떨어지는 이유",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "여행을 생각하는 나",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "right",
+                  "kind": "person",
+                  "label": "다른 여행자",
+                  "x": 82,
+                  "y": 23
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "여행 친구 찾기",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/ko/world-of-possibilities/travel-places/travel-without-an-itinerary/#scene-33a9fa9768905600"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "상대의 이유",
+                  "state": "possible"
+                },
+                {
+                  "from": "right",
+                  "to": "topic",
+                  "label": "상대의 이유",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "또 다른 사람과도 잘 맞아요.",
+                "detail": "그 먼 곳을 똑같이 생각한 사람이 이미 있어요."
+              }
+            },
+            {
+              "id": "opportunity",
+              "label": "무엇이 가능해지나요",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "여행을 생각하는 나",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "right",
+                  "kind": "person",
+                  "label": "다른 여행자",
+                  "x": 82,
+                  "y": 23
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "여행 친구 찾기",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/ko/world-of-possibilities/travel-places/travel-without-an-itinerary/#scene-33a9fa9768905600"
+                },
+                {
+                  "id": "result",
+                  "kind": "opportunity",
+                  "label": "여행을 결정하기",
+                  "x": 50,
+                  "y": 79
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "상대의 이유",
+                  "state": "possible"
+                },
+                {
+                  "from": "right",
+                  "to": "topic",
+                  "label": "상대의 이유",
+                  "state": "possible"
+                },
+                {
+                  "from": "topic",
+                  "to": "result",
+                  "label": "함께",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "함께 무엇을 할 수 있는지 봐요.",
+                "detail": "공통 주제가 관계의 가능성을 열어 줘요. 다음 일은 두 사람이 정해요.",
+                "href": "/ko/world-of-possibilities/travel-places/travel-without-an-itinerary/#scene-33a9fa9768905600"
+              }
+            }
+          ],
+          "source": {
+            "route": "/about/",
+            "dom": "template[data-fold-template='3']",
+            "legacyQuestion": "How do you begin?",
+            "legacyTitle": "More than one kind of intelligence.",
+            "legacyExplanation": "People can explore shared interests and activities, meet through Topics and decide what to do together.",
+            "legacyExplore": "/about/a-shared-world/",
+            "legacyScenario": {
+              "id": "oz:activity:find-a-travel-buddy",
+              "href": "/world-of-possibilities/travel-places/travel-without-an-itinerary/#scene-33a9fa9768905600",
+              "label": "Another person with the same faraway place in mind.",
+              "anchor": "scene-33a9fa9768905600"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "timing": {
+    "scenarioMs": 2000,
+    "propositionMs": 6000
+  }
+}

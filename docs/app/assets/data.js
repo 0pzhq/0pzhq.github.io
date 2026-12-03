@@ -17412,7 +17412,16 @@ class ld extends EventTarget {
     }
     if (!this.ready) return;
     const t = Date.now();
-    t - (this.lastValidate ?? 0) < 700 || (this.lastValidate = t, this.reason = e, this.send("resume", ++this.serial));
+    if (t - (this.lastValidate ?? 0) < 700) return;
+    this.lastValidate = t;
+    this.reason = e;
+    // Existing worker lease IDs are idempotent. Reassert geographic ownership
+    // on the normal transport resume path, without adding a watchdog or churn.
+    for (const [id, lease] of this.leases) {
+      if (lease.options.owner === "geo-area" && (lease.options.expires ?? Infinity) > t)
+        this.send("subscribe", {id, options: lease.options});
+    }
+    this.send("resume", ++this.serial);
   }
   status() {
     return (this.direct?.status()??this.rows).map(e => ({
@@ -18008,7 +18017,7 @@ class vd extends EventTarget {
       }else route=this.address(target.event);
       if(!route||!bd(route,target.route))throw Error('The authorized Introduction address changed.');
       abort.throwIfAborted();return work(abort);
-    },{signal});
+    },{signal,settleWorkOnAbort:true});
   }
   // Legacy companions are read only during coordinated 051/052 migration.
   isOriginCurrent(e, t, r) {
@@ -18904,18 +18913,14 @@ class Pd extends EventTarget {
   }
 
   #leases = new Map();
-  #suspended = false;
 
-  suspend() {
-    this.#suspended = true;
-    this.#reconcile();
-  }
+  // Geographic leases belong to the Pin collection, not the document lifecycle.
+  // The transport retains desired ownership and restores broker SUBACK state.
   resume() {
-    this.#suspended = false;
     this.#reconcile();
   }
   context() {
-    return this.#suspended ? undefined : this.collection.resolve('home');
+    return this.collection.resolve('home');
   }
   permits(path) {
     const lease = this.#leases.get(path);
@@ -18924,25 +18929,25 @@ class Pd extends EventTarget {
   #reconcile = () => {
     // A fixed Pin can keep a common prefix alive after a device fix expires.
     const desired = new Map();
-    if (!this.#suspended) {
-      for (const pin of this.collection.enabled()) {
-        for (const path of Yn(pin.geohash)) {
-          desired.set(path, Math.max(desired.get(path) ?? 0, pin.expires));
-        }
+    for (const pin of this.collection.enabled()) {
+      for (const path of Yn(pin.geohash)) {
+        desired.set(path, Math.max(desired.get(path) ?? 0, pin.expires));
       }
+    }
+    // Acquire new/renewed ownership before releasing obsolete routes. A common
+    // prefix remains subscribed when a different Pin is moved or removed.
+    for (const [path, expires] of desired) {
+      const old = this.#leases.get(path);
+      if (old?.expires === expires && expires > Date.now()) continue;
+      const release = this.transport.subscribe({owner: vl, servers: 'all', topic: path, qos: 0, expires});
+      this.#leases.set(path, {expires, release});
+      old?.release();
     }
     for (const [path, lease] of this.#leases) {
       if (!desired.has(path)) {
         this.#leases.delete(path);
         lease.release();
       }
-    }
-    for (const [path, expires] of desired) {
-      const old = this.#leases.get(path);
-      if (old?.expires === expires) continue;
-      const release = this.transport.subscribe({owner: vl, servers: 'all', topic: path, qos: 0, expires});
-      this.#leases.set(path, {expires, release});
-      old?.release();
     }
     this.dispatchEvent(new Event("change"));
   };
@@ -19034,11 +19039,19 @@ async function ny() {
     } catch {}
   }), !(l?.source === "manual" && Ye.restore(l)) && Tr(e) && Ye.setManual(e);
   const r = () => {
-      Pr = !1, Ir++, Ur.suspend(), Ye.cancelAcquisition();
+      // Retain authorized geographic leases during freeze/BFCache. Device
+      // acquisition can be cancelled without detaching configured Pins.
+      Pr = !1, Ir++, Ye.cancelAcquisition();
     },
     s = async () => {
       const o = ++Ir;
-      if (Pr = !0, await Ye.resume(), !Pr || o !== Ir || (Ur.resume(), Lr || Ye.context())) return;
+      Pr = !0;
+      // Pin reconciliation is independent of the asynchronous GPS permission check.
+      Ur.resume();
+      await Ye.resume();
+      if (!Pr || o !== Ir) return;
+      Ur.resume();
+      if (Lr || Ye.context()) return;
       const i = await Ye.checkPermission();
       if (!Pr || o !== Ir || Lr) return;
       const n = t;
@@ -19078,7 +19091,7 @@ class Od extends EventTarget {
       const t = e.detail;
       for (const r of this.#t.values()) r.grant.persona === t && (r.generation++, r.due.clear());
       this.#l();
-    }), Ur.addEventListener("change", () => this.#l()), setInterval(() => {
+    }), Ur.addEventListener("change", () => this.#l()), pins.addEventListener("change", () => this.#l()), setInterval(() => {
       this.#n && (this.#l(), ++this.#r % 60 === 0 && xc(Date.now()).catch(() => {}));
     }, 1e3);
     memoryController052.onRows(async(event,rows)=>{if(event.topic.startsWith('/oz/geohash/'))for(const row of rows){if(event.signal?.aborted)break;await this.#C(event,row);}});
@@ -19140,8 +19153,11 @@ class Od extends EventTarget {
     return Ur.context();
   }
   pinSelection(record, localLegacy = false) {
-    if (record?.pinWorkspace === pins.workspaceId && Array.isArray(record.pinIds))
-      return [...new Set(record.pinIds.filter(id => typeof id === "string" && id.length))];
+    if (record && record.pinWorkspace === pins.workspaceId) {
+      // All is a live scope, not a snapshot of the Pins present at JOIN time.
+      if (record.pinMode === "all" && !record.requiresAuthorization) return pins.enabled().map(pin => pin.id);
+      if (Array.isArray(record.pinIds)) return [...new Set(record.pinIds.filter(id => typeof id === "string" && id.length))];
+    }
     if (localLegacy && !record?.requiresAuthorization && record?.pinWorkspace === undefined && record?.pinIds === undefined)
       return ["home"];
     return [];
@@ -19284,7 +19300,7 @@ class Od extends EventTarget {
       if(!this.canUpdate(owner,grant.topic))continue;
       const result=project(grant);if(!result||!Bs(result.disclosure,true))continue;
       // A background expression/profile update can never change a reviewed audience.
-      result.snapshot={...result.snapshot,pinIds:this.pinSelection(grant),pinWorkspace:grant.pinWorkspace};
+      result.snapshot={...result.snapshot,pinIds:this.pinSelection(grant),pinWorkspace:grant.pinWorkspace,pinMode:grant.pinMode==="all"?"all":"custom"};
       const nextDisclosure=yc(result.disclosure);
       if(JSON.stringify(nextDisclosure)===JSON.stringify(grant.disclosure)&&JSON.stringify(result.snapshot)===JSON.stringify(grant.enrolSnapshot))continue;
       const next=await Vn(grant.id,current=>current?.intended&&current.operation===grant.operation&&current.revision===grant.revision?{...current,revision:current.revision+1,disclosure:nextDisclosure,enrolSnapshot:result.snapshot}:undefined);
@@ -19300,7 +19316,7 @@ class Od extends EventTarget {
       h = this.canUpdate(e, t),
       p = h ? u.identity : i ?? (await Ns());
     if (i && p.token !== i.token) throw Error("Topic identity changed. Review again.");
-    const pinIds = this.pinSelection(n), pinWorkspace = pins.workspaceId;
+    const pinIds = this.pinSelection(n), pinWorkspace = pins.workspaceId, pinMode = n?.pinMode === "all" ? "all" : "custom";
     if (!n || n.pinWorkspace !== pinWorkspace || !Array.isArray(n.pinIds))
       throw Error("Review the selected Pins.");
     const g = Date.now();
@@ -19321,7 +19337,8 @@ class Od extends EventTarget {
         disclosure: yc(r),
         pinIds,
         pinWorkspace,
-        enrolSnapshot: {...n,pinIds,pinWorkspace},
+        pinMode,
+        enrolSnapshot: {...n,pinIds,pinWorkspace,pinMode},
         intended: !0,
         sequence: h ? d?.sequence ?? 0 : 0
       };
@@ -19876,9 +19893,8 @@ class iy extends EventTarget {
     }), Ze.addEventListener("peer-observation", r => {
       const s = r.detail,
         o = e.owner?.id,
-        i = this.spots.records.has(s.event.key),
         n = Ze.spots().find(u => u.key === s.event.key && u.token === s.event.token && u.revision === s.event.revision && u.cell === s.event.cell),
-        a = s.event.kind === "participant" || s.path === s.event.key ? s.owners : o && !i && s.event.kind === "spot-enrol" && n ? [{
+        a = s.event.kind === "participant" || s.path === s.event.key ? s.owners : o && s.event.kind === "spot-enrol" && n ? [{
           owner: o,
           operation: "geo",
           label: n.title
@@ -20429,4 +20445,4 @@ const sy = Object.freeze(Object.defineProperty({
 
 export { pins, Gn as A, wc as B, Lc as C, oy as D, Xd as E, _d as F, ry as G, ty as H, Zd as I, Qd as J, zd as K, ny as L, Vd as M, Ld as N, _c as O, iy as P, sy as _, bl as a, qd as b, td as c, Ze as d, ey as e, Md as f, Oe as g, Ht as h, Yt as i, Ws as j, Kd as k, cd as l, gs as m, dc as n, Ur as o, Ot as p, Ye as q, Fs as r, Ed as s, cc as t, Gd as u, hs as v, Nr as w, Jd as x, ul as y };
 
-/* OZ resource 076 */
+/* OZ resource 094 */

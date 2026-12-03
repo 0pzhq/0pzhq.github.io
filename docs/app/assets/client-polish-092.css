@@ -1,0 +1,459 @@
+/* OZ-CLIENT-POLISH-001 — shared controls and surfaces.
+   Presentation only. Existing elements, states, routing and HUD geometry are retained. */
+:is(#device,#client-controls),
+.page:has(#device) {
+  --oz92-surface:#191d1a;
+  --oz92-raised:#242b25;
+  --oz92-inset:#141815;
+  --oz92-ink:#ece9dc;
+  --oz92-muted:#aeb9b0;
+  --oz92-quiet:#8e9b91;
+  --oz92-line:#3b473e;
+  --oz92-amber:#e4bb80;
+  --oz92-sage:#9cc5ad;
+  --oz92-danger:#edaaa0;
+  --oz92-radius:10px;
+  --oz92-shadow:0 24px 80px #0007,0 3px 12px #0005;
+  --oz92-font:var(--oz40-font,"IBM Plex Sans",system-ui,sans-serif);
+  --oz92-mono:var(--oz061-mono,"IBM Plex Mono",ui-monospace,monospace);
+}
+
+/* Field styling stays within workspaces and dialogs, away from measured HUD bars. */
+#device #content :is(form,.oz-pin-details) :is(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([type=hidden]),select,textarea),
+:is(#device,#client-controls) dialog:not(.oz-intro-dialog) :is(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([type=hidden]),select,textarea) {
+  box-sizing:border-box;
+  min-inline-size:0;
+  max-inline-size:100%;
+  min-block-size:38px;
+  padding:8px 11px;
+  border:1px solid var(--oz92-line);
+  border-radius:6px;
+  background-color:var(--oz92-inset);
+  color:var(--oz92-ink);
+  font:400 14px/1.4 var(--oz92-font);
+  box-shadow:inset 0 1px 2px #0002;
+  color-scheme:dark;
+  transition:border-color 120ms ease,background-color 120ms ease;
+}
+#device #content :is(form,.oz-pin-details) textarea,
+:is(#device,#client-controls) dialog:not(.oz-intro-dialog) textarea {resize:vertical;min-block-size:88px;line-height:1.55}
+#device #content :is(form,.oz-pin-details) :is(input,textarea)::placeholder,
+:is(#device,#client-controls) dialog:not(.oz-intro-dialog) :is(input,textarea)::placeholder {color:var(--oz92-quiet);opacity:1}
+#device #content :is(form,.oz-pin-details) :is(input,textarea,select):hover:not(:disabled):not(:focus),
+:is(#device,#client-controls) dialog:not(.oz-intro-dialog) :is(input,textarea,select):hover:not(:disabled):not(:focus) {border-color:#647567}
+#device #content :is(form,.oz-pin-details) :is(input,textarea,select):focus,
+:is(#device,#client-controls) dialog:not(.oz-intro-dialog) :is(input,textarea,select):focus {border-color:var(--oz92-sage)}
+#device #content :is(form,.oz-pin-details) :is(input,textarea,select):is(:user-invalid,[aria-invalid=true]),
+:is(#device,#client-controls) dialog:not(.oz-intro-dialog) :is(input,textarea,select):is(:user-invalid,[aria-invalid=true]) {border-color:var(--oz92-danger)}
+#device #content :is(form,.oz-pin-details) :is(input,textarea)[readonly],
+:is(#device,#client-controls) dialog:not(.oz-intro-dialog) :is(input,textarea)[readonly] {color:var(--oz92-muted);background-color:#1b211c}
+#device #content :is(form,.oz-pin-details) select:not([multiple]),
+:is(#device,#client-controls) dialog:not(.oz-intro-dialog) select:not([multiple]) {
+  appearance:none;
+  padding-inline-end:32px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14'%3E%3Cpath d='m3 5 4 4 4-4' fill='none' stroke='%239cc5ad' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;
+  background-position:right 10px center;
+}
+#device #content :is(form,.oz-pin-details) select:not([multiple]):dir(rtl),
+:is(#device,#client-controls) dialog:not(.oz-intro-dialog) select:not([multiple]):dir(rtl) {background-position:left 10px center}
+#device #content select option,
+:is(#device,#client-controls) dialog select option {color:var(--oz92-ink);background:var(--oz92-surface)}
+#device #content input[type=range],
+:is(#device,#client-controls) dialog:not(.oz-intro-dialog) input[type=range] {accent-color:var(--oz92-sage);cursor:pointer}
+
+/* Ordinary checkboxes and radios keep their native focus and checked semantics. */
+#device #content input:is([type=checkbox],[type=radio]):not(.oz-switch):not([role=switch]):not(.oz-tile-input):not(.e-chip input),
+:is(#device,#client-controls) dialog:not(.oz-intro-dialog) input:is([type=checkbox],[type=radio]):not(.oz-switch):not([role=switch]):not(.oz-tile-input):not(.e-chip input) {
+  appearance:none;
+  box-sizing:border-box;
+  position:relative;
+  inline-size:17px;
+  block-size:17px;
+  min-inline-size:17px;
+  min-block-size:17px;
+  flex:0 0 17px;
+  margin:2px 3px 2px 0;
+  padding:0;
+  vertical-align:middle;
+  border:1px solid #738276;
+  border-radius:4px;
+  background:var(--oz92-inset) center/13px 13px no-repeat;
+  cursor:pointer;
+  accent-color:var(--oz92-sage);
+}
+#device #content input[type=radio]:not(.oz-switch):not(.oz-tile-input):not(.e-chip input),
+:is(#device,#client-controls) dialog:not(.oz-intro-dialog) input[type=radio]:not(.oz-switch):not(.oz-tile-input):not(.e-chip input) {border-radius:50%}
+#device #content input[type=checkbox]:not(.oz-switch):not([role=switch]):not(.oz-tile-input):not(.e-chip input):checked,
+:is(#device,#client-controls) dialog:not(.oz-intro-dialog) input[type=checkbox]:not(.oz-switch):not([role=switch]):not(.oz-tile-input):not(.e-chip input):checked {
+  background-color:var(--oz92-sage);
+  border-color:var(--oz92-sage);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14'%3E%3Cpath d='m3 7 2.5 2.5L11 4' fill='none' stroke='%23141815' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+#device #content input[type=radio]:not(.oz-tile-input):not(.e-chip input):checked,
+:is(#device,#client-controls) dialog:not(.oz-intro-dialog) input[type=radio]:not(.oz-tile-input):not(.e-chip input):checked {border-color:var(--oz92-sage);background:radial-gradient(circle,var(--oz92-sage) 0 4px,transparent 4.5px) var(--oz92-inset)}
+#device #content input[type=checkbox]:not(.oz-switch):not(.oz-tile-input):not(.e-chip input):indeterminate,
+:is(#device,#client-controls) dialog:not(.oz-intro-dialog) input[type=checkbox]:not(.oz-switch):not(.oz-tile-input):not(.e-chip input):indeterminate {border-color:var(--oz92-sage);background:linear-gradient(var(--oz92-sage),var(--oz92-sage)) center/9px 2px no-repeat var(--oz92-inset)}
+
+/* Shared action hierarchy; list rows, expression icons and HUD controls retain their shape. */
+#device #content :is(.oz-portability-actions,.pf-profile-actions,.oz-tag-actions,.oz-pin-buttons,.oz-pin-actions,.oz-pin-head) > button,
+#device #content :is(#new-persona,#topic-entry) > button,
+:is(#device,#client-controls) dialog:not(.oz-intro-dialog) :is(header,footer,.ozpc-sheet-body,.ozpc-setting,.hud-actions) > button,
+:is(#device,#client-controls) dialog:not(.oz-intro-dialog) > button {
+  box-sizing:border-box;
+  min-block-size:36px;
+  padding:7px 12px;
+  border:1px solid var(--oz92-line);
+  border-radius:6px;
+  color:var(--oz92-ink);
+  background:var(--oz92-raised);
+  box-shadow:none;
+  font:500 13px/1.3 var(--oz92-font);
+  text-align:center;
+  text-wrap:pretty;
+  cursor:pointer;
+  touch-action:manipulation;
+  transition:background-color 120ms ease,border-color 120ms ease,color 120ms ease;
+}
+#device #content :is(.oz-portability-actions,.pf-profile-actions,.oz-tag-actions,.oz-pin-buttons,.oz-pin-actions,.oz-pin-head) > button:hover:not(:disabled),
+#device #content :is(#new-persona,#topic-entry) > button:hover:not(:disabled),
+:is(#device,#client-controls) dialog:not(.oz-intro-dialog) :is(header,footer,.ozpc-sheet-body,.ozpc-setting,.hud-actions) > button:hover:not(:disabled),
+:is(#device,#client-controls) dialog:not(.oz-intro-dialog) > button:hover:not(:disabled) {background-color:#303a31;border-color:#687566;color:var(--oz92-ink)}
+#device #content :is(.e-primary,.oz-enrol-primary,#spot-create-submit,#topic-enrol-chip),
+#device #area .oz-pin-buttons .oz-pin-accent,
+:is(#device,#client-controls) dialog:not(.oz-intro-dialog) :is(.pf-primary,.ozpc-commit) {
+  background:var(--oz92-amber)!important;
+  color:#211c14!important;
+  border:1px solid var(--oz92-amber)!important;
+  border-radius:6px;
+  box-shadow:none;
+  font-weight:650;
+}
+#device #content :is(.e-primary,.oz-enrol-primary,#spot-create-submit,#topic-enrol-chip):hover:not(:disabled),
+:is(#device,#client-controls) dialog:not(.oz-intro-dialog) :is(.pf-primary,.ozpc-commit):hover:not(:disabled) {background:#efca94!important;border-color:#efca94!important}
+#device #content :is(.e-quiet,.oz-enrol-cancel,#spot-cancel,[data-profile-reset]),
+:is(#device,#client-controls) dialog:not(.oz-intro-dialog) :is([data-close],[data-cancel],[data-clear],[data-oz46-close],[data-expression-close]) {
+  color:var(--oz92-muted);
+  background:transparent;
+  border-color:transparent;
+  box-shadow:none;
+}
+#device #content :is(button,input,select,textarea):disabled,
+:is(#device,#client-controls) dialog:not(.oz-intro-dialog) :is(button,input,select,textarea):disabled,
+:is(#device,#client-controls) dialog:not(.oz-intro-dialog) [aria-disabled=true] {opacity:.5;cursor:default;filter:none}
+#device #content :is(button,a,input,select,textarea,summary):focus-visible,
+:is(#device,#client-controls) dialog:not(.oz-intro-dialog) :is(button,a,input,select,textarea,summary):focus-visible {
+  outline:2px solid var(--oz92-amber);
+  outline-offset:3px;
+}
+
+/* Dialogs share one visual material; each keeps its existing anchor and scrolling model. */
+:is(#device,#client-controls) dialog:is(.pf-dialog,.pf-sidebar,.ozpc-sheet,.oz-expression-dialog,.oz-import-dialog,.persona-quick),
+#device #area #pin-editor {
+  color-scheme:dark;
+  color:var(--oz92-ink);
+  background:var(--oz92-surface);
+  border:1px solid #526052;
+  border-radius:var(--oz92-radius);
+  box-shadow:var(--oz92-shadow);
+  font-family:var(--oz92-font);
+  overscroll-behavior:contain;
+}
+:is(#device,#client-controls) dialog:not(.oz-intro-dialog)::backdrop {background:#080d0ac2;backdrop-filter:blur(3px)}
+:is(#device,#client-controls) dialog:is(.pf-dialog,.pf-sidebar,.ozpc-sheet,.oz-expression-dialog,.persona-quick) > header {
+  color:var(--oz92-ink);
+  background:var(--oz92-surface);
+  border-block-end:1px solid var(--oz92-line);
+  gap:10px;
+  padding-block:12px;
+}
+:is(#device,#client-controls) dialog:is(.pf-dialog,.oz-expression-dialog) > header {padding-inline:16px}
+:is(#device,#client-controls) dialog:is(.pf-dialog,.pf-sidebar,.ozpc-sheet,.oz-expression-dialog,.persona-quick) > header :is(h2,strong) {
+  color:var(--oz92-ink);
+  font:600 16px/1.35 var(--oz92-font);
+  letter-spacing:-.015em;
+  overflow-wrap:anywhere;
+  margin:0;
+}
+:is(#device,#client-controls) dialog:is(.pf-dialog,.pf-sidebar,.ozpc-sheet,.oz-expression-dialog,.persona-quick) > header button {
+  flex:none;
+  min-inline-size:34px;
+  min-block-size:34px;
+  padding:5px 8px;
+  color:var(--oz92-muted);
+  border:1px solid transparent;
+  border-radius:6px;
+  background:transparent;
+}
+:is(#device,#client-controls) dialog:is(.pf-dialog,.pf-sidebar,.ozpc-sheet,.oz-expression-dialog,.persona-quick) > header button:hover {color:var(--oz92-ink);background:var(--oz92-raised)}
+:is(#device,#client-controls) dialog:is(.pf-dialog,.oz-expression-dialog) > footer {
+  gap:8px;
+  flex-wrap:wrap;
+  padding:12px 16px max(12px,env(safe-area-inset-bottom,0px));
+  background:var(--oz92-surface);
+  border-block-start:1px solid var(--oz92-line);
+}
+:is(#device,#client-controls) dialog:is(.pf-dialog,.oz-expression-dialog) > footer > button {min-block-size:38px}
+:is(#device,#client-controls) .pf-dialog > input[type=search] {margin:12px 16px 8px;inline-size:calc(100% - 32px)}
+:is(#device,#client-controls) .pf-dialog :is(.pf-options,.pf-selected) {padding-inline:16px}
+:is(#device,#client-controls) .pf-dialog .pf-selected {padding-block:4px 8px;gap:5px}
+:is(#device,#client-controls) .pf-dialog .pf-selected-chip {
+  max-inline-size:100%;
+  padding:5px 8px;
+  border:1px solid #556b59;
+  border-radius:5px;
+  color:#cee1d1;
+  background:#293b2e;
+  font:500 12px/1.3 var(--oz92-font);
+  overflow-wrap:anywhere;
+}
+:is(#device,#client-controls) .pf-dialog .pf-options > button:not(.oz-tile) {
+  min-block-size:38px;
+  padding:8px 9px;
+  color:var(--oz92-ink);
+  background:transparent;
+  border:0;
+  border-block-end:1px solid #ffffff0b;
+  border-radius:4px;
+}
+:is(#device,#client-controls) .pf-dialog .pf-options > button:not(.oz-tile):hover {background:var(--oz92-raised)}
+:is(#device,#client-controls) :is(.pf-empty,.pf-note,.pf-forward) {color:var(--oz92-muted)}
+:is(#device,#client-controls) .pf-sidebar > header {padding-inline:16px}
+:is(#device,#client-controls) .pf-sidebar .pf-switch {margin:12px 16px 6px;padding:10px;background:#26362b;border:1px solid #415646}
+:is(#device,#client-controls) .pf-sidebar .pf-group-row {min-block-size:42px;gap:10px;padding-block:9px;border-color:var(--oz92-line);font-size:13px}
+:is(#device,#client-controls) .pf-sidebar .pf-group-row:hover {background:var(--oz92-raised)}
+:is(#device,#client-controls) .pf-sidebar .pf-group-title strong {color:var(--oz92-ink);font-weight:500}
+:is(#device,#client-controls) .pf-sidebar .pf-value.selected {color:var(--oz92-sage)}
+:is(#device,#client-controls) .pf-sidebar .pf-clear-all {min-block-size:36px;margin:12px 16px;color:var(--oz92-muted);background:transparent;border:1px solid var(--oz92-line)}
+:is(#device,#client-controls) .ozpc-sheet {padding:0 16px 16px}
+:is(#device,#client-controls) .ozpc-sheet .ozpc-sheet-body {padding-block:10px 4px}
+:is(#device,#client-controls) .ozpc-sheet :is(p,label,summary) {font-size:13px;line-height:1.5}
+:is(#device,#client-controls) .ozpc-sheet :is(fieldset,details,.ozpc-setting) {padding-block:10px;border-color:var(--oz92-line)}
+:is(#device,#client-controls) .ozpc-sheet .ozpc-check {gap:9px;min-block-size:34px;padding:4px 0}
+:is(#device,#client-controls) .ozpc-sheet :is(.ozpc-error,[role=status]):not(:empty) {line-height:1.5;overflow-wrap:anywhere}
+:is(#device,#client-controls) .oz-expression-dialog .oz46-dialog-body,
+:is(#device,#client-controls) .oz-expression-dialog .oz-expression-options {padding:12px 16px 16px;scroll-padding-block:8px}
+:is(#device,#client-controls) .oz-expression-dialog .oz46-role-group {gap:5px 10px}
+
+/* Native selectors and expression pickers use the same selected-state language. */
+:is(#device,#client-controls) :is(.pf-dialog,.ozpc-sheet,.oz-expression-dialog,.oz-persona-form) .oz-tile {
+  color:var(--oz92-muted);
+  background:#242b25;
+  border:1px solid transparent;
+  border-radius:6px;
+  min-block-size:36px;
+}
+:is(#device,#client-controls) :is(.pf-dialog,.ozpc-sheet,.oz-expression-dialog,.oz-persona-form) .oz-tile:is([aria-pressed=true],:has(input:checked)) {
+  color:#dcebdc;
+  background:#2a3e30;
+  border-color:#78927e;
+  box-shadow:none;
+}
+:is(#device,#client-controls) :is(.pf-dialog,.ozpc-sheet,.oz-expression-dialog,.oz-persona-form) .oz-tile:hover:not(:disabled) {background:#303b32;color:var(--oz92-ink)}
+:is(#device,#client-controls) .persona-quick {padding:6px}
+:is(#device,#client-controls) .persona-quick > header {padding:5px 7px 8px 10px}
+:is(#device,#client-controls) .persona-quick > header strong {font-size:13px;letter-spacing:0}
+:is(#device,#client-controls) #persona-quick-options > button {min-block-size:40px;padding:9px 10px;border-radius:5px;text-align:start}
+:is(#device,#client-controls) #persona-quick-options > button[aria-pressed=true],
+#device #oz51-pin-options > button[aria-pressed=true] {color:#dcebdc;background:#2a3e30;box-shadow:inset 2px 0 #9cc5ad}
+:is(#device,#client-controls) #persona-quick-options > button[aria-pressed=true]:dir(rtl),
+#device #oz51-pin-options > button[aria-pressed=true]:dir(rtl) {box-shadow:inset -2px 0 #9cc5ad}
+:is(#device,#client-controls) #manage-personas {padding:10px;color:var(--oz92-amber);border-block-start:1px solid var(--oz92-line);border-radius:0}
+
+/* Persona work: readable labels, airy sections, compact private data tools. */
+#device #personas {max-inline-size:820px;inline-size:100%;margin-inline:auto;padding-block-start:4px}
+#device #personas h1 {font:500 clamp(24px,3vw,30px)/1.2 var(--oz92-font);letter-spacing:-.035em;color:var(--oz92-ink);margin-block:8px 12px}
+#device #personas .oz-personas-overline {font-size:10px;letter-spacing:.11em;color:var(--oz92-sage)}
+#device #personas .oz-personas-card {padding-block:18px 12px;margin-block:14px 0;border-color:var(--oz92-line);background:none}
+#device #personas .oz-personas-card h2 {font:600 14px/1.35 var(--oz92-font);color:var(--oz92-ink);letter-spacing:.015em;margin-block:0 14px}
+#device #personas :is(.oz-personas-note,.oz-persona-empty) {color:var(--oz92-muted);font-size:13px;line-height:1.55;max-inline-size:68ch}
+#device #personas .oz-persona-form {gap:12px}
+#device #personas .oz-persona-form > label {font:500 12px/1.4 var(--oz92-font);color:var(--oz92-muted);gap:6px}
+#device #personas .pf-profile-row {padding-block:9px;border-color:#ffffff0c;gap:14px;flex-wrap:wrap}
+#device #personas .pf-profile-row > div {flex:1 1 130px;min-inline-size:0}
+#device #personas .pf-profile-row strong {color:var(--oz92-ink);font-size:13px;font-weight:500}
+#device #personas .pf-profile-row > button {min-block-size:34px;max-inline-size:100%;border:1px solid var(--oz92-line);border-radius:5px;background:transparent;color:var(--oz92-sage);padding:6px 9px;font-size:12px}
+#device #personas .pf-profile-actions {flex-direction:row;flex-wrap:wrap;gap:8px;margin-block:5px}
+#device #personas .pf-profile-actions > button:first-child {flex:0 1 auto;min-inline-size:150px}
+#device #personas .pf-profile-actions > button {min-block-size:40px}
+#device #personas .oz-portability {margin-block-start:20px;padding-block-start:13px;border-block-start:1px solid var(--oz92-line)}
+#device #personas .oz-portability-actions {display:flex;flex-wrap:wrap;gap:7px}
+#device #personas .oz-portability-actions > button {margin:0;padding:7px 10px;font-size:12px;background:transparent}
+#device #personas .oz-personas-technical {margin-block-start:20px;color:var(--oz92-muted);font-size:12px}
+#device #personas details > summary {min-block-size:32px;padding-block:7px;cursor:pointer;color:var(--oz92-muted)}
+#device #personas details[open] > summary {color:var(--oz92-sage);margin-block-end:8px}
+#device #personas #new-persona > button {justify-self:start;min-inline-size:150px;flex:none}
+#device #personas :is(#persona-message,#persona-portability-message):not(:empty) {padding:9px 12px;margin-block:10px;background:#27362b;border-inline-start:2px solid var(--oz92-sage);color:var(--oz92-ink);font-size:13px;line-height:1.5}
+:is(#device,#client-controls) .oz-export-dialog > :is(p,small) {margin-inline:16px;line-height:1.5;color:var(--oz92-muted);font-size:13px}
+:is(#device,#client-controls) .oz-export-dialog > textarea {inline-size:calc(100% - 32px);margin:0 16px 12px;min-block-size:180px;font:12px/1.5 var(--oz92-mono)}
+:is(#device,#client-controls) #persona-delete-dialog > :is(p,small) {margin-inline:16px;overflow-wrap:anywhere;line-height:1.5}
+:is(#device,#client-controls) #persona-delete-dialog > small {color:var(--oz92-muted);font-family:var(--oz92-mono);font-size:11px}
+:is(#device,#client-controls) #persona-delete-confirm,
+:is(#device,#client-controls) .oz-confirm-dialog [data-confirm-delete-peer],
+:is(#device,#client-controls) .oz-confirm-dialog [data-oz-danger] {color:#ffe1da;background:#4a2b27;border:1px solid #a76f63;border-radius:6px;min-block-size:38px;padding:8px 12px;font-weight:600}
+:is(#device,#client-controls) #persona-delete-confirm:hover:not(:disabled),
+:is(#device,#client-controls) .oz-confirm-dialog [data-confirm-delete-peer]:hover:not(:disabled),
+:is(#device,#client-controls) .oz-confirm-dialog [data-oz-danger]:hover:not(:disabled) {background:#62372f;border-color:var(--oz92-danger)}
+:is(#device,#client-controls) .oz-confirm-dialog .oz46-dialog-body {line-height:1.55;font-size:14px}
+:is(#device,#client-controls) .oz-confirm-dialog .oz46-dialog-body > p {margin:0 0 18px;color:var(--oz92-muted)}
+:is(#device,#client-controls) .oz-confirm-dialog .oz46-dialog-body > button {min-block-size:38px;margin-inline-end:6px}
+
+/* Pins remain editing tools; the current Pin is still only the default selector. */
+#device #area {color:var(--oz92-ink)}
+#device #area .oz-pin-head {padding-block:4px 10px;border-block-end:1px solid var(--oz92-line)}
+#device #area .oz-pin-head h2 {font-size:22px;letter-spacing:-.025em;font-weight:500}
+#device #area .oz-pin-head .oz-pin-accent {color:var(--oz92-amber);background:#332c20;border-color:#736044}
+#device #area :is(.oz-pin-note,.oz-pin-feedback) {font-size:13px;line-height:1.5;color:var(--oz92-muted);margin-block:10px 14px}
+#device #area .oz-pin-row {min-block-size:56px;gap:12px;border-color:var(--oz92-line);padding:8px 4px}
+#device #area .oz-pin-edit {padding:4px 6px;gap:4px;border-radius:5px}
+#device #area .oz-pin-edit:hover {background:var(--oz92-raised)}
+#device #area .oz-pin-edit bdi {font-size:15px;font-weight:500;color:var(--oz92-ink)}
+#device #area .oz-pin-edit small {font:11px/1.35 var(--oz92-mono);color:var(--oz92-muted)}
+#device #area .oz-pin-details > summary {min-block-size:32px;padding-block:7px;color:var(--oz92-muted)}
+#device #area #pin-editor {padding:18px;max-inline-size:calc(100vw - 20px);scroll-padding-block:20px 78px}
+#device #area .oz-pin-form {gap:15px}
+#device #area .oz-pin-form header {padding-block-end:11px;border-block-end:1px solid var(--oz92-line)}
+#device #area .oz-pin-form header h2 {font-size:18px;font-weight:600}
+#device #area .oz-pin-form header .oz-pin-close {color:var(--oz92-muted);min-inline-size:32px;min-block-size:32px;border-radius:5px}
+#device #area .oz-pin-form .oz-pin-field {grid-template-columns:minmax(90px,auto) minmax(0,1fr);gap:12px}
+#device #area .oz-pin-form label {font-size:13px;color:var(--oz92-muted)}
+#device #area .oz-pin-form small {color:var(--oz92-muted);line-height:1.45;font-size:12px}
+#device #area .oz-pin-buttons {gap:8px;padding-block:12px;border-block-start:1px solid var(--oz92-line)}
+#device #area .oz-pin-form > .oz-pin-buttons {position:sticky;bottom:-18px;z-index:2;background:var(--oz92-surface);margin-block-end:-18px;padding-block-end:18px}
+#device #area #pin-delete-confirm {color:var(--oz92-danger);padding-block-start:12px;line-height:1.5}
+#device #area #pin-map {border:1px solid var(--oz92-line);border-radius:7px;overflow:hidden;background:#27332b}
+#device #area #pin-map .leaflet-control-zoom a {color:var(--oz92-ink);background:#222b24;border-color:#536256}
+#device #area #pin-map .leaflet-control-zoom a:hover {background:#354438}
+#device #area #pin-map .leaflet-control-attribution {color:#cad6cd;background:#17231ede}
+#device #area #pin-map .leaflet-control-attribution a {color:#b4d2bb}
+
+/* Shared editors keep their compact control rows, with clear field boundaries. */
+#device #spot-draft .oz054-spot-editor-head h2 {font-size:24px;font-weight:500;letter-spacing:-.025em;color:var(--oz92-ink)}
+#device #spot-draft :is(.v9-overline,#spot-draft-owner) {color:var(--oz92-muted)}
+#device :is(#spot-draft,#spot-configure) {box-sizing:border-box;inline-size:100%;max-inline-size:900px;margin-inline:auto}
+#device #content:has(#spot-draft:not([hidden])) {scroll-padding-block-end:110px}
+#device #spot-draft-form :is(input,select,textarea,button):focus {scroll-margin-block:16px 90px}
+#device #spot-draft-form {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 20px}
+#device #spot-draft-form > * {grid-column:1/-1;min-inline-size:0}
+#device #spot-draft-form > label:has(#spot-mode) {grid-column:1}
+#device #spot-draft-form > label:has(#spot-scope) {grid-column:2}
+#device #spot-draft-form > label:has(#spot-scope) {grid-row:auto}
+#device #spot-draft-form > label {display:grid;gap:7px;font-size:12px;font-weight:500;color:var(--oz92-muted)}
+#device #spot-draft-form > label textarea {min-block-size:96px}
+#device #spot-draft #spot-draft-enrol-title {padding-block-start:12px;border-block-start:1px solid var(--oz92-line);font-size:12px;font-weight:600;color:var(--oz92-sage)}
+#device :is(#spot-draft,#spot-configure) .oz-spot-pin-field {padding-block:10px;border-block-start:1px solid var(--oz92-line)}
+#device :is(#spot-draft,#spot-configure) .oz-spot-pin-field legend {color:var(--oz92-muted);font-size:12px;padding-inline:0 6px}
+#device .oz054-spot-create-actions {gap:10px;background:var(--oz92-surface);border-color:var(--oz92-line);padding-block:12px}
+#device .oz054-spot-create-actions > button {min-block-size:40px;padding:9px 16px;font-size:13px;letter-spacing:0}
+#device .oz054-spot-create-actions > #spot-create-submit {flex:0 1 auto;font-weight:650}
+#device .oz46-enrol .oz46-row > span:first-child,
+#device .oz46-enrol .oz46-label,
+#device .oz46-enrol .oz51-relevants-head {color:var(--oz92-muted);font-size:11px!important;letter-spacing:.01em}
+#device .oz46-enrol .oz46-row {min-block-size:34px}
+#device .oz46-enrol .oz46-words {background:#141815;border:1px solid var(--oz92-line);border-radius:5px;padding:7px 9px;font-size:13px;line-height:1.45;min-block-size:36px}
+#device .oz46-enrol .oz46-words:focus {border-color:var(--oz92-sage)}
+#device .oz46-enrol .oz46-words::placeholder {color:var(--oz92-quiet)}
+#device #spot-detail #spot-details {margin-block:14px;border-block-start:1px solid var(--oz92-line);padding-block:8px;color:var(--oz92-muted)}
+#device #spot-detail #spot-details > summary {cursor:pointer;font-size:13px;min-block-size:32px;padding-block:6px;color:var(--oz92-muted)}
+#device #spot-detail #spot-details[open] > summary {color:var(--oz92-sage)}
+#device #spot-detail #spot-body {color:var(--oz92-muted);line-height:1.6}
+
+/* Consistent list rhythm and readable quiet states; no inventory is suppressed. */
+#device #content .oz54-spot-row {border-block-end-color:var(--oz92-line);padding-block:7px;min-block-size:52px}
+#device #content .oz54-spot-open {border-radius:5px;padding-inline:5px}
+#device #content .oz54-spot-open:hover {background:#ffffff06}
+#device #content .oz54-spot-row .oz54-spot-title strong {font-size:14px;font-weight:500}
+#device #content .oz54-spot-row .oz54-spot-title small {color:var(--oz92-muted);opacity:1;font-size:11px}
+#device #content .oz54-spot-edit {min-block-size:30px;padding:5px 7px;font-size:11px;border-color:#766144}
+#device #content .oz54-spot-muted {opacity:.8}
+#device #content .oz54-spot-visitors,
+#device #content .oz54-spot-members {font-size:10px;color:var(--oz92-muted)}
+:is(#device,#client-controls) .oz-person.oz-peer-card {border-radius:6px;background:#1c231e;text-align:start;padding:12px;border:1px solid #ffffff09}
+:is(#device,#client-controls) .oz-peer-card:is(button,[role=link]):hover {background:#252e27;border-color:#5f7163}
+:is(#device,#client-controls) .oz-peer-card .oz-peer-name {font-weight:550;color:var(--oz92-ink)}
+:is(#device,#client-controls) .oz-peer-meta,
+:is(#device,#client-controls) .oz-peer-presence,
+:is(#device,#client-controls) .oz-peer-note {color:var(--oz92-muted)}
+:is(#device,#client-controls) .oz-peer-presence.is-online {color:var(--oz92-sage)}
+:is(#device,#client-controls) .oz-peer-chip {border-radius:4px;background:#29342b;color:#ced8ca;line-height:1.4}
+:is(#device,#client-controls) .oz-peer-card .topic-peer-profile {text-align:start}
+:is(#device,#client-controls) .oz-peer-meta > span + span::before {margin-inline:0 5px}
+:is(#device,#client-controls) .oz-peer-expressions,
+:is(#device,#client-controls) .oz-peer-tail {margin-left:0;margin-inline-start:auto}
+#device #content :is(.oz-people-empty,.ozpc-empty,.oz-persona-empty) {padding-block:18px;margin:0;color:var(--oz92-muted);font-size:14px;line-height:1.6;max-inline-size:66ch}
+#device #content .oz-saved-row {padding-block:5px;border-color:var(--oz92-line);gap:12px}
+#device #content .oz-saved-name {font-size:14px;color:var(--oz92-ink)}
+#device #content .oz-saved-label small {font-size:11px;color:var(--oz92-muted)}
+#device #content .oz-saved-actions select {color:var(--oz92-muted);font-size:12px;border:1px solid transparent;border-radius:5px}
+#device #content .oz-saved-actions .oz-saved-remove {color:var(--oz92-danger)}
+#device #navControls #searchbar {border-bottom-color:#536358}
+#device #navControls #globalSearch::placeholder {color:var(--oz92-muted);opacity:1}
+#device #navControls #searchbar:focus-within {border-bottom-color:var(--oz92-sage);background-color:#9cc5ad08}
+#device #explore .topic-row {border-color:#ffffff12;border-radius:4px}
+#device #explore .topic-row:hover {background:#9cc5ad08}
+#device #content [data-catalog-preparation] {color:var(--oz92-muted);line-height:1.5}
+#device #workspace-opening {color:var(--oz92-ink);padding:20px 18px}
+#device #workspace-opening strong {font-size:19px;font-weight:500;letter-spacing:-.02em}
+#device #workspace-opening dl {gap:12px;margin-block:22px}
+#device #workspace-opening dt,
+#device #workspace-opening small {color:var(--oz92-muted)}
+#device #workspace-opening dd {color:var(--oz92-sage)}
+:is(#device,#client-controls) .toast {color:var(--oz92-ink);background:#26362b;border:1px solid #5c7561;border-radius:7px;font:500 13px/1.45 var(--oz92-font);box-shadow:0 10px 30px #0005}
+#device #network pre {background:var(--oz92-inset);border:1px solid var(--oz92-line);border-radius:6px;padding:12px;font:11px/1.55 var(--oz92-mono);overflow:auto}
+#device #network summary {color:var(--oz92-muted);min-block-size:36px;font-size:13px}
+#device #chats .ozpc-compose {border-color:var(--oz92-line)}
+#device #chats .ozpc-compose:focus-within {border-color:var(--oz92-sage)}
+#device #chats .ozpc-controls .ozpc-commit {background:var(--oz92-amber)!important;color:#211c14!important}
+
+/* Long localized labels can wrap in forms; the locked HUD geometry is unaffected. */
+@media(max-width:560px) {
+  :is(#device,#client-controls) dialog:is(.pf-dialog,.ozpc-sheet,.oz-expression-dialog,.oz-import-dialog):not([data-oz-hud-anchored]) {max-inline-size:calc(100vw - 20px);max-block-size:calc(100dvh - 28px)}
+  :is(#device,#client-controls) dialog:is(.pf-dialog,.oz-expression-dialog) > header {padding:10px 12px}
+  :is(#device,#client-controls) dialog:is(.pf-dialog,.oz-expression-dialog) > footer {padding:10px 12px max(10px,env(safe-area-inset-bottom,0px))}
+  :is(#device,#client-controls) .pf-dialog > input[type=search] {margin-inline:12px;inline-size:calc(100% - 24px)}
+  :is(#device,#client-controls) .pf-dialog :is(.pf-options,.pf-selected) {padding-inline:12px}
+  :is(#device,#client-controls) .oz-expression-dialog :is(.oz46-dialog-body,.oz-expression-options) {padding-inline:12px}
+  :is(#device,#client-controls) .ozpc-sheet {padding-inline:12px}
+  #device #personas .pf-profile-actions > button:first-child {min-inline-size:0;flex:1 1 130px}
+  #device #personas .pf-profile-actions > button {flex:1 1 130px}
+  #device #personas .oz-portability-actions > button {flex:1 1 125px}
+  #device #area #pin-editor {padding:14px}
+  #device #area .oz-pin-form > .oz-pin-buttons {bottom:-14px;margin-block-end:-14px;padding-block-end:14px}
+  #device #area .oz-pin-form .oz-pin-field {grid-template-columns:1fr;gap:6px}
+  #device #area .oz-pin-map-start {flex-wrap:wrap;gap:8px}
+  #device #area .oz-pin-buttons > button {max-inline-size:100%;white-space:normal}
+  #device #content .oz54-spot-row .oz54-spot-title strong {font-size:13px}
+  #device #content .oz54-spot-row .oz54-spot-title small {font-size:10px}
+  #device #content .oz54-spot-edit {font-size:10px}
+  #device #content .oz54-spot-trailing {gap:4px}
+  #device #spot-draft .oz054-spot-editor-head h2 {font-size:22px}
+  #device #spot-draft-form {gap:14px 12px}
+  #device #spot-draft-form > label {font-size:12px}
+  #device #personas .oz-personas-note {font-size:12px}
+}
+@media(max-width:359px) {
+  #device #spot-draft-form {grid-template-columns:1fr}
+  #device #spot-draft-form > label:is(:has(#spot-mode),:has(#spot-scope)) {grid-column:1}
+}
+@media(pointer:coarse) {
+  #device #content :is(.oz-portability-actions,.pf-profile-actions,.oz-pin-buttons,.oz-pin-actions,.oz-pin-head) > button,
+  :is(#device,#client-controls) dialog:not(.oz-intro-dialog) :is(header,footer,.ozpc-sheet-body,.ozpc-setting) > button {min-block-size:42px}
+  :is(#device,#client-controls) dialog:not(.oz-intro-dialog) :is(input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea),
+  #device #content :is(form,.oz-pin-details) :is(input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea) {font-size:16px}
+}
+@media(prefers-reduced-motion:reduce) {
+  #device #content :is(button,input,textarea,select),
+  :is(#device,#client-controls) dialog:not(.oz-intro-dialog),
+  :is(#device,#client-controls) dialog:not(.oz-intro-dialog) * {transition:none!important;animation:none!important;scroll-behavior:auto!important}
+}
+@media(forced-colors:active) {
+  #device #content input:is([type=checkbox],[type=radio]):not(.oz-switch):not([role=switch]):not(.oz-tile-input):not(.e-chip input),
+  :is(#device,#client-controls) dialog:not(.oz-intro-dialog) input:is([type=checkbox],[type=radio]):not(.oz-switch):not([role=switch]):not(.oz-tile-input):not(.e-chip input) {appearance:auto;background-image:none;forced-color-adjust:auto}
+  #device #content :is(form,.oz-pin-details) select:not([multiple]),
+  :is(#device,#client-controls) dialog:not(.oz-intro-dialog) select:not([multiple]) {appearance:auto;background-image:none}
+  :is(#device,#client-controls) dialog:not(.oz-intro-dialog) {border:1px solid CanvasText;box-shadow:none}
+  #device #content :is(button[aria-pressed=true],button.on),
+  :is(#device,#client-controls) dialog:not(.oz-intro-dialog) :is(button[aria-pressed=true],.oz-tile:has(input:checked)) {outline:2px solid Highlight;outline-offset:-2px}
+}
+
+/* OZ resource 092 */

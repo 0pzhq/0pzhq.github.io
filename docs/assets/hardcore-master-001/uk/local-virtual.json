@@ -1,0 +1,1355 @@
+{
+  "id": "local-virtual",
+  "route": "/uk/local-virtual/",
+  "label": "Віртуально",
+  "propositions": [
+    {
+      "id": "modes-01",
+      "label": "Шахи особисто",
+      "headline": [
+        "Виберіть місце.",
+        "Зіграйте наживо."
+      ],
+      "description": "Виберіть Ріверсайд для майбутнього візиту. Позначка на мапі задає місце, де ви хочете брати участь.",
+      "skin": "connecting",
+      "explore": {
+        "href": "/uk/geo/",
+        "label": "Дізнатися, як вибрати зону"
+      },
+      "scenarios": [
+        {
+          "id": "modes-01.encounter.01",
+          "label": "Шахи наживо",
+          "scope": "local",
+          "map": 0,
+          "context": "Ріверсайд · наживо",
+          "topic": {
+            "id": "demo.topic.chess",
+            "label": "Шахи",
+            "catalogId": "oz:activity:play-chess",
+            "catalogLabel": "Грати в шахи",
+            "href": "/app/?topic=oz%3Aactivity%3Aplay-chess"
+          },
+          "splitMap": false,
+          "identities": [
+            "companionship"
+          ],
+          "nodes": [
+            {
+              "id": "persona-u1",
+              "kind": "participant",
+              "label": "Ви",
+              "x": 19,
+              "y": 22,
+              "detail": "ШУКАЮ КОМПАНІЮ",
+              "identity": "companionship",
+              "href": "/uk/roles/companionship/"
+            },
+            {
+              "id": "persona-a",
+              "kind": "participant",
+              "label": "Шахіст",
+              "x": 81,
+              "y": 22,
+              "detail": "ШУКАЮ КОМПАНІЮ",
+              "identity": "companionship",
+              "href": "/uk/roles/companionship/"
+            },
+            {
+              "id": "pin-local",
+              "kind": "place",
+              "label": "Район Ріверсайд",
+              "x": 50,
+              "y": 57,
+              "detail": "Вибрана позначка на мапі"
+            },
+            {
+              "id": "encounter-topic",
+              "kind": "topic",
+              "label": "Шахи",
+              "x": 50,
+              "y": 82,
+              "detail": "Особисто",
+              "href": "/app/?topic=oz%3Aactivity%3Aplay-chess"
+            }
+          ],
+          "edges": [
+            {
+              "from": "persona-u1",
+              "to": "pin-local",
+              "state": "possible"
+            },
+            {
+              "from": "persona-a",
+              "to": "pin-local",
+              "state": "possible"
+            },
+            {
+              "from": "persona-u1",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "persona-a",
+              "to": "encounter-topic",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "Шахівниця в Ріверсайді.",
+            "detail": "Ви з іншим шахістом обоє вибираєте гру наживо в Ріверсайді."
+          },
+          "source": {
+            "catalog": "OZ-FOLD-CATALOG-001",
+            "section": "local-virtual",
+            "scenario": "modes-01",
+            "encounter": "modes-01.encounter.01",
+            "wires": [
+              "wire0",
+              "wire1"
+            ],
+            "items": [
+              "modes-01.tx.01-01",
+              "modes-01.tx.02-01"
+            ],
+            "active": [
+              {
+                "txId": "modes-01.tx.01-01",
+                "wire": "wire0",
+                "persona": "u1",
+                "human": "modes-01.human.you",
+                "pin": "local",
+                "domain": "demo.riverside",
+                "topic": "demo.topic.chess",
+                "role": "companionship",
+                "part": "DO",
+                "mode": "LOCAL"
+              },
+              {
+                "txId": "modes-01.tx.02-01",
+                "wire": "wire1",
+                "persona": "a",
+                "human": "modes-01.human.a",
+                "pin": "local",
+                "domain": "demo.riverside",
+                "topic": "demo.topic.chess",
+                "role": "companionship",
+                "part": "DO",
+                "mode": "LOCAL"
+              }
+            ]
+          },
+          "notes": []
+        }
+      ],
+      "source": {
+        "catalog": "OZ-FOLD-CATALOG-001",
+        "section": "local-virtual",
+        "scenario": "modes-01",
+        "configuration": {
+          "seed": 1374,
+          "personas": [
+            {
+              "id": "u1",
+              "color": "#e4d59e",
+              "side": "left",
+              "face": null,
+              "variant": 0,
+              "owner": "you",
+              "index": 1,
+              "labelKey": "modes-01.persona.u1.name"
+            },
+            {
+              "id": "a",
+              "color": "#b7cda7",
+              "side": "right",
+              "face": 3,
+              "variant": 2,
+              "owner": "a",
+              "index": 1,
+              "labelKey": "modes-01.persona.a.name"
+            }
+          ],
+          "pins": [
+            {
+              "id": "local",
+              "land": "park",
+              "icon": "",
+              "r": 0.3,
+              "labelKey": "modes-01.pin.local.label"
+            }
+          ],
+          "order": [
+            "local"
+          ],
+          "links": [
+            {
+              "id": "wire0",
+              "person": "u1",
+              "pin": "local",
+              "side": "left",
+              "items": [
+                {
+                  "what": "CHESS",
+                  "role": "connecting",
+                  "sym": "games",
+                  "color": "#e4ca85",
+                  "mode": "LOCAL",
+                  "refinement": "COMPANIONSHIP",
+                  "txId": "modes-01.tx.01-01",
+                  "topicId": "demo.topic.chess",
+                  "interest": "DO",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.riverside",
+              "human": "modes-01.human.you"
+            },
+            {
+              "id": "wire1",
+              "person": "a",
+              "pin": "local",
+              "side": "right",
+              "items": [
+                {
+                  "what": "CHESS",
+                  "role": "connecting",
+                  "sym": "games",
+                  "color": "#e4ca85",
+                  "mode": "LOCAL",
+                  "refinement": "COMPANIONSHIP",
+                  "txId": "modes-01.tx.02-01",
+                  "topicId": "demo.topic.chess",
+                  "interest": "DO",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.riverside",
+              "human": "modes-01.human.a"
+            }
+          ],
+          "extended": "gallery",
+          "catalogId": "modes-01",
+          "editorial": {
+            "title_key": "modes-01.title",
+            "caption_key": "modes-01.caption",
+            "secondary_caption_key": "modes-01.secondary-caption",
+            "story_key": "modes-01.story",
+            "realization_key": "modes-01.realization",
+            "selection_reason_key": "modes-01.selection-reason",
+            "accessible_summary_key": "modes-01.accessible-summary"
+          },
+          "encounterOrder": [
+            {
+              "id": "modes-01.encounter.01",
+              "items": [
+                "modes-01.tx.01-01",
+                "modes-01.tx.02-01"
+              ],
+              "wires": [
+                "wire0",
+                "wire1"
+              ]
+            }
+          ]
+        },
+        "editorial": {
+          "title": "Chess in person",
+          "caption": "Choose an area where you want to meet.",
+          "secondary_caption": "Local · meet in person.",
+          "story": "You select a neighbourhood for a future visit and want a chess game in person. A chess player chooses compatible participation in that area. The Pin is the selected area, not your present position.",
+          "realization": "LOCAL means intending to meet physically within a chosen geographic context.",
+          "selection_reason": "A chess game makes physical participation clear without assuming current GPS proximity.",
+          "accessible_summary": "You select a neighbourhood for a future visit and want a chess game in person. A chess player chooses compatible participation in that area. The Pin is the selected area, not your present position. This is a fictional illustration, not live network activity."
+        },
+        "humanLabels": {
+          "you": "You",
+          "a": "Chess player"
+        },
+        "personaLabels": {
+          "u1": "You",
+          "a": "Chess player"
+        },
+        "placeLabels": {
+          "local": "Riverside district"
+        },
+        "branches": [],
+        "participation": [
+          {
+            "txId": "modes-01.tx.01-01",
+            "wire": "wire0",
+            "persona": "u1",
+            "human": "modes-01.human.you",
+            "pin": "local",
+            "domain": "demo.riverside",
+            "topic": "demo.topic.chess",
+            "role": "companionship",
+            "part": "DO",
+            "mode": "LOCAL"
+          },
+          {
+            "txId": "modes-01.tx.02-01",
+            "wire": "wire1",
+            "persona": "a",
+            "human": "modes-01.human.a",
+            "pin": "local",
+            "domain": "demo.riverside",
+            "topic": "demo.topic.chess",
+            "role": "companionship",
+            "part": "DO",
+            "mode": "LOCAL"
+          }
+        ],
+        "interaction": {
+          "scenarioTabs": "Proposition selector, same source catalog IDs",
+          "encounterTimeline": "Ordered scenario chooser with matched participants and timed stages",
+          "pinAndPersonaFocus": "Selectable graph nodes and their relevant connections",
+          "pause": "Page content play and pause control while tickers continue"
+        }
+      }
+    },
+    {
+      "id": "modes-02",
+      "label": "Та сама територія, онлайн",
+      "headline": [
+        "Те саме місце.",
+        "Грайте онлайн."
+      ],
+      "description": "Лишіть тих самих людей, тему й позначку в Ріверсайді. Змініть спосіб участі.",
+      "skin": "glitching",
+      "explore": {
+        "href": "/uk/local-virtual/#editorial-content",
+        "label": "Порівняти способи участі"
+      },
+      "scenarios": [
+        {
+          "id": "modes-02.encounter.01",
+          "label": "Шахи онлайн",
+          "scope": "virtual",
+          "map": 0,
+          "context": "Ріверсайд · онлайн",
+          "topic": {
+            "id": "demo.topic.chess",
+            "label": "Шахи",
+            "catalogId": "oz:activity:play-chess",
+            "catalogLabel": "Грати в шахи",
+            "href": "/app/?topic=oz%3Aactivity%3Aplay-chess"
+          },
+          "splitMap": false,
+          "identities": [
+            "companionship"
+          ],
+          "nodes": [
+            {
+              "id": "persona-u1",
+              "kind": "participant",
+              "label": "Ви",
+              "x": 19,
+              "y": 22,
+              "detail": "ШУКАЮ КОМПАНІЮ",
+              "identity": "companionship",
+              "href": "/uk/roles/companionship/"
+            },
+            {
+              "id": "persona-a",
+              "kind": "participant",
+              "label": "Шахіст",
+              "x": 81,
+              "y": 22,
+              "detail": "ШУКАЮ КОМПАНІЮ",
+              "identity": "companionship",
+              "href": "/uk/roles/companionship/"
+            },
+            {
+              "id": "pin-local",
+              "kind": "place",
+              "label": "Район Ріверсайд",
+              "x": 50,
+              "y": 57,
+              "detail": "Вибрана позначка на мапі"
+            },
+            {
+              "id": "encounter-topic",
+              "kind": "topic",
+              "label": "Шахи",
+              "x": 50,
+              "y": 82,
+              "detail": "Онлайн",
+              "href": "/app/?topic=oz%3Aactivity%3Aplay-chess"
+            }
+          ],
+          "edges": [
+            {
+              "from": "persona-u1",
+              "to": "pin-local",
+              "state": "possible"
+            },
+            {
+              "from": "persona-a",
+              "to": "pin-local",
+              "state": "possible"
+            },
+            {
+              "from": "persona-u1",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "persona-a",
+              "to": "encounter-topic",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "Партія без поїздки.",
+            "detail": "Ви з шахістом вибираєте гру онлайн у тому самому контексті Ріверсайда."
+          },
+          "source": {
+            "catalog": "OZ-FOLD-CATALOG-001",
+            "section": "local-virtual",
+            "scenario": "modes-02",
+            "encounter": "modes-02.encounter.01",
+            "wires": [
+              "wire0",
+              "wire1"
+            ],
+            "items": [
+              "modes-02.tx.01-01",
+              "modes-02.tx.02-01"
+            ],
+            "active": [
+              {
+                "txId": "modes-02.tx.01-01",
+                "wire": "wire0",
+                "persona": "u1",
+                "human": "modes-02.human.you",
+                "pin": "local",
+                "domain": "demo.riverside",
+                "topic": "demo.topic.chess",
+                "role": "companionship",
+                "part": "DO",
+                "mode": "VIRTUAL"
+              },
+              {
+                "txId": "modes-02.tx.02-01",
+                "wire": "wire1",
+                "persona": "a",
+                "human": "modes-02.human.a",
+                "pin": "local",
+                "domain": "demo.riverside",
+                "topic": "demo.topic.chess",
+                "role": "companionship",
+                "part": "DO",
+                "mode": "VIRTUAL"
+              }
+            ]
+          },
+          "notes": []
+        }
+      ],
+      "source": {
+        "catalog": "OZ-FOLD-CATALOG-001",
+        "section": "local-virtual",
+        "scenario": "modes-02",
+        "configuration": {
+          "seed": 1391,
+          "personas": [
+            {
+              "id": "u1",
+              "color": "#e4d59e",
+              "side": "left",
+              "face": null,
+              "variant": 0,
+              "owner": "you",
+              "index": 1,
+              "labelKey": "modes-02.persona.u1.name"
+            },
+            {
+              "id": "a",
+              "color": "#b7cda7",
+              "side": "right",
+              "face": 3,
+              "variant": 2,
+              "owner": "a",
+              "index": 1,
+              "labelKey": "modes-02.persona.a.name"
+            }
+          ],
+          "pins": [
+            {
+              "id": "local",
+              "land": "park",
+              "icon": "",
+              "r": 0.3,
+              "labelKey": "modes-02.pin.local.label"
+            }
+          ],
+          "order": [
+            "local"
+          ],
+          "links": [
+            {
+              "id": "wire0",
+              "person": "u1",
+              "pin": "local",
+              "side": "left",
+              "items": [
+                {
+                  "what": "CHESS",
+                  "role": "connecting",
+                  "sym": "games",
+                  "color": "#e4ca85",
+                  "mode": "VIRTUAL",
+                  "refinement": "COMPANIONSHIP",
+                  "txId": "modes-02.tx.01-01",
+                  "topicId": "demo.topic.chess",
+                  "interest": "DO",
+                  "participation": "VIRTUAL"
+                }
+              ],
+              "domain": "demo.riverside",
+              "human": "modes-02.human.you"
+            },
+            {
+              "id": "wire1",
+              "person": "a",
+              "pin": "local",
+              "side": "right",
+              "items": [
+                {
+                  "what": "CHESS",
+                  "role": "connecting",
+                  "sym": "games",
+                  "color": "#e4ca85",
+                  "mode": "VIRTUAL",
+                  "refinement": "COMPANIONSHIP",
+                  "txId": "modes-02.tx.02-01",
+                  "topicId": "demo.topic.chess",
+                  "interest": "DO",
+                  "participation": "VIRTUAL"
+                }
+              ],
+              "domain": "demo.riverside",
+              "human": "modes-02.human.a"
+            }
+          ],
+          "extended": "gallery",
+          "catalogId": "modes-02",
+          "editorial": {
+            "title_key": "modes-02.title",
+            "caption_key": "modes-02.caption",
+            "secondary_caption_key": "modes-02.secondary-caption",
+            "story_key": "modes-02.story",
+            "realization_key": "modes-02.realization",
+            "selection_reason_key": "modes-02.selection-reason",
+            "accessible_summary_key": "modes-02.accessible-summary"
+          },
+          "encounterOrder": [
+            {
+              "id": "modes-02.encounter.01",
+              "items": [
+                "modes-02.tx.01-01",
+                "modes-02.tx.02-01"
+              ],
+              "wires": [
+                "wire0",
+                "wire1"
+              ]
+            }
+          ]
+        },
+        "editorial": {
+          "title": "Same area, online",
+          "caption": "You can play online within the same chosen area.",
+          "secondary_caption": "Virtual · the same selected geography, a different way to meet.",
+          "story": "The same illustrated people choose the same Riverside area as the previous tab, but now both want a virtual chess game. No international journey is implied.",
+          "realization": "The chosen geography can stay the same while the manner of participation changes.",
+          "selection_reason": "Keeping people, Topic and place stable isolates the LOCAL/VIRTUAL distinction.",
+          "accessible_summary": "The same illustrated people choose the same Riverside area as the previous tab, but now both want a virtual chess game. No international journey is implied. This is a fictional illustration, not live network activity."
+        },
+        "humanLabels": {
+          "you": "You",
+          "a": "Chess player"
+        },
+        "personaLabels": {
+          "u1": "You",
+          "a": "Chess player"
+        },
+        "placeLabels": {
+          "local": "Riverside district"
+        },
+        "branches": [],
+        "participation": [
+          {
+            "txId": "modes-02.tx.01-01",
+            "wire": "wire0",
+            "persona": "u1",
+            "human": "modes-02.human.you",
+            "pin": "local",
+            "domain": "demo.riverside",
+            "topic": "demo.topic.chess",
+            "role": "companionship",
+            "part": "DO",
+            "mode": "VIRTUAL"
+          },
+          {
+            "txId": "modes-02.tx.02-01",
+            "wire": "wire1",
+            "persona": "a",
+            "human": "modes-02.human.a",
+            "pin": "local",
+            "domain": "demo.riverside",
+            "topic": "demo.topic.chess",
+            "role": "companionship",
+            "part": "DO",
+            "mode": "VIRTUAL"
+          }
+        ],
+        "interaction": {
+          "scenarioTabs": "Proposition selector, same source catalog IDs",
+          "encounterTimeline": "Ordered scenario chooser with matched participants and timed stages",
+          "pinAndPersonaFocus": "Selectable graph nodes and their relevant connections",
+          "pause": "Page content play and pause control while tickers continue"
+        }
+      }
+    },
+    {
+      "id": "modes-03",
+      "label": "Італійська звідси",
+      "headline": [
+        "Виберіть Болонью.",
+        "Навчайтеся звідси."
+      ],
+      "description": "Місце, з яким пов’язаний ваш інтерес, може мати значення і для участі онлайн.",
+      "skin": "exploring",
+      "explore": {
+        "href": "/uk/local-virtual/#editorial-content",
+        "label": "Переглянути віртуальну участь"
+      },
+      "scenarios": [
+        {
+          "id": "modes-03.encounter.01",
+          "label": "Вивчати італійську",
+          "scope": "virtual",
+          "map": 2,
+          "context": "Болонья, Італія · онлайн",
+          "topic": {
+            "id": "demo.topic.italian",
+            "label": "Італійська мова",
+            "catalogId": "oz:od:50060609000000000",
+            "catalogLabel": "Італійська",
+            "href": "/app/?topic=oz%3Aod%3A50060609000000000"
+          },
+          "splitMap": false,
+          "identities": [
+            "learning",
+            "expertise"
+          ],
+          "nodes": [
+            {
+              "id": "persona-u1",
+              "kind": "participant",
+              "label": "Ви",
+              "x": 19,
+              "y": 22,
+              "detail": "НАВЧАЮСЯ",
+              "identity": "learning",
+              "href": "/uk/roles/learning/"
+            },
+            {
+              "id": "persona-a",
+              "kind": "participant",
+              "label": "Людина, яка говорить італійською",
+              "x": 81,
+              "y": 22,
+              "detail": "ДОСВІД",
+              "identity": "expertise",
+              "href": "/uk/roles/expertise/"
+            },
+            {
+              "id": "pin-bologna",
+              "kind": "place",
+              "label": "Болонья, Італія",
+              "x": 50,
+              "y": 57,
+              "detail": "Вибрана позначка на мапі"
+            },
+            {
+              "id": "encounter-topic",
+              "kind": "topic",
+              "label": "Італійська мова",
+              "x": 50,
+              "y": 82,
+              "detail": "Онлайн",
+              "href": "/app/?topic=oz%3Aod%3A50060609000000000"
+            }
+          ],
+          "edges": [
+            {
+              "from": "persona-u1",
+              "to": "pin-bologna",
+              "state": "possible"
+            },
+            {
+              "from": "persona-a",
+              "to": "pin-bologna",
+              "state": "possible"
+            },
+            {
+              "from": "persona-u1",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "persona-a",
+              "to": "encounter-topic",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "Говоріть італійською онлайн.",
+            "detail": "Ви вибираєте Болонью, щоб вивчити італійську. Хтось, хто вибрав той самий контекст, ділиться досвідом."
+          },
+          "source": {
+            "catalog": "OZ-FOLD-CATALOG-001",
+            "section": "local-virtual",
+            "scenario": "modes-03",
+            "encounter": "modes-03.encounter.01",
+            "wires": [
+              "wire0",
+              "wire1"
+            ],
+            "items": [
+              "modes-03.tx.01-01",
+              "modes-03.tx.02-01"
+            ],
+            "active": [
+              {
+                "txId": "modes-03.tx.01-01",
+                "wire": "wire0",
+                "persona": "u1",
+                "human": "modes-03.human.you",
+                "pin": "bologna",
+                "domain": "it.bologna",
+                "topic": "demo.topic.italian",
+                "role": "learning",
+                "part": "EXPLORE",
+                "mode": "VIRTUAL"
+              },
+              {
+                "txId": "modes-03.tx.02-01",
+                "wire": "wire1",
+                "persona": "a",
+                "human": "modes-03.human.a",
+                "pin": "bologna",
+                "domain": "it.bologna",
+                "topic": "demo.topic.italian",
+                "role": "expertise",
+                "part": "EXPLORE",
+                "mode": "VIRTUAL"
+              }
+            ]
+          },
+          "notes": [
+            "Вибрана місцевість задає контекст. Фізичне місце перебування учасників не показується."
+          ]
+        }
+      ],
+      "source": {
+        "catalog": "OZ-FOLD-CATALOG-001",
+        "section": "local-virtual",
+        "scenario": "modes-03",
+        "configuration": {
+          "seed": 1408,
+          "personas": [
+            {
+              "id": "u1",
+              "color": "#e4d59e",
+              "side": "left",
+              "face": null,
+              "variant": 0,
+              "owner": "you",
+              "index": 1,
+              "labelKey": "modes-03.persona.u1.name"
+            },
+            {
+              "id": "a",
+              "color": "#b7cda7",
+              "side": "right",
+              "face": 4,
+              "variant": 3,
+              "owner": "a",
+              "index": 1,
+              "labelKey": "modes-03.persona.a.name"
+            }
+          ],
+          "pins": [
+            {
+              "id": "bologna",
+              "land": "cafe",
+              "icon": "",
+              "r": 0.3,
+              "labelKey": "modes-03.pin.bologna.label"
+            }
+          ],
+          "order": [
+            "bologna"
+          ],
+          "links": [
+            {
+              "id": "wire0",
+              "person": "u1",
+              "pin": "bologna",
+              "side": "left",
+              "items": [
+                {
+                  "what": "ITALIAN",
+                  "role": "exploring",
+                  "sym": "learn",
+                  "color": "#8cd4e9",
+                  "mode": "VIRTUAL",
+                  "refinement": "LEARNING",
+                  "txId": "modes-03.tx.01-01",
+                  "topicId": "demo.topic.italian",
+                  "interest": "EXPLORE",
+                  "participation": "VIRTUAL"
+                }
+              ],
+              "domain": "it.bologna",
+              "human": "modes-03.human.you"
+            },
+            {
+              "id": "wire1",
+              "person": "a",
+              "pin": "bologna",
+              "side": "right",
+              "items": [
+                {
+                  "what": "ITALIAN",
+                  "role": "offering",
+                  "sym": "learn",
+                  "color": "#8cd4e9",
+                  "mode": "VIRTUAL",
+                  "refinement": "EXPERTISE",
+                  "txId": "modes-03.tx.02-01",
+                  "topicId": "demo.topic.italian",
+                  "interest": "EXPLORE",
+                  "participation": "VIRTUAL"
+                }
+              ],
+              "domain": "it.bologna",
+              "human": "modes-03.human.a"
+            }
+          ],
+          "extended": "gallery",
+          "catalogId": "modes-03",
+          "editorial": {
+            "title_key": "modes-03.title",
+            "caption_key": "modes-03.caption",
+            "secondary_caption_key": "modes-03.secondary-caption",
+            "story_key": "modes-03.story",
+            "realization_key": "modes-03.realization",
+            "selection_reason_key": "modes-03.selection-reason",
+            "accessible_summary_key": "modes-03.accessible-summary"
+          },
+          "encounterOrder": [
+            {
+              "id": "modes-03.encounter.01",
+              "items": [
+                "modes-03.tx.01-01",
+                "modes-03.tx.02-01"
+              ],
+              "wires": [
+                "wire0",
+                "wire1"
+              ]
+            }
+          ]
+        },
+        "editorial": {
+          "title": "Italian from here",
+          "caption": "Choose Bologna. Learn online.",
+          "secondary_caption": "Virtual · a chosen geographic interest.",
+          "story": "You choose Bologna as an area of interest for learning Italian online. An Italian-speaking participant who also chooses Bologna offers expertise. Neither avatar specifies a current physical location.",
+          "realization": "A geographic interest remains meaningful when participation is virtual.",
+          "selection_reason": "The named city makes the geographic choice concrete; one shared Pin avoids depicting a video-call route between current locations.",
+          "accessible_summary": "You choose Bologna as an area of interest for learning Italian online. An Italian-speaking participant who also chooses Bologna offers expertise. Neither avatar specifies a current physical location. This is a fictional illustration, not live network activity."
+        },
+        "humanLabels": {
+          "you": "You",
+          "a": "Italian speaker"
+        },
+        "personaLabels": {
+          "u1": "You",
+          "a": "Italian speaker"
+        },
+        "placeLabels": {
+          "bologna": "Bologna, Italy"
+        },
+        "branches": [],
+        "participation": [
+          {
+            "txId": "modes-03.tx.01-01",
+            "wire": "wire0",
+            "persona": "u1",
+            "human": "modes-03.human.you",
+            "pin": "bologna",
+            "domain": "it.bologna",
+            "topic": "demo.topic.italian",
+            "role": "learning",
+            "part": "EXPLORE",
+            "mode": "VIRTUAL"
+          },
+          {
+            "txId": "modes-03.tx.02-01",
+            "wire": "wire1",
+            "persona": "a",
+            "human": "modes-03.human.a",
+            "pin": "bologna",
+            "domain": "it.bologna",
+            "topic": "demo.topic.italian",
+            "role": "expertise",
+            "part": "EXPLORE",
+            "mode": "VIRTUAL"
+          }
+        ],
+        "interaction": {
+          "scenarioTabs": "Proposition selector, same source catalog IDs",
+          "encounterTimeline": "Ordered scenario chooser with matched participants and timed stages",
+          "pinAndPersonaFocus": "Selectable graph nodes and their relevant connections",
+          "pause": "Page content play and pause control while tickers continue"
+        }
+      }
+    },
+    {
+      "id": "modes-04",
+      "label": "Виберіть спосіб зустрічі",
+      "headline": [
+        "Та сама гітара.",
+        "Різні плани."
+      ],
+      "description": "Ви пропонуєте допомогу наживо. Підходить учень, який також хоче зустрітися особисто.",
+      "skin": "offering",
+      "explore": {
+        "href": "/uk/local-virtual/#editorial-content",
+        "label": "Побачити, коли важливий спосіб участі"
+      },
+      "scenarios": [
+        {
+          "id": "modes-04.encounter.01",
+          "label": "Гітара · наживо",
+          "scope": "local",
+          "map": 1,
+          "context": "Моє місто · наживо",
+          "topic": {
+            "id": "demo.topic.guitar",
+            "label": "Гітара",
+            "catalogId": "oz:od:40070506007000000",
+            "catalogLabel": "Гітара",
+            "href": "/app/?topic=oz%3Aod%3A40070506007000000"
+          },
+          "splitMap": false,
+          "identities": [
+            "expertise",
+            "learning"
+          ],
+          "nodes": [
+            {
+              "id": "persona-u1",
+              "kind": "participant",
+              "label": "Ви · гітарист",
+              "x": 19,
+              "y": 22,
+              "detail": "ДОСВІД",
+              "identity": "expertise",
+              "href": "/uk/roles/expertise/"
+            },
+            {
+              "id": "persona-b",
+              "kind": "participant",
+              "label": "Місцевий учень",
+              "x": 81,
+              "y": 22,
+              "detail": "НАВЧАЮСЯ",
+              "identity": "learning",
+              "href": "/uk/roles/learning/"
+            },
+            {
+              "id": "pin-city",
+              "kind": "place",
+              "label": "Моє місто",
+              "x": 50,
+              "y": 57,
+              "detail": "Вибрана позначка на мапі"
+            },
+            {
+              "id": "encounter-topic",
+              "kind": "topic",
+              "label": "Гітара",
+              "x": 50,
+              "y": 82,
+              "detail": "Особисто",
+              "href": "/app/?topic=oz%3Aod%3A40070506007000000"
+            },
+            {
+              "id": "persona-a",
+              "kind": "participant",
+              "label": "Онлайн-учень",
+              "x": 80,
+              "y": 56,
+              "detail": "Онлайн · інший спосіб участі"
+            }
+          ],
+          "edges": [
+            {
+              "from": "persona-u1",
+              "to": "pin-city",
+              "state": "possible"
+            },
+            {
+              "from": "persona-b",
+              "to": "pin-city",
+              "state": "possible"
+            },
+            {
+              "from": "persona-u1",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "persona-b",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "persona-a",
+              "to": "encounter-topic",
+              "state": "blocked"
+            }
+          ],
+          "outcome": {
+            "title": "Зустріньтеся для уроку.",
+            "detail": "Один учень хоче займатися онлайн. На запропонований вами урок може прийти учень із вашого району."
+          },
+          "source": {
+            "catalog": "OZ-FOLD-CATALOG-001",
+            "section": "local-virtual",
+            "scenario": "modes-04",
+            "encounter": "modes-04.encounter.01",
+            "wires": [
+              "wire0",
+              "wire2"
+            ],
+            "items": [
+              "modes-04.tx.01-01",
+              "modes-04.tx.03-01"
+            ],
+            "active": [
+              {
+                "txId": "modes-04.tx.01-01",
+                "wire": "wire0",
+                "persona": "u1",
+                "human": "modes-04.human.you",
+                "pin": "city",
+                "domain": "demo.metro",
+                "topic": "demo.topic.guitar",
+                "role": "expertise",
+                "part": "EXPLORE",
+                "mode": "LOCAL"
+              },
+              {
+                "txId": "modes-04.tx.03-01",
+                "wire": "wire2",
+                "persona": "b",
+                "human": "modes-04.human.b",
+                "pin": "city",
+                "domain": "demo.metro",
+                "topic": "demo.topic.guitar",
+                "role": "learning",
+                "part": "EXPLORE",
+                "mode": "LOCAL"
+              }
+            ]
+          },
+          "notes": [],
+          "durationMs": 3600,
+          "stages": [
+            {
+              "id": "participation",
+              "label": "Участь",
+              "durationMs": 1200,
+              "edges": [
+                {
+                  "from": "persona-u1",
+                  "to": "pin-city",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-b",
+                  "to": "pin-city",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-a",
+                  "to": "encounter-topic",
+                  "state": "blocked"
+                }
+              ],
+              "outcome": {
+                "title": "Одне місто, різні способи участі.",
+                "detail": "В учня онлайн збігаються тема й місцевість. Але урок пропонується наживо."
+              }
+            },
+            {
+              "id": "possibility",
+              "label": "Можливість",
+              "durationMs": 2400,
+              "edges": [
+                {
+                  "from": "persona-u1",
+                  "to": "pin-city",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-b",
+                  "to": "pin-city",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-u1",
+                  "to": "encounter-topic",
+                  "state": "match"
+                },
+                {
+                  "from": "persona-b",
+                  "to": "encounter-topic",
+                  "state": "match"
+                },
+                {
+                  "from": "persona-a",
+                  "to": "encounter-topic",
+                  "state": "blocked"
+                }
+              ],
+              "outcome": {
+                "title": "Зустріньтеся для уроку.",
+                "detail": "Один учень хоче займатися онлайн. На запропонований вами урок може прийти учень із вашого району."
+              }
+            }
+          ]
+        }
+      ],
+      "source": {
+        "catalog": "OZ-FOLD-CATALOG-001",
+        "section": "local-virtual",
+        "scenario": "modes-04",
+        "configuration": {
+          "seed": 1425,
+          "personas": [
+            {
+              "id": "u1",
+              "color": "#e4d59e",
+              "side": "left",
+              "face": null,
+              "variant": 0,
+              "owner": "you",
+              "index": 1,
+              "labelKey": "modes-04.persona.u1.name"
+            },
+            {
+              "id": "a",
+              "color": "#b7cda7",
+              "side": "right",
+              "face": 4,
+              "variant": 2,
+              "owner": "a",
+              "index": 1,
+              "labelKey": "modes-04.persona.a.name"
+            },
+            {
+              "id": "b",
+              "color": "#c9b9f0",
+              "side": "right",
+              "face": 3,
+              "variant": 2,
+              "owner": "b",
+              "index": 2,
+              "labelKey": "modes-04.persona.b.name"
+            }
+          ],
+          "pins": [
+            {
+              "id": "city",
+              "land": "school",
+              "icon": "",
+              "r": 0.3,
+              "labelKey": "modes-04.pin.city.label"
+            }
+          ],
+          "order": [
+            "city"
+          ],
+          "links": [
+            {
+              "id": "wire0",
+              "person": "u1",
+              "pin": "city",
+              "side": "left",
+              "items": [
+                {
+                  "what": "GUITAR",
+                  "role": "offering",
+                  "sym": "learn",
+                  "color": "#8cd4e9",
+                  "mode": "LOCAL",
+                  "refinement": "EXPERTISE",
+                  "txId": "modes-04.tx.01-01",
+                  "topicId": "demo.topic.guitar",
+                  "interest": "EXPLORE",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "modes-04.human.you"
+            },
+            {
+              "id": "wire1",
+              "person": "a",
+              "pin": "city",
+              "side": "right",
+              "items": [
+                {
+                  "what": "GUITAR",
+                  "role": "exploring",
+                  "sym": "learn",
+                  "color": "#8cd4e9",
+                  "mode": "VIRTUAL",
+                  "refinement": "LEARNING",
+                  "txId": "modes-04.tx.02-01",
+                  "topicId": "demo.topic.guitar",
+                  "interest": "EXPLORE",
+                  "participation": "VIRTUAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "modes-04.human.a"
+            },
+            {
+              "id": "wire2",
+              "person": "b",
+              "pin": "city",
+              "side": "right",
+              "items": [
+                {
+                  "what": "GUITAR",
+                  "role": "exploring",
+                  "sym": "learn",
+                  "color": "#8cd4e9",
+                  "mode": "LOCAL",
+                  "refinement": "LEARNING",
+                  "txId": "modes-04.tx.03-01",
+                  "topicId": "demo.topic.guitar",
+                  "interest": "EXPLORE",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "modes-04.human.b"
+            }
+          ],
+          "extended": "gallery",
+          "catalogId": "modes-04",
+          "editorial": {
+            "title_key": "modes-04.title",
+            "caption_key": "modes-04.caption",
+            "secondary_caption_key": "modes-04.secondary-caption",
+            "story_key": "modes-04.story",
+            "realization_key": "modes-04.realization",
+            "selection_reason_key": "modes-04.selection-reason",
+            "accessible_summary_key": "modes-04.accessible-summary"
+          },
+          "encounterOrder": [
+            {
+              "id": "modes-04.encounter.01",
+              "items": [
+                "modes-04.tx.01-01",
+                "modes-04.tx.03-01"
+              ],
+              "wires": [
+                "wire0",
+                "wire2"
+              ]
+            }
+          ]
+        },
+        "editorial": {
+          "title": "Choose how to meet",
+          "caption": "Same guitar. Different expectations.",
+          "secondary_caption": "Compatible participation modes matter.",
+          "story": "You offer guitar guidance in person. One learner wants a virtual encounter; another wants to meet physically. All select the same city, but only the local learner has a compatible participation mode.",
+          "realization": "A shared Topic, role counterpart and area are insufficient when participation modes disagree.",
+          "selection_reason": "The visible non-match makes the mode constraint explicit with only one additional participant.",
+          "accessible_summary": "You offer guitar guidance in person. One learner wants a virtual encounter; another wants to meet physically. All select the same city, but only the local learner has a compatible participation mode. This is a fictional illustration, not live network activity."
+        },
+        "humanLabels": {
+          "you": "You",
+          "a": "Online learner",
+          "b": "Local learner"
+        },
+        "personaLabels": {
+          "u1": "You · guitar player",
+          "a": "Online learner",
+          "b": "Local learner"
+        },
+        "placeLabels": {
+          "city": "My city"
+        },
+        "branches": [],
+        "participation": [
+          {
+            "txId": "modes-04.tx.01-01",
+            "wire": "wire0",
+            "persona": "u1",
+            "human": "modes-04.human.you",
+            "pin": "city",
+            "domain": "demo.metro",
+            "topic": "demo.topic.guitar",
+            "role": "expertise",
+            "part": "EXPLORE",
+            "mode": "LOCAL"
+          },
+          {
+            "txId": "modes-04.tx.02-01",
+            "wire": "wire1",
+            "persona": "a",
+            "human": "modes-04.human.a",
+            "pin": "city",
+            "domain": "demo.metro",
+            "topic": "demo.topic.guitar",
+            "role": "learning",
+            "part": "EXPLORE",
+            "mode": "VIRTUAL"
+          },
+          {
+            "txId": "modes-04.tx.03-01",
+            "wire": "wire2",
+            "persona": "b",
+            "human": "modes-04.human.b",
+            "pin": "city",
+            "domain": "demo.metro",
+            "topic": "demo.topic.guitar",
+            "role": "learning",
+            "part": "EXPLORE",
+            "mode": "LOCAL"
+          }
+        ],
+        "interaction": {
+          "scenarioTabs": "Proposition selector, same source catalog IDs",
+          "encounterTimeline": "Ordered scenario chooser with matched participants and timed stages",
+          "pinAndPersonaFocus": "Selectable graph nodes and their relevant connections",
+          "pause": "Page content play and pause control while tickers continue"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,7172 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://0pz.me/assets/roles-master-001/roles-master.schema.json",
+  "title": "Opportunity Zone Roles MASTER 1.0.0",
+  "description": "Complete eighteen-Role creative package. Stable canonical IDs, group structure and versioned content depth are fixed; authored wording, script, typography, colors and writing direction remain localizable.",
+  "$comment": "JSON Schema validates shape, canonical Role membership, group ownership and content counts. Production semantic validation must additionally compare duplicated scene/source text and combo records, resolve href/art assets, check sourceLabel/Topic membership against the catalog, validate native-language completeness, and exercise the renderer.",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "oz.roles.master/1"
+    },
+    "id": {
+      "const": "OZ-ROLES-MASTER-001"
+    },
+    "version": {
+      "const": "1.0.0"
+    },
+    "_ozResource": {
+      "type": "string",
+      "pattern": "^\\d{3,}$"
+    },
+    "locale": {
+      "$ref": "#/$defs/locale"
+    },
+    "groups": {
+      "type": "array",
+      "minItems": 6,
+      "maxItems": 6,
+      "prefixItems": [
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "const": "looking-for"
+            },
+            "label": {
+              "$ref": "#/$defs/text"
+            },
+            "roles": {
+              "const": [
+                "looking-for",
+                "seek-help",
+                "answers"
+              ]
+            }
+          },
+          "required": [
+            "id",
+            "label",
+            "roles"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "const": "offering"
+            },
+            "label": {
+              "$ref": "#/$defs/text"
+            },
+            "roles": {
+              "const": [
+                "offering",
+                "offer-help",
+                "expertise"
+              ]
+            }
+          },
+          "required": [
+            "id",
+            "label",
+            "roles"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "const": "expressing"
+            },
+            "label": {
+              "$ref": "#/$defs/text"
+            },
+            "roles": {
+              "const": [
+                "expressing",
+                "opinions",
+                "experiences"
+              ]
+            }
+          },
+          "required": [
+            "id",
+            "label",
+            "roles"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "const": "exploring"
+            },
+            "label": {
+              "$ref": "#/$defs/text"
+            },
+            "roles": {
+              "const": [
+                "exploring",
+                "learning",
+                "debating"
+              ]
+            }
+          },
+          "required": [
+            "id",
+            "label",
+            "roles"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "const": "connecting"
+            },
+            "label": {
+              "$ref": "#/$defs/text"
+            },
+            "roles": {
+              "const": [
+                "connecting",
+                "companionship",
+                "networking"
+              ]
+            }
+          },
+          "required": [
+            "id",
+            "label",
+            "roles"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "const": "creating"
+            },
+            "label": {
+              "$ref": "#/$defs/text"
+            },
+            "roles": {
+              "const": [
+                "creating",
+                "collaborating",
+                "organizing"
+              ]
+            }
+          },
+          "required": [
+            "id",
+            "label",
+            "roles"
+          ],
+          "additionalProperties": false
+        }
+      ],
+      "items": false
+    },
+    "canonicalClient": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "const": "085"
+        },
+        "source": {
+          "const": "/app/assets/index.js"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "semantics": {
+          "$ref": "#/$defs/text"
+        },
+        "changes": {
+          "const": false
+        }
+      },
+      "required": [
+        "version",
+        "source",
+        "sha256",
+        "semantics",
+        "changes"
+      ],
+      "additionalProperties": false
+    },
+    "roles": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/role"
+      },
+      "minItems": 18,
+      "maxItems": 18,
+      "prefixItems": [
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/role"
+            },
+            {
+              "properties": {
+                "id": {
+                  "const": "looking-for"
+                }
+              },
+              "required": [
+                "id"
+              ]
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/role"
+            },
+            {
+              "properties": {
+                "id": {
+                  "const": "seek-help"
+                }
+              },
+              "required": [
+                "id"
+              ]
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/role"
+            },
+            {
+              "properties": {
+                "id": {
+                  "const": "answers"
+                }
+              },
+              "required": [
+                "id"
+              ]
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/role"
+            },
+            {
+              "properties": {
+                "id": {
+                  "const": "offering"
+                }
+              },
+              "required": [
+                "id"
+              ]
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/role"
+            },
+            {
+              "properties": {
+                "id": {
+                  "const": "offer-help"
+                }
+              },
+              "required": [
+                "id"
+              ]
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/role"
+            },
+            {
+              "properties": {
+                "id": {
+                  "const": "expertise"
+                }
+              },
+              "required": [
+                "id"
+              ]
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/role"
+            },
+            {
+              "properties": {
+                "id": {
+                  "const": "expressing"
+                }
+              },
+              "required": [
+                "id"
+              ]
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/role"
+            },
+            {
+              "properties": {
+                "id": {
+                  "const": "opinions"
+                }
+              },
+              "required": [
+                "id"
+              ]
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/role"
+            },
+            {
+              "properties": {
+                "id": {
+                  "const": "experiences"
+                }
+              },
+              "required": [
+                "id"
+              ]
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/role"
+            },
+            {
+              "properties": {
+                "id": {
+                  "const": "exploring"
+                }
+              },
+              "required": [
+                "id"
+              ]
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/role"
+            },
+            {
+              "properties": {
+                "id": {
+                  "const": "learning"
+                }
+              },
+              "required": [
+                "id"
+              ]
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/role"
+            },
+            {
+              "properties": {
+                "id": {
+                  "const": "debating"
+                }
+              },
+              "required": [
+                "id"
+              ]
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/role"
+            },
+            {
+              "properties": {
+                "id": {
+                  "const": "connecting"
+                }
+              },
+              "required": [
+                "id"
+              ]
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/role"
+            },
+            {
+              "properties": {
+                "id": {
+                  "const": "companionship"
+                }
+              },
+              "required": [
+                "id"
+              ]
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/role"
+            },
+            {
+              "properties": {
+                "id": {
+                  "const": "networking"
+                }
+              },
+              "required": [
+                "id"
+              ]
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/role"
+            },
+            {
+              "properties": {
+                "id": {
+                  "const": "creating"
+                }
+              },
+              "required": [
+                "id"
+              ]
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/role"
+            },
+            {
+              "properties": {
+                "id": {
+                  "const": "collaborating"
+                }
+              },
+              "required": [
+                "id"
+              ]
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/role"
+            },
+            {
+              "properties": {
+                "id": {
+                  "const": "organizing"
+                }
+              },
+              "required": [
+                "id"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "combinations": {
+      "$ref": "#/$defs/combinations"
+    },
+    "homepageScenes": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/scene"
+      },
+      "minItems": 18,
+      "maxItems": 18,
+      "prefixItems": [
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/scene"
+            },
+            {
+              "properties": {
+                "id": {
+                  "const": "looking-for"
+                }
+              },
+              "required": [
+                "id"
+              ]
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/scene"
+            },
+            {
+              "properties": {
+                "id": {
+                  "const": "seek-help"
+                }
+              },
+              "required": [
+                "id"
+              ]
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/scene"
+            },
+            {
+              "properties": {
+                "id": {
+                  "const": "answers"
+                }
+              },
+              "required": [
+                "id"
+              ]
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/scene"
+            },
+            {
+              "properties": {
+                "id": {
+                  "const": "offering"
+                }
+              },
+              "required": [
+                "id"
+              ]
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/scene"
+            },
+            {
+              "properties": {
+                "id": {
+                  "const": "offer-help"
+                }
+              },
+              "required": [
+                "id"
+              ]
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/scene"
+            },
+            {
+              "properties": {
+                "id": {
+                  "const": "expertise"
+                }
+              },
+              "required": [
+                "id"
+              ]
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/scene"
+            },
+            {
+              "properties": {
+                "id": {
+                  "const": "expressing"
+                }
+              },
+              "required": [
+                "id"
+              ]
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/scene"
+            },
+            {
+              "properties": {
+                "id": {
+                  "const": "opinions"
+                }
+              },
+              "required": [
+                "id"
+              ]
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/scene"
+            },
+            {
+              "properties": {
+                "id": {
+                  "const": "experiences"
+                }
+              },
+              "required": [
+                "id"
+              ]
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/scene"
+            },
+            {
+              "properties": {
+                "id": {
+                  "const": "exploring"
+                }
+              },
+              "required": [
+                "id"
+              ]
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/scene"
+            },
+            {
+              "properties": {
+                "id": {
+                  "const": "learning"
+                }
+              },
+              "required": [
+                "id"
+              ]
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/scene"
+            },
+            {
+              "properties": {
+                "id": {
+                  "const": "debating"
+                }
+              },
+              "required": [
+                "id"
+              ]
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/scene"
+            },
+            {
+              "properties": {
+                "id": {
+                  "const": "connecting"
+                }
+              },
+              "required": [
+                "id"
+              ]
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/scene"
+            },
+            {
+              "properties": {
+                "id": {
+                  "const": "companionship"
+                }
+              },
+              "required": [
+                "id"
+              ]
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/scene"
+            },
+            {
+              "properties": {
+                "id": {
+                  "const": "networking"
+                }
+              },
+              "required": [
+                "id"
+              ]
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/scene"
+            },
+            {
+              "properties": {
+                "id": {
+                  "const": "creating"
+                }
+              },
+              "required": [
+                "id"
+              ]
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/scene"
+            },
+            {
+              "properties": {
+                "id": {
+                  "const": "collaborating"
+                }
+              },
+              "required": [
+                "id"
+              ]
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/scene"
+            },
+            {
+              "properties": {
+                "id": {
+                  "const": "organizing"
+                }
+              },
+              "required": [
+                "id"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "ticker": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/tickerItem"
+      },
+      "minItems": 3,
+      "maxItems": 3,
+      "prefixItems": [
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/tickerItem"
+            },
+            {
+              "properties": {
+                "id": {
+                  "const": "roles-01"
+                }
+              },
+              "required": [
+                "id"
+              ]
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/tickerItem"
+            },
+            {
+              "properties": {
+                "id": {
+                  "const": "roles-02"
+                }
+              },
+              "required": [
+                "id"
+              ]
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/tickerItem"
+            },
+            {
+              "properties": {
+                "id": {
+                  "const": "roles-03"
+                }
+              },
+              "required": [
+                "id"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "status": {
+      "type": "object",
+      "properties": {
+        "editorial": {
+          "$ref": "#/$defs/text"
+        },
+        "implementation": {
+          "$ref": "#/$defs/text"
+        },
+        "founderAcceptance": {
+          "$ref": "#/$defs/text"
+        },
+        "productionDeployment": {
+          "$ref": "#/$defs/text"
+        }
+      },
+      "required": [
+        "editorial",
+        "implementation",
+        "founderAcceptance",
+        "productionDeployment"
+      ],
+      "additionalProperties": false
+    },
+    "ui": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "$ref": "#/$defs/text"
+      },
+      "description": "Complete localized shared Role-page and gallery interface/editorial copy. Descriptive string keys remain stable; all values are nonblank strings. Completeness against the authored UI inventory is a semantic build gate."
+    },
+    "schemaRefs": {
+      "type": "object",
+      "properties": {
+        "master": {
+          "const": "/assets/roles-master-001/roles-master.schema.json"
+        },
+        "combinations": {
+          "const": "/assets/roles-master-001/roles-combinations.schema.json"
+        }
+      },
+      "required": [
+        "master",
+        "combinations"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "schema",
+    "id",
+    "version",
+    "_ozResource",
+    "locale",
+    "groups",
+    "canonicalClient",
+    "roles",
+    "combinations",
+    "homepageScenes",
+    "ticker",
+    "status",
+    "ui",
+    "schemaRefs"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "text": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S",
+      "description": "Complete nonblank editorial text. No script, case, alphabet or English wording is prescribed."
+    },
+    "roleId": {
+      "type": "string",
+      "enum": [
+        "looking-for",
+        "seek-help",
+        "answers",
+        "offering",
+        "offer-help",
+        "expertise",
+        "expressing",
+        "opinions",
+        "experiences",
+        "exploring",
+        "learning",
+        "debating",
+        "connecting",
+        "companionship",
+        "networking",
+        "creating",
+        "collaborating",
+        "organizing"
+      ]
+    },
+    "groupId": {
+      "type": "string",
+      "enum": [
+        "looking-for",
+        "offering",
+        "expressing",
+        "exploring",
+        "connecting",
+        "creating"
+      ]
+    },
+    "localHref": {
+      "type": "string",
+      "format": "uri-reference",
+      "pattern": "^/(?!/)[^\\s]*$"
+    },
+    "artwork": {
+      "type": "string",
+      "format": "uri-reference",
+      "pattern": "^/(?!/)[^\\s?#]+\\.svg$",
+      "description": "Deployment-relative decorative SVG reference; exact asset existence and hashes are checked by production QA."
+    },
+    "topicId": {
+      "type": "string",
+      "pattern": "^(?:oz|act|l2):[a-z0-9][a-z0-9:._/-]{0,190}$",
+      "description": "Canonical topic syntax. Verify existence and sourceLabel against the selected authoritative catalog as a semantic gate."
+    },
+    "roleSet": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/roleId"
+      },
+      "minItems": 1,
+      "maxItems": 18,
+      "uniqueItems": true
+    },
+    "multiRoleSet": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/roleId"
+      },
+      "minItems": 2,
+      "maxItems": 18,
+      "uniqueItems": true
+    },
+    "cssVariables": {
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^--[a-zA-Z0-9-]+$"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/text"
+      },
+      "description": "CSS custom-property values are strings. Font names, palettes and sizing remain adaptable to a writing system."
+    },
+    "identityVariables": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/cssVariables"
+        },
+        {
+          "required": [
+            "--ex-paper",
+            "--ex-ink",
+            "--ex-accent",
+            "--ex-muted",
+            "--ex-type",
+            "--ex-angle",
+            "--ex-weight",
+            "--ex-slant",
+            "--ex-size",
+            "--ex-c-type",
+            "--ex-c-angle",
+            "--ex-c-weight",
+            "--ex-c-slant",
+            "--ex-c-fg",
+            "--ex-c-bg"
+          ]
+        }
+      ]
+    },
+    "locale": {
+      "type": "object",
+      "properties": {
+        "language": {
+          "type": "string",
+          "pattern": "^[A-Za-z]{2,8}(?:-[A-Za-z0-9]{1,8})*$"
+        },
+        "edition": {
+          "$ref": "#/$defs/text"
+        },
+        "direction": {
+          "enum": [
+            "ltr",
+            "rtl"
+          ]
+        },
+        "typographyOverrides": {
+          "$ref": "#/$defs/cssVariables"
+        },
+        "editorialOverrides": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/text"
+          }
+        }
+      },
+      "required": [
+        "language",
+        "edition",
+        "direction",
+        "typographyOverrides",
+        "editorialOverrides"
+      ],
+      "additionalProperties": false
+    },
+    "style": {
+      "type": "object",
+      "properties": {
+        "reference": {
+          "$ref": "#/$defs/text"
+        },
+        "composition": {
+          "enum": [
+            "center",
+            "margin",
+            "stack",
+            "split",
+            "frame",
+            "ticket",
+            "diagonal",
+            "banner"
+          ]
+        },
+        "variables": {
+          "$ref": "#/$defs/identityVariables"
+        }
+      },
+      "required": [
+        "reference",
+        "composition",
+        "variables"
+      ],
+      "additionalProperties": false
+    },
+    "visual": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/roleId"
+        },
+        "emoji": {
+          "$ref": "#/$defs/text"
+        },
+        "style": {
+          "$ref": "#/$defs/style"
+        },
+        "artwork": {
+          "$ref": "#/$defs/artwork"
+        },
+        "designNotes": {
+          "type": "object",
+          "properties": {
+            "typography": {
+              "$ref": "#/$defs/text"
+            },
+            "palette": {
+              "$ref": "#/$defs/text"
+            },
+            "motif": {
+              "$ref": "#/$defs/text"
+            },
+            "composition": {
+              "$ref": "#/$defs/text"
+            },
+            "personality": {
+              "$ref": "#/$defs/text"
+            }
+          },
+          "required": [
+            "typography",
+            "palette",
+            "motif",
+            "composition",
+            "personality"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "id",
+        "emoji",
+        "style",
+        "artwork",
+        "designNotes"
+      ],
+      "additionalProperties": false
+    },
+    "navInvitation": {
+      "type": "object",
+      "properties": {
+        "destination": {
+          "type": "string",
+          "enum": [
+            "opportunities",
+            "moods",
+            "intentions",
+            "open-horizons",
+            "personas",
+            "discovery",
+            "interests",
+            "world-of-possibilities",
+            "local-virtual",
+            "geo",
+            "how-it-works",
+            "for-humans",
+            "about",
+            "developers",
+            "roles"
+          ]
+        },
+        "text": {
+          "$ref": "#/$defs/text"
+        }
+      },
+      "required": [
+        "destination",
+        "text"
+      ],
+      "additionalProperties": false
+    },
+    "sourceHomepageCase": {
+      "type": "object",
+      "properties": {
+        "text": {
+          "$ref": "#/$defs/text"
+        },
+        "topic": {
+          "$ref": "#/$defs/topicId"
+        },
+        "sourceLabel": {
+          "$ref": "#/$defs/text"
+        }
+      },
+      "required": [
+        "text",
+        "topic",
+        "sourceLabel"
+      ],
+      "additionalProperties": false
+    },
+    "detailedCase": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "$ref": "#/$defs/text"
+        },
+        "body": {
+          "$ref": "#/$defs/text"
+        },
+        "topic": {
+          "$ref": "#/$defs/topicId"
+        },
+        "sourceLabel": {
+          "$ref": "#/$defs/text"
+        },
+        "otherRoles": {
+          "$ref": "#/$defs/roleSet"
+        }
+      },
+      "required": [
+        "title",
+        "body",
+        "topic",
+        "sourceLabel",
+        "otherRoles"
+      ],
+      "additionalProperties": false
+    },
+    "sourceHomepage": {
+      "type": "object",
+      "properties": {
+        "headline": {
+          "$ref": "#/$defs/text"
+        },
+        "navigation": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/navInvitation"
+          },
+          "minItems": 1,
+          "maxItems": 2
+        },
+        "useCases": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/sourceHomepageCase"
+          },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "mapIndex": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 3
+        }
+      },
+      "required": [
+        "headline",
+        "navigation",
+        "useCases",
+        "mapIndex"
+      ],
+      "additionalProperties": false
+    },
+    "sourceWithin": {
+      "type": "object",
+      "properties": {
+        "roles": {
+          "$ref": "#/$defs/multiRoleSet"
+        },
+        "title": {
+          "$ref": "#/$defs/text"
+        },
+        "body": {
+          "$ref": "#/$defs/text"
+        },
+        "topic": {
+          "$ref": "#/$defs/topicId"
+        }
+      },
+      "required": [
+        "roles",
+        "title",
+        "body",
+        "topic"
+      ],
+      "additionalProperties": false
+    },
+    "sourceBetween": {
+      "type": "object",
+      "properties": {
+        "from": {
+          "$ref": "#/$defs/roleSet"
+        },
+        "to": {
+          "$ref": "#/$defs/roleSet"
+        },
+        "title": {
+          "$ref": "#/$defs/text"
+        },
+        "body": {
+          "$ref": "#/$defs/text"
+        },
+        "topic": {
+          "$ref": "#/$defs/topicId"
+        }
+      },
+      "required": [
+        "from",
+        "to",
+        "title",
+        "body",
+        "topic"
+      ],
+      "additionalProperties": false
+    },
+    "sourceCombinations": {
+      "type": "object",
+      "properties": {
+        "within": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/sourceWithin"
+          },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "between": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/sourceBetween"
+          },
+          "minItems": 3,
+          "maxItems": 3
+        }
+      },
+      "required": [
+        "within",
+        "between"
+      ],
+      "additionalProperties": false
+    },
+    "relatedExpression": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "family": {
+              "const": "moods"
+            },
+            "id": {
+              "type": "string",
+              "enum": [
+                "soft",
+                "yolo",
+                "locked-in",
+                "soggy",
+                "off-leash",
+                "nosy",
+                "heated",
+                "in-my-feels",
+                "gremlin",
+                "buffering",
+                "delulu",
+                "glitching",
+                "itchy",
+                "on-read",
+                "npc",
+                "feral",
+                "unhinged",
+                "edgelord",
+                "cracked",
+                "toxic",
+                "haunted",
+                "404",
+                "manic",
+                "thriller"
+              ]
+            },
+            "reason": {
+              "$ref": "#/$defs/text"
+            }
+          },
+          "required": [
+            "family",
+            "id",
+            "reason"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "family": {
+              "const": "intentions"
+            },
+            "id": {
+              "type": "string",
+              "enum": [
+                "no-filter",
+                "rabbit-hole",
+                "get-close",
+                "main-character",
+                "roll-the-dice",
+                "dissect",
+                "ally-up",
+                "finesse",
+                "provoke",
+                "spill",
+                "ghost",
+                "guard-dog",
+                "4d-chess",
+                "lurk",
+                "cope",
+                "bounce",
+                "fafo",
+                "pay-up",
+                "scorched-earth",
+                "gaslight",
+                "submit",
+                "sabotage",
+                "seduce",
+                "no-safeword"
+              ]
+            },
+            "reason": {
+              "$ref": "#/$defs/text"
+            }
+          },
+          "required": [
+            "family",
+            "id",
+            "reason"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "role": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/text"
+        },
+        "definition": {
+          "$ref": "#/$defs/text"
+        },
+        "description": {
+          "$ref": "#/$defs/text"
+        },
+        "primarySlogan": {
+          "$ref": "#/$defs/text"
+        },
+        "id": {
+          "$ref": "#/$defs/roleId"
+        },
+        "family": {
+          "const": "roles"
+        },
+        "group": {
+          "$ref": "#/$defs/groupId"
+        },
+        "href": {
+          "$ref": "#/$defs/localHref"
+        },
+        "slogans": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/text"
+          },
+          "minItems": 18,
+          "maxItems": 18,
+          "uniqueItems": true
+        },
+        "interpretations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/text"
+          },
+          "minItems": 12,
+          "maxItems": 12,
+          "uniqueItems": true
+        },
+        "thoughts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/text"
+          },
+          "minItems": 20,
+          "maxItems": 20,
+          "uniqueItems": true
+        },
+        "situations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/text"
+          },
+          "minItems": 12,
+          "maxItems": 12,
+          "uniqueItems": true
+        },
+        "inTheWild": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/text"
+          },
+          "minItems": 8,
+          "maxItems": 8,
+          "uniqueItems": true
+        },
+        "withAnother": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/text"
+          },
+          "minItems": 6,
+          "maxItems": 6,
+          "uniqueItems": true
+        },
+        "starters": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/text"
+          },
+          "minItems": 6,
+          "maxItems": 6,
+          "uniqueItems": true
+        },
+        "homepage": {
+          "$ref": "#/$defs/sourceHomepage"
+        },
+        "useCases": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/detailedCase"
+          },
+          "minItems": 6,
+          "maxItems": 6
+        },
+        "combinations": {
+          "$ref": "#/$defs/sourceCombinations"
+        },
+        "relatedExpressions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/relatedExpression"
+          },
+          "minItems": 2,
+          "maxItems": 2,
+          "uniqueItems": true
+        },
+        "visual": {
+          "$ref": "#/$defs/visual"
+        }
+      },
+      "required": [
+        "name",
+        "definition",
+        "description",
+        "primarySlogan",
+        "id",
+        "family",
+        "group",
+        "href",
+        "slogans",
+        "interpretations",
+        "thoughts",
+        "situations",
+        "inTheWild",
+        "withAnother",
+        "starters",
+        "homepage",
+        "useCases",
+        "combinations",
+        "relatedExpressions",
+        "visual"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "id": {
+                "const": "looking-for"
+              }
+            },
+            "required": [
+              "id"
+            ]
+          },
+          "then": {
+            "properties": {
+              "group": {
+                "const": "looking-for"
+              },
+              "visual": {
+                "properties": {
+                  "id": {
+                    "const": "looking-for"
+                  }
+                }
+              },
+              "combinations": {
+                "properties": {
+                  "within": {
+                    "items": {
+                      "properties": {
+                        "roles": {
+                          "type": "array",
+                          "contains": {
+                            "const": "looking-for"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "between": {
+                    "items": {
+                      "properties": {
+                        "from": {
+                          "type": "array",
+                          "contains": {
+                            "const": "looking-for"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "id": {
+                "const": "seek-help"
+              }
+            },
+            "required": [
+              "id"
+            ]
+          },
+          "then": {
+            "properties": {
+              "group": {
+                "const": "looking-for"
+              },
+              "visual": {
+                "properties": {
+                  "id": {
+                    "const": "seek-help"
+                  }
+                }
+              },
+              "combinations": {
+                "properties": {
+                  "within": {
+                    "items": {
+                      "properties": {
+                        "roles": {
+                          "type": "array",
+                          "contains": {
+                            "const": "seek-help"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "between": {
+                    "items": {
+                      "properties": {
+                        "from": {
+                          "type": "array",
+                          "contains": {
+                            "const": "seek-help"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "id": {
+                "const": "answers"
+              }
+            },
+            "required": [
+              "id"
+            ]
+          },
+          "then": {
+            "properties": {
+              "group": {
+                "const": "looking-for"
+              },
+              "visual": {
+                "properties": {
+                  "id": {
+                    "const": "answers"
+                  }
+                }
+              },
+              "combinations": {
+                "properties": {
+                  "within": {
+                    "items": {
+                      "properties": {
+                        "roles": {
+                          "type": "array",
+                          "contains": {
+                            "const": "answers"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "between": {
+                    "items": {
+                      "properties": {
+                        "from": {
+                          "type": "array",
+                          "contains": {
+                            "const": "answers"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "id": {
+                "const": "offering"
+              }
+            },
+            "required": [
+              "id"
+            ]
+          },
+          "then": {
+            "properties": {
+              "group": {
+                "const": "offering"
+              },
+              "visual": {
+                "properties": {
+                  "id": {
+                    "const": "offering"
+                  }
+                }
+              },
+              "combinations": {
+                "properties": {
+                  "within": {
+                    "items": {
+                      "properties": {
+                        "roles": {
+                          "type": "array",
+                          "contains": {
+                            "const": "offering"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "between": {
+                    "items": {
+                      "properties": {
+                        "from": {
+                          "type": "array",
+                          "contains": {
+                            "const": "offering"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "id": {
+                "const": "offer-help"
+              }
+            },
+            "required": [
+              "id"
+            ]
+          },
+          "then": {
+            "properties": {
+              "group": {
+                "const": "offering"
+              },
+              "visual": {
+                "properties": {
+                  "id": {
+                    "const": "offer-help"
+                  }
+                }
+              },
+              "combinations": {
+                "properties": {
+                  "within": {
+                    "items": {
+                      "properties": {
+                        "roles": {
+                          "type": "array",
+                          "contains": {
+                            "const": "offer-help"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "between": {
+                    "items": {
+                      "properties": {
+                        "from": {
+                          "type": "array",
+                          "contains": {
+                            "const": "offer-help"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "id": {
+                "const": "expertise"
+              }
+            },
+            "required": [
+              "id"
+            ]
+          },
+          "then": {
+            "properties": {
+              "group": {
+                "const": "offering"
+              },
+              "visual": {
+                "properties": {
+                  "id": {
+                    "const": "expertise"
+                  }
+                }
+              },
+              "combinations": {
+                "properties": {
+                  "within": {
+                    "items": {
+                      "properties": {
+                        "roles": {
+                          "type": "array",
+                          "contains": {
+                            "const": "expertise"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "between": {
+                    "items": {
+                      "properties": {
+                        "from": {
+                          "type": "array",
+                          "contains": {
+                            "const": "expertise"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "id": {
+                "const": "expressing"
+              }
+            },
+            "required": [
+              "id"
+            ]
+          },
+          "then": {
+            "properties": {
+              "group": {
+                "const": "expressing"
+              },
+              "visual": {
+                "properties": {
+                  "id": {
+                    "const": "expressing"
+                  }
+                }
+              },
+              "combinations": {
+                "properties": {
+                  "within": {
+                    "items": {
+                      "properties": {
+                        "roles": {
+                          "type": "array",
+                          "contains": {
+                            "const": "expressing"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "between": {
+                    "items": {
+                      "properties": {
+                        "from": {
+                          "type": "array",
+                          "contains": {
+                            "const": "expressing"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "id": {
+                "const": "opinions"
+              }
+            },
+            "required": [
+              "id"
+            ]
+          },
+          "then": {
+            "properties": {
+              "group": {
+                "const": "expressing"
+              },
+              "visual": {
+                "properties": {
+                  "id": {
+                    "const": "opinions"
+                  }
+                }
+              },
+              "combinations": {
+                "properties": {
+                  "within": {
+                    "items": {
+                      "properties": {
+                        "roles": {
+                          "type": "array",
+                          "contains": {
+                            "const": "opinions"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "between": {
+                    "items": {
+                      "properties": {
+                        "from": {
+                          "type": "array",
+                          "contains": {
+                            "const": "opinions"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "id": {
+                "const": "experiences"
+              }
+            },
+            "required": [
+              "id"
+            ]
+          },
+          "then": {
+            "properties": {
+              "group": {
+                "const": "expressing"
+              },
+              "visual": {
+                "properties": {
+                  "id": {
+                    "const": "experiences"
+                  }
+                }
+              },
+              "combinations": {
+                "properties": {
+                  "within": {
+                    "items": {
+                      "properties": {
+                        "roles": {
+                          "type": "array",
+                          "contains": {
+                            "const": "experiences"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "between": {
+                    "items": {
+                      "properties": {
+                        "from": {
+                          "type": "array",
+                          "contains": {
+                            "const": "experiences"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "id": {
+                "const": "exploring"
+              }
+            },
+            "required": [
+              "id"
+            ]
+          },
+          "then": {
+            "properties": {
+              "group": {
+                "const": "exploring"
+              },
+              "visual": {
+                "properties": {
+                  "id": {
+                    "const": "exploring"
+                  }
+                }
+              },
+              "combinations": {
+                "properties": {
+                  "within": {
+                    "items": {
+                      "properties": {
+                        "roles": {
+                          "type": "array",
+                          "contains": {
+                            "const": "exploring"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "between": {
+                    "items": {
+                      "properties": {
+                        "from": {
+                          "type": "array",
+                          "contains": {
+                            "const": "exploring"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "id": {
+                "const": "learning"
+              }
+            },
+            "required": [
+              "id"
+            ]
+          },
+          "then": {
+            "properties": {
+              "group": {
+                "const": "exploring"
+              },
+              "visual": {
+                "properties": {
+                  "id": {
+                    "const": "learning"
+                  }
+                }
+              },
+              "combinations": {
+                "properties": {
+                  "within": {
+                    "items": {
+                      "properties": {
+                        "roles": {
+                          "type": "array",
+                          "contains": {
+                            "const": "learning"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "between": {
+                    "items": {
+                      "properties": {
+                        "from": {
+                          "type": "array",
+                          "contains": {
+                            "const": "learning"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "id": {
+                "const": "debating"
+              }
+            },
+            "required": [
+              "id"
+            ]
+          },
+          "then": {
+            "properties": {
+              "group": {
+                "const": "exploring"
+              },
+              "visual": {
+                "properties": {
+                  "id": {
+                    "const": "debating"
+                  }
+                }
+              },
+              "combinations": {
+                "properties": {
+                  "within": {
+                    "items": {
+                      "properties": {
+                        "roles": {
+                          "type": "array",
+                          "contains": {
+                            "const": "debating"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "between": {
+                    "items": {
+                      "properties": {
+                        "from": {
+                          "type": "array",
+                          "contains": {
+                            "const": "debating"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "id": {
+                "const": "connecting"
+              }
+            },
+            "required": [
+              "id"
+            ]
+          },
+          "then": {
+            "properties": {
+              "group": {
+                "const": "connecting"
+              },
+              "visual": {
+                "properties": {
+                  "id": {
+                    "const": "connecting"
+                  }
+                }
+              },
+              "combinations": {
+                "properties": {
+                  "within": {
+                    "items": {
+                      "properties": {
+                        "roles": {
+                          "type": "array",
+                          "contains": {
+                            "const": "connecting"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "between": {
+                    "items": {
+                      "properties": {
+                        "from": {
+                          "type": "array",
+                          "contains": {
+                            "const": "connecting"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "id": {
+                "const": "companionship"
+              }
+            },
+            "required": [
+              "id"
+            ]
+          },
+          "then": {
+            "properties": {
+              "group": {
+                "const": "connecting"
+              },
+              "visual": {
+                "properties": {
+                  "id": {
+                    "const": "companionship"
+                  }
+                }
+              },
+              "combinations": {
+                "properties": {
+                  "within": {
+                    "items": {
+                      "properties": {
+                        "roles": {
+                          "type": "array",
+                          "contains": {
+                            "const": "companionship"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "between": {
+                    "items": {
+                      "properties": {
+                        "from": {
+                          "type": "array",
+                          "contains": {
+                            "const": "companionship"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "id": {
+                "const": "networking"
+              }
+            },
+            "required": [
+              "id"
+            ]
+          },
+          "then": {
+            "properties": {
+              "group": {
+                "const": "connecting"
+              },
+              "visual": {
+                "properties": {
+                  "id": {
+                    "const": "networking"
+                  }
+                }
+              },
+              "combinations": {
+                "properties": {
+                  "within": {
+                    "items": {
+                      "properties": {
+                        "roles": {
+                          "type": "array",
+                          "contains": {
+                            "const": "networking"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "between": {
+                    "items": {
+                      "properties": {
+                        "from": {
+                          "type": "array",
+                          "contains": {
+                            "const": "networking"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "id": {
+                "const": "creating"
+              }
+            },
+            "required": [
+              "id"
+            ]
+          },
+          "then": {
+            "properties": {
+              "group": {
+                "const": "creating"
+              },
+              "visual": {
+                "properties": {
+                  "id": {
+                    "const": "creating"
+                  }
+                }
+              },
+              "combinations": {
+                "properties": {
+                  "within": {
+                    "items": {
+                      "properties": {
+                        "roles": {
+                          "type": "array",
+                          "contains": {
+                            "const": "creating"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "between": {
+                    "items": {
+                      "properties": {
+                        "from": {
+                          "type": "array",
+                          "contains": {
+                            "const": "creating"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "id": {
+                "const": "collaborating"
+              }
+            },
+            "required": [
+              "id"
+            ]
+          },
+          "then": {
+            "properties": {
+              "group": {
+                "const": "creating"
+              },
+              "visual": {
+                "properties": {
+                  "id": {
+                    "const": "collaborating"
+                  }
+                }
+              },
+              "combinations": {
+                "properties": {
+                  "within": {
+                    "items": {
+                      "properties": {
+                        "roles": {
+                          "type": "array",
+                          "contains": {
+                            "const": "collaborating"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "between": {
+                    "items": {
+                      "properties": {
+                        "from": {
+                          "type": "array",
+                          "contains": {
+                            "const": "collaborating"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "id": {
+                "const": "organizing"
+              }
+            },
+            "required": [
+              "id"
+            ]
+          },
+          "then": {
+            "properties": {
+              "group": {
+                "const": "creating"
+              },
+              "visual": {
+                "properties": {
+                  "id": {
+                    "const": "organizing"
+                  }
+                }
+              },
+              "combinations": {
+                "properties": {
+                  "within": {
+                    "items": {
+                      "properties": {
+                        "roles": {
+                          "type": "array",
+                          "contains": {
+                            "const": "organizing"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "between": {
+                    "items": {
+                      "properties": {
+                        "from": {
+                          "type": "array",
+                          "contains": {
+                            "const": "organizing"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "withinScenario": {
+      "type": "object",
+      "properties": {
+        "roles": {
+          "$ref": "#/$defs/multiRoleSet"
+        },
+        "title": {
+          "$ref": "#/$defs/text"
+        },
+        "body": {
+          "$ref": "#/$defs/text"
+        },
+        "topic": {
+          "$ref": "#/$defs/topicId"
+        },
+        "sourceRole": {
+          "$ref": "#/$defs/roleId"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^within-(?:looking-for|seek-help|answers|offering|offer-help|expertise|expressing|opinions|experiences|exploring|learning|debating|connecting|companionship|networking|creating|collaborating|organizing)-0[1-3]$"
+        },
+        "href": {
+          "$ref": "#/$defs/localHref"
+        }
+      },
+      "required": [
+        "roles",
+        "title",
+        "body",
+        "topic",
+        "sourceRole",
+        "id",
+        "href"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "sourceRole": {
+                "const": "looking-for"
+              }
+            },
+            "required": [
+              "sourceRole"
+            ]
+          },
+          "then": {
+            "properties": {
+              "id": {
+                "pattern": "^within-looking-for-0[1-3]$"
+              },
+              "roles": {
+                "contains": {
+                  "const": "looking-for"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "sourceRole": {
+                "const": "seek-help"
+              }
+            },
+            "required": [
+              "sourceRole"
+            ]
+          },
+          "then": {
+            "properties": {
+              "id": {
+                "pattern": "^within-seek-help-0[1-3]$"
+              },
+              "roles": {
+                "contains": {
+                  "const": "seek-help"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "sourceRole": {
+                "const": "answers"
+              }
+            },
+            "required": [
+              "sourceRole"
+            ]
+          },
+          "then": {
+            "properties": {
+              "id": {
+                "pattern": "^within-answers-0[1-3]$"
+              },
+              "roles": {
+                "contains": {
+                  "const": "answers"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "sourceRole": {
+                "const": "offering"
+              }
+            },
+            "required": [
+              "sourceRole"
+            ]
+          },
+          "then": {
+            "properties": {
+              "id": {
+                "pattern": "^within-offering-0[1-3]$"
+              },
+              "roles": {
+                "contains": {
+                  "const": "offering"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "sourceRole": {
+                "const": "offer-help"
+              }
+            },
+            "required": [
+              "sourceRole"
+            ]
+          },
+          "then": {
+            "properties": {
+              "id": {
+                "pattern": "^within-offer-help-0[1-3]$"
+              },
+              "roles": {
+                "contains": {
+                  "const": "offer-help"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "sourceRole": {
+                "const": "expertise"
+              }
+            },
+            "required": [
+              "sourceRole"
+            ]
+          },
+          "then": {
+            "properties": {
+              "id": {
+                "pattern": "^within-expertise-0[1-3]$"
+              },
+              "roles": {
+                "contains": {
+                  "const": "expertise"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "sourceRole": {
+                "const": "expressing"
+              }
+            },
+            "required": [
+              "sourceRole"
+            ]
+          },
+          "then": {
+            "properties": {
+              "id": {
+                "pattern": "^within-expressing-0[1-3]$"
+              },
+              "roles": {
+                "contains": {
+                  "const": "expressing"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "sourceRole": {
+                "const": "opinions"
+              }
+            },
+            "required": [
+              "sourceRole"
+            ]
+          },
+          "then": {
+            "properties": {
+              "id": {
+                "pattern": "^within-opinions-0[1-3]$"
+              },
+              "roles": {
+                "contains": {
+                  "const": "opinions"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "sourceRole": {
+                "const": "experiences"
+              }
+            },
+            "required": [
+              "sourceRole"
+            ]
+          },
+          "then": {
+            "properties": {
+              "id": {
+                "pattern": "^within-experiences-0[1-3]$"
+              },
+              "roles": {
+                "contains": {
+                  "const": "experiences"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "sourceRole": {
+                "const": "exploring"
+              }
+            },
+            "required": [
+              "sourceRole"
+            ]
+          },
+          "then": {
+            "properties": {
+              "id": {
+                "pattern": "^within-exploring-0[1-3]$"
+              },
+              "roles": {
+                "contains": {
+                  "const": "exploring"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "sourceRole": {
+                "const": "learning"
+              }
+            },
+            "required": [
+              "sourceRole"
+            ]
+          },
+          "then": {
+            "properties": {
+              "id": {
+                "pattern": "^within-learning-0[1-3]$"
+              },
+              "roles": {
+                "contains": {
+                  "const": "learning"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "sourceRole": {
+                "const": "debating"
+              }
+            },
+            "required": [
+              "sourceRole"
+            ]
+          },
+          "then": {
+            "properties": {
+              "id": {
+                "pattern": "^within-debating-0[1-3]$"
+              },
+              "roles": {
+                "contains": {
+                  "const": "debating"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "sourceRole": {
+                "const": "connecting"
+              }
+            },
+            "required": [
+              "sourceRole"
+            ]
+          },
+          "then": {
+            "properties": {
+              "id": {
+                "pattern": "^within-connecting-0[1-3]$"
+              },
+              "roles": {
+                "contains": {
+                  "const": "connecting"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "sourceRole": {
+                "const": "companionship"
+              }
+            },
+            "required": [
+              "sourceRole"
+            ]
+          },
+          "then": {
+            "properties": {
+              "id": {
+                "pattern": "^within-companionship-0[1-3]$"
+              },
+              "roles": {
+                "contains": {
+                  "const": "companionship"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "sourceRole": {
+                "const": "networking"
+              }
+            },
+            "required": [
+              "sourceRole"
+            ]
+          },
+          "then": {
+            "properties": {
+              "id": {
+                "pattern": "^within-networking-0[1-3]$"
+              },
+              "roles": {
+                "contains": {
+                  "const": "networking"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "sourceRole": {
+                "const": "creating"
+              }
+            },
+            "required": [
+              "sourceRole"
+            ]
+          },
+          "then": {
+            "properties": {
+              "id": {
+                "pattern": "^within-creating-0[1-3]$"
+              },
+              "roles": {
+                "contains": {
+                  "const": "creating"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "sourceRole": {
+                "const": "collaborating"
+              }
+            },
+            "required": [
+              "sourceRole"
+            ]
+          },
+          "then": {
+            "properties": {
+              "id": {
+                "pattern": "^within-collaborating-0[1-3]$"
+              },
+              "roles": {
+                "contains": {
+                  "const": "collaborating"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "sourceRole": {
+                "const": "organizing"
+              }
+            },
+            "required": [
+              "sourceRole"
+            ]
+          },
+          "then": {
+            "properties": {
+              "id": {
+                "pattern": "^within-organizing-0[1-3]$"
+              },
+              "roles": {
+                "contains": {
+                  "const": "organizing"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "betweenScenario": {
+      "type": "object",
+      "properties": {
+        "from": {
+          "$ref": "#/$defs/roleSet"
+        },
+        "to": {
+          "$ref": "#/$defs/roleSet"
+        },
+        "title": {
+          "$ref": "#/$defs/text"
+        },
+        "body": {
+          "$ref": "#/$defs/text"
+        },
+        "topic": {
+          "$ref": "#/$defs/topicId"
+        },
+        "sourceRole": {
+          "$ref": "#/$defs/roleId"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^between-(?:looking-for|seek-help|answers|offering|offer-help|expertise|expressing|opinions|experiences|exploring|learning|debating|connecting|companionship|networking|creating|collaborating|organizing)-0[1-3]$"
+        },
+        "href": {
+          "$ref": "#/$defs/localHref"
+        }
+      },
+      "required": [
+        "from",
+        "to",
+        "title",
+        "body",
+        "topic",
+        "sourceRole",
+        "id",
+        "href"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "sourceRole": {
+                "const": "looking-for"
+              }
+            },
+            "required": [
+              "sourceRole"
+            ]
+          },
+          "then": {
+            "properties": {
+              "id": {
+                "pattern": "^between-looking-for-0[1-3]$"
+              },
+              "from": {
+                "contains": {
+                  "const": "looking-for"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "sourceRole": {
+                "const": "seek-help"
+              }
+            },
+            "required": [
+              "sourceRole"
+            ]
+          },
+          "then": {
+            "properties": {
+              "id": {
+                "pattern": "^between-seek-help-0[1-3]$"
+              },
+              "from": {
+                "contains": {
+                  "const": "seek-help"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "sourceRole": {
+                "const": "answers"
+              }
+            },
+            "required": [
+              "sourceRole"
+            ]
+          },
+          "then": {
+            "properties": {
+              "id": {
+                "pattern": "^between-answers-0[1-3]$"
+              },
+              "from": {
+                "contains": {
+                  "const": "answers"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "sourceRole": {
+                "const": "offering"
+              }
+            },
+            "required": [
+              "sourceRole"
+            ]
+          },
+          "then": {
+            "properties": {
+              "id": {
+                "pattern": "^between-offering-0[1-3]$"
+              },
+              "from": {
+                "contains": {
+                  "const": "offering"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "sourceRole": {
+                "const": "offer-help"
+              }
+            },
+            "required": [
+              "sourceRole"
+            ]
+          },
+          "then": {
+            "properties": {
+              "id": {
+                "pattern": "^between-offer-help-0[1-3]$"
+              },
+              "from": {
+                "contains": {
+                  "const": "offer-help"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "sourceRole": {
+                "const": "expertise"
+              }
+            },
+            "required": [
+              "sourceRole"
+            ]
+          },
+          "then": {
+            "properties": {
+              "id": {
+                "pattern": "^between-expertise-0[1-3]$"
+              },
+              "from": {
+                "contains": {
+                  "const": "expertise"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "sourceRole": {
+                "const": "expressing"
+              }
+            },
+            "required": [
+              "sourceRole"
+            ]
+          },
+          "then": {
+            "properties": {
+              "id": {
+                "pattern": "^between-expressing-0[1-3]$"
+              },
+              "from": {
+                "contains": {
+                  "const": "expressing"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "sourceRole": {
+                "const": "opinions"
+              }
+            },
+            "required": [
+              "sourceRole"
+            ]
+          },
+          "then": {
+            "properties": {
+              "id": {
+                "pattern": "^between-opinions-0[1-3]$"
+              },
+              "from": {
+                "contains": {
+                  "const": "opinions"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "sourceRole": {
+                "const": "experiences"
+              }
+            },
+            "required": [
+              "sourceRole"
+            ]
+          },
+          "then": {
+            "properties": {
+              "id": {
+                "pattern": "^between-experiences-0[1-3]$"
+              },
+              "from": {
+                "contains": {
+                  "const": "experiences"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "sourceRole": {
+                "const": "exploring"
+              }
+            },
+            "required": [
+              "sourceRole"
+            ]
+          },
+          "then": {
+            "properties": {
+              "id": {
+                "pattern": "^between-exploring-0[1-3]$"
+              },
+              "from": {
+                "contains": {
+                  "const": "exploring"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "sourceRole": {
+                "const": "learning"
+              }
+            },
+            "required": [
+              "sourceRole"
+            ]
+          },
+          "then": {
+            "properties": {
+              "id": {
+                "pattern": "^between-learning-0[1-3]$"
+              },
+              "from": {
+                "contains": {
+                  "const": "learning"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "sourceRole": {
+                "const": "debating"
+              }
+            },
+            "required": [
+              "sourceRole"
+            ]
+          },
+          "then": {
+            "properties": {
+              "id": {
+                "pattern": "^between-debating-0[1-3]$"
+              },
+              "from": {
+                "contains": {
+                  "const": "debating"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "sourceRole": {
+                "const": "connecting"
+              }
+            },
+            "required": [
+              "sourceRole"
+            ]
+          },
+          "then": {
+            "properties": {
+              "id": {
+                "pattern": "^between-connecting-0[1-3]$"
+              },
+              "from": {
+                "contains": {
+                  "const": "connecting"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "sourceRole": {
+                "const": "companionship"
+              }
+            },
+            "required": [
+              "sourceRole"
+            ]
+          },
+          "then": {
+            "properties": {
+              "id": {
+                "pattern": "^between-companionship-0[1-3]$"
+              },
+              "from": {
+                "contains": {
+                  "const": "companionship"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "sourceRole": {
+                "const": "networking"
+              }
+            },
+            "required": [
+              "sourceRole"
+            ]
+          },
+          "then": {
+            "properties": {
+              "id": {
+                "pattern": "^between-networking-0[1-3]$"
+              },
+              "from": {
+                "contains": {
+                  "const": "networking"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "sourceRole": {
+                "const": "creating"
+              }
+            },
+            "required": [
+              "sourceRole"
+            ]
+          },
+          "then": {
+            "properties": {
+              "id": {
+                "pattern": "^between-creating-0[1-3]$"
+              },
+              "from": {
+                "contains": {
+                  "const": "creating"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "sourceRole": {
+                "const": "collaborating"
+              }
+            },
+            "required": [
+              "sourceRole"
+            ]
+          },
+          "then": {
+            "properties": {
+              "id": {
+                "pattern": "^between-collaborating-0[1-3]$"
+              },
+              "from": {
+                "contains": {
+                  "const": "collaborating"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "sourceRole": {
+                "const": "organizing"
+              }
+            },
+            "required": [
+              "sourceRole"
+            ]
+          },
+          "then": {
+            "properties": {
+              "id": {
+                "pattern": "^between-organizing-0[1-3]$"
+              },
+              "from": {
+                "contains": {
+                  "const": "organizing"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "combinationPolicy": {
+      "type": "object",
+      "properties": {
+        "meaning": {
+          "$ref": "#/$defs/text"
+        },
+        "clientSelection": {
+          "$ref": "#/$defs/text"
+        },
+        "clientFiltering": {
+          "$ref": "#/$defs/text"
+        },
+        "automaticComplementaryMatching": {
+          "const": false
+        },
+        "coverage": {
+          "$ref": "#/$defs/text"
+        }
+      },
+      "required": [
+        "meaning",
+        "clientSelection",
+        "clientFiltering",
+        "automaticComplementaryMatching",
+        "coverage"
+      ],
+      "additionalProperties": false
+    },
+    "combinations": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "oz.roles.combinations/1"
+        },
+        "policy": {
+          "$ref": "#/$defs/combinationPolicy"
+        },
+        "within": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/withinScenario"
+          },
+          "minItems": 54,
+          "maxItems": 54,
+          "uniqueItems": true,
+          "allOf": [
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "within-looking-for-01"
+                  },
+                  "sourceRole": {
+                    "const": "looking-for"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "within-looking-for-02"
+                  },
+                  "sourceRole": {
+                    "const": "looking-for"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "within-looking-for-03"
+                  },
+                  "sourceRole": {
+                    "const": "looking-for"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "within-seek-help-01"
+                  },
+                  "sourceRole": {
+                    "const": "seek-help"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "within-seek-help-02"
+                  },
+                  "sourceRole": {
+                    "const": "seek-help"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "within-seek-help-03"
+                  },
+                  "sourceRole": {
+                    "const": "seek-help"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "within-answers-01"
+                  },
+                  "sourceRole": {
+                    "const": "answers"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "within-answers-02"
+                  },
+                  "sourceRole": {
+                    "const": "answers"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "within-answers-03"
+                  },
+                  "sourceRole": {
+                    "const": "answers"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "within-offering-01"
+                  },
+                  "sourceRole": {
+                    "const": "offering"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "within-offering-02"
+                  },
+                  "sourceRole": {
+                    "const": "offering"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "within-offering-03"
+                  },
+                  "sourceRole": {
+                    "const": "offering"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "within-offer-help-01"
+                  },
+                  "sourceRole": {
+                    "const": "offer-help"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "within-offer-help-02"
+                  },
+                  "sourceRole": {
+                    "const": "offer-help"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "within-offer-help-03"
+                  },
+                  "sourceRole": {
+                    "const": "offer-help"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "within-expertise-01"
+                  },
+                  "sourceRole": {
+                    "const": "expertise"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "within-expertise-02"
+                  },
+                  "sourceRole": {
+                    "const": "expertise"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "within-expertise-03"
+                  },
+                  "sourceRole": {
+                    "const": "expertise"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "within-expressing-01"
+                  },
+                  "sourceRole": {
+                    "const": "expressing"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "within-expressing-02"
+                  },
+                  "sourceRole": {
+                    "const": "expressing"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "within-expressing-03"
+                  },
+                  "sourceRole": {
+                    "const": "expressing"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "within-opinions-01"
+                  },
+                  "sourceRole": {
+                    "const": "opinions"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "within-opinions-02"
+                  },
+                  "sourceRole": {
+                    "const": "opinions"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "within-opinions-03"
+                  },
+                  "sourceRole": {
+                    "const": "opinions"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "within-experiences-01"
+                  },
+                  "sourceRole": {
+                    "const": "experiences"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "within-experiences-02"
+                  },
+                  "sourceRole": {
+                    "const": "experiences"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "within-experiences-03"
+                  },
+                  "sourceRole": {
+                    "const": "experiences"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "within-exploring-01"
+                  },
+                  "sourceRole": {
+                    "const": "exploring"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "within-exploring-02"
+                  },
+                  "sourceRole": {
+                    "const": "exploring"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "within-exploring-03"
+                  },
+                  "sourceRole": {
+                    "const": "exploring"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "within-learning-01"
+                  },
+                  "sourceRole": {
+                    "const": "learning"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "within-learning-02"
+                  },
+                  "sourceRole": {
+                    "const": "learning"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "within-learning-03"
+                  },
+                  "sourceRole": {
+                    "const": "learning"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "within-debating-01"
+                  },
+                  "sourceRole": {
+                    "const": "debating"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "within-debating-02"
+                  },
+                  "sourceRole": {
+                    "const": "debating"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "within-debating-03"
+                  },
+                  "sourceRole": {
+                    "const": "debating"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "within-connecting-01"
+                  },
+                  "sourceRole": {
+                    "const": "connecting"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "within-connecting-02"
+                  },
+                  "sourceRole": {
+                    "const": "connecting"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "within-connecting-03"
+                  },
+                  "sourceRole": {
+                    "const": "connecting"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "within-companionship-01"
+                  },
+                  "sourceRole": {
+                    "const": "companionship"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "within-companionship-02"
+                  },
+                  "sourceRole": {
+                    "const": "companionship"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "within-companionship-03"
+                  },
+                  "sourceRole": {
+                    "const": "companionship"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "within-networking-01"
+                  },
+                  "sourceRole": {
+                    "const": "networking"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "within-networking-02"
+                  },
+                  "sourceRole": {
+                    "const": "networking"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "within-networking-03"
+                  },
+                  "sourceRole": {
+                    "const": "networking"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "within-creating-01"
+                  },
+                  "sourceRole": {
+                    "const": "creating"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "within-creating-02"
+                  },
+                  "sourceRole": {
+                    "const": "creating"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "within-creating-03"
+                  },
+                  "sourceRole": {
+                    "const": "creating"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "within-collaborating-01"
+                  },
+                  "sourceRole": {
+                    "const": "collaborating"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "within-collaborating-02"
+                  },
+                  "sourceRole": {
+                    "const": "collaborating"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "within-collaborating-03"
+                  },
+                  "sourceRole": {
+                    "const": "collaborating"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "within-organizing-01"
+                  },
+                  "sourceRole": {
+                    "const": "organizing"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "within-organizing-02"
+                  },
+                  "sourceRole": {
+                    "const": "organizing"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "within-organizing-03"
+                  },
+                  "sourceRole": {
+                    "const": "organizing"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            }
+          ]
+        },
+        "between": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/betweenScenario"
+          },
+          "minItems": 54,
+          "maxItems": 54,
+          "uniqueItems": true,
+          "allOf": [
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "between-looking-for-01"
+                  },
+                  "sourceRole": {
+                    "const": "looking-for"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "between-looking-for-02"
+                  },
+                  "sourceRole": {
+                    "const": "looking-for"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "between-looking-for-03"
+                  },
+                  "sourceRole": {
+                    "const": "looking-for"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "between-seek-help-01"
+                  },
+                  "sourceRole": {
+                    "const": "seek-help"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "between-seek-help-02"
+                  },
+                  "sourceRole": {
+                    "const": "seek-help"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "between-seek-help-03"
+                  },
+                  "sourceRole": {
+                    "const": "seek-help"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "between-answers-01"
+                  },
+                  "sourceRole": {
+                    "const": "answers"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "between-answers-02"
+                  },
+                  "sourceRole": {
+                    "const": "answers"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "between-answers-03"
+                  },
+                  "sourceRole": {
+                    "const": "answers"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "between-offering-01"
+                  },
+                  "sourceRole": {
+                    "const": "offering"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "between-offering-02"
+                  },
+                  "sourceRole": {
+                    "const": "offering"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "between-offering-03"
+                  },
+                  "sourceRole": {
+                    "const": "offering"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "between-offer-help-01"
+                  },
+                  "sourceRole": {
+                    "const": "offer-help"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "between-offer-help-02"
+                  },
+                  "sourceRole": {
+                    "const": "offer-help"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "between-offer-help-03"
+                  },
+                  "sourceRole": {
+                    "const": "offer-help"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "between-expertise-01"
+                  },
+                  "sourceRole": {
+                    "const": "expertise"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "between-expertise-02"
+                  },
+                  "sourceRole": {
+                    "const": "expertise"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "between-expertise-03"
+                  },
+                  "sourceRole": {
+                    "const": "expertise"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "between-expressing-01"
+                  },
+                  "sourceRole": {
+                    "const": "expressing"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "between-expressing-02"
+                  },
+                  "sourceRole": {
+                    "const": "expressing"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "between-expressing-03"
+                  },
+                  "sourceRole": {
+                    "const": "expressing"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "between-opinions-01"
+                  },
+                  "sourceRole": {
+                    "const": "opinions"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "between-opinions-02"
+                  },
+                  "sourceRole": {
+                    "const": "opinions"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "between-opinions-03"
+                  },
+                  "sourceRole": {
+                    "const": "opinions"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "between-experiences-01"
+                  },
+                  "sourceRole": {
+                    "const": "experiences"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "between-experiences-02"
+                  },
+                  "sourceRole": {
+                    "const": "experiences"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "between-experiences-03"
+                  },
+                  "sourceRole": {
+                    "const": "experiences"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "between-exploring-01"
+                  },
+                  "sourceRole": {
+                    "const": "exploring"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "between-exploring-02"
+                  },
+                  "sourceRole": {
+                    "const": "exploring"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "between-exploring-03"
+                  },
+                  "sourceRole": {
+                    "const": "exploring"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "between-learning-01"
+                  },
+                  "sourceRole": {
+                    "const": "learning"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "between-learning-02"
+                  },
+                  "sourceRole": {
+                    "const": "learning"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "between-learning-03"
+                  },
+                  "sourceRole": {
+                    "const": "learning"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "between-debating-01"
+                  },
+                  "sourceRole": {
+                    "const": "debating"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "between-debating-02"
+                  },
+                  "sourceRole": {
+                    "const": "debating"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "between-debating-03"
+                  },
+                  "sourceRole": {
+                    "const": "debating"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "between-connecting-01"
+                  },
+                  "sourceRole": {
+                    "const": "connecting"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "between-connecting-02"
+                  },
+                  "sourceRole": {
+                    "const": "connecting"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "between-connecting-03"
+                  },
+                  "sourceRole": {
+                    "const": "connecting"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "between-companionship-01"
+                  },
+                  "sourceRole": {
+                    "const": "companionship"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "between-companionship-02"
+                  },
+                  "sourceRole": {
+                    "const": "companionship"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "between-companionship-03"
+                  },
+                  "sourceRole": {
+                    "const": "companionship"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "between-networking-01"
+                  },
+                  "sourceRole": {
+                    "const": "networking"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "between-networking-02"
+                  },
+                  "sourceRole": {
+                    "const": "networking"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "between-networking-03"
+                  },
+                  "sourceRole": {
+                    "const": "networking"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "between-creating-01"
+                  },
+                  "sourceRole": {
+                    "const": "creating"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "between-creating-02"
+                  },
+                  "sourceRole": {
+                    "const": "creating"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "between-creating-03"
+                  },
+                  "sourceRole": {
+                    "const": "creating"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "between-collaborating-01"
+                  },
+                  "sourceRole": {
+                    "const": "collaborating"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "between-collaborating-02"
+                  },
+                  "sourceRole": {
+                    "const": "collaborating"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "between-collaborating-03"
+                  },
+                  "sourceRole": {
+                    "const": "collaborating"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "between-organizing-01"
+                  },
+                  "sourceRole": {
+                    "const": "organizing"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "between-organizing-02"
+                  },
+                  "sourceRole": {
+                    "const": "organizing"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "between-organizing-03"
+                  },
+                  "sourceRole": {
+                    "const": "organizing"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            }
+          ]
+        }
+      },
+      "required": [
+        "schema",
+        "policy",
+        "within",
+        "between"
+      ],
+      "additionalProperties": false
+    },
+    "sceneCase": {
+      "type": "object",
+      "properties": {
+        "text": {
+          "$ref": "#/$defs/text"
+        },
+        "href": {
+          "$ref": "#/$defs/localHref"
+        },
+        "topic": {
+          "$ref": "#/$defs/topicId"
+        },
+        "source": {
+          "type": "object",
+          "properties": {
+            "href": {
+              "$ref": "#/$defs/localHref"
+            },
+            "label": {
+              "$ref": "#/$defs/text"
+            }
+          },
+          "required": [
+            "href",
+            "label"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "text",
+        "href",
+        "topic",
+        "source"
+      ],
+      "additionalProperties": false
+    },
+    "combinationInvitation": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^(within|between)-[a-z-]+-0[1-3]$"
+        },
+        "kind": {
+          "enum": [
+            "within",
+            "between"
+          ]
+        },
+        "label": {
+          "$ref": "#/$defs/text"
+        },
+        "text": {
+          "$ref": "#/$defs/text"
+        },
+        "href": {
+          "$ref": "#/$defs/localHref"
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "label",
+        "text",
+        "href"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "within"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "id": {
+                "pattern": "^within-"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "between"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "id": {
+                "pattern": "^between-"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "rightTake": {
+      "type": "object",
+      "properties": {
+        "headline": {
+          "$ref": "#/$defs/text"
+        },
+        "navigation": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/navInvitation"
+          },
+          "minItems": 1,
+          "maxItems": 2
+        },
+        "useCases": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/sceneCase"
+          },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "combination": {
+          "$ref": "#/$defs/combinationInvitation"
+        }
+      },
+      "required": [
+        "headline",
+        "navigation",
+        "useCases",
+        "combination"
+      ],
+      "additionalProperties": false
+    },
+    "sceneRight": {
+      "type": "object",
+      "properties": {
+        "headline": {
+          "$ref": "#/$defs/text"
+        },
+        "navigation": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/navInvitation"
+          },
+          "minItems": 1,
+          "maxItems": 2
+        },
+        "useCases": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/sceneCase"
+          },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "combination": {
+          "$ref": "#/$defs/combinationInvitation"
+        },
+        "variants": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/rightTake"
+          },
+          "minItems": 3,
+          "maxItems": 3
+        }
+      },
+      "required": [
+        "headline",
+        "navigation",
+        "useCases",
+        "combination",
+        "variants"
+      ],
+      "additionalProperties": false
+    },
+    "geography": {
+      "type": "object",
+      "properties": {
+        "map": {
+          "enum": [
+            "map-00",
+            "map-01",
+            "map-02",
+            "map-03"
+          ]
+        },
+        "mapIndex": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 3
+        },
+        "placement": {
+          "const": "bottom-inline-end"
+        },
+        "height": {
+          "$ref": "#/$defs/text"
+        },
+        "clip": {
+          "const": "triangle"
+        },
+        "opacity": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "decorationOnly": {
+          "const": true
+        },
+        "enabled": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "map",
+        "mapIndex",
+        "placement",
+        "height",
+        "clip",
+        "opacity",
+        "decorationOnly",
+        "enabled"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "mapIndex": {
+                "const": 0
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "map": {
+                "const": "map-00"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "mapIndex": {
+                "const": 1
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "map": {
+                "const": "map-01"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "mapIndex": {
+                "const": 2
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "map": {
+                "const": "map-02"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "mapIndex": {
+                "const": 3
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "map": {
+                "const": "map-03"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "scene": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/roleId"
+        },
+        "family": {
+          "const": "roles"
+        },
+        "canonical": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/roleId"
+            },
+            "family": {
+              "const": "roles"
+            },
+            "href": {
+              "$ref": "#/$defs/localHref"
+            }
+          },
+          "required": [
+            "id",
+            "family",
+            "href"
+          ],
+          "additionalProperties": false
+        },
+        "left": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "$ref": "#/$defs/text"
+            },
+            "emoji": {
+              "$ref": "#/$defs/text"
+            },
+            "slogans": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/text"
+              },
+              "minItems": 19,
+              "maxItems": 19,
+              "uniqueItems": true
+            },
+            "artwork": {
+              "$ref": "#/$defs/artwork"
+            },
+            "style": {
+              "$ref": "#/$defs/style"
+            }
+          },
+          "required": [
+            "name",
+            "emoji",
+            "slogans",
+            "artwork",
+            "style"
+          ],
+          "additionalProperties": false
+        },
+        "right": {
+          "$ref": "#/$defs/sceneRight"
+        },
+        "geography": {
+          "$ref": "#/$defs/geography"
+        },
+        "overrides": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "id",
+        "family",
+        "canonical",
+        "left",
+        "right",
+        "geography",
+        "overrides"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "id": {
+                "const": "looking-for"
+              }
+            },
+            "required": [
+              "id"
+            ]
+          },
+          "then": {
+            "properties": {
+              "canonical": {
+                "properties": {
+                  "id": {
+                    "const": "looking-for"
+                  }
+                }
+              },
+              "right": {
+                "properties": {
+                  "combination": {
+                    "properties": {
+                      "id": {
+                        "enum": [
+                          "within-looking-for-01",
+                          "within-looking-for-02",
+                          "within-looking-for-03",
+                          "between-looking-for-01",
+                          "between-looking-for-02",
+                          "between-looking-for-03"
+                        ]
+                      }
+                    }
+                  },
+                  "variants": {
+                    "items": {
+                      "properties": {
+                        "combination": {
+                          "properties": {
+                            "id": {
+                              "enum": [
+                                "within-looking-for-01",
+                                "within-looking-for-02",
+                                "within-looking-for-03",
+                                "between-looking-for-01",
+                                "between-looking-for-02",
+                                "between-looking-for-03"
+                              ]
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "id": {
+                "const": "seek-help"
+              }
+            },
+            "required": [
+              "id"
+            ]
+          },
+          "then": {
+            "properties": {
+              "canonical": {
+                "properties": {
+                  "id": {
+                    "const": "seek-help"
+                  }
+                }
+              },
+              "right": {
+                "properties": {
+                  "combination": {
+                    "properties": {
+                      "id": {
+                        "enum": [
+                          "within-seek-help-01",
+                          "within-seek-help-02",
+                          "within-seek-help-03",
+                          "between-seek-help-01",
+                          "between-seek-help-02",
+                          "between-seek-help-03"
+                        ]
+                      }
+                    }
+                  },
+                  "variants": {
+                    "items": {
+                      "properties": {
+                        "combination": {
+                          "properties": {
+                            "id": {
+                              "enum": [
+                                "within-seek-help-01",
+                                "within-seek-help-02",
+                                "within-seek-help-03",
+                                "between-seek-help-01",
+                                "between-seek-help-02",
+                                "between-seek-help-03"
+                              ]
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "id": {
+                "const": "answers"
+              }
+            },
+            "required": [
+              "id"
+            ]
+          },
+          "then": {
+            "properties": {
+              "canonical": {
+                "properties": {
+                  "id": {
+                    "const": "answers"
+                  }
+                }
+              },
+              "right": {
+                "properties": {
+                  "combination": {
+                    "properties": {
+                      "id": {
+                        "enum": [
+                          "within-answers-01",
+                          "within-answers-02",
+                          "within-answers-03",
+                          "between-answers-01",
+                          "between-answers-02",
+                          "between-answers-03"
+                        ]
+                      }
+                    }
+                  },
+                  "variants": {
+                    "items": {
+                      "properties": {
+                        "combination": {
+                          "properties": {
+                            "id": {
+                              "enum": [
+                                "within-answers-01",
+                                "within-answers-02",
+                                "within-answers-03",
+                                "between-answers-01",
+                                "between-answers-02",
+                                "between-answers-03"
+                              ]
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "id": {
+                "const": "offering"
+              }
+            },
+            "required": [
+              "id"
+            ]
+          },
+          "then": {
+            "properties": {
+              "canonical": {
+                "properties": {
+                  "id": {
+                    "const": "offering"
+                  }
+                }
+              },
+              "right": {
+                "properties": {
+                  "combination": {
+                    "properties": {
+                      "id": {
+                        "enum": [
+                          "within-offering-01",
+                          "within-offering-02",
+                          "within-offering-03",
+                          "between-offering-01",
+                          "between-offering-02",
+                          "between-offering-03"
+                        ]
+                      }
+                    }
+                  },
+                  "variants": {
+                    "items": {
+                      "properties": {
+                        "combination": {
+                          "properties": {
+                            "id": {
+                              "enum": [
+                                "within-offering-01",
+                                "within-offering-02",
+                                "within-offering-03",
+                                "between-offering-01",
+                                "between-offering-02",
+                                "between-offering-03"
+                              ]
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "id": {
+                "const": "offer-help"
+              }
+            },
+            "required": [
+              "id"
+            ]
+          },
+          "then": {
+            "properties": {
+              "canonical": {
+                "properties": {
+                  "id": {
+                    "const": "offer-help"
+                  }
+                }
+              },
+              "right": {
+                "properties": {
+                  "combination": {
+                    "properties": {
+                      "id": {
+                        "enum": [
+                          "within-offer-help-01",
+                          "within-offer-help-02",
+                          "within-offer-help-03",
+                          "between-offer-help-01",
+                          "between-offer-help-02",
+                          "between-offer-help-03"
+                        ]
+                      }
+                    }
+                  },
+                  "variants": {
+                    "items": {
+                      "properties": {
+                        "combination": {
+                          "properties": {
+                            "id": {
+                              "enum": [
+                                "within-offer-help-01",
+                                "within-offer-help-02",
+                                "within-offer-help-03",
+                                "between-offer-help-01",
+                                "between-offer-help-02",
+                                "between-offer-help-03"
+                              ]
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "id": {
+                "const": "expertise"
+              }
+            },
+            "required": [
+              "id"
+            ]
+          },
+          "then": {
+            "properties": {
+              "canonical": {
+                "properties": {
+                  "id": {
+                    "const": "expertise"
+                  }
+                }
+              },
+              "right": {
+                "properties": {
+                  "combination": {
+                    "properties": {
+                      "id": {
+                        "enum": [
+                          "within-expertise-01",
+                          "within-expertise-02",
+                          "within-expertise-03",
+                          "between-expertise-01",
+                          "between-expertise-02",
+                          "between-expertise-03"
+                        ]
+                      }
+                    }
+                  },
+                  "variants": {
+                    "items": {
+                      "properties": {
+                        "combination": {
+                          "properties": {
+                            "id": {
+                              "enum": [
+                                "within-expertise-01",
+                                "within-expertise-02",
+                                "within-expertise-03",
+                                "between-expertise-01",
+                                "between-expertise-02",
+                                "between-expertise-03"
+                              ]
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "id": {
+                "const": "expressing"
+              }
+            },
+            "required": [
+              "id"
+            ]
+          },
+          "then": {
+            "properties": {
+              "canonical": {
+                "properties": {
+                  "id": {
+                    "const": "expressing"
+                  }
+                }
+              },
+              "right": {
+                "properties": {
+                  "combination": {
+                    "properties": {
+                      "id": {
+                        "enum": [
+                          "within-expressing-01",
+                          "within-expressing-02",
+                          "within-expressing-03",
+                          "between-expressing-01",
+                          "between-expressing-02",
+                          "between-expressing-03"
+                        ]
+                      }
+                    }
+                  },
+                  "variants": {
+                    "items": {
+                      "properties": {
+                        "combination": {
+                          "properties": {
+                            "id": {
+                              "enum": [
+                                "within-expressing-01",
+                                "within-expressing-02",
+                                "within-expressing-03",
+                                "between-expressing-01",
+                                "between-expressing-02",
+                                "between-expressing-03"
+                              ]
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "id": {
+                "const": "opinions"
+              }
+            },
+            "required": [
+              "id"
+            ]
+          },
+          "then": {
+            "properties": {
+              "canonical": {
+                "properties": {
+                  "id": {
+                    "const": "opinions"
+                  }
+                }
+              },
+              "right": {
+                "properties": {
+                  "combination": {
+                    "properties": {
+                      "id": {
+                        "enum": [
+                          "within-opinions-01",
+                          "within-opinions-02",
+                          "within-opinions-03",
+                          "between-opinions-01",
+                          "between-opinions-02",
+                          "between-opinions-03"
+                        ]
+                      }
+                    }
+                  },
+                  "variants": {
+                    "items": {
+                      "properties": {
+                        "combination": {
+                          "properties": {
+                            "id": {
+                              "enum": [
+                                "within-opinions-01",
+                                "within-opinions-02",
+                                "within-opinions-03",
+                                "between-opinions-01",
+                                "between-opinions-02",
+                                "between-opinions-03"
+                              ]
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "id": {
+                "const": "experiences"
+              }
+            },
+            "required": [
+              "id"
+            ]
+          },
+          "then": {
+            "properties": {
+              "canonical": {
+                "properties": {
+                  "id": {
+                    "const": "experiences"
+                  }
+                }
+              },
+              "right": {
+                "properties": {
+                  "combination": {
+                    "properties": {
+                      "id": {
+                        "enum": [
+                          "within-experiences-01",
+                          "within-experiences-02",
+                          "within-experiences-03",
+                          "between-experiences-01",
+                          "between-experiences-02",
+                          "between-experiences-03"
+                        ]
+                      }
+                    }
+                  },
+                  "variants": {
+                    "items": {
+                      "properties": {
+                        "combination": {
+                          "properties": {
+                            "id": {
+                              "enum": [
+                                "within-experiences-01",
+                                "within-experiences-02",
+                                "within-experiences-03",
+                                "between-experiences-01",
+                                "between-experiences-02",
+                                "between-experiences-03"
+                              ]
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "id": {
+                "const": "exploring"
+              }
+            },
+            "required": [
+              "id"
+            ]
+          },
+          "then": {
+            "properties": {
+              "canonical": {
+                "properties": {
+                  "id": {
+                    "const": "exploring"
+                  }
+                }
+              },
+              "right": {
+                "properties": {
+                  "combination": {
+                    "properties": {
+                      "id": {
+                        "enum": [
+                          "within-exploring-01",
+                          "within-exploring-02",
+                          "within-exploring-03",
+                          "between-exploring-01",
+                          "between-exploring-02",
+                          "between-exploring-03"
+                        ]
+                      }
+                    }
+                  },
+                  "variants": {
+                    "items": {
+                      "properties": {
+                        "combination": {
+                          "properties": {
+                            "id": {
+                              "enum": [
+                                "within-exploring-01",
+                                "within-exploring-02",
+                                "within-exploring-03",
+                                "between-exploring-01",
+                                "between-exploring-02",
+                                "between-exploring-03"
+                              ]
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "id": {
+                "const": "learning"
+              }
+            },
+            "required": [
+              "id"
+            ]
+          },
+          "then": {
+            "properties": {
+              "canonical": {
+                "properties": {
+                  "id": {
+                    "const": "learning"
+                  }
+                }
+              },
+              "right": {
+                "properties": {
+                  "combination": {
+                    "properties": {
+                      "id": {
+                        "enum": [
+                          "within-learning-01",
+                          "within-learning-02",
+                          "within-learning-03",
+                          "between-learning-01",
+                          "between-learning-02",
+                          "between-learning-03"
+                        ]
+                      }
+                    }
+                  },
+                  "variants": {
+                    "items": {
+                      "properties": {
+                        "combination": {
+                          "properties": {
+                            "id": {
+                              "enum": [
+                                "within-learning-01",
+                                "within-learning-02",
+                                "within-learning-03",
+                                "between-learning-01",
+                                "between-learning-02",
+                                "between-learning-03"
+                              ]
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "id": {
+                "const": "debating"
+              }
+            },
+            "required": [
+              "id"
+            ]
+          },
+          "then": {
+            "properties": {
+              "canonical": {
+                "properties": {
+                  "id": {
+                    "const": "debating"
+                  }
+                }
+              },
+              "right": {
+                "properties": {
+                  "combination": {
+                    "properties": {
+                      "id": {
+                        "enum": [
+                          "within-debating-01",
+                          "within-debating-02",
+                          "within-debating-03",
+                          "between-debating-01",
+                          "between-debating-02",
+                          "between-debating-03"
+                        ]
+                      }
+                    }
+                  },
+                  "variants": {
+                    "items": {
+                      "properties": {
+                        "combination": {
+                          "properties": {
+                            "id": {
+                              "enum": [
+                                "within-debating-01",
+                                "within-debating-02",
+                                "within-debating-03",
+                                "between-debating-01",
+                                "between-debating-02",
+                                "between-debating-03"
+                              ]
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "id": {
+                "const": "connecting"
+              }
+            },
+            "required": [
+              "id"
+            ]
+          },
+          "then": {
+            "properties": {
+              "canonical": {
+                "properties": {
+                  "id": {
+                    "const": "connecting"
+                  }
+                }
+              },
+              "right": {
+                "properties": {
+                  "combination": {
+                    "properties": {
+                      "id": {
+                        "enum": [
+                          "within-connecting-01",
+                          "within-connecting-02",
+                          "within-connecting-03",
+                          "between-connecting-01",
+                          "between-connecting-02",
+                          "between-connecting-03"
+                        ]
+                      }
+                    }
+                  },
+                  "variants": {
+                    "items": {
+                      "properties": {
+                        "combination": {
+                          "properties": {
+                            "id": {
+                              "enum": [
+                                "within-connecting-01",
+                                "within-connecting-02",
+                                "within-connecting-03",
+                                "between-connecting-01",
+                                "between-connecting-02",
+                                "between-connecting-03"
+                              ]
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "id": {
+                "const": "companionship"
+              }
+            },
+            "required": [
+              "id"
+            ]
+          },
+          "then": {
+            "properties": {
+              "canonical": {
+                "properties": {
+                  "id": {
+                    "const": "companionship"
+                  }
+                }
+              },
+              "right": {
+                "properties": {
+                  "combination": {
+                    "properties": {
+                      "id": {
+                        "enum": [
+                          "within-companionship-01",
+                          "within-companionship-02",
+                          "within-companionship-03",
+                          "between-companionship-01",
+                          "between-companionship-02",
+                          "between-companionship-03"
+                        ]
+                      }
+                    }
+                  },
+                  "variants": {
+                    "items": {
+                      "properties": {
+                        "combination": {
+                          "properties": {
+                            "id": {
+                              "enum": [
+                                "within-companionship-01",
+                                "within-companionship-02",
+                                "within-companionship-03",
+                                "between-companionship-01",
+                                "between-companionship-02",
+                                "between-companionship-03"
+                              ]
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "id": {
+                "const": "networking"
+              }
+            },
+            "required": [
+              "id"
+            ]
+          },
+          "then": {
+            "properties": {
+              "canonical": {
+                "properties": {
+                  "id": {
+                    "const": "networking"
+                  }
+                }
+              },
+              "right": {
+                "properties": {
+                  "combination": {
+                    "properties": {
+                      "id": {
+                        "enum": [
+                          "within-networking-01",
+                          "within-networking-02",
+                          "within-networking-03",
+                          "between-networking-01",
+                          "between-networking-02",
+                          "between-networking-03"
+                        ]
+                      }
+                    }
+                  },
+                  "variants": {
+                    "items": {
+                      "properties": {
+                        "combination": {
+                          "properties": {
+                            "id": {
+                              "enum": [
+                                "within-networking-01",
+                                "within-networking-02",
+                                "within-networking-03",
+                                "between-networking-01",
+                                "between-networking-02",
+                                "between-networking-03"
+                              ]
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "id": {
+                "const": "creating"
+              }
+            },
+            "required": [
+              "id"
+            ]
+          },
+          "then": {
+            "properties": {
+              "canonical": {
+                "properties": {
+                  "id": {
+                    "const": "creating"
+                  }
+                }
+              },
+              "right": {
+                "properties": {
+                  "combination": {
+                    "properties": {
+                      "id": {
+                        "enum": [
+                          "within-creating-01",
+                          "within-creating-02",
+                          "within-creating-03",
+                          "between-creating-01",
+                          "between-creating-02",
+                          "between-creating-03"
+                        ]
+                      }
+                    }
+                  },
+                  "variants": {
+                    "items": {
+                      "properties": {
+                        "combination": {
+                          "properties": {
+                            "id": {
+                              "enum": [
+                                "within-creating-01",
+                                "within-creating-02",
+                                "within-creating-03",
+                                "between-creating-01",
+                                "between-creating-02",
+                                "between-creating-03"
+                              ]
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "id": {
+                "const": "collaborating"
+              }
+            },
+            "required": [
+              "id"
+            ]
+          },
+          "then": {
+            "properties": {
+              "canonical": {
+                "properties": {
+                  "id": {
+                    "const": "collaborating"
+                  }
+                }
+              },
+              "right": {
+                "properties": {
+                  "combination": {
+                    "properties": {
+                      "id": {
+                        "enum": [
+                          "within-collaborating-01",
+                          "within-collaborating-02",
+                          "within-collaborating-03",
+                          "between-collaborating-01",
+                          "between-collaborating-02",
+                          "between-collaborating-03"
+                        ]
+                      }
+                    }
+                  },
+                  "variants": {
+                    "items": {
+                      "properties": {
+                        "combination": {
+                          "properties": {
+                            "id": {
+                              "enum": [
+                                "within-collaborating-01",
+                                "within-collaborating-02",
+                                "within-collaborating-03",
+                                "between-collaborating-01",
+                                "between-collaborating-02",
+                                "between-collaborating-03"
+                              ]
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "id": {
+                "const": "organizing"
+              }
+            },
+            "required": [
+              "id"
+            ]
+          },
+          "then": {
+            "properties": {
+              "canonical": {
+                "properties": {
+                  "id": {
+                    "const": "organizing"
+                  }
+                }
+              },
+              "right": {
+                "properties": {
+                  "combination": {
+                    "properties": {
+                      "id": {
+                        "enum": [
+                          "within-organizing-01",
+                          "within-organizing-02",
+                          "within-organizing-03",
+                          "between-organizing-01",
+                          "between-organizing-02",
+                          "between-organizing-03"
+                        ]
+                      }
+                    }
+                  },
+                  "variants": {
+                    "items": {
+                      "properties": {
+                        "combination": {
+                          "properties": {
+                            "id": {
+                              "enum": [
+                                "within-organizing-01",
+                                "within-organizing-02",
+                                "within-organizing-03",
+                                "between-organizing-01",
+                                "between-organizing-02",
+                                "between-organizing-03"
+                              ]
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "tickerItem": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "enum": [
+            "roles-01",
+            "roles-02",
+            "roles-03"
+          ]
+        },
+        "destination": {
+          "const": "roles"
+        },
+        "text": {
+          "$ref": "#/$defs/text"
+        }
+      },
+      "required": [
+        "id",
+        "destination",
+        "text"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

@@ -1,0 +1,1088 @@
+{
+  "id": "for-humans",
+  "route": "/uk/for-humans/",
+  "label": "Для людей",
+  "propositions": [
+    {
+      "id": "look-around",
+      "label": "Спершу роздивіться",
+      "headline": [
+        "Подивіться, хто тут.",
+        "Вирішіть потім."
+      ],
+      "skin": "nosy",
+      "description": "Відкрийте застосунок у браузері та досліджуйте. Створювати новий обліковий запис не потрібно.",
+      "explore": {
+        "href": "/uk/for-humans/just-enter/",
+        "label": "Спробувати дослідити OZ"
+      },
+      "scenarios": [
+        {
+          "id": "look-around-illustration",
+          "label": "Роздивіться, що є, перш ніж брати зобов’язання.",
+          "scope": "concept",
+          "map": 0,
+          "context": "Пошук у браузері перед участю",
+          "topic": {
+            "id": "oz:activity:make-me-laugh",
+            "label": "Розсміши мене",
+            "href": "/uk/world-of-possibilities/people-relationships/meet-for-coffee/#scene-3977b2a326677cd4"
+          },
+          "identities": [],
+          "nodes": [
+            {
+              "id": "visitor",
+              "kind": "person",
+              "label": "Ви переглядаєте варіанти",
+              "x": 18,
+              "y": 34
+            },
+            {
+              "id": "browser",
+              "kind": "step",
+              "label": "OZ у вашому браузері",
+              "x": 50,
+              "y": 23
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Розсміши мене",
+              "x": 75,
+              "y": 43,
+              "href": "/uk/world-of-possibilities/people-relationships/meet-for-coffee/#scene-3977b2a326677cd4"
+            },
+            {
+              "id": "connection",
+              "kind": "opportunity",
+              "label": "Посміятися за кавою",
+              "x": 56,
+              "y": 76
+            }
+          ],
+          "edges": [
+            {
+              "from": "visitor",
+              "to": "browser",
+              "label": "Відкрити",
+              "state": "possible"
+            },
+            {
+              "from": "browser",
+              "to": "topic",
+              "label": "Знайти",
+              "state": "possible"
+            },
+            {
+              "from": "topic",
+              "to": "connection",
+              "label": "Привід зустрітися",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "Кава й сміх.",
+            "detail": "Спершу можна роздивитися, а потім вирішити, чи брати участь.",
+            "href": "/uk/world-of-possibilities/people-relationships/meet-for-coffee/#scene-3977b2a326677cd4"
+          },
+          "notes": [
+            "Людина, яка починає сміятися ще до кінця вашого жахливого жарту."
+          ],
+          "stages": [
+            {
+              "id": "open",
+              "label": "Відкрити OZ",
+              "nodes": [
+                {
+                  "id": "visitor",
+                  "kind": "person",
+                  "label": "Ви переглядаєте варіанти",
+                  "x": 18,
+                  "y": 34
+                },
+                {
+                  "id": "browser",
+                  "kind": "step",
+                  "label": "OZ у вашому браузері",
+                  "x": 50,
+                  "y": 23
+                }
+              ],
+              "edges": [
+                {
+                  "from": "visitor",
+                  "to": "browser",
+                  "label": "Відкрити",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Придивіться.",
+                "detail": "Почніть у браузері без створення нового облікового запису."
+              }
+            },
+            {
+              "id": "notice",
+              "label": "Помітьте заняття",
+              "nodes": [
+                {
+                  "id": "visitor",
+                  "kind": "person",
+                  "label": "Ви переглядаєте варіанти",
+                  "x": 18,
+                  "y": 34
+                },
+                {
+                  "id": "browser",
+                  "kind": "step",
+                  "label": "OZ у вашому браузері",
+                  "x": 50,
+                  "y": 23
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Розсміши мене",
+                  "x": 75,
+                  "y": 43,
+                  "href": "/uk/world-of-possibilities/people-relationships/meet-for-coffee/#scene-3977b2a326677cd4"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "visitor",
+                  "to": "browser",
+                  "label": "Відкрити",
+                  "state": "possible"
+                },
+                {
+                  "from": "browser",
+                  "to": "topic",
+                  "label": "Знайти",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Подивіться, що близьке вам.",
+                "detail": "Звичайний інтерес дає точку входу."
+              }
+            },
+            {
+              "id": "decide",
+              "label": "Вирішіть, чи приєднуватися",
+              "nodes": [
+                {
+                  "id": "visitor",
+                  "kind": "person",
+                  "label": "Ви переглядаєте варіанти",
+                  "x": 18,
+                  "y": 34
+                },
+                {
+                  "id": "browser",
+                  "kind": "step",
+                  "label": "OZ у вашому браузері",
+                  "x": 50,
+                  "y": 23
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Розсміши мене",
+                  "x": 75,
+                  "y": 43,
+                  "href": "/uk/world-of-possibilities/people-relationships/meet-for-coffee/#scene-3977b2a326677cd4"
+                },
+                {
+                  "id": "connection",
+                  "kind": "opportunity",
+                  "label": "Посміятися за кавою",
+                  "x": 56,
+                  "y": 76
+                }
+              ],
+              "edges": [
+                {
+                  "from": "visitor",
+                  "to": "browser",
+                  "label": "Відкрити",
+                  "state": "possible"
+                },
+                {
+                  "from": "browser",
+                  "to": "topic",
+                  "label": "Знайти",
+                  "state": "possible"
+                },
+                {
+                  "from": "topic",
+                  "to": "connection",
+                  "label": "Привід зустрітися",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "Кава й сміх.",
+                "detail": "Спершу можна роздивитися, а потім вирішити, чи брати участь.",
+                "href": "/uk/world-of-possibilities/people-relationships/meet-for-coffee/#scene-3977b2a326677cd4"
+              }
+            }
+          ],
+          "source": {
+            "route": "/for-humans/",
+            "dom": "template[data-fold-template='0']",
+            "legacyQuestion": "Want to just look around?",
+            "legacyTitle": "See what is there before making a commitment.",
+            "legacyExplanation": "Open the application in your browser and explore. No new account to open.",
+            "legacyExplore": "/for-humans/just-enter/",
+            "legacyScenario": {
+              "id": "oz:activity:make-me-laugh",
+              "href": "/world-of-possibilities/people-relationships/meet-for-coffee/#scene-3977b2a326677cd4",
+              "label": "Someone whose laugh starts before you finish the terrible joke.",
+              "anchor": "scene-3977b2a326677cd4"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "many-sides",
+      "label": "Дайте місце різним граням",
+      "headline": [
+        "Різні ваші грані.",
+        "Різна компанія."
+      ],
+      "skin": "connecting",
+      "description": "Використовуйте різні образи для різних інтересів і зв’язків.",
+      "explore": {
+        "href": "/uk/for-humans/your-own-worlds/",
+        "label": "Дізнатися про персони"
+      },
+      "scenarios": [
+        {
+          "id": "many-sides-illustration",
+          "label": "Залиште місце для різних сторін свого життя.",
+          "scope": "concept",
+          "map": 1,
+          "context": "Виберіть персону для зустрічі на перегляді фільму.",
+          "topic": {
+            "id": "oz:activity:watch-a-terrible-movie",
+            "label": "Подивитися жахливий фільм",
+            "href": "/uk/opportunities/find-your-people/#scene-12a65ca982669fbe"
+          },
+          "identities": [
+            "connecting"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "person",
+              "label": "Одна людина",
+              "x": 50,
+              "y": 14
+            },
+            {
+              "id": "active",
+              "kind": "persona",
+              "label": "Персона для кіно",
+              "x": 22,
+              "y": 48
+            },
+            {
+              "id": "other",
+              "kind": "persona",
+              "label": "Інша ваша грань",
+              "x": 79,
+              "y": 47
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Жахливий фільм",
+              "x": 24,
+              "y": 80,
+              "href": "/uk/opportunities/find-your-people/#scene-12a65ca982669fbe"
+            },
+            {
+              "id": "peer",
+              "kind": "person",
+              "label": "Можливий учасник",
+              "x": 76,
+              "y": 81
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "active",
+              "label": "Ваш вибір",
+              "state": "match"
+            },
+            {
+              "from": "you",
+              "to": "other",
+              "label": "Окремий контекст",
+              "state": "possible"
+            },
+            {
+              "from": "active",
+              "to": "topic",
+              "label": "Чим ви ділитеся",
+              "state": "match"
+            },
+            {
+              "from": "topic",
+              "to": "peer",
+              "label": "Спільний привід",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "Компанія для перегляду фільму.",
+            "detail": "Хтось хоче подивитися фільм, який ваші друзі відмовляються дивитися знову.",
+            "href": "/uk/opportunities/find-your-people/#scene-12a65ca982669fbe"
+          },
+          "notes": [
+            "Компанія для фільму, який ваші друзі відмовляються дивитися знову."
+          ],
+          "stages": [
+            {
+              "id": "choose",
+              "label": "Виберіть персону",
+              "nodes": [
+                {
+                  "id": "you",
+                  "kind": "person",
+                  "label": "Одна людина",
+                  "x": 50,
+                  "y": 14
+                },
+                {
+                  "id": "active",
+                  "kind": "persona",
+                  "label": "Персона для кіно",
+                  "x": 22,
+                  "y": 48
+                },
+                {
+                  "id": "other",
+                  "kind": "persona",
+                  "label": "Інша ваша грань",
+                  "x": 79,
+                  "y": 47
+                }
+              ],
+              "edges": [
+                {
+                  "from": "you",
+                  "to": "active",
+                  "label": "Ваш вибір",
+                  "state": "match"
+                },
+                {
+                  "from": "you",
+                  "to": "other",
+                  "label": "Окремий контекст",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Одна людина, різні контексти.",
+                "detail": "Виберіть персону для цієї зустрічі."
+              }
+            },
+            {
+              "id": "share",
+              "label": "Виберіть, чим поділитися",
+              "nodes": [
+                {
+                  "id": "you",
+                  "kind": "person",
+                  "label": "Одна людина",
+                  "x": 50,
+                  "y": 14
+                },
+                {
+                  "id": "active",
+                  "kind": "persona",
+                  "label": "Персона для кіно",
+                  "x": 22,
+                  "y": 48
+                },
+                {
+                  "id": "other",
+                  "kind": "persona",
+                  "label": "Інша ваша грань",
+                  "x": 79,
+                  "y": 47
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Жахливий фільм",
+                  "x": 24,
+                  "y": 80,
+                  "href": "/uk/opportunities/find-your-people/#scene-12a65ca982669fbe"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "you",
+                  "to": "active",
+                  "label": "Ваш вибір",
+                  "state": "match"
+                },
+                {
+                  "from": "you",
+                  "to": "other",
+                  "label": "Окремий контекст",
+                  "state": "possible"
+                },
+                {
+                  "from": "active",
+                  "to": "topic",
+                  "label": "Чим ви ділитеся",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "Лише те, що доречне.",
+                "detail": "Поділіться тим, що стосується цієї зустрічі."
+              }
+            },
+            {
+              "id": "meet",
+              "label": "Привід зустрітися",
+              "nodes": [
+                {
+                  "id": "you",
+                  "kind": "person",
+                  "label": "Одна людина",
+                  "x": 50,
+                  "y": 14
+                },
+                {
+                  "id": "active",
+                  "kind": "persona",
+                  "label": "Персона для кіно",
+                  "x": 22,
+                  "y": 48
+                },
+                {
+                  "id": "other",
+                  "kind": "persona",
+                  "label": "Інша ваша грань",
+                  "x": 79,
+                  "y": 47
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Жахливий фільм",
+                  "x": 24,
+                  "y": 80,
+                  "href": "/uk/opportunities/find-your-people/#scene-12a65ca982669fbe"
+                },
+                {
+                  "id": "peer",
+                  "kind": "person",
+                  "label": "Можливий учасник",
+                  "x": 76,
+                  "y": 81
+                }
+              ],
+              "edges": [
+                {
+                  "from": "you",
+                  "to": "active",
+                  "label": "Ваш вибір",
+                  "state": "match"
+                },
+                {
+                  "from": "you",
+                  "to": "other",
+                  "label": "Окремий контекст",
+                  "state": "possible"
+                },
+                {
+                  "from": "active",
+                  "to": "topic",
+                  "label": "Чим ви ділитеся",
+                  "state": "match"
+                },
+                {
+                  "from": "topic",
+                  "to": "peer",
+                  "label": "Спільний привід",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "Компанія для перегляду фільму.",
+                "detail": "Хтось хоче подивитися фільм, який ваші друзі відмовляються дивитися знову.",
+                "href": "/uk/opportunities/find-your-people/#scene-12a65ca982669fbe"
+              }
+            }
+          ],
+          "source": {
+            "route": "/for-humans/",
+            "dom": "template[data-fold-template='1']",
+            "legacyQuestion": "Who do you want to be?",
+            "legacyTitle": "Keep more than one side of your life active.",
+            "legacyExplanation": "Use different Personas for different interests and connections.",
+            "legacyExplore": "/for-humans/your-own-worlds/",
+            "legacyScenario": {
+              "id": "oz:activity:watch-a-terrible-movie",
+              "href": "/opportunities/find-your-people/#scene-12a65ca982669fbe",
+              "label": "A companion for the film your friends refuse to watch again.",
+              "anchor": "scene-12a65ca982669fbe"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "something-to-do",
+      "label": "Знайти заняття",
+      "headline": [
+        "Вільний вечір.",
+        "Гарна компанія."
+      ],
+      "skin": "exploring",
+      "description": "Знайдіть запитання, заняття або людину, яка хоче грати.",
+      "explore": {
+        "href": "/uk/for-humans/something-to-do/",
+        "label": "Знайти заняття"
+      },
+      "scenarios": [
+        {
+          "id": "something-to-do-illustration",
+          "label": "Кращий спосіб провести вільний вечір.",
+          "scope": "local",
+          "map": 0,
+          "context": "Вечір із приводом зібратися",
+          "topic": {
+            "id": "oz:activity:brew-coffee-together",
+            "label": "Разом заварювати каву",
+            "href": "/uk/world-of-possibilities/food-drink/#scene-51f2acd9b964abd3"
+          },
+          "identities": [],
+          "nodes": [
+            {
+              "id": "left",
+              "kind": "person",
+              "label": "Ви вільні сьогодні ввечері",
+              "x": 18,
+              "y": 24
+            },
+            {
+              "id": "right",
+              "kind": "person",
+              "label": "Поціновувач кави",
+              "x": 82,
+              "y": 23
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Заварити каву разом",
+              "x": 50,
+              "y": 48,
+              "href": "/uk/world-of-possibilities/food-drink/#scene-51f2acd9b964abd3"
+            },
+            {
+              "id": "result",
+              "kind": "opportunity",
+              "label": "Порівняти способи заварювання",
+              "x": 50,
+              "y": 79
+            }
+          ],
+          "edges": [
+            {
+              "from": "left",
+              "to": "topic",
+              "label": "Привід іншої людини",
+              "state": "possible"
+            },
+            {
+              "from": "right",
+              "to": "topic",
+              "label": "Привід іншої людини",
+              "state": "possible"
+            },
+            {
+              "from": "topic",
+              "to": "result",
+              "label": "Разом",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "Гарний вечір починається тут.",
+            "detail": "Виберіть заняття, яким справді хочеться займатися разом.",
+            "href": "/uk/world-of-possibilities/food-drink/#scene-51f2acd9b964abd3"
+          },
+          "notes": [
+            "Знавець кави, який дасть вам відчути різницю на смак."
+          ],
+          "stages": [
+            {
+              "id": "start",
+              "label": "Один бік історії",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "Ви вільні сьогодні ввечері",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Заварити каву разом",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/uk/world-of-possibilities/food-drink/#scene-51f2acd9b964abd3"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "Привід іншої людини",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Привід звернутися до когось.",
+                "detail": "Знайдіть заняття, запитання чи запрошення зіграти."
+              }
+            },
+            {
+              "id": "reveal",
+              "label": "Спільний привід",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "Ви вільні сьогодні ввечері",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "right",
+                  "kind": "person",
+                  "label": "Поціновувач кави",
+                  "x": 82,
+                  "y": 23
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Заварити каву разом",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/uk/world-of-possibilities/food-drink/#scene-51f2acd9b964abd3"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "Привід іншої людини",
+                  "state": "possible"
+                },
+                {
+                  "from": "right",
+                  "to": "topic",
+                  "label": "Привід іншої людини",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Знаходиться потрібна людина.",
+                "detail": "Знавець пояснить, чому один спосіб заварювання дає інший смак."
+              }
+            },
+            {
+              "id": "opportunity",
+              "label": "Що стає можливим",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "Ви вільні сьогодні ввечері",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "right",
+                  "kind": "person",
+                  "label": "Поціновувач кави",
+                  "x": 82,
+                  "y": 23
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Заварити каву разом",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/uk/world-of-possibilities/food-drink/#scene-51f2acd9b964abd3"
+                },
+                {
+                  "id": "result",
+                  "kind": "opportunity",
+                  "label": "Порівняти способи заварювання",
+                  "x": 50,
+                  "y": 79
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "Привід іншої людини",
+                  "state": "possible"
+                },
+                {
+                  "from": "right",
+                  "to": "topic",
+                  "label": "Привід іншої людини",
+                  "state": "possible"
+                },
+                {
+                  "from": "topic",
+                  "to": "result",
+                  "label": "Разом",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "Гарний вечір починається тут.",
+                "detail": "Виберіть заняття, яким справді хочеться займатися разом.",
+                "href": "/uk/world-of-possibilities/food-drink/#scene-51f2acd9b964abd3"
+              }
+            }
+          ],
+          "source": {
+            "route": "/for-humans/",
+            "dom": "template[data-fold-template='2']",
+            "legacyQuestion": "Ready to meet?",
+            "legacyTitle": "A better way to spend a spare evening.",
+            "legacyExplanation": "Find a question, an activity or somebody who wants to play.",
+            "legacyExplore": "/for-humans/something-to-do/",
+            "legacyScenario": {
+              "id": "oz:activity:brew-coffee-together",
+              "href": "/world-of-possibilities/food-drink/#scene-51f2acd9b964abd3",
+              "label": "A coffee obsessive who lets you taste the difference.",
+              "anchor": "scene-51f2acd9b964abd3"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "your-choice",
+      "label": "Діліться на своїх умовах",
+      "headline": [
+        "Покажіть ту грань себе,",
+        "яка пасує до зустрічі."
+      ],
+      "skin": "soft",
+      "description": "Вирішіть, який образ і які подробиці доречні для цієї зустрічі.",
+      "explore": {
+        "href": "/uk/for-humans/your-choice/",
+        "label": "Переглянути, чим можна поділитися"
+      },
+      "scenarios": [
+        {
+          "id": "your-choice-illustration",
+          "label": "Для початку не треба розповідати про себе все.",
+          "scope": "concept",
+          "map": 0,
+          "context": "Виберіть те, що важливо для цієї зустрічі.",
+          "topic": {
+            "id": "oz:activity:share-an-awkward-silence",
+            "label": "Разом пережити незручну тишу",
+            "href": "/uk/opportunities/feel-good-together/quiet-company/#scene-223a5cb5f33c4cdd"
+          },
+          "identities": [
+            "soft"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "person",
+              "label": "Одна людина",
+              "x": 50,
+              "y": 14
+            },
+            {
+              "id": "active",
+              "kind": "persona",
+              "label": "Персона для тихої компанії",
+              "x": 22,
+              "y": 48
+            },
+            {
+              "id": "other",
+              "kind": "persona",
+              "label": "Інша ваша грань",
+              "x": 79,
+              "y": 47
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Тиха компанія",
+              "x": 24,
+              "y": 80,
+              "href": "/uk/opportunities/feel-good-together/quiet-company/#scene-223a5cb5f33c4cdd"
+            },
+            {
+              "id": "peer",
+              "kind": "person",
+              "label": "Можливий учасник",
+              "x": 76,
+              "y": 81
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "active",
+              "label": "Ваш вибір",
+              "state": "match"
+            },
+            {
+              "from": "you",
+              "to": "other",
+              "label": "Окремий контекст",
+              "state": "possible"
+            },
+            {
+              "from": "active",
+              "to": "topic",
+              "label": "Чим ви ділитеся",
+              "state": "match"
+            },
+            {
+              "from": "topic",
+              "to": "peer",
+              "label": "Спільний привід",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "Затишна тиша.",
+            "detail": "Зустріньтеся з тим, хто не поспішатиме порушувати тишу.",
+            "href": "/uk/opportunities/feel-good-together/quiet-company/#scene-223a5cb5f33c4cdd"
+          },
+          "notes": [
+            "Людина, яка не поспішає заповнювати тишу."
+          ],
+          "stages": [
+            {
+              "id": "choose",
+              "label": "Виберіть персону",
+              "nodes": [
+                {
+                  "id": "you",
+                  "kind": "person",
+                  "label": "Одна людина",
+                  "x": 50,
+                  "y": 14
+                },
+                {
+                  "id": "active",
+                  "kind": "persona",
+                  "label": "Персона для тихої компанії",
+                  "x": 22,
+                  "y": 48
+                },
+                {
+                  "id": "other",
+                  "kind": "persona",
+                  "label": "Інша ваша грань",
+                  "x": 79,
+                  "y": 47
+                }
+              ],
+              "edges": [
+                {
+                  "from": "you",
+                  "to": "active",
+                  "label": "Ваш вибір",
+                  "state": "match"
+                },
+                {
+                  "from": "you",
+                  "to": "other",
+                  "label": "Окремий контекст",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Одна людина, різні контексти.",
+                "detail": "Виберіть персону для цієї зустрічі."
+              }
+            },
+            {
+              "id": "share",
+              "label": "Виберіть, чим поділитися",
+              "nodes": [
+                {
+                  "id": "you",
+                  "kind": "person",
+                  "label": "Одна людина",
+                  "x": 50,
+                  "y": 14
+                },
+                {
+                  "id": "active",
+                  "kind": "persona",
+                  "label": "Персона для тихої компанії",
+                  "x": 22,
+                  "y": 48
+                },
+                {
+                  "id": "other",
+                  "kind": "persona",
+                  "label": "Інша ваша грань",
+                  "x": 79,
+                  "y": 47
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Тиха компанія",
+                  "x": 24,
+                  "y": 80,
+                  "href": "/uk/opportunities/feel-good-together/quiet-company/#scene-223a5cb5f33c4cdd"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "you",
+                  "to": "active",
+                  "label": "Ваш вибір",
+                  "state": "match"
+                },
+                {
+                  "from": "you",
+                  "to": "other",
+                  "label": "Окремий контекст",
+                  "state": "possible"
+                },
+                {
+                  "from": "active",
+                  "to": "topic",
+                  "label": "Чим ви ділитеся",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "Лише те, що доречне.",
+                "detail": "Поділіться тим, що стосується цієї зустрічі."
+              }
+            },
+            {
+              "id": "meet",
+              "label": "Привід зустрітися",
+              "nodes": [
+                {
+                  "id": "you",
+                  "kind": "person",
+                  "label": "Одна людина",
+                  "x": 50,
+                  "y": 14
+                },
+                {
+                  "id": "active",
+                  "kind": "persona",
+                  "label": "Персона для тихої компанії",
+                  "x": 22,
+                  "y": 48
+                },
+                {
+                  "id": "other",
+                  "kind": "persona",
+                  "label": "Інша ваша грань",
+                  "x": 79,
+                  "y": 47
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Тиха компанія",
+                  "x": 24,
+                  "y": 80,
+                  "href": "/uk/opportunities/feel-good-together/quiet-company/#scene-223a5cb5f33c4cdd"
+                },
+                {
+                  "id": "peer",
+                  "kind": "person",
+                  "label": "Можливий учасник",
+                  "x": 76,
+                  "y": 81
+                }
+              ],
+              "edges": [
+                {
+                  "from": "you",
+                  "to": "active",
+                  "label": "Ваш вибір",
+                  "state": "match"
+                },
+                {
+                  "from": "you",
+                  "to": "other",
+                  "label": "Окремий контекст",
+                  "state": "possible"
+                },
+                {
+                  "from": "active",
+                  "to": "topic",
+                  "label": "Чим ви ділитеся",
+                  "state": "match"
+                },
+                {
+                  "from": "topic",
+                  "to": "peer",
+                  "label": "Спільний привід",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "Затишна тиша.",
+                "detail": "Зустріньтеся з тим, хто не поспішатиме порушувати тишу.",
+                "href": "/uk/opportunities/feel-good-together/quiet-company/#scene-223a5cb5f33c4cdd"
+              }
+            }
+          ],
+          "source": {
+            "route": "/for-humans/",
+            "dom": "template[data-fold-template='3']",
+            "legacyQuestion": "Can you begin today?",
+            "legacyTitle": "Start without telling the world everything.",
+            "legacyExplanation": "Decide which Persona and which details are relevant to the encounter.",
+            "legacyExplore": "/for-humans/your-choice/",
+            "legacyScenario": {
+              "id": "oz:activity:share-an-awkward-silence",
+              "href": "/opportunities/feel-good-together/quiet-company/#scene-223a5cb5f33c4cdd",
+              "label": "A person who doesn't rush to fill the quiet.",
+              "anchor": "scene-223a5cb5f33c4cdd"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "timing": {
+    "scenarioMs": 2000,
+    "propositionMs": 6000
+  }
+}

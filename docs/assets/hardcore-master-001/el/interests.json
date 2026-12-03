@@ -1,0 +1,929 @@
+{
+  "id": "interests",
+  "route": "/el/interests/",
+  "label": "Ενδιαφέροντα",
+  "propositions": [
+    {
+      "id": "intersections",
+      "label": "Κοινά ενδιαφέροντα",
+      "headline": [
+        "Διαφορετικές ζωές.",
+        "Ένα κοινό πάθος."
+      ],
+      "description": "Τα ίδια ενδιαφέροντα μπορούν να δώσουν σε ανθρώπους με διαφορετικές ζωές έναν λόγο να μιλήσουν.",
+      "skin": "exploring",
+      "explore": {
+        "href": "/el/open-horizons/",
+        "label": "Δες πού συναντιούνται οι ζωές"
+      },
+      "scenarios": [
+        {
+          "id": "shared-subjects",
+          "label": "Προγραμματιστής γνωρίζει μουσικό",
+          "scope": "concept",
+          "map": 0,
+          "context": "Διαφορετικά υπόβαθρα, ίδια ενδιαφέροντα",
+          "identities": [
+            "exploring"
+          ],
+          "nodes": [
+            {
+              "id": "one",
+              "kind": "participant",
+              "label": "Προγραμματιστής",
+              "x": 21,
+              "y": 32
+            },
+            {
+              "id": "two",
+              "kind": "participant",
+              "label": "Μουσικός",
+              "x": 80,
+              "y": 32
+            },
+            {
+              "id": "ai",
+              "kind": "topic",
+              "label": "Τεχνητή νοημοσύνη",
+              "x": 41,
+              "y": 65,
+              "href": "/app/?topic=oz%3Aod%3A60050303001000000"
+            },
+            {
+              "id": "track",
+              "kind": "topic",
+              "label": "Φτιάξτε ένα μουσικό κομμάτι μαζί",
+              "x": 69,
+              "y": 81,
+              "href": "/app/?topic=oz%3Aactivity%3Amake-a-track-together"
+            }
+          ],
+          "edges": [
+            {
+              "from": "one",
+              "to": "ai",
+              "state": "possible"
+            },
+            {
+              "from": "two",
+              "to": "ai",
+              "state": "possible"
+            },
+            {
+              "from": "one",
+              "to": "track",
+              "state": "possible"
+            },
+            {
+              "from": "two",
+              "to": "track",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Δύο τρόποι να αρχίσει η κουβέντα.",
+            "detail": "Φαντάσου έναν προγραμματιστή και έναν μουσικό. Και οι δύο απολαμβάνουν να εξερευνούν την Τεχνητή νοημοσύνη και να Φτιάχνουν ένα κομμάτι μαζί.",
+            "href": "/el/open-horizons/"
+          },
+          "source": {
+            "html": "/interests/index.html #home-hardcore",
+            "point": "0",
+            "question": "Where do your worlds cross?",
+            "heading": "Meet at an intersection.",
+            "subtitle": "The same interest can connect very different lives.",
+            "panelText": "Imagine a programmer and a musician. They both enjoy exploring Artificial intelligence and Make a Track Together.",
+            "explore": "/open-horizons/",
+            "originalTopicId": "oz:activity:hack-a-musical-instrument",
+            "originalPossibility": "A violinist curious enough to let you solder something onto it.",
+            "originalPossibilityHref": "/world-of-possibilities/technology/#scene-982c0e394e88be79"
+          }
+        },
+        {
+          "id": "spark-1",
+          "label": "Τροποποιήστε ένα μουσικό όργανο",
+          "scope": "concept",
+          "map": 0,
+          "context": "Μια δυνατότητα προς εξερεύνηση",
+          "identities": [
+            "exploring"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "Εσύ",
+              "x": 19,
+              "y": 32,
+              "detail": "Μια δυνατότητα προς εξερεύνηση",
+              "identity": "exploring"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Τροποποιήστε ένα μουσικό όργανο",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Ahack-a-musical-instrument"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "Κάποιος που συναρπάζεται με το ίδιο πράγμα",
+              "x": 81,
+              "y": 32,
+              "detail": "Ένα κοινό ενδιαφέρον είναι ένας λόγος να μιλήσετε."
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Ένας βιολιστής αρκετά περίεργος ώστε να σε αφήσει να κολλήσεις κάτι πάνω στο βιολί.",
+            "href": "/el/world-of-possibilities/technology/#scene-982c0e394e88be79"
+          },
+          "source": {
+            "html": "/interests/index.html #home-hardcore",
+            "topicId": "oz:activity:hack-a-musical-instrument",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Ahack-a-musical-instrument",
+            "point": "0",
+            "question": "Where do your worlds cross?",
+            "heading": "Meet at an intersection.",
+            "subtitle": "The same interest can connect very different lives.",
+            "panelText": "Imagine a programmer and a musician. They both enjoy exploring Artificial intelligence and Make a Track Together.",
+            "explore": "/open-horizons/",
+            "originalTopicId": "oz:activity:hack-a-musical-instrument",
+            "originalPossibility": "A violinist curious enough to let you solder something onto it.",
+            "originalPossibilityHref": "/world-of-possibilities/technology/#scene-982c0e394e88be79"
+          },
+          "topic": "oz:activity:hack-a-musical-instrument"
+        },
+        {
+          "id": "spark-5",
+          "label": "Στήσε ένα έργο συμμετοχικής επιστήμης",
+          "scope": "concept",
+          "map": 1,
+          "context": "Αναζήτησε ένα σημείο συνάντησης",
+          "identities": [
+            "exploring"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "Εσύ",
+              "x": 19,
+              "y": 32,
+              "detail": "Αναζήτησε ένα σημείο συνάντησης",
+              "identity": "exploring"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Στήσε ένα έργο συμμετοχικής επιστήμης",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Abuild-a-citizen-science-project"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "Ένας άνθρωπος που φέρνει διαφορετική οπτική",
+              "x": 81,
+              "y": 32,
+              "detail": "Κι εκείνοι θέλουν να δοκιμάσουν."
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Ένας μηχανικός που θέλει να μετρήσει τα κελαηδήματα στη γειτονιά σου.",
+            "href": "/app/?topic=oz%3Aactivity%3Abuild-a-citizen-science-project"
+          },
+          "source": {
+            "html": "/interests/index.html#spark-5",
+            "topicId": "oz:activity:build-a-citizen-science-project",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Abuild-a-citizen-science-project"
+          },
+          "topic": "oz:activity:build-a-citizen-science-project"
+        }
+      ]
+    },
+    {
+      "id": "several-crossings",
+      "label": "Αρκετά κοινά σημεία",
+      "headline": [
+        "Μια επικάλυψη αρκεί για αρχή.",
+        "Περισσότεροι μπορούν να το στηρίξουν."
+      ],
+      "description": "Ένας φοιτητής και ένας έμπειρος δημιουργός μπορούν να γνωριστούν χάρη σε περισσότερα από ένα πράγματα που θέλουν να κάνουν μαζί.",
+      "skin": "nosy",
+      "explore": {
+        "href": "/el/world-of-possibilities/",
+        "label": "Περιηγήσου στον κόσμο των θεμάτων"
+      },
+      "scenarios": [
+        {
+          "id": "several-shared-subjects",
+          "label": "Φοιτητής συναντά δημιουργό",
+          "scope": "concept",
+          "map": 1,
+          "context": "Διάφορα πιθανά σημεία συνάντησης",
+          "identities": [
+            "nosy"
+          ],
+          "nodes": [
+            {
+              "id": "one",
+              "kind": "participant",
+              "label": "Φοιτητής",
+              "x": 19,
+              "y": 30
+            },
+            {
+              "id": "two",
+              "kind": "participant",
+              "label": "Έμπειρος δημιουργός",
+              "x": 81,
+              "y": 30
+            },
+            {
+              "id": "embedded",
+              "kind": "topic",
+              "label": "Ενσωματωμένα συστήματα",
+              "x": 24,
+              "y": 78,
+              "href": "/app/?topic=oz%3Aod%3A20040605000000000"
+            },
+            {
+              "id": "robot",
+              "kind": "topic",
+              "label": "Φτιάξε ένα ρομπότ",
+              "x": 52,
+              "y": 64,
+              "href": "/app/?topic=oz%3Aactivity%3Abuild-a-robot"
+            },
+            {
+              "id": "computer",
+              "kind": "topic",
+              "label": "Αναβιώστε έναν παλιό υπολογιστή",
+              "x": 79,
+              "y": 80,
+              "href": "/app/?topic=oz%3Aactivity%3Arevive-an-old-computer"
+            }
+          ],
+          "edges": [
+            {
+              "from": "one",
+              "to": "embedded",
+              "state": "possible"
+            },
+            {
+              "from": "one",
+              "to": "robot",
+              "state": "possible"
+            },
+            {
+              "from": "one",
+              "to": "computer",
+              "state": "possible"
+            },
+            {
+              "from": "two",
+              "to": "embedded",
+              "state": "possible"
+            },
+            {
+              "from": "two",
+              "to": "robot",
+              "state": "possible"
+            },
+            {
+              "from": "two",
+              "to": "computer",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Διάλεξε έναν λόγο για να αρχίσεις.",
+            "detail": "Ένας φοιτητής και ένας έμπειρος δημιουργός μπορεί να μοιράζονται τα Ενσωματωμένα συστήματα, την Κατασκευή ρομπότ και την Αναβίωση ενός παλιού υπολογιστή.",
+            "href": "/el/world-of-possibilities/"
+          },
+          "source": {
+            "html": "/interests/index.html #home-hardcore",
+            "point": "1",
+            "question": "What if one thing is not enough?",
+            "heading": "More than one intersection.",
+            "subtitle": "Every common point gives another reason to meet.",
+            "panelText": "A student and an experienced maker may share Embedded Systems, Build a Robot and Revive an Old Computer.",
+            "explore": "/world-of-possibilities/",
+            "originalTopicId": "oz:activity:ferment-something",
+            "originalPossibility": "A scientist who treats your pickle jars like tiny universes.",
+            "originalPossibilityHref": "/world-of-possibilities/food-drink/#scene-f46369153582d33c"
+          }
+        },
+        {
+          "id": "spark-2",
+          "label": "Ζυμώστε κάτι",
+          "scope": "concept",
+          "map": 1,
+          "context": "Μια δυνατότητα προς εξερεύνηση",
+          "identities": [
+            "nosy"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "Εσύ",
+              "x": 19,
+              "y": 32,
+              "detail": "Μια δυνατότητα προς εξερεύνηση",
+              "identity": "nosy"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Ζυμώστε κάτι",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Aferment-something"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "Κάποιος που συναρπάζεται με το ίδιο πράγμα",
+              "x": 81,
+              "y": 32,
+              "detail": "Ένα κοινό ενδιαφέρον είναι ένας λόγος να μιλήσετε."
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Ένας επιστήμονας που αντιμετωπίζει τα βάζα με τα τουρσιά σου σαν μικροσκοπικά σύμπαντα.",
+            "href": "/el/world-of-possibilities/food-drink/#scene-f46369153582d33c"
+          },
+          "source": {
+            "html": "/interests/index.html #home-hardcore",
+            "topicId": "oz:activity:ferment-something",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Aferment-something",
+            "point": "1",
+            "question": "What if one thing is not enough?",
+            "heading": "More than one intersection.",
+            "subtitle": "Every common point gives another reason to meet.",
+            "panelText": "A student and an experienced maker may share Embedded Systems, Build a Robot and Revive an Old Computer.",
+            "explore": "/world-of-possibilities/",
+            "originalTopicId": "oz:activity:ferment-something",
+            "originalPossibility": "A scientist who treats your pickle jars like tiny universes.",
+            "originalPossibilityHref": "/world-of-possibilities/food-drink/#scene-f46369153582d33c"
+          },
+          "topic": "oz:activity:ferment-something"
+        },
+        {
+          "id": "spark-6",
+          "label": "Γυρίστε μια ταινία μικρού μήκους",
+          "scope": "concept",
+          "map": 2,
+          "context": "Αναζήτησε ένα σημείο συνάντησης",
+          "identities": [
+            "nosy"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "Εσύ",
+              "x": 19,
+              "y": 32,
+              "detail": "Αναζήτησε ένα σημείο συνάντησης",
+              "identity": "nosy"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Γυρίστε μια ταινία μικρού μήκους",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Amake-a-short-film"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "Ένας άνθρωπος που φέρνει διαφορετική οπτική",
+              "x": 81,
+              "y": 32,
+              "detail": "Κι εκείνοι θέλουν να δοκιμάσουν."
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Ένας χορευτής που θα μπορούσε να κάνει τη βωβή σου ταινία να μιλήσει.",
+            "href": "/app/?topic=oz%3Aactivity%3Amake-a-short-film"
+          },
+          "source": {
+            "html": "/interests/index.html#spark-6",
+            "topicId": "oz:activity:make-a-short-film",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Amake-a-short-film"
+          },
+          "topic": "oz:activity:make-a-short-film"
+        }
+      ]
+    },
+    {
+      "id": "unexpected",
+      "label": "Απρόσμενες συνδέσεις",
+      "headline": [
+        "Φέρε ό,τι χρειάζεται",
+        "που δεν αναφέρεις ποτέ."
+      ],
+      "description": "Ένα ασυνήθιστο ενδιαφέρον μπορεί να δώσει σε κάποιον με διαφορετικό υπόβαθρο έναν πραγματικό λόγο να σε πλησιάσει.",
+      "skin": "off-leash",
+      "explore": {
+        "href": "/el/discovery/",
+        "label": "Εξερεύνησε απρόσμενες ανακαλύψεις"
+      },
+      "scenarios": [
+        {
+          "id": "spark-3",
+          "label": "Αναπαλαίωσε έπιπλα",
+          "scope": "concept",
+          "map": 2,
+          "context": "Ένα απρόσμενο κοινό ενδιαφέρον",
+          "identities": [
+            "off-leash"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "Εσύ",
+              "x": 19,
+              "y": 32,
+              "detail": "Ένα απρόσμενο κοινό ενδιαφέρον",
+              "identity": "off-leash"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Αναπαλαίωσε έπιπλα",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Arestore-old-furniture"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "Άλλος ένας που επισκευάζει έπιπλα",
+              "x": 81,
+              "y": 32,
+              "detail": "Κι εκείνοι βλέπουν τι μπορεί να γίνει η καρέκλα."
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Κάποιος που βλέπει μια όμορφη καρέκλα σε αυτό που βρήκες στο πεζοδρόμιο.",
+            "href": "/el/world-of-possibilities/home-living/share-a-renovation/#scene-10408adb275f46e1"
+          },
+          "source": {
+            "html": "/interests/index.html #home-hardcore",
+            "topicId": "oz:activity:restore-old-furniture",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Arestore-old-furniture",
+            "point": "2",
+            "question": "What have you never told anyone you love?",
+            "heading": "Start with the unexpected.",
+            "subtitle": "The obscure thing might be the best thing.",
+            "panelText": "You do not need the same background to share a fascination.",
+            "explore": "/discovery/",
+            "originalTopicId": "oz:activity:restore-old-furniture",
+            "originalPossibility": "Someone who sees a beautiful chair in your pavement find.",
+            "originalPossibilityHref": "/world-of-possibilities/home-living/share-a-renovation/#scene-10408adb275f46e1"
+          },
+          "topic": "oz:activity:restore-old-furniture"
+        },
+        {
+          "id": "spark-7",
+          "label": "Μάθετε μια οικογενειακή συνταγή",
+          "scope": "concept",
+          "map": 3,
+          "context": "Αναζήτησε ένα σημείο συνάντησης",
+          "identities": [
+            "off-leash"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "Εσύ",
+              "x": 19,
+              "y": 32,
+              "detail": "Αναζήτησε ένα σημείο συνάντησης",
+              "identity": "off-leash"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Μάθετε μια οικογενειακή συνταγή",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Alearn-a-family-recipe"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "Ένας άνθρωπος που φέρνει διαφορετική οπτική",
+              "x": 81,
+              "y": 32,
+              "detail": "Κι εκείνοι θέλουν να δοκιμάσουν."
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Ένας ιστορικός που θέλει την ιστορία πίσω από τη σούπα της γιαγιάς σου.",
+            "href": "/app/?topic=oz%3Aactivity%3Alearn-a-family-recipe"
+          },
+          "source": {
+            "html": "/interests/index.html#spark-7",
+            "topicId": "oz:activity:learn-a-family-recipe",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Alearn-a-family-recipe"
+          },
+          "topic": "oz:activity:learn-a-family-recipe"
+        }
+      ]
+    },
+    {
+      "id": "keep-private",
+      "label": "Ιδιωτικό από επιλογή",
+      "headline": [
+        "Κράτησε ό,τι αγαπάς.",
+        "Μοιράσου ό,τι ταιριάζει."
+      ],
+      "description": "Η αποθήκευση ενός ενδιαφέροντος είναι ιδιωτική. Διάλεξε τα σχετικά ενδιαφέροντα όταν συμμετέχεις.",
+      "skin": "soft",
+      "explore": {
+        "href": "/el/personas/",
+        "label": "Δες πώς οι περσόνες κρατούν ξεχωριστά τα πλαίσια"
+      },
+      "scenarios": [
+        {
+          "id": "private-collection",
+          "label": "Αποθήκευσε ιδιωτικά",
+          "scope": "concept",
+          "map": 3,
+          "context": "Ένα ενδιαφέρον μέσα σε μια περσόνα",
+          "identities": [
+            "soft"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "Εσύ",
+              "x": 17,
+              "y": 32
+            },
+            {
+              "id": "private",
+              "kind": "persona",
+              "label": "Ιδιωτική συλλογή",
+              "x": 46,
+              "y": 65
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Καλλιγραφία",
+              "x": 81,
+              "y": 33,
+              "href": "/app/?topic=oz%3Aod%3A50011010001000000"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "private",
+              "state": "possible"
+            },
+            {
+              "from": "private",
+              "to": "topic",
+              "state": "blocked"
+            }
+          ],
+          "outcome": {
+            "title": "Μια ιδιωτική επιλογή.",
+            "detail": "Η αποθήκευση ενός ενδιαφέροντος δεν το δημοσιοποιεί. Όταν συμμετέχεις, επίλεξε τα ενδιαφέροντα που έχουν σημασία σε αυτό το πλαίσιο.",
+            "href": "/el/discovery/shared-curiosity/#scene-947e599b994ecf6d"
+          },
+          "source": {
+            "html": "/interests/index.html #home-hardcore",
+            "point": "3",
+            "question": "Want to keep some things private?",
+            "heading": "Choose which intersections to reveal.",
+            "subtitle": "Your interests are yours.",
+            "panelText": "Saving an interest does not publish it. When you participate, select the interests that matter in that context.",
+            "explore": "/personas/",
+            "originalTopicId": "oz:od:50011010001000000",
+            "originalPossibility": "A calligrapher for the words you want to keep forever.",
+            "originalPossibilityHref": "/discovery/shared-curiosity/#scene-947e599b994ecf6d",
+            "demo": "save",
+            "options": [
+              "NOT SAVED",
+              "SAVED ★"
+            ]
+          },
+          "topic": "oz:od:50011010001000000",
+          "stages": [
+            {
+              "id": "interest-demo-0",
+              "label": "ΔΕΝ ΑΠΟΘΗΚΕΥΤΗΚΕ",
+              "nodes": [
+                {
+                  "id": "you",
+                  "kind": "participant",
+                  "label": "Εσύ",
+                  "x": 17,
+                  "y": 32
+                },
+                {
+                  "id": "private",
+                  "kind": "persona",
+                  "label": "Ιδιωτική συλλογή",
+                  "x": 46,
+                  "y": 65
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Καλλιγραφία",
+                  "x": 81,
+                  "y": 33,
+                  "href": "/app/?topic=oz%3Aod%3A50011010001000000"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "you",
+                  "to": "private",
+                  "state": "possible"
+                },
+                {
+                  "from": "private",
+                  "to": "topic",
+                  "state": "blocked"
+                }
+              ],
+              "outcome": {
+                "title": "Ιδιωτικό ενδιαφέρον",
+                "detail": "Παράδειγμα. Αυτό το θέμα δεν θα προστεθεί στην ιδιωτική συλλογή.",
+                "href": "/app/?topic=oz%3Aod%3A50011010001000000"
+              },
+              "durationMs": 2200,
+              "context": "Ένα ενδιαφέρον μέσα σε μια περσόνα"
+            },
+            {
+              "id": "interest-demo-1",
+              "label": "ΑΠΟΘΗΚΕΥΤΗΚΕ ★",
+              "nodes": [
+                {
+                  "id": "you",
+                  "kind": "participant",
+                  "label": "Εσύ",
+                  "x": 17,
+                  "y": 32
+                },
+                {
+                  "id": "private",
+                  "kind": "persona",
+                  "label": "Ιδιωτική συλλογή",
+                  "x": 46,
+                  "y": 65
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Καλλιγραφία",
+                  "x": 81,
+                  "y": 33,
+                  "href": "/app/?topic=oz%3Aod%3A50011010001000000"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "you",
+                  "to": "private",
+                  "state": "possible"
+                },
+                {
+                  "from": "private",
+                  "to": "topic",
+                  "state": "match",
+                  "label": "Αποθηκεύτηκε"
+                }
+              ],
+              "outcome": {
+                "title": "Ιδιωτικό ενδιαφέρον",
+                "detail": "Παράδειγμα. Το αστέρι σε ένα θέμα θα το πρόσθετε στην ιδιωτική συλλογή της περσόνας. Η αποθήκευση δεν δημοσιοποιεί τη συμμετοχή.",
+                "href": "/app/?topic=oz%3Aod%3A50011010001000000"
+              },
+              "durationMs": 2200,
+              "context": "Ένα ενδιαφέρον μέσα σε μια περσόνα"
+            }
+          ]
+        },
+        {
+          "id": "spark-4",
+          "label": "Καλλιγραφία",
+          "scope": "concept",
+          "map": 3,
+          "context": "Μια δυνατότητα προς εξερεύνηση",
+          "identities": [
+            "soft"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "Εσύ",
+              "x": 19,
+              "y": 32,
+              "detail": "Μια δυνατότητα προς εξερεύνηση",
+              "identity": "soft"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Καλλιγραφία",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aod%3A50011010001000000"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "Κάποιος που συναρπάζεται με το ίδιο πράγμα",
+              "x": 81,
+              "y": 32,
+              "detail": "Ένα κοινό ενδιαφέρον είναι ένας λόγος να μιλήσετε."
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Ένας καλλιγράφος για τις λέξεις που θέλεις να κρατήσεις για πάντα.",
+            "href": "/el/discovery/shared-curiosity/#scene-947e599b994ecf6d"
+          },
+          "source": {
+            "html": "/interests/index.html #home-hardcore",
+            "topicId": "oz:od:50011010001000000",
+            "topicHref": "/app/?topic=oz%3Aod%3A50011010001000000",
+            "point": "3",
+            "question": "Want to keep some things private?",
+            "heading": "Choose which intersections to reveal.",
+            "subtitle": "Your interests are yours.",
+            "panelText": "Saving an interest does not publish it. When you participate, select the interests that matter in that context.",
+            "explore": "/personas/",
+            "originalTopicId": "oz:od:50011010001000000",
+            "originalPossibility": "A calligrapher for the words you want to keep forever.",
+            "originalPossibilityHref": "/discovery/shared-curiosity/#scene-947e599b994ecf6d"
+          },
+          "topic": "oz:od:50011010001000000"
+        },
+        {
+          "id": "spark-8",
+          "label": "Κατασκευάστε μια μακέτα",
+          "scope": "concept",
+          "map": 0,
+          "context": "Αναζήτησε ένα σημείο συνάντησης",
+          "identities": [
+            "soft"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "Εσύ",
+              "x": 19,
+              "y": 32,
+              "detail": "Αναζήτησε ένα σημείο συνάντησης",
+              "identity": "soft"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Κατασκευάστε μια μακέτα",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Abuild-a-model"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "Ένας άνθρωπος που φέρνει διαφορετική οπτική",
+              "x": 81,
+              "y": 32,
+              "detail": "Κι εκείνοι θέλουν να δοκιμάσουν."
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Ένας λάτρης των τρένων για το μικροσκοπικό ορεινό χωριό σου.",
+            "href": "/app/?topic=oz%3Aactivity%3Abuild-a-model"
+          },
+          "source": {
+            "html": "/interests/index.html#spark-8",
+            "topicId": "oz:activity:build-a-model",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Abuild-a-model"
+          },
+          "topic": "oz:activity:build-a-model"
+        }
+      ]
+    }
+  ],
+  "timing": {
+    "scenarioMs": 2000,
+    "propositionMs": 6000
+  }
+}

@@ -2233,8 +2233,8 @@ async function Da(e, t) {
 }
 
 async function signSpotAnnouncement(e, t, a, i, r) {
-  // A Spot definition is published on an actual revision/route/connection
-  // change. Its stable authored descriptor is independent of enrolment renewals.
+  // A Spot definition is refreshed every 60 seconds and on revision/route/
+  // connection changes. Its descriptor is independent of enrolment renewals.
   if (t.publicKey !== e.publicKey || e.id !== "oz:spot:" + t.token.slice(0, 32)) throw Error("Only the Spot author can publish its announcement.");
   const o = {
     v: "oz-spot-1",
@@ -2469,4 +2469,4 @@ document.getElementById("workspace-opening");
 
 export { Jt as $, Pt as A, z as B, oa as C, na as D, Rt as E, Zt as F, ra as G, pa as H, ye as I, Da as J, Oa as K, it as L, ga as M, fa as N, et as O, ka as P, verifySpotAnnouncement as Q, $t as R, Ra as S, Ea as T, signSpotAnnouncement as U, qa as V, La as W, Qe as X, Gt as Y, Ae as Z, Re as _, Je as a, ht as a0, te as a1, St as a2, k as a3, v as a4, ma as a5, Xt as a6, Va as a7, Aa as a8, za as a9, ca as aA, Ce as aB, da as aC, se as aD, Pa as aa, H as ab, Ca as ac, C as ad, Ze as ae, Qt as af, Te as ag, ge as ah, Ma as ai, L as aj, A as ak, E as al, Wt as am, ia as an, Ge as ao, yt as ap, Pe as aq, We as ar, Tt as as, ja as at, Sa as au, X as av, Mt as aw, xa as ax, ua as ay, la as az, Ta as b, _ as c, ba as d, Ue as e, Nt as f, va as g, wa as h, le as i, It as j, fe as k, Ee as l, Ia as m, sa as n, N as o, w as p, _a as q, Me as r, q as s, qt as t, Ut as u, Ht as v, ya as w, ha as x, W as y, Lt as z };
 
-/* OZ resource 076 */
+/* OZ resource 085 */

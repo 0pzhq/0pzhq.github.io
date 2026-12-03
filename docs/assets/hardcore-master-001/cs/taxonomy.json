@@ -1,0 +1,1161 @@
+{
+  "id": "taxonomy",
+  "route": "/cs/taxonomy/",
+  "label": "Svět možností",
+  "propositions": [
+    {
+      "id": "follow-the-branch",
+      "label": "Jdi hlouběji do námětu",
+      "headline": [
+        "Začni nějakým námětem.",
+        "Skončete u něčeho, co můžete dělat."
+      ],
+      "skin": "exploring",
+      "description": "Přejdi od široké kategorie k něčemu, co ti dá opravdový důvod k setkání.",
+      "explore": {
+        "href": "/cs/opportunities/build-something-together/",
+        "label": "Prozkoumej, co můžeš postavit"
+      },
+      "scenarios": [
+        {
+          "id": "follow-the-branch-illustration",
+          "label": "Jdi hlouběji do tématu.",
+          "scope": "concept",
+          "map": 1,
+          "context": "Od kategorie ke konkrétnímu důvodu k setkání",
+          "topic": {
+            "id": "oz:activity:sail-somewhere",
+            "label": "Doplout někam na plachetnici",
+            "href": "/cs/world-of-possibilities/travel-places/#scene-b3f0a07307a834db"
+          },
+          "identities": [
+            "exploring"
+          ],
+          "nodes": [
+            {
+              "id": "area",
+              "kind": "step",
+              "label": "Svět možností",
+              "x": 50,
+              "y": 12
+            },
+            {
+              "id": "tech",
+              "kind": "topic",
+              "label": "Technologie",
+              "x": 20,
+              "y": 47,
+              "href": "/cs/world-of-possibilities/technology/"
+            },
+            {
+              "id": "travel",
+              "kind": "topic",
+              "label": "Cestování a místa",
+              "x": 80,
+              "y": 46
+            },
+            {
+              "id": "make",
+              "kind": "opportunity",
+              "label": "Tvořit společně",
+              "x": 21,
+              "y": 80,
+              "href": "/cs/opportunities/build-something-together/"
+            },
+            {
+              "id": "sail",
+              "kind": "opportunity",
+              "label": "Společnost na plavbu",
+              "x": 78,
+              "y": 79,
+              "href": "/cs/world-of-possibilities/travel-places/#scene-b3f0a07307a834db"
+            }
+          ],
+          "edges": [
+            {
+              "from": "area",
+              "to": "tech",
+              "label": "Sledovat",
+              "state": "possible"
+            },
+            {
+              "from": "area",
+              "to": "travel",
+              "label": "Jiný vstup",
+              "state": "possible"
+            },
+            {
+              "from": "tech",
+              "to": "make",
+              "label": "Buď konkrétní",
+              "state": "match"
+            },
+            {
+              "from": "travel",
+              "to": "sail",
+              "label": "Buď konkrétní",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "Jeden námořník. Jeden další ostrov.",
+            "detail": "Jiná větev může nabídnout konkrétní důvod k setkání, třeba námořníka, který hledá společnost.",
+            "href": "/cs/world-of-possibilities/travel-places/#scene-b3f0a07307a834db"
+          },
+          "notes": [
+            "Námořník, který hledá společnost k dalšímu ostrovu."
+          ],
+          "stages": [
+            {
+              "id": "category",
+              "label": "Otevři hlavní kategorii",
+              "nodes": [
+                {
+                  "id": "area",
+                  "kind": "step",
+                  "label": "Svět možností",
+                  "x": 50,
+                  "y": 12
+                },
+                {
+                  "id": "tech",
+                  "kind": "topic",
+                  "label": "Technologie",
+                  "x": 20,
+                  "y": 47,
+                  "href": "/cs/world-of-possibilities/technology/"
+                },
+                {
+                  "id": "travel",
+                  "kind": "topic",
+                  "label": "Cestování a místa",
+                  "x": 80,
+                  "y": 46
+                }
+              ],
+              "edges": [
+                {
+                  "from": "area",
+                  "to": "tech",
+                  "label": "Sledovat",
+                  "state": "possible"
+                },
+                {
+                  "from": "area",
+                  "to": "travel",
+                  "label": "Jiný vstup",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Vyber širší námět.",
+                "detail": "Technologie nebo Cestování a místa otevírají jiné větve katalogu."
+              }
+            },
+            {
+              "id": "branch",
+              "label": "Jdi víc do hloubky",
+              "nodes": [
+                {
+                  "id": "area",
+                  "kind": "step",
+                  "label": "Svět možností",
+                  "x": 50,
+                  "y": 12
+                },
+                {
+                  "id": "tech",
+                  "kind": "topic",
+                  "label": "Technologie",
+                  "x": 20,
+                  "y": 47,
+                  "href": "/cs/world-of-possibilities/technology/"
+                },
+                {
+                  "id": "travel",
+                  "kind": "topic",
+                  "label": "Cestování a místa",
+                  "x": 80,
+                  "y": 46
+                },
+                {
+                  "id": "make",
+                  "kind": "opportunity",
+                  "label": "Tvořit společně",
+                  "x": 21,
+                  "y": 80,
+                  "href": "/cs/opportunities/build-something-together/"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "area",
+                  "to": "tech",
+                  "label": "Sledovat",
+                  "state": "possible"
+                },
+                {
+                  "from": "area",
+                  "to": "travel",
+                  "label": "Jiný vstup",
+                  "state": "possible"
+                },
+                {
+                  "from": "tech",
+                  "to": "make",
+                  "label": "Buď konkrétní",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "Zkonkrétni námět.",
+                "detail": "Technologie tě mohou přivést k činnosti, kterou s tebou chce někdo dělat."
+              }
+            },
+            {
+              "id": "specific",
+              "label": "Najdi důvod se potkat",
+              "nodes": [
+                {
+                  "id": "area",
+                  "kind": "step",
+                  "label": "Svět možností",
+                  "x": 50,
+                  "y": 12
+                },
+                {
+                  "id": "tech",
+                  "kind": "topic",
+                  "label": "Technologie",
+                  "x": 20,
+                  "y": 47,
+                  "href": "/cs/world-of-possibilities/technology/"
+                },
+                {
+                  "id": "travel",
+                  "kind": "topic",
+                  "label": "Cestování a místa",
+                  "x": 80,
+                  "y": 46
+                },
+                {
+                  "id": "make",
+                  "kind": "opportunity",
+                  "label": "Tvořit společně",
+                  "x": 21,
+                  "y": 80,
+                  "href": "/cs/opportunities/build-something-together/"
+                },
+                {
+                  "id": "sail",
+                  "kind": "opportunity",
+                  "label": "Společnost na plavbu",
+                  "x": 78,
+                  "y": 79,
+                  "href": "/cs/world-of-possibilities/travel-places/#scene-b3f0a07307a834db"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "area",
+                  "to": "tech",
+                  "label": "Sledovat",
+                  "state": "possible"
+                },
+                {
+                  "from": "area",
+                  "to": "travel",
+                  "label": "Jiný vstup",
+                  "state": "possible"
+                },
+                {
+                  "from": "tech",
+                  "to": "make",
+                  "label": "Buď konkrétní",
+                  "state": "match"
+                },
+                {
+                  "from": "travel",
+                  "to": "sail",
+                  "label": "Buď konkrétní",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "Jeden námořník. Jeden další ostrov.",
+                "detail": "Jiná větev může nabídnout konkrétní důvod k setkání, třeba námořníka, který hledá společnost.",
+                "href": "/cs/world-of-possibilities/travel-places/#scene-b3f0a07307a834db"
+              }
+            }
+          ],
+          "source": {
+            "route": "/taxonomy/",
+            "dom": "template[data-fold-template='0']",
+            "legacyQuestion": "What is hiding inside technology?",
+            "legacyTitle": "Follow the subject deeper.",
+            "legacyExplanation": "Go from a broad category to something that gives you a real reason to meet.",
+            "legacyExplore": "/opportunities/build-something-together/",
+            "legacyScenario": {
+              "id": "oz:activity:sail-somewhere",
+              "href": "/world-of-possibilities/travel-places/#scene-b3f0a07307a834db",
+              "label": "A sailor who needs company for the next island.",
+              "anchor": "scene-b3f0a07307a834db"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "make-something",
+      "label": "Vytvořit něco",
+      "headline": [
+        "Nápad si tě může najít",
+        "zatímco se rozhlížíš."
+      ],
+      "skin": "yolo",
+      "description": "Nápad nemusíš najít před vstupem do OZ.",
+      "explore": {
+        "href": "/cs/opportunities/play-games-together/",
+        "label": "Zkoumejte spolu hry"
+      },
+      "scenarios": [
+        {
+          "id": "make-something-illustration",
+          "label": "Tvoř místo pouhé spotřeby.",
+          "scope": "concept",
+          "map": 3,
+          "context": "Objevování tě může přivést k činnosti, která tě dosud nenapadla",
+          "topic": {
+            "id": "oz:activity:learn-a-dance",
+            "label": "Naučit se tanec",
+            "href": "/cs/opportunities/share-your-curiosity/try-it-together/#scene-77eeefb7e896df67"
+          },
+          "identities": [],
+          "nodes": [
+            {
+              "id": "source",
+              "kind": "step",
+              "label": "Prozkoumej větev",
+              "x": 50,
+              "y": 14
+            },
+            {
+              "id": "play",
+              "kind": "topic",
+              "label": "Zahrajte si spolu",
+              "x": 21,
+              "y": 47,
+              "href": "/cs/opportunities/play-games-together/"
+            },
+            {
+              "id": "dance",
+              "kind": "topic",
+              "label": "Naučit se tanec",
+              "x": 79,
+              "y": 48,
+              "href": "/cs/opportunities/share-your-curiosity/try-it-together/#scene-77eeefb7e896df67"
+            },
+            {
+              "id": "partner",
+              "kind": "opportunity",
+              "label": "Najdi partnera na tango",
+              "x": 75,
+              "y": 79
+            }
+          ],
+          "edges": [
+            {
+              "from": "source",
+              "to": "play",
+              "label": "Zkus jednu větev",
+              "state": "possible"
+            },
+            {
+              "from": "source",
+              "to": "dance",
+              "label": "Najdi jinou činnost",
+              "state": "possible"
+            },
+            {
+              "from": "dance",
+              "to": "partner",
+              "label": "Sdílej činnost",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "Najdi někoho, s kým to zkusíš.",
+            "detail": "Můžete se třeba učit tanec s někým, kdo ho chce taky zkusit.",
+            "href": "/cs/opportunities/share-your-curiosity/try-it-together/#scene-77eeefb7e896df67"
+          },
+          "notes": [
+            "Taneční partner na tango, s nímž i chůze působí nebezpečně."
+          ],
+          "stages": [
+            {
+              "id": "explore",
+              "label": "Vyber větev",
+              "nodes": [
+                {
+                  "id": "source",
+                  "kind": "step",
+                  "label": "Prozkoumej větev",
+                  "x": 50,
+                  "y": 14
+                },
+                {
+                  "id": "play",
+                  "kind": "topic",
+                  "label": "Zahrajte si spolu",
+                  "x": 21,
+                  "y": 47,
+                  "href": "/cs/opportunities/play-games-together/"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "source",
+                  "to": "play",
+                  "label": "Zkus jednu větev",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Začni tím, co tě zaujme.",
+                "detail": "Můžeš začít objevovat hru, i když ještě žádnou konkrétní nemáš na mysli."
+              }
+            },
+            {
+              "id": "notice",
+              "label": "Objeví se činnost",
+              "nodes": [
+                {
+                  "id": "source",
+                  "kind": "step",
+                  "label": "Prozkoumej větev",
+                  "x": 50,
+                  "y": 14
+                },
+                {
+                  "id": "play",
+                  "kind": "topic",
+                  "label": "Zahrajte si spolu",
+                  "x": 21,
+                  "y": 47,
+                  "href": "/cs/opportunities/play-games-together/"
+                },
+                {
+                  "id": "dance",
+                  "kind": "topic",
+                  "label": "Naučit se tanec",
+                  "x": 79,
+                  "y": 48,
+                  "href": "/cs/opportunities/share-your-curiosity/try-it-together/#scene-77eeefb7e896df67"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "source",
+                  "to": "play",
+                  "label": "Zkus jednu větev",
+                  "state": "possible"
+                },
+                {
+                  "from": "source",
+                  "to": "dance",
+                  "label": "Najdi jinou činnost",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Udělej místo pro překvapení.",
+                "detail": "Jiná větev může nabídnout překvapivější činnost."
+              }
+            },
+            {
+              "id": "act",
+              "label": "Potkejte se u toho, co děláte",
+              "nodes": [
+                {
+                  "id": "source",
+                  "kind": "step",
+                  "label": "Prozkoumej větev",
+                  "x": 50,
+                  "y": 14
+                },
+                {
+                  "id": "play",
+                  "kind": "topic",
+                  "label": "Zahrajte si spolu",
+                  "x": 21,
+                  "y": 47,
+                  "href": "/cs/opportunities/play-games-together/"
+                },
+                {
+                  "id": "dance",
+                  "kind": "topic",
+                  "label": "Naučit se tanec",
+                  "x": 79,
+                  "y": 48,
+                  "href": "/cs/opportunities/share-your-curiosity/try-it-together/#scene-77eeefb7e896df67"
+                },
+                {
+                  "id": "partner",
+                  "kind": "opportunity",
+                  "label": "Najdi partnera na tango",
+                  "x": 75,
+                  "y": 79
+                }
+              ],
+              "edges": [
+                {
+                  "from": "source",
+                  "to": "play",
+                  "label": "Zkus jednu větev",
+                  "state": "possible"
+                },
+                {
+                  "from": "source",
+                  "to": "dance",
+                  "label": "Najdi jinou činnost",
+                  "state": "possible"
+                },
+                {
+                  "from": "dance",
+                  "to": "partner",
+                  "label": "Sdílej činnost",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "Najdi někoho, s kým to zkusíš.",
+                "detail": "Můžete se třeba učit tanec s někým, kdo ho chce taky zkusit.",
+                "href": "/cs/opportunities/share-your-curiosity/try-it-together/#scene-77eeefb7e896df67"
+              }
+            }
+          ],
+          "source": {
+            "route": "/taxonomy/",
+            "dom": "template[data-fold-template='1']",
+            "legacyQuestion": "Ever wanted to invent something?",
+            "legacyTitle": "Create, rather than consume.",
+            "legacyExplanation": "You do not have to find the idea before you enter OZ.",
+            "legacyExplore": "/opportunities/play-games-together/",
+            "legacyScenario": {
+              "id": "oz:activity:learn-a-dance",
+              "href": "/opportunities/share-your-curiosity/try-it-together/#scene-77eeefb7e896df67",
+              "label": "A tango partner who can make walking feel dangerous.",
+              "anchor": "scene-77eeefb7e896df67"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "a-small-curiosity",
+      "label": "Sleduj malou zvědavost",
+      "headline": [
+        "Projekt u kuchyňského stolu.",
+        "Větší možnost."
+      ],
+      "skin": "nosy",
+      "description": "Někdy konkrétní činnost zní lákavě až ve chvíli, kdy ji uvidíš.",
+      "explore": {
+        "href": "/cs/interests/",
+        "label": "Procházej zájmy"
+      },
+      "scenarios": [
+        {
+          "id": "a-small-curiosity-illustration",
+          "label": "Jdi za malou zvědavostí.",
+          "scope": "concept",
+          "map": 2,
+          "context": "Téma, které začne být zajímavé, až uvidíš konkrétní činnost",
+          "topic": {
+            "id": "oz:activity:find-a-cofounder",
+            "label": "Najít spoluzakladatele",
+            "href": "/cs/opportunities/find-a-cofounder/#scene-37aa715efc0dab49"
+          },
+          "identities": [
+            "nosy"
+          ],
+          "nodes": [
+            {
+              "id": "left",
+              "kind": "person",
+              "label": "Někdo s prototypem",
+              "x": 18,
+              "y": 24
+            },
+            {
+              "id": "right",
+              "kind": "person",
+              "label": "Možný spoluzakladatel",
+              "x": 82,
+              "y": 23
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Nápad na malou továrnu",
+              "x": 50,
+              "y": 48,
+              "href": "/cs/opportunities/find-a-cofounder/#scene-37aa715efc0dab49"
+            },
+            {
+              "id": "result",
+              "kind": "opportunity",
+              "label": "Prozkoumejte společné podnikání",
+              "x": 50,
+              "y": 79
+            }
+          ],
+          "edges": [
+            {
+              "from": "left",
+              "to": "topic",
+              "label": "Jejich důvod",
+              "state": "possible"
+            },
+            {
+              "from": "right",
+              "to": "topic",
+              "label": "Jejich důvod",
+              "state": "possible"
+            },
+            {
+              "from": "topic",
+              "to": "result",
+              "label": "Společně",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "Zjisti, co by z nápadu mohlo být.",
+            "detail": "Někdo z jiné části katalogu vidí v tvém prototypu základ malé továrny.",
+            "href": "/cs/opportunities/find-a-cofounder/#scene-37aa715efc0dab49"
+          },
+          "notes": [
+            "Spoluzakladatel, který v prototypu na kuchyňském stole vidí malou továrnu."
+          ],
+          "stages": [
+            {
+              "id": "start",
+              "label": "Jedna stránka příběhu",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "Někdo s prototypem",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Nápad na malou továrnu",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/cs/opportunities/find-a-cofounder/#scene-37aa715efc0dab49"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "Jejich důvod",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Důvod se ozvat.",
+                "detail": "Někdy tě činnost nadchne až ve chvíli, kdy narazíš na konkrétní příklad."
+              }
+            },
+            {
+              "id": "reveal",
+              "label": "Důvody, které ladí",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "Někdo s prototypem",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "right",
+                  "kind": "person",
+                  "label": "Možný spoluzakladatel",
+                  "x": 82,
+                  "y": 23
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Nápad na malou továrnu",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/cs/opportunities/find-a-cofounder/#scene-37aa715efc0dab49"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "Jejich důvod",
+                  "state": "possible"
+                },
+                {
+                  "from": "right",
+                  "to": "topic",
+                  "label": "Jejich důvod",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Hodí se i další člověk.",
+                "detail": "Někdo další může vidět příležitost v prototypu, který už zkoumáš."
+              }
+            },
+            {
+              "id": "opportunity",
+              "label": "Co se otevírá",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "Někdo s prototypem",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "right",
+                  "kind": "person",
+                  "label": "Možný spoluzakladatel",
+                  "x": 82,
+                  "y": 23
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Nápad na malou továrnu",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/cs/opportunities/find-a-cofounder/#scene-37aa715efc0dab49"
+                },
+                {
+                  "id": "result",
+                  "kind": "opportunity",
+                  "label": "Prozkoumejte společné podnikání",
+                  "x": 50,
+                  "y": 79
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "Jejich důvod",
+                  "state": "possible"
+                },
+                {
+                  "from": "right",
+                  "to": "topic",
+                  "label": "Jejich důvod",
+                  "state": "possible"
+                },
+                {
+                  "from": "topic",
+                  "to": "result",
+                  "label": "Společně",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "Zjisti, co by z nápadu mohlo být.",
+                "detail": "Někdo z jiné části katalogu vidí v tvém prototypu základ malé továrny.",
+                "href": "/cs/opportunities/find-a-cofounder/#scene-37aa715efc0dab49"
+              }
+            }
+          ],
+          "source": {
+            "route": "/taxonomy/",
+            "dom": "template[data-fold-template='2']",
+            "legacyQuestion": "What do you not know you love yet?",
+            "legacyTitle": "Follow a small curiosity.",
+            "legacyExplanation": "Sometimes a specific activity sounds exciting only when you see it.",
+            "legacyExplore": "/interests/",
+            "legacyScenario": {
+              "id": "oz:activity:find-a-cofounder",
+              "href": "/opportunities/find-a-cofounder/#scene-37aa715efc0dab49",
+              "label": "A cofounder who sees a small factory inside your kitchen-table prototype.",
+              "anchor": "scene-37aa715efc0dab49"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "seventeen-entrances",
+      "label": "Otevři různé větve",
+      "headline": [
+        "Sedmnáct vstupů.",
+        "Tvůj vlastní důvod."
+      ],
+      "skin": "networking",
+      "description": "Od lidí a vztahů přes technologie a umění až po vzdělávání a nápady. Toto je malá ukázka, nikoli celý aktuální katalog.",
+      "explore": {
+        "href": "/cs/discovery/",
+        "label": "Vydej se cestou objevování"
+      },
+      "scenarios": [
+        {
+          "id": "seventeen-entrances-illustration",
+          "label": "17 hlavních vstupů. Pod nimi spousta vrstev.",
+          "scope": "concept",
+          "map": 2,
+          "context": "Malá ukázka širšího katalogu OZ",
+          "topic": {
+            "id": "oz:od:60020601001000000",
+            "label": "Zkameněliny",
+            "href": "/cs/opportunities/get-outside/notice-more/#scene-95534f4a6e1451d2"
+          },
+          "identities": [],
+          "nodes": [
+            {
+              "id": "catalog",
+              "kind": "step",
+              "label": "17 hlavních vstupů",
+              "x": 50,
+              "y": 13
+            },
+            {
+              "id": "relationships",
+              "kind": "topic",
+              "label": "Lidé a vztahy",
+              "x": 16,
+              "y": 45,
+              "href": "/cs/world-of-possibilities/people-relationships/"
+            },
+            {
+              "id": "technology",
+              "kind": "topic",
+              "label": "Technologie",
+              "x": 50,
+              "y": 45,
+              "href": "/cs/world-of-possibilities/technology/"
+            },
+            {
+              "id": "arts",
+              "kind": "topic",
+              "label": "Umění a kultura",
+              "x": 83,
+              "y": 45,
+              "href": "/cs/world-of-possibilities/arts-culture/"
+            },
+            {
+              "id": "learning",
+              "kind": "topic",
+              "label": "Učení a nápady",
+              "x": 24,
+              "y": 78
+            },
+            {
+              "id": "fossils",
+              "kind": "opportunity",
+              "label": "Vyrazit hledat zkameněliny",
+              "x": 77,
+              "y": 78,
+              "href": "/cs/opportunities/get-outside/notice-more/#scene-95534f4a6e1451d2"
+            }
+          ],
+          "edges": [
+            {
+              "from": "catalog",
+              "to": "relationships",
+              "label": "Jeden vstup",
+              "state": "possible"
+            },
+            {
+              "from": "catalog",
+              "to": "technology",
+              "label": "Jeden vstup",
+              "state": "possible"
+            },
+            {
+              "from": "catalog",
+              "to": "arts",
+              "label": "Jeden vstup",
+              "state": "possible"
+            },
+            {
+              "from": "catalog",
+              "to": "learning",
+              "label": "Jeden vstup",
+              "state": "possible"
+            },
+            {
+              "from": "learning",
+              "to": "fossils",
+              "label": "Ukázková činnost",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "Potkej někoho, kdo ví, které kameny obrátit.",
+            "detail": "Široký svět Topiců může vést k velmi konkrétní pozvánce.",
+            "href": "/cs/opportunities/get-outside/notice-more/#scene-95534f4a6e1451d2"
+          },
+          "notes": [
+            "Hledač fosilií, který ví, které kameny obrátit."
+          ],
+          "stages": [
+            {
+              "id": "overview",
+              "label": "Podívej se na několik vstupů",
+              "nodes": [
+                {
+                  "id": "catalog",
+                  "kind": "step",
+                  "label": "17 hlavních vstupů",
+                  "x": 50,
+                  "y": 13
+                },
+                {
+                  "id": "relationships",
+                  "kind": "topic",
+                  "label": "Lidé a vztahy",
+                  "x": 16,
+                  "y": 45,
+                  "href": "/cs/world-of-possibilities/people-relationships/"
+                },
+                {
+                  "id": "technology",
+                  "kind": "topic",
+                  "label": "Technologie",
+                  "x": 50,
+                  "y": 45,
+                  "href": "/cs/world-of-possibilities/technology/"
+                },
+                {
+                  "id": "arts",
+                  "kind": "topic",
+                  "label": "Umění a kultura",
+                  "x": 83,
+                  "y": 45,
+                  "href": "/cs/world-of-possibilities/arts-culture/"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "catalog",
+                  "to": "relationships",
+                  "label": "Jeden vstup",
+                  "state": "possible"
+                },
+                {
+                  "from": "catalog",
+                  "to": "technology",
+                  "label": "Jeden vstup",
+                  "state": "possible"
+                },
+                {
+                  "from": "catalog",
+                  "to": "arts",
+                  "label": "Jeden vstup",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Víc než jedna brána.",
+                "detail": "Lidé, technologie a umění vedou do různých částí katalogu."
+              }
+            },
+            {
+              "id": "browse",
+              "label": "Najdi jinou oblast",
+              "nodes": [
+                {
+                  "id": "catalog",
+                  "kind": "step",
+                  "label": "17 hlavních vstupů",
+                  "x": 50,
+                  "y": 13
+                },
+                {
+                  "id": "relationships",
+                  "kind": "topic",
+                  "label": "Lidé a vztahy",
+                  "x": 16,
+                  "y": 45,
+                  "href": "/cs/world-of-possibilities/people-relationships/"
+                },
+                {
+                  "id": "technology",
+                  "kind": "topic",
+                  "label": "Technologie",
+                  "x": 50,
+                  "y": 45,
+                  "href": "/cs/world-of-possibilities/technology/"
+                },
+                {
+                  "id": "arts",
+                  "kind": "topic",
+                  "label": "Umění a kultura",
+                  "x": 83,
+                  "y": 45,
+                  "href": "/cs/world-of-possibilities/arts-culture/"
+                },
+                {
+                  "id": "learning",
+                  "kind": "topic",
+                  "label": "Učení a nápady",
+                  "x": 24,
+                  "y": 78
+                }
+              ],
+              "edges": [
+                {
+                  "from": "catalog",
+                  "to": "relationships",
+                  "label": "Jeden vstup",
+                  "state": "possible"
+                },
+                {
+                  "from": "catalog",
+                  "to": "technology",
+                  "label": "Jeden vstup",
+                  "state": "possible"
+                },
+                {
+                  "from": "catalog",
+                  "to": "arts",
+                  "label": "Jeden vstup",
+                  "state": "possible"
+                },
+                {
+                  "from": "catalog",
+                  "to": "learning",
+                  "label": "Jeden vstup",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Pod každým vstupem jsou další vrstvy.",
+                "detail": "Tohle je malá ukázka katalogu."
+              }
+            },
+            {
+              "id": "find",
+              "label": "Jedna konkrétní činnost",
+              "nodes": [
+                {
+                  "id": "catalog",
+                  "kind": "step",
+                  "label": "17 hlavních vstupů",
+                  "x": 50,
+                  "y": 13
+                },
+                {
+                  "id": "relationships",
+                  "kind": "topic",
+                  "label": "Lidé a vztahy",
+                  "x": 16,
+                  "y": 45,
+                  "href": "/cs/world-of-possibilities/people-relationships/"
+                },
+                {
+                  "id": "technology",
+                  "kind": "topic",
+                  "label": "Technologie",
+                  "x": 50,
+                  "y": 45,
+                  "href": "/cs/world-of-possibilities/technology/"
+                },
+                {
+                  "id": "arts",
+                  "kind": "topic",
+                  "label": "Umění a kultura",
+                  "x": 83,
+                  "y": 45,
+                  "href": "/cs/world-of-possibilities/arts-culture/"
+                },
+                {
+                  "id": "learning",
+                  "kind": "topic",
+                  "label": "Učení a nápady",
+                  "x": 24,
+                  "y": 78
+                },
+                {
+                  "id": "fossils",
+                  "kind": "opportunity",
+                  "label": "Vyrazit hledat zkameněliny",
+                  "x": 77,
+                  "y": 78,
+                  "href": "/cs/opportunities/get-outside/notice-more/#scene-95534f4a6e1451d2"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "catalog",
+                  "to": "relationships",
+                  "label": "Jeden vstup",
+                  "state": "possible"
+                },
+                {
+                  "from": "catalog",
+                  "to": "technology",
+                  "label": "Jeden vstup",
+                  "state": "possible"
+                },
+                {
+                  "from": "catalog",
+                  "to": "arts",
+                  "label": "Jeden vstup",
+                  "state": "possible"
+                },
+                {
+                  "from": "catalog",
+                  "to": "learning",
+                  "label": "Jeden vstup",
+                  "state": "possible"
+                },
+                {
+                  "from": "learning",
+                  "to": "fossils",
+                  "label": "Ukázková činnost",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "Potkej někoho, kdo ví, které kameny obrátit.",
+                "detail": "Široký svět Topiců může vést k velmi konkrétní pozvánce.",
+                "href": "/cs/opportunities/get-outside/notice-more/#scene-95534f4a6e1451d2"
+              }
+            }
+          ],
+          "source": {
+            "route": "/taxonomy/",
+            "dom": "template[data-fold-template='3']",
+            "legacyQuestion": "How many worlds are there?",
+            "legacyTitle": "17 main entrances. Many layers beneath.",
+            "legacyExplanation": "From People & Relationships to Technology, Arts & Culture and Learning & Ideas. Here is a small sample, not the entire live catalog.",
+            "legacyExplore": "/discovery/",
+            "legacyScenario": {
+              "id": "oz:od:60020601001000000",
+              "href": "/opportunities/get-outside/notice-more/#scene-95534f4a6e1451d2",
+              "label": "A fossil hunter who knows which stones to turn.",
+              "anchor": "scene-95534f4a6e1451d2"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "timing": {
+    "scenarioMs": 2000,
+    "propositionMs": 6000
+  }
+}

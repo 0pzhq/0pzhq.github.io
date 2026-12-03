@@ -769,4 +769,8 @@ html:has(#kiosk),html:has(#kiosk) body{height:auto;overflow-x:hidden;overflow-y:
   .oz32-page[data-oz35-mirror] .oz32-spark:nth-of-type(8){grid-column:1/4}
   .oz32-page[data-oz35-mirror] .oz32-illustration{grid-column:5/8}
 }
-/* OZ resource 074 */
+
+/* OZ-WEB-083: the website's fold is now inside an iframe; the outer document must scroll. */
+html:not([data-oz-surface="client"]):has(#oz-web-root:not([hidden]) > .oz32-page){height:auto;overflow-x:hidden;overflow-y:auto}
+html:not([data-oz-surface="client"]):has(#oz-web-root:not([hidden]) > .oz32-page) body{height:auto;overflow:visible}
+/* OZ resource 083 */

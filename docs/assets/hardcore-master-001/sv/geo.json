@@ -1,0 +1,2569 @@
+{
+  "id": "geo",
+  "route": "/sv/geo/",
+  "label": "Runt omkring dig",
+  "propositions": [
+    {
+      "id": "around-01",
+      "label": "Mitt kvarter",
+      "headline": [
+        "En promenad är",
+        "en anledning att träffas."
+      ],
+      "description": "Välj ett kvarter och se var ditt område överlappar någon annans som vill samma sak.",
+      "skin": "connecting",
+      "explore": {
+        "href": "/sv/geo/#editorial-content",
+        "label": "Utforska räckvidd i kvarteret"
+      },
+      "scenarios": [
+        {
+          "id": "around-01.encounter.01",
+          "label": "Hundpromenad",
+          "scope": "reach",
+          "map": 0,
+          "context": "Räckvidd i kvarteret · På plats",
+          "topic": {
+            "id": "demo.topic.dog-walk",
+            "label": "Hundpromenad",
+            "catalogId": "oz:activity:walk-the-dogs",
+            "catalogLabel": "Rasta hundarna",
+            "href": "/app/?topic=oz%3Aactivity%3Awalk-the-dogs"
+          },
+          "splitMap": false,
+          "identities": [
+            "companionship"
+          ],
+          "nodes": [
+            {
+              "id": "persona-u1",
+              "kind": "participant",
+              "label": "Du",
+              "x": 19,
+              "y": 21,
+              "detail": "SÄLLSKAP",
+              "identity": "companionship",
+              "href": "/sv/roles/companionship/"
+            },
+            {
+              "id": "persona-a",
+              "kind": "participant",
+              "label": "Hundrastare",
+              "x": 81,
+              "y": 21,
+              "detail": "SÄLLSKAP",
+              "identity": "companionship",
+              "href": "/sv/roles/companionship/"
+            },
+            {
+              "id": "pin-you",
+              "kind": "place",
+              "label": "Mitt kvarter",
+              "x": 35,
+              "y": 63,
+              "detail": "Vald kartnål",
+              "range": 0.105
+            },
+            {
+              "id": "pin-near",
+              "kind": "place",
+              "label": "Västra stadsdelen",
+              "x": 48,
+              "y": 55,
+              "detail": "Vald kartnål",
+              "range": 0.105
+            },
+            {
+              "id": "pin-far",
+              "kind": "place",
+              "label": "Östra stadsdelen",
+              "x": 65,
+              "y": 64,
+              "detail": "Vald kartnål",
+              "range": 0.075
+            },
+            {
+              "id": "encounter-topic",
+              "kind": "topic",
+              "label": "Hundpromenad",
+              "x": 50,
+              "y": 84,
+              "detail": "På plats",
+              "href": "/app/?topic=oz%3Aactivity%3Awalk-the-dogs"
+            },
+            {
+              "id": "persona-b",
+              "kind": "participant",
+              "label": "Bokläsare",
+              "x": 80,
+              "y": 43,
+              "detail": "Böcker · Utanför räckvidden"
+            }
+          ],
+          "edges": [
+            {
+              "from": "persona-u1",
+              "to": "pin-you",
+              "state": "possible"
+            },
+            {
+              "from": "persona-a",
+              "to": "pin-near",
+              "state": "possible"
+            },
+            {
+              "from": "persona-u1",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "persona-a",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "persona-b",
+              "to": "pin-far",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Tillräckligt nära för en promenad.",
+            "detail": "Ditt område överlappar hundägarens. Läsaren befinner sig utanför den räckvidd du valde."
+          },
+          "source": {
+            "catalog": "OZ-FOLD-CATALOG-001",
+            "section": "geo",
+            "scenario": "around-01",
+            "encounter": "around-01.encounter.01",
+            "wires": [
+              "wire0",
+              "wire1"
+            ],
+            "items": [
+              "around-01.tx.01-01",
+              "around-01.tx.02-01"
+            ],
+            "active": [
+              {
+                "txId": "around-01.tx.01-01",
+                "wire": "wire0",
+                "persona": "u1",
+                "human": "around-01.human.you",
+                "pin": "you",
+                "domain": "demo.metro",
+                "topic": "demo.topic.dog-walk",
+                "role": "companionship",
+                "part": "DO",
+                "mode": "LOCAL"
+              },
+              {
+                "txId": "around-01.tx.02-01",
+                "wire": "wire1",
+                "persona": "a",
+                "human": "around-01.human.a",
+                "pin": "near",
+                "domain": "demo.metro",
+                "topic": "demo.topic.dog-walk",
+                "role": "companionship",
+                "part": "DO",
+                "mode": "LOCAL"
+              }
+            ]
+          },
+          "notes": [],
+          "durationMs": 4200,
+          "stages": [
+            {
+              "id": "participation",
+              "label": "Utanför räckvidden",
+              "durationMs": 1800,
+              "edges": [
+                {
+                  "from": "persona-u1",
+                  "to": "pin-you",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-b",
+                  "to": "pin-far",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-u1",
+                  "to": "book-choice",
+                  "state": "blocked"
+                },
+                {
+                  "from": "persona-b",
+                  "to": "book-choice",
+                  "state": "blocked"
+                }
+              ],
+              "outcome": {
+                "title": "Samma böcker. Olika områden.",
+                "detail": "Du och läsaren vill båda prata om böcker. Östra stadsdelen ligger utanför ditt valda område."
+              },
+              "topic": {
+                "id": "demo.topic.books",
+                "label": "Böcker"
+              },
+              "context": "Räckvidd i kvarteret · Östra stadsdelen",
+              "nodes": [
+                {
+                  "id": "pin-you",
+                  "kind": "place",
+                  "label": "Mitt kvarter",
+                  "x": 35,
+                  "y": 63,
+                  "detail": "Vald kartnål",
+                  "range": 0.105
+                },
+                {
+                  "id": "pin-near",
+                  "kind": "place",
+                  "label": "Västra stadsdelen",
+                  "x": 48,
+                  "y": 55,
+                  "detail": "Vald kartnål",
+                  "range": 0.105
+                },
+                {
+                  "id": "pin-far",
+                  "kind": "place",
+                  "label": "Östra stadsdelen",
+                  "x": 65,
+                  "y": 64,
+                  "detail": "Vald kartnål",
+                  "range": 0.075
+                },
+                {
+                  "id": "persona-u1",
+                  "kind": "participant",
+                  "label": "Du",
+                  "x": 19,
+                  "y": 19,
+                  "detail": "Dela läsupplevelser"
+                },
+                {
+                  "id": "persona-b",
+                  "kind": "participant",
+                  "label": "Bokläsare",
+                  "x": 81,
+                  "y": 19,
+                  "detail": "Dela läsupplevelser"
+                },
+                {
+                  "id": "book-choice",
+                  "kind": "topic",
+                  "label": "Böcker",
+                  "x": 50,
+                  "y": 84,
+                  "detail": "Inget gemensamt område"
+                }
+              ]
+            },
+            {
+              "id": "possibility",
+              "label": "Möjlighet",
+              "durationMs": 2400,
+              "edges": [
+                {
+                  "from": "persona-u1",
+                  "to": "pin-you",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-a",
+                  "to": "pin-near",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-u1",
+                  "to": "encounter-topic",
+                  "state": "match"
+                },
+                {
+                  "from": "persona-a",
+                  "to": "encounter-topic",
+                  "state": "match"
+                },
+                {
+                  "from": "persona-b",
+                  "to": "pin-far",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Tillräckligt nära för en promenad.",
+                "detail": "Ditt område överlappar hundägarens. Läsaren befinner sig utanför den räckvidd du valde."
+              }
+            }
+          ]
+        }
+      ],
+      "source": {
+        "catalog": "OZ-FOLD-CATALOG-001",
+        "section": "geo",
+        "scenario": "around-01",
+        "configuration": {
+          "seed": 419,
+          "personas": [
+            {
+              "id": "u1",
+              "color": "#e4d59e",
+              "side": "left",
+              "face": null,
+              "variant": 0,
+              "owner": "you",
+              "index": 1,
+              "labelKey": "around-01.persona.u1.name"
+            },
+            {
+              "id": "a",
+              "color": "#b7cda7",
+              "side": "right",
+              "face": 4,
+              "variant": 2,
+              "owner": "a",
+              "index": 1,
+              "labelKey": "around-01.persona.a.name"
+            },
+            {
+              "id": "b",
+              "color": "#c9b9f0",
+              "side": "right",
+              "face": 1,
+              "variant": 3,
+              "owner": "b",
+              "index": 2,
+              "labelKey": "around-01.persona.b.name"
+            }
+          ],
+          "pins": [
+            {
+              "id": "you",
+              "land": "park",
+              "icon": "",
+              "r": 0.105,
+              "labelKey": "around-01.pin.you.label"
+            },
+            {
+              "id": "near",
+              "land": "cafe",
+              "icon": "",
+              "r": 0.105,
+              "labelKey": "around-01.pin.near.label"
+            },
+            {
+              "id": "far",
+              "land": "school",
+              "icon": "",
+              "r": 0.075,
+              "labelKey": "around-01.pin.far.label"
+            }
+          ],
+          "order": [
+            "you",
+            "near",
+            "far"
+          ],
+          "links": [
+            {
+              "id": "wire0",
+              "person": "u1",
+              "pin": "you",
+              "side": "left",
+              "items": [
+                {
+                  "what": "DOG WALK",
+                  "role": "connecting",
+                  "sym": "friends",
+                  "color": "#e3c481",
+                  "mode": "LOCAL",
+                  "refinement": "COMPANIONSHIP",
+                  "txId": "around-01.tx.01-01",
+                  "topicId": "demo.topic.dog-walk",
+                  "interest": "DO",
+                  "participation": "LOCAL"
+                },
+                {
+                  "what": "BOOKS",
+                  "role": "expressing",
+                  "sym": "learn",
+                  "color": "#8cd4e9",
+                  "mode": "LOCAL",
+                  "refinement": "EXPERIENCES",
+                  "txId": "around-01.tx.01-02",
+                  "topicId": "demo.topic.books",
+                  "interest": "EXPLORE",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "around-01.human.you"
+            },
+            {
+              "id": "wire1",
+              "person": "a",
+              "pin": "near",
+              "side": "right",
+              "items": [
+                {
+                  "what": "DOG WALK",
+                  "role": "connecting",
+                  "sym": "friends",
+                  "color": "#e3c481",
+                  "mode": "LOCAL",
+                  "refinement": "COMPANIONSHIP",
+                  "txId": "around-01.tx.02-01",
+                  "topicId": "demo.topic.dog-walk",
+                  "interest": "DO",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "around-01.human.a"
+            },
+            {
+              "id": "wire2",
+              "person": "b",
+              "pin": "far",
+              "side": "right",
+              "items": [
+                {
+                  "what": "BOOKS",
+                  "role": "expressing",
+                  "sym": "learn",
+                  "color": "#8cd4e9",
+                  "mode": "LOCAL",
+                  "refinement": "EXPERIENCES",
+                  "txId": "around-01.tx.03-01",
+                  "topicId": "demo.topic.books",
+                  "interest": "EXPLORE",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "around-01.human.b"
+            }
+          ],
+          "extended": "around",
+          "scale": 0,
+          "catalogId": "around-01",
+          "editorial": {
+            "title_key": "around-01.title",
+            "caption_key": "around-01.caption",
+            "secondary_caption_key": "around-01.secondary-caption",
+            "story_key": "around-01.story",
+            "realization_key": "around-01.realization",
+            "selection_reason_key": "around-01.selection-reason",
+            "accessible_summary_key": "around-01.accessible-summary"
+          },
+          "encounterOrder": [
+            {
+              "id": "around-01.encounter.01",
+              "items": [
+                "around-01.tx.01-01",
+                "around-01.tx.02-01"
+              ],
+              "wires": [
+                "wire0",
+                "wire1"
+              ]
+            }
+          ]
+        },
+        "editorial": {
+          "title": "My neighbourhood",
+          "caption": "A walk within the area you chose.",
+          "secondary_caption": "Illustrative possibilities · not live participants.",
+          "story": "You want a dog walk and enjoy talking about books. Your neighbourhood coverage overlaps the dog walker’s chosen west district. The book reader’s east district does not overlap it.",
+          "realization": "A compatible interest outside relevant coverage is not an encounter yet.",
+          "selection_reason": "A real blocked counterpart makes geographic coverage causal rather than decorative.",
+          "accessible_summary": "You want a dog walk and enjoy talking about books. Your neighbourhood coverage overlaps the dog walker’s chosen west district. The book reader’s east district does not overlap it. This is a fictional illustration, not live network activity."
+        },
+        "humanLabels": {
+          "you": "You",
+          "a": "Dog walker",
+          "b": "Book reader"
+        },
+        "personaLabels": {
+          "u1": "You",
+          "a": "Dog walker",
+          "b": "Book reader"
+        },
+        "placeLabels": {
+          "you": "My neighbourhood",
+          "near": "West district",
+          "far": "East district"
+        },
+        "branches": [],
+        "participation": [
+          {
+            "txId": "around-01.tx.01-01",
+            "wire": "wire0",
+            "persona": "u1",
+            "human": "around-01.human.you",
+            "pin": "you",
+            "domain": "demo.metro",
+            "topic": "demo.topic.dog-walk",
+            "role": "companionship",
+            "part": "DO",
+            "mode": "LOCAL"
+          },
+          {
+            "txId": "around-01.tx.01-02",
+            "wire": "wire0",
+            "persona": "u1",
+            "human": "around-01.human.you",
+            "pin": "you",
+            "domain": "demo.metro",
+            "topic": "demo.topic.books",
+            "role": "experiences",
+            "part": "EXPLORE",
+            "mode": "LOCAL"
+          },
+          {
+            "txId": "around-01.tx.02-01",
+            "wire": "wire1",
+            "persona": "a",
+            "human": "around-01.human.a",
+            "pin": "near",
+            "domain": "demo.metro",
+            "topic": "demo.topic.dog-walk",
+            "role": "companionship",
+            "part": "DO",
+            "mode": "LOCAL"
+          },
+          {
+            "txId": "around-01.tx.03-01",
+            "wire": "wire2",
+            "persona": "b",
+            "human": "around-01.human.b",
+            "pin": "far",
+            "domain": "demo.metro",
+            "topic": "demo.topic.books",
+            "role": "experiences",
+            "part": "EXPLORE",
+            "mode": "LOCAL"
+          }
+        ],
+        "interaction": {
+          "scenarioTabs": "Proposition selector, same source catalog IDs",
+          "encounterTimeline": "Ordered scenario chooser with matched participants and timed stages",
+          "pinAndPersonaFocus": "Selectable graph nodes and their relevant connections",
+          "pause": "Page content play and pause control while tickers continue"
+        }
+      }
+    },
+    {
+      "id": "around-02",
+      "label": "Min stad",
+      "headline": [
+        "Utöka området.",
+        "Hitta en annan anledning."
+      ],
+      "description": "Samma människor och intressen finns här. En kartnål för hela staden når också läsarens valda stadsdel.",
+      "skin": "exploring",
+      "explore": {
+        "href": "/sv/geo/#editorial-content",
+        "label": "Se hur räckvidden förändras"
+      },
+      "scenarios": [
+        {
+          "id": "around-02.encounter.01",
+          "label": "Böcker",
+          "scope": "reach",
+          "map": 0,
+          "context": "Hela staden · Östra stadsdelen",
+          "topic": {
+            "id": "demo.topic.books",
+            "label": "Böcker"
+          },
+          "splitMap": false,
+          "identities": [
+            "experiences"
+          ],
+          "nodes": [
+            {
+              "id": "persona-u1",
+              "kind": "participant",
+              "label": "Du",
+              "x": 19,
+              "y": 21,
+              "detail": "ERFARENHETER",
+              "identity": "experiences",
+              "href": "/sv/roles/experiences/"
+            },
+            {
+              "id": "persona-b",
+              "kind": "participant",
+              "label": "Bokläsare",
+              "x": 81,
+              "y": 21,
+              "detail": "ERFARENHETER",
+              "identity": "experiences",
+              "href": "/sv/roles/experiences/"
+            },
+            {
+              "id": "pin-you",
+              "kind": "place",
+              "label": "Min stad",
+              "x": 35,
+              "y": 63,
+              "detail": "Vald kartnål",
+              "range": 0.265
+            },
+            {
+              "id": "pin-near",
+              "kind": "place",
+              "label": "Västra stadsdelen",
+              "x": 48,
+              "y": 55,
+              "detail": "Vald kartnål",
+              "range": 0.105
+            },
+            {
+              "id": "pin-far",
+              "kind": "place",
+              "label": "Östra stadsdelen",
+              "x": 65,
+              "y": 64,
+              "detail": "Vald kartnål",
+              "range": 0.075
+            },
+            {
+              "id": "encounter-topic",
+              "kind": "topic",
+              "label": "Böcker",
+              "x": 50,
+              "y": 84,
+              "detail": "På plats"
+            }
+          ],
+          "edges": [
+            {
+              "from": "persona-u1",
+              "to": "pin-you",
+              "state": "possible"
+            },
+            {
+              "from": "persona-b",
+              "to": "pin-far",
+              "state": "possible"
+            },
+            {
+              "from": "persona-u1",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "persona-b",
+              "to": "encounter-topic",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "Nu för böcker också ihop människor.",
+            "detail": "Ditt stadsomfattande område överlappar läsarens östra stadsdel. Ni vill båda dela vad ni har läst."
+          },
+          "source": {
+            "catalog": "OZ-FOLD-CATALOG-001",
+            "section": "geo",
+            "scenario": "around-02",
+            "encounter": "around-02.encounter.01",
+            "wires": [
+              "wire0",
+              "wire2"
+            ],
+            "items": [
+              "around-02.tx.01-02",
+              "around-02.tx.03-01"
+            ],
+            "active": [
+              {
+                "txId": "around-02.tx.01-02",
+                "wire": "wire0",
+                "persona": "u1",
+                "human": "around-02.human.you",
+                "pin": "you",
+                "domain": "demo.metro",
+                "topic": "demo.topic.books",
+                "role": "experiences",
+                "part": "EXPLORE",
+                "mode": "LOCAL"
+              },
+              {
+                "txId": "around-02.tx.03-01",
+                "wire": "wire2",
+                "persona": "b",
+                "human": "around-02.human.b",
+                "pin": "far",
+                "domain": "demo.metro",
+                "topic": "demo.topic.books",
+                "role": "experiences",
+                "part": "EXPLORE",
+                "mode": "LOCAL"
+              }
+            ]
+          },
+          "notes": [],
+          "durationMs": 3600,
+          "stages": [
+            {
+              "id": "participation",
+              "label": "Deltagande",
+              "durationMs": 1200,
+              "edges": [
+                {
+                  "from": "persona-u1",
+                  "to": "pin-you",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-b",
+                  "to": "pin-far",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Området är valt.",
+                "detail": "De markerade områdena är valda kartnålar. Om de överlappar kan ett passande intresse bli relevant."
+              }
+            },
+            {
+              "id": "possibility",
+              "label": "Möjlighet",
+              "durationMs": 2400,
+              "edges": [
+                {
+                  "from": "persona-u1",
+                  "to": "pin-you",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-b",
+                  "to": "pin-far",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-u1",
+                  "to": "encounter-topic",
+                  "state": "match"
+                },
+                {
+                  "from": "persona-b",
+                  "to": "encounter-topic",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "Nu för böcker också ihop människor.",
+                "detail": "Ditt stadsomfattande område överlappar läsarens östra stadsdel. Ni vill båda dela vad ni har läst."
+              }
+            }
+          ]
+        },
+        {
+          "id": "around-02.encounter.02",
+          "label": "Hundpromenad",
+          "scope": "reach",
+          "map": 0,
+          "context": "Hela staden · Västra stadsdelen",
+          "topic": {
+            "id": "demo.topic.dog-walk",
+            "label": "Hundpromenad",
+            "catalogId": "oz:activity:walk-the-dogs",
+            "catalogLabel": "Rasta hundarna",
+            "href": "/app/?topic=oz%3Aactivity%3Awalk-the-dogs"
+          },
+          "splitMap": false,
+          "identities": [
+            "companionship"
+          ],
+          "nodes": [
+            {
+              "id": "persona-u1",
+              "kind": "participant",
+              "label": "Du",
+              "x": 19,
+              "y": 21,
+              "detail": "SÄLLSKAP",
+              "identity": "companionship",
+              "href": "/sv/roles/companionship/"
+            },
+            {
+              "id": "persona-a",
+              "kind": "participant",
+              "label": "Hundrastare",
+              "x": 81,
+              "y": 21,
+              "detail": "SÄLLSKAP",
+              "identity": "companionship",
+              "href": "/sv/roles/companionship/"
+            },
+            {
+              "id": "pin-you",
+              "kind": "place",
+              "label": "Min stad",
+              "x": 35,
+              "y": 63,
+              "detail": "Vald kartnål",
+              "range": 0.265
+            },
+            {
+              "id": "pin-near",
+              "kind": "place",
+              "label": "Västra stadsdelen",
+              "x": 48,
+              "y": 55,
+              "detail": "Vald kartnål",
+              "range": 0.105
+            },
+            {
+              "id": "pin-far",
+              "kind": "place",
+              "label": "Östra stadsdelen",
+              "x": 65,
+              "y": 64,
+              "detail": "Vald kartnål",
+              "range": 0.075
+            },
+            {
+              "id": "encounter-topic",
+              "kind": "topic",
+              "label": "Hundpromenad",
+              "x": 50,
+              "y": 84,
+              "detail": "På plats",
+              "href": "/app/?topic=oz%3Aactivity%3Awalk-the-dogs"
+            }
+          ],
+          "edges": [
+            {
+              "from": "persona-u1",
+              "to": "pin-you",
+              "state": "possible"
+            },
+            {
+              "from": "persona-a",
+              "to": "pin-near",
+              "state": "possible"
+            },
+            {
+              "from": "persona-u1",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "persona-a",
+              "to": "encounter-topic",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "Promenaden passar fortfarande.",
+            "detail": "Ditt större område täcker också den västra stadsdel där hundägaren vill promenera."
+          },
+          "source": {
+            "catalog": "OZ-FOLD-CATALOG-001",
+            "section": "geo",
+            "scenario": "around-02",
+            "encounter": "around-02.encounter.02",
+            "wires": [
+              "wire0",
+              "wire1"
+            ],
+            "items": [
+              "around-02.tx.01-01",
+              "around-02.tx.02-01"
+            ],
+            "active": [
+              {
+                "txId": "around-02.tx.01-01",
+                "wire": "wire0",
+                "persona": "u1",
+                "human": "around-02.human.you",
+                "pin": "you",
+                "domain": "demo.metro",
+                "topic": "demo.topic.dog-walk",
+                "role": "companionship",
+                "part": "DO",
+                "mode": "LOCAL"
+              },
+              {
+                "txId": "around-02.tx.02-01",
+                "wire": "wire1",
+                "persona": "a",
+                "human": "around-02.human.a",
+                "pin": "near",
+                "domain": "demo.metro",
+                "topic": "demo.topic.dog-walk",
+                "role": "companionship",
+                "part": "DO",
+                "mode": "LOCAL"
+              }
+            ]
+          },
+          "notes": [],
+          "durationMs": 3600,
+          "stages": [
+            {
+              "id": "participation",
+              "label": "Deltagande",
+              "durationMs": 1200,
+              "edges": [
+                {
+                  "from": "persona-u1",
+                  "to": "pin-you",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-a",
+                  "to": "pin-near",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Området är valt.",
+                "detail": "De markerade områdena är valda kartnålar. Om de överlappar kan ett passande intresse bli relevant."
+              }
+            },
+            {
+              "id": "possibility",
+              "label": "Möjlighet",
+              "durationMs": 2400,
+              "edges": [
+                {
+                  "from": "persona-u1",
+                  "to": "pin-you",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-a",
+                  "to": "pin-near",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-u1",
+                  "to": "encounter-topic",
+                  "state": "match"
+                },
+                {
+                  "from": "persona-a",
+                  "to": "encounter-topic",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "Promenaden passar fortfarande.",
+                "detail": "Ditt större område täcker också den västra stadsdel där hundägaren vill promenera."
+              }
+            }
+          ]
+        }
+      ],
+      "source": {
+        "catalog": "OZ-FOLD-CATALOG-001",
+        "section": "geo",
+        "scenario": "around-02",
+        "configuration": {
+          "seed": 419,
+          "personas": [
+            {
+              "id": "u1",
+              "color": "#e4d59e",
+              "side": "left",
+              "face": null,
+              "variant": 0,
+              "owner": "you",
+              "index": 1,
+              "labelKey": "around-02.persona.u1.name"
+            },
+            {
+              "id": "a",
+              "color": "#b7cda7",
+              "side": "right",
+              "face": 4,
+              "variant": 2,
+              "owner": "a",
+              "index": 1,
+              "labelKey": "around-02.persona.a.name"
+            },
+            {
+              "id": "b",
+              "color": "#c9b9f0",
+              "side": "right",
+              "face": 1,
+              "variant": 3,
+              "owner": "b",
+              "index": 2,
+              "labelKey": "around-02.persona.b.name"
+            }
+          ],
+          "pins": [
+            {
+              "id": "you",
+              "land": "park",
+              "icon": "",
+              "r": 0.265,
+              "labelKey": "around-02.pin.you.label"
+            },
+            {
+              "id": "near",
+              "land": "cafe",
+              "icon": "",
+              "r": 0.105,
+              "labelKey": "around-02.pin.near.label"
+            },
+            {
+              "id": "far",
+              "land": "school",
+              "icon": "",
+              "r": 0.075,
+              "labelKey": "around-02.pin.far.label"
+            }
+          ],
+          "order": [
+            "you",
+            "near",
+            "far"
+          ],
+          "links": [
+            {
+              "id": "wire0",
+              "person": "u1",
+              "pin": "you",
+              "side": "left",
+              "items": [
+                {
+                  "what": "DOG WALK",
+                  "role": "connecting",
+                  "sym": "friends",
+                  "color": "#e3c481",
+                  "mode": "LOCAL",
+                  "refinement": "COMPANIONSHIP",
+                  "txId": "around-02.tx.01-01",
+                  "topicId": "demo.topic.dog-walk",
+                  "interest": "DO",
+                  "participation": "LOCAL"
+                },
+                {
+                  "what": "BOOKS",
+                  "role": "expressing",
+                  "sym": "learn",
+                  "color": "#8cd4e9",
+                  "mode": "LOCAL",
+                  "refinement": "EXPERIENCES",
+                  "txId": "around-02.tx.01-02",
+                  "topicId": "demo.topic.books",
+                  "interest": "EXPLORE",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "around-02.human.you"
+            },
+            {
+              "id": "wire1",
+              "person": "a",
+              "pin": "near",
+              "side": "right",
+              "items": [
+                {
+                  "what": "DOG WALK",
+                  "role": "connecting",
+                  "sym": "friends",
+                  "color": "#e3c481",
+                  "mode": "LOCAL",
+                  "refinement": "COMPANIONSHIP",
+                  "txId": "around-02.tx.02-01",
+                  "topicId": "demo.topic.dog-walk",
+                  "interest": "DO",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "around-02.human.a"
+            },
+            {
+              "id": "wire2",
+              "person": "b",
+              "pin": "far",
+              "side": "right",
+              "items": [
+                {
+                  "what": "BOOKS",
+                  "role": "expressing",
+                  "sym": "learn",
+                  "color": "#8cd4e9",
+                  "mode": "LOCAL",
+                  "refinement": "EXPERIENCES",
+                  "txId": "around-02.tx.03-01",
+                  "topicId": "demo.topic.books",
+                  "interest": "EXPLORE",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "around-02.human.b"
+            }
+          ],
+          "extended": "around",
+          "scale": 1,
+          "catalogId": "around-02",
+          "editorial": {
+            "title_key": "around-02.title",
+            "caption_key": "around-02.caption",
+            "secondary_caption_key": "around-02.secondary-caption",
+            "story_key": "around-02.story",
+            "realization_key": "around-02.realization",
+            "selection_reason_key": "around-02.selection-reason",
+            "accessible_summary_key": "around-02.accessible-summary"
+          },
+          "encounterOrder": [
+            {
+              "id": "around-02.encounter.01",
+              "items": [
+                "around-02.tx.01-02",
+                "around-02.tx.03-01"
+              ],
+              "wires": [
+                "wire0",
+                "wire2"
+              ]
+            },
+            {
+              "id": "around-02.encounter.02",
+              "items": [
+                "around-02.tx.01-01",
+                "around-02.tx.02-01"
+              ],
+              "wires": [
+                "wire0",
+                "wire1"
+              ]
+            }
+          ]
+        },
+        "editorial": {
+          "title": "My city",
+          "caption": "Widen the area. Another person becomes relevant.",
+          "secondary_caption": "Illustrative possibilities · not live participants.",
+          "story": "The same people, Topics and peer areas remain. You widen your participation from neighbourhood to city; the book reader’s selected east district now overlaps yours too.",
+          "realization": "Changing only your coverage can enable an additional compatible encounter.",
+          "selection_reason": "A controlled comparison with the previous tab isolates the effect of geography.",
+          "accessible_summary": "The same people, Topics and peer areas remain. You widen your participation from neighbourhood to city; the book reader’s selected east district now overlaps yours too. This is a fictional illustration, not live network activity."
+        },
+        "humanLabels": {
+          "you": "You",
+          "a": "Dog walker",
+          "b": "Book reader"
+        },
+        "personaLabels": {
+          "u1": "You",
+          "a": "Dog walker",
+          "b": "Book reader"
+        },
+        "placeLabels": {
+          "you": "My city",
+          "near": "West district",
+          "far": "East district"
+        },
+        "branches": [],
+        "participation": [
+          {
+            "txId": "around-02.tx.01-01",
+            "wire": "wire0",
+            "persona": "u1",
+            "human": "around-02.human.you",
+            "pin": "you",
+            "domain": "demo.metro",
+            "topic": "demo.topic.dog-walk",
+            "role": "companionship",
+            "part": "DO",
+            "mode": "LOCAL"
+          },
+          {
+            "txId": "around-02.tx.01-02",
+            "wire": "wire0",
+            "persona": "u1",
+            "human": "around-02.human.you",
+            "pin": "you",
+            "domain": "demo.metro",
+            "topic": "demo.topic.books",
+            "role": "experiences",
+            "part": "EXPLORE",
+            "mode": "LOCAL"
+          },
+          {
+            "txId": "around-02.tx.02-01",
+            "wire": "wire1",
+            "persona": "a",
+            "human": "around-02.human.a",
+            "pin": "near",
+            "domain": "demo.metro",
+            "topic": "demo.topic.dog-walk",
+            "role": "companionship",
+            "part": "DO",
+            "mode": "LOCAL"
+          },
+          {
+            "txId": "around-02.tx.03-01",
+            "wire": "wire2",
+            "persona": "b",
+            "human": "around-02.human.b",
+            "pin": "far",
+            "domain": "demo.metro",
+            "topic": "demo.topic.books",
+            "role": "experiences",
+            "part": "EXPLORE",
+            "mode": "LOCAL"
+          }
+        ],
+        "interaction": {
+          "scenarioTabs": "Proposition selector, same source catalog IDs",
+          "encounterTimeline": "Ordered scenario chooser with matched participants and timed stages",
+          "pinAndPersonaFocus": "Selectable graph nodes and their relevant connections",
+          "pause": "Page content play and pause control while tickers continue"
+        }
+      }
+    },
+    {
+      "id": "around-03",
+      "label": "Min region",
+      "headline": [
+        "Lite längre bort.",
+        "Mer att dela."
+      ],
+      "description": "Välj en region för aktiviteter som passar utanför ett enskilt kvarter.",
+      "skin": "off-leash",
+      "explore": {
+        "href": "/sv/geo/#editorial-content",
+        "label": "Utforska regional räckvidd"
+      },
+      "scenarios": [
+        {
+          "id": "around-03.encounter.01",
+          "label": "Vandring",
+          "scope": "reach",
+          "map": 3,
+          "context": "Regional räckvidd · Floddalen",
+          "topic": {
+            "id": "demo.topic.hiking",
+            "label": "Vandring",
+            "catalogId": "oz:od:90070300000000000",
+            "catalogLabel": "Vandring",
+            "href": "/app/?topic=oz%3Aod%3A90070300000000000"
+          },
+          "splitMap": false,
+          "identities": [
+            "companionship"
+          ],
+          "nodes": [
+            {
+              "id": "persona-u1",
+              "kind": "participant",
+              "label": "Du",
+              "x": 19,
+              "y": 21,
+              "detail": "SÄLLSKAP",
+              "identity": "companionship",
+              "href": "/sv/roles/companionship/"
+            },
+            {
+              "id": "persona-a",
+              "kind": "participant",
+              "label": "Vandringssällskap",
+              "x": 81,
+              "y": 21,
+              "detail": "SÄLLSKAP",
+              "identity": "companionship",
+              "href": "/sv/roles/companionship/"
+            },
+            {
+              "id": "pin-you",
+              "kind": "place",
+              "label": "Min region",
+              "x": 35,
+              "y": 63,
+              "detail": "Vald kartnål",
+              "range": 0.265
+            },
+            {
+              "id": "pin-near",
+              "kind": "place",
+              "label": "Floddalen",
+              "x": 48,
+              "y": 55,
+              "detail": "Vald kartnål",
+              "range": 0.105
+            },
+            {
+              "id": "pin-far",
+              "kind": "place",
+              "label": "Norra kullarna",
+              "x": 65,
+              "y": 64,
+              "detail": "Vald kartnål",
+              "range": 0.075
+            },
+            {
+              "id": "encounter-topic",
+              "kind": "topic",
+              "label": "Vandring",
+              "x": 50,
+              "y": 84,
+              "detail": "På plats",
+              "href": "/app/?topic=oz%3Aod%3A90070300000000000"
+            }
+          ],
+          "edges": [
+            {
+              "from": "persona-u1",
+              "to": "pin-you",
+              "state": "possible"
+            },
+            {
+              "from": "persona-a",
+              "to": "pin-near",
+              "state": "possible"
+            },
+            {
+              "from": "persona-u1",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "persona-a",
+              "to": "encounter-topic",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "En promenad i dalen.",
+            "detail": "Floddalen ligger i den region du valde. Någon vill också gå på vandringen."
+          },
+          "source": {
+            "catalog": "OZ-FOLD-CATALOG-001",
+            "section": "geo",
+            "scenario": "around-03",
+            "encounter": "around-03.encounter.01",
+            "wires": [
+              "wire0",
+              "wire1"
+            ],
+            "items": [
+              "around-03.tx.01-01",
+              "around-03.tx.02-01"
+            ],
+            "active": [
+              {
+                "txId": "around-03.tx.01-01",
+                "wire": "wire0",
+                "persona": "u1",
+                "human": "around-03.human.you",
+                "pin": "you",
+                "domain": "demo.region",
+                "topic": "demo.topic.hiking",
+                "role": "companionship",
+                "part": "DO",
+                "mode": "LOCAL"
+              },
+              {
+                "txId": "around-03.tx.02-01",
+                "wire": "wire1",
+                "persona": "a",
+                "human": "around-03.human.a",
+                "pin": "near",
+                "domain": "demo.region",
+                "topic": "demo.topic.hiking",
+                "role": "companionship",
+                "part": "DO",
+                "mode": "LOCAL"
+              }
+            ]
+          },
+          "notes": [],
+          "durationMs": 3600,
+          "stages": [
+            {
+              "id": "participation",
+              "label": "Deltagande",
+              "durationMs": 1200,
+              "edges": [
+                {
+                  "from": "persona-u1",
+                  "to": "pin-you",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-a",
+                  "to": "pin-near",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Området är valt.",
+                "detail": "De markerade områdena är valda kartnålar. Om de överlappar kan ett passande intresse bli relevant."
+              }
+            },
+            {
+              "id": "possibility",
+              "label": "Möjlighet",
+              "durationMs": 2400,
+              "edges": [
+                {
+                  "from": "persona-u1",
+                  "to": "pin-you",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-a",
+                  "to": "pin-near",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-u1",
+                  "to": "encounter-topic",
+                  "state": "match"
+                },
+                {
+                  "from": "persona-a",
+                  "to": "encounter-topic",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "En promenad i dalen.",
+                "detail": "Floddalen ligger i den region du valde. Någon vill också gå på vandringen."
+              }
+            }
+          ]
+        },
+        {
+          "id": "around-03.encounter.02",
+          "label": "Fågelskådning",
+          "scope": "reach",
+          "map": 3,
+          "context": "Regional räckvidd · Norra kullarna",
+          "topic": {
+            "id": "demo.topic.birdwatching",
+            "label": "Fågelskådning",
+            "catalogId": "oz:activity:go-birdwatching",
+            "catalogLabel": "Gå på fågelskådning",
+            "href": "/app/?topic=oz%3Aactivity%3Ago-birdwatching"
+          },
+          "splitMap": false,
+          "identities": [
+            "learning",
+            "expertise"
+          ],
+          "nodes": [
+            {
+              "id": "persona-u1",
+              "kind": "participant",
+              "label": "Du",
+              "x": 19,
+              "y": 21,
+              "detail": "LÄR MIG",
+              "identity": "learning",
+              "href": "/sv/roles/learning/"
+            },
+            {
+              "id": "persona-b",
+              "kind": "participant",
+              "label": "Fågelskådare",
+              "x": 81,
+              "y": 21,
+              "detail": "EXPERTKUNSKAP",
+              "identity": "expertise",
+              "href": "/sv/roles/expertise/"
+            },
+            {
+              "id": "pin-you",
+              "kind": "place",
+              "label": "Min region",
+              "x": 35,
+              "y": 63,
+              "detail": "Vald kartnål",
+              "range": 0.265
+            },
+            {
+              "id": "pin-near",
+              "kind": "place",
+              "label": "Floddalen",
+              "x": 48,
+              "y": 55,
+              "detail": "Vald kartnål",
+              "range": 0.105
+            },
+            {
+              "id": "pin-far",
+              "kind": "place",
+              "label": "Norra kullarna",
+              "x": 65,
+              "y": 64,
+              "detail": "Vald kartnål",
+              "range": 0.075
+            },
+            {
+              "id": "encounter-topic",
+              "kind": "topic",
+              "label": "Fågelskådning",
+              "x": 50,
+              "y": 84,
+              "detail": "På plats",
+              "href": "/app/?topic=oz%3Aactivity%3Ago-birdwatching"
+            }
+          ],
+          "edges": [
+            {
+              "from": "persona-u1",
+              "to": "pin-you",
+              "state": "possible"
+            },
+            {
+              "from": "persona-b",
+              "to": "pin-far",
+              "state": "possible"
+            },
+            {
+              "from": "persona-u1",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "persona-b",
+              "to": "encounter-topic",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "Lär dig upptäcka fåglar.",
+            "detail": "De norra kullarna överlappar också ditt regionala val. En fågelskådare där erbjuder sitt kunnande."
+          },
+          "source": {
+            "catalog": "OZ-FOLD-CATALOG-001",
+            "section": "geo",
+            "scenario": "around-03",
+            "encounter": "around-03.encounter.02",
+            "wires": [
+              "wire0",
+              "wire2"
+            ],
+            "items": [
+              "around-03.tx.01-02",
+              "around-03.tx.03-01"
+            ],
+            "active": [
+              {
+                "txId": "around-03.tx.01-02",
+                "wire": "wire0",
+                "persona": "u1",
+                "human": "around-03.human.you",
+                "pin": "you",
+                "domain": "demo.region",
+                "topic": "demo.topic.birdwatching",
+                "role": "learning",
+                "part": "EXPLORE",
+                "mode": "LOCAL"
+              },
+              {
+                "txId": "around-03.tx.03-01",
+                "wire": "wire2",
+                "persona": "b",
+                "human": "around-03.human.b",
+                "pin": "far",
+                "domain": "demo.region",
+                "topic": "demo.topic.birdwatching",
+                "role": "expertise",
+                "part": "EXPLORE",
+                "mode": "LOCAL"
+              }
+            ]
+          },
+          "notes": [],
+          "durationMs": 3600,
+          "stages": [
+            {
+              "id": "participation",
+              "label": "Deltagande",
+              "durationMs": 1200,
+              "edges": [
+                {
+                  "from": "persona-u1",
+                  "to": "pin-you",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-b",
+                  "to": "pin-far",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Området är valt.",
+                "detail": "De markerade områdena är valda kartnålar. Om de överlappar kan ett passande intresse bli relevant."
+              }
+            },
+            {
+              "id": "possibility",
+              "label": "Möjlighet",
+              "durationMs": 2400,
+              "edges": [
+                {
+                  "from": "persona-u1",
+                  "to": "pin-you",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-b",
+                  "to": "pin-far",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-u1",
+                  "to": "encounter-topic",
+                  "state": "match"
+                },
+                {
+                  "from": "persona-b",
+                  "to": "encounter-topic",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "Lär dig upptäcka fåglar.",
+                "detail": "De norra kullarna överlappar också ditt regionala val. En fågelskådare där erbjuder sitt kunnande."
+              }
+            }
+          ]
+        }
+      ],
+      "source": {
+        "catalog": "OZ-FOLD-CATALOG-001",
+        "section": "geo",
+        "scenario": "around-03",
+        "configuration": {
+          "seed": 1476,
+          "personas": [
+            {
+              "id": "u1",
+              "color": "#e4d59e",
+              "side": "left",
+              "face": null,
+              "variant": 0,
+              "owner": "you",
+              "index": 1,
+              "labelKey": "around-03.persona.u1.name"
+            },
+            {
+              "id": "a",
+              "color": "#b7cda7",
+              "side": "right",
+              "face": 0,
+              "variant": 2,
+              "owner": "a",
+              "index": 1,
+              "labelKey": "around-03.persona.a.name"
+            },
+            {
+              "id": "b",
+              "color": "#c9b9f0",
+              "side": "right",
+              "face": 3,
+              "variant": 3,
+              "owner": "b",
+              "index": 2,
+              "labelKey": "around-03.persona.b.name"
+            }
+          ],
+          "pins": [
+            {
+              "id": "you",
+              "land": "park",
+              "icon": "",
+              "r": 0.265,
+              "labelKey": "around-03.pin.you.label"
+            },
+            {
+              "id": "near",
+              "land": "park",
+              "icon": "",
+              "r": 0.105,
+              "labelKey": "around-03.pin.near.label"
+            },
+            {
+              "id": "far",
+              "land": "park",
+              "icon": "",
+              "r": 0.075,
+              "labelKey": "around-03.pin.far.label"
+            }
+          ],
+          "order": [
+            "you",
+            "near",
+            "far"
+          ],
+          "links": [
+            {
+              "id": "wire0",
+              "person": "u1",
+              "pin": "you",
+              "side": "left",
+              "items": [
+                {
+                  "what": "HIKING",
+                  "role": "connecting",
+                  "sym": "sport",
+                  "color": "#efad80",
+                  "mode": "LOCAL",
+                  "refinement": "COMPANIONSHIP",
+                  "txId": "around-03.tx.01-01",
+                  "topicId": "demo.topic.hiking",
+                  "interest": "DO",
+                  "participation": "LOCAL"
+                },
+                {
+                  "what": "BIRDWATCHING",
+                  "role": "exploring",
+                  "sym": "learn",
+                  "color": "#8cd4e9",
+                  "mode": "LOCAL",
+                  "refinement": "LEARNING",
+                  "txId": "around-03.tx.01-02",
+                  "topicId": "demo.topic.birdwatching",
+                  "interest": "EXPLORE",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.region",
+              "human": "around-03.human.you"
+            },
+            {
+              "id": "wire1",
+              "person": "a",
+              "pin": "near",
+              "side": "right",
+              "items": [
+                {
+                  "what": "HIKING",
+                  "role": "connecting",
+                  "sym": "sport",
+                  "color": "#efad80",
+                  "mode": "LOCAL",
+                  "refinement": "COMPANIONSHIP",
+                  "txId": "around-03.tx.02-01",
+                  "topicId": "demo.topic.hiking",
+                  "interest": "DO",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.region",
+              "human": "around-03.human.a"
+            },
+            {
+              "id": "wire2",
+              "person": "b",
+              "pin": "far",
+              "side": "right",
+              "items": [
+                {
+                  "what": "BIRDWATCHING",
+                  "role": "offering",
+                  "sym": "learn",
+                  "color": "#8cd4e9",
+                  "mode": "LOCAL",
+                  "refinement": "EXPERTISE",
+                  "txId": "around-03.tx.03-01",
+                  "topicId": "demo.topic.birdwatching",
+                  "interest": "EXPLORE",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.region",
+              "human": "around-03.human.b"
+            }
+          ],
+          "extended": "around",
+          "scale": 2,
+          "river": true,
+          "rural": true,
+          "catalogId": "around-03",
+          "editorial": {
+            "title_key": "around-03.title",
+            "caption_key": "around-03.caption",
+            "secondary_caption_key": "around-03.secondary-caption",
+            "story_key": "around-03.story",
+            "realization_key": "around-03.realization",
+            "selection_reason_key": "around-03.selection-reason",
+            "accessible_summary_key": "around-03.accessible-summary"
+          },
+          "encounterOrder": [
+            {
+              "id": "around-03.encounter.01",
+              "items": [
+                "around-03.tx.01-01",
+                "around-03.tx.02-01"
+              ],
+              "wires": [
+                "wire0",
+                "wire1"
+              ]
+            },
+            {
+              "id": "around-03.encounter.02",
+              "items": [
+                "around-03.tx.01-02",
+                "around-03.tx.03-01"
+              ],
+              "wires": [
+                "wire0",
+                "wire2"
+              ]
+            }
+          ]
+        },
+        "editorial": {
+          "title": "My region",
+          "caption": "Some interests need a wider area.",
+          "secondary_caption": "Illustrative possibilities · not live participants.",
+          "story": "You choose your region for hiking company and learning to recognize birds. A walker chooses the river valley; a knowledgeable birdwatcher chooses the northern hills. Both areas overlap your selected region.",
+          "realization": "Regional participation can connect interests spread across different local areas.",
+          "selection_reason": "Outdoor interests give a practical reason to widen coverage while the map remains schematic.",
+          "accessible_summary": "You choose your region for hiking company and learning to recognize birds. A walker chooses the river valley; a knowledgeable birdwatcher chooses the northern hills. Both areas overlap your selected region. This is a fictional illustration, not live network activity."
+        },
+        "humanLabels": {
+          "you": "You",
+          "a": "Hiking companion",
+          "b": "Birdwatcher"
+        },
+        "personaLabels": {
+          "u1": "You",
+          "a": "Hiking companion",
+          "b": "Birdwatcher"
+        },
+        "placeLabels": {
+          "you": "My region",
+          "near": "River valley",
+          "far": "Northern hills"
+        },
+        "branches": [],
+        "participation": [
+          {
+            "txId": "around-03.tx.01-01",
+            "wire": "wire0",
+            "persona": "u1",
+            "human": "around-03.human.you",
+            "pin": "you",
+            "domain": "demo.region",
+            "topic": "demo.topic.hiking",
+            "role": "companionship",
+            "part": "DO",
+            "mode": "LOCAL"
+          },
+          {
+            "txId": "around-03.tx.01-02",
+            "wire": "wire0",
+            "persona": "u1",
+            "human": "around-03.human.you",
+            "pin": "you",
+            "domain": "demo.region",
+            "topic": "demo.topic.birdwatching",
+            "role": "learning",
+            "part": "EXPLORE",
+            "mode": "LOCAL"
+          },
+          {
+            "txId": "around-03.tx.02-01",
+            "wire": "wire1",
+            "persona": "a",
+            "human": "around-03.human.a",
+            "pin": "near",
+            "domain": "demo.region",
+            "topic": "demo.topic.hiking",
+            "role": "companionship",
+            "part": "DO",
+            "mode": "LOCAL"
+          },
+          {
+            "txId": "around-03.tx.03-01",
+            "wire": "wire2",
+            "persona": "b",
+            "human": "around-03.human.b",
+            "pin": "far",
+            "domain": "demo.region",
+            "topic": "demo.topic.birdwatching",
+            "role": "expertise",
+            "part": "EXPLORE",
+            "mode": "LOCAL"
+          }
+        ],
+        "interaction": {
+          "scenarioTabs": "Proposition selector, same source catalog IDs",
+          "encounterTimeline": "Ordered scenario chooser with matched participants and timed stages",
+          "pinAndPersonaFocus": "Selectable graph nodes and their relevant connections",
+          "pause": "Page content play and pause control while tickers continue"
+        }
+      }
+    },
+    {
+      "id": "around-04",
+      "label": "Mitt land",
+      "headline": [
+        "Ett helt land.",
+        "Lokalkännedom."
+      ],
+      "description": "Hitta personer med tågreseerfarenhet i olika delar av landet och jämför erfarenheterna på nätet.",
+      "skin": "networking",
+      "explore": {
+        "href": "/sv/local-virtual/",
+        "label": "Utforska deltagande på nätet"
+      },
+      "scenarios": [
+        {
+          "id": "around-04.encounter.01",
+          "label": "Tågresor",
+          "scope": "virtual",
+          "map": 2,
+          "context": "Räckvidd i hela landet · På nätet · Västra regionen",
+          "topic": {
+            "id": "demo.topic.train-trips",
+            "label": "Tågresor",
+            "catalogId": "oz:od:90061000000000000",
+            "catalogLabel": "Järnvägar",
+            "href": "/app/?topic=oz%3Aod%3A90061000000000000"
+          },
+          "splitMap": false,
+          "identities": [
+            "experiences"
+          ],
+          "nodes": [
+            {
+              "id": "persona-u1",
+              "kind": "participant",
+              "label": "Du",
+              "x": 19,
+              "y": 21,
+              "detail": "ERFARENHETER",
+              "identity": "experiences",
+              "href": "/sv/roles/experiences/"
+            },
+            {
+              "id": "persona-a",
+              "kind": "participant",
+              "label": "Resenär på västra rutten",
+              "x": 81,
+              "y": 21,
+              "detail": "ERFARENHETER",
+              "identity": "experiences",
+              "href": "/sv/roles/experiences/"
+            },
+            {
+              "id": "pin-you",
+              "kind": "place",
+              "label": "Mitt land",
+              "x": 35,
+              "y": 63,
+              "detail": "Vald kartnål",
+              "range": 0.265
+            },
+            {
+              "id": "pin-near",
+              "kind": "place",
+              "label": "Västra regionen",
+              "x": 48,
+              "y": 55,
+              "detail": "Vald kartnål",
+              "range": 0.105
+            },
+            {
+              "id": "pin-far",
+              "kind": "place",
+              "label": "Östra regionen",
+              "x": 65,
+              "y": 64,
+              "detail": "Vald kartnål",
+              "range": 0.075
+            },
+            {
+              "id": "encounter-topic",
+              "kind": "topic",
+              "label": "Tågresor",
+              "x": 50,
+              "y": 84,
+              "detail": "På nätet",
+              "href": "/app/?topic=oz%3Aod%3A90061000000000000"
+            }
+          ],
+          "edges": [
+            {
+              "from": "persona-u1",
+              "to": "pin-you",
+              "state": "possible"
+            },
+            {
+              "from": "persona-a",
+              "to": "pin-near",
+              "state": "possible"
+            },
+            {
+              "from": "persona-u1",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "persona-a",
+              "to": "encounter-topic",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "Hitta en rutt i väster.",
+            "detail": "Jämför tågresor med någon som valde den västra regionen."
+          },
+          "source": {
+            "catalog": "OZ-FOLD-CATALOG-001",
+            "section": "geo",
+            "scenario": "around-04",
+            "encounter": "around-04.encounter.01",
+            "wires": [
+              "wire0",
+              "wire1"
+            ],
+            "items": [
+              "around-04.tx.01-01",
+              "around-04.tx.02-01"
+            ],
+            "active": [
+              {
+                "txId": "around-04.tx.01-01",
+                "wire": "wire0",
+                "persona": "u1",
+                "human": "around-04.human.you",
+                "pin": "you",
+                "domain": "demo.country",
+                "topic": "demo.topic.train-trips",
+                "role": "experiences",
+                "part": "EXPLORE",
+                "mode": "VIRTUAL"
+              },
+              {
+                "txId": "around-04.tx.02-01",
+                "wire": "wire1",
+                "persona": "a",
+                "human": "around-04.human.a",
+                "pin": "near",
+                "domain": "demo.country",
+                "topic": "demo.topic.train-trips",
+                "role": "experiences",
+                "part": "EXPLORE",
+                "mode": "VIRTUAL"
+              }
+            ]
+          },
+          "notes": [],
+          "durationMs": 3600,
+          "stages": [
+            {
+              "id": "participation",
+              "label": "Deltagande",
+              "durationMs": 1200,
+              "edges": [
+                {
+                  "from": "persona-u1",
+                  "to": "pin-you",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-a",
+                  "to": "pin-near",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Området är valt.",
+                "detail": "De markerade områdena är valda kartnålar. Om de överlappar kan ett passande intresse bli relevant."
+              }
+            },
+            {
+              "id": "possibility",
+              "label": "Möjlighet",
+              "durationMs": 2400,
+              "edges": [
+                {
+                  "from": "persona-u1",
+                  "to": "pin-you",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-a",
+                  "to": "pin-near",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-u1",
+                  "to": "encounter-topic",
+                  "state": "match"
+                },
+                {
+                  "from": "persona-a",
+                  "to": "encounter-topic",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "Hitta en rutt i väster.",
+                "detail": "Jämför tågresor med någon som valde den västra regionen."
+              }
+            }
+          ]
+        },
+        {
+          "id": "around-04.encounter.02",
+          "label": "Tågresor",
+          "scope": "virtual",
+          "map": 2,
+          "context": "Räckvidd i hela landet · På nätet · Östra regionen",
+          "topic": {
+            "id": "demo.topic.train-trips",
+            "label": "Tågresor",
+            "catalogId": "oz:od:90061000000000000",
+            "catalogLabel": "Järnvägar",
+            "href": "/app/?topic=oz%3Aod%3A90061000000000000"
+          },
+          "splitMap": false,
+          "identities": [
+            "experiences"
+          ],
+          "nodes": [
+            {
+              "id": "persona-u1",
+              "kind": "participant",
+              "label": "Du",
+              "x": 19,
+              "y": 21,
+              "detail": "ERFARENHETER",
+              "identity": "experiences",
+              "href": "/sv/roles/experiences/"
+            },
+            {
+              "id": "persona-b",
+              "kind": "participant",
+              "label": "Resenär på östra rutten",
+              "x": 81,
+              "y": 21,
+              "detail": "ERFARENHETER",
+              "identity": "experiences",
+              "href": "/sv/roles/experiences/"
+            },
+            {
+              "id": "pin-you",
+              "kind": "place",
+              "label": "Mitt land",
+              "x": 35,
+              "y": 63,
+              "detail": "Vald kartnål",
+              "range": 0.265
+            },
+            {
+              "id": "pin-near",
+              "kind": "place",
+              "label": "Västra regionen",
+              "x": 48,
+              "y": 55,
+              "detail": "Vald kartnål",
+              "range": 0.105
+            },
+            {
+              "id": "pin-far",
+              "kind": "place",
+              "label": "Östra regionen",
+              "x": 65,
+              "y": 64,
+              "detail": "Vald kartnål",
+              "range": 0.075
+            },
+            {
+              "id": "encounter-topic",
+              "kind": "topic",
+              "label": "Tågresor",
+              "x": 50,
+              "y": 84,
+              "detail": "På nätet",
+              "href": "/app/?topic=oz%3Aod%3A90061000000000000"
+            }
+          ],
+          "edges": [
+            {
+              "from": "persona-u1",
+              "to": "pin-you",
+              "state": "possible"
+            },
+            {
+              "from": "persona-b",
+              "to": "pin-far",
+              "state": "possible"
+            },
+            {
+              "from": "persona-u1",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "persona-b",
+              "to": "encounter-topic",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "Hitta en rutt i öster.",
+            "detail": "Att jämföra erfarenheter med resenären från öster ger dig ett annat perspektiv."
+          },
+          "source": {
+            "catalog": "OZ-FOLD-CATALOG-001",
+            "section": "geo",
+            "scenario": "around-04",
+            "encounter": "around-04.encounter.02",
+            "wires": [
+              "wire0",
+              "wire2"
+            ],
+            "items": [
+              "around-04.tx.01-01",
+              "around-04.tx.03-01"
+            ],
+            "active": [
+              {
+                "txId": "around-04.tx.01-01",
+                "wire": "wire0",
+                "persona": "u1",
+                "human": "around-04.human.you",
+                "pin": "you",
+                "domain": "demo.country",
+                "topic": "demo.topic.train-trips",
+                "role": "experiences",
+                "part": "EXPLORE",
+                "mode": "VIRTUAL"
+              },
+              {
+                "txId": "around-04.tx.03-01",
+                "wire": "wire2",
+                "persona": "b",
+                "human": "around-04.human.b",
+                "pin": "far",
+                "domain": "demo.country",
+                "topic": "demo.topic.train-trips",
+                "role": "experiences",
+                "part": "EXPLORE",
+                "mode": "VIRTUAL"
+              }
+            ]
+          },
+          "notes": [],
+          "durationMs": 3600,
+          "stages": [
+            {
+              "id": "participation",
+              "label": "Deltagande",
+              "durationMs": 1200,
+              "edges": [
+                {
+                  "from": "persona-u1",
+                  "to": "pin-you",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-b",
+                  "to": "pin-far",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Området är valt.",
+                "detail": "De markerade områdena är valda kartnålar. Om de överlappar kan ett passande intresse bli relevant."
+              }
+            },
+            {
+              "id": "possibility",
+              "label": "Möjlighet",
+              "durationMs": 2400,
+              "edges": [
+                {
+                  "from": "persona-u1",
+                  "to": "pin-you",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-b",
+                  "to": "pin-far",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-u1",
+                  "to": "encounter-topic",
+                  "state": "match"
+                },
+                {
+                  "from": "persona-b",
+                  "to": "encounter-topic",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "Hitta en rutt i öster.",
+                "detail": "Att jämföra erfarenheter med resenären från öster ger dig ett annat perspektiv."
+              }
+            }
+          ]
+        }
+      ],
+      "source": {
+        "catalog": "OZ-FOLD-CATALOG-001",
+        "section": "geo",
+        "scenario": "around-04",
+        "configuration": {
+          "seed": 1493,
+          "personas": [
+            {
+              "id": "u1",
+              "color": "#e4d59e",
+              "side": "left",
+              "face": null,
+              "variant": 0,
+              "owner": "you",
+              "index": 1,
+              "labelKey": "around-04.persona.u1.name"
+            },
+            {
+              "id": "a",
+              "color": "#b7cda7",
+              "side": "right",
+              "face": 5,
+              "variant": 2,
+              "owner": "a",
+              "index": 1,
+              "labelKey": "around-04.persona.a.name"
+            },
+            {
+              "id": "b",
+              "color": "#c9b9f0",
+              "side": "right",
+              "face": 2,
+              "variant": 3,
+              "owner": "b",
+              "index": 2,
+              "labelKey": "around-04.persona.b.name"
+            }
+          ],
+          "pins": [
+            {
+              "id": "you",
+              "land": "business",
+              "icon": "",
+              "r": 0.265,
+              "labelKey": "around-04.pin.you.label"
+            },
+            {
+              "id": "near",
+              "land": "cafe",
+              "icon": "",
+              "r": 0.105,
+              "labelKey": "around-04.pin.near.label"
+            },
+            {
+              "id": "far",
+              "land": "school",
+              "icon": "",
+              "r": 0.075,
+              "labelKey": "around-04.pin.far.label"
+            }
+          ],
+          "order": [
+            "you",
+            "near",
+            "far"
+          ],
+          "links": [
+            {
+              "id": "wire0",
+              "person": "u1",
+              "pin": "you",
+              "side": "left",
+              "items": [
+                {
+                  "what": "TRAIN TRIPS",
+                  "role": "expressing",
+                  "sym": "learn",
+                  "color": "#8cd4e9",
+                  "mode": "VIRTUAL",
+                  "refinement": "EXPERIENCES",
+                  "txId": "around-04.tx.01-01",
+                  "topicId": "demo.topic.train-trips",
+                  "interest": "EXPLORE",
+                  "participation": "VIRTUAL"
+                }
+              ],
+              "domain": "demo.country",
+              "human": "around-04.human.you"
+            },
+            {
+              "id": "wire1",
+              "person": "a",
+              "pin": "near",
+              "side": "right",
+              "items": [
+                {
+                  "what": "TRAIN TRIPS",
+                  "role": "expressing",
+                  "sym": "learn",
+                  "color": "#8cd4e9",
+                  "mode": "VIRTUAL",
+                  "refinement": "EXPERIENCES",
+                  "txId": "around-04.tx.02-01",
+                  "topicId": "demo.topic.train-trips",
+                  "interest": "EXPLORE",
+                  "participation": "VIRTUAL"
+                }
+              ],
+              "domain": "demo.country",
+              "human": "around-04.human.a"
+            },
+            {
+              "id": "wire2",
+              "person": "b",
+              "pin": "far",
+              "side": "right",
+              "items": [
+                {
+                  "what": "TRAIN TRIPS",
+                  "role": "expressing",
+                  "sym": "learn",
+                  "color": "#8cd4e9",
+                  "mode": "VIRTUAL",
+                  "refinement": "EXPERIENCES",
+                  "txId": "around-04.tx.03-01",
+                  "topicId": "demo.topic.train-trips",
+                  "interest": "EXPLORE",
+                  "participation": "VIRTUAL"
+                }
+              ],
+              "domain": "demo.country",
+              "human": "around-04.human.b"
+            }
+          ],
+          "extended": "around",
+          "scale": 3,
+          "river": true,
+          "rural": true,
+          "catalogId": "around-04",
+          "editorial": {
+            "title_key": "around-04.title",
+            "caption_key": "around-04.caption",
+            "secondary_caption_key": "around-04.secondary-caption",
+            "story_key": "around-04.story",
+            "realization_key": "around-04.realization",
+            "selection_reason_key": "around-04.selection-reason",
+            "accessible_summary_key": "around-04.accessible-summary"
+          },
+          "encounterOrder": [
+            {
+              "id": "around-04.encounter.01",
+              "items": [
+                "around-04.tx.01-01",
+                "around-04.tx.02-01"
+              ],
+              "wires": [
+                "wire0",
+                "wire1"
+              ]
+            },
+            {
+              "id": "around-04.encounter.02",
+              "items": [
+                "around-04.tx.01-01",
+                "around-04.tx.03-01"
+              ],
+              "wires": [
+                "wire0",
+                "wire2"
+              ]
+            }
+          ]
+        },
+        "editorial": {
+          "title": "My country",
+          "caption": "Local knowledge can matter across the country.",
+          "secondary_caption": "Illustrative possibilities · not live participants.",
+          "story": "You want to exchange railway-trip experiences across your country online. One participant chooses the western region; another chooses the eastern region. Each has a compatible overlap with your country-wide interest.",
+          "realization": "A broad chosen area can bring together geographically relevant knowledge without claiming anyone is nearby.",
+          "selection_reason": "Planning a train trip provides an everyday reason for country-wide scope and keeps the geographic choice central.",
+          "accessible_summary": "You want to exchange railway-trip experiences across your country online. One participant chooses the western region; another chooses the eastern region. Each has a compatible overlap with your country-wide interest. This is a fictional illustration, not live network activity."
+        },
+        "humanLabels": {
+          "you": "You",
+          "a": "Western-route traveller",
+          "b": "Eastern-route traveller"
+        },
+        "personaLabels": {
+          "u1": "You",
+          "a": "Western-route traveller",
+          "b": "Eastern-route traveller"
+        },
+        "placeLabels": {
+          "you": "My country",
+          "near": "Western region",
+          "far": "Eastern region"
+        },
+        "branches": [],
+        "participation": [
+          {
+            "txId": "around-04.tx.01-01",
+            "wire": "wire0",
+            "persona": "u1",
+            "human": "around-04.human.you",
+            "pin": "you",
+            "domain": "demo.country",
+            "topic": "demo.topic.train-trips",
+            "role": "experiences",
+            "part": "EXPLORE",
+            "mode": "VIRTUAL"
+          },
+          {
+            "txId": "around-04.tx.02-01",
+            "wire": "wire1",
+            "persona": "a",
+            "human": "around-04.human.a",
+            "pin": "near",
+            "domain": "demo.country",
+            "topic": "demo.topic.train-trips",
+            "role": "experiences",
+            "part": "EXPLORE",
+            "mode": "VIRTUAL"
+          },
+          {
+            "txId": "around-04.tx.03-01",
+            "wire": "wire2",
+            "persona": "b",
+            "human": "around-04.human.b",
+            "pin": "far",
+            "domain": "demo.country",
+            "topic": "demo.topic.train-trips",
+            "role": "experiences",
+            "part": "EXPLORE",
+            "mode": "VIRTUAL"
+          }
+        ],
+        "interaction": {
+          "scenarioTabs": "Proposition selector, same source catalog IDs",
+          "encounterTimeline": "Ordered scenario chooser with matched participants and timed stages",
+          "pinAndPersonaFocus": "Selectable graph nodes and their relevant connections",
+          "pause": "Page content play and pause control while tickers continue"
+        }
+      }
+    }
+  ]
+}

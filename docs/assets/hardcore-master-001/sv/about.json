@@ -1,0 +1,1038 @@
+{
+  "id": "about",
+  "route": "/sv/about/",
+  "label": "Om",
+  "propositions": [
+    {
+      "id": "the-idea",
+      "label": "Börja med en gemensam anledning",
+      "headline": [
+        "Den saknade pusselbiten?",
+        "Någon som också vill det."
+      ],
+      "skin": "connecting",
+      "description": "Ibland är den saknade ingrediensen i ett projekt, en hobby eller en lugn kväll någon som vill samma sak.",
+      "explore": {
+        "href": "/sv/about/the-idea/",
+        "label": "Utforska idén"
+      },
+      "scenarios": [
+        {
+          "id": "the-idea-illustration",
+          "label": "Människor möts kring möjligheter.",
+          "scope": "local",
+          "map": 0,
+          "context": "En promenad i kvarteret",
+          "topic": {
+            "id": "oz:activity:meet-someone-new",
+            "label": "Träffa någon ny",
+            "href": "/sv/world-of-possibilities/people-relationships/walk-and-talk/#scene-e4c1ec8e3fa0f350"
+          },
+          "identities": [
+            "connecting"
+          ],
+          "nodes": [
+            {
+              "id": "left",
+              "kind": "person",
+              "label": "Du",
+              "x": 18,
+              "y": 24
+            },
+            {
+              "id": "right",
+              "kind": "person",
+              "label": "Någon ny",
+              "x": 82,
+              "y": 23
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Promenera och prata",
+              "x": 50,
+              "y": 48,
+              "href": "/sv/world-of-possibilities/people-relationships/walk-and-talk/#scene-e4c1ec8e3fa0f350"
+            },
+            {
+              "id": "result",
+              "kind": "opportunity",
+              "label": "Stanna ute lite till",
+              "x": 50,
+              "y": 79
+            }
+          ],
+          "edges": [
+            {
+              "from": "left",
+              "to": "topic",
+              "label": "Deras anledning",
+              "state": "possible"
+            },
+            {
+              "from": "right",
+              "to": "topic",
+              "label": "Deras anledning",
+              "state": "possible"
+            },
+            {
+              "from": "topic",
+              "to": "result",
+              "label": "Tillsammans",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "Promenaden blir en timme längre.",
+            "detail": "Ni ville båda promenera. Samtalet ger er en anledning att stanna kvar.",
+            "href": "/sv/world-of-possibilities/people-relationships/walk-and-talk/#scene-e4c1ec8e3fa0f350"
+          },
+          "notes": [
+            "Främlingen som blir anledningen till att du stannar en timme till."
+          ],
+          "stages": [
+            {
+              "id": "start",
+              "label": "Ena sidan av berättelsen",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "Du",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Promenera och prata",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/sv/world-of-possibilities/people-relationships/walk-and-talk/#scene-e4c1ec8e3fa0f350"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "Deras anledning",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "En anledning att ta kontakt.",
+                "detail": "Ett projekt, en hobby eller en lugn kväll kan börja med något du vill göra."
+              }
+            },
+            {
+              "id": "reveal",
+              "label": "En anledning som passar",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "Du",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "right",
+                  "kind": "person",
+                  "label": "Någon ny",
+                  "x": 82,
+                  "y": 23
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Promenera och prata",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/sv/world-of-possibilities/people-relationships/walk-and-talk/#scene-e4c1ec8e3fa0f350"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "Deras anledning",
+                  "state": "possible"
+                },
+                {
+                  "from": "right",
+                  "to": "topic",
+                  "label": "Deras anledning",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Någon annan passar in.",
+                "detail": "Med en annan person kan samma anledning bli värd att agera på."
+              }
+            },
+            {
+              "id": "opportunity",
+              "label": "Det som blir möjligt",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "Du",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "right",
+                  "kind": "person",
+                  "label": "Någon ny",
+                  "x": 82,
+                  "y": 23
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Promenera och prata",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/sv/world-of-possibilities/people-relationships/walk-and-talk/#scene-e4c1ec8e3fa0f350"
+                },
+                {
+                  "id": "result",
+                  "kind": "opportunity",
+                  "label": "Stanna ute lite till",
+                  "x": 50,
+                  "y": 79
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "Deras anledning",
+                  "state": "possible"
+                },
+                {
+                  "from": "right",
+                  "to": "topic",
+                  "label": "Deras anledning",
+                  "state": "possible"
+                },
+                {
+                  "from": "topic",
+                  "to": "result",
+                  "label": "Tillsammans",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "Promenaden blir en timme längre.",
+                "detail": "Ni ville båda promenera. Samtalet ger er en anledning att stanna kvar.",
+                "href": "/sv/world-of-possibilities/people-relationships/walk-and-talk/#scene-e4c1ec8e3fa0f350"
+              }
+            }
+          ],
+          "source": {
+            "route": "/about/",
+            "dom": "template[data-fold-template='0']",
+            "legacyQuestion": "What if the right person is out there?",
+            "legacyTitle": "People meet around possibilities.",
+            "legacyExplanation": "Sometimes the missing ingredient in a project, a hobby or a quiet evening is someone who wants the same thing.",
+            "legacyExplore": "/about/the-idea/",
+            "legacyScenario": {
+              "id": "oz:activity:meet-someone-new",
+              "href": "/world-of-possibilities/people-relationships/walk-and-talk/#scene-e4c1ec8e3fa0f350",
+              "label": "The stranger who becomes the reason you stay another hour.",
+              "anchor": "scene-e4c1ec8e3fa0f350"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "your-own-identity",
+      "label": "Visa den sida som passar",
+      "headline": [
+        "En person.",
+        "Mer än ett sammanhang."
+      ],
+      "skin": "glitching",
+      "description": "Du kan delta i olika sammanhang utan att visa varje sida av ditt liv på en gång.",
+      "explore": {
+        "href": "/sv/about/your-own-identity/",
+        "label": "Utforska din egen identitet"
+      },
+      "scenarios": [
+        {
+          "id": "your-own-identity-illustration",
+          "label": "En person är mer än en profil.",
+          "scope": "concept",
+          "map": 1,
+          "context": "Någon som kan bidra med något i kvarteret",
+          "topic": {
+            "id": "oz:activity:solve-a-neighborhood-problem",
+            "label": "Lös ett problem i grannskapet",
+            "href": "/sv/world-of-possibilities/community-causes/#scene-d16434509bdf06bd"
+          },
+          "identities": [
+            "glitching"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "person",
+              "label": "En människa",
+              "x": 50,
+              "y": 14
+            },
+            {
+              "id": "active",
+              "kind": "persona",
+              "label": "Områdespersona",
+              "x": 22,
+              "y": 48
+            },
+            {
+              "id": "other",
+              "kind": "persona",
+              "label": "En annan sida av dig",
+              "x": 79,
+              "y": 47
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Ett lokalt problem",
+              "x": 24,
+              "y": 80,
+              "href": "/sv/world-of-possibilities/community-causes/#scene-d16434509bdf06bd"
+            },
+            {
+              "id": "peer",
+              "kind": "person",
+              "label": "En möjlig kontakt",
+              "x": 76,
+              "y": 81
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "active",
+              "label": "Ditt val",
+              "state": "match"
+            },
+            {
+              "from": "you",
+              "to": "other",
+              "label": "Skilt sammanhang",
+              "state": "possible"
+            },
+            {
+              "from": "active",
+              "to": "topic",
+              "label": "Det du delar",
+              "state": "match"
+            },
+            {
+              "from": "topic",
+              "to": "peer",
+              "label": "Gemensam anledning",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "Grannen som också lade märke till det.",
+            "detail": "Möt varandra kring problemet ni båda vill lösa.",
+            "href": "/sv/world-of-possibilities/community-causes/#scene-d16434509bdf06bd"
+          },
+          "notes": [
+            "En granne som också har önskat att någon skulle laga det där."
+          ],
+          "stages": [
+            {
+              "id": "choose",
+              "label": "Välj en persona",
+              "nodes": [
+                {
+                  "id": "you",
+                  "kind": "person",
+                  "label": "En människa",
+                  "x": 50,
+                  "y": 14
+                },
+                {
+                  "id": "active",
+                  "kind": "persona",
+                  "label": "Områdespersona",
+                  "x": 22,
+                  "y": 48
+                },
+                {
+                  "id": "other",
+                  "kind": "persona",
+                  "label": "En annan sida av dig",
+                  "x": 79,
+                  "y": 47
+                }
+              ],
+              "edges": [
+                {
+                  "from": "you",
+                  "to": "active",
+                  "label": "Ditt val",
+                  "state": "match"
+                },
+                {
+                  "from": "you",
+                  "to": "other",
+                  "label": "Skilt sammanhang",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "En människa, skilda sammanhang.",
+                "detail": "Välj den persona som passar mötet."
+              }
+            },
+            {
+              "id": "share",
+              "label": "Välj vad du vill dela",
+              "nodes": [
+                {
+                  "id": "you",
+                  "kind": "person",
+                  "label": "En människa",
+                  "x": 50,
+                  "y": 14
+                },
+                {
+                  "id": "active",
+                  "kind": "persona",
+                  "label": "Områdespersona",
+                  "x": 22,
+                  "y": 48
+                },
+                {
+                  "id": "other",
+                  "kind": "persona",
+                  "label": "En annan sida av dig",
+                  "x": 79,
+                  "y": 47
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Ett lokalt problem",
+                  "x": 24,
+                  "y": 80,
+                  "href": "/sv/world-of-possibilities/community-causes/#scene-d16434509bdf06bd"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "you",
+                  "to": "active",
+                  "label": "Ditt val",
+                  "state": "match"
+                },
+                {
+                  "from": "you",
+                  "to": "other",
+                  "label": "Skilt sammanhang",
+                  "state": "possible"
+                },
+                {
+                  "from": "active",
+                  "to": "topic",
+                  "label": "Det du delar",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "Håll dig till det relevanta.",
+                "detail": "Dela sammanhanget som hör till mötet."
+              }
+            },
+            {
+              "id": "meet",
+              "label": "En anledning att träffas",
+              "nodes": [
+                {
+                  "id": "you",
+                  "kind": "person",
+                  "label": "En människa",
+                  "x": 50,
+                  "y": 14
+                },
+                {
+                  "id": "active",
+                  "kind": "persona",
+                  "label": "Områdespersona",
+                  "x": 22,
+                  "y": 48
+                },
+                {
+                  "id": "other",
+                  "kind": "persona",
+                  "label": "En annan sida av dig",
+                  "x": 79,
+                  "y": 47
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Ett lokalt problem",
+                  "x": 24,
+                  "y": 80,
+                  "href": "/sv/world-of-possibilities/community-causes/#scene-d16434509bdf06bd"
+                },
+                {
+                  "id": "peer",
+                  "kind": "person",
+                  "label": "En möjlig kontakt",
+                  "x": 76,
+                  "y": 81
+                }
+              ],
+              "edges": [
+                {
+                  "from": "you",
+                  "to": "active",
+                  "label": "Ditt val",
+                  "state": "match"
+                },
+                {
+                  "from": "you",
+                  "to": "other",
+                  "label": "Skilt sammanhang",
+                  "state": "possible"
+                },
+                {
+                  "from": "active",
+                  "to": "topic",
+                  "label": "Det du delar",
+                  "state": "match"
+                },
+                {
+                  "from": "topic",
+                  "to": "peer",
+                  "label": "Gemensam anledning",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "Grannen som också lade märke till det.",
+                "detail": "Möt varandra kring problemet ni båda vill lösa.",
+                "href": "/sv/world-of-possibilities/community-causes/#scene-d16434509bdf06bd"
+              }
+            }
+          ],
+          "source": {
+            "route": "/about/",
+            "dom": "template[data-fold-template='1']",
+            "legacyQuestion": "What do you love?",
+            "legacyTitle": "A person is not a single profile.",
+            "legacyExplanation": "You can participate in different contexts without presenting every side of your life at once.",
+            "legacyExplore": "/about/your-own-identity/",
+            "legacyScenario": {
+              "id": "oz:activity:solve-a-neighborhood-problem",
+              "href": "/world-of-possibilities/community-causes/#scene-d16434509bdf06bd",
+              "label": "A neighbour who has been wishing someone would fix that too.",
+              "anchor": "scene-d16434509bdf06bd"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "your-own-discovery",
+      "label": "Följ din nyfikenhet",
+      "headline": [
+        "Välj din egen",
+        "väg in."
+      ],
+      "skin": "nosy",
+      "description": "Utforska intressen, aktiviteter och möjligheter. Bestäm vad du vill dela när du deltar.",
+      "explore": {
+        "href": "/sv/about/your-own-discovery/",
+        "label": "Utforska dina egna upptäckter"
+      },
+      "scenarios": [
+        {
+          "id": "your-own-discovery-illustration",
+          "label": "Du väljer vad du utforskar.",
+          "scope": "concept",
+          "map": 2,
+          "context": "Titta på ett intresse innan du väljer vad du vill dela",
+          "topic": {
+            "id": "oz:activity:make-a-new-friend",
+            "label": "Få en ny vän",
+            "href": "/sv/world-of-possibilities/people-relationships/#scene-1d483c4a422e80c3"
+          },
+          "identities": [],
+          "nodes": [
+            {
+              "id": "left",
+              "kind": "person",
+              "label": "Du, när du tittar runt",
+              "x": 18,
+              "y": 24
+            },
+            {
+              "id": "right",
+              "kind": "person",
+              "label": "Någon som är lika nyfiken",
+              "x": 82,
+              "y": 23
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "En ovanlig passion",
+              "x": 50,
+              "y": 48,
+              "href": "/sv/world-of-possibilities/people-relationships/#scene-1d483c4a422e80c3"
+            },
+            {
+              "id": "result",
+              "kind": "opportunity",
+              "label": "En ny vänskap",
+              "x": 50,
+              "y": 79
+            }
+          ],
+          "edges": [
+            {
+              "from": "left",
+              "to": "topic",
+              "label": "Deras anledning",
+              "state": "possible"
+            },
+            {
+              "from": "right",
+              "to": "topic",
+              "label": "Deras anledning",
+              "state": "possible"
+            },
+            {
+              "from": "topic",
+              "to": "result",
+              "label": "Tillsammans",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "Något litet blir början på en vänskap.",
+            "detail": "Dela det som känns relevant när du väljer att delta.",
+            "href": "/sv/world-of-possibilities/people-relationships/#scene-1d483c4a422e80c3"
+          },
+          "notes": [
+            "En vänskap som börjar med samma obskyra entusiasm."
+          ],
+          "stages": [
+            {
+              "id": "start",
+              "label": "Ena sidan av berättelsen",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "Du, när du tittar runt",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "En ovanlig passion",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/sv/world-of-possibilities/people-relationships/#scene-1d483c4a422e80c3"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "Deras anledning",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "En anledning att ta kontakt.",
+                "detail": "Bläddra bland intressen, aktiviteter och möjligheter innan du väljer vad du vill dela."
+              }
+            },
+            {
+              "id": "reveal",
+              "label": "En anledning som passar",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "Du, när du tittar runt",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "right",
+                  "kind": "person",
+                  "label": "Någon som är lika nyfiken",
+                  "x": 82,
+                  "y": 23
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "En ovanlig passion",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/sv/world-of-possibilities/people-relationships/#scene-1d483c4a422e80c3"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "Deras anledning",
+                  "state": "possible"
+                },
+                {
+                  "from": "right",
+                  "to": "topic",
+                  "label": "Deras anledning",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Någon annan passar in.",
+                "detail": "En ovanlig passion kan vara just det intresse som någon annan känner igen."
+              }
+            },
+            {
+              "id": "opportunity",
+              "label": "Det som blir möjligt",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "Du, när du tittar runt",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "right",
+                  "kind": "person",
+                  "label": "Någon som är lika nyfiken",
+                  "x": 82,
+                  "y": 23
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "En ovanlig passion",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/sv/world-of-possibilities/people-relationships/#scene-1d483c4a422e80c3"
+                },
+                {
+                  "id": "result",
+                  "kind": "opportunity",
+                  "label": "En ny vänskap",
+                  "x": 50,
+                  "y": 79
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "Deras anledning",
+                  "state": "possible"
+                },
+                {
+                  "from": "right",
+                  "to": "topic",
+                  "label": "Deras anledning",
+                  "state": "possible"
+                },
+                {
+                  "from": "topic",
+                  "to": "result",
+                  "label": "Tillsammans",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "Något litet blir början på en vänskap.",
+                "detail": "Dela det som känns relevant när du väljer att delta.",
+                "href": "/sv/world-of-possibilities/people-relationships/#scene-1d483c4a422e80c3"
+              }
+            }
+          ],
+          "source": {
+            "route": "/about/",
+            "dom": "template[data-fold-template='2']",
+            "legacyQuestion": "What could happen next?",
+            "legacyTitle": "You choose what to explore.",
+            "legacyExplanation": "Browse interests, activities and opportunities. Decide what to share when you participate.",
+            "legacyExplore": "/about/your-own-discovery/",
+            "legacyScenario": {
+              "id": "oz:activity:make-a-new-friend",
+              "href": "/world-of-possibilities/people-relationships/#scene-1d483c4a422e80c3",
+              "label": "A friendship that begins with the same obscure enthusiasm.",
+              "anchor": "scene-1d483c4a422e80c3"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "a-shared-world",
+      "label": "Gör upp en plan tillsammans",
+      "headline": [
+        "Två personer.",
+        "En plats långt borta."
+      ],
+      "skin": "networking",
+      "description": "Människor kan utforska gemensamma intressen och aktiviteter, mötas genom ämnen och bestämma vad de vill göra tillsammans.",
+      "explore": {
+        "href": "/sv/about/a-shared-world/",
+        "label": "Utforska en gemensam värld"
+      },
+      "scenarios": [
+        {
+          "id": "a-shared-world-illustration",
+          "label": "Mer än ett slags intelligens.",
+          "scope": "reach",
+          "map": 3,
+          "context": "En avlägsen plats som ingen av er behöver utforska ensam",
+          "topic": {
+            "id": "oz:activity:find-a-travel-buddy",
+            "label": "Hitta en reskompis",
+            "href": "/sv/world-of-possibilities/travel-places/travel-without-an-itinerary/#scene-33a9fa9768905600"
+          },
+          "identities": [],
+          "nodes": [
+            {
+              "id": "left",
+              "kind": "person",
+              "label": "Du, på väg att planera en resa",
+              "x": 18,
+              "y": 24
+            },
+            {
+              "id": "right",
+              "kind": "person",
+              "label": "En annan resenär",
+              "x": 82,
+              "y": 23
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Hitta en reskamrat",
+              "x": 50,
+              "y": 48,
+              "href": "/sv/world-of-possibilities/travel-places/travel-without-an-itinerary/#scene-33a9fa9768905600"
+            },
+            {
+              "id": "result",
+              "kind": "opportunity",
+              "label": "Bestäm dig för en resa",
+              "x": 50,
+              "y": 79
+            }
+          ],
+          "edges": [
+            {
+              "from": "left",
+              "to": "topic",
+              "label": "Deras anledning",
+              "state": "possible"
+            },
+            {
+              "from": "right",
+              "to": "topic",
+              "label": "Deras anledning",
+              "state": "possible"
+            },
+            {
+              "from": "topic",
+              "to": "result",
+              "label": "Tillsammans",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "Se vad ni kan göra tillsammans.",
+            "detail": "Ett gemensamt ämne öppnar för kontakt. Båda bestämmer vad som händer härnäst.",
+            "href": "/sv/world-of-possibilities/travel-places/travel-without-an-itinerary/#scene-33a9fa9768905600"
+          },
+          "notes": [
+            "En annan person som tänker på samma avlägsna plats."
+          ],
+          "stages": [
+            {
+              "id": "start",
+              "label": "Ena sidan av berättelsen",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "Du, på väg att planera en resa",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Hitta en reskamrat",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/sv/world-of-possibilities/travel-places/travel-without-an-itinerary/#scene-33a9fa9768905600"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "Deras anledning",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "En anledning att ta kontakt.",
+                "detail": "Hitta en avsikt eller aktivitet som du vill utforska med någon annan."
+              }
+            },
+            {
+              "id": "reveal",
+              "label": "En anledning som passar",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "Du, på väg att planera en resa",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "right",
+                  "kind": "person",
+                  "label": "En annan resenär",
+                  "x": 82,
+                  "y": 23
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Hitta en reskamrat",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/sv/world-of-possibilities/travel-places/travel-without-an-itinerary/#scene-33a9fa9768905600"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "Deras anledning",
+                  "state": "possible"
+                },
+                {
+                  "from": "right",
+                  "to": "topic",
+                  "label": "Deras anledning",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Någon annan passar in.",
+                "detail": "Någon har redan samma avlägsna plats i tankarna."
+              }
+            },
+            {
+              "id": "opportunity",
+              "label": "Det som blir möjligt",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "Du, på väg att planera en resa",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "right",
+                  "kind": "person",
+                  "label": "En annan resenär",
+                  "x": 82,
+                  "y": 23
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Hitta en reskamrat",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/sv/world-of-possibilities/travel-places/travel-without-an-itinerary/#scene-33a9fa9768905600"
+                },
+                {
+                  "id": "result",
+                  "kind": "opportunity",
+                  "label": "Bestäm dig för en resa",
+                  "x": 50,
+                  "y": 79
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "Deras anledning",
+                  "state": "possible"
+                },
+                {
+                  "from": "right",
+                  "to": "topic",
+                  "label": "Deras anledning",
+                  "state": "possible"
+                },
+                {
+                  "from": "topic",
+                  "to": "result",
+                  "label": "Tillsammans",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "Se vad ni kan göra tillsammans.",
+                "detail": "Ett gemensamt ämne öppnar för kontakt. Båda bestämmer vad som händer härnäst.",
+                "href": "/sv/world-of-possibilities/travel-places/travel-without-an-itinerary/#scene-33a9fa9768905600"
+              }
+            }
+          ],
+          "source": {
+            "route": "/about/",
+            "dom": "template[data-fold-template='3']",
+            "legacyQuestion": "How do you begin?",
+            "legacyTitle": "More than one kind of intelligence.",
+            "legacyExplanation": "People can explore shared interests and activities, meet through Topics and decide what to do together.",
+            "legacyExplore": "/about/a-shared-world/",
+            "legacyScenario": {
+              "id": "oz:activity:find-a-travel-buddy",
+              "href": "/world-of-possibilities/travel-places/travel-without-an-itinerary/#scene-33a9fa9768905600",
+              "label": "Another person with the same faraway place in mind.",
+              "anchor": "scene-33a9fa9768905600"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "timing": {
+    "scenarioMs": 2000,
+    "propositionMs": 6000
+  }
+}

@@ -1,0 +1,1161 @@
+{
+  "id": "taxonomy",
+  "route": "/zh/taxonomy/",
+  "label": "可能性的世界",
+  "propositions": [
+    {
+      "id": "follow-the-branch",
+      "label": "再深入一个主题",
+      "headline": [
+        "先从一个主题开始。",
+        "落在一件能做的事上。"
+      ],
+      "skin": "exploring",
+      "description": "从广泛类别深入到能给你真实相遇理由的事物。",
+      "explore": {
+        "href": "/zh/opportunities/build-something-together/",
+        "label": "探索能动手做的东西"
+      },
+      "scenarios": [
+        {
+          "id": "follow-the-branch-illustration",
+          "label": "继续深入这个主题。",
+          "scope": "concept",
+          "map": 1,
+          "context": "从一个类别找到一个具体的见面理由",
+          "topic": {
+            "id": "oz:activity:sail-somewhere",
+            "label": "乘帆船去某地",
+            "href": "/zh/world-of-possibilities/travel-places/#scene-b3f0a07307a834db"
+          },
+          "identities": [
+            "exploring"
+          ],
+          "nodes": [
+            {
+              "id": "area",
+              "kind": "step",
+              "label": "可能性的世界",
+              "x": 50,
+              "y": 12
+            },
+            {
+              "id": "tech",
+              "kind": "topic",
+              "label": "科技",
+              "x": 20,
+              "y": 47,
+              "href": "/zh/world-of-possibilities/technology/"
+            },
+            {
+              "id": "travel",
+              "kind": "topic",
+              "label": "旅行与地点",
+              "x": 80,
+              "y": 46
+            },
+            {
+              "id": "make",
+              "kind": "opportunity",
+              "label": "一起做",
+              "x": 21,
+              "y": 80,
+              "href": "/zh/opportunities/build-something-together/"
+            },
+            {
+              "id": "sail",
+              "kind": "opportunity",
+              "label": "找人一起出海",
+              "x": 78,
+              "y": 79,
+              "href": "/zh/world-of-possibilities/travel-places/#scene-b3f0a07307a834db"
+            }
+          ],
+          "edges": [
+            {
+              "from": "area",
+              "to": "tech",
+              "label": "跟随",
+              "state": "possible"
+            },
+            {
+              "from": "area",
+              "to": "travel",
+              "label": "另一个入口",
+              "state": "possible"
+            },
+            {
+              "from": "tech",
+              "to": "make",
+              "label": "说得具体些",
+              "state": "match"
+            },
+            {
+              "from": "travel",
+              "to": "sail",
+              "label": "说得具体些",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "一位水手，又一座岛。",
+            "detail": "另一条分支可以通往一个具体的见面理由，比如找伴同行的水手。",
+            "href": "/zh/world-of-possibilities/travel-places/#scene-b3f0a07307a834db"
+          },
+          "notes": [
+            "一位水手，需要一个同伴去下一座岛。"
+          ],
+          "stages": [
+            {
+              "id": "category",
+              "label": "打开一个主类别",
+              "nodes": [
+                {
+                  "id": "area",
+                  "kind": "step",
+                  "label": "可能性的世界",
+                  "x": 50,
+                  "y": 12
+                },
+                {
+                  "id": "tech",
+                  "kind": "topic",
+                  "label": "科技",
+                  "x": 20,
+                  "y": 47,
+                  "href": "/zh/world-of-possibilities/technology/"
+                },
+                {
+                  "id": "travel",
+                  "kind": "topic",
+                  "label": "旅行与地点",
+                  "x": 80,
+                  "y": 46
+                }
+              ],
+              "edges": [
+                {
+                  "from": "area",
+                  "to": "tech",
+                  "label": "跟随",
+                  "state": "possible"
+                },
+                {
+                  "from": "area",
+                  "to": "travel",
+                  "label": "另一个入口",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "选一个大主题。",
+                "detail": "科技或旅行与地点，会打开另一组分支。"
+              }
+            },
+            {
+              "id": "branch",
+              "label": "再往深处走",
+              "nodes": [
+                {
+                  "id": "area",
+                  "kind": "step",
+                  "label": "可能性的世界",
+                  "x": 50,
+                  "y": 12
+                },
+                {
+                  "id": "tech",
+                  "kind": "topic",
+                  "label": "科技",
+                  "x": 20,
+                  "y": 47,
+                  "href": "/zh/world-of-possibilities/technology/"
+                },
+                {
+                  "id": "travel",
+                  "kind": "topic",
+                  "label": "旅行与地点",
+                  "x": 80,
+                  "y": 46
+                },
+                {
+                  "id": "make",
+                  "kind": "opportunity",
+                  "label": "一起做",
+                  "x": 21,
+                  "y": 80,
+                  "href": "/zh/opportunities/build-something-together/"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "area",
+                  "to": "tech",
+                  "label": "跟随",
+                  "state": "possible"
+                },
+                {
+                  "from": "area",
+                  "to": "travel",
+                  "label": "另一个入口",
+                  "state": "possible"
+                },
+                {
+                  "from": "tech",
+                  "to": "make",
+                  "label": "说得具体些",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "把主题变成一件具体的事。",
+                "detail": "从科技出发，你可能找到别人想和你一起做的事。"
+              }
+            },
+            {
+              "id": "specific",
+              "label": "找个见面的理由",
+              "nodes": [
+                {
+                  "id": "area",
+                  "kind": "step",
+                  "label": "可能性的世界",
+                  "x": 50,
+                  "y": 12
+                },
+                {
+                  "id": "tech",
+                  "kind": "topic",
+                  "label": "科技",
+                  "x": 20,
+                  "y": 47,
+                  "href": "/zh/world-of-possibilities/technology/"
+                },
+                {
+                  "id": "travel",
+                  "kind": "topic",
+                  "label": "旅行与地点",
+                  "x": 80,
+                  "y": 46
+                },
+                {
+                  "id": "make",
+                  "kind": "opportunity",
+                  "label": "一起做",
+                  "x": 21,
+                  "y": 80,
+                  "href": "/zh/opportunities/build-something-together/"
+                },
+                {
+                  "id": "sail",
+                  "kind": "opportunity",
+                  "label": "找人一起出海",
+                  "x": 78,
+                  "y": 79,
+                  "href": "/zh/world-of-possibilities/travel-places/#scene-b3f0a07307a834db"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "area",
+                  "to": "tech",
+                  "label": "跟随",
+                  "state": "possible"
+                },
+                {
+                  "from": "area",
+                  "to": "travel",
+                  "label": "另一个入口",
+                  "state": "possible"
+                },
+                {
+                  "from": "tech",
+                  "to": "make",
+                  "label": "说得具体些",
+                  "state": "match"
+                },
+                {
+                  "from": "travel",
+                  "to": "sail",
+                  "label": "说得具体些",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "一位水手，又一座岛。",
+                "detail": "另一条分支可以通往一个具体的见面理由，比如找伴同行的水手。",
+                "href": "/zh/world-of-possibilities/travel-places/#scene-b3f0a07307a834db"
+              }
+            }
+          ],
+          "source": {
+            "route": "/taxonomy/",
+            "dom": "template[data-fold-template='0']",
+            "legacyQuestion": "What is hiding inside technology?",
+            "legacyTitle": "Follow the subject deeper.",
+            "legacyExplanation": "Go from a broad category to something that gives you a real reason to meet.",
+            "legacyExplore": "/opportunities/build-something-together/",
+            "legacyScenario": {
+              "id": "oz:activity:sail-somewhere",
+              "href": "/world-of-possibilities/travel-places/#scene-b3f0a07307a834db",
+              "label": "A sailor who needs company for the next island.",
+              "anchor": "scene-b3f0a07307a834db"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "make-something",
+      "label": "创造点什么",
+      "headline": [
+        "一个点子会来找你",
+        "当你在寻找的时候。"
+      ],
+      "skin": "yolo",
+      "description": "进入 OZ 之前，你不必先想好点子。",
+      "explore": {
+        "href": "/zh/opportunities/play-games-together/",
+        "label": "一起探索游戏"
+      },
+      "scenarios": [
+        {
+          "id": "make-something-illustration",
+          "label": "动手创造，而不只是消费。",
+          "scope": "concept",
+          "map": 3,
+          "context": "探索可能通向一项你从未考虑过的活动",
+          "topic": {
+            "id": "oz:activity:learn-a-dance",
+            "label": "学习一种舞蹈",
+            "href": "/zh/opportunities/share-your-curiosity/try-it-together/#scene-77eeefb7e896df67"
+          },
+          "identities": [],
+          "nodes": [
+            {
+              "id": "source",
+              "kind": "step",
+              "label": "探索一条分支",
+              "x": 50,
+              "y": 14
+            },
+            {
+              "id": "play",
+              "kind": "topic",
+              "label": "一起玩游戏",
+              "x": 21,
+              "y": 47,
+              "href": "/zh/opportunities/play-games-together/"
+            },
+            {
+              "id": "dance",
+              "kind": "topic",
+              "label": "学一支舞",
+              "x": 79,
+              "y": 48,
+              "href": "/zh/opportunities/share-your-curiosity/try-it-together/#scene-77eeefb7e896df67"
+            },
+            {
+              "id": "partner",
+              "kind": "opportunity",
+              "label": "找个探戈舞伴",
+              "x": 75,
+              "y": 79
+            }
+          ],
+          "edges": [
+            {
+              "from": "source",
+              "to": "play",
+              "label": "试一条分支",
+              "state": "possible"
+            },
+            {
+              "from": "source",
+              "to": "dance",
+              "label": "找另一项活动",
+              "state": "possible"
+            },
+            {
+              "from": "dance",
+              "to": "partner",
+              "label": "分享这项活动",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "找个人一起试试。",
+            "detail": "你们可以学一支舞：对方也想试一试。",
+            "href": "/zh/opportunities/share-your-curiosity/try-it-together/#scene-77eeefb7e896df67"
+          },
+          "notes": [
+            "一个探戈舞伴，让走路也带上惊险的张力。"
+          ],
+          "stages": [
+            {
+              "id": "explore",
+              "label": "选一条分支",
+              "nodes": [
+                {
+                  "id": "source",
+                  "kind": "step",
+                  "label": "探索一条分支",
+                  "x": 50,
+                  "y": 14
+                },
+                {
+                  "id": "play",
+                  "kind": "topic",
+                  "label": "一起玩游戏",
+                  "x": 21,
+                  "y": 47,
+                  "href": "/zh/opportunities/play-games-together/"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "source",
+                  "to": "play",
+                  "label": "试一条分支",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "从吸引你注意的事开始。",
+                "detail": "你可以先研究一种游戏，不用先想到自己的游戏点子。"
+              }
+            },
+            {
+              "id": "notice",
+              "label": "一项活动出现了",
+              "nodes": [
+                {
+                  "id": "source",
+                  "kind": "step",
+                  "label": "探索一条分支",
+                  "x": 50,
+                  "y": 14
+                },
+                {
+                  "id": "play",
+                  "kind": "topic",
+                  "label": "一起玩游戏",
+                  "x": 21,
+                  "y": 47,
+                  "href": "/zh/opportunities/play-games-together/"
+                },
+                {
+                  "id": "dance",
+                  "kind": "topic",
+                  "label": "学一支舞",
+                  "x": 79,
+                  "y": 48,
+                  "href": "/zh/opportunities/share-your-curiosity/try-it-together/#scene-77eeefb7e896df67"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "source",
+                  "to": "play",
+                  "label": "试一条分支",
+                  "state": "possible"
+                },
+                {
+                  "from": "source",
+                  "to": "dance",
+                  "label": "找另一项活动",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "给惊喜留点空间。",
+                "detail": "另一条分支可能通向一项更出乎意料的活动。"
+              }
+            },
+            {
+              "id": "act",
+              "label": "在一起做事的时候相遇",
+              "nodes": [
+                {
+                  "id": "source",
+                  "kind": "step",
+                  "label": "探索一条分支",
+                  "x": 50,
+                  "y": 14
+                },
+                {
+                  "id": "play",
+                  "kind": "topic",
+                  "label": "一起玩游戏",
+                  "x": 21,
+                  "y": 47,
+                  "href": "/zh/opportunities/play-games-together/"
+                },
+                {
+                  "id": "dance",
+                  "kind": "topic",
+                  "label": "学一支舞",
+                  "x": 79,
+                  "y": 48,
+                  "href": "/zh/opportunities/share-your-curiosity/try-it-together/#scene-77eeefb7e896df67"
+                },
+                {
+                  "id": "partner",
+                  "kind": "opportunity",
+                  "label": "找个探戈舞伴",
+                  "x": 75,
+                  "y": 79
+                }
+              ],
+              "edges": [
+                {
+                  "from": "source",
+                  "to": "play",
+                  "label": "试一条分支",
+                  "state": "possible"
+                },
+                {
+                  "from": "source",
+                  "to": "dance",
+                  "label": "找另一项活动",
+                  "state": "possible"
+                },
+                {
+                  "from": "dance",
+                  "to": "partner",
+                  "label": "分享这项活动",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "找个人一起试试。",
+                "detail": "你们可以学一支舞：对方也想试一试。",
+                "href": "/zh/opportunities/share-your-curiosity/try-it-together/#scene-77eeefb7e896df67"
+              }
+            }
+          ],
+          "source": {
+            "route": "/taxonomy/",
+            "dom": "template[data-fold-template='1']",
+            "legacyQuestion": "Ever wanted to invent something?",
+            "legacyTitle": "Create, rather than consume.",
+            "legacyExplanation": "You do not have to find the idea before you enter OZ.",
+            "legacyExplore": "/opportunities/play-games-together/",
+            "legacyScenario": {
+              "id": "oz:activity:learn-a-dance",
+              "href": "/opportunities/share-your-curiosity/try-it-together/#scene-77eeefb7e896df67",
+              "label": "A tango partner who can make walking feel dangerous.",
+              "anchor": "scene-77eeefb7e896df67"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "a-small-curiosity",
+      "label": "跟着一丝好奇心走",
+      "headline": [
+        "从厨房餐桌上起步的项目。",
+        "更大的可能。"
+      ],
+      "skin": "nosy",
+      "description": "有时看到某项具体活动，才发现它有多令人兴奋。",
+      "explore": {
+        "href": "/zh/interests/",
+        "label": "浏览兴趣"
+      },
+      "scenarios": [
+        {
+          "id": "a-small-curiosity-illustration",
+          "label": "跟着一丝好奇心走。",
+          "scope": "concept",
+          "map": 2,
+          "context": "看见具体活动，主题就变得有意思了",
+          "topic": {
+            "id": "oz:activity:find-a-cofounder",
+            "label": "寻找联合创始人",
+            "href": "/zh/opportunities/find-a-cofounder/#scene-37aa715efc0dab49"
+          },
+          "identities": [
+            "nosy"
+          ],
+          "nodes": [
+            {
+              "id": "left",
+              "kind": "person",
+              "label": "拿着原型的人",
+              "x": 18,
+              "y": 24
+            },
+            {
+              "id": "right",
+              "kind": "person",
+              "label": "可能的联合创始人",
+              "x": 82,
+              "y": 23
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "建小工厂的点子",
+              "x": 50,
+              "y": 48,
+              "href": "/zh/opportunities/find-a-cofounder/#scene-37aa715efc0dab49"
+            },
+            {
+              "id": "result",
+              "kind": "opportunity",
+              "label": "一起探索一个创业点子",
+              "x": 50,
+              "y": 79
+            }
+          ],
+          "edges": [
+            {
+              "from": "left",
+              "to": "topic",
+              "label": "对方的理由",
+              "state": "possible"
+            },
+            {
+              "from": "right",
+              "to": "topic",
+              "label": "对方的理由",
+              "state": "possible"
+            },
+            {
+              "from": "topic",
+              "to": "result",
+              "label": "一起",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "看看点子能变成什么。",
+            "detail": "从目录的另一个角落来的人，在你的原型里看见了一座小工厂。",
+            "href": "/zh/opportunities/find-a-cofounder/#scene-37aa715efc0dab49"
+          },
+          "notes": [
+            "一位联合创始人，从厨房桌上的原型里看见了一座小工厂。"
+          ],
+          "stages": [
+            {
+              "id": "start",
+              "label": "故事的一面",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "拿着原型的人",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "建小工厂的点子",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/zh/opportunities/find-a-cofounder/#scene-37aa715efc0dab49"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "对方的理由",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "一个主动联系的理由。",
+                "detail": "有时看到一个具体例子，才会觉得这项活动有意思。"
+              }
+            },
+            {
+              "id": "reveal",
+              "label": "一个彼此合适的理由",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "拿着原型的人",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "right",
+                  "kind": "person",
+                  "label": "可能的联合创始人",
+                  "x": 82,
+                  "y": 23
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "建小工厂的点子",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/zh/opportunities/find-a-cofounder/#scene-37aa715efc0dab49"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "对方的理由",
+                  "state": "possible"
+                },
+                {
+                  "from": "right",
+                  "to": "topic",
+                  "label": "对方的理由",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "又有一个人合适。",
+                "detail": "另一个人也许会在你已经在研究的原型中看到一种可能。"
+              }
+            },
+            {
+              "id": "opportunity",
+              "label": "有哪些可能",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "拿着原型的人",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "right",
+                  "kind": "person",
+                  "label": "可能的联合创始人",
+                  "x": 82,
+                  "y": 23
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "建小工厂的点子",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/zh/opportunities/find-a-cofounder/#scene-37aa715efc0dab49"
+                },
+                {
+                  "id": "result",
+                  "kind": "opportunity",
+                  "label": "一起探索一个创业点子",
+                  "x": 50,
+                  "y": 79
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "对方的理由",
+                  "state": "possible"
+                },
+                {
+                  "from": "right",
+                  "to": "topic",
+                  "label": "对方的理由",
+                  "state": "possible"
+                },
+                {
+                  "from": "topic",
+                  "to": "result",
+                  "label": "一起",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "看看点子能变成什么。",
+                "detail": "从目录的另一个角落来的人，在你的原型里看见了一座小工厂。",
+                "href": "/zh/opportunities/find-a-cofounder/#scene-37aa715efc0dab49"
+              }
+            }
+          ],
+          "source": {
+            "route": "/taxonomy/",
+            "dom": "template[data-fold-template='2']",
+            "legacyQuestion": "What do you not know you love yet?",
+            "legacyTitle": "Follow a small curiosity.",
+            "legacyExplanation": "Sometimes a specific activity sounds exciting only when you see it.",
+            "legacyExplore": "/interests/",
+            "legacyScenario": {
+              "id": "oz:activity:find-a-cofounder",
+              "href": "/opportunities/find-a-cofounder/#scene-37aa715efc0dab49",
+              "label": "A cofounder who sees a small factory inside your kitchen-table prototype.",
+              "anchor": "scene-37aa715efc0dab49"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "seventeen-entrances",
+      "label": "打开不同的分支",
+      "headline": [
+        "十七个入口。",
+        "一个属于你的理由。"
+      ],
+      "skin": "networking",
+      "description": "从人与关系，到科技、艺术与文化以及学习与思想。这里只是小样例，不是整个实时目录。",
+      "explore": {
+        "href": "/zh/discovery/",
+        "label": "顺着一条探索路线"
+      },
+      "scenarios": [
+        {
+          "id": "seventeen-entrances-illustration",
+          "label": "17 个主要入口，下面还有许多层。",
+          "scope": "concept",
+          "map": 2,
+          "context": "OZ 完整目录中的一小部分",
+          "topic": {
+            "id": "oz:od:60020601001000000",
+            "label": "化石",
+            "href": "/zh/opportunities/get-outside/notice-more/#scene-95534f4a6e1451d2"
+          },
+          "identities": [],
+          "nodes": [
+            {
+              "id": "catalog",
+              "kind": "step",
+              "label": "17 个主要入口",
+              "x": 50,
+              "y": 13
+            },
+            {
+              "id": "relationships",
+              "kind": "topic",
+              "label": "人与关系",
+              "x": 16,
+              "y": 45,
+              "href": "/zh/world-of-possibilities/people-relationships/"
+            },
+            {
+              "id": "technology",
+              "kind": "topic",
+              "label": "科技",
+              "x": 50,
+              "y": 45,
+              "href": "/zh/world-of-possibilities/technology/"
+            },
+            {
+              "id": "arts",
+              "kind": "topic",
+              "label": "艺术与文化",
+              "x": 83,
+              "y": 45,
+              "href": "/zh/world-of-possibilities/arts-culture/"
+            },
+            {
+              "id": "learning",
+              "kind": "topic",
+              "label": "学习与想法",
+              "x": 24,
+              "y": 78
+            },
+            {
+              "id": "fossils",
+              "kind": "opportunity",
+              "label": "去找化石",
+              "x": 77,
+              "y": 78,
+              "href": "/zh/opportunities/get-outside/notice-more/#scene-95534f4a6e1451d2"
+            }
+          ],
+          "edges": [
+            {
+              "from": "catalog",
+              "to": "relationships",
+              "label": "一个入口",
+              "state": "possible"
+            },
+            {
+              "from": "catalog",
+              "to": "technology",
+              "label": "一个入口",
+              "state": "possible"
+            },
+            {
+              "from": "catalog",
+              "to": "arts",
+              "label": "一个入口",
+              "state": "possible"
+            },
+            {
+              "from": "catalog",
+              "to": "learning",
+              "label": "一个入口",
+              "state": "possible"
+            },
+            {
+              "from": "learning",
+              "to": "fossils",
+              "label": "一项示例活动",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "遇见那个知道该翻开哪块石头的人。",
+            "detail": "广阔的话题世界能够引出一个具体的见面邀请。",
+            "href": "/zh/opportunities/get-outside/notice-more/#scene-95534f4a6e1451d2"
+          },
+          "notes": [
+            "一位化石猎人，知道该翻起哪块石头。"
+          ],
+          "stages": [
+            {
+              "id": "overview",
+              "label": "看看几个入口",
+              "nodes": [
+                {
+                  "id": "catalog",
+                  "kind": "step",
+                  "label": "17 个主要入口",
+                  "x": 50,
+                  "y": 13
+                },
+                {
+                  "id": "relationships",
+                  "kind": "topic",
+                  "label": "人与关系",
+                  "x": 16,
+                  "y": 45,
+                  "href": "/zh/world-of-possibilities/people-relationships/"
+                },
+                {
+                  "id": "technology",
+                  "kind": "topic",
+                  "label": "科技",
+                  "x": 50,
+                  "y": 45,
+                  "href": "/zh/world-of-possibilities/technology/"
+                },
+                {
+                  "id": "arts",
+                  "kind": "topic",
+                  "label": "艺术与文化",
+                  "x": 83,
+                  "y": 45,
+                  "href": "/zh/world-of-possibilities/arts-culture/"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "catalog",
+                  "to": "relationships",
+                  "label": "一个入口",
+                  "state": "possible"
+                },
+                {
+                  "from": "catalog",
+                  "to": "technology",
+                  "label": "一个入口",
+                  "state": "possible"
+                },
+                {
+                  "from": "catalog",
+                  "to": "arts",
+                  "label": "一个入口",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "不止一扇门。",
+                "detail": "人与关系、科技和艺术会通向目录里的不同部分。"
+              }
+            },
+            {
+              "id": "browse",
+              "label": "换一个区域",
+              "nodes": [
+                {
+                  "id": "catalog",
+                  "kind": "step",
+                  "label": "17 个主要入口",
+                  "x": 50,
+                  "y": 13
+                },
+                {
+                  "id": "relationships",
+                  "kind": "topic",
+                  "label": "人与关系",
+                  "x": 16,
+                  "y": 45,
+                  "href": "/zh/world-of-possibilities/people-relationships/"
+                },
+                {
+                  "id": "technology",
+                  "kind": "topic",
+                  "label": "科技",
+                  "x": 50,
+                  "y": 45,
+                  "href": "/zh/world-of-possibilities/technology/"
+                },
+                {
+                  "id": "arts",
+                  "kind": "topic",
+                  "label": "艺术与文化",
+                  "x": 83,
+                  "y": 45,
+                  "href": "/zh/world-of-possibilities/arts-culture/"
+                },
+                {
+                  "id": "learning",
+                  "kind": "topic",
+                  "label": "学习与想法",
+                  "x": 24,
+                  "y": 78
+                }
+              ],
+              "edges": [
+                {
+                  "from": "catalog",
+                  "to": "relationships",
+                  "label": "一个入口",
+                  "state": "possible"
+                },
+                {
+                  "from": "catalog",
+                  "to": "technology",
+                  "label": "一个入口",
+                  "state": "possible"
+                },
+                {
+                  "from": "catalog",
+                  "to": "arts",
+                  "label": "一个入口",
+                  "state": "possible"
+                },
+                {
+                  "from": "catalog",
+                  "to": "learning",
+                  "label": "一个入口",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "每个入口下面都有更多层次。",
+                "detail": "这里只展示目录的一小部分。"
+              }
+            },
+            {
+              "id": "find",
+              "label": "一项具体的活动",
+              "nodes": [
+                {
+                  "id": "catalog",
+                  "kind": "step",
+                  "label": "17 个主要入口",
+                  "x": 50,
+                  "y": 13
+                },
+                {
+                  "id": "relationships",
+                  "kind": "topic",
+                  "label": "人与关系",
+                  "x": 16,
+                  "y": 45,
+                  "href": "/zh/world-of-possibilities/people-relationships/"
+                },
+                {
+                  "id": "technology",
+                  "kind": "topic",
+                  "label": "科技",
+                  "x": 50,
+                  "y": 45,
+                  "href": "/zh/world-of-possibilities/technology/"
+                },
+                {
+                  "id": "arts",
+                  "kind": "topic",
+                  "label": "艺术与文化",
+                  "x": 83,
+                  "y": 45,
+                  "href": "/zh/world-of-possibilities/arts-culture/"
+                },
+                {
+                  "id": "learning",
+                  "kind": "topic",
+                  "label": "学习与想法",
+                  "x": 24,
+                  "y": 78
+                },
+                {
+                  "id": "fossils",
+                  "kind": "opportunity",
+                  "label": "去找化石",
+                  "x": 77,
+                  "y": 78,
+                  "href": "/zh/opportunities/get-outside/notice-more/#scene-95534f4a6e1451d2"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "catalog",
+                  "to": "relationships",
+                  "label": "一个入口",
+                  "state": "possible"
+                },
+                {
+                  "from": "catalog",
+                  "to": "technology",
+                  "label": "一个入口",
+                  "state": "possible"
+                },
+                {
+                  "from": "catalog",
+                  "to": "arts",
+                  "label": "一个入口",
+                  "state": "possible"
+                },
+                {
+                  "from": "catalog",
+                  "to": "learning",
+                  "label": "一个入口",
+                  "state": "possible"
+                },
+                {
+                  "from": "learning",
+                  "to": "fossils",
+                  "label": "一项示例活动",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "遇见那个知道该翻开哪块石头的人。",
+                "detail": "广阔的话题世界能够引出一个具体的见面邀请。",
+                "href": "/zh/opportunities/get-outside/notice-more/#scene-95534f4a6e1451d2"
+              }
+            }
+          ],
+          "source": {
+            "route": "/taxonomy/",
+            "dom": "template[data-fold-template='3']",
+            "legacyQuestion": "How many worlds are there?",
+            "legacyTitle": "17 main entrances. Many layers beneath.",
+            "legacyExplanation": "From People & Relationships to Technology, Arts & Culture and Learning & Ideas. Here is a small sample, not the entire live catalog.",
+            "legacyExplore": "/discovery/",
+            "legacyScenario": {
+              "id": "oz:od:60020601001000000",
+              "href": "/opportunities/get-outside/notice-more/#scene-95534f4a6e1451d2",
+              "label": "A fossil hunter who knows which stones to turn.",
+              "anchor": "scene-95534f4a6e1451d2"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "timing": {
+    "scenarioMs": 2000,
+    "propositionMs": 6000
+  }
+}

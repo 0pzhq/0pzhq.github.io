@@ -1,0 +1,1038 @@
+{
+  "id": "about",
+  "route": "/he/about/",
+  "label": "על OZ",
+  "propositions": [
+    {
+      "id": "the-idea",
+      "label": "להתחיל מסיבה משותפת",
+      "headline": [
+        "המרכיב החסר?",
+        "מישהו שגם רוצה בזה."
+      ],
+      "skin": "connecting",
+      "description": "לפעמים המרכיב החסר בפרויקט, בתחביב או בערב שקט הוא מישהו שרוצה את אותו הדבר.",
+      "explore": {
+        "href": "/he/about/the-idea/",
+        "label": "לצלול לרעיון"
+      },
+      "scenarios": [
+        {
+          "id": "the-idea-illustration",
+          "label": "אנשים נפגשים סביב אפשרויות.",
+          "scope": "local",
+          "map": 0,
+          "context": "הליכה בשכונה",
+          "topic": {
+            "id": "oz:activity:meet-someone-new",
+            "label": "להכיר מישהו חדש",
+            "href": "/he/world-of-possibilities/people-relationships/walk-and-talk/#scene-e4c1ec8e3fa0f350"
+          },
+          "identities": [
+            "connecting"
+          ],
+          "nodes": [
+            {
+              "id": "left",
+              "kind": "person",
+              "label": "אתם",
+              "x": 18,
+              "y": 24
+            },
+            {
+              "id": "right",
+              "kind": "person",
+              "label": "אדם חדש",
+              "x": 82,
+              "y": 23
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "ללכת ולדבר",
+              "x": 50,
+              "y": 48,
+              "href": "/he/world-of-possibilities/people-relationships/walk-and-talk/#scene-e4c1ec8e3fa0f350"
+            },
+            {
+              "id": "result",
+              "kind": "opportunity",
+              "label": "להישאר בחוץ עוד קצת",
+              "x": 50,
+              "y": 79
+            }
+          ],
+          "edges": [
+            {
+              "from": "left",
+              "to": "topic",
+              "label": "הסיבה שלהם",
+              "state": "possible"
+            },
+            {
+              "from": "right",
+              "to": "topic",
+              "label": "הסיבה שלהם",
+              "state": "possible"
+            },
+            {
+              "from": "topic",
+              "to": "result",
+              "label": "ביחד",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "ההליכה מתארכת בעוד שעה.",
+            "detail": "שניכם רציתם לצאת להליכה. השיחה נותנת לכם סיבה להישאר.",
+            "href": "/he/world-of-possibilities/people-relationships/walk-and-talk/#scene-e4c1ec8e3fa0f350"
+          },
+          "notes": [
+            "האדם הזר שהופך לסיבה להישאר עוד שעה."
+          ],
+          "stages": [
+            {
+              "id": "start",
+              "label": "צד אחד של הסיפור",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "אתם",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "ללכת ולדבר",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/he/world-of-possibilities/people-relationships/walk-and-talk/#scene-e4c1ec8e3fa0f350"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "הסיבה שלהם",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "סיבה לפנות למישהו.",
+                "detail": "פרויקט, תחביב או ערב שקט יכולים כולם להתחיל ממשהו שאתם רוצים לעשות."
+              }
+            },
+            {
+              "id": "reveal",
+              "label": "סיבה שמתאימה לשניכם",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "אתם",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "right",
+                  "kind": "person",
+                  "label": "אדם חדש",
+                  "x": 82,
+                  "y": 23
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "ללכת ולדבר",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/he/world-of-possibilities/people-relationships/walk-and-talk/#scene-e4c1ec8e3fa0f350"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "הסיבה שלהם",
+                  "state": "possible"
+                },
+                {
+                  "from": "right",
+                  "to": "topic",
+                  "label": "הסיבה שלהם",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "אדם נוסף מתאים.",
+                "detail": "מישהו אחר יכול להפוך את אותה סיבה לשווה מעשה."
+              }
+            },
+            {
+              "id": "opportunity",
+              "label": "מה מתאפשר",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "אתם",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "right",
+                  "kind": "person",
+                  "label": "אדם חדש",
+                  "x": 82,
+                  "y": 23
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "ללכת ולדבר",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/he/world-of-possibilities/people-relationships/walk-and-talk/#scene-e4c1ec8e3fa0f350"
+                },
+                {
+                  "id": "result",
+                  "kind": "opportunity",
+                  "label": "להישאר בחוץ עוד קצת",
+                  "x": 50,
+                  "y": 79
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "הסיבה שלהם",
+                  "state": "possible"
+                },
+                {
+                  "from": "right",
+                  "to": "topic",
+                  "label": "הסיבה שלהם",
+                  "state": "possible"
+                },
+                {
+                  "from": "topic",
+                  "to": "result",
+                  "label": "ביחד",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "ההליכה מתארכת בעוד שעה.",
+                "detail": "שניכם רציתם לצאת להליכה. השיחה נותנת לכם סיבה להישאר.",
+                "href": "/he/world-of-possibilities/people-relationships/walk-and-talk/#scene-e4c1ec8e3fa0f350"
+              }
+            }
+          ],
+          "source": {
+            "route": "/about/",
+            "dom": "template[data-fold-template='0']",
+            "legacyQuestion": "What if the right person is out there?",
+            "legacyTitle": "People meet around possibilities.",
+            "legacyExplanation": "Sometimes the missing ingredient in a project, a hobby or a quiet evening is someone who wants the same thing.",
+            "legacyExplore": "/about/the-idea/",
+            "legacyScenario": {
+              "id": "oz:activity:meet-someone-new",
+              "href": "/world-of-possibilities/people-relationships/walk-and-talk/#scene-e4c1ec8e3fa0f350",
+              "label": "The stranger who becomes the reason you stay another hour.",
+              "anchor": "scene-e4c1ec8e3fa0f350"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "your-own-identity",
+      "label": "להראות את הצד שמתאים",
+      "headline": [
+        "אדם אחד.",
+        "יותר מהקשר אחד."
+      ],
+      "skin": "glitching",
+      "description": "אפשר להשתתף בהקשרים שונים בלי להציג את כל הצדדים של חייכם בבת אחת.",
+      "explore": {
+        "href": "/he/about/your-own-identity/",
+        "label": "לגלות את הזהות שלכם"
+      },
+      "scenarios": [
+        {
+          "id": "your-own-identity-illustration",
+          "label": "אדם הוא יותר מפרופיל אחד.",
+          "scope": "concept",
+          "map": 1,
+          "context": "מישהו שיש לו מה לתרום לשכונה הזאת",
+          "topic": {
+            "id": "oz:activity:solve-a-neighborhood-problem",
+            "label": "לפתור בעיה שכונתית",
+            "href": "/he/world-of-possibilities/community-causes/#scene-d16434509bdf06bd"
+          },
+          "identities": [
+            "glitching"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "person",
+              "label": "אדם אחד",
+              "x": 50,
+              "y": 14
+            },
+            {
+              "id": "active",
+              "kind": "persona",
+              "label": "פרסונת השכונה",
+              "x": 22,
+              "y": 48
+            },
+            {
+              "id": "other",
+              "kind": "persona",
+              "label": "צד אחר שלכם",
+              "x": 79,
+              "y": 47
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "בעיה מקומית",
+              "x": 24,
+              "y": 80,
+              "href": "/he/world-of-possibilities/community-causes/#scene-d16434509bdf06bd"
+            },
+            {
+              "id": "peer",
+              "kind": "person",
+              "label": "עמית אחד אפשרי",
+              "x": 76,
+              "y": 81
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "active",
+              "label": "הבחירה שלכם",
+              "state": "match"
+            },
+            {
+              "from": "you",
+              "to": "other",
+              "label": "הקשר נפרד",
+              "state": "possible"
+            },
+            {
+              "from": "active",
+              "to": "topic",
+              "label": "מה שאתם משתפים",
+              "state": "match"
+            },
+            {
+              "from": "topic",
+              "to": "peer",
+              "label": "סיבה משותפת",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "השכן שגם שם לב לזה.",
+            "detail": "להתחבר סביב בעיה ששניכם רוצים לפתור.",
+            "href": "/he/world-of-possibilities/community-causes/#scene-d16434509bdf06bd"
+          },
+          "notes": [
+            "שכן שגם הוא קיווה שמישהו יתקן את זה."
+          ],
+          "stages": [
+            {
+              "id": "choose",
+              "label": "לבחור פרסונה",
+              "nodes": [
+                {
+                  "id": "you",
+                  "kind": "person",
+                  "label": "אדם אחד",
+                  "x": 50,
+                  "y": 14
+                },
+                {
+                  "id": "active",
+                  "kind": "persona",
+                  "label": "פרסונת השכונה",
+                  "x": 22,
+                  "y": 48
+                },
+                {
+                  "id": "other",
+                  "kind": "persona",
+                  "label": "צד אחר שלכם",
+                  "x": 79,
+                  "y": 47
+                }
+              ],
+              "edges": [
+                {
+                  "from": "you",
+                  "to": "active",
+                  "label": "הבחירה שלכם",
+                  "state": "match"
+                },
+                {
+                  "from": "you",
+                  "to": "other",
+                  "label": "הקשר נפרד",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "אדם אחד, הקשרים נפרדים.",
+                "detail": "לבחור את הפרסונה שמתאימה למפגש הזה."
+              }
+            },
+            {
+              "id": "share",
+              "label": "לבחור מה לשתף",
+              "nodes": [
+                {
+                  "id": "you",
+                  "kind": "person",
+                  "label": "אדם אחד",
+                  "x": 50,
+                  "y": 14
+                },
+                {
+                  "id": "active",
+                  "kind": "persona",
+                  "label": "פרסונת השכונה",
+                  "x": 22,
+                  "y": 48
+                },
+                {
+                  "id": "other",
+                  "kind": "persona",
+                  "label": "צד אחר שלכם",
+                  "x": 79,
+                  "y": 47
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "בעיה מקומית",
+                  "x": 24,
+                  "y": 80,
+                  "href": "/he/world-of-possibilities/community-causes/#scene-d16434509bdf06bd"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "you",
+                  "to": "active",
+                  "label": "הבחירה שלכם",
+                  "state": "match"
+                },
+                {
+                  "from": "you",
+                  "to": "other",
+                  "label": "הקשר נפרד",
+                  "state": "possible"
+                },
+                {
+                  "from": "active",
+                  "to": "topic",
+                  "label": "מה שאתם משתפים",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "לשמור על הרלוונטיות.",
+                "detail": "לשתף את ההקשר שמתאים למפגש הזה."
+              }
+            },
+            {
+              "id": "meet",
+              "label": "סיבה להיפגש",
+              "nodes": [
+                {
+                  "id": "you",
+                  "kind": "person",
+                  "label": "אדם אחד",
+                  "x": 50,
+                  "y": 14
+                },
+                {
+                  "id": "active",
+                  "kind": "persona",
+                  "label": "פרסונת השכונה",
+                  "x": 22,
+                  "y": 48
+                },
+                {
+                  "id": "other",
+                  "kind": "persona",
+                  "label": "צד אחר שלכם",
+                  "x": 79,
+                  "y": 47
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "בעיה מקומית",
+                  "x": 24,
+                  "y": 80,
+                  "href": "/he/world-of-possibilities/community-causes/#scene-d16434509bdf06bd"
+                },
+                {
+                  "id": "peer",
+                  "kind": "person",
+                  "label": "עמית אחד אפשרי",
+                  "x": 76,
+                  "y": 81
+                }
+              ],
+              "edges": [
+                {
+                  "from": "you",
+                  "to": "active",
+                  "label": "הבחירה שלכם",
+                  "state": "match"
+                },
+                {
+                  "from": "you",
+                  "to": "other",
+                  "label": "הקשר נפרד",
+                  "state": "possible"
+                },
+                {
+                  "from": "active",
+                  "to": "topic",
+                  "label": "מה שאתם משתפים",
+                  "state": "match"
+                },
+                {
+                  "from": "topic",
+                  "to": "peer",
+                  "label": "סיבה משותפת",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "השכן שגם שם לב לזה.",
+                "detail": "להתחבר סביב בעיה ששניכם רוצים לפתור.",
+                "href": "/he/world-of-possibilities/community-causes/#scene-d16434509bdf06bd"
+              }
+            }
+          ],
+          "source": {
+            "route": "/about/",
+            "dom": "template[data-fold-template='1']",
+            "legacyQuestion": "What do you love?",
+            "legacyTitle": "A person is not a single profile.",
+            "legacyExplanation": "You can participate in different contexts without presenting every side of your life at once.",
+            "legacyExplore": "/about/your-own-identity/",
+            "legacyScenario": {
+              "id": "oz:activity:solve-a-neighborhood-problem",
+              "href": "/world-of-possibilities/community-causes/#scene-d16434509bdf06bd",
+              "label": "A neighbour who has been wishing someone would fix that too.",
+              "anchor": "scene-d16434509bdf06bd"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "your-own-discovery",
+      "label": "ללכת בעקבות הסקרנות",
+      "headline": [
+        "לבחור בעצמכם",
+        "דרך להיכנס."
+      ],
+      "skin": "nosy",
+      "description": "גלו תחומי עניין, פעילויות והזדמנויות. החליטו מה לשתף כשתשתתפו.",
+      "explore": {
+        "href": "/he/about/your-own-discovery/",
+        "label": "לגלות מה מעניין אתכם"
+      },
+      "scenarios": [
+        {
+          "id": "your-own-discovery-illustration",
+          "label": "אתם בוחרים מה לגלות.",
+          "scope": "concept",
+          "map": 2,
+          "context": "לעיין בתחום עניין לפני שבוחרים מה לשתף",
+          "topic": {
+            "id": "oz:activity:make-a-new-friend",
+            "label": "להכיר חבר או חברה חדשים",
+            "href": "/he/world-of-possibilities/people-relationships/#scene-1d483c4a422e80c3"
+          },
+          "identities": [],
+          "nodes": [
+            {
+              "id": "left",
+              "kind": "person",
+              "label": "אתם, בסיור",
+              "x": 18,
+              "y": 24
+            },
+            {
+              "id": "right",
+              "kind": "person",
+              "label": "מישהו סקרן באותה מידה",
+              "x": 82,
+              "y": 23
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "תחביב שאיש כמעט לא מכיר",
+              "x": 50,
+              "y": 48,
+              "href": "/he/world-of-possibilities/people-relationships/#scene-1d483c4a422e80c3"
+            },
+            {
+              "id": "result",
+              "kind": "opportunity",
+              "label": "חברות חדשה",
+              "x": 50,
+              "y": 79
+            }
+          ],
+          "edges": [
+            {
+              "from": "left",
+              "to": "topic",
+              "label": "הסיבה שלהם",
+              "state": "possible"
+            },
+            {
+              "from": "right",
+              "to": "topic",
+              "label": "הסיבה שלהם",
+              "state": "possible"
+            },
+            {
+              "from": "topic",
+              "to": "result",
+              "label": "ביחד",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "משהו קטן מתחיל חברות.",
+            "detail": "לשתף מה שמרגיש רלוונטי כשאתם בוחרים להשתתף.",
+            "href": "/he/world-of-possibilities/people-relationships/#scene-1d483c4a422e80c3"
+          },
+          "notes": [
+            "חברות שמתחילה מאותה התלהבות מדבר נידח."
+          ],
+          "stages": [
+            {
+              "id": "start",
+              "label": "צד אחד של הסיפור",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "אתם, בסיור",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "תחביב שאיש כמעט לא מכיר",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/he/world-of-possibilities/people-relationships/#scene-1d483c4a422e80c3"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "הסיבה שלהם",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "סיבה לפנות למישהו.",
+                "detail": "לעיין בתחומי עניין, בפעילויות ובהזדמנויות לפני שבוחרים מה לשתף."
+              }
+            },
+            {
+              "id": "reveal",
+              "label": "סיבה שמתאימה לשניכם",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "אתם, בסיור",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "right",
+                  "kind": "person",
+                  "label": "מישהו סקרן באותה מידה",
+                  "x": 82,
+                  "y": 23
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "תחביב שאיש כמעט לא מכיר",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/he/world-of-possibilities/people-relationships/#scene-1d483c4a422e80c3"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "הסיבה שלהם",
+                  "state": "possible"
+                },
+                {
+                  "from": "right",
+                  "to": "topic",
+                  "label": "הסיבה שלהם",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "אדם נוסף מתאים.",
+                "detail": "תחביב לא שגרתי יכול להיות בדיוק מה שמישהו אחר יזהה."
+              }
+            },
+            {
+              "id": "opportunity",
+              "label": "מה מתאפשר",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "אתם, בסיור",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "right",
+                  "kind": "person",
+                  "label": "מישהו סקרן באותה מידה",
+                  "x": 82,
+                  "y": 23
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "תחביב שאיש כמעט לא מכיר",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/he/world-of-possibilities/people-relationships/#scene-1d483c4a422e80c3"
+                },
+                {
+                  "id": "result",
+                  "kind": "opportunity",
+                  "label": "חברות חדשה",
+                  "x": 50,
+                  "y": 79
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "הסיבה שלהם",
+                  "state": "possible"
+                },
+                {
+                  "from": "right",
+                  "to": "topic",
+                  "label": "הסיבה שלהם",
+                  "state": "possible"
+                },
+                {
+                  "from": "topic",
+                  "to": "result",
+                  "label": "ביחד",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "משהו קטן מתחיל חברות.",
+                "detail": "לשתף מה שמרגיש רלוונטי כשאתם בוחרים להשתתף.",
+                "href": "/he/world-of-possibilities/people-relationships/#scene-1d483c4a422e80c3"
+              }
+            }
+          ],
+          "source": {
+            "route": "/about/",
+            "dom": "template[data-fold-template='2']",
+            "legacyQuestion": "What could happen next?",
+            "legacyTitle": "You choose what to explore.",
+            "legacyExplanation": "Browse interests, activities and opportunities. Decide what to share when you participate.",
+            "legacyExplore": "/about/your-own-discovery/",
+            "legacyScenario": {
+              "id": "oz:activity:make-a-new-friend",
+              "href": "/world-of-possibilities/people-relationships/#scene-1d483c4a422e80c3",
+              "label": "A friendship that begins with the same obscure enthusiasm.",
+              "anchor": "scene-1d483c4a422e80c3"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "a-shared-world",
+      "label": "לתכנן משהו ביחד",
+      "headline": [
+        "שני אנשים.",
+        "מקום אחד מרוחק."
+      ],
+      "skin": "networking",
+      "description": "אנשים יכולים לגלות תחומי עניין ופעילויות משותפים, להיפגש דרך נושאים ולהחליט מה לעשות יחד.",
+      "explore": {
+        "href": "/he/about/a-shared-world/",
+        "label": "לגלות עולם משותף"
+      },
+      "scenarios": [
+        {
+          "id": "a-shared-world-illustration",
+          "label": "יותר מסוג אחד של חוכמה.",
+          "scope": "reach",
+          "map": 3,
+          "context": "מקום מרוחק שאף אחד מכם לא חייב לגלות לבד",
+          "topic": {
+            "id": "oz:activity:find-a-travel-buddy",
+            "label": "למצוא שותף לטיול",
+            "href": "/he/world-of-possibilities/travel-places/travel-without-an-itinerary/#scene-33a9fa9768905600"
+          },
+          "identities": [],
+          "nodes": [
+            {
+              "id": "left",
+              "kind": "person",
+              "label": "אתם חושבים על טיול",
+              "x": 18,
+              "y": 24
+            },
+            {
+              "id": "right",
+              "kind": "person",
+              "label": "מטייל נוסף",
+              "x": 82,
+              "y": 23
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "למצוא שותף לטיול",
+              "x": 50,
+              "y": 48,
+              "href": "/he/world-of-possibilities/travel-places/travel-without-an-itinerary/#scene-33a9fa9768905600"
+            },
+            {
+              "id": "result",
+              "kind": "opportunity",
+              "label": "להחליט על טיול",
+              "x": 50,
+              "y": 79
+            }
+          ],
+          "edges": [
+            {
+              "from": "left",
+              "to": "topic",
+              "label": "הסיבה שלהם",
+              "state": "possible"
+            },
+            {
+              "from": "right",
+              "to": "topic",
+              "label": "הסיבה שלהם",
+              "state": "possible"
+            },
+            {
+              "from": "topic",
+              "to": "result",
+              "label": "ביחד",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "לראות מה תוכלו לעשות ביחד.",
+            "detail": "נושא משותף מאפשר קשר. שני האנשים מחליטים מה קורה אחר כך.",
+            "href": "/he/world-of-possibilities/travel-places/travel-without-an-itinerary/#scene-33a9fa9768905600"
+          },
+          "notes": [
+            "אדם נוסף שחולם על אותו מקום רחוק."
+          ],
+          "stages": [
+            {
+              "id": "start",
+              "label": "צד אחד של הסיפור",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "אתם חושבים על טיול",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "למצוא שותף לטיול",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/he/world-of-possibilities/travel-places/travel-without-an-itinerary/#scene-33a9fa9768905600"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "הסיבה שלהם",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "סיבה לפנות למישהו.",
+                "detail": "למצוא כוונה או פעילות שתרצו לגלות עם מישהו אחר."
+              }
+            },
+            {
+              "id": "reveal",
+              "label": "סיבה שמתאימה לשניכם",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "אתם חושבים על טיול",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "right",
+                  "kind": "person",
+                  "label": "מטייל נוסף",
+                  "x": 82,
+                  "y": 23
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "למצוא שותף לטיול",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/he/world-of-possibilities/travel-places/travel-without-an-itinerary/#scene-33a9fa9768905600"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "הסיבה שלהם",
+                  "state": "possible"
+                },
+                {
+                  "from": "right",
+                  "to": "topic",
+                  "label": "הסיבה שלהם",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "אדם נוסף מתאים.",
+                "detail": "מישהו כבר חושב על אותו מקום רחוק."
+              }
+            },
+            {
+              "id": "opportunity",
+              "label": "מה מתאפשר",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "אתם חושבים על טיול",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "right",
+                  "kind": "person",
+                  "label": "מטייל נוסף",
+                  "x": 82,
+                  "y": 23
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "למצוא שותף לטיול",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/he/world-of-possibilities/travel-places/travel-without-an-itinerary/#scene-33a9fa9768905600"
+                },
+                {
+                  "id": "result",
+                  "kind": "opportunity",
+                  "label": "להחליט על טיול",
+                  "x": 50,
+                  "y": 79
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "הסיבה שלהם",
+                  "state": "possible"
+                },
+                {
+                  "from": "right",
+                  "to": "topic",
+                  "label": "הסיבה שלהם",
+                  "state": "possible"
+                },
+                {
+                  "from": "topic",
+                  "to": "result",
+                  "label": "ביחד",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "לראות מה תוכלו לעשות ביחד.",
+                "detail": "נושא משותף מאפשר קשר. שני האנשים מחליטים מה קורה אחר כך.",
+                "href": "/he/world-of-possibilities/travel-places/travel-without-an-itinerary/#scene-33a9fa9768905600"
+              }
+            }
+          ],
+          "source": {
+            "route": "/about/",
+            "dom": "template[data-fold-template='3']",
+            "legacyQuestion": "How do you begin?",
+            "legacyTitle": "More than one kind of intelligence.",
+            "legacyExplanation": "People can explore shared interests and activities, meet through Topics and decide what to do together.",
+            "legacyExplore": "/about/a-shared-world/",
+            "legacyScenario": {
+              "id": "oz:activity:find-a-travel-buddy",
+              "href": "/world-of-possibilities/travel-places/travel-without-an-itinerary/#scene-33a9fa9768905600",
+              "label": "Another person with the same faraway place in mind.",
+              "anchor": "scene-33a9fa9768905600"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "timing": {
+    "scenarioMs": 2000,
+    "propositionMs": 6000
+  }
+}

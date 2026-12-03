@@ -38,4 +38,35 @@
 @media(max-width:480px){.oz54-spot-title{gap:5px}.oz54-spot-title h2{font-size:16px}#spot-gamebar{gap:3px;padding:7px 5px}#spot-expression-gamebar{gap:1px}#spot-expression-gamebar>button{padding:5px 3px;font-size:11px}#spot-gamebar .oz-segment button{font-size:9px;padding:6px 4px}#spot-configure-action{font-size:9px}#spot-visitors{font-size:9px}}
 #spot-actions[hidden],#spot-gamebar[hidden],#spot-pending[hidden],#spot-visitors[hidden],#spot-more[hidden],#spot-gamebar [hidden]{display:none!important}
 
-/* OZ resource 060 */
+/* 082: permanent Spot header action; no HUD relocation or proxy. */
+#device #spot-detail .oz-spot-header #oz082-spot-primary {
+ display:flex; align-items:center; flex:0 0 auto; max-width:100%; gap:6px; margin-inline-start:6px;
+}
+#device #spot-detail #oz082-spot-primary:not(:has(>button:not([hidden]))) {display:none!important}
+#device #spot-detail #oz082-spot-primary > button[hidden] {display:none!important}
+#device #spot-detail .oz-spot-header #oz082-spot-primary > button:not([hidden]) {
+ display:inline-flex; align-items:center; justify-content:center; box-sizing:border-box;
+ flex:0 1 auto; width:auto; min-width:0; max-width:100%; min-height:44px;
+ margin:0; padding:10px 18px; border:1px solid #f0ca87; border-radius:8px;
+ background:#e9be79; color:#1b1710; box-shadow:none; cursor:pointer;
+ font:700 15px/1.25 var(--oz40-font,system-ui); text-align:center; white-space:normal; overflow-wrap:anywhere;
+}
+#device #spot-detail .oz-spot-header #oz082-spot-primary > #spot-withdraw:not([hidden]) {
+ background:#30312f; color:#f4eee1; border-color:#ffffff55;
+}
+#device #spot-detail .oz-spot-header #oz082-spot-primary > button:hover:not(:disabled) {filter:brightness(1.12)}
+#device #spot-detail .oz-spot-header #oz082-spot-primary > button:focus-visible {outline:2px solid #e9be79;outline-offset:3px}
+#device #spot-detail .oz-spot-header #oz082-spot-primary > button:disabled {opacity:.55;cursor:wait}
+#device #spot-detail .oz-spot-header .oz54-spot-title {flex-wrap:wrap;}
+@media(max-width:480px){
+ #device #spot-detail .oz-spot-header #oz082-spot-primary {flex:1 1 100%;margin:6px 0 2px;}
+ #device #spot-detail .oz-spot-header #oz082-spot-primary > button:not([hidden]) {flex:1 1 100%;}
+}
+
+
+/* OZ-CLIENT-084: identical roster SEND control. */
+#device[data-screen="spot-detail"] #spot-people .topic-peer-send {flex:none;align-self:center;min-height:26px;padding:3px 5px;background:transparent;border:0;border-radius:4px;box-shadow:none;color:var(--oz40-amber);font:600 11px/1.2 var(--oz40-font);letter-spacing:.025em}
+#device[data-screen="spot-detail"] #spot-people .topic-peer-send:hover {background:#ffb96912;color:var(--oz40-amber)}
+#device[data-screen="spot-detail"] #spot-people .topic-peer-send:focus-visible {outline:1px solid var(--oz40-amber);outline-offset:-1px}
+.oz54-spot-share-contacts [data-pc="share-spot"][aria-disabled="true"]{opacity:.55;pointer-events:none}
+/* OZ resource 084 */

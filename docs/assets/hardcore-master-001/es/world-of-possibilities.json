@@ -1,0 +1,2468 @@
+{
+  "id": "world-of-possibilities",
+  "route": "/es/world-of-possibilities/",
+  "label": "Posibilidades",
+  "propositions": [
+    {
+      "id": "world-01",
+      "label": "Compañía a tu manera",
+      "headline": [
+        "Compañía",
+        "a tu manera."
+      ],
+      "description": "Define qué compañía quieres. Un paseo, una nueva amistad y una cita para tomar café son elecciones distintas.",
+      "skin": "soft",
+      "explore": {
+        "href": "/es/world-of-possibilities/#editorial-content",
+        "label": "Explora más motivos para conoceros"
+      },
+      "scenarios": [
+        {
+          "id": "world-01.encounter.01",
+          "label": "Un paseo",
+          "scope": "local",
+          "map": 0,
+          "context": "Un paseo · Mi barrio",
+          "topic": {
+            "id": "demo.topic.dog-walk",
+            "label": "Paseo con perro",
+            "catalogId": "oz:activity:walk-the-dogs",
+            "catalogLabel": "Pasear a los perros",
+            "href": "/app/?topic=oz%3Aactivity%3Awalk-the-dogs"
+          },
+          "identities": [
+            "companionship"
+          ],
+          "nodes": [
+            {
+              "id": "persona-u1",
+              "kind": "participant",
+              "label": "Tú",
+              "x": 19,
+              "y": 22,
+              "detail": "HAGO COMPAÑÍA",
+              "identity": "companionship",
+              "href": "/es/roles/companionship/"
+            },
+            {
+              "id": "persona-a",
+              "kind": "participant",
+              "label": "Rowan",
+              "x": 81,
+              "y": 22,
+              "detail": "HAGO COMPAÑÍA",
+              "identity": "companionship",
+              "href": "/es/roles/companionship/"
+            },
+            {
+              "id": "pin-local",
+              "kind": "place",
+              "label": "Mi barrio",
+              "x": 50,
+              "y": 57,
+              "detail": "Punto elegido"
+            },
+            {
+              "id": "encounter-topic",
+              "kind": "topic",
+              "label": "Paseo con perro",
+              "x": 50,
+              "y": 82,
+              "detail": "En persona",
+              "href": "/app/?topic=oz%3Aactivity%3Awalk-the-dogs"
+            }
+          ],
+          "edges": [
+            {
+              "from": "persona-u1",
+              "to": "pin-local",
+              "state": "possible"
+            },
+            {
+              "from": "persona-a",
+              "to": "pin-local",
+              "state": "possible"
+            },
+            {
+              "from": "persona-u1",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "persona-a",
+              "to": "encounter-topic",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "Compañía para un paseo.",
+            "detail": "Dos personas eligen el mismo barrio y quieren pasear al perro juntas."
+          },
+          "source": {
+            "catalog": "OZ-FOLD-CATALOG-001",
+            "section": "world-of-possibilities",
+            "scenario": "world-01",
+            "encounter": "world-01.encounter.01",
+            "wires": [
+              "wire0",
+              "wire1"
+            ],
+            "items": [
+              "world-01.tx.01-01",
+              "world-01.tx.02-01"
+            ],
+            "active": [
+              {
+                "txId": "world-01.tx.01-01",
+                "wire": "wire0",
+                "persona": "u1",
+                "human": "world-01.human.you",
+                "pin": "local",
+                "domain": "demo.metro",
+                "topic": "demo.topic.dog-walk",
+                "role": "companionship",
+                "part": "DO",
+                "mode": "LOCAL"
+              },
+              {
+                "txId": "world-01.tx.02-01",
+                "wire": "wire1",
+                "persona": "a",
+                "human": "world-01.human.a",
+                "pin": "local",
+                "domain": "demo.metro",
+                "topic": "demo.topic.dog-walk",
+                "role": "companionship",
+                "part": "DO",
+                "mode": "LOCAL"
+              }
+            ],
+            "branch": {
+              "id": "world-01.branch.1",
+              "label": "A walk"
+            }
+          },
+          "notes": []
+        },
+        {
+          "id": "world-01.encounter.02",
+          "label": "Una amistad",
+          "scope": "local",
+          "map": 0,
+          "context": "Un amigo · Mi barrio",
+          "topic": {
+            "id": "demo.topic.friendship",
+            "label": "Amistad"
+          },
+          "identities": [
+            "companionship"
+          ],
+          "nodes": [
+            {
+              "id": "persona-u1",
+              "kind": "participant",
+              "label": "Tú",
+              "x": 19,
+              "y": 22,
+              "detail": "HAGO COMPAÑÍA",
+              "identity": "companionship",
+              "href": "/es/roles/companionship/"
+            },
+            {
+              "id": "persona-a",
+              "kind": "participant",
+              "label": "Rowan",
+              "x": 81,
+              "y": 22,
+              "detail": "HAGO COMPAÑÍA",
+              "identity": "companionship",
+              "href": "/es/roles/companionship/"
+            },
+            {
+              "id": "pin-local",
+              "kind": "place",
+              "label": "Mi barrio",
+              "x": 50,
+              "y": 57,
+              "detail": "Punto elegido"
+            },
+            {
+              "id": "encounter-topic",
+              "kind": "topic",
+              "label": "Amistad",
+              "x": 50,
+              "y": 82,
+              "detail": "En persona"
+            }
+          ],
+          "edges": [
+            {
+              "from": "persona-u1",
+              "to": "pin-local",
+              "state": "possible"
+            },
+            {
+              "from": "persona-a",
+              "to": "pin-local",
+              "state": "possible"
+            },
+            {
+              "from": "persona-u1",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "persona-a",
+              "to": "encounter-topic",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "Una nueva amistad.",
+            "detail": "Quienes están en la misma zona también quieren hacer una nueva amistad."
+          },
+          "source": {
+            "catalog": "OZ-FOLD-CATALOG-001",
+            "section": "world-of-possibilities",
+            "scenario": "world-01",
+            "encounter": "world-01.encounter.02",
+            "wires": [
+              "wire0",
+              "wire1"
+            ],
+            "items": [
+              "world-01.tx.01-02",
+              "world-01.tx.02-02"
+            ],
+            "active": [
+              {
+                "txId": "world-01.tx.01-02",
+                "wire": "wire0",
+                "persona": "u1",
+                "human": "world-01.human.you",
+                "pin": "local",
+                "domain": "demo.metro",
+                "topic": "demo.topic.friendship",
+                "role": "companionship",
+                "part": "DO",
+                "mode": "LOCAL"
+              },
+              {
+                "txId": "world-01.tx.02-02",
+                "wire": "wire1",
+                "persona": "a",
+                "human": "world-01.human.a",
+                "pin": "local",
+                "domain": "demo.metro",
+                "topic": "demo.topic.friendship",
+                "role": "companionship",
+                "part": "DO",
+                "mode": "LOCAL"
+              }
+            ],
+            "branch": {
+              "id": "world-01.branch.2",
+              "label": "A friend"
+            }
+          },
+          "notes": []
+        },
+        {
+          "id": "world-01.encounter.03",
+          "label": "Una cita",
+          "scope": "local",
+          "map": 0,
+          "context": "Una cita · Mi barrio",
+          "topic": {
+            "id": "demo.topic.coffee-date",
+            "label": "Cita con café"
+          },
+          "identities": [
+            "looking-for"
+          ],
+          "nodes": [
+            {
+              "id": "persona-u1",
+              "kind": "participant",
+              "label": "Tú",
+              "x": 19,
+              "y": 22,
+              "detail": "BUSCO",
+              "identity": "looking-for",
+              "href": "/es/roles/looking-for/"
+            },
+            {
+              "id": "persona-a",
+              "kind": "participant",
+              "label": "Rowan",
+              "x": 81,
+              "y": 22,
+              "detail": "BUSCO",
+              "identity": "looking-for",
+              "href": "/es/roles/looking-for/"
+            },
+            {
+              "id": "pin-local",
+              "kind": "place",
+              "label": "Mi barrio",
+              "x": 50,
+              "y": 57,
+              "detail": "Punto elegido"
+            },
+            {
+              "id": "encounter-topic",
+              "kind": "topic",
+              "label": "Cita con café",
+              "x": 50,
+              "y": 82,
+              "detail": "En persona"
+            }
+          ],
+          "edges": [
+            {
+              "from": "persona-u1",
+              "to": "pin-local",
+              "state": "possible"
+            },
+            {
+              "from": "persona-a",
+              "to": "pin-local",
+              "state": "possible"
+            },
+            {
+              "from": "persona-u1",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "persona-a",
+              "to": "encounter-topic",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "Un café si ambos queréis.",
+            "detail": "Cada uno elige por su cuenta quedar a tomar café para conoceros."
+          },
+          "source": {
+            "catalog": "OZ-FOLD-CATALOG-001",
+            "section": "world-of-possibilities",
+            "scenario": "world-01",
+            "encounter": "world-01.encounter.03",
+            "wires": [
+              "wire0",
+              "wire1"
+            ],
+            "items": [
+              "world-01.tx.01-03",
+              "world-01.tx.02-03"
+            ],
+            "active": [
+              {
+                "txId": "world-01.tx.01-03",
+                "wire": "wire0",
+                "persona": "u1",
+                "human": "world-01.human.you",
+                "pin": "local",
+                "domain": "demo.metro",
+                "topic": "demo.topic.coffee-date",
+                "role": "looking-for",
+                "part": "DO",
+                "mode": "LOCAL"
+              },
+              {
+                "txId": "world-01.tx.02-03",
+                "wire": "wire1",
+                "persona": "a",
+                "human": "world-01.human.a",
+                "pin": "local",
+                "domain": "demo.metro",
+                "topic": "demo.topic.coffee-date",
+                "role": "looking-for",
+                "part": "DO",
+                "mode": "LOCAL"
+              }
+            ],
+            "branch": {
+              "id": "world-01.branch.3",
+              "label": "A date"
+            }
+          },
+          "notes": []
+        }
+      ],
+      "source": {
+        "catalog": "OZ-FOLD-CATALOG-001",
+        "section": "world-of-possibilities",
+        "scenario": "world-01",
+        "configuration": {
+          "seed": 1306,
+          "personas": [
+            {
+              "id": "u1",
+              "color": "#e4d59e",
+              "side": "left",
+              "face": null,
+              "variant": 0,
+              "owner": "you",
+              "index": 1,
+              "labelKey": "world-01.persona.u1.name"
+            },
+            {
+              "id": "a",
+              "color": "#b7cda7",
+              "side": "right",
+              "face": 5,
+              "variant": 3,
+              "owner": "a",
+              "index": 1,
+              "labelKey": "world-01.persona.a.name"
+            }
+          ],
+          "pins": [
+            {
+              "id": "local",
+              "land": "cafe",
+              "icon": "",
+              "r": 0.3,
+              "labelKey": "world-01.pin.local.label"
+            }
+          ],
+          "order": [
+            "local"
+          ],
+          "links": [
+            {
+              "id": "wire0",
+              "person": "u1",
+              "pin": "local",
+              "side": "left",
+              "items": [
+                {
+                  "what": "DOG WALK",
+                  "role": "connecting",
+                  "sym": "friends",
+                  "color": "#e3c481",
+                  "mode": "LOCAL",
+                  "refinement": "COMPANIONSHIP",
+                  "txId": "world-01.tx.01-01",
+                  "topicId": "demo.topic.dog-walk",
+                  "interest": "DO",
+                  "participation": "LOCAL"
+                },
+                {
+                  "what": "FRIENDSHIP",
+                  "role": "connecting",
+                  "sym": "friends",
+                  "color": "#e3c481",
+                  "mode": "LOCAL",
+                  "refinement": "COMPANIONSHIP",
+                  "txId": "world-01.tx.01-02",
+                  "topicId": "demo.topic.friendship",
+                  "interest": "DO",
+                  "participation": "LOCAL"
+                },
+                {
+                  "what": "COFFEE DATE",
+                  "role": "looking-for",
+                  "sym": "love",
+                  "color": "#f399b2",
+                  "mode": "LOCAL",
+                  "txId": "world-01.tx.01-03",
+                  "topicId": "demo.topic.coffee-date",
+                  "interest": "DO",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "world-01.human.you"
+            },
+            {
+              "id": "wire1",
+              "person": "a",
+              "pin": "local",
+              "side": "right",
+              "items": [
+                {
+                  "what": "DOG WALK",
+                  "role": "connecting",
+                  "sym": "friends",
+                  "color": "#e3c481",
+                  "mode": "LOCAL",
+                  "refinement": "COMPANIONSHIP",
+                  "txId": "world-01.tx.02-01",
+                  "topicId": "demo.topic.dog-walk",
+                  "interest": "DO",
+                  "participation": "LOCAL"
+                },
+                {
+                  "what": "FRIENDSHIP",
+                  "role": "connecting",
+                  "sym": "friends",
+                  "color": "#e3c481",
+                  "mode": "LOCAL",
+                  "refinement": "COMPANIONSHIP",
+                  "txId": "world-01.tx.02-02",
+                  "topicId": "demo.topic.friendship",
+                  "interest": "DO",
+                  "participation": "LOCAL"
+                },
+                {
+                  "what": "COFFEE DATE",
+                  "role": "looking-for",
+                  "sym": "love",
+                  "color": "#f399b2",
+                  "mode": "LOCAL",
+                  "txId": "world-01.tx.02-03",
+                  "topicId": "demo.topic.coffee-date",
+                  "interest": "DO",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "world-01.human.a"
+            }
+          ],
+          "extended": "gallery",
+          "branches": [
+            "world-01.branch.0",
+            "world-01.branch.1",
+            "world-01.branch.2",
+            "world-01.branch.3"
+          ],
+          "catalogId": "world-01",
+          "editorial": {
+            "title_key": "world-01.title",
+            "caption_key": "world-01.caption",
+            "secondary_caption_key": "world-01.secondary-caption",
+            "story_key": "world-01.story",
+            "realization_key": "world-01.realization",
+            "selection_reason_key": "world-01.selection-reason",
+            "accessible_summary_key": "world-01.accessible-summary"
+          },
+          "encounterOrder": [
+            {
+              "id": "world-01.encounter.01",
+              "items": [
+                "world-01.tx.01-01",
+                "world-01.tx.02-01"
+              ],
+              "wires": [
+                "wire0",
+                "wire1"
+              ]
+            },
+            {
+              "id": "world-01.encounter.02",
+              "items": [
+                "world-01.tx.01-02",
+                "world-01.tx.02-02"
+              ],
+              "wires": [
+                "wire0",
+                "wire1"
+              ]
+            },
+            {
+              "id": "world-01.encounter.03",
+              "items": [
+                "world-01.tx.01-03",
+                "world-01.tx.02-03"
+              ],
+              "wires": [
+                "wire0",
+                "wire1"
+              ]
+            }
+          ]
+        },
+        "editorial": {
+          "title": "Company, your way",
+          "caption": "A walk, a friend, perhaps a date.",
+          "secondary_caption": "Illustrative possibilities · not live participants.",
+          "story": "Two fictional adults rotate through three independent reasons to meet: a dog walk, friendship and a coffee date. Only the same expressed reason forms an illustrative encounter.",
+          "realization": "Wanting company can mean several different, specific things.",
+          "selection_reason": "A familiar range of companionship makes semantic breadth personal while retaining two people and one area.",
+          "accessible_summary": "Two fictional adults rotate through three independent reasons to meet: a dog walk, friendship and a coffee date. Only the same expressed reason forms an illustrative encounter. This is a fictional illustration, not live network activity."
+        },
+        "humanLabels": {
+          "you": "You",
+          "a": "Rowan"
+        },
+        "personaLabels": {
+          "u1": "You",
+          "a": "Rowan"
+        },
+        "placeLabels": {
+          "local": "My neighbourhood"
+        },
+        "branches": [
+          {
+            "id": "world-01.branch.0",
+            "label": "Companionship"
+          },
+          {
+            "id": "world-01.branch.1",
+            "label": "A walk"
+          },
+          {
+            "id": "world-01.branch.2",
+            "label": "A friend"
+          },
+          {
+            "id": "world-01.branch.3",
+            "label": "A date"
+          }
+        ],
+        "participation": [
+          {
+            "txId": "world-01.tx.01-01",
+            "wire": "wire0",
+            "persona": "u1",
+            "human": "world-01.human.you",
+            "pin": "local",
+            "domain": "demo.metro",
+            "topic": "demo.topic.dog-walk",
+            "role": "companionship",
+            "part": "DO",
+            "mode": "LOCAL"
+          },
+          {
+            "txId": "world-01.tx.01-02",
+            "wire": "wire0",
+            "persona": "u1",
+            "human": "world-01.human.you",
+            "pin": "local",
+            "domain": "demo.metro",
+            "topic": "demo.topic.friendship",
+            "role": "companionship",
+            "part": "DO",
+            "mode": "LOCAL"
+          },
+          {
+            "txId": "world-01.tx.01-03",
+            "wire": "wire0",
+            "persona": "u1",
+            "human": "world-01.human.you",
+            "pin": "local",
+            "domain": "demo.metro",
+            "topic": "demo.topic.coffee-date",
+            "role": "looking-for",
+            "part": "DO",
+            "mode": "LOCAL"
+          },
+          {
+            "txId": "world-01.tx.02-01",
+            "wire": "wire1",
+            "persona": "a",
+            "human": "world-01.human.a",
+            "pin": "local",
+            "domain": "demo.metro",
+            "topic": "demo.topic.dog-walk",
+            "role": "companionship",
+            "part": "DO",
+            "mode": "LOCAL"
+          },
+          {
+            "txId": "world-01.tx.02-02",
+            "wire": "wire1",
+            "persona": "a",
+            "human": "world-01.human.a",
+            "pin": "local",
+            "domain": "demo.metro",
+            "topic": "demo.topic.friendship",
+            "role": "companionship",
+            "part": "DO",
+            "mode": "LOCAL"
+          },
+          {
+            "txId": "world-01.tx.02-03",
+            "wire": "wire1",
+            "persona": "a",
+            "human": "world-01.human.a",
+            "pin": "local",
+            "domain": "demo.metro",
+            "topic": "demo.topic.coffee-date",
+            "role": "looking-for",
+            "part": "DO",
+            "mode": "LOCAL"
+          }
+        ],
+        "interaction": {
+          "scenarioTabs": "Proposition selector, same source catalog IDs",
+          "encounterTimeline": "Ordered scenario chooser with matched participants and timed stages",
+          "pinAndPersonaFocus": "Selectable graph nodes and their relevant connections",
+          "pause": "Page content play and pause control while tickers continue"
+        }
+      }
+    },
+    {
+      "id": "world-02",
+      "label": "Cultivar y aprender",
+      "headline": [
+        "Cultiva algo.",
+        "Intercambiad ideas."
+      ],
+      "description": "Haz una pregunta práctica, aprende de la experiencia o compara dos formas de cultivar un ingrediente cotidiano.",
+      "skin": "nosy",
+      "explore": {
+        "href": "/es/world-of-possibilities/#editorial-content",
+        "label": "Explora formas de participar"
+      },
+      "scenarios": [
+        {
+          "id": "world-02.encounter.01",
+          "label": "Aprender",
+          "scope": "virtual",
+          "map": 1,
+          "context": "Aprender · Mi ciudad",
+          "topic": {
+            "id": "demo.topic.tomatoes",
+            "label": "Tomates"
+          },
+          "identities": [
+            "learning",
+            "expertise"
+          ],
+          "nodes": [
+            {
+              "id": "persona-u1",
+              "kind": "participant",
+              "label": "Tú",
+              "x": 19,
+              "y": 22,
+              "detail": "APRENDO",
+              "identity": "learning",
+              "href": "/es/roles/learning/"
+            },
+            {
+              "id": "persona-a",
+              "kind": "participant",
+              "label": "Jules · horticultura",
+              "x": 81,
+              "y": 22,
+              "detail": "COMPARTO LO QUE SÉ",
+              "identity": "expertise",
+              "href": "/es/roles/expertise/"
+            },
+            {
+              "id": "pin-city",
+              "kind": "place",
+              "label": "Mi ciudad",
+              "x": 50,
+              "y": 57,
+              "detail": "Punto elegido"
+            },
+            {
+              "id": "encounter-topic",
+              "kind": "topic",
+              "label": "Tomates",
+              "x": 50,
+              "y": 82,
+              "detail": "En línea"
+            }
+          ],
+          "edges": [
+            {
+              "from": "persona-u1",
+              "to": "pin-city",
+              "state": "possible"
+            },
+            {
+              "from": "persona-a",
+              "to": "pin-city",
+              "state": "possible"
+            },
+            {
+              "from": "persona-u1",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "persona-a",
+              "to": "encounter-topic",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "Aprende sobre tomates.",
+            "detail": "Quieres aprender a cultivar tomates en el balcón. Un horticultor ofrece su experiencia en línea."
+          },
+          "source": {
+            "catalog": "OZ-FOLD-CATALOG-001",
+            "section": "world-of-possibilities",
+            "scenario": "world-02",
+            "encounter": "world-02.encounter.01",
+            "wires": [
+              "wire0",
+              "wire1"
+            ],
+            "items": [
+              "world-02.tx.01-01",
+              "world-02.tx.02-01"
+            ],
+            "active": [
+              {
+                "txId": "world-02.tx.01-01",
+                "wire": "wire0",
+                "persona": "u1",
+                "human": "world-02.human.you",
+                "pin": "city",
+                "domain": "demo.metro",
+                "topic": "demo.topic.tomatoes",
+                "role": "learning",
+                "part": "EXPLORE",
+                "mode": "VIRTUAL"
+              },
+              {
+                "txId": "world-02.tx.02-01",
+                "wire": "wire1",
+                "persona": "a",
+                "human": "world-02.human.a",
+                "pin": "city",
+                "domain": "demo.metro",
+                "topic": "demo.topic.tomatoes",
+                "role": "expertise",
+                "part": "EXPLORE",
+                "mode": "VIRTUAL"
+              }
+            ],
+            "branch": {
+              "id": "world-02.branch.1",
+              "label": "Learn"
+            }
+          },
+          "notes": []
+        },
+        {
+          "id": "world-02.encounter.02",
+          "label": "Preguntar",
+          "scope": "virtual",
+          "map": 1,
+          "context": "Preguntar · Mi ciudad",
+          "topic": {
+            "id": "demo.topic.tomatoes",
+            "label": "Tomates"
+          },
+          "identities": [
+            "answers",
+            "expertise"
+          ],
+          "nodes": [
+            {
+              "id": "persona-u1",
+              "kind": "participant",
+              "label": "Tú",
+              "x": 19,
+              "y": 22,
+              "detail": "BUSCO RESPUESTAS",
+              "identity": "answers",
+              "href": "/es/roles/answers/"
+            },
+            {
+              "id": "persona-a",
+              "kind": "participant",
+              "label": "Jules · horticultura",
+              "x": 81,
+              "y": 22,
+              "detail": "COMPARTO LO QUE SÉ",
+              "identity": "expertise",
+              "href": "/es/roles/expertise/"
+            },
+            {
+              "id": "pin-city",
+              "kind": "place",
+              "label": "Mi ciudad",
+              "x": 50,
+              "y": 57,
+              "detail": "Punto elegido"
+            },
+            {
+              "id": "encounter-topic",
+              "kind": "topic",
+              "label": "Tomates",
+              "x": 50,
+              "y": 82,
+              "detail": "En línea"
+            }
+          ],
+          "edges": [
+            {
+              "from": "persona-u1",
+              "to": "pin-city",
+              "state": "possible"
+            },
+            {
+              "from": "persona-a",
+              "to": "pin-city",
+              "state": "possible"
+            },
+            {
+              "from": "persona-u1",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "persona-a",
+              "to": "encounter-topic",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "Pregunta qué salió mal.",
+            "detail": "Haz una pregunta concreta sobre tomates mientras el mismo horticultor aporta respuestas desde su experiencia."
+          },
+          "source": {
+            "catalog": "OZ-FOLD-CATALOG-001",
+            "section": "world-of-possibilities",
+            "scenario": "world-02",
+            "encounter": "world-02.encounter.02",
+            "wires": [
+              "wire0",
+              "wire1"
+            ],
+            "items": [
+              "world-02.tx.01-02",
+              "world-02.tx.02-01"
+            ],
+            "active": [
+              {
+                "txId": "world-02.tx.01-02",
+                "wire": "wire0",
+                "persona": "u1",
+                "human": "world-02.human.you",
+                "pin": "city",
+                "domain": "demo.metro",
+                "topic": "demo.topic.tomatoes",
+                "role": "answers",
+                "part": "EXPLORE",
+                "mode": "VIRTUAL"
+              },
+              {
+                "txId": "world-02.tx.02-01",
+                "wire": "wire1",
+                "persona": "a",
+                "human": "world-02.human.a",
+                "pin": "city",
+                "domain": "demo.metro",
+                "topic": "demo.topic.tomatoes",
+                "role": "expertise",
+                "part": "EXPLORE",
+                "mode": "VIRTUAL"
+              }
+            ],
+            "branch": {
+              "id": "world-02.branch.2",
+              "label": "Ask"
+            }
+          },
+          "notes": []
+        },
+        {
+          "id": "world-02.encounter.03",
+          "label": "Comparar ideas",
+          "scope": "virtual",
+          "map": 1,
+          "context": "Comparar ideas · Mi ciudad",
+          "topic": {
+            "id": "demo.topic.herbs",
+            "label": "Hierbas",
+            "catalogId": "oz:od:70050300000000000",
+            "catalogLabel": "Hierbas",
+            "href": "/app/?topic=oz%3Aod%3A70050300000000000"
+          },
+          "identities": [
+            "debating",
+            "opinions"
+          ],
+          "nodes": [
+            {
+              "id": "persona-u1",
+              "kind": "participant",
+              "label": "Tú",
+              "x": 19,
+              "y": 22,
+              "detail": "DEBATO",
+              "identity": "debating",
+              "href": "/es/roles/debating/"
+            },
+            {
+              "id": "persona-a",
+              "kind": "participant",
+              "label": "Jules · horticultura",
+              "x": 81,
+              "y": 22,
+              "detail": "DOY MI OPINIÓN",
+              "identity": "opinions",
+              "href": "/es/roles/opinions/"
+            },
+            {
+              "id": "pin-city",
+              "kind": "place",
+              "label": "Mi ciudad",
+              "x": 50,
+              "y": 57,
+              "detail": "Punto elegido"
+            },
+            {
+              "id": "encounter-topic",
+              "kind": "topic",
+              "label": "Hierbas",
+              "x": 50,
+              "y": 82,
+              "detail": "En línea",
+              "href": "/app/?topic=oz%3Aod%3A70050300000000000"
+            }
+          ],
+          "edges": [
+            {
+              "from": "persona-u1",
+              "to": "pin-city",
+              "state": "possible"
+            },
+            {
+              "from": "persona-a",
+              "to": "pin-city",
+              "state": "possible"
+            },
+            {
+              "from": "persona-u1",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "persona-a",
+              "to": "encounter-topic",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "Comparad ideas sobre hierbas.",
+            "detail": "Quieres debatir enfoques. La otra persona quiere compartir una opinión."
+          },
+          "source": {
+            "catalog": "OZ-FOLD-CATALOG-001",
+            "section": "world-of-possibilities",
+            "scenario": "world-02",
+            "encounter": "world-02.encounter.03",
+            "wires": [
+              "wire0",
+              "wire1"
+            ],
+            "items": [
+              "world-02.tx.01-03",
+              "world-02.tx.02-02"
+            ],
+            "active": [
+              {
+                "txId": "world-02.tx.01-03",
+                "wire": "wire0",
+                "persona": "u1",
+                "human": "world-02.human.you",
+                "pin": "city",
+                "domain": "demo.metro",
+                "topic": "demo.topic.herbs",
+                "role": "debating",
+                "part": "EXPLORE",
+                "mode": "VIRTUAL"
+              },
+              {
+                "txId": "world-02.tx.02-02",
+                "wire": "wire1",
+                "persona": "a",
+                "human": "world-02.human.a",
+                "pin": "city",
+                "domain": "demo.metro",
+                "topic": "demo.topic.herbs",
+                "role": "opinions",
+                "part": "EXPLORE",
+                "mode": "VIRTUAL"
+              }
+            ],
+            "branch": {
+              "id": "world-02.branch.3",
+              "label": "Compare ideas"
+            }
+          },
+          "notes": []
+        }
+      ],
+      "source": {
+        "catalog": "OZ-FOLD-CATALOG-001",
+        "section": "world-of-possibilities",
+        "scenario": "world-02",
+        "configuration": {
+          "seed": 1323,
+          "personas": [
+            {
+              "id": "u1",
+              "color": "#e4d59e",
+              "side": "left",
+              "face": null,
+              "variant": 0,
+              "owner": "you",
+              "index": 1,
+              "labelKey": "world-02.persona.u1.name"
+            },
+            {
+              "id": "a",
+              "color": "#b7cda7",
+              "side": "right",
+              "face": 2,
+              "variant": 2,
+              "owner": "a",
+              "index": 1,
+              "labelKey": "world-02.persona.a.name"
+            }
+          ],
+          "pins": [
+            {
+              "id": "city",
+              "land": "park",
+              "icon": "",
+              "r": 0.3,
+              "labelKey": "world-02.pin.city.label"
+            }
+          ],
+          "order": [
+            "city"
+          ],
+          "links": [
+            {
+              "id": "wire0",
+              "person": "u1",
+              "pin": "city",
+              "side": "left",
+              "items": [
+                {
+                  "what": "TOMATOES",
+                  "role": "exploring",
+                  "sym": "learn",
+                  "color": "#8cd4e9",
+                  "mode": "VIRTUAL",
+                  "refinement": "LEARNING",
+                  "txId": "world-02.tx.01-01",
+                  "topicId": "demo.topic.tomatoes",
+                  "interest": "EXPLORE",
+                  "participation": "VIRTUAL"
+                },
+                {
+                  "what": "TOMATOES",
+                  "role": "looking-for",
+                  "sym": "learn",
+                  "color": "#8cd4e9",
+                  "mode": "VIRTUAL",
+                  "refinement": "ANSWERS",
+                  "txId": "world-02.tx.01-02",
+                  "topicId": "demo.topic.tomatoes",
+                  "interest": "EXPLORE",
+                  "participation": "VIRTUAL"
+                },
+                {
+                  "what": "HERBS",
+                  "role": "exploring",
+                  "sym": "learn",
+                  "color": "#8cd4e9",
+                  "mode": "VIRTUAL",
+                  "refinement": "DEBATING",
+                  "txId": "world-02.tx.01-03",
+                  "topicId": "demo.topic.herbs",
+                  "interest": "EXPLORE",
+                  "participation": "VIRTUAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "world-02.human.you"
+            },
+            {
+              "id": "wire1",
+              "person": "a",
+              "pin": "city",
+              "side": "right",
+              "items": [
+                {
+                  "what": "TOMATOES",
+                  "role": "offering",
+                  "sym": "learn",
+                  "color": "#8cd4e9",
+                  "mode": "VIRTUAL",
+                  "refinement": "EXPERTISE",
+                  "txId": "world-02.tx.02-01",
+                  "topicId": "demo.topic.tomatoes",
+                  "interest": "EXPLORE",
+                  "participation": "VIRTUAL"
+                },
+                {
+                  "what": "HERBS",
+                  "role": "expressing",
+                  "sym": "learn",
+                  "color": "#8cd4e9",
+                  "mode": "VIRTUAL",
+                  "refinement": "OPINIONS",
+                  "txId": "world-02.tx.02-02",
+                  "topicId": "demo.topic.herbs",
+                  "interest": "EXPLORE",
+                  "participation": "VIRTUAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "world-02.human.a"
+            }
+          ],
+          "extended": "gallery",
+          "branches": [
+            "world-02.branch.0",
+            "world-02.branch.1",
+            "world-02.branch.2",
+            "world-02.branch.3"
+          ],
+          "catalogId": "world-02",
+          "editorial": {
+            "title_key": "world-02.title",
+            "caption_key": "world-02.caption",
+            "secondary_caption_key": "world-02.secondary-caption",
+            "story_key": "world-02.story",
+            "realization_key": "world-02.realization",
+            "selection_reason_key": "world-02.selection-reason",
+            "accessible_summary_key": "world-02.accessible-summary"
+          },
+          "encounterOrder": [
+            {
+              "id": "world-02.encounter.01",
+              "items": [
+                "world-02.tx.01-01",
+                "world-02.tx.02-01"
+              ],
+              "wires": [
+                "wire0",
+                "wire1"
+              ]
+            },
+            {
+              "id": "world-02.encounter.02",
+              "items": [
+                "world-02.tx.01-02",
+                "world-02.tx.02-01"
+              ],
+              "wires": [
+                "wire0",
+                "wire1"
+              ]
+            },
+            {
+              "id": "world-02.encounter.03",
+              "items": [
+                "world-02.tx.01-03",
+                "world-02.tx.02-02"
+              ],
+              "wires": [
+                "wire0",
+                "wire1"
+              ]
+            }
+          ]
+        },
+        "editorial": {
+          "title": "Grow what you know",
+          "caption": "Ask about tomatoes. Compare ideas about herbs.",
+          "secondary_caption": "Illustrative possibilities · not live participants.",
+          "story": "You want to grow food on a balcony. Jules can teach you about tomatoes and answer questions, and has opinions to compare about growing herbs.",
+          "realization": "Learning, asking and debating are different ways to participate in a familiar interest.",
+          "selection_reason": "One practical curiosity supports three canonical role pairings without making the peer an expert in unrelated subjects.",
+          "accessible_summary": "You want to grow food on a balcony. Jules can teach you about tomatoes and answer questions, and has opinions to compare about growing herbs. This is a fictional illustration, not live network activity."
+        },
+        "humanLabels": {
+          "you": "You",
+          "a": "Jules"
+        },
+        "personaLabels": {
+          "u1": "You",
+          "a": "Jules · grower"
+        },
+        "placeLabels": {
+          "city": "My city"
+        },
+        "branches": [
+          {
+            "id": "world-02.branch.0",
+            "label": "Knowledge"
+          },
+          {
+            "id": "world-02.branch.1",
+            "label": "Learn"
+          },
+          {
+            "id": "world-02.branch.2",
+            "label": "Ask"
+          },
+          {
+            "id": "world-02.branch.3",
+            "label": "Compare ideas"
+          }
+        ],
+        "participation": [
+          {
+            "txId": "world-02.tx.01-01",
+            "wire": "wire0",
+            "persona": "u1",
+            "human": "world-02.human.you",
+            "pin": "city",
+            "domain": "demo.metro",
+            "topic": "demo.topic.tomatoes",
+            "role": "learning",
+            "part": "EXPLORE",
+            "mode": "VIRTUAL"
+          },
+          {
+            "txId": "world-02.tx.01-02",
+            "wire": "wire0",
+            "persona": "u1",
+            "human": "world-02.human.you",
+            "pin": "city",
+            "domain": "demo.metro",
+            "topic": "demo.topic.tomatoes",
+            "role": "answers",
+            "part": "EXPLORE",
+            "mode": "VIRTUAL"
+          },
+          {
+            "txId": "world-02.tx.01-03",
+            "wire": "wire0",
+            "persona": "u1",
+            "human": "world-02.human.you",
+            "pin": "city",
+            "domain": "demo.metro",
+            "topic": "demo.topic.herbs",
+            "role": "debating",
+            "part": "EXPLORE",
+            "mode": "VIRTUAL"
+          },
+          {
+            "txId": "world-02.tx.02-01",
+            "wire": "wire1",
+            "persona": "a",
+            "human": "world-02.human.a",
+            "pin": "city",
+            "domain": "demo.metro",
+            "topic": "demo.topic.tomatoes",
+            "role": "expertise",
+            "part": "EXPLORE",
+            "mode": "VIRTUAL"
+          },
+          {
+            "txId": "world-02.tx.02-02",
+            "wire": "wire1",
+            "persona": "a",
+            "human": "world-02.human.a",
+            "pin": "city",
+            "domain": "demo.metro",
+            "topic": "demo.topic.herbs",
+            "role": "opinions",
+            "part": "EXPLORE",
+            "mode": "VIRTUAL"
+          }
+        ],
+        "interaction": {
+          "scenarioTabs": "Proposition selector, same source catalog IDs",
+          "encounterTimeline": "Ordered scenario chooser with matched participants and timed stages",
+          "pinAndPersonaFocus": "Selectable graph nodes and their relevant connections",
+          "pause": "Page content play and pause control while tickers continue"
+        }
+      }
+    },
+    {
+      "id": "world-03",
+      "label": "Hacer algo realidad",
+      "headline": [
+        "Haz una película.",
+        "Encuentra trabajo."
+      ],
+      "description": "Un proyecto creativo y una oportunidad de trabajo pueden surgir de personas que comparten el propósito adecuado.",
+      "skin": "yolo",
+      "explore": {
+        "href": "/es/opportunities/",
+        "label": "Explora oportunidades"
+      },
+      "scenarios": [
+        {
+          "id": "world-03.encounter.01",
+          "label": "Hacer una película",
+          "scope": "local",
+          "map": 0,
+          "context": "Hacer una película · Mi barrio",
+          "topic": {
+            "id": "demo.topic.short-film",
+            "label": "Cortometraje",
+            "catalogId": "oz:activity:make-a-short-film",
+            "catalogLabel": "Hacer un cortometraje",
+            "href": "/app/?topic=oz%3Aactivity%3Amake-a-short-film"
+          },
+          "identities": [
+            "collaborating"
+          ],
+          "nodes": [
+            {
+              "id": "persona-u1",
+              "kind": "participant",
+              "label": "Tú",
+              "x": 19,
+              "y": 22,
+              "detail": "COLABORO",
+              "identity": "collaborating",
+              "href": "/es/roles/collaborating/"
+            },
+            {
+              "id": "persona-a",
+              "kind": "participant",
+              "label": "Cineasta",
+              "x": 81,
+              "y": 22,
+              "detail": "COLABORO",
+              "identity": "collaborating",
+              "href": "/es/roles/collaborating/"
+            },
+            {
+              "id": "pin-local",
+              "kind": "place",
+              "label": "Mi barrio",
+              "x": 50,
+              "y": 57,
+              "detail": "Punto elegido"
+            },
+            {
+              "id": "encounter-topic",
+              "kind": "topic",
+              "label": "Cortometraje",
+              "x": 50,
+              "y": 82,
+              "detail": "En persona",
+              "href": "/app/?topic=oz%3Aactivity%3Amake-a-short-film"
+            }
+          ],
+          "edges": [
+            {
+              "from": "persona-u1",
+              "to": "pin-local",
+              "state": "possible"
+            },
+            {
+              "from": "persona-a",
+              "to": "pin-local",
+              "state": "possible"
+            },
+            {
+              "from": "persona-u1",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "persona-a",
+              "to": "encounter-topic",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "Haz un cortometraje.",
+            "detail": "Otra persona creadora quiere colaborar en el cortometraje en el barrio."
+          },
+          "source": {
+            "catalog": "OZ-FOLD-CATALOG-001",
+            "section": "world-of-possibilities",
+            "scenario": "world-03",
+            "encounter": "world-03.encounter.01",
+            "wires": [
+              "wire0",
+              "wire1"
+            ],
+            "items": [
+              "world-03.tx.01-01",
+              "world-03.tx.02-01"
+            ],
+            "active": [
+              {
+                "txId": "world-03.tx.01-01",
+                "wire": "wire0",
+                "persona": "u1",
+                "human": "world-03.human.you",
+                "pin": "local",
+                "domain": "demo.metro",
+                "topic": "demo.topic.short-film",
+                "role": "collaborating",
+                "part": "DO",
+                "mode": "LOCAL"
+              },
+              {
+                "txId": "world-03.tx.02-01",
+                "wire": "wire1",
+                "persona": "a",
+                "human": "world-03.human.a",
+                "pin": "local",
+                "domain": "demo.metro",
+                "topic": "demo.topic.short-film",
+                "role": "collaborating",
+                "part": "DO",
+                "mode": "LOCAL"
+              }
+            ],
+            "branch": {
+              "id": "world-03.branch.1",
+              "label": "Make a film"
+            }
+          },
+          "notes": []
+        },
+        {
+          "id": "world-03.encounter.02",
+          "label": "Encontrar trabajo",
+          "scope": "local",
+          "map": 1,
+          "context": "Buscar trabajo · Distrito financiero",
+          "topic": {
+            "id": "demo.topic.job",
+            "label": "Trabajo"
+          },
+          "identities": [
+            "looking-for",
+            "offering"
+          ],
+          "nodes": [
+            {
+              "id": "persona-u1",
+              "kind": "participant",
+              "label": "Tú",
+              "x": 19,
+              "y": 22,
+              "detail": "BUSCO",
+              "identity": "looking-for",
+              "href": "/es/roles/looking-for/"
+            },
+            {
+              "id": "persona-b",
+              "kind": "participant",
+              "label": "Empleadora",
+              "x": 81,
+              "y": 22,
+              "detail": "OFREZCO",
+              "identity": "offering",
+              "href": "/es/roles/offering/"
+            },
+            {
+              "id": "pin-business",
+              "kind": "place",
+              "label": "Distrito de negocios",
+              "x": 50,
+              "y": 57,
+              "detail": "Punto elegido"
+            },
+            {
+              "id": "encounter-topic",
+              "kind": "topic",
+              "label": "Trabajo",
+              "x": 50,
+              "y": 82,
+              "detail": "En persona"
+            }
+          ],
+          "edges": [
+            {
+              "from": "persona-u1",
+              "to": "pin-business",
+              "state": "possible"
+            },
+            {
+              "from": "persona-b",
+              "to": "pin-business",
+              "state": "possible"
+            },
+            {
+              "from": "persona-u1",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "persona-b",
+              "to": "encounter-topic",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "Encuentra a alguien que esté contratando.",
+            "detail": "En el distrito financiero, tu necesidad de trabajo se cruza con alguien que ofrece una oportunidad."
+          },
+          "source": {
+            "catalog": "OZ-FOLD-CATALOG-001",
+            "section": "world-of-possibilities",
+            "scenario": "world-03",
+            "encounter": "world-03.encounter.02",
+            "wires": [
+              "wire2",
+              "wire3"
+            ],
+            "items": [
+              "world-03.tx.03-01",
+              "world-03.tx.04-01"
+            ],
+            "active": [
+              {
+                "txId": "world-03.tx.03-01",
+                "wire": "wire2",
+                "persona": "u1",
+                "human": "world-03.human.you",
+                "pin": "business",
+                "domain": "demo.metro",
+                "topic": "demo.topic.job",
+                "role": "looking-for",
+                "part": "DO",
+                "mode": "LOCAL"
+              },
+              {
+                "txId": "world-03.tx.04-01",
+                "wire": "wire3",
+                "persona": "b",
+                "human": "world-03.human.b",
+                "pin": "business",
+                "domain": "demo.metro",
+                "topic": "demo.topic.job",
+                "role": "offering",
+                "part": "DO",
+                "mode": "LOCAL"
+              }
+            ],
+            "branch": {
+              "id": "world-03.branch.2",
+              "label": "Find work"
+            }
+          },
+          "notes": []
+        }
+      ],
+      "source": {
+        "catalog": "OZ-FOLD-CATALOG-001",
+        "section": "world-of-possibilities",
+        "scenario": "world-03",
+        "configuration": {
+          "seed": 1340,
+          "personas": [
+            {
+              "id": "u1",
+              "color": "#e4d59e",
+              "side": "left",
+              "face": null,
+              "variant": 0,
+              "owner": "you",
+              "index": 1,
+              "labelKey": "world-03.persona.u1.name"
+            },
+            {
+              "id": "a",
+              "color": "#b7cda7",
+              "side": "right",
+              "face": 3,
+              "variant": 3,
+              "owner": "a",
+              "index": 1,
+              "labelKey": "world-03.persona.a.name"
+            },
+            {
+              "id": "b",
+              "color": "#c9b9f0",
+              "side": "right",
+              "face": 1,
+              "variant": 2,
+              "owner": "b",
+              "index": 2,
+              "labelKey": "world-03.persona.b.name"
+            }
+          ],
+          "pins": [
+            {
+              "id": "local",
+              "land": "cafe",
+              "icon": "",
+              "r": 0.2,
+              "labelKey": "world-03.pin.local.label"
+            },
+            {
+              "id": "business",
+              "land": "business",
+              "icon": "",
+              "r": 0.2,
+              "labelKey": "world-03.pin.business.label"
+            }
+          ],
+          "order": [
+            "local",
+            "business"
+          ],
+          "links": [
+            {
+              "id": "wire0",
+              "person": "u1",
+              "pin": "local",
+              "side": "left",
+              "items": [
+                {
+                  "what": "SHORT FILM",
+                  "role": "creating",
+                  "sym": "work",
+                  "color": "#94baff",
+                  "mode": "LOCAL",
+                  "refinement": "COLLABORATING",
+                  "txId": "world-03.tx.01-01",
+                  "topicId": "demo.topic.short-film",
+                  "interest": "DO",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "world-03.human.you"
+            },
+            {
+              "id": "wire1",
+              "person": "a",
+              "pin": "local",
+              "side": "right",
+              "items": [
+                {
+                  "what": "SHORT FILM",
+                  "role": "creating",
+                  "sym": "work",
+                  "color": "#94baff",
+                  "mode": "LOCAL",
+                  "refinement": "COLLABORATING",
+                  "txId": "world-03.tx.02-01",
+                  "topicId": "demo.topic.short-film",
+                  "interest": "DO",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "world-03.human.a"
+            },
+            {
+              "id": "wire2",
+              "person": "u1",
+              "pin": "business",
+              "side": "left",
+              "items": [
+                {
+                  "what": "JOB",
+                  "role": "looking-for",
+                  "sym": "work",
+                  "color": "#94baff",
+                  "mode": "LOCAL",
+                  "txId": "world-03.tx.03-01",
+                  "topicId": "demo.topic.job",
+                  "interest": "DO",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "world-03.human.you"
+            },
+            {
+              "id": "wire3",
+              "person": "b",
+              "pin": "business",
+              "side": "right",
+              "items": [
+                {
+                  "what": "JOB",
+                  "role": "offering",
+                  "sym": "work",
+                  "color": "#94baff",
+                  "mode": "LOCAL",
+                  "txId": "world-03.tx.04-01",
+                  "topicId": "demo.topic.job",
+                  "interest": "DO",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "world-03.human.b"
+            }
+          ],
+          "extended": "gallery",
+          "branches": [
+            "world-03.branch.0",
+            "world-03.branch.1",
+            "world-03.branch.2"
+          ],
+          "catalogId": "world-03",
+          "editorial": {
+            "title_key": "world-03.title",
+            "caption_key": "world-03.caption",
+            "secondary_caption_key": "world-03.secondary-caption",
+            "story_key": "world-03.story",
+            "realization_key": "world-03.realization",
+            "selection_reason_key": "world-03.selection-reason",
+            "accessible_summary_key": "world-03.accessible-summary"
+          },
+          "encounterOrder": [
+            {
+              "id": "world-03.encounter.01",
+              "items": [
+                "world-03.tx.01-01",
+                "world-03.tx.02-01"
+              ],
+              "wires": [
+                "wire0",
+                "wire1"
+              ]
+            },
+            {
+              "id": "world-03.encounter.02",
+              "items": [
+                "world-03.tx.03-01",
+                "world-03.tx.04-01"
+              ],
+              "wires": [
+                "wire2",
+                "wire3"
+              ]
+            }
+          ]
+        },
+        "editorial": {
+          "title": "Make something real",
+          "caption": "A film to make. A job to find.",
+          "secondary_caption": "Illustrative possibilities · not live participants.",
+          "story": "You want to collaborate on a short film with a filmmaker in the neighbourhood. Separately, your Persona looks for work and meets an employer’s offering in the business district.",
+          "realization": "Creative collaboration and paid work are different human opportunities within the same world.",
+          "selection_reason": "Two independent relationships cover creative and professional life without promising employment or an automatic team.",
+          "accessible_summary": "You want to collaborate on a short film with a filmmaker in the neighbourhood. Separately, your Persona looks for work and meets an employer’s offering in the business district. This is a fictional illustration, not live network activity."
+        },
+        "humanLabels": {
+          "you": "You",
+          "a": "Filmmaker",
+          "b": "Employer"
+        },
+        "personaLabels": {
+          "u1": "You",
+          "a": "Filmmaker",
+          "b": "Employer"
+        },
+        "placeLabels": {
+          "local": "My neighbourhood",
+          "business": "Business district"
+        },
+        "branches": [
+          {
+            "id": "world-03.branch.0",
+            "label": "Work & creativity"
+          },
+          {
+            "id": "world-03.branch.1",
+            "label": "Make a film"
+          },
+          {
+            "id": "world-03.branch.2",
+            "label": "Find work"
+          }
+        ],
+        "participation": [
+          {
+            "txId": "world-03.tx.01-01",
+            "wire": "wire0",
+            "persona": "u1",
+            "human": "world-03.human.you",
+            "pin": "local",
+            "domain": "demo.metro",
+            "topic": "demo.topic.short-film",
+            "role": "collaborating",
+            "part": "DO",
+            "mode": "LOCAL"
+          },
+          {
+            "txId": "world-03.tx.02-01",
+            "wire": "wire1",
+            "persona": "a",
+            "human": "world-03.human.a",
+            "pin": "local",
+            "domain": "demo.metro",
+            "topic": "demo.topic.short-film",
+            "role": "collaborating",
+            "part": "DO",
+            "mode": "LOCAL"
+          },
+          {
+            "txId": "world-03.tx.03-01",
+            "wire": "wire2",
+            "persona": "u1",
+            "human": "world-03.human.you",
+            "pin": "business",
+            "domain": "demo.metro",
+            "topic": "demo.topic.job",
+            "role": "looking-for",
+            "part": "DO",
+            "mode": "LOCAL"
+          },
+          {
+            "txId": "world-03.tx.04-01",
+            "wire": "wire3",
+            "persona": "b",
+            "human": "world-03.human.b",
+            "pin": "business",
+            "domain": "demo.metro",
+            "topic": "demo.topic.job",
+            "role": "offering",
+            "part": "DO",
+            "mode": "LOCAL"
+          }
+        ],
+        "interaction": {
+          "scenarioTabs": "Proposition selector, same source catalog IDs",
+          "encounterTimeline": "Ordered scenario chooser with matched participants and timed stages",
+          "pinAndPersonaFocus": "Selectable graph nodes and their relevant connections",
+          "pause": "Page content play and pause control while tickers continue"
+        }
+      }
+    },
+    {
+      "id": "world-04",
+      "label": "Un martes cualquiera",
+      "headline": [
+        "Algo cotidiano",
+        "El martes."
+      ],
+      "description": "Las necesidades y los placeres cotidianos cuentan. Pide prestado un taladro cerca de casa y luego busca con quién jugar en el centro.",
+      "skin": "offering",
+      "explore": {
+        "href": "/es/world-of-possibilities/#editorial-content",
+        "label": "Explora posibilidades cotidianas"
+      },
+      "scenarios": [
+        {
+          "id": "world-04.encounter.01",
+          "label": "Ayuda práctica",
+          "scope": "local",
+          "map": 0,
+          "context": "Ayuda práctica · Mi barrio",
+          "topic": {
+            "id": "demo.topic.drill",
+            "label": "Pedir prestado un taladro"
+          },
+          "identities": [
+            "seek-help",
+            "offer-help"
+          ],
+          "nodes": [
+            {
+              "id": "persona-u1",
+              "kind": "participant",
+              "label": "Tú",
+              "x": 19,
+              "y": 22,
+              "detail": "PIDO AYUDA",
+              "identity": "seek-help",
+              "href": "/es/roles/seek-help/"
+            },
+            {
+              "id": "persona-a",
+              "kind": "participant",
+              "label": "Vecino servicial",
+              "x": 81,
+              "y": 22,
+              "detail": "ECHO UNA MANO",
+              "identity": "offer-help",
+              "href": "/es/roles/offer-help/"
+            },
+            {
+              "id": "pin-local",
+              "kind": "place",
+              "label": "Mi barrio",
+              "x": 50,
+              "y": 57,
+              "detail": "Punto elegido"
+            },
+            {
+              "id": "encounter-topic",
+              "kind": "topic",
+              "label": "Pedir prestado un taladro",
+              "x": 50,
+              "y": 82,
+              "detail": "En persona"
+            }
+          ],
+          "edges": [
+            {
+              "from": "persona-u1",
+              "to": "pin-local",
+              "state": "possible"
+            },
+            {
+              "from": "persona-a",
+              "to": "pin-local",
+              "state": "possible"
+            },
+            {
+              "from": "persona-u1",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "persona-a",
+              "to": "encounter-topic",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "Pide prestado el taladro.",
+            "detail": "Necesitas una herramienta para un arreglo pequeño. Un vecino puede prestártela."
+          },
+          "source": {
+            "catalog": "OZ-FOLD-CATALOG-001",
+            "section": "world-of-possibilities",
+            "scenario": "world-04",
+            "encounter": "world-04.encounter.01",
+            "wires": [
+              "wire0",
+              "wire1"
+            ],
+            "items": [
+              "world-04.tx.01-01",
+              "world-04.tx.02-01"
+            ],
+            "active": [
+              {
+                "txId": "world-04.tx.01-01",
+                "wire": "wire0",
+                "persona": "u1",
+                "human": "world-04.human.you",
+                "pin": "local",
+                "domain": "demo.metro",
+                "topic": "demo.topic.drill",
+                "role": "seek-help",
+                "part": "DO",
+                "mode": "LOCAL"
+              },
+              {
+                "txId": "world-04.tx.02-01",
+                "wire": "wire1",
+                "persona": "a",
+                "human": "world-04.human.a",
+                "pin": "local",
+                "domain": "demo.metro",
+                "topic": "demo.topic.drill",
+                "role": "offer-help",
+                "part": "DO",
+                "mode": "LOCAL"
+              }
+            ],
+            "branch": {
+              "id": "world-04.branch.1",
+              "label": "Practical help"
+            }
+          },
+          "notes": []
+        },
+        {
+          "id": "world-04.encounter.02",
+          "label": "Unirse a un juego",
+          "scope": "local",
+          "map": 1,
+          "context": "Sumarse a una partida · Centro de la ciudad",
+          "topic": {
+            "id": "demo.topic.board-game-night",
+            "label": "Noche de juegos"
+          },
+          "identities": [
+            "organizing",
+            "looking-for"
+          ],
+          "nodes": [
+            {
+              "id": "persona-u1",
+              "kind": "participant",
+              "label": "Tú",
+              "x": 19,
+              "y": 22,
+              "detail": "ORGANIZO",
+              "identity": "organizing",
+              "href": "/es/roles/organizing/"
+            },
+            {
+              "id": "persona-b",
+              "kind": "participant",
+              "label": "Le gustan juegos de mesa",
+              "x": 81,
+              "y": 22,
+              "detail": "BUSCO",
+              "identity": "looking-for",
+              "href": "/es/roles/looking-for/"
+            },
+            {
+              "id": "pin-centre",
+              "kind": "place",
+              "label": "Centro de la ciudad",
+              "x": 50,
+              "y": 57,
+              "detail": "Punto elegido"
+            },
+            {
+              "id": "encounter-topic",
+              "kind": "topic",
+              "label": "Noche de juegos",
+              "x": 50,
+              "y": 82,
+              "detail": "En persona"
+            }
+          ],
+          "edges": [
+            {
+              "from": "persona-u1",
+              "to": "pin-centre",
+              "state": "possible"
+            },
+            {
+              "from": "persona-b",
+              "to": "pin-centre",
+              "state": "possible"
+            },
+            {
+              "from": "persona-u1",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "persona-b",
+              "to": "encounter-topic",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "Lleva un juego al centro.",
+            "detail": "Estás organizando una noche de juegos de mesa. Alguien eligió la misma zona y quiere unirse."
+          },
+          "source": {
+            "catalog": "OZ-FOLD-CATALOG-001",
+            "section": "world-of-possibilities",
+            "scenario": "world-04",
+            "encounter": "world-04.encounter.02",
+            "wires": [
+              "wire2",
+              "wire3"
+            ],
+            "items": [
+              "world-04.tx.03-01",
+              "world-04.tx.04-01"
+            ],
+            "active": [
+              {
+                "txId": "world-04.tx.03-01",
+                "wire": "wire2",
+                "persona": "u1",
+                "human": "world-04.human.you",
+                "pin": "centre",
+                "domain": "demo.metro",
+                "topic": "demo.topic.board-game-night",
+                "role": "organizing",
+                "part": "DO",
+                "mode": "LOCAL"
+              },
+              {
+                "txId": "world-04.tx.04-01",
+                "wire": "wire3",
+                "persona": "b",
+                "human": "world-04.human.b",
+                "pin": "centre",
+                "domain": "demo.metro",
+                "topic": "demo.topic.board-game-night",
+                "role": "looking-for",
+                "part": "DO",
+                "mode": "LOCAL"
+              }
+            ],
+            "branch": {
+              "id": "world-04.branch.2",
+              "label": "Join a game"
+            }
+          },
+          "notes": []
+        }
+      ],
+      "source": {
+        "catalog": "OZ-FOLD-CATALOG-001",
+        "section": "world-of-possibilities",
+        "scenario": "world-04",
+        "configuration": {
+          "seed": 1357,
+          "personas": [
+            {
+              "id": "u1",
+              "color": "#e4d59e",
+              "side": "left",
+              "face": null,
+              "variant": 0,
+              "owner": "you",
+              "index": 1,
+              "labelKey": "world-04.persona.u1.name"
+            },
+            {
+              "id": "a",
+              "color": "#b7cda7",
+              "side": "right",
+              "face": 0,
+              "variant": 2,
+              "owner": "a",
+              "index": 1,
+              "labelKey": "world-04.persona.a.name"
+            },
+            {
+              "id": "b",
+              "color": "#c9b9f0",
+              "side": "right",
+              "face": 4,
+              "variant": 3,
+              "owner": "b",
+              "index": 2,
+              "labelKey": "world-04.persona.b.name"
+            }
+          ],
+          "pins": [
+            {
+              "id": "local",
+              "land": "park",
+              "icon": "",
+              "r": 0.2,
+              "labelKey": "world-04.pin.local.label"
+            },
+            {
+              "id": "centre",
+              "land": "cafe",
+              "icon": "",
+              "r": 0.2,
+              "labelKey": "world-04.pin.centre.label"
+            }
+          ],
+          "order": [
+            "local",
+            "centre"
+          ],
+          "links": [
+            {
+              "id": "wire0",
+              "person": "u1",
+              "pin": "local",
+              "side": "left",
+              "items": [
+                {
+                  "what": "DRILL",
+                  "role": "looking-for",
+                  "sym": "friends",
+                  "color": "#e3c481",
+                  "mode": "LOCAL",
+                  "refinement": "SEEK HELP",
+                  "txId": "world-04.tx.01-01",
+                  "topicId": "demo.topic.drill",
+                  "interest": "DO",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "world-04.human.you"
+            },
+            {
+              "id": "wire1",
+              "person": "a",
+              "pin": "local",
+              "side": "right",
+              "items": [
+                {
+                  "what": "DRILL",
+                  "role": "offering",
+                  "sym": "friends",
+                  "color": "#e3c481",
+                  "mode": "LOCAL",
+                  "refinement": "OFFER HELP",
+                  "txId": "world-04.tx.02-01",
+                  "topicId": "demo.topic.drill",
+                  "interest": "DO",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "world-04.human.a"
+            },
+            {
+              "id": "wire2",
+              "person": "u1",
+              "pin": "centre",
+              "side": "left",
+              "items": [
+                {
+                  "what": "BOARD GAME NIGHT",
+                  "role": "creating",
+                  "sym": "games",
+                  "color": "#e4ca85",
+                  "mode": "LOCAL",
+                  "refinement": "ORGANIZING",
+                  "txId": "world-04.tx.03-01",
+                  "topicId": "demo.topic.board-game-night",
+                  "interest": "DO",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "world-04.human.you"
+            },
+            {
+              "id": "wire3",
+              "person": "b",
+              "pin": "centre",
+              "side": "right",
+              "items": [
+                {
+                  "what": "BOARD GAME NIGHT",
+                  "role": "looking-for",
+                  "sym": "games",
+                  "color": "#e4ca85",
+                  "mode": "LOCAL",
+                  "txId": "world-04.tx.04-01",
+                  "topicId": "demo.topic.board-game-night",
+                  "interest": "DO",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "world-04.human.b"
+            }
+          ],
+          "extended": "gallery",
+          "branches": [
+            "world-04.branch.0",
+            "world-04.branch.1",
+            "world-04.branch.2"
+          ],
+          "catalogId": "world-04",
+          "editorial": {
+            "title_key": "world-04.title",
+            "caption_key": "world-04.caption",
+            "secondary_caption_key": "world-04.secondary-caption",
+            "story_key": "world-04.story",
+            "realization_key": "world-04.realization",
+            "selection_reason_key": "world-04.selection-reason",
+            "accessible_summary_key": "world-04.accessible-summary"
+          },
+          "encounterOrder": [
+            {
+              "id": "world-04.encounter.01",
+              "items": [
+                "world-04.tx.01-01",
+                "world-04.tx.02-01"
+              ],
+              "wires": [
+                "wire0",
+                "wire1"
+              ]
+            },
+            {
+              "id": "world-04.encounter.02",
+              "items": [
+                "world-04.tx.03-01",
+                "world-04.tx.04-01"
+              ],
+              "wires": [
+                "wire2",
+                "wire3"
+              ]
+            }
+          ]
+        },
+        "editorial": {
+          "title": "An ordinary Tuesday",
+          "caption": "Borrow a drill. Find a game.",
+          "secondary_caption": "Illustrative possibilities · not live participants.",
+          "story": "You need a drill in the neighbourhood and are organizing a board-game night in the city centre. One person offers practical help; another is looking for that game night.",
+          "realization": "Small practical needs and everyday enjoyment are both reasons to participate.",
+          "selection_reason": "The contrast is ordinary and concrete; the organizing role is attached to an activity, never used as a Pin label.",
+          "accessible_summary": "You need a drill in the neighbourhood and are organizing a board-game night in the city centre. One person offers practical help; another is looking for that game night. This is a fictional illustration, not live network activity."
+        },
+        "humanLabels": {
+          "you": "You",
+          "a": "Helpful neighbour",
+          "b": "Board gamer"
+        },
+        "personaLabels": {
+          "u1": "You",
+          "a": "Helpful neighbour",
+          "b": "Board gamer"
+        },
+        "placeLabels": {
+          "local": "My neighbourhood",
+          "centre": "City centre"
+        },
+        "branches": [
+          {
+            "id": "world-04.branch.0",
+            "label": "Everyday life"
+          },
+          {
+            "id": "world-04.branch.1",
+            "label": "Practical help"
+          },
+          {
+            "id": "world-04.branch.2",
+            "label": "Join a game"
+          }
+        ],
+        "participation": [
+          {
+            "txId": "world-04.tx.01-01",
+            "wire": "wire0",
+            "persona": "u1",
+            "human": "world-04.human.you",
+            "pin": "local",
+            "domain": "demo.metro",
+            "topic": "demo.topic.drill",
+            "role": "seek-help",
+            "part": "DO",
+            "mode": "LOCAL"
+          },
+          {
+            "txId": "world-04.tx.02-01",
+            "wire": "wire1",
+            "persona": "a",
+            "human": "world-04.human.a",
+            "pin": "local",
+            "domain": "demo.metro",
+            "topic": "demo.topic.drill",
+            "role": "offer-help",
+            "part": "DO",
+            "mode": "LOCAL"
+          },
+          {
+            "txId": "world-04.tx.03-01",
+            "wire": "wire2",
+            "persona": "u1",
+            "human": "world-04.human.you",
+            "pin": "centre",
+            "domain": "demo.metro",
+            "topic": "demo.topic.board-game-night",
+            "role": "organizing",
+            "part": "DO",
+            "mode": "LOCAL"
+          },
+          {
+            "txId": "world-04.tx.04-01",
+            "wire": "wire3",
+            "persona": "b",
+            "human": "world-04.human.b",
+            "pin": "centre",
+            "domain": "demo.metro",
+            "topic": "demo.topic.board-game-night",
+            "role": "looking-for",
+            "part": "DO",
+            "mode": "LOCAL"
+          }
+        ],
+        "interaction": {
+          "scenarioTabs": "Proposition selector, same source catalog IDs",
+          "encounterTimeline": "Ordered scenario chooser with matched participants and timed stages",
+          "pinAndPersonaFocus": "Selectable graph nodes and their relevant connections",
+          "pause": "Page content play and pause control while tickers continue"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,5224 @@
+{
+  "id": "home",
+  "route": "/cs/",
+  "label": "Domů",
+  "propositions": [
+    {
+      "id": "home-01",
+      "label": "Moje možnosti",
+      "headline": [
+        "Důvod",
+        "se setkat."
+      ],
+      "description": "Se Samem už máte něco na práci společně. Zítra může malá laskavost přidat další důvod k setkání.",
+      "skin": "connecting",
+      "explore": {
+        "href": "/cs/opportunities/",
+        "label": "Prozkoumej příležitosti"
+      },
+      "scenarios": [
+        {
+          "id": "home-01.encounter.01",
+          "label": "Venčení psa",
+          "scope": "local",
+          "map": 0,
+          "context": "Moje sousedství · Naživo",
+          "topic": {
+            "id": "demo.topic.dog-walk",
+            "label": "Venčení psa",
+            "catalogId": "oz:activity:walk-the-dogs",
+            "catalogLabel": "Vyvenčit psy",
+            "href": "/app/?topic=oz%3Aactivity%3Awalk-the-dogs"
+          },
+          "identities": [
+            "companionship"
+          ],
+          "nodes": [
+            {
+              "id": "persona-u1",
+              "kind": "participant",
+              "label": "Ty",
+              "x": 19,
+              "y": 22,
+              "detail": "SPOLEČNOST",
+              "identity": "companionship",
+              "href": "/cs/roles/companionship/"
+            },
+            {
+              "id": "persona-v1",
+              "kind": "participant",
+              "label": "Sam",
+              "x": 81,
+              "y": 22,
+              "detail": "SPOLEČNOST",
+              "identity": "companionship",
+              "href": "/cs/roles/companionship/"
+            },
+            {
+              "id": "pin-neighbourhood",
+              "kind": "place",
+              "label": "Moje čtvrť",
+              "x": 50,
+              "y": 57,
+              "detail": "Vybraný Pin"
+            },
+            {
+              "id": "encounter-topic",
+              "kind": "topic",
+              "label": "Venčení psa",
+              "x": 50,
+              "y": 82,
+              "detail": "Osobně",
+              "href": "/app/?topic=oz%3Aactivity%3Awalk-the-dogs"
+            }
+          ],
+          "edges": [
+            {
+              "from": "persona-u1",
+              "to": "pin-neighbourhood",
+              "state": "possible"
+            },
+            {
+              "from": "persona-v1",
+              "to": "pin-neighbourhood",
+              "state": "possible"
+            },
+            {
+              "from": "persona-u1",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "persona-v1",
+              "to": "encounter-topic",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "Projděte se spolu.",
+            "detail": "Se Samem oba hledáte společnost na stejnou procházku po čtvrti."
+          },
+          "source": {
+            "catalog": "OZ-FOLD-CATALOG-001",
+            "section": "home",
+            "scenario": "home-01",
+            "encounter": "home-01.encounter.01",
+            "wires": [
+              "wire0",
+              "wire1"
+            ],
+            "items": [
+              "home-01.tx.01-01",
+              "home-01.tx.02-01"
+            ],
+            "active": [
+              {
+                "txId": "home-01.tx.01-01",
+                "wire": "wire0",
+                "persona": "u1",
+                "human": "home-01.human.you",
+                "pin": "neighbourhood",
+                "domain": "demo.metro",
+                "topic": "demo.topic.dog-walk",
+                "role": "companionship",
+                "part": "DO",
+                "mode": "LOCAL"
+              },
+              {
+                "txId": "home-01.tx.02-01",
+                "wire": "wire1",
+                "persona": "v1",
+                "human": "home-01.human.v1",
+                "pin": "neighbourhood",
+                "domain": "demo.metro",
+                "topic": "demo.topic.dog-walk",
+                "role": "companionship",
+                "part": "DO",
+                "mode": "LOCAL"
+              }
+            ]
+          },
+          "notes": []
+        },
+        {
+          "id": "home-01.encounter.02",
+          "label": "Oprava kola",
+          "scope": "local",
+          "map": 0,
+          "context": "Moje sousedství · Naživo",
+          "topic": {
+            "id": "demo.topic.bike-repair",
+            "label": "Oprava kola"
+          },
+          "identities": [
+            "offer-help",
+            "seek-help"
+          ],
+          "nodes": [
+            {
+              "id": "persona-u1",
+              "kind": "participant",
+              "label": "Ty",
+              "x": 19,
+              "y": 22,
+              "detail": "NABÍZÍM POMOC",
+              "identity": "offer-help",
+              "href": "/cs/roles/offer-help/"
+            },
+            {
+              "id": "persona-v1",
+              "kind": "participant",
+              "label": "Sam",
+              "x": 81,
+              "y": 22,
+              "detail": "HLEDÁM POMOC",
+              "identity": "seek-help",
+              "href": "/cs/roles/seek-help/"
+            },
+            {
+              "id": "pin-neighbourhood",
+              "kind": "place",
+              "label": "Moje čtvrť",
+              "x": 50,
+              "y": 57,
+              "detail": "Vybraný Pin"
+            },
+            {
+              "id": "encounter-topic",
+              "kind": "topic",
+              "label": "Oprava kola",
+              "x": 50,
+              "y": 82,
+              "detail": "Osobně"
+            }
+          ],
+          "edges": [
+            {
+              "from": "persona-u1",
+              "to": "pin-neighbourhood",
+              "state": "possible"
+            },
+            {
+              "from": "persona-v1",
+              "to": "pin-neighbourhood",
+              "state": "possible"
+            },
+            {
+              "from": "persona-u1",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "persona-v1",
+              "to": "encounter-topic",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "Pomoct s kolem.",
+            "detail": "Sam potřebuje pomoct s kolem. Tentokrát nabízíš pomoc ty."
+          },
+          "source": {
+            "catalog": "OZ-FOLD-CATALOG-001",
+            "section": "home",
+            "scenario": "home-01",
+            "encounter": "home-01.encounter.02",
+            "wires": [
+              "wire0",
+              "wire1"
+            ],
+            "items": [
+              "home-01.tx.01-02",
+              "home-01.tx.02-02"
+            ],
+            "active": [
+              {
+                "txId": "home-01.tx.01-02",
+                "wire": "wire0",
+                "persona": "u1",
+                "human": "home-01.human.you",
+                "pin": "neighbourhood",
+                "domain": "demo.metro",
+                "topic": "demo.topic.bike-repair",
+                "role": "offer-help",
+                "part": "DO",
+                "mode": "LOCAL"
+              },
+              {
+                "txId": "home-01.tx.02-02",
+                "wire": "wire1",
+                "persona": "v1",
+                "human": "home-01.human.v1",
+                "pin": "neighbourhood",
+                "domain": "demo.metro",
+                "topic": "demo.topic.bike-repair",
+                "role": "seek-help",
+                "part": "DO",
+                "mode": "LOCAL"
+              }
+            ]
+          },
+          "notes": []
+        }
+      ],
+      "source": {
+        "catalog": "OZ-FOLD-CATALOG-001",
+        "section": "home",
+        "scenario": "home-01",
+        "configuration": {
+          "seed": 1000,
+          "personas": [
+            {
+              "id": "u1",
+              "color": "#e4d59e",
+              "side": "left",
+              "face": null,
+              "variant": 0,
+              "owner": "you",
+              "index": 1,
+              "labelKey": "home-01.persona.u1.name"
+            },
+            {
+              "id": "v1",
+              "color": "#b7cda7",
+              "side": "right",
+              "face": 1,
+              "variant": 2,
+              "owner": "v1",
+              "index": 1,
+              "labelKey": "home-01.persona.v1.name"
+            }
+          ],
+          "pins": [
+            {
+              "id": "neighbourhood",
+              "land": "park",
+              "icon": "",
+              "r": 0.3,
+              "labelKey": "home-01.pin.neighbourhood.label"
+            }
+          ],
+          "order": [
+            "neighbourhood"
+          ],
+          "links": [
+            {
+              "id": "wire0",
+              "person": "u1",
+              "pin": "neighbourhood",
+              "side": "left",
+              "items": [
+                {
+                  "what": "DOG WALK",
+                  "role": "connecting",
+                  "sym": "friends",
+                  "color": "#e3c481",
+                  "mode": "LOCAL",
+                  "refinement": "COMPANIONSHIP",
+                  "txId": "home-01.tx.01-01",
+                  "topicId": "demo.topic.dog-walk",
+                  "interest": "DO",
+                  "participation": "LOCAL"
+                },
+                {
+                  "what": "BIKE REPAIR",
+                  "role": "offering",
+                  "sym": "learn",
+                  "color": "#8cd4e9",
+                  "mode": "LOCAL",
+                  "refinement": "OFFER HELP",
+                  "txId": "home-01.tx.01-02",
+                  "topicId": "demo.topic.bike-repair",
+                  "interest": "DO",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "home-01.human.you"
+            },
+            {
+              "id": "wire1",
+              "person": "v1",
+              "pin": "neighbourhood",
+              "side": "right",
+              "items": [
+                {
+                  "what": "DOG WALK",
+                  "role": "connecting",
+                  "sym": "friends",
+                  "color": "#e3c481",
+                  "mode": "LOCAL",
+                  "refinement": "COMPANIONSHIP",
+                  "txId": "home-01.tx.02-01",
+                  "topicId": "demo.topic.dog-walk",
+                  "interest": "DO",
+                  "participation": "LOCAL"
+                },
+                {
+                  "what": "BIKE REPAIR",
+                  "role": "looking-for",
+                  "sym": "learn",
+                  "color": "#8cd4e9",
+                  "mode": "LOCAL",
+                  "refinement": "SEEK HELP",
+                  "txId": "home-01.tx.02-02",
+                  "topicId": "demo.topic.bike-repair",
+                  "interest": "DO",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "home-01.human.v1"
+            }
+          ],
+          "catalogId": "home-01",
+          "editorial": {
+            "title_key": "home-01.title",
+            "caption_key": "home-01.caption",
+            "secondary_caption_key": "home-01.secondary-caption",
+            "story_key": "home-01.story",
+            "realization_key": "home-01.realization",
+            "selection_reason_key": "home-01.selection-reason",
+            "accessible_summary_key": "home-01.accessible-summary"
+          },
+          "encounterOrder": [
+            {
+              "id": "home-01.encounter.01",
+              "items": [
+                "home-01.tx.01-01",
+                "home-01.tx.02-01"
+              ],
+              "wires": [
+                "wire0",
+                "wire1"
+              ]
+            },
+            {
+              "id": "home-01.encounter.02",
+              "items": [
+                "home-01.tx.01-02",
+                "home-01.tx.02-02"
+              ],
+              "wires": [
+                "wire0",
+                "wire1"
+              ]
+            }
+          ]
+        },
+        "editorial": {
+          "title": "My possibilities",
+          "caption": "A walk is a reason to meet.",
+          "secondary_caption": "Illustrative possibilities · not live participants.",
+          "story": "You and Sam each use one Persona in the same neighbourhood. Both want company for a dog walk. On another turn, Sam needs help with a bicycle and you offer it.",
+          "realization": "A particular intention can make another person relevant.",
+          "selection_reason": "Two people, one area and two ordinary reasons to meet introduce the whole visual grammar without a busy map.",
+          "accessible_summary": "You and Sam each use one Persona in the same neighbourhood. Both want company for a dog walk. On another turn, Sam needs help with a bicycle and you offer it. This is a fictional illustration, not live network activity."
+        },
+        "humanLabels": {
+          "you": "You",
+          "v1": "Sam"
+        },
+        "personaLabels": {
+          "u1": "You",
+          "v1": "Sam"
+        },
+        "placeLabels": {
+          "neighbourhood": "My neighbourhood"
+        },
+        "branches": [],
+        "participation": [
+          {
+            "txId": "home-01.tx.01-01",
+            "wire": "wire0",
+            "persona": "u1",
+            "human": "home-01.human.you",
+            "pin": "neighbourhood",
+            "domain": "demo.metro",
+            "topic": "demo.topic.dog-walk",
+            "role": "companionship",
+            "part": "DO",
+            "mode": "LOCAL"
+          },
+          {
+            "txId": "home-01.tx.01-02",
+            "wire": "wire0",
+            "persona": "u1",
+            "human": "home-01.human.you",
+            "pin": "neighbourhood",
+            "domain": "demo.metro",
+            "topic": "demo.topic.bike-repair",
+            "role": "offer-help",
+            "part": "DO",
+            "mode": "LOCAL"
+          },
+          {
+            "txId": "home-01.tx.02-01",
+            "wire": "wire1",
+            "persona": "v1",
+            "human": "home-01.human.v1",
+            "pin": "neighbourhood",
+            "domain": "demo.metro",
+            "topic": "demo.topic.dog-walk",
+            "role": "companionship",
+            "part": "DO",
+            "mode": "LOCAL"
+          },
+          {
+            "txId": "home-01.tx.02-02",
+            "wire": "wire1",
+            "persona": "v1",
+            "human": "home-01.human.v1",
+            "pin": "neighbourhood",
+            "domain": "demo.metro",
+            "topic": "demo.topic.bike-repair",
+            "role": "seek-help",
+            "part": "DO",
+            "mode": "LOCAL"
+          }
+        ],
+        "interaction": {
+          "scenarioTabs": "Proposition selector, same source catalog IDs",
+          "encounterTimeline": "Ordered scenario chooser with matched participants and timed stages",
+          "pinAndPersonaFocus": "Selectable graph nodes and their relevant connections",
+          "pause": "Page content play and pause control while tickers continue"
+        }
+      }
+    },
+    {
+      "id": "home-02",
+      "label": "Můj život, moje místa",
+      "headline": [
+        "Jeden život.",
+        "Spousta míst."
+      ],
+      "description": "Vyvenči psa kolem bloku, zahraj si šachy v centru nebo si procvič italštinu na druhém konci města. Pro každý zájem si vyber oblast.",
+      "skin": "exploring",
+      "explore": {
+        "href": "/cs/geo/",
+        "label": "Prozkoumej vybrané oblasti"
+      },
+      "scenarios": [
+        {
+          "id": "home-02.encounter.01",
+          "label": "Venčení psa",
+          "scope": "local",
+          "map": 0,
+          "context": "Moje sousedství · Naživo",
+          "topic": {
+            "id": "demo.topic.dog-walk",
+            "label": "Venčení psa",
+            "catalogId": "oz:activity:walk-the-dogs",
+            "catalogLabel": "Vyvenčit psy",
+            "href": "/app/?topic=oz%3Aactivity%3Awalk-the-dogs"
+          },
+          "identities": [
+            "companionship"
+          ],
+          "nodes": [
+            {
+              "id": "persona-u1",
+              "kind": "participant",
+              "label": "Ty",
+              "x": 19,
+              "y": 22,
+              "detail": "SPOLEČNOST",
+              "identity": "companionship",
+              "href": "/cs/roles/companionship/"
+            },
+            {
+              "id": "persona-v1",
+              "kind": "participant",
+              "label": "Noor",
+              "x": 81,
+              "y": 22,
+              "detail": "SPOLEČNOST",
+              "identity": "companionship",
+              "href": "/cs/roles/companionship/"
+            },
+            {
+              "id": "pin-neighbourhood",
+              "kind": "place",
+              "label": "Moje čtvrť",
+              "x": 50,
+              "y": 57,
+              "detail": "Vybraný Pin"
+            },
+            {
+              "id": "encounter-topic",
+              "kind": "topic",
+              "label": "Venčení psa",
+              "x": 50,
+              "y": 82,
+              "detail": "Osobně",
+              "href": "/app/?topic=oz%3Aactivity%3Awalk-the-dogs"
+            }
+          ],
+          "edges": [
+            {
+              "from": "persona-u1",
+              "to": "pin-neighbourhood",
+              "state": "possible"
+            },
+            {
+              "from": "persona-v1",
+              "to": "pin-neighbourhood",
+              "state": "possible"
+            },
+            {
+              "from": "persona-u1",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "persona-v1",
+              "to": "encounter-topic",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "Potkejte se poblíž domova.",
+            "detail": "S Noor si vybíráte čtvrť pro procházku se psem."
+          },
+          "source": {
+            "catalog": "OZ-FOLD-CATALOG-001",
+            "section": "home",
+            "scenario": "home-02",
+            "encounter": "home-02.encounter.01",
+            "wires": [
+              "wire0",
+              "wire1"
+            ],
+            "items": [
+              "home-02.tx.01-01",
+              "home-02.tx.02-01"
+            ],
+            "active": [
+              {
+                "txId": "home-02.tx.01-01",
+                "wire": "wire0",
+                "persona": "u1",
+                "human": "home-02.human.you",
+                "pin": "neighbourhood",
+                "domain": "demo.metro",
+                "topic": "demo.topic.dog-walk",
+                "role": "companionship",
+                "part": "DO",
+                "mode": "LOCAL"
+              },
+              {
+                "txId": "home-02.tx.02-01",
+                "wire": "wire1",
+                "persona": "v1",
+                "human": "home-02.human.v1",
+                "pin": "neighbourhood",
+                "domain": "demo.metro",
+                "topic": "demo.topic.dog-walk",
+                "role": "companionship",
+                "part": "DO",
+                "mode": "LOCAL"
+              }
+            ]
+          },
+          "notes": []
+        },
+        {
+          "id": "home-02.encounter.02",
+          "label": "Šachy",
+          "scope": "local",
+          "map": 1,
+          "context": "Centrum města · Naživo",
+          "topic": {
+            "id": "demo.topic.chess",
+            "label": "Šachy",
+            "catalogId": "oz:activity:play-chess",
+            "catalogLabel": "Hrát šachy",
+            "href": "/app/?topic=oz%3Aactivity%3Aplay-chess"
+          },
+          "identities": [
+            "companionship"
+          ],
+          "nodes": [
+            {
+              "id": "persona-u1",
+              "kind": "participant",
+              "label": "Ty",
+              "x": 19,
+              "y": 22,
+              "detail": "SPOLEČNOST",
+              "identity": "companionship",
+              "href": "/cs/roles/companionship/"
+            },
+            {
+              "id": "persona-v1",
+              "kind": "participant",
+              "label": "Noor",
+              "x": 81,
+              "y": 22,
+              "detail": "SPOLEČNOST",
+              "identity": "companionship",
+              "href": "/cs/roles/companionship/"
+            },
+            {
+              "id": "pin-centre",
+              "kind": "place",
+              "label": "Centrum města",
+              "x": 50,
+              "y": 57,
+              "detail": "Vybraný Pin"
+            },
+            {
+              "id": "encounter-topic",
+              "kind": "topic",
+              "label": "Šachy",
+              "x": 50,
+              "y": 82,
+              "detail": "Osobně",
+              "href": "/app/?topic=oz%3Aactivity%3Aplay-chess"
+            }
+          ],
+          "edges": [
+            {
+              "from": "persona-u1",
+              "to": "pin-centre",
+              "state": "possible"
+            },
+            {
+              "from": "persona-v1",
+              "to": "pin-centre",
+              "state": "possible"
+            },
+            {
+              "from": "persona-u1",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "persona-v1",
+              "to": "encounter-topic",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "Zahraj si šachy v centru.",
+            "detail": "Oba si vybíráte centrum města pro hru naživo."
+          },
+          "source": {
+            "catalog": "OZ-FOLD-CATALOG-001",
+            "section": "home",
+            "scenario": "home-02",
+            "encounter": "home-02.encounter.02",
+            "wires": [
+              "wire2",
+              "wire3"
+            ],
+            "items": [
+              "home-02.tx.03-01",
+              "home-02.tx.04-01"
+            ],
+            "active": [
+              {
+                "txId": "home-02.tx.03-01",
+                "wire": "wire2",
+                "persona": "u1",
+                "human": "home-02.human.you",
+                "pin": "centre",
+                "domain": "demo.metro",
+                "topic": "demo.topic.chess",
+                "role": "companionship",
+                "part": "DO",
+                "mode": "LOCAL"
+              },
+              {
+                "txId": "home-02.tx.04-01",
+                "wire": "wire3",
+                "persona": "v1",
+                "human": "home-02.human.v1",
+                "pin": "centre",
+                "domain": "demo.metro",
+                "topic": "demo.topic.chess",
+                "role": "companionship",
+                "part": "DO",
+                "mode": "LOCAL"
+              }
+            ]
+          },
+          "notes": []
+        },
+        {
+          "id": "home-02.encounter.03",
+          "label": "Italština",
+          "scope": "local",
+          "map": 0,
+          "context": "Západní čtvrť · Naživo",
+          "topic": {
+            "id": "demo.topic.italian",
+            "label": "Italština",
+            "catalogId": "oz:od:50060609000000000",
+            "catalogLabel": "Italština",
+            "href": "/app/?topic=oz%3Aod%3A50060609000000000"
+          },
+          "identities": [
+            "learning",
+            "expertise"
+          ],
+          "nodes": [
+            {
+              "id": "persona-u1",
+              "kind": "participant",
+              "label": "Ty",
+              "x": 19,
+              "y": 22,
+              "detail": "UČÍM SE",
+              "identity": "learning",
+              "href": "/cs/roles/learning/"
+            },
+            {
+              "id": "persona-v1",
+              "kind": "participant",
+              "label": "Noor",
+              "x": 81,
+              "y": 22,
+              "detail": "ODBORNOST",
+              "identity": "expertise",
+              "href": "/cs/roles/expertise/"
+            },
+            {
+              "id": "pin-west",
+              "kind": "place",
+              "label": "Západní čtvrť",
+              "x": 50,
+              "y": 57,
+              "detail": "Vybraný Pin"
+            },
+            {
+              "id": "encounter-topic",
+              "kind": "topic",
+              "label": "Italština",
+              "x": 50,
+              "y": 82,
+              "detail": "Osobně",
+              "href": "/app/?topic=oz%3Aod%3A50060609000000000"
+            }
+          ],
+          "edges": [
+            {
+              "from": "persona-u1",
+              "to": "pin-west",
+              "state": "possible"
+            },
+            {
+              "from": "persona-v1",
+              "to": "pin-west",
+              "state": "possible"
+            },
+            {
+              "from": "persona-u1",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "persona-v1",
+              "to": "encounter-topic",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "Procvičuj italštinu na západě.",
+            "detail": "Chceš se učit italsky. Noor ti může pomoct v západní čtvrti."
+          },
+          "source": {
+            "catalog": "OZ-FOLD-CATALOG-001",
+            "section": "home",
+            "scenario": "home-02",
+            "encounter": "home-02.encounter.03",
+            "wires": [
+              "wire4",
+              "wire5"
+            ],
+            "items": [
+              "home-02.tx.05-01",
+              "home-02.tx.06-01"
+            ],
+            "active": [
+              {
+                "txId": "home-02.tx.05-01",
+                "wire": "wire4",
+                "persona": "u1",
+                "human": "home-02.human.you",
+                "pin": "west",
+                "domain": "demo.metro",
+                "topic": "demo.topic.italian",
+                "role": "learning",
+                "part": "EXPLORE",
+                "mode": "LOCAL"
+              },
+              {
+                "txId": "home-02.tx.06-01",
+                "wire": "wire5",
+                "persona": "v1",
+                "human": "home-02.human.v1",
+                "pin": "west",
+                "domain": "demo.metro",
+                "topic": "demo.topic.italian",
+                "role": "expertise",
+                "part": "EXPLORE",
+                "mode": "LOCAL"
+              }
+            ]
+          },
+          "notes": []
+        }
+      ],
+      "source": {
+        "catalog": "OZ-FOLD-CATALOG-001",
+        "section": "home",
+        "scenario": "home-02",
+        "configuration": {
+          "seed": 1017,
+          "personas": [
+            {
+              "id": "u1",
+              "color": "#e4d59e",
+              "side": "left",
+              "face": null,
+              "variant": 0,
+              "owner": "you",
+              "index": 1,
+              "labelKey": "home-02.persona.u1.name"
+            },
+            {
+              "id": "v1",
+              "color": "#b7cda7",
+              "side": "right",
+              "face": 5,
+              "variant": 2,
+              "owner": "v1",
+              "index": 1,
+              "labelKey": "home-02.persona.v1.name"
+            }
+          ],
+          "pins": [
+            {
+              "id": "neighbourhood",
+              "land": "park",
+              "icon": "",
+              "r": 0.2,
+              "labelKey": "home-02.pin.neighbourhood.label"
+            },
+            {
+              "id": "centre",
+              "land": "cafe",
+              "icon": "",
+              "r": 0.19,
+              "labelKey": "home-02.pin.centre.label"
+            },
+            {
+              "id": "west",
+              "land": "school",
+              "icon": "",
+              "r": 0.2,
+              "labelKey": "home-02.pin.west.label"
+            }
+          ],
+          "order": [
+            "neighbourhood",
+            "centre",
+            "west"
+          ],
+          "links": [
+            {
+              "id": "wire0",
+              "person": "u1",
+              "pin": "neighbourhood",
+              "side": "left",
+              "items": [
+                {
+                  "what": "DOG WALK",
+                  "role": "connecting",
+                  "sym": "friends",
+                  "color": "#e3c481",
+                  "mode": "LOCAL",
+                  "refinement": "COMPANIONSHIP",
+                  "txId": "home-02.tx.01-01",
+                  "topicId": "demo.topic.dog-walk",
+                  "interest": "DO",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "home-02.human.you"
+            },
+            {
+              "id": "wire1",
+              "person": "v1",
+              "pin": "neighbourhood",
+              "side": "right",
+              "items": [
+                {
+                  "what": "DOG WALK",
+                  "role": "connecting",
+                  "sym": "friends",
+                  "color": "#e3c481",
+                  "mode": "LOCAL",
+                  "refinement": "COMPANIONSHIP",
+                  "txId": "home-02.tx.02-01",
+                  "topicId": "demo.topic.dog-walk",
+                  "interest": "DO",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "home-02.human.v1"
+            },
+            {
+              "id": "wire2",
+              "person": "u1",
+              "pin": "centre",
+              "side": "left",
+              "items": [
+                {
+                  "what": "CHESS",
+                  "role": "connecting",
+                  "sym": "games",
+                  "color": "#e4ca85",
+                  "mode": "LOCAL",
+                  "refinement": "COMPANIONSHIP",
+                  "txId": "home-02.tx.03-01",
+                  "topicId": "demo.topic.chess",
+                  "interest": "DO",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "home-02.human.you"
+            },
+            {
+              "id": "wire3",
+              "person": "v1",
+              "pin": "centre",
+              "side": "right",
+              "items": [
+                {
+                  "what": "CHESS",
+                  "role": "connecting",
+                  "sym": "games",
+                  "color": "#e4ca85",
+                  "mode": "LOCAL",
+                  "refinement": "COMPANIONSHIP",
+                  "txId": "home-02.tx.04-01",
+                  "topicId": "demo.topic.chess",
+                  "interest": "DO",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "home-02.human.v1"
+            },
+            {
+              "id": "wire4",
+              "person": "u1",
+              "pin": "west",
+              "side": "left",
+              "items": [
+                {
+                  "what": "ITALIAN",
+                  "role": "exploring",
+                  "sym": "learn",
+                  "color": "#8cd4e9",
+                  "mode": "LOCAL",
+                  "refinement": "LEARNING",
+                  "txId": "home-02.tx.05-01",
+                  "topicId": "demo.topic.italian",
+                  "interest": "EXPLORE",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "home-02.human.you"
+            },
+            {
+              "id": "wire5",
+              "person": "v1",
+              "pin": "west",
+              "side": "right",
+              "items": [
+                {
+                  "what": "ITALIAN",
+                  "role": "offering",
+                  "sym": "learn",
+                  "color": "#8cd4e9",
+                  "mode": "LOCAL",
+                  "refinement": "EXPERTISE",
+                  "txId": "home-02.tx.06-01",
+                  "topicId": "demo.topic.italian",
+                  "interest": "EXPLORE",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "home-02.human.v1"
+            }
+          ],
+          "river": true,
+          "rural": true,
+          "catalogId": "home-02",
+          "editorial": {
+            "title_key": "home-02.title",
+            "caption_key": "home-02.caption",
+            "secondary_caption_key": "home-02.secondary-caption",
+            "story_key": "home-02.story",
+            "realization_key": "home-02.realization",
+            "selection_reason_key": "home-02.selection-reason",
+            "accessible_summary_key": "home-02.accessible-summary"
+          },
+          "encounterOrder": [
+            {
+              "id": "home-02.encounter.01",
+              "items": [
+                "home-02.tx.01-01",
+                "home-02.tx.02-01"
+              ],
+              "wires": [
+                "wire0",
+                "wire1"
+              ]
+            },
+            {
+              "id": "home-02.encounter.02",
+              "items": [
+                "home-02.tx.03-01",
+                "home-02.tx.04-01"
+              ],
+              "wires": [
+                "wire2",
+                "wire3"
+              ]
+            },
+            {
+              "id": "home-02.encounter.03",
+              "items": [
+                "home-02.tx.05-01",
+                "home-02.tx.06-01"
+              ],
+              "wires": [
+                "wire4",
+                "wire5"
+              ]
+            }
+          ]
+        },
+        "editorial": {
+          "title": "My life, my places",
+          "caption": "My interests do not all live in one place.",
+          "secondary_caption": "Illustrative possibilities · not live participants.",
+          "story": "One Persona chooses a neighbourhood for dog walking, the city centre for chess and the west district for Italian. Noor independently has a compatible intention in each area.",
+          "realization": "One Persona can participate in several chosen geographic areas.",
+          "selection_reason": "The same two illustrated people keep ownership simple while three familiar activities explain why each area matters.",
+          "accessible_summary": "One Persona chooses a neighbourhood for dog walking, the city centre for chess and the west district for Italian. Noor independently has a compatible intention in each area. This is a fictional illustration, not live network activity."
+        },
+        "humanLabels": {
+          "you": "You",
+          "v1": "Noor"
+        },
+        "personaLabels": {
+          "u1": "You",
+          "v1": "Noor"
+        },
+        "placeLabels": {
+          "neighbourhood": "My neighbourhood",
+          "centre": "City centre",
+          "west": "West district"
+        },
+        "branches": [],
+        "participation": [
+          {
+            "txId": "home-02.tx.01-01",
+            "wire": "wire0",
+            "persona": "u1",
+            "human": "home-02.human.you",
+            "pin": "neighbourhood",
+            "domain": "demo.metro",
+            "topic": "demo.topic.dog-walk",
+            "role": "companionship",
+            "part": "DO",
+            "mode": "LOCAL"
+          },
+          {
+            "txId": "home-02.tx.02-01",
+            "wire": "wire1",
+            "persona": "v1",
+            "human": "home-02.human.v1",
+            "pin": "neighbourhood",
+            "domain": "demo.metro",
+            "topic": "demo.topic.dog-walk",
+            "role": "companionship",
+            "part": "DO",
+            "mode": "LOCAL"
+          },
+          {
+            "txId": "home-02.tx.03-01",
+            "wire": "wire2",
+            "persona": "u1",
+            "human": "home-02.human.you",
+            "pin": "centre",
+            "domain": "demo.metro",
+            "topic": "demo.topic.chess",
+            "role": "companionship",
+            "part": "DO",
+            "mode": "LOCAL"
+          },
+          {
+            "txId": "home-02.tx.04-01",
+            "wire": "wire3",
+            "persona": "v1",
+            "human": "home-02.human.v1",
+            "pin": "centre",
+            "domain": "demo.metro",
+            "topic": "demo.topic.chess",
+            "role": "companionship",
+            "part": "DO",
+            "mode": "LOCAL"
+          },
+          {
+            "txId": "home-02.tx.05-01",
+            "wire": "wire4",
+            "persona": "u1",
+            "human": "home-02.human.you",
+            "pin": "west",
+            "domain": "demo.metro",
+            "topic": "demo.topic.italian",
+            "role": "learning",
+            "part": "EXPLORE",
+            "mode": "LOCAL"
+          },
+          {
+            "txId": "home-02.tx.06-01",
+            "wire": "wire5",
+            "persona": "v1",
+            "human": "home-02.human.v1",
+            "pin": "west",
+            "domain": "demo.metro",
+            "topic": "demo.topic.italian",
+            "role": "expertise",
+            "part": "EXPLORE",
+            "mode": "LOCAL"
+          }
+        ],
+        "interaction": {
+          "scenarioTabs": "Proposition selector, same source catalog IDs",
+          "encounterTimeline": "Ordered scenario chooser with matched participants and timed stages",
+          "pinAndPersonaFocus": "Selectable graph nodes and their relevant connections",
+          "pause": "Page content play and pause control while tickers continue"
+        }
+      }
+    },
+    {
+      "id": "home-03",
+      "label": "Moje různé stránky",
+      "headline": [
+        "Jeden člověk.",
+        "Mnoho stránek."
+      ],
+      "description": "Používej jinou Personu pro práci, rodinu nebo básně, o kterých chceš mluvit.",
+      "skin": "soft",
+      "explore": {
+        "href": "/cs/personas/",
+        "label": "Prozkoumej Persony"
+      },
+      "scenarios": [
+        {
+          "id": "home-03.encounter.01",
+          "label": "Programování",
+          "scope": "virtual",
+          "map": 1,
+          "context": "Moje město · Online",
+          "topic": {
+            "id": "demo.topic.programming",
+            "label": "Programování",
+            "catalogId": "oz:od:20070000000000000",
+            "catalogLabel": "Programování",
+            "href": "/app/?topic=oz%3Aod%3A20070000000000000"
+          },
+          "identities": [
+            "expertise",
+            "learning"
+          ],
+          "nodes": [
+            {
+              "id": "persona-u1",
+              "kind": "persona",
+              "label": "Programátor",
+              "x": 19,
+              "y": 45,
+              "detail": "ODBORNOST",
+              "identity": "expertise",
+              "href": "/cs/roles/expertise/"
+            },
+            {
+              "id": "persona-v1",
+              "kind": "persona",
+              "label": "Student programování",
+              "x": 81,
+              "y": 45,
+              "detail": "UČÍM SE",
+              "identity": "learning",
+              "href": "/cs/roles/learning/"
+            },
+            {
+              "id": "pin-city",
+              "kind": "place",
+              "label": "Moje město",
+              "x": 50,
+              "y": 47,
+              "detail": "Vybraný Pin"
+            },
+            {
+              "id": "encounter-topic",
+              "kind": "topic",
+              "label": "Programování",
+              "x": 50,
+              "y": 82,
+              "detail": "Online",
+              "href": "/app/?topic=oz%3Aod%3A20070000000000000"
+            },
+            {
+              "id": "owner",
+              "kind": "human",
+              "label": "Ty",
+              "x": 19,
+              "y": 14,
+              "detail": "Jeden člověk"
+            }
+          ],
+          "edges": [
+            {
+              "from": "persona-u1",
+              "to": "pin-city",
+              "state": "possible"
+            },
+            {
+              "from": "persona-v1",
+              "to": "pin-city",
+              "state": "possible"
+            },
+            {
+              "from": "persona-u1",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "persona-v1",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "owner",
+              "to": "persona-u1",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Sdílej, co umíš.",
+            "detail": "Tvoje programátorská Persona pomáhá na dálku někomu, kdo se učí programovat."
+          },
+          "source": {
+            "catalog": "OZ-FOLD-CATALOG-001",
+            "section": "home",
+            "scenario": "home-03",
+            "encounter": "home-03.encounter.01",
+            "wires": [
+              "wire0",
+              "wire1"
+            ],
+            "items": [
+              "home-03.tx.01-01",
+              "home-03.tx.02-01"
+            ],
+            "active": [
+              {
+                "txId": "home-03.tx.01-01",
+                "wire": "wire0",
+                "persona": "u1",
+                "human": "home-03.human.you",
+                "pin": "city",
+                "domain": "demo.metro",
+                "topic": "demo.topic.programming",
+                "role": "expertise",
+                "part": "EXPLORE",
+                "mode": "VIRTUAL"
+              },
+              {
+                "txId": "home-03.tx.02-01",
+                "wire": "wire1",
+                "persona": "v1",
+                "human": "home-03.human.v1",
+                "pin": "city",
+                "domain": "demo.metro",
+                "topic": "demo.topic.programming",
+                "role": "learning",
+                "part": "EXPLORE",
+                "mode": "VIRTUAL"
+              }
+            ]
+          },
+          "notes": [],
+          "durationMs": 4000,
+          "stages": [
+            {
+              "id": "participation",
+              "label": "Volby Persony",
+              "durationMs": 1600,
+              "edges": [
+                {
+                  "from": "owner",
+                  "to": "persona-u1",
+                  "state": "possible"
+                },
+                {
+                  "from": "owner",
+                  "to": "persona-u2",
+                  "state": "possible"
+                },
+                {
+                  "from": "owner",
+                  "to": "persona-u3",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Jeden člověk. Samostatné Persony.",
+                "detail": "Každá Persona se o zapojení rozhoduje samostatně. Přepni scénu a uvidíš jiné spojení."
+              },
+              "nodes": [
+                {
+                  "id": "owner",
+                  "kind": "human",
+                  "label": "Ty",
+                  "x": 50,
+                  "y": 20,
+                  "detail": "Jeden člověk"
+                },
+                {
+                  "id": "persona-u1",
+                  "kind": "persona",
+                  "label": "Programátor",
+                  "x": 20,
+                  "y": 56,
+                  "detail": "Samostatná Persona"
+                },
+                {
+                  "id": "persona-u2",
+                  "kind": "persona",
+                  "label": "Rodič",
+                  "x": 79,
+                  "y": 56,
+                  "detail": "Samostatná Persona"
+                },
+                {
+                  "id": "persona-u3",
+                  "kind": "persona",
+                  "label": "Tvoje básnická stránka",
+                  "x": 50,
+                  "y": 78,
+                  "detail": "Samostatná Persona"
+                }
+              ]
+            },
+            {
+              "id": "possibility",
+              "label": "Příležitost",
+              "durationMs": 2400,
+              "edges": [
+                {
+                  "from": "persona-u1",
+                  "to": "pin-city",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-v1",
+                  "to": "pin-city",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-u1",
+                  "to": "encounter-topic",
+                  "state": "match"
+                },
+                {
+                  "from": "persona-v1",
+                  "to": "encounter-topic",
+                  "state": "match"
+                },
+                {
+                  "from": "owner",
+                  "to": "persona-u1",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Sdílej, co umíš.",
+                "detail": "Tvoje programátorská Persona pomáhá na dálku někomu, kdo se učí programovat."
+              }
+            }
+          ]
+        },
+        {
+          "id": "home-03.encounter.02",
+          "label": "Rodičovské procházky",
+          "scope": "local",
+          "map": 1,
+          "context": "Moje město · Naživo",
+          "topic": {
+            "id": "demo.topic.parent-walks",
+            "label": "Rodičovské procházky"
+          },
+          "identities": [
+            "companionship"
+          ],
+          "nodes": [
+            {
+              "id": "persona-u2",
+              "kind": "persona",
+              "label": "Rodič",
+              "x": 19,
+              "y": 45,
+              "detail": "SPOLEČNOST",
+              "identity": "companionship",
+              "href": "/cs/roles/companionship/"
+            },
+            {
+              "id": "persona-v2",
+              "kind": "persona",
+              "label": "Další rodič",
+              "x": 81,
+              "y": 45,
+              "detail": "SPOLEČNOST",
+              "identity": "companionship",
+              "href": "/cs/roles/companionship/"
+            },
+            {
+              "id": "pin-city",
+              "kind": "place",
+              "label": "Moje město",
+              "x": 50,
+              "y": 47,
+              "detail": "Vybraný Pin"
+            },
+            {
+              "id": "encounter-topic",
+              "kind": "topic",
+              "label": "Rodičovské procházky",
+              "x": 50,
+              "y": 82,
+              "detail": "Osobně"
+            },
+            {
+              "id": "owner",
+              "kind": "human",
+              "label": "Ty",
+              "x": 19,
+              "y": 14,
+              "detail": "Jeden člověk"
+            }
+          ],
+          "edges": [
+            {
+              "from": "persona-u2",
+              "to": "pin-city",
+              "state": "possible"
+            },
+            {
+              "from": "persona-v2",
+              "to": "pin-city",
+              "state": "possible"
+            },
+            {
+              "from": "persona-u2",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "persona-v2",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "owner",
+              "to": "persona-u2",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Vyraz na procházku s dalším rodičem.",
+            "detail": "Tvoje rodičovská Persona potkává někoho, kdo chce na stejnou procházku."
+          },
+          "source": {
+            "catalog": "OZ-FOLD-CATALOG-001",
+            "section": "home",
+            "scenario": "home-03",
+            "encounter": "home-03.encounter.02",
+            "wires": [
+              "wire2",
+              "wire3"
+            ],
+            "items": [
+              "home-03.tx.03-01",
+              "home-03.tx.04-01"
+            ],
+            "active": [
+              {
+                "txId": "home-03.tx.03-01",
+                "wire": "wire2",
+                "persona": "u2",
+                "human": "home-03.human.you",
+                "pin": "city",
+                "domain": "demo.metro",
+                "topic": "demo.topic.parent-walks",
+                "role": "companionship",
+                "part": "DO",
+                "mode": "LOCAL"
+              },
+              {
+                "txId": "home-03.tx.04-01",
+                "wire": "wire3",
+                "persona": "v2",
+                "human": "home-03.human.v2",
+                "pin": "city",
+                "domain": "demo.metro",
+                "topic": "demo.topic.parent-walks",
+                "role": "companionship",
+                "part": "DO",
+                "mode": "LOCAL"
+              }
+            ]
+          },
+          "notes": [],
+          "durationMs": 4000,
+          "stages": [
+            {
+              "id": "participation",
+              "label": "Volby Persony",
+              "durationMs": 1600,
+              "edges": [
+                {
+                  "from": "owner",
+                  "to": "persona-u1",
+                  "state": "possible"
+                },
+                {
+                  "from": "owner",
+                  "to": "persona-u2",
+                  "state": "possible"
+                },
+                {
+                  "from": "owner",
+                  "to": "persona-u3",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Jeden člověk. Samostatné Persony.",
+                "detail": "Každá Persona se o zapojení rozhoduje samostatně. Přepni scénu a uvidíš jiné spojení."
+              },
+              "nodes": [
+                {
+                  "id": "owner",
+                  "kind": "human",
+                  "label": "Ty",
+                  "x": 50,
+                  "y": 20,
+                  "detail": "Jeden člověk"
+                },
+                {
+                  "id": "persona-u1",
+                  "kind": "persona",
+                  "label": "Programátor",
+                  "x": 20,
+                  "y": 56,
+                  "detail": "Samostatná Persona"
+                },
+                {
+                  "id": "persona-u2",
+                  "kind": "persona",
+                  "label": "Rodič",
+                  "x": 79,
+                  "y": 56,
+                  "detail": "Samostatná Persona"
+                },
+                {
+                  "id": "persona-u3",
+                  "kind": "persona",
+                  "label": "Tvoje básnická stránka",
+                  "x": 50,
+                  "y": 78,
+                  "detail": "Samostatná Persona"
+                }
+              ]
+            },
+            {
+              "id": "possibility",
+              "label": "Příležitost",
+              "durationMs": 2400,
+              "edges": [
+                {
+                  "from": "persona-u2",
+                  "to": "pin-city",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-v2",
+                  "to": "pin-city",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-u2",
+                  "to": "encounter-topic",
+                  "state": "match"
+                },
+                {
+                  "from": "persona-v2",
+                  "to": "encounter-topic",
+                  "state": "match"
+                },
+                {
+                  "from": "owner",
+                  "to": "persona-u2",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Vyraz na procházku s dalším rodičem.",
+                "detail": "Tvoje rodičovská Persona potkává někoho, kdo chce na stejnou procházku."
+              }
+            }
+          ]
+        },
+        {
+          "id": "home-03.encounter.03",
+          "label": "Poezie",
+          "scope": "local",
+          "map": 1,
+          "context": "Moje město · Naživo",
+          "topic": {
+            "id": "demo.topic.poetry",
+            "label": "Poezie",
+            "catalogId": "oz:od:50070700000000000",
+            "catalogLabel": "Poezie",
+            "href": "/app/?topic=oz%3Aod%3A50070700000000000"
+          },
+          "identities": [
+            "opinions"
+          ],
+          "nodes": [
+            {
+              "id": "persona-u3",
+              "kind": "persona",
+              "label": "Tvoje básnická stránka",
+              "x": 19,
+              "y": 45,
+              "detail": "NÁZORY",
+              "identity": "opinions",
+              "href": "/cs/roles/opinions/"
+            },
+            {
+              "id": "persona-v3",
+              "kind": "persona",
+              "label": "Čtenář poezie",
+              "x": 81,
+              "y": 45,
+              "detail": "NÁZORY",
+              "identity": "opinions",
+              "href": "/cs/roles/opinions/"
+            },
+            {
+              "id": "pin-city",
+              "kind": "place",
+              "label": "Moje město",
+              "x": 50,
+              "y": 47,
+              "detail": "Vybraný Pin"
+            },
+            {
+              "id": "encounter-topic",
+              "kind": "topic",
+              "label": "Poezie",
+              "x": 50,
+              "y": 82,
+              "detail": "Osobně",
+              "href": "/app/?topic=oz%3Aod%3A50070700000000000"
+            },
+            {
+              "id": "owner",
+              "kind": "human",
+              "label": "Ty",
+              "x": 19,
+              "y": 14,
+              "detail": "Jeden člověk"
+            }
+          ],
+          "edges": [
+            {
+              "from": "persona-u3",
+              "to": "pin-city",
+              "state": "possible"
+            },
+            {
+              "from": "persona-v3",
+              "to": "pin-city",
+              "state": "possible"
+            },
+            {
+              "from": "persona-u3",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "persona-v3",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "owner",
+              "to": "persona-u3",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Promluvte si o básni.",
+            "detail": "Tvoje básnická Persona potkává čtenáře, který si chce vyměnit výklady básně."
+          },
+          "source": {
+            "catalog": "OZ-FOLD-CATALOG-001",
+            "section": "home",
+            "scenario": "home-03",
+            "encounter": "home-03.encounter.03",
+            "wires": [
+              "wire4",
+              "wire5"
+            ],
+            "items": [
+              "home-03.tx.05-01",
+              "home-03.tx.06-01"
+            ],
+            "active": [
+              {
+                "txId": "home-03.tx.05-01",
+                "wire": "wire4",
+                "persona": "u3",
+                "human": "home-03.human.you",
+                "pin": "city",
+                "domain": "demo.metro",
+                "topic": "demo.topic.poetry",
+                "role": "opinions",
+                "part": "EXPLORE",
+                "mode": "LOCAL"
+              },
+              {
+                "txId": "home-03.tx.06-01",
+                "wire": "wire5",
+                "persona": "v3",
+                "human": "home-03.human.v3",
+                "pin": "city",
+                "domain": "demo.metro",
+                "topic": "demo.topic.poetry",
+                "role": "opinions",
+                "part": "EXPLORE",
+                "mode": "LOCAL"
+              }
+            ]
+          },
+          "notes": [],
+          "durationMs": 4000,
+          "stages": [
+            {
+              "id": "participation",
+              "label": "Volby Persony",
+              "durationMs": 1600,
+              "edges": [
+                {
+                  "from": "owner",
+                  "to": "persona-u1",
+                  "state": "possible"
+                },
+                {
+                  "from": "owner",
+                  "to": "persona-u2",
+                  "state": "possible"
+                },
+                {
+                  "from": "owner",
+                  "to": "persona-u3",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Jeden člověk. Samostatné Persony.",
+                "detail": "Každá Persona se o zapojení rozhoduje samostatně. Přepni scénu a uvidíš jiné spojení."
+              },
+              "nodes": [
+                {
+                  "id": "owner",
+                  "kind": "human",
+                  "label": "Ty",
+                  "x": 50,
+                  "y": 20,
+                  "detail": "Jeden člověk"
+                },
+                {
+                  "id": "persona-u1",
+                  "kind": "persona",
+                  "label": "Programátor",
+                  "x": 20,
+                  "y": 56,
+                  "detail": "Samostatná Persona"
+                },
+                {
+                  "id": "persona-u2",
+                  "kind": "persona",
+                  "label": "Rodič",
+                  "x": 79,
+                  "y": 56,
+                  "detail": "Samostatná Persona"
+                },
+                {
+                  "id": "persona-u3",
+                  "kind": "persona",
+                  "label": "Tvoje básnická stránka",
+                  "x": 50,
+                  "y": 78,
+                  "detail": "Samostatná Persona"
+                }
+              ]
+            },
+            {
+              "id": "possibility",
+              "label": "Příležitost",
+              "durationMs": 2400,
+              "edges": [
+                {
+                  "from": "persona-u3",
+                  "to": "pin-city",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-v3",
+                  "to": "pin-city",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-u3",
+                  "to": "encounter-topic",
+                  "state": "match"
+                },
+                {
+                  "from": "persona-v3",
+                  "to": "encounter-topic",
+                  "state": "match"
+                },
+                {
+                  "from": "owner",
+                  "to": "persona-u3",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Promluvte si o básni.",
+                "detail": "Tvoje básnická Persona potkává čtenáře, který si chce vyměnit výklady básně."
+              }
+            }
+          ]
+        }
+      ],
+      "source": {
+        "catalog": "OZ-FOLD-CATALOG-001",
+        "section": "home",
+        "scenario": "home-03",
+        "configuration": {
+          "seed": 1034,
+          "personas": [
+            {
+              "id": "u1",
+              "color": "#a6dc87",
+              "side": "left",
+              "face": 2,
+              "variant": 1,
+              "owner": "you",
+              "index": 1,
+              "labelKey": "home-03.persona.u1.name"
+            },
+            {
+              "id": "u2",
+              "color": "#c9b9f0",
+              "side": "left",
+              "face": 2,
+              "variant": 2,
+              "owner": "you",
+              "index": 2,
+              "labelKey": "home-03.persona.u2.name"
+            },
+            {
+              "id": "u3",
+              "color": "#e3c481",
+              "side": "left",
+              "face": 2,
+              "variant": 3,
+              "owner": "you",
+              "index": 3,
+              "labelKey": "home-03.persona.u3.name"
+            },
+            {
+              "id": "v1",
+              "color": "#a0c5d9",
+              "side": "right",
+              "face": 0,
+              "variant": 2,
+              "owner": "v1",
+              "index": 1,
+              "labelKey": "home-03.persona.v1.name"
+            },
+            {
+              "id": "v2",
+              "color": "#b7cda7",
+              "side": "right",
+              "face": 4,
+              "variant": 2,
+              "owner": "v2",
+              "index": 2,
+              "labelKey": "home-03.persona.v2.name"
+            },
+            {
+              "id": "v3",
+              "color": "#c9b9f0",
+              "side": "right",
+              "face": 5,
+              "variant": 2,
+              "owner": "v3",
+              "index": 3,
+              "labelKey": "home-03.persona.v3.name"
+            }
+          ],
+          "pins": [
+            {
+              "id": "city",
+              "land": "school",
+              "icon": "",
+              "r": 0.3,
+              "labelKey": "home-03.pin.city.label"
+            }
+          ],
+          "order": [
+            "city"
+          ],
+          "links": [
+            {
+              "id": "wire0",
+              "person": "u1",
+              "pin": "city",
+              "side": "left",
+              "items": [
+                {
+                  "what": "PROGRAMMING",
+                  "role": "offering",
+                  "sym": "learn",
+                  "color": "#8cd4e9",
+                  "mode": "VIRTUAL",
+                  "refinement": "EXPERTISE",
+                  "txId": "home-03.tx.01-01",
+                  "topicId": "demo.topic.programming",
+                  "interest": "EXPLORE",
+                  "participation": "VIRTUAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "home-03.human.you"
+            },
+            {
+              "id": "wire1",
+              "person": "v1",
+              "pin": "city",
+              "side": "right",
+              "items": [
+                {
+                  "what": "PROGRAMMING",
+                  "role": "exploring",
+                  "sym": "learn",
+                  "color": "#8cd4e9",
+                  "mode": "VIRTUAL",
+                  "refinement": "LEARNING",
+                  "txId": "home-03.tx.02-01",
+                  "topicId": "demo.topic.programming",
+                  "interest": "EXPLORE",
+                  "participation": "VIRTUAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "home-03.human.v1"
+            },
+            {
+              "id": "wire2",
+              "person": "u2",
+              "pin": "city",
+              "side": "left",
+              "items": [
+                {
+                  "what": "PARENT WALKS",
+                  "role": "connecting",
+                  "sym": "family",
+                  "color": "#c9b9f0",
+                  "mode": "LOCAL",
+                  "refinement": "COMPANIONSHIP",
+                  "txId": "home-03.tx.03-01",
+                  "topicId": "demo.topic.parent-walks",
+                  "interest": "DO",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "home-03.human.you"
+            },
+            {
+              "id": "wire3",
+              "person": "v2",
+              "pin": "city",
+              "side": "right",
+              "items": [
+                {
+                  "what": "PARENT WALKS",
+                  "role": "connecting",
+                  "sym": "family",
+                  "color": "#c9b9f0",
+                  "mode": "LOCAL",
+                  "refinement": "COMPANIONSHIP",
+                  "txId": "home-03.tx.04-01",
+                  "topicId": "demo.topic.parent-walks",
+                  "interest": "DO",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "home-03.human.v2"
+            },
+            {
+              "id": "wire4",
+              "person": "u3",
+              "pin": "city",
+              "side": "left",
+              "items": [
+                {
+                  "what": "POETRY",
+                  "role": "expressing",
+                  "sym": "learn",
+                  "color": "#8cd4e9",
+                  "mode": "LOCAL",
+                  "refinement": "OPINIONS",
+                  "txId": "home-03.tx.05-01",
+                  "topicId": "demo.topic.poetry",
+                  "interest": "EXPLORE",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "home-03.human.you"
+            },
+            {
+              "id": "wire5",
+              "person": "v3",
+              "pin": "city",
+              "side": "right",
+              "items": [
+                {
+                  "what": "POETRY",
+                  "role": "expressing",
+                  "sym": "learn",
+                  "color": "#8cd4e9",
+                  "mode": "LOCAL",
+                  "refinement": "OPINIONS",
+                  "txId": "home-03.tx.06-01",
+                  "topicId": "demo.topic.poetry",
+                  "interest": "EXPLORE",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "home-03.human.v3"
+            }
+          ],
+          "ownerView": true,
+          "catalogId": "home-03",
+          "editorial": {
+            "title_key": "home-03.title",
+            "caption_key": "home-03.caption",
+            "secondary_caption_key": "home-03.secondary-caption",
+            "story_key": "home-03.story",
+            "realization_key": "home-03.realization",
+            "selection_reason_key": "home-03.selection-reason",
+            "accessible_summary_key": "home-03.accessible-summary"
+          },
+          "encounterOrder": [
+            {
+              "id": "home-03.encounter.01",
+              "items": [
+                "home-03.tx.01-01",
+                "home-03.tx.02-01"
+              ],
+              "wires": [
+                "wire0",
+                "wire1"
+              ]
+            },
+            {
+              "id": "home-03.encounter.02",
+              "items": [
+                "home-03.tx.03-01",
+                "home-03.tx.04-01"
+              ],
+              "wires": [
+                "wire2",
+                "wire3"
+              ]
+            },
+            {
+              "id": "home-03.encounter.03",
+              "items": [
+                "home-03.tx.05-01",
+                "home-03.tx.06-01"
+              ],
+              "wires": [
+                "wire4",
+                "wire5"
+              ]
+            }
+          ]
+        },
+        "editorial": {
+          "title": "Different sides of me",
+          "caption": "One human. Different ways to take part.",
+          "secondary_caption": "Your private view · separate Personas.",
+          "story": "Your programmer, parent and poetry Personas participate separately in one city. A learner, another parent and a poetry reader each meet the relevant Persona.",
+          "realization": "The same human can use distinct Personas for different parts of life.",
+          "selection_reason": "The repeated face and playful accessories show the owner perspective; unrelated peers are not grouped as one human.",
+          "accessible_summary": "Your programmer, parent and poetry Personas participate separately in one city. A learner, another parent and a poetry reader each meet the relevant Persona. This is a fictional illustration, not live network activity."
+        },
+        "humanLabels": {
+          "you": "You",
+          "v1": "Code learner",
+          "v2": "Parent peer",
+          "v3": "Poetry reader"
+        },
+        "personaLabels": {
+          "u1": "Programmer",
+          "u2": "Parent",
+          "u3": "Your poetry self",
+          "v1": "Code learner",
+          "v2": "Parent peer",
+          "v3": "Poetry reader"
+        },
+        "placeLabels": {
+          "city": "My city"
+        },
+        "branches": [],
+        "participation": [
+          {
+            "txId": "home-03.tx.01-01",
+            "wire": "wire0",
+            "persona": "u1",
+            "human": "home-03.human.you",
+            "pin": "city",
+            "domain": "demo.metro",
+            "topic": "demo.topic.programming",
+            "role": "expertise",
+            "part": "EXPLORE",
+            "mode": "VIRTUAL"
+          },
+          {
+            "txId": "home-03.tx.02-01",
+            "wire": "wire1",
+            "persona": "v1",
+            "human": "home-03.human.v1",
+            "pin": "city",
+            "domain": "demo.metro",
+            "topic": "demo.topic.programming",
+            "role": "learning",
+            "part": "EXPLORE",
+            "mode": "VIRTUAL"
+          },
+          {
+            "txId": "home-03.tx.03-01",
+            "wire": "wire2",
+            "persona": "u2",
+            "human": "home-03.human.you",
+            "pin": "city",
+            "domain": "demo.metro",
+            "topic": "demo.topic.parent-walks",
+            "role": "companionship",
+            "part": "DO",
+            "mode": "LOCAL"
+          },
+          {
+            "txId": "home-03.tx.04-01",
+            "wire": "wire3",
+            "persona": "v2",
+            "human": "home-03.human.v2",
+            "pin": "city",
+            "domain": "demo.metro",
+            "topic": "demo.topic.parent-walks",
+            "role": "companionship",
+            "part": "DO",
+            "mode": "LOCAL"
+          },
+          {
+            "txId": "home-03.tx.05-01",
+            "wire": "wire4",
+            "persona": "u3",
+            "human": "home-03.human.you",
+            "pin": "city",
+            "domain": "demo.metro",
+            "topic": "demo.topic.poetry",
+            "role": "opinions",
+            "part": "EXPLORE",
+            "mode": "LOCAL"
+          },
+          {
+            "txId": "home-03.tx.06-01",
+            "wire": "wire5",
+            "persona": "v3",
+            "human": "home-03.human.v3",
+            "pin": "city",
+            "domain": "demo.metro",
+            "topic": "demo.topic.poetry",
+            "role": "opinions",
+            "part": "EXPLORE",
+            "mode": "LOCAL"
+          }
+        ],
+        "interaction": {
+          "scenarioTabs": "Proposition selector, same source catalog IDs",
+          "encounterTimeline": "Ordered scenario chooser with matched participants and timed stages",
+          "pinAndPersonaFocus": "Selectable graph nodes and their relevant connections",
+          "pause": "Page content play and pause control while tickers continue"
+        }
+      }
+    },
+    {
+      "id": "home-04",
+      "label": "Moje různé světy",
+      "headline": [
+        "Tvoje stránky",
+        "si volí vlastní místa."
+      ],
+      "description": "Podnikatelský nápad, rodinná procházka a lekce kytary patří do různých částí tvého života a města.",
+      "skin": "networking",
+      "explore": {
+        "href": "/cs/personas/",
+        "label": "Prozkoumej oddělené kontexty"
+      },
+      "scenarios": [
+        {
+          "id": "home-04.encounter.01",
+          "label": "Založit podnik",
+          "scope": "local",
+          "map": 1,
+          "context": "Obchodní čtvrť · Naživo",
+          "topic": {
+            "id": "demo.topic.startup",
+            "label": "Založit podnik",
+            "catalogId": "oz:activity:launch-a-small-business",
+            "catalogLabel": "Založit malou firmu",
+            "href": "/app/?topic=oz%3Aactivity%3Alaunch-a-small-business"
+          },
+          "identities": [
+            "collaborating"
+          ],
+          "nodes": [
+            {
+              "id": "persona-u1",
+              "kind": "persona",
+              "label": "Tvoje pracovní stránka",
+              "x": 19,
+              "y": 45,
+              "detail": "SPOLUPRACUJI",
+              "identity": "collaborating",
+              "href": "/cs/roles/collaborating/"
+            },
+            {
+              "id": "persona-v1",
+              "kind": "persona",
+              "label": "Spolupracovník",
+              "x": 81,
+              "y": 45,
+              "detail": "SPOLUPRACUJI",
+              "identity": "collaborating",
+              "href": "/cs/roles/collaborating/"
+            },
+            {
+              "id": "pin-business",
+              "kind": "place",
+              "label": "Obchodní čtvrť",
+              "x": 50,
+              "y": 47,
+              "detail": "Vybraný Pin"
+            },
+            {
+              "id": "encounter-topic",
+              "kind": "topic",
+              "label": "Založit podnik",
+              "x": 50,
+              "y": 82,
+              "detail": "Osobně",
+              "href": "/app/?topic=oz%3Aactivity%3Alaunch-a-small-business"
+            },
+            {
+              "id": "owner",
+              "kind": "human",
+              "label": "Ty",
+              "x": 19,
+              "y": 14,
+              "detail": "Jeden člověk"
+            }
+          ],
+          "edges": [
+            {
+              "from": "persona-u1",
+              "to": "pin-business",
+              "state": "possible"
+            },
+            {
+              "from": "persona-v1",
+              "to": "pin-business",
+              "state": "possible"
+            },
+            {
+              "from": "persona-u1",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "persona-v1",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "owner",
+              "to": "persona-u1",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Najdi spolupracovníka.",
+            "detail": "Tvoje pracovní Persona a možný spolupracovník si vybírají obchodní čtvrť."
+          },
+          "source": {
+            "catalog": "OZ-FOLD-CATALOG-001",
+            "section": "home",
+            "scenario": "home-04",
+            "encounter": "home-04.encounter.01",
+            "wires": [
+              "wire0",
+              "wire1"
+            ],
+            "items": [
+              "home-04.tx.01-01",
+              "home-04.tx.02-01"
+            ],
+            "active": [
+              {
+                "txId": "home-04.tx.01-01",
+                "wire": "wire0",
+                "persona": "u1",
+                "human": "home-04.human.you",
+                "pin": "business",
+                "domain": "demo.metro",
+                "topic": "demo.topic.startup",
+                "role": "collaborating",
+                "part": "DO",
+                "mode": "LOCAL"
+              },
+              {
+                "txId": "home-04.tx.02-01",
+                "wire": "wire1",
+                "persona": "v1",
+                "human": "home-04.human.v1",
+                "pin": "business",
+                "domain": "demo.metro",
+                "topic": "demo.topic.startup",
+                "role": "collaborating",
+                "part": "DO",
+                "mode": "LOCAL"
+              }
+            ]
+          },
+          "notes": [],
+          "durationMs": 4000,
+          "stages": [
+            {
+              "id": "participation",
+              "label": "Volby Persony",
+              "durationMs": 1600,
+              "edges": [
+                {
+                  "from": "owner",
+                  "to": "persona-u1",
+                  "state": "possible"
+                },
+                {
+                  "from": "owner",
+                  "to": "persona-u2",
+                  "state": "possible"
+                },
+                {
+                  "from": "owner",
+                  "to": "persona-u3",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Jeden člověk. Samostatné Persony.",
+                "detail": "Každá Persona se o zapojení rozhoduje samostatně. Přepni scénu a uvidíš jiné spojení."
+              },
+              "nodes": [
+                {
+                  "id": "owner",
+                  "kind": "human",
+                  "label": "Ty",
+                  "x": 50,
+                  "y": 20,
+                  "detail": "Jeden člověk"
+                },
+                {
+                  "id": "persona-u1",
+                  "kind": "persona",
+                  "label": "Tvoje pracovní stránka",
+                  "x": 20,
+                  "y": 56,
+                  "detail": "Samostatná Persona"
+                },
+                {
+                  "id": "persona-u2",
+                  "kind": "persona",
+                  "label": "Rodič",
+                  "x": 79,
+                  "y": 56,
+                  "detail": "Samostatná Persona"
+                },
+                {
+                  "id": "persona-u3",
+                  "kind": "persona",
+                  "label": "Student kytary",
+                  "x": 50,
+                  "y": 78,
+                  "detail": "Samostatná Persona"
+                }
+              ]
+            },
+            {
+              "id": "possibility",
+              "label": "Příležitost",
+              "durationMs": 2400,
+              "edges": [
+                {
+                  "from": "persona-u1",
+                  "to": "pin-business",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-v1",
+                  "to": "pin-business",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-u1",
+                  "to": "encounter-topic",
+                  "state": "match"
+                },
+                {
+                  "from": "persona-v1",
+                  "to": "encounter-topic",
+                  "state": "match"
+                },
+                {
+                  "from": "owner",
+                  "to": "persona-u1",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Najdi spolupracovníka.",
+                "detail": "Tvoje pracovní Persona a možný spolupracovník si vybírají obchodní čtvrť."
+              }
+            }
+          ]
+        },
+        {
+          "id": "home-04.encounter.02",
+          "label": "Rodičovské procházky",
+          "scope": "local",
+          "map": 0,
+          "context": "Moje sousedství · Naživo",
+          "topic": {
+            "id": "demo.topic.parent-walks",
+            "label": "Rodičovské procházky"
+          },
+          "identities": [
+            "companionship"
+          ],
+          "nodes": [
+            {
+              "id": "persona-u2",
+              "kind": "persona",
+              "label": "Rodič",
+              "x": 19,
+              "y": 45,
+              "detail": "SPOLEČNOST",
+              "identity": "companionship",
+              "href": "/cs/roles/companionship/"
+            },
+            {
+              "id": "persona-v2",
+              "kind": "persona",
+              "label": "Další rodič",
+              "x": 81,
+              "y": 45,
+              "detail": "SPOLEČNOST",
+              "identity": "companionship",
+              "href": "/cs/roles/companionship/"
+            },
+            {
+              "id": "pin-neighbourhood",
+              "kind": "place",
+              "label": "Moje čtvrť",
+              "x": 50,
+              "y": 47,
+              "detail": "Vybraný Pin"
+            },
+            {
+              "id": "encounter-topic",
+              "kind": "topic",
+              "label": "Rodičovské procházky",
+              "x": 50,
+              "y": 82,
+              "detail": "Osobně"
+            },
+            {
+              "id": "owner",
+              "kind": "human",
+              "label": "Ty",
+              "x": 19,
+              "y": 14,
+              "detail": "Jeden člověk"
+            }
+          ],
+          "edges": [
+            {
+              "from": "persona-u2",
+              "to": "pin-neighbourhood",
+              "state": "possible"
+            },
+            {
+              "from": "persona-v2",
+              "to": "pin-neighbourhood",
+              "state": "possible"
+            },
+            {
+              "from": "persona-u2",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "persona-v2",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "owner",
+              "to": "persona-u2",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Naplánuj něco v okolí.",
+            "detail": "Tvoje rodičovská Persona si vybírá procházku po čtvrti s dalším rodičem."
+          },
+          "source": {
+            "catalog": "OZ-FOLD-CATALOG-001",
+            "section": "home",
+            "scenario": "home-04",
+            "encounter": "home-04.encounter.02",
+            "wires": [
+              "wire2",
+              "wire3"
+            ],
+            "items": [
+              "home-04.tx.03-01",
+              "home-04.tx.04-01"
+            ],
+            "active": [
+              {
+                "txId": "home-04.tx.03-01",
+                "wire": "wire2",
+                "persona": "u2",
+                "human": "home-04.human.you",
+                "pin": "neighbourhood",
+                "domain": "demo.metro",
+                "topic": "demo.topic.parent-walks",
+                "role": "companionship",
+                "part": "DO",
+                "mode": "LOCAL"
+              },
+              {
+                "txId": "home-04.tx.04-01",
+                "wire": "wire3",
+                "persona": "v2",
+                "human": "home-04.human.v2",
+                "pin": "neighbourhood",
+                "domain": "demo.metro",
+                "topic": "demo.topic.parent-walks",
+                "role": "companionship",
+                "part": "DO",
+                "mode": "LOCAL"
+              }
+            ]
+          },
+          "notes": [],
+          "durationMs": 4000,
+          "stages": [
+            {
+              "id": "participation",
+              "label": "Volby Persony",
+              "durationMs": 1600,
+              "edges": [
+                {
+                  "from": "owner",
+                  "to": "persona-u1",
+                  "state": "possible"
+                },
+                {
+                  "from": "owner",
+                  "to": "persona-u2",
+                  "state": "possible"
+                },
+                {
+                  "from": "owner",
+                  "to": "persona-u3",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Jeden člověk. Samostatné Persony.",
+                "detail": "Každá Persona se o zapojení rozhoduje samostatně. Přepni scénu a uvidíš jiné spojení."
+              },
+              "nodes": [
+                {
+                  "id": "owner",
+                  "kind": "human",
+                  "label": "Ty",
+                  "x": 50,
+                  "y": 20,
+                  "detail": "Jeden člověk"
+                },
+                {
+                  "id": "persona-u1",
+                  "kind": "persona",
+                  "label": "Tvoje pracovní stránka",
+                  "x": 20,
+                  "y": 56,
+                  "detail": "Samostatná Persona"
+                },
+                {
+                  "id": "persona-u2",
+                  "kind": "persona",
+                  "label": "Rodič",
+                  "x": 79,
+                  "y": 56,
+                  "detail": "Samostatná Persona"
+                },
+                {
+                  "id": "persona-u3",
+                  "kind": "persona",
+                  "label": "Student kytary",
+                  "x": 50,
+                  "y": 78,
+                  "detail": "Samostatná Persona"
+                }
+              ]
+            },
+            {
+              "id": "possibility",
+              "label": "Příležitost",
+              "durationMs": 2400,
+              "edges": [
+                {
+                  "from": "persona-u2",
+                  "to": "pin-neighbourhood",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-v2",
+                  "to": "pin-neighbourhood",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-u2",
+                  "to": "encounter-topic",
+                  "state": "match"
+                },
+                {
+                  "from": "persona-v2",
+                  "to": "encounter-topic",
+                  "state": "match"
+                },
+                {
+                  "from": "owner",
+                  "to": "persona-u2",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Naplánuj něco v okolí.",
+                "detail": "Tvoje rodičovská Persona si vybírá procházku po čtvrti s dalším rodičem."
+              }
+            }
+          ]
+        },
+        {
+          "id": "home-04.encounter.03",
+          "label": "Kytara",
+          "scope": "local",
+          "map": 1,
+          "context": "Východní čtvrť · Naživo",
+          "topic": {
+            "id": "demo.topic.guitar",
+            "label": "Kytara",
+            "catalogId": "oz:od:40070506007000000",
+            "catalogLabel": "Kytara",
+            "href": "/app/?topic=oz%3Aod%3A40070506007000000"
+          },
+          "identities": [
+            "learning",
+            "expertise"
+          ],
+          "nodes": [
+            {
+              "id": "persona-u3",
+              "kind": "persona",
+              "label": "Student kytary",
+              "x": 19,
+              "y": 45,
+              "detail": "UČÍM SE",
+              "identity": "learning",
+              "href": "/cs/roles/learning/"
+            },
+            {
+              "id": "persona-v3",
+              "kind": "persona",
+              "label": "Kytarista",
+              "x": 81,
+              "y": 45,
+              "detail": "ODBORNOST",
+              "identity": "expertise",
+              "href": "/cs/roles/expertise/"
+            },
+            {
+              "id": "pin-east",
+              "kind": "place",
+              "label": "Východní čtvrť",
+              "x": 50,
+              "y": 47,
+              "detail": "Vybraný Pin"
+            },
+            {
+              "id": "encounter-topic",
+              "kind": "topic",
+              "label": "Kytara",
+              "x": 50,
+              "y": 82,
+              "detail": "Osobně",
+              "href": "/app/?topic=oz%3Aod%3A40070506007000000"
+            },
+            {
+              "id": "owner",
+              "kind": "human",
+              "label": "Ty",
+              "x": 19,
+              "y": 14,
+              "detail": "Jeden člověk"
+            }
+          ],
+          "edges": [
+            {
+              "from": "persona-u3",
+              "to": "pin-east",
+              "state": "possible"
+            },
+            {
+              "from": "persona-v3",
+              "to": "pin-east",
+              "state": "possible"
+            },
+            {
+              "from": "persona-u3",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "persona-v3",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "owner",
+              "to": "persona-u3",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Nauč se akord.",
+            "detail": "Tvoje kytarová Persona ve východní čtvrti najde někoho, kdo jí akord vysvětlí."
+          },
+          "source": {
+            "catalog": "OZ-FOLD-CATALOG-001",
+            "section": "home",
+            "scenario": "home-04",
+            "encounter": "home-04.encounter.03",
+            "wires": [
+              "wire4",
+              "wire5"
+            ],
+            "items": [
+              "home-04.tx.05-01",
+              "home-04.tx.06-01"
+            ],
+            "active": [
+              {
+                "txId": "home-04.tx.05-01",
+                "wire": "wire4",
+                "persona": "u3",
+                "human": "home-04.human.you",
+                "pin": "east",
+                "domain": "demo.metro",
+                "topic": "demo.topic.guitar",
+                "role": "learning",
+                "part": "EXPLORE",
+                "mode": "LOCAL"
+              },
+              {
+                "txId": "home-04.tx.06-01",
+                "wire": "wire5",
+                "persona": "v3",
+                "human": "home-04.human.v3",
+                "pin": "east",
+                "domain": "demo.metro",
+                "topic": "demo.topic.guitar",
+                "role": "expertise",
+                "part": "EXPLORE",
+                "mode": "LOCAL"
+              }
+            ]
+          },
+          "notes": [],
+          "durationMs": 4000,
+          "stages": [
+            {
+              "id": "participation",
+              "label": "Volby Persony",
+              "durationMs": 1600,
+              "edges": [
+                {
+                  "from": "owner",
+                  "to": "persona-u1",
+                  "state": "possible"
+                },
+                {
+                  "from": "owner",
+                  "to": "persona-u2",
+                  "state": "possible"
+                },
+                {
+                  "from": "owner",
+                  "to": "persona-u3",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Jeden člověk. Samostatné Persony.",
+                "detail": "Každá Persona se o zapojení rozhoduje samostatně. Přepni scénu a uvidíš jiné spojení."
+              },
+              "nodes": [
+                {
+                  "id": "owner",
+                  "kind": "human",
+                  "label": "Ty",
+                  "x": 50,
+                  "y": 20,
+                  "detail": "Jeden člověk"
+                },
+                {
+                  "id": "persona-u1",
+                  "kind": "persona",
+                  "label": "Tvoje pracovní stránka",
+                  "x": 20,
+                  "y": 56,
+                  "detail": "Samostatná Persona"
+                },
+                {
+                  "id": "persona-u2",
+                  "kind": "persona",
+                  "label": "Rodič",
+                  "x": 79,
+                  "y": 56,
+                  "detail": "Samostatná Persona"
+                },
+                {
+                  "id": "persona-u3",
+                  "kind": "persona",
+                  "label": "Student kytary",
+                  "x": 50,
+                  "y": 78,
+                  "detail": "Samostatná Persona"
+                }
+              ]
+            },
+            {
+              "id": "possibility",
+              "label": "Příležitost",
+              "durationMs": 2400,
+              "edges": [
+                {
+                  "from": "persona-u3",
+                  "to": "pin-east",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-v3",
+                  "to": "pin-east",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-u3",
+                  "to": "encounter-topic",
+                  "state": "match"
+                },
+                {
+                  "from": "persona-v3",
+                  "to": "encounter-topic",
+                  "state": "match"
+                },
+                {
+                  "from": "owner",
+                  "to": "persona-u3",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Nauč se akord.",
+                "detail": "Tvoje kytarová Persona ve východní čtvrti najde někoho, kdo jí akord vysvětlí."
+              }
+            }
+          ]
+        }
+      ],
+      "source": {
+        "catalog": "OZ-FOLD-CATALOG-001",
+        "section": "home",
+        "scenario": "home-04",
+        "configuration": {
+          "seed": 1051,
+          "personas": [
+            {
+              "id": "u1",
+              "color": "#a6dc87",
+              "side": "left",
+              "face": 2,
+              "variant": 1,
+              "owner": "you",
+              "index": 1,
+              "labelKey": "home-04.persona.u1.name"
+            },
+            {
+              "id": "u2",
+              "color": "#c9b9f0",
+              "side": "left",
+              "face": 2,
+              "variant": 2,
+              "owner": "you",
+              "index": 2,
+              "labelKey": "home-04.persona.u2.name"
+            },
+            {
+              "id": "u3",
+              "color": "#e3c481",
+              "side": "left",
+              "face": 2,
+              "variant": 3,
+              "owner": "you",
+              "index": 3,
+              "labelKey": "home-04.persona.u3.name"
+            },
+            {
+              "id": "v1",
+              "color": "#a0c5d9",
+              "side": "right",
+              "face": 0,
+              "variant": 2,
+              "owner": "v1",
+              "index": 1,
+              "labelKey": "home-04.persona.v1.name"
+            },
+            {
+              "id": "v2",
+              "color": "#b7cda7",
+              "side": "right",
+              "face": 4,
+              "variant": 2,
+              "owner": "v2",
+              "index": 2,
+              "labelKey": "home-04.persona.v2.name"
+            },
+            {
+              "id": "v3",
+              "color": "#c9b9f0",
+              "side": "right",
+              "face": 3,
+              "variant": 2,
+              "owner": "v3",
+              "index": 3,
+              "labelKey": "home-04.persona.v3.name"
+            }
+          ],
+          "pins": [
+            {
+              "id": "business",
+              "land": "business",
+              "icon": "",
+              "r": 0.19,
+              "labelKey": "home-04.pin.business.label"
+            },
+            {
+              "id": "neighbourhood",
+              "land": "park",
+              "icon": "",
+              "r": 0.2,
+              "labelKey": "home-04.pin.neighbourhood.label"
+            },
+            {
+              "id": "east",
+              "land": "cafe",
+              "icon": "",
+              "r": 0.19,
+              "labelKey": "home-04.pin.east.label"
+            }
+          ],
+          "order": [
+            "business",
+            "neighbourhood",
+            "east"
+          ],
+          "links": [
+            {
+              "id": "wire0",
+              "person": "u1",
+              "pin": "business",
+              "side": "left",
+              "items": [
+                {
+                  "what": "STARTUP",
+                  "role": "creating",
+                  "sym": "work",
+                  "color": "#94baff",
+                  "mode": "LOCAL",
+                  "refinement": "COLLABORATING",
+                  "txId": "home-04.tx.01-01",
+                  "topicId": "demo.topic.startup",
+                  "interest": "DO",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "home-04.human.you"
+            },
+            {
+              "id": "wire1",
+              "person": "v1",
+              "pin": "business",
+              "side": "right",
+              "items": [
+                {
+                  "what": "STARTUP",
+                  "role": "creating",
+                  "sym": "work",
+                  "color": "#94baff",
+                  "mode": "LOCAL",
+                  "refinement": "COLLABORATING",
+                  "txId": "home-04.tx.02-01",
+                  "topicId": "demo.topic.startup",
+                  "interest": "DO",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "home-04.human.v1"
+            },
+            {
+              "id": "wire2",
+              "person": "u2",
+              "pin": "neighbourhood",
+              "side": "left",
+              "items": [
+                {
+                  "what": "PARENT WALKS",
+                  "role": "connecting",
+                  "sym": "family",
+                  "color": "#c9b9f0",
+                  "mode": "LOCAL",
+                  "refinement": "COMPANIONSHIP",
+                  "txId": "home-04.tx.03-01",
+                  "topicId": "demo.topic.parent-walks",
+                  "interest": "DO",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "home-04.human.you"
+            },
+            {
+              "id": "wire3",
+              "person": "v2",
+              "pin": "neighbourhood",
+              "side": "right",
+              "items": [
+                {
+                  "what": "PARENT WALKS",
+                  "role": "connecting",
+                  "sym": "family",
+                  "color": "#c9b9f0",
+                  "mode": "LOCAL",
+                  "refinement": "COMPANIONSHIP",
+                  "txId": "home-04.tx.04-01",
+                  "topicId": "demo.topic.parent-walks",
+                  "interest": "DO",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "home-04.human.v2"
+            },
+            {
+              "id": "wire4",
+              "person": "u3",
+              "pin": "east",
+              "side": "left",
+              "items": [
+                {
+                  "what": "GUITAR",
+                  "role": "exploring",
+                  "sym": "learn",
+                  "color": "#8cd4e9",
+                  "mode": "LOCAL",
+                  "refinement": "LEARNING",
+                  "txId": "home-04.tx.05-01",
+                  "topicId": "demo.topic.guitar",
+                  "interest": "EXPLORE",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "home-04.human.you"
+            },
+            {
+              "id": "wire5",
+              "person": "v3",
+              "pin": "east",
+              "side": "right",
+              "items": [
+                {
+                  "what": "GUITAR",
+                  "role": "offering",
+                  "sym": "learn",
+                  "color": "#8cd4e9",
+                  "mode": "LOCAL",
+                  "refinement": "EXPERTISE",
+                  "txId": "home-04.tx.06-01",
+                  "topicId": "demo.topic.guitar",
+                  "interest": "EXPLORE",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "home-04.human.v3"
+            }
+          ],
+          "ownerView": true,
+          "river": true,
+          "catalogId": "home-04",
+          "editorial": {
+            "title_key": "home-04.title",
+            "caption_key": "home-04.caption",
+            "secondary_caption_key": "home-04.secondary-caption",
+            "story_key": "home-04.story",
+            "realization_key": "home-04.realization",
+            "selection_reason_key": "home-04.selection-reason",
+            "accessible_summary_key": "home-04.accessible-summary"
+          },
+          "encounterOrder": [
+            {
+              "id": "home-04.encounter.01",
+              "items": [
+                "home-04.tx.01-01",
+                "home-04.tx.02-01"
+              ],
+              "wires": [
+                "wire0",
+                "wire1"
+              ]
+            },
+            {
+              "id": "home-04.encounter.02",
+              "items": [
+                "home-04.tx.03-01",
+                "home-04.tx.04-01"
+              ],
+              "wires": [
+                "wire2",
+                "wire3"
+              ]
+            },
+            {
+              "id": "home-04.encounter.03",
+              "items": [
+                "home-04.tx.05-01",
+                "home-04.tx.06-01"
+              ],
+              "wires": [
+                "wire4",
+                "wire5"
+              ]
+            }
+          ]
+        },
+        "editorial": {
+          "title": "My different worlds",
+          "caption": "Each side of me can choose its own places.",
+          "secondary_caption": "Your private view · separate Personas.",
+          "story": "Your business Persona looks for a collaborator in the business district. Your parent Persona wants a neighbourhood walk. Your music Persona wants guitar guidance in the east district.",
+          "realization": "Different Personas can have different interests, peers and geographic scopes.",
+          "selection_reason": "The three parallel contexts extend the preceding tab by changing geography while keeping the ownership cue familiar.",
+          "accessible_summary": "Your business Persona looks for a collaborator in the business district. Your parent Persona wants a neighbourhood walk. Your music Persona wants guitar guidance in the east district. This is a fictional illustration, not live network activity."
+        },
+        "humanLabels": {
+          "you": "You",
+          "v1": "Collaborator",
+          "v2": "Parent peer",
+          "v3": "Guitar player"
+        },
+        "personaLabels": {
+          "u1": "Business self",
+          "u2": "Parent",
+          "u3": "Guitar learner",
+          "v1": "Collaborator",
+          "v2": "Parent peer",
+          "v3": "Guitar player"
+        },
+        "placeLabels": {
+          "business": "Business district",
+          "neighbourhood": "My neighbourhood",
+          "east": "East district"
+        },
+        "branches": [],
+        "participation": [
+          {
+            "txId": "home-04.tx.01-01",
+            "wire": "wire0",
+            "persona": "u1",
+            "human": "home-04.human.you",
+            "pin": "business",
+            "domain": "demo.metro",
+            "topic": "demo.topic.startup",
+            "role": "collaborating",
+            "part": "DO",
+            "mode": "LOCAL"
+          },
+          {
+            "txId": "home-04.tx.02-01",
+            "wire": "wire1",
+            "persona": "v1",
+            "human": "home-04.human.v1",
+            "pin": "business",
+            "domain": "demo.metro",
+            "topic": "demo.topic.startup",
+            "role": "collaborating",
+            "part": "DO",
+            "mode": "LOCAL"
+          },
+          {
+            "txId": "home-04.tx.03-01",
+            "wire": "wire2",
+            "persona": "u2",
+            "human": "home-04.human.you",
+            "pin": "neighbourhood",
+            "domain": "demo.metro",
+            "topic": "demo.topic.parent-walks",
+            "role": "companionship",
+            "part": "DO",
+            "mode": "LOCAL"
+          },
+          {
+            "txId": "home-04.tx.04-01",
+            "wire": "wire3",
+            "persona": "v2",
+            "human": "home-04.human.v2",
+            "pin": "neighbourhood",
+            "domain": "demo.metro",
+            "topic": "demo.topic.parent-walks",
+            "role": "companionship",
+            "part": "DO",
+            "mode": "LOCAL"
+          },
+          {
+            "txId": "home-04.tx.05-01",
+            "wire": "wire4",
+            "persona": "u3",
+            "human": "home-04.human.you",
+            "pin": "east",
+            "domain": "demo.metro",
+            "topic": "demo.topic.guitar",
+            "role": "learning",
+            "part": "EXPLORE",
+            "mode": "LOCAL"
+          },
+          {
+            "txId": "home-04.tx.06-01",
+            "wire": "wire5",
+            "persona": "v3",
+            "human": "home-04.human.v3",
+            "pin": "east",
+            "domain": "demo.metro",
+            "topic": "demo.topic.guitar",
+            "role": "expertise",
+            "part": "EXPLORE",
+            "mode": "LOCAL"
+          }
+        ],
+        "interaction": {
+          "scenarioTabs": "Proposition selector, same source catalog IDs",
+          "encounterTimeline": "Ordered scenario chooser with matched participants and timed stages",
+          "pinAndPersonaFocus": "Selectable graph nodes and their relevant connections",
+          "pause": "Page content play and pause control while tickers continue"
+        }
+      }
+    },
+    {
+      "id": "home-05",
+      "label": "Sdílené světy",
+      "headline": [
+        "Světy",
+        "se protnou."
+      ],
+      "description": "Lidé, kteří chtějí venčit psa, mohou zároveň tvořit na druhém konci města. Každé spojení má vlastní důvod.",
+      "skin": "off-leash",
+      "explore": {
+        "href": "/cs/open-horizons/",
+        "label": "Prozkoumej společné světy"
+      },
+      "scenarios": [
+        {
+          "id": "home-05.encounter.01",
+          "label": "Venčení psa",
+          "scope": "local",
+          "map": 0,
+          "context": "Moje sousedství · Naživo",
+          "topic": {
+            "id": "demo.topic.dog-walk",
+            "label": "Venčení psa",
+            "catalogId": "oz:activity:walk-the-dogs",
+            "catalogLabel": "Vyvenčit psy",
+            "href": "/app/?topic=oz%3Aactivity%3Awalk-the-dogs"
+          },
+          "identities": [
+            "companionship"
+          ],
+          "nodes": [
+            {
+              "id": "persona-u1",
+              "kind": "participant",
+              "label": "Ty",
+              "x": 19,
+              "y": 22,
+              "detail": "SPOLEČNOST",
+              "identity": "companionship",
+              "href": "/cs/roles/companionship/"
+            },
+            {
+              "id": "persona-a",
+              "kind": "participant",
+              "label": "Lea",
+              "x": 81,
+              "y": 22,
+              "detail": "SPOLEČNOST",
+              "identity": "companionship",
+              "href": "/cs/roles/companionship/"
+            },
+            {
+              "id": "pin-quarter",
+              "kind": "place",
+              "label": "Moje čtvrť",
+              "x": 39,
+              "y": 53,
+              "detail": "Vybraný Pin"
+            },
+            {
+              "id": "pin-city",
+              "kind": "place",
+              "label": "Centrum města",
+              "x": 68,
+              "y": 53,
+              "detail": "Vybraný Pin"
+            },
+            {
+              "id": "encounter-topic",
+              "kind": "topic",
+              "label": "Venčení psa",
+              "x": 50,
+              "y": 82,
+              "detail": "Osobně",
+              "href": "/app/?topic=oz%3Aactivity%3Awalk-the-dogs"
+            },
+            {
+              "id": "persona-b",
+              "kind": "participant",
+              "label": "Alex",
+              "x": 78,
+              "y": 74,
+              "detail": "Oddělená účast"
+            }
+          ],
+          "edges": [
+            {
+              "from": "persona-u1",
+              "to": "pin-quarter",
+              "state": "possible"
+            },
+            {
+              "from": "persona-a",
+              "to": "pin-quarter",
+              "state": "possible"
+            },
+            {
+              "from": "persona-u1",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "persona-a",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "persona-b",
+              "to": "pin-city",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Projděte se s Leou.",
+            "detail": "S Leou si vybíráte procházku se psem ve čtvrti."
+          },
+          "source": {
+            "catalog": "OZ-FOLD-CATALOG-001",
+            "section": "home",
+            "scenario": "home-05",
+            "encounter": "home-05.encounter.01",
+            "wires": [
+              "wire0",
+              "wire1"
+            ],
+            "items": [
+              "home-05.tx.01-01",
+              "home-05.tx.02-01"
+            ],
+            "active": [
+              {
+                "txId": "home-05.tx.01-01",
+                "wire": "wire0",
+                "persona": "u1",
+                "human": "home-05.human.you",
+                "pin": "quarter",
+                "domain": "demo.metro",
+                "topic": "demo.topic.dog-walk",
+                "role": "companionship",
+                "part": "DO",
+                "mode": "LOCAL"
+              },
+              {
+                "txId": "home-05.tx.02-01",
+                "wire": "wire1",
+                "persona": "a",
+                "human": "home-05.human.a",
+                "pin": "quarter",
+                "domain": "demo.metro",
+                "topic": "demo.topic.dog-walk",
+                "role": "companionship",
+                "part": "DO",
+                "mode": "LOCAL"
+              }
+            ]
+          },
+          "notes": [],
+          "durationMs": 4100,
+          "stages": [
+            {
+              "id": "participation",
+              "label": "Sdílené světy",
+              "durationMs": 1700,
+              "edges": [
+                {
+                  "from": "persona-u1",
+                  "to": "pin-quarter",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-a",
+                  "to": "pin-quarter",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-a",
+                  "to": "pin-city",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-b",
+                  "to": "pin-city",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-c",
+                  "to": "pin-quarter",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-c",
+                  "to": "pin-city",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Dva světy se protnou.",
+                "detail": "Lea a Mo sdílejí procházky i zpěv. Alex se do hudebního kontextu zapojuje samostatně."
+              },
+              "nodes": [
+                {
+                  "id": "persona-u1",
+                  "kind": "participant",
+                  "label": "Ty",
+                  "x": 18,
+                  "y": 20
+                },
+                {
+                  "id": "persona-a",
+                  "kind": "participant",
+                  "label": "Lea",
+                  "x": 52,
+                  "y": 20
+                },
+                {
+                  "id": "persona-b",
+                  "kind": "participant",
+                  "label": "Alex",
+                  "x": 81,
+                  "y": 20
+                },
+                {
+                  "id": "persona-c",
+                  "kind": "participant",
+                  "label": "Mo",
+                  "x": 18,
+                  "y": 74
+                },
+                {
+                  "id": "pin-quarter",
+                  "kind": "place",
+                  "label": "Moje čtvrť",
+                  "x": 48,
+                  "y": 70,
+                  "detail": "Venčení psa"
+                },
+                {
+                  "id": "pin-city",
+                  "kind": "place",
+                  "label": "Centrum města",
+                  "x": 81,
+                  "y": 70,
+                  "detail": "Zpěv"
+                }
+              ]
+            },
+            {
+              "id": "possibility",
+              "label": "Příležitost",
+              "durationMs": 2400,
+              "edges": [
+                {
+                  "from": "persona-u1",
+                  "to": "pin-quarter",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-a",
+                  "to": "pin-quarter",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-u1",
+                  "to": "encounter-topic",
+                  "state": "match"
+                },
+                {
+                  "from": "persona-a",
+                  "to": "encounter-topic",
+                  "state": "match"
+                },
+                {
+                  "from": "persona-b",
+                  "to": "pin-city",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Projděte se s Leou.",
+                "detail": "S Leou si vybíráte procházku se psem ve čtvrti."
+              }
+            }
+          ]
+        },
+        {
+          "id": "home-05.encounter.02",
+          "label": "Zpěv",
+          "scope": "local",
+          "map": 1,
+          "context": "Centrum města · Naživo",
+          "topic": {
+            "id": "demo.topic.singing",
+            "label": "Zpěv"
+          },
+          "identities": [
+            "companionship"
+          ],
+          "nodes": [
+            {
+              "id": "persona-a",
+              "kind": "participant",
+              "label": "Lea",
+              "x": 19,
+              "y": 22,
+              "detail": "SPOLEČNOST",
+              "identity": "companionship",
+              "href": "/cs/roles/companionship/"
+            },
+            {
+              "id": "persona-b",
+              "kind": "participant",
+              "label": "Alex",
+              "x": 81,
+              "y": 22,
+              "detail": "SPOLEČNOST",
+              "identity": "companionship",
+              "href": "/cs/roles/companionship/"
+            },
+            {
+              "id": "pin-city",
+              "kind": "place",
+              "label": "Centrum města",
+              "x": 39,
+              "y": 53,
+              "detail": "Vybraný Pin"
+            },
+            {
+              "id": "pin-quarter",
+              "kind": "place",
+              "label": "Moje čtvrť",
+              "x": 68,
+              "y": 53,
+              "detail": "Vybraný Pin"
+            },
+            {
+              "id": "encounter-topic",
+              "kind": "topic",
+              "label": "Zpěv",
+              "x": 50,
+              "y": 82,
+              "detail": "Osobně"
+            },
+            {
+              "id": "persona-u1",
+              "kind": "participant",
+              "label": "Ty",
+              "x": 78,
+              "y": 74,
+              "detail": "Oddělená účast"
+            }
+          ],
+          "edges": [
+            {
+              "from": "persona-a",
+              "to": "pin-city",
+              "state": "possible"
+            },
+            {
+              "from": "persona-b",
+              "to": "pin-city",
+              "state": "possible"
+            },
+            {
+              "from": "persona-a",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "persona-b",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "persona-u1",
+              "to": "pin-quarter",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Zazpívej si ve městě.",
+            "detail": "Lea a Alex chtějí zpívat v centru. Mo se také zapojuje do hudebního kontextu."
+          },
+          "source": {
+            "catalog": "OZ-FOLD-CATALOG-001",
+            "section": "home",
+            "scenario": "home-05",
+            "encounter": "home-05.encounter.02",
+            "wires": [
+              "wire2",
+              "wire3"
+            ],
+            "items": [
+              "home-05.tx.03-01",
+              "home-05.tx.04-01"
+            ],
+            "active": [
+              {
+                "txId": "home-05.tx.03-01",
+                "wire": "wire2",
+                "persona": "a",
+                "human": "home-05.human.a",
+                "pin": "city",
+                "domain": "demo.metro",
+                "topic": "demo.topic.singing",
+                "role": "companionship",
+                "part": "DO",
+                "mode": "LOCAL"
+              },
+              {
+                "txId": "home-05.tx.04-01",
+                "wire": "wire3",
+                "persona": "b",
+                "human": "home-05.human.b",
+                "pin": "city",
+                "domain": "demo.metro",
+                "topic": "demo.topic.singing",
+                "role": "companionship",
+                "part": "DO",
+                "mode": "LOCAL"
+              }
+            ]
+          },
+          "notes": [],
+          "durationMs": 4100,
+          "stages": [
+            {
+              "id": "participation",
+              "label": "Sdílené světy",
+              "durationMs": 1700,
+              "edges": [
+                {
+                  "from": "persona-u1",
+                  "to": "pin-quarter",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-a",
+                  "to": "pin-quarter",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-a",
+                  "to": "pin-city",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-b",
+                  "to": "pin-city",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-c",
+                  "to": "pin-quarter",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-c",
+                  "to": "pin-city",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Dva světy se protnou.",
+                "detail": "Lea a Mo sdílejí procházky i zpěv. Alex se do hudebního kontextu zapojuje samostatně."
+              },
+              "nodes": [
+                {
+                  "id": "persona-u1",
+                  "kind": "participant",
+                  "label": "Ty",
+                  "x": 18,
+                  "y": 20
+                },
+                {
+                  "id": "persona-a",
+                  "kind": "participant",
+                  "label": "Lea",
+                  "x": 52,
+                  "y": 20
+                },
+                {
+                  "id": "persona-b",
+                  "kind": "participant",
+                  "label": "Alex",
+                  "x": 81,
+                  "y": 20
+                },
+                {
+                  "id": "persona-c",
+                  "kind": "participant",
+                  "label": "Mo",
+                  "x": 18,
+                  "y": 74
+                },
+                {
+                  "id": "pin-quarter",
+                  "kind": "place",
+                  "label": "Moje čtvrť",
+                  "x": 48,
+                  "y": 70,
+                  "detail": "Venčení psa"
+                },
+                {
+                  "id": "pin-city",
+                  "kind": "place",
+                  "label": "Centrum města",
+                  "x": 81,
+                  "y": 70,
+                  "detail": "Zpěv"
+                }
+              ]
+            },
+            {
+              "id": "possibility",
+              "label": "Příležitost",
+              "durationMs": 2400,
+              "edges": [
+                {
+                  "from": "persona-a",
+                  "to": "pin-city",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-b",
+                  "to": "pin-city",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-a",
+                  "to": "encounter-topic",
+                  "state": "match"
+                },
+                {
+                  "from": "persona-b",
+                  "to": "encounter-topic",
+                  "state": "match"
+                },
+                {
+                  "from": "persona-u1",
+                  "to": "pin-quarter",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Zazpívej si ve městě.",
+                "detail": "Lea a Alex chtějí zpívat v centru. Mo se také zapojuje do hudebního kontextu."
+              }
+            }
+          ]
+        },
+        {
+          "id": "home-05.encounter.03",
+          "label": "Venčení psa",
+          "scope": "local",
+          "map": 0,
+          "context": "Moje sousedství · Naživo",
+          "topic": {
+            "id": "demo.topic.dog-walk",
+            "label": "Venčení psa",
+            "catalogId": "oz:activity:walk-the-dogs",
+            "catalogLabel": "Vyvenčit psy",
+            "href": "/app/?topic=oz%3Aactivity%3Awalk-the-dogs"
+          },
+          "identities": [
+            "companionship"
+          ],
+          "nodes": [
+            {
+              "id": "persona-u1",
+              "kind": "participant",
+              "label": "Ty",
+              "x": 19,
+              "y": 22,
+              "detail": "SPOLEČNOST",
+              "identity": "companionship",
+              "href": "/cs/roles/companionship/"
+            },
+            {
+              "id": "persona-c",
+              "kind": "participant",
+              "label": "Mo",
+              "x": 81,
+              "y": 22,
+              "detail": "SPOLEČNOST",
+              "identity": "companionship",
+              "href": "/cs/roles/companionship/"
+            },
+            {
+              "id": "pin-quarter",
+              "kind": "place",
+              "label": "Moje čtvrť",
+              "x": 39,
+              "y": 53,
+              "detail": "Vybraný Pin"
+            },
+            {
+              "id": "pin-city",
+              "kind": "place",
+              "label": "Centrum města",
+              "x": 68,
+              "y": 53,
+              "detail": "Vybraný Pin"
+            },
+            {
+              "id": "encounter-topic",
+              "kind": "topic",
+              "label": "Venčení psa",
+              "x": 50,
+              "y": 82,
+              "detail": "Osobně",
+              "href": "/app/?topic=oz%3Aactivity%3Awalk-the-dogs"
+            },
+            {
+              "id": "persona-a",
+              "kind": "participant",
+              "label": "Lea",
+              "x": 78,
+              "y": 74,
+              "detail": "Oddělená účast"
+            }
+          ],
+          "edges": [
+            {
+              "from": "persona-u1",
+              "to": "pin-quarter",
+              "state": "possible"
+            },
+            {
+              "from": "persona-c",
+              "to": "pin-quarter",
+              "state": "possible"
+            },
+            {
+              "from": "persona-u1",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "persona-c",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "persona-a",
+              "to": "pin-quarter",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Nebo se projdi s Mo.",
+            "detail": "Mo je další samostatná možnost v okolí. Každá dvojice se sama rozhodne, zda se zapojit."
+          },
+          "source": {
+            "catalog": "OZ-FOLD-CATALOG-001",
+            "section": "home",
+            "scenario": "home-05",
+            "encounter": "home-05.encounter.03",
+            "wires": [
+              "wire0",
+              "wire4"
+            ],
+            "items": [
+              "home-05.tx.01-01",
+              "home-05.tx.05-01"
+            ],
+            "active": [
+              {
+                "txId": "home-05.tx.01-01",
+                "wire": "wire0",
+                "persona": "u1",
+                "human": "home-05.human.you",
+                "pin": "quarter",
+                "domain": "demo.metro",
+                "topic": "demo.topic.dog-walk",
+                "role": "companionship",
+                "part": "DO",
+                "mode": "LOCAL"
+              },
+              {
+                "txId": "home-05.tx.05-01",
+                "wire": "wire4",
+                "persona": "c",
+                "human": "home-05.human.c",
+                "pin": "quarter",
+                "domain": "demo.metro",
+                "topic": "demo.topic.dog-walk",
+                "role": "companionship",
+                "part": "DO",
+                "mode": "LOCAL"
+              }
+            ]
+          },
+          "notes": [],
+          "durationMs": 4100,
+          "stages": [
+            {
+              "id": "participation",
+              "label": "Sdílené světy",
+              "durationMs": 1700,
+              "edges": [
+                {
+                  "from": "persona-u1",
+                  "to": "pin-quarter",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-a",
+                  "to": "pin-quarter",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-a",
+                  "to": "pin-city",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-b",
+                  "to": "pin-city",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-c",
+                  "to": "pin-quarter",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-c",
+                  "to": "pin-city",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Dva světy se protnou.",
+                "detail": "Lea a Mo sdílejí procházky i zpěv. Alex se do hudebního kontextu zapojuje samostatně."
+              },
+              "nodes": [
+                {
+                  "id": "persona-u1",
+                  "kind": "participant",
+                  "label": "Ty",
+                  "x": 18,
+                  "y": 20
+                },
+                {
+                  "id": "persona-a",
+                  "kind": "participant",
+                  "label": "Lea",
+                  "x": 52,
+                  "y": 20
+                },
+                {
+                  "id": "persona-b",
+                  "kind": "participant",
+                  "label": "Alex",
+                  "x": 81,
+                  "y": 20
+                },
+                {
+                  "id": "persona-c",
+                  "kind": "participant",
+                  "label": "Mo",
+                  "x": 18,
+                  "y": 74
+                },
+                {
+                  "id": "pin-quarter",
+                  "kind": "place",
+                  "label": "Moje čtvrť",
+                  "x": 48,
+                  "y": 70,
+                  "detail": "Venčení psa"
+                },
+                {
+                  "id": "pin-city",
+                  "kind": "place",
+                  "label": "Centrum města",
+                  "x": 81,
+                  "y": 70,
+                  "detail": "Zpěv"
+                }
+              ]
+            },
+            {
+              "id": "possibility",
+              "label": "Příležitost",
+              "durationMs": 2400,
+              "edges": [
+                {
+                  "from": "persona-u1",
+                  "to": "pin-quarter",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-c",
+                  "to": "pin-quarter",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-u1",
+                  "to": "encounter-topic",
+                  "state": "match"
+                },
+                {
+                  "from": "persona-c",
+                  "to": "encounter-topic",
+                  "state": "match"
+                },
+                {
+                  "from": "persona-a",
+                  "to": "pin-quarter",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Nebo se projdi s Mo.",
+                "detail": "Mo je další samostatná možnost v okolí. Každá dvojice se sama rozhodne, zda se zapojit."
+              }
+            }
+          ]
+        }
+      ],
+      "source": {
+        "catalog": "OZ-FOLD-CATALOG-001",
+        "section": "home",
+        "scenario": "home-05",
+        "configuration": {
+          "seed": 1068,
+          "personas": [
+            {
+              "id": "u1",
+              "color": "#e4d59e",
+              "side": "left",
+              "face": null,
+              "variant": 0,
+              "owner": "you",
+              "index": 1,
+              "labelKey": "home-05.persona.u1.name"
+            },
+            {
+              "id": "a",
+              "color": "#b7cda7",
+              "side": "right",
+              "face": 1,
+              "variant": 2,
+              "owner": "a",
+              "index": 1,
+              "labelKey": "home-05.persona.a.name"
+            },
+            {
+              "id": "b",
+              "color": "#c9b9f0",
+              "side": "right",
+              "face": 3,
+              "variant": 3,
+              "owner": "b",
+              "index": 2,
+              "labelKey": "home-05.persona.b.name"
+            },
+            {
+              "id": "c",
+              "color": "#a0c5d9",
+              "side": "right",
+              "face": 5,
+              "variant": 1,
+              "owner": "c",
+              "index": 3,
+              "labelKey": "home-05.persona.c.name"
+            }
+          ],
+          "pins": [
+            {
+              "id": "quarter",
+              "land": "park",
+              "icon": "",
+              "r": 0.19,
+              "labelKey": "home-05.pin.quarter.label"
+            },
+            {
+              "id": "city",
+              "land": "cafe",
+              "icon": "",
+              "r": 0.19,
+              "labelKey": "home-05.pin.city.label"
+            }
+          ],
+          "order": [
+            "quarter",
+            "city"
+          ],
+          "links": [
+            {
+              "id": "wire0",
+              "person": "u1",
+              "pin": "quarter",
+              "side": "left",
+              "items": [
+                {
+                  "what": "DOG WALK",
+                  "role": "connecting",
+                  "sym": "friends",
+                  "color": "#e3c481",
+                  "mode": "LOCAL",
+                  "refinement": "COMPANIONSHIP",
+                  "txId": "home-05.tx.01-01",
+                  "topicId": "demo.topic.dog-walk",
+                  "interest": "DO",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "home-05.human.you"
+            },
+            {
+              "id": "wire1",
+              "person": "a",
+              "pin": "quarter",
+              "side": "right",
+              "items": [
+                {
+                  "what": "DOG WALK",
+                  "role": "connecting",
+                  "sym": "friends",
+                  "color": "#e3c481",
+                  "mode": "LOCAL",
+                  "refinement": "COMPANIONSHIP",
+                  "txId": "home-05.tx.02-01",
+                  "topicId": "demo.topic.dog-walk",
+                  "interest": "DO",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "home-05.human.a"
+            },
+            {
+              "id": "wire2",
+              "person": "a",
+              "pin": "city",
+              "side": "right",
+              "items": [
+                {
+                  "what": "SINGING",
+                  "role": "connecting",
+                  "sym": "friends",
+                  "color": "#e3c481",
+                  "mode": "LOCAL",
+                  "refinement": "COMPANIONSHIP",
+                  "txId": "home-05.tx.03-01",
+                  "topicId": "demo.topic.singing",
+                  "interest": "DO",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "home-05.human.a"
+            },
+            {
+              "id": "wire3",
+              "person": "b",
+              "pin": "city",
+              "side": "right",
+              "items": [
+                {
+                  "what": "SINGING",
+                  "role": "connecting",
+                  "sym": "friends",
+                  "color": "#e3c481",
+                  "mode": "LOCAL",
+                  "refinement": "COMPANIONSHIP",
+                  "txId": "home-05.tx.04-01",
+                  "topicId": "demo.topic.singing",
+                  "interest": "DO",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "home-05.human.b"
+            },
+            {
+              "id": "wire4",
+              "person": "c",
+              "pin": "quarter",
+              "side": "right",
+              "items": [
+                {
+                  "what": "DOG WALK",
+                  "role": "connecting",
+                  "sym": "friends",
+                  "color": "#e3c481",
+                  "mode": "LOCAL",
+                  "refinement": "COMPANIONSHIP",
+                  "txId": "home-05.tx.05-01",
+                  "topicId": "demo.topic.dog-walk",
+                  "interest": "DO",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "home-05.human.c"
+            },
+            {
+              "id": "wire5",
+              "person": "c",
+              "pin": "city",
+              "side": "right",
+              "items": [
+                {
+                  "what": "SINGING",
+                  "role": "connecting",
+                  "sym": "friends",
+                  "color": "#e3c481",
+                  "mode": "LOCAL",
+                  "refinement": "COMPANIONSHIP",
+                  "txId": "home-05.tx.06-01",
+                  "topicId": "demo.topic.singing",
+                  "interest": "DO",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "home-05.human.c"
+            }
+          ],
+          "extended": "network",
+          "river": true,
+          "catalogId": "home-05",
+          "editorial": {
+            "title_key": "home-05.title",
+            "caption_key": "home-05.caption",
+            "secondary_caption_key": "home-05.secondary-caption",
+            "story_key": "home-05.story",
+            "realization_key": "home-05.realization",
+            "selection_reason_key": "home-05.selection-reason",
+            "accessible_summary_key": "home-05.accessible-summary"
+          },
+          "encounterOrder": [
+            {
+              "id": "home-05.encounter.01",
+              "items": [
+                "home-05.tx.01-01",
+                "home-05.tx.02-01"
+              ],
+              "wires": [
+                "wire0",
+                "wire1"
+              ]
+            },
+            {
+              "id": "home-05.encounter.02",
+              "items": [
+                "home-05.tx.03-01",
+                "home-05.tx.04-01"
+              ],
+              "wires": [
+                "wire2",
+                "wire3"
+              ]
+            },
+            {
+              "id": "home-05.encounter.03",
+              "items": [
+                "home-05.tx.01-01",
+                "home-05.tx.05-01"
+              ],
+              "wires": [
+                "wire0",
+                "wire4"
+              ]
+            }
+          ]
+        },
+        "editorial": {
+          "title": "Shared worlds",
+          "caption": "A person can belong in more than one world.",
+          "secondary_caption": "Illustrative possibilities · not live participants.",
+          "story": "You want a dog-walking companion. Lea and Mo do too. Lea and Mo also want to sing with Alex in the city centre. Their music participation is independent of their walks.",
+          "realization": "One shared participant can connect the picture without forwarding a message or introducing anyone automatically.",
+          "selection_reason": "Two areas and two interests make the first network readable: each extra wire has an ordinary reason to exist.",
+          "accessible_summary": "You want a dog-walking companion. Lea and Mo do too. Lea and Mo also want to sing with Alex in the city centre. Their music participation is independent of their walks. This is a fictional illustration, not live network activity."
+        },
+        "humanLabels": {
+          "you": "You",
+          "a": "Lea",
+          "b": "Alex",
+          "c": "Mo"
+        },
+        "personaLabels": {
+          "u1": "You",
+          "a": "Lea",
+          "b": "Alex",
+          "c": "Mo"
+        },
+        "placeLabels": {
+          "quarter": "My neighbourhood",
+          "city": "City centre"
+        },
+        "branches": [],
+        "participation": [
+          {
+            "txId": "home-05.tx.01-01",
+            "wire": "wire0",
+            "persona": "u1",
+            "human": "home-05.human.you",
+            "pin": "quarter",
+            "domain": "demo.metro",
+            "topic": "demo.topic.dog-walk",
+            "role": "companionship",
+            "part": "DO",
+            "mode": "LOCAL"
+          },
+          {
+            "txId": "home-05.tx.02-01",
+            "wire": "wire1",
+            "persona": "a",
+            "human": "home-05.human.a",
+            "pin": "quarter",
+            "domain": "demo.metro",
+            "topic": "demo.topic.dog-walk",
+            "role": "companionship",
+            "part": "DO",
+            "mode": "LOCAL"
+          },
+          {
+            "txId": "home-05.tx.03-01",
+            "wire": "wire2",
+            "persona": "a",
+            "human": "home-05.human.a",
+            "pin": "city",
+            "domain": "demo.metro",
+            "topic": "demo.topic.singing",
+            "role": "companionship",
+            "part": "DO",
+            "mode": "LOCAL"
+          },
+          {
+            "txId": "home-05.tx.04-01",
+            "wire": "wire3",
+            "persona": "b",
+            "human": "home-05.human.b",
+            "pin": "city",
+            "domain": "demo.metro",
+            "topic": "demo.topic.singing",
+            "role": "companionship",
+            "part": "DO",
+            "mode": "LOCAL"
+          },
+          {
+            "txId": "home-05.tx.05-01",
+            "wire": "wire4",
+            "persona": "c",
+            "human": "home-05.human.c",
+            "pin": "quarter",
+            "domain": "demo.metro",
+            "topic": "demo.topic.dog-walk",
+            "role": "companionship",
+            "part": "DO",
+            "mode": "LOCAL"
+          },
+          {
+            "txId": "home-05.tx.06-01",
+            "wire": "wire5",
+            "persona": "c",
+            "human": "home-05.human.c",
+            "pin": "city",
+            "domain": "demo.metro",
+            "topic": "demo.topic.singing",
+            "role": "companionship",
+            "part": "DO",
+            "mode": "LOCAL"
+          }
+        ],
+        "interaction": {
+          "scenarioTabs": "Proposition selector, same source catalog IDs",
+          "encounterTimeline": "Ordered scenario chooser with matched participants and timed stages",
+          "pinAndPersonaFocus": "Selectable graph nodes and their relevant connections",
+          "pause": "Page content play and pause control while tickers continue"
+        }
+      }
+    },
+    {
+      "id": "home-06",
+      "label": "Prozkoumat, nebo dělat",
+      "headline": [
+        "Vyraz na procházku.",
+        "Pak jdi hlouběji."
+      ],
+      "description": "Dělej něco přímo tady nebo prozkoumej oblíbenou věc na dálku.",
+      "skin": "nosy",
+      "explore": {
+        "href": "/cs/local-virtual/",
+        "label": "Prozkoumej možnosti účasti"
+      },
+      "scenarios": [
+        {
+          "id": "home-06.encounter.01",
+          "label": "Vyvenčit mého psa",
+          "scope": "local",
+          "map": 0,
+          "context": "Moje sousedství · Naživo",
+          "topic": {
+            "id": "demo.topic.walk-my-dog",
+            "label": "Vyvenčit mého psa",
+            "catalogId": "oz:activity:walk-the-dogs",
+            "catalogLabel": "Vyvenčit psy",
+            "href": "/app/?topic=oz%3Aactivity%3Awalk-the-dogs"
+          },
+          "identities": [
+            "companionship"
+          ],
+          "nodes": [
+            {
+              "id": "persona-u1",
+              "kind": "participant",
+              "label": "Ty",
+              "x": 19,
+              "y": 22,
+              "detail": "SPOLEČNOST",
+              "identity": "companionship",
+              "href": "/cs/roles/companionship/"
+            },
+            {
+              "id": "persona-walker",
+              "kind": "participant",
+              "label": "Člověk venčící psa",
+              "x": 81,
+              "y": 22,
+              "detail": "SPOLEČNOST",
+              "identity": "companionship",
+              "href": "/cs/roles/companionship/"
+            },
+            {
+              "id": "pin-neighbourhood",
+              "kind": "place",
+              "label": "Moje čtvrť",
+              "x": 50,
+              "y": 57,
+              "detail": "Vybraný Pin"
+            },
+            {
+              "id": "encounter-topic",
+              "kind": "topic",
+              "label": "Vyvenčit mého psa",
+              "x": 50,
+              "y": 82,
+              "detail": "Osobně",
+              "href": "/app/?topic=oz%3Aactivity%3Awalk-the-dogs"
+            }
+          ],
+          "edges": [
+            {
+              "from": "persona-u1",
+              "to": "pin-neighbourhood",
+              "state": "possible"
+            },
+            {
+              "from": "persona-walker",
+              "to": "pin-neighbourhood",
+              "state": "possible"
+            },
+            {
+              "from": "persona-u1",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "persona-walker",
+              "to": "encounter-topic",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "Vyvenči psa tady.",
+            "detail": "Někdo z okolí chce také vyrazit na příští procházku se psem společně."
+          },
+          "source": {
+            "catalog": "OZ-FOLD-CATALOG-001",
+            "section": "home",
+            "scenario": "home-06",
+            "encounter": "home-06.encounter.01",
+            "wires": [
+              "wire0",
+              "wire1"
+            ],
+            "items": [
+              "home-06.tx.01-01",
+              "home-06.tx.02-01"
+            ],
+            "active": [
+              {
+                "txId": "home-06.tx.01-01",
+                "wire": "wire0",
+                "persona": "u1",
+                "human": "home-06.human.you",
+                "pin": "neighbourhood",
+                "domain": "demo.neighbourhood",
+                "topic": "demo.topic.walk-my-dog",
+                "role": "companionship",
+                "part": "DO",
+                "mode": "LOCAL"
+              },
+              {
+                "txId": "home-06.tx.02-01",
+                "wire": "wire1",
+                "persona": "walker",
+                "human": "home-06.human.walker",
+                "pin": "neighbourhood",
+                "domain": "demo.neighbourhood",
+                "topic": "demo.topic.walk-my-dog",
+                "role": "companionship",
+                "part": "DO",
+                "mode": "LOCAL"
+              }
+            ]
+          },
+          "notes": [],
+          "durationMs": 3600,
+          "stages": [
+            {
+              "id": "participation",
+              "label": "Účast",
+              "durationMs": 1200,
+              "edges": [
+                {
+                  "from": "persona-u1",
+                  "to": "pin-neighbourhood",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-walker",
+                  "to": "pin-neighbourhood",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Různé důvody k účasti.",
+                "detail": "Každý přichází se svým Topicem, rolí, oblastí a volbou zapojení."
+              }
+            },
+            {
+              "id": "possibility",
+              "label": "Příležitost",
+              "durationMs": 2400,
+              "edges": [
+                {
+                  "from": "persona-u1",
+                  "to": "pin-neighbourhood",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-walker",
+                  "to": "pin-neighbourhood",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-u1",
+                  "to": "encounter-topic",
+                  "state": "match"
+                },
+                {
+                  "from": "persona-walker",
+                  "to": "encounter-topic",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "Vyvenči psa tady.",
+                "detail": "Někdo z okolí chce také vyrazit na příští procházku se psem společně."
+              }
+            }
+          ]
+        },
+        {
+          "id": "home-06.encounter.02",
+          "label": "Jazzová hudba",
+          "scope": "virtual",
+          "map": 2,
+          "context": "Rue des Lombards, Paříž · Online",
+          "topic": {
+            "id": "demo.topic.jazz-music",
+            "label": "Jazzová hudba"
+          },
+          "identities": [
+            "learning",
+            "expertise"
+          ],
+          "nodes": [
+            {
+              "id": "persona-u1",
+              "kind": "participant",
+              "label": "Ty",
+              "x": 19,
+              "y": 22,
+              "detail": "UČÍM SE",
+              "identity": "learning",
+              "href": "/cs/roles/learning/"
+            },
+            {
+              "id": "persona-jazzman",
+              "kind": "participant",
+              "label": "Jazzový hudebník",
+              "x": 81,
+              "y": 22,
+              "detail": "ODBORNOST",
+              "identity": "expertise",
+              "href": "/cs/roles/expertise/"
+            },
+            {
+              "id": "pin-paris",
+              "kind": "place",
+              "label": "Rue des Lombards, Paříž",
+              "x": 50,
+              "y": 57,
+              "detail": "Vybraný Pin"
+            },
+            {
+              "id": "encounter-topic",
+              "kind": "topic",
+              "label": "Jazzová hudba",
+              "x": 50,
+              "y": 82,
+              "detail": "Online"
+            }
+          ],
+          "edges": [
+            {
+              "from": "persona-u1",
+              "to": "pin-paris",
+              "state": "possible"
+            },
+            {
+              "from": "persona-jazzman",
+              "to": "pin-paris",
+              "state": "possible"
+            },
+            {
+              "from": "persona-u1",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "persona-jazzman",
+              "to": "encounter-topic",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "Nech jazz probudit tvoji zvědavost.",
+            "detail": "Online rozhovor s hudebníkem může začít v části Paříže spojené s jazzem, kterou sis vybral."
+          },
+          "source": {
+            "catalog": "OZ-FOLD-CATALOG-001",
+            "section": "home",
+            "scenario": "home-06",
+            "encounter": "home-06.encounter.02",
+            "wires": [
+              "wire2",
+              "wire3"
+            ],
+            "items": [
+              "home-06.tx.03-01",
+              "home-06.tx.04-01"
+            ],
+            "active": [
+              {
+                "txId": "home-06.tx.03-01",
+                "wire": "wire2",
+                "persona": "u1",
+                "human": "home-06.human.you",
+                "pin": "paris",
+                "domain": "fr.paris.lombards",
+                "topic": "demo.topic.jazz-music",
+                "role": "learning",
+                "part": "EXPLORE",
+                "mode": "VIRTUAL"
+              },
+              {
+                "txId": "home-06.tx.04-01",
+                "wire": "wire3",
+                "persona": "jazzman",
+                "human": "home-06.human.jazzman",
+                "pin": "paris",
+                "domain": "fr.paris.lombards",
+                "topic": "demo.topic.jazz-music",
+                "role": "expertise",
+                "part": "EXPLORE",
+                "mode": "VIRTUAL"
+              }
+            ]
+          },
+          "notes": [],
+          "durationMs": 3600,
+          "stages": [
+            {
+              "id": "participation",
+              "label": "Účast",
+              "durationMs": 1200,
+              "edges": [
+                {
+                  "from": "persona-u1",
+                  "to": "pin-paris",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-jazzman",
+                  "to": "pin-paris",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Různé důvody k účasti.",
+                "detail": "Každý přichází se svým Topicem, rolí, oblastí a volbou zapojení."
+              }
+            },
+            {
+              "id": "possibility",
+              "label": "Příležitost",
+              "durationMs": 2400,
+              "edges": [
+                {
+                  "from": "persona-u1",
+                  "to": "pin-paris",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-jazzman",
+                  "to": "pin-paris",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-u1",
+                  "to": "encounter-topic",
+                  "state": "match"
+                },
+                {
+                  "from": "persona-jazzman",
+                  "to": "encounter-topic",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "Nech jazz probudit tvoji zvědavost.",
+                "detail": "Online rozhovor s hudebníkem může začít v části Paříže spojené s jazzem, kterou sis vybral."
+              }
+            }
+          ]
+        }
+      ],
+      "source": {
+        "catalog": "OZ-FOLD-CATALOG-001",
+        "section": "home",
+        "scenario": "home-06",
+        "configuration": {
+          "seed": 1085,
+          "personas": [
+            {
+              "id": "u1",
+              "color": "#e4d59e",
+              "side": "left",
+              "face": null,
+              "variant": 0,
+              "owner": "you",
+              "index": 1,
+              "labelKey": "home-06.persona.u1.name"
+            },
+            {
+              "id": "walker",
+              "color": "#b7cda7",
+              "side": "right",
+              "face": 1,
+              "variant": 2,
+              "owner": "walker",
+              "index": 1,
+              "labelKey": "home-06.persona.walker.name"
+            },
+            {
+              "id": "jazzman",
+              "color": "#c9b9f0",
+              "side": "right",
+              "face": 3,
+              "variant": 4,
+              "owner": "jazzman",
+              "index": 2,
+              "labelKey": "home-06.persona.jazzman.name"
+            }
+          ],
+          "pins": [
+            {
+              "id": "neighbourhood",
+              "land": "dog-vignette",
+              "icon": "",
+              "r": 0.2,
+              "labelKey": "home-06.pin.neighbourhood.label"
+            },
+            {
+              "id": "paris",
+              "land": "jazz-vignette",
+              "icon": "",
+              "r": 0.2,
+              "labelKey": "home-06.pin.paris.label"
+            }
+          ],
+          "order": [
+            "neighbourhood",
+            "paris"
+          ],
+          "links": [
+            {
+              "id": "wire0",
+              "person": "u1",
+              "pin": "neighbourhood",
+              "side": "left",
+              "items": [
+                {
+                  "what": "WALK MY DOG",
+                  "role": "connecting",
+                  "sym": "friends",
+                  "color": "#e3c481",
+                  "mode": "DO",
+                  "refinement": "COMPANIONSHIP",
+                  "txId": "home-06.tx.01-01",
+                  "topicId": "demo.topic.walk-my-dog",
+                  "interest": "DO",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.neighbourhood",
+              "human": "home-06.human.you"
+            },
+            {
+              "id": "wire1",
+              "person": "walker",
+              "pin": "neighbourhood",
+              "side": "right",
+              "items": [
+                {
+                  "what": "WALK MY DOG",
+                  "role": "connecting",
+                  "sym": "friends",
+                  "color": "#e3c481",
+                  "mode": "DO",
+                  "refinement": "COMPANIONSHIP",
+                  "txId": "home-06.tx.02-01",
+                  "topicId": "demo.topic.walk-my-dog",
+                  "interest": "DO",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.neighbourhood",
+              "human": "home-06.human.walker"
+            },
+            {
+              "id": "wire2",
+              "person": "u1",
+              "pin": "paris",
+              "side": "left",
+              "items": [
+                {
+                  "what": "JAZZ MUSIC",
+                  "role": "exploring",
+                  "sym": "learn",
+                  "color": "#8cd4e9",
+                  "mode": "EXPLORE",
+                  "refinement": "LEARNING",
+                  "txId": "home-06.tx.03-01",
+                  "topicId": "demo.topic.jazz-music",
+                  "interest": "EXPLORE",
+                  "participation": "VIRTUAL"
+                }
+              ],
+              "domain": "fr.paris.lombards",
+              "human": "home-06.human.you"
+            },
+            {
+              "id": "wire3",
+              "person": "jazzman",
+              "pin": "paris",
+              "side": "right",
+              "items": [
+                {
+                  "what": "JAZZ MUSIC",
+                  "role": "offering",
+                  "sym": "learn",
+                  "color": "#8cd4e9",
+                  "mode": "EXPLORE",
+                  "refinement": "EXPERTISE",
+                  "txId": "home-06.tx.04-01",
+                  "topicId": "demo.topic.jazz-music",
+                  "interest": "EXPLORE",
+                  "participation": "VIRTUAL"
+                }
+              ],
+              "domain": "fr.paris.lombards",
+              "human": "home-06.human.jazzman"
+            }
+          ],
+          "extended": "modes",
+          "rural": true,
+          "catalogId": "home-06",
+          "editorial": {
+            "title_key": "home-06.title",
+            "caption_key": "home-06.caption",
+            "secondary_caption_key": "home-06.secondary-caption",
+            "story_key": "home-06.story",
+            "realization_key": "home-06.realization",
+            "selection_reason_key": "home-06.selection-reason",
+            "accessible_summary_key": "home-06.accessible-summary"
+          },
+          "encounterOrder": [
+            {
+              "id": "home-06.encounter.01",
+              "items": [
+                "home-06.tx.01-01",
+                "home-06.tx.02-01"
+              ],
+              "wires": [
+                "wire0",
+                "wire1"
+              ]
+            },
+            {
+              "id": "home-06.encounter.02",
+              "items": [
+                "home-06.tx.03-01",
+                "home-06.tx.04-01"
+              ],
+              "wires": [
+                "wire2",
+                "wire3"
+              ]
+            }
+          ]
+        },
+        "editorial": {
+          "title": "Explore or do",
+          "caption": "Walk my dog. Explore jazz in Paris.",
+          "secondary_caption": "Illustrative possibilities · not live participants.",
+          "story": "You want to walk your dog in your neighbourhood and explore jazz in Rue des Lombards, Paris. A dog walker and a fictional jazz musician participate in those separate areas.",
+          "realization": "Doing an activity and exploring an interest are distinct intentions; both can belong to one human.",
+          "selection_reason": "Preserves the founder-approved subjects, two areas, two peers and miniature place illustrations exactly.",
+          "accessible_summary": "You want to walk your dog in your neighbourhood and explore jazz in Rue des Lombards, Paris. A dog walker and a fictional jazz musician participate in those separate areas. This is a fictional illustration, not live network activity."
+        },
+        "humanLabels": {
+          "you": "You",
+          "walker": "Dog walker",
+          "jazzman": "Jazz musician"
+        },
+        "personaLabels": {
+          "u1": "You",
+          "walker": "Dog walker",
+          "jazzman": "Jazz musician"
+        },
+        "placeLabels": {
+          "neighbourhood": "My neighbourhood",
+          "paris": "Rue des Lombards, Paris"
+        },
+        "branches": [],
+        "participation": [
+          {
+            "txId": "home-06.tx.01-01",
+            "wire": "wire0",
+            "persona": "u1",
+            "human": "home-06.human.you",
+            "pin": "neighbourhood",
+            "domain": "demo.neighbourhood",
+            "topic": "demo.topic.walk-my-dog",
+            "role": "companionship",
+            "part": "DO",
+            "mode": "LOCAL"
+          },
+          {
+            "txId": "home-06.tx.02-01",
+            "wire": "wire1",
+            "persona": "walker",
+            "human": "home-06.human.walker",
+            "pin": "neighbourhood",
+            "domain": "demo.neighbourhood",
+            "topic": "demo.topic.walk-my-dog",
+            "role": "companionship",
+            "part": "DO",
+            "mode": "LOCAL"
+          },
+          {
+            "txId": "home-06.tx.03-01",
+            "wire": "wire2",
+            "persona": "u1",
+            "human": "home-06.human.you",
+            "pin": "paris",
+            "domain": "fr.paris.lombards",
+            "topic": "demo.topic.jazz-music",
+            "role": "learning",
+            "part": "EXPLORE",
+            "mode": "VIRTUAL"
+          },
+          {
+            "txId": "home-06.tx.04-01",
+            "wire": "wire3",
+            "persona": "jazzman",
+            "human": "home-06.human.jazzman",
+            "pin": "paris",
+            "domain": "fr.paris.lombards",
+            "topic": "demo.topic.jazz-music",
+            "role": "expertise",
+            "part": "EXPLORE",
+            "mode": "VIRTUAL"
+          }
+        ],
+        "interaction": {
+          "scenarioTabs": "Proposition selector, same source catalog IDs",
+          "encounterTimeline": "Ordered scenario chooser with matched participants and timed stages",
+          "pinAndPersonaFocus": "Selectable graph nodes and their relevant connections",
+          "pause": "Page content play and pause control while tickers continue"
+        }
+      }
+    }
+  ]
+}

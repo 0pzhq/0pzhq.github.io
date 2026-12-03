@@ -1,0 +1,3523 @@
+{
+  "id": "personas",
+  "route": "/it/personas/",
+  "label": "Persona",
+  "propositions": [
+    {
+      "id": "personas-01",
+      "label": "Lavoro e famiglia",
+      "headline": [
+        "Una persona.",
+        "Più di un lato."
+      ],
+      "description": "Puoi offrire aiuto con il codice in rete e cercare compagnia per passeggiare tramite due Persona indipendenti.",
+      "skin": "connecting",
+      "explore": {
+        "href": "/it/personas/#editorial-content",
+        "label": "Esplora Persona indipendenti"
+      },
+      "scenarios": [
+        {
+          "id": "personas-01.encounter.01",
+          "label": "Programmazione",
+          "scope": "virtual",
+          "map": 1,
+          "context": "La mia città · In rete",
+          "topic": {
+            "id": "demo.topic.programming",
+            "label": "Programmazione",
+            "catalogId": "oz:od:20070000000000000",
+            "catalogLabel": "Programmazione",
+            "href": "/app/?topic=oz%3Aod%3A20070000000000000"
+          },
+          "identities": [
+            "expertise",
+            "learning"
+          ],
+          "nodes": [
+            {
+              "id": "persona-u1",
+              "kind": "persona",
+              "label": "Chi programma",
+              "x": 19,
+              "y": 45,
+              "detail": "COMPETENZE",
+              "identity": "expertise",
+              "href": "/it/roles/expertise/"
+            },
+            {
+              "id": "persona-a",
+              "kind": "persona",
+              "label": "Chi impara a programmare",
+              "x": 81,
+              "y": 45,
+              "detail": "IMPARO",
+              "identity": "learning",
+              "href": "/it/roles/learning/"
+            },
+            {
+              "id": "pin-city",
+              "kind": "place",
+              "label": "La mia città",
+              "x": 50,
+              "y": 47,
+              "detail": "Punto scelto"
+            },
+            {
+              "id": "encounter-topic",
+              "kind": "topic",
+              "label": "Programmazione",
+              "x": 50,
+              "y": 82,
+              "detail": "In rete",
+              "href": "/app/?topic=oz%3Aod%3A20070000000000000"
+            },
+            {
+              "id": "owner",
+              "kind": "human",
+              "label": "Tu",
+              "x": 19,
+              "y": 14,
+              "detail": "Una persona"
+            }
+          ],
+          "edges": [
+            {
+              "from": "persona-u1",
+              "to": "pin-city",
+              "state": "possible"
+            },
+            {
+              "from": "persona-a",
+              "to": "pin-city",
+              "state": "possible"
+            },
+            {
+              "from": "persona-u1",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "persona-a",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "owner",
+              "to": "persona-u1",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Trova tempo per aiutare con il codice",
+            "detail": "La Persona programmatrice offre competenze in rete a chi impara."
+          },
+          "source": {
+            "catalog": "OZ-FOLD-CATALOG-001",
+            "section": "personas",
+            "scenario": "personas-01",
+            "encounter": "personas-01.encounter.01",
+            "wires": [
+              "wire0",
+              "wire1"
+            ],
+            "items": [
+              "personas-01.tx.01-01",
+              "personas-01.tx.02-01"
+            ],
+            "active": [
+              {
+                "txId": "personas-01.tx.01-01",
+                "wire": "wire0",
+                "persona": "u1",
+                "human": "personas-01.human.you",
+                "pin": "city",
+                "domain": "demo.metro",
+                "topic": "demo.topic.programming",
+                "role": "expertise",
+                "part": "EXPLORE",
+                "mode": "VIRTUAL"
+              },
+              {
+                "txId": "personas-01.tx.02-01",
+                "wire": "wire1",
+                "persona": "a",
+                "human": "personas-01.human.a",
+                "pin": "city",
+                "domain": "demo.metro",
+                "topic": "demo.topic.programming",
+                "role": "learning",
+                "part": "EXPLORE",
+                "mode": "VIRTUAL"
+              }
+            ]
+          },
+          "notes": [],
+          "durationMs": 4000,
+          "stages": [
+            {
+              "id": "participation",
+              "label": "Scelte della Persona",
+              "durationMs": 1600,
+              "edges": [
+                {
+                  "from": "owner",
+                  "to": "persona-u1",
+                  "state": "possible"
+                },
+                {
+                  "from": "owner",
+                  "to": "persona-u2",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Una persona. Persona separate.",
+                "detail": "Ogni Persona ha le proprie scelte di partecipazione. Cambia scena per vedere un altro legame."
+              },
+              "nodes": [
+                {
+                  "id": "owner",
+                  "kind": "human",
+                  "label": "Tu",
+                  "x": 50,
+                  "y": 20,
+                  "detail": "Una persona"
+                },
+                {
+                  "id": "persona-u1",
+                  "kind": "persona",
+                  "label": "Chi programma",
+                  "x": 20,
+                  "y": 56,
+                  "detail": "Persona separata"
+                },
+                {
+                  "id": "persona-u2",
+                  "kind": "persona",
+                  "label": "Genitore",
+                  "x": 79,
+                  "y": 56,
+                  "detail": "Persona separata"
+                }
+              ]
+            },
+            {
+              "id": "possibility",
+              "label": "Opportunità",
+              "durationMs": 2400,
+              "edges": [
+                {
+                  "from": "persona-u1",
+                  "to": "pin-city",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-a",
+                  "to": "pin-city",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-u1",
+                  "to": "encounter-topic",
+                  "state": "match"
+                },
+                {
+                  "from": "persona-a",
+                  "to": "encounter-topic",
+                  "state": "match"
+                },
+                {
+                  "from": "owner",
+                  "to": "persona-u1",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Trova tempo per aiutare con il codice",
+                "detail": "La Persona programmatrice offre competenze in rete a chi impara."
+              }
+            }
+          ]
+        },
+        {
+          "id": "personas-01.encounter.02",
+          "label": "Passeggiate tra genitori",
+          "scope": "local",
+          "map": 0,
+          "context": "Il mio quartiere · Di persona",
+          "topic": {
+            "id": "demo.topic.parent-walks",
+            "label": "Passeggiate tra genitori"
+          },
+          "identities": [
+            "companionship"
+          ],
+          "nodes": [
+            {
+              "id": "persona-u2",
+              "kind": "persona",
+              "label": "Genitore",
+              "x": 19,
+              "y": 45,
+              "detail": "COMPAGNIA",
+              "identity": "companionship",
+              "href": "/it/roles/companionship/"
+            },
+            {
+              "id": "persona-b",
+              "kind": "persona",
+              "label": "Un altro genitore",
+              "x": 81,
+              "y": 45,
+              "detail": "COMPAGNIA",
+              "identity": "companionship",
+              "href": "/it/roles/companionship/"
+            },
+            {
+              "id": "pin-local",
+              "kind": "place",
+              "label": "Il mio quartiere",
+              "x": 50,
+              "y": 47,
+              "detail": "Punto scelto"
+            },
+            {
+              "id": "encounter-topic",
+              "kind": "topic",
+              "label": "Passeggiate tra genitori",
+              "x": 50,
+              "y": 82,
+              "detail": "Di persona"
+            },
+            {
+              "id": "owner",
+              "kind": "human",
+              "label": "Tu",
+              "x": 19,
+              "y": 14,
+              "detail": "Una persona"
+            }
+          ],
+          "edges": [
+            {
+              "from": "persona-u2",
+              "to": "pin-local",
+              "state": "possible"
+            },
+            {
+              "from": "persona-b",
+              "to": "pin-local",
+              "state": "possible"
+            },
+            {
+              "from": "persona-u2",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "persona-b",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "owner",
+              "to": "persona-u2",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Incontra un altro genitore per passeggiare",
+            "detail": "La Persona genitore cerca compagnia qui vicino."
+          },
+          "source": {
+            "catalog": "OZ-FOLD-CATALOG-001",
+            "section": "personas",
+            "scenario": "personas-01",
+            "encounter": "personas-01.encounter.02",
+            "wires": [
+              "wire2",
+              "wire3"
+            ],
+            "items": [
+              "personas-01.tx.03-01",
+              "personas-01.tx.04-01"
+            ],
+            "active": [
+              {
+                "txId": "personas-01.tx.03-01",
+                "wire": "wire2",
+                "persona": "u2",
+                "human": "personas-01.human.you",
+                "pin": "local",
+                "domain": "demo.metro",
+                "topic": "demo.topic.parent-walks",
+                "role": "companionship",
+                "part": "DO",
+                "mode": "LOCAL"
+              },
+              {
+                "txId": "personas-01.tx.04-01",
+                "wire": "wire3",
+                "persona": "b",
+                "human": "personas-01.human.b",
+                "pin": "local",
+                "domain": "demo.metro",
+                "topic": "demo.topic.parent-walks",
+                "role": "companionship",
+                "part": "DO",
+                "mode": "LOCAL"
+              }
+            ]
+          },
+          "notes": [],
+          "durationMs": 4000,
+          "stages": [
+            {
+              "id": "participation",
+              "label": "Scelte della Persona",
+              "durationMs": 1600,
+              "edges": [
+                {
+                  "from": "owner",
+                  "to": "persona-u1",
+                  "state": "possible"
+                },
+                {
+                  "from": "owner",
+                  "to": "persona-u2",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Una persona. Persona separate.",
+                "detail": "Ogni Persona ha le proprie scelte di partecipazione. Cambia scena per vedere un altro legame."
+              },
+              "nodes": [
+                {
+                  "id": "owner",
+                  "kind": "human",
+                  "label": "Tu",
+                  "x": 50,
+                  "y": 20,
+                  "detail": "Una persona"
+                },
+                {
+                  "id": "persona-u1",
+                  "kind": "persona",
+                  "label": "Chi programma",
+                  "x": 20,
+                  "y": 56,
+                  "detail": "Persona separata"
+                },
+                {
+                  "id": "persona-u2",
+                  "kind": "persona",
+                  "label": "Genitore",
+                  "x": 79,
+                  "y": 56,
+                  "detail": "Persona separata"
+                }
+              ]
+            },
+            {
+              "id": "possibility",
+              "label": "Opportunità",
+              "durationMs": 2400,
+              "edges": [
+                {
+                  "from": "persona-u2",
+                  "to": "pin-local",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-b",
+                  "to": "pin-local",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-u2",
+                  "to": "encounter-topic",
+                  "state": "match"
+                },
+                {
+                  "from": "persona-b",
+                  "to": "encounter-topic",
+                  "state": "match"
+                },
+                {
+                  "from": "owner",
+                  "to": "persona-u2",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Incontra un altro genitore per passeggiare",
+                "detail": "La Persona genitore cerca compagnia qui vicino."
+              }
+            }
+          ]
+        }
+      ],
+      "source": {
+        "catalog": "OZ-FOLD-CATALOG-001",
+        "section": "personas",
+        "scenario": "personas-01",
+        "configuration": {
+          "seed": 1170,
+          "personas": [
+            {
+              "id": "u1",
+              "color": "#a6dc87",
+              "side": "left",
+              "face": 2,
+              "variant": 1,
+              "owner": "you",
+              "index": 1,
+              "labelKey": "personas-01.persona.u1.name"
+            },
+            {
+              "id": "u2",
+              "color": "#c9b9f0",
+              "side": "left",
+              "face": 2,
+              "variant": 2,
+              "owner": "you",
+              "index": 2,
+              "labelKey": "personas-01.persona.u2.name"
+            },
+            {
+              "id": "a",
+              "color": "#c9b9f0",
+              "side": "right",
+              "face": 0,
+              "variant": 2,
+              "owner": "a",
+              "index": 1,
+              "labelKey": "personas-01.persona.a.name"
+            },
+            {
+              "id": "b",
+              "color": "#a0c5d9",
+              "side": "right",
+              "face": 4,
+              "variant": 2,
+              "owner": "b",
+              "index": 2,
+              "labelKey": "personas-01.persona.b.name"
+            }
+          ],
+          "pins": [
+            {
+              "id": "city",
+              "land": "business",
+              "icon": "",
+              "r": 0.2,
+              "labelKey": "personas-01.pin.city.label"
+            },
+            {
+              "id": "local",
+              "land": "park",
+              "icon": "",
+              "r": 0.2,
+              "labelKey": "personas-01.pin.local.label"
+            }
+          ],
+          "order": [
+            "city",
+            "local"
+          ],
+          "links": [
+            {
+              "id": "wire0",
+              "person": "u1",
+              "pin": "city",
+              "side": "left",
+              "items": [
+                {
+                  "what": "PROGRAMMING",
+                  "role": "offering",
+                  "sym": "learn",
+                  "color": "#8cd4e9",
+                  "mode": "VIRTUAL",
+                  "refinement": "EXPERTISE",
+                  "txId": "personas-01.tx.01-01",
+                  "topicId": "demo.topic.programming",
+                  "interest": "EXPLORE",
+                  "participation": "VIRTUAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "personas-01.human.you"
+            },
+            {
+              "id": "wire1",
+              "person": "a",
+              "pin": "city",
+              "side": "right",
+              "items": [
+                {
+                  "what": "PROGRAMMING",
+                  "role": "exploring",
+                  "sym": "learn",
+                  "color": "#8cd4e9",
+                  "mode": "VIRTUAL",
+                  "refinement": "LEARNING",
+                  "txId": "personas-01.tx.02-01",
+                  "topicId": "demo.topic.programming",
+                  "interest": "EXPLORE",
+                  "participation": "VIRTUAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "personas-01.human.a"
+            },
+            {
+              "id": "wire2",
+              "person": "u2",
+              "pin": "local",
+              "side": "left",
+              "items": [
+                {
+                  "what": "PARENT WALKS",
+                  "role": "connecting",
+                  "sym": "family",
+                  "color": "#c9b9f0",
+                  "mode": "LOCAL",
+                  "refinement": "COMPANIONSHIP",
+                  "txId": "personas-01.tx.03-01",
+                  "topicId": "demo.topic.parent-walks",
+                  "interest": "DO",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "personas-01.human.you"
+            },
+            {
+              "id": "wire3",
+              "person": "b",
+              "pin": "local",
+              "side": "right",
+              "items": [
+                {
+                  "what": "PARENT WALKS",
+                  "role": "connecting",
+                  "sym": "family",
+                  "color": "#c9b9f0",
+                  "mode": "LOCAL",
+                  "refinement": "COMPANIONSHIP",
+                  "txId": "personas-01.tx.04-01",
+                  "topicId": "demo.topic.parent-walks",
+                  "interest": "DO",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "personas-01.human.b"
+            }
+          ],
+          "extended": "gallery",
+          "ownerView": true,
+          "catalogId": "personas-01",
+          "editorial": {
+            "title_key": "personas-01.title",
+            "caption_key": "personas-01.caption",
+            "secondary_caption_key": "personas-01.secondary-caption",
+            "story_key": "personas-01.story",
+            "realization_key": "personas-01.realization",
+            "selection_reason_key": "personas-01.selection-reason",
+            "accessible_summary_key": "personas-01.accessible-summary"
+          },
+          "encounterOrder": [
+            {
+              "id": "personas-01.encounter.01",
+              "items": [
+                "personas-01.tx.01-01",
+                "personas-01.tx.02-01"
+              ],
+              "wires": [
+                "wire0",
+                "wire1"
+              ]
+            },
+            {
+              "id": "personas-01.encounter.02",
+              "items": [
+                "personas-01.tx.03-01",
+                "personas-01.tx.04-01"
+              ],
+              "wires": [
+                "wire2",
+                "wire3"
+              ]
+            }
+          ]
+        },
+        "editorial": {
+          "title": "Work & family",
+          "caption": "The right side of you for each encounter.",
+          "secondary_caption": "Your private view · separate Personas.",
+          "story": "Your programmer Persona offers online code guidance across the city. Your parent Persona wants a neighbourhood walk with another parent.",
+          "realization": "Work and family can use independent Personas, peers and participation choices.",
+          "selection_reason": "Two familiar parts of life demonstrate separation without claiming anonymity.",
+          "accessible_summary": "Your programmer Persona offers online code guidance across the city. Your parent Persona wants a neighbourhood walk with another parent. This is a fictional illustration, not live network activity."
+        },
+        "humanLabels": {
+          "you": "You",
+          "a": "Code learner",
+          "b": "Parent peer"
+        },
+        "personaLabels": {
+          "u1": "Programmer",
+          "u2": "Parent",
+          "a": "Code learner",
+          "b": "Parent peer"
+        },
+        "placeLabels": {
+          "city": "My city",
+          "local": "My neighbourhood"
+        },
+        "branches": [],
+        "participation": [
+          {
+            "txId": "personas-01.tx.01-01",
+            "wire": "wire0",
+            "persona": "u1",
+            "human": "personas-01.human.you",
+            "pin": "city",
+            "domain": "demo.metro",
+            "topic": "demo.topic.programming",
+            "role": "expertise",
+            "part": "EXPLORE",
+            "mode": "VIRTUAL"
+          },
+          {
+            "txId": "personas-01.tx.02-01",
+            "wire": "wire1",
+            "persona": "a",
+            "human": "personas-01.human.a",
+            "pin": "city",
+            "domain": "demo.metro",
+            "topic": "demo.topic.programming",
+            "role": "learning",
+            "part": "EXPLORE",
+            "mode": "VIRTUAL"
+          },
+          {
+            "txId": "personas-01.tx.03-01",
+            "wire": "wire2",
+            "persona": "u2",
+            "human": "personas-01.human.you",
+            "pin": "local",
+            "domain": "demo.metro",
+            "topic": "demo.topic.parent-walks",
+            "role": "companionship",
+            "part": "DO",
+            "mode": "LOCAL"
+          },
+          {
+            "txId": "personas-01.tx.04-01",
+            "wire": "wire3",
+            "persona": "b",
+            "human": "personas-01.human.b",
+            "pin": "local",
+            "domain": "demo.metro",
+            "topic": "demo.topic.parent-walks",
+            "role": "companionship",
+            "part": "DO",
+            "mode": "LOCAL"
+          }
+        ],
+        "interaction": {
+          "scenarioTabs": "Proposition selector, same source catalog IDs",
+          "encounterTimeline": "Ordered scenario chooser with matched participants and timed stages",
+          "pinAndPersonaFocus": "Selectable graph nodes and their relevant connections",
+          "pause": "Page content play and pause control while tickers continue"
+        }
+      }
+    },
+    {
+      "id": "personas-02",
+      "label": "Stessa città, mondi separati",
+      "headline": [
+        "Una città.",
+        "Contesti separati."
+      ],
+      "description": "Il luogo resta lo stesso. Le tue Persona del lavoro e della poesia possono partecipare con persone e interessi adatti.",
+      "skin": "soft",
+      "explore": {
+        "href": "/it/personas/#editorial-content",
+        "label": "Esplora contesti separati"
+      },
+      "scenarios": [
+        {
+          "id": "personas-02.encounter.01",
+          "label": "Altri imprenditori",
+          "scope": "virtual",
+          "map": 1,
+          "context": "La mia città · In rete",
+          "topic": {
+            "id": "demo.topic.business",
+            "label": "Altri imprenditori"
+          },
+          "identities": [
+            "networking"
+          ],
+          "nodes": [
+            {
+              "id": "persona-u1",
+              "kind": "persona",
+              "label": "Il tuo lato professionale",
+              "x": 19,
+              "y": 45,
+              "detail": "FARE RETE",
+              "identity": "networking",
+              "href": "/it/roles/networking/"
+            },
+            {
+              "id": "persona-a",
+              "kind": "persona",
+              "label": "Lavoratore autonomo",
+              "x": 81,
+              "y": 45,
+              "detail": "FARE RETE",
+              "identity": "networking",
+              "href": "/it/roles/networking/"
+            },
+            {
+              "id": "pin-city",
+              "kind": "place",
+              "label": "La mia città",
+              "x": 50,
+              "y": 47,
+              "detail": "Punto scelto"
+            },
+            {
+              "id": "encounter-topic",
+              "kind": "topic",
+              "label": "Altri imprenditori",
+              "x": 50,
+              "y": 82,
+              "detail": "In rete"
+            },
+            {
+              "id": "owner",
+              "kind": "human",
+              "label": "Tu",
+              "x": 19,
+              "y": 14,
+              "detail": "Una persona"
+            }
+          ],
+          "edges": [
+            {
+              "from": "persona-u1",
+              "to": "pin-city",
+              "state": "possible"
+            },
+            {
+              "from": "persona-a",
+              "to": "pin-city",
+              "state": "possible"
+            },
+            {
+              "from": "persona-u1",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "persona-a",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "owner",
+              "to": "persona-u1",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Condividi il lavoro con un altro indipendente",
+            "detail": "La Persona professionale crea contatti in rete nella stessa città."
+          },
+          "source": {
+            "catalog": "OZ-FOLD-CATALOG-001",
+            "section": "personas",
+            "scenario": "personas-02",
+            "encounter": "personas-02.encounter.01",
+            "wires": [
+              "wire0",
+              "wire1"
+            ],
+            "items": [
+              "personas-02.tx.01-01",
+              "personas-02.tx.02-01"
+            ],
+            "active": [
+              {
+                "txId": "personas-02.tx.01-01",
+                "wire": "wire0",
+                "persona": "u1",
+                "human": "personas-02.human.you",
+                "pin": "city",
+                "domain": "demo.metro",
+                "topic": "demo.topic.business",
+                "role": "networking",
+                "part": "DO",
+                "mode": "VIRTUAL"
+              },
+              {
+                "txId": "personas-02.tx.02-01",
+                "wire": "wire1",
+                "persona": "a",
+                "human": "personas-02.human.a",
+                "pin": "city",
+                "domain": "demo.metro",
+                "topic": "demo.topic.business",
+                "role": "networking",
+                "part": "DO",
+                "mode": "VIRTUAL"
+              }
+            ]
+          },
+          "notes": [],
+          "durationMs": 4000,
+          "stages": [
+            {
+              "id": "participation",
+              "label": "Scelte della Persona",
+              "durationMs": 1600,
+              "edges": [
+                {
+                  "from": "owner",
+                  "to": "persona-u1",
+                  "state": "possible"
+                },
+                {
+                  "from": "owner",
+                  "to": "persona-u2",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Una persona. Persona separate.",
+                "detail": "Ogni Persona ha le proprie scelte di partecipazione. Cambia scena per vedere un altro legame."
+              },
+              "nodes": [
+                {
+                  "id": "owner",
+                  "kind": "human",
+                  "label": "Tu",
+                  "x": 50,
+                  "y": 20,
+                  "detail": "Una persona"
+                },
+                {
+                  "id": "persona-u1",
+                  "kind": "persona",
+                  "label": "Il tuo lato professionale",
+                  "x": 20,
+                  "y": 56,
+                  "detail": "Persona separata"
+                },
+                {
+                  "id": "persona-u2",
+                  "kind": "persona",
+                  "label": "Il tuo lato poetico",
+                  "x": 79,
+                  "y": 56,
+                  "detail": "Persona separata"
+                }
+              ]
+            },
+            {
+              "id": "possibility",
+              "label": "Opportunità",
+              "durationMs": 2400,
+              "edges": [
+                {
+                  "from": "persona-u1",
+                  "to": "pin-city",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-a",
+                  "to": "pin-city",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-u1",
+                  "to": "encounter-topic",
+                  "state": "match"
+                },
+                {
+                  "from": "persona-a",
+                  "to": "encounter-topic",
+                  "state": "match"
+                },
+                {
+                  "from": "owner",
+                  "to": "persona-u1",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Condividi il lavoro con un altro indipendente",
+                "detail": "La Persona professionale crea contatti in rete nella stessa città."
+              }
+            }
+          ]
+        },
+        {
+          "id": "personas-02.encounter.02",
+          "label": "Poesia",
+          "scope": "virtual",
+          "map": 1,
+          "context": "La mia città · In rete",
+          "topic": {
+            "id": "demo.topic.poetry",
+            "label": "Poesia",
+            "catalogId": "oz:od:50070700000000000",
+            "catalogLabel": "Poesia",
+            "href": "/app/?topic=oz%3Aod%3A50070700000000000"
+          },
+          "identities": [
+            "opinions"
+          ],
+          "nodes": [
+            {
+              "id": "persona-u2",
+              "kind": "persona",
+              "label": "Il tuo lato poetico",
+              "x": 19,
+              "y": 45,
+              "detail": "OPINIONI",
+              "identity": "opinions",
+              "href": "/it/roles/opinions/"
+            },
+            {
+              "id": "persona-b",
+              "kind": "persona",
+              "label": "Chi legge poesia",
+              "x": 81,
+              "y": 45,
+              "detail": "OPINIONI",
+              "identity": "opinions",
+              "href": "/it/roles/opinions/"
+            },
+            {
+              "id": "pin-city",
+              "kind": "place",
+              "label": "La mia città",
+              "x": 50,
+              "y": 47,
+              "detail": "Punto scelto"
+            },
+            {
+              "id": "encounter-topic",
+              "kind": "topic",
+              "label": "Poesia",
+              "x": 50,
+              "y": 82,
+              "detail": "In rete",
+              "href": "/app/?topic=oz%3Aod%3A50070700000000000"
+            },
+            {
+              "id": "owner",
+              "kind": "human",
+              "label": "Tu",
+              "x": 19,
+              "y": 14,
+              "detail": "Una persona"
+            }
+          ],
+          "edges": [
+            {
+              "from": "persona-u2",
+              "to": "pin-city",
+              "state": "possible"
+            },
+            {
+              "from": "persona-b",
+              "to": "pin-city",
+              "state": "possible"
+            },
+            {
+              "from": "persona-u2",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "persona-b",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "owner",
+              "to": "persona-u2",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Trova qualcuno con cui parlare di poesia",
+            "detail": "Una Persona indipendente della poesia scambia opinioni."
+          },
+          "source": {
+            "catalog": "OZ-FOLD-CATALOG-001",
+            "section": "personas",
+            "scenario": "personas-02",
+            "encounter": "personas-02.encounter.02",
+            "wires": [
+              "wire2",
+              "wire3"
+            ],
+            "items": [
+              "personas-02.tx.03-01",
+              "personas-02.tx.04-01"
+            ],
+            "active": [
+              {
+                "txId": "personas-02.tx.03-01",
+                "wire": "wire2",
+                "persona": "u2",
+                "human": "personas-02.human.you",
+                "pin": "city",
+                "domain": "demo.metro",
+                "topic": "demo.topic.poetry",
+                "role": "opinions",
+                "part": "EXPLORE",
+                "mode": "VIRTUAL"
+              },
+              {
+                "txId": "personas-02.tx.04-01",
+                "wire": "wire3",
+                "persona": "b",
+                "human": "personas-02.human.b",
+                "pin": "city",
+                "domain": "demo.metro",
+                "topic": "demo.topic.poetry",
+                "role": "opinions",
+                "part": "EXPLORE",
+                "mode": "VIRTUAL"
+              }
+            ]
+          },
+          "notes": [],
+          "durationMs": 4000,
+          "stages": [
+            {
+              "id": "participation",
+              "label": "Scelte della Persona",
+              "durationMs": 1600,
+              "edges": [
+                {
+                  "from": "owner",
+                  "to": "persona-u1",
+                  "state": "possible"
+                },
+                {
+                  "from": "owner",
+                  "to": "persona-u2",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Una persona. Persona separate.",
+                "detail": "Ogni Persona ha le proprie scelte di partecipazione. Cambia scena per vedere un altro legame."
+              },
+              "nodes": [
+                {
+                  "id": "owner",
+                  "kind": "human",
+                  "label": "Tu",
+                  "x": 50,
+                  "y": 20,
+                  "detail": "Una persona"
+                },
+                {
+                  "id": "persona-u1",
+                  "kind": "persona",
+                  "label": "Il tuo lato professionale",
+                  "x": 20,
+                  "y": 56,
+                  "detail": "Persona separata"
+                },
+                {
+                  "id": "persona-u2",
+                  "kind": "persona",
+                  "label": "Il tuo lato poetico",
+                  "x": 79,
+                  "y": 56,
+                  "detail": "Persona separata"
+                }
+              ]
+            },
+            {
+              "id": "possibility",
+              "label": "Opportunità",
+              "durationMs": 2400,
+              "edges": [
+                {
+                  "from": "persona-u2",
+                  "to": "pin-city",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-b",
+                  "to": "pin-city",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-u2",
+                  "to": "encounter-topic",
+                  "state": "match"
+                },
+                {
+                  "from": "persona-b",
+                  "to": "encounter-topic",
+                  "state": "match"
+                },
+                {
+                  "from": "owner",
+                  "to": "persona-u2",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Trova qualcuno con cui parlare di poesia",
+                "detail": "Una Persona indipendente della poesia scambia opinioni."
+              }
+            }
+          ]
+        }
+      ],
+      "source": {
+        "catalog": "OZ-FOLD-CATALOG-001",
+        "section": "personas",
+        "scenario": "personas-02",
+        "configuration": {
+          "seed": 1187,
+          "personas": [
+            {
+              "id": "u1",
+              "color": "#a6dc87",
+              "side": "left",
+              "face": 2,
+              "variant": 1,
+              "owner": "you",
+              "index": 1,
+              "labelKey": "personas-02.persona.u1.name"
+            },
+            {
+              "id": "u2",
+              "color": "#c9b9f0",
+              "side": "left",
+              "face": 2,
+              "variant": 3,
+              "owner": "you",
+              "index": 2,
+              "labelKey": "personas-02.persona.u2.name"
+            },
+            {
+              "id": "a",
+              "color": "#c9b9f0",
+              "side": "right",
+              "face": 5,
+              "variant": 2,
+              "owner": "a",
+              "index": 1,
+              "labelKey": "personas-02.persona.a.name"
+            },
+            {
+              "id": "b",
+              "color": "#a0c5d9",
+              "side": "right",
+              "face": 1,
+              "variant": 2,
+              "owner": "b",
+              "index": 2,
+              "labelKey": "personas-02.persona.b.name"
+            }
+          ],
+          "pins": [
+            {
+              "id": "city",
+              "land": "cafe",
+              "icon": "",
+              "r": 0.3,
+              "labelKey": "personas-02.pin.city.label"
+            }
+          ],
+          "order": [
+            "city"
+          ],
+          "links": [
+            {
+              "id": "wire0",
+              "person": "u1",
+              "pin": "city",
+              "side": "left",
+              "items": [
+                {
+                  "what": "BUSINESS",
+                  "role": "connecting",
+                  "sym": "work",
+                  "color": "#94baff",
+                  "mode": "VIRTUAL",
+                  "refinement": "NETWORKING",
+                  "txId": "personas-02.tx.01-01",
+                  "topicId": "demo.topic.business",
+                  "interest": "DO",
+                  "participation": "VIRTUAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "personas-02.human.you"
+            },
+            {
+              "id": "wire1",
+              "person": "a",
+              "pin": "city",
+              "side": "right",
+              "items": [
+                {
+                  "what": "BUSINESS",
+                  "role": "connecting",
+                  "sym": "work",
+                  "color": "#94baff",
+                  "mode": "VIRTUAL",
+                  "refinement": "NETWORKING",
+                  "txId": "personas-02.tx.02-01",
+                  "topicId": "demo.topic.business",
+                  "interest": "DO",
+                  "participation": "VIRTUAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "personas-02.human.a"
+            },
+            {
+              "id": "wire2",
+              "person": "u2",
+              "pin": "city",
+              "side": "left",
+              "items": [
+                {
+                  "what": "POETRY",
+                  "role": "expressing",
+                  "sym": "learn",
+                  "color": "#8cd4e9",
+                  "mode": "VIRTUAL",
+                  "refinement": "OPINIONS",
+                  "txId": "personas-02.tx.03-01",
+                  "topicId": "demo.topic.poetry",
+                  "interest": "EXPLORE",
+                  "participation": "VIRTUAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "personas-02.human.you"
+            },
+            {
+              "id": "wire3",
+              "person": "b",
+              "pin": "city",
+              "side": "right",
+              "items": [
+                {
+                  "what": "POETRY",
+                  "role": "expressing",
+                  "sym": "learn",
+                  "color": "#8cd4e9",
+                  "mode": "VIRTUAL",
+                  "refinement": "OPINIONS",
+                  "txId": "personas-02.tx.04-01",
+                  "topicId": "demo.topic.poetry",
+                  "interest": "EXPLORE",
+                  "participation": "VIRTUAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "personas-02.human.b"
+            }
+          ],
+          "extended": "gallery",
+          "ownerView": true,
+          "catalogId": "personas-02",
+          "editorial": {
+            "title_key": "personas-02.title",
+            "caption_key": "personas-02.caption",
+            "secondary_caption_key": "personas-02.secondary-caption",
+            "story_key": "personas-02.story",
+            "realization_key": "personas-02.realization",
+            "selection_reason_key": "personas-02.selection-reason",
+            "accessible_summary_key": "personas-02.accessible-summary"
+          },
+          "encounterOrder": [
+            {
+              "id": "personas-02.encounter.01",
+              "items": [
+                "personas-02.tx.01-01",
+                "personas-02.tx.02-01"
+              ],
+              "wires": [
+                "wire0",
+                "wire1"
+              ]
+            },
+            {
+              "id": "personas-02.encounter.02",
+              "items": [
+                "personas-02.tx.03-01",
+                "personas-02.tx.04-01"
+              ],
+              "wires": [
+                "wire2",
+                "wire3"
+              ]
+            }
+          ]
+        },
+        "editorial": {
+          "title": "Work & poetry",
+          "caption": "Some interests deserve a separate Persona.",
+          "secondary_caption": "Your private view · separate Personas.",
+          "story": "You use a business Persona to meet other independent workers and a poetry Persona to exchange thoughts about poems. Both participate in the same city.",
+          "realization": "Choosing the same geography does not require combining two Personas.",
+          "selection_reason": "Holding place constant makes Persona separation the only new idea.",
+          "accessible_summary": "You use a business Persona to meet other independent workers and a poetry Persona to exchange thoughts about poems. Both participate in the same city. This is a fictional illustration, not live network activity."
+        },
+        "humanLabels": {
+          "you": "You",
+          "a": "Independent worker",
+          "b": "Poetry reader"
+        },
+        "personaLabels": {
+          "u1": "Business self",
+          "u2": "Poetry self",
+          "a": "Independent worker",
+          "b": "Poetry reader"
+        },
+        "placeLabels": {
+          "city": "My city"
+        },
+        "branches": [],
+        "participation": [
+          {
+            "txId": "personas-02.tx.01-01",
+            "wire": "wire0",
+            "persona": "u1",
+            "human": "personas-02.human.you",
+            "pin": "city",
+            "domain": "demo.metro",
+            "topic": "demo.topic.business",
+            "role": "networking",
+            "part": "DO",
+            "mode": "VIRTUAL"
+          },
+          {
+            "txId": "personas-02.tx.02-01",
+            "wire": "wire1",
+            "persona": "a",
+            "human": "personas-02.human.a",
+            "pin": "city",
+            "domain": "demo.metro",
+            "topic": "demo.topic.business",
+            "role": "networking",
+            "part": "DO",
+            "mode": "VIRTUAL"
+          },
+          {
+            "txId": "personas-02.tx.03-01",
+            "wire": "wire2",
+            "persona": "u2",
+            "human": "personas-02.human.you",
+            "pin": "city",
+            "domain": "demo.metro",
+            "topic": "demo.topic.poetry",
+            "role": "opinions",
+            "part": "EXPLORE",
+            "mode": "VIRTUAL"
+          },
+          {
+            "txId": "personas-02.tx.04-01",
+            "wire": "wire3",
+            "persona": "b",
+            "human": "personas-02.human.b",
+            "pin": "city",
+            "domain": "demo.metro",
+            "topic": "demo.topic.poetry",
+            "role": "opinions",
+            "part": "EXPLORE",
+            "mode": "VIRTUAL"
+          }
+        ],
+        "interaction": {
+          "scenarioTabs": "Proposition selector, same source catalog IDs",
+          "encounterTimeline": "Ordered scenario chooser with matched participants and timed stages",
+          "pinAndPersonaFocus": "Selectable graph nodes and their relevant connections",
+          "pause": "Page content play and pause control while tickers continue"
+        }
+      }
+    },
+    {
+      "id": "personas-03",
+      "label": "Crea ed esibisciti",
+      "headline": [
+        "Realizza qualcosa.",
+        "Poi sali sul palco."
+      ],
+      "description": "La persona che costruisce un robot e quella che cerca compagnia per cantare puoi essere tu in due contesti diversi.",
+      "skin": "yolo",
+      "explore": {
+        "href": "/it/personas/#editorial-content",
+        "label": "Esplora i lati che porti con te"
+      },
+      "scenarios": [
+        {
+          "id": "personas-03.encounter.01",
+          "label": "Robotica",
+          "scope": "local",
+          "map": 0,
+          "context": "Il mio quartiere · Di persona",
+          "topic": {
+            "id": "demo.topic.robotics",
+            "label": "Robotica",
+            "catalogId": "oz:activity:build-a-robot",
+            "catalogLabel": "Costruire un robot",
+            "href": "/app/?topic=oz%3Aactivity%3Abuild-a-robot"
+          },
+          "identities": [
+            "collaborating"
+          ],
+          "nodes": [
+            {
+              "id": "persona-u1",
+              "kind": "persona",
+              "label": "Inventore",
+              "x": 19,
+              "y": 45,
+              "detail": "COLLABORO",
+              "identity": "collaborating",
+              "href": "/it/roles/collaborating/"
+            },
+            {
+              "id": "persona-a",
+              "kind": "persona",
+              "label": "Chi costruisce robot",
+              "x": 81,
+              "y": 45,
+              "detail": "COLLABORO",
+              "identity": "collaborating",
+              "href": "/it/roles/collaborating/"
+            },
+            {
+              "id": "pin-local",
+              "kind": "place",
+              "label": "Il mio quartiere",
+              "x": 50,
+              "y": 47,
+              "detail": "Punto scelto"
+            },
+            {
+              "id": "encounter-topic",
+              "kind": "topic",
+              "label": "Robotica",
+              "x": 50,
+              "y": 82,
+              "detail": "Di persona",
+              "href": "/app/?topic=oz%3Aactivity%3Abuild-a-robot"
+            },
+            {
+              "id": "owner",
+              "kind": "human",
+              "label": "Tu",
+              "x": 19,
+              "y": 14,
+              "detail": "Una persona"
+            }
+          ],
+          "edges": [
+            {
+              "from": "persona-u1",
+              "to": "pin-local",
+              "state": "possible"
+            },
+            {
+              "from": "persona-a",
+              "to": "pin-local",
+              "state": "possible"
+            },
+            {
+              "from": "persona-u1",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "persona-a",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "owner",
+              "to": "persona-u1",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Costruite un robot insieme",
+            "detail": "La Persona artigiana incontra un collaboratore qui vicino."
+          },
+          "source": {
+            "catalog": "OZ-FOLD-CATALOG-001",
+            "section": "personas",
+            "scenario": "personas-03",
+            "encounter": "personas-03.encounter.01",
+            "wires": [
+              "wire0",
+              "wire1"
+            ],
+            "items": [
+              "personas-03.tx.01-01",
+              "personas-03.tx.02-01"
+            ],
+            "active": [
+              {
+                "txId": "personas-03.tx.01-01",
+                "wire": "wire0",
+                "persona": "u1",
+                "human": "personas-03.human.you",
+                "pin": "local",
+                "domain": "demo.metro",
+                "topic": "demo.topic.robotics",
+                "role": "collaborating",
+                "part": "DO",
+                "mode": "LOCAL"
+              },
+              {
+                "txId": "personas-03.tx.02-01",
+                "wire": "wire1",
+                "persona": "a",
+                "human": "personas-03.human.a",
+                "pin": "local",
+                "domain": "demo.metro",
+                "topic": "demo.topic.robotics",
+                "role": "collaborating",
+                "part": "DO",
+                "mode": "LOCAL"
+              }
+            ]
+          },
+          "notes": [],
+          "durationMs": 4000,
+          "stages": [
+            {
+              "id": "participation",
+              "label": "Scelte della Persona",
+              "durationMs": 1600,
+              "edges": [
+                {
+                  "from": "owner",
+                  "to": "persona-u1",
+                  "state": "possible"
+                },
+                {
+                  "from": "owner",
+                  "to": "persona-u2",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Una persona. Persona separate.",
+                "detail": "Ogni Persona ha le proprie scelte di partecipazione. Cambia scena per vedere un altro legame."
+              },
+              "nodes": [
+                {
+                  "id": "owner",
+                  "kind": "human",
+                  "label": "Tu",
+                  "x": 50,
+                  "y": 20,
+                  "detail": "Una persona"
+                },
+                {
+                  "id": "persona-u1",
+                  "kind": "persona",
+                  "label": "Inventore",
+                  "x": 20,
+                  "y": 56,
+                  "detail": "Persona separata"
+                },
+                {
+                  "id": "persona-u2",
+                  "kind": "persona",
+                  "label": "Cantante",
+                  "x": 79,
+                  "y": 56,
+                  "detail": "Persona separata"
+                }
+              ]
+            },
+            {
+              "id": "possibility",
+              "label": "Opportunità",
+              "durationMs": 2400,
+              "edges": [
+                {
+                  "from": "persona-u1",
+                  "to": "pin-local",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-a",
+                  "to": "pin-local",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-u1",
+                  "to": "encounter-topic",
+                  "state": "match"
+                },
+                {
+                  "from": "persona-a",
+                  "to": "encounter-topic",
+                  "state": "match"
+                },
+                {
+                  "from": "owner",
+                  "to": "persona-u1",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Costruite un robot insieme",
+                "detail": "La Persona artigiana incontra un collaboratore qui vicino."
+              }
+            }
+          ]
+        },
+        {
+          "id": "personas-03.encounter.02",
+          "label": "Canto",
+          "scope": "local",
+          "map": 1,
+          "context": "Centro città · Di persona",
+          "topic": {
+            "id": "demo.topic.singing",
+            "label": "Canto"
+          },
+          "identities": [
+            "companionship"
+          ],
+          "nodes": [
+            {
+              "id": "persona-u2",
+              "kind": "persona",
+              "label": "Cantante",
+              "x": 19,
+              "y": 45,
+              "detail": "COMPAGNIA",
+              "identity": "companionship",
+              "href": "/it/roles/companionship/"
+            },
+            {
+              "id": "persona-b",
+              "kind": "persona",
+              "label": "Amante della musica",
+              "x": 81,
+              "y": 45,
+              "detail": "COMPAGNIA",
+              "identity": "companionship",
+              "href": "/it/roles/companionship/"
+            },
+            {
+              "id": "pin-centre",
+              "kind": "place",
+              "label": "Centro città",
+              "x": 50,
+              "y": 47,
+              "detail": "Punto scelto"
+            },
+            {
+              "id": "encounter-topic",
+              "kind": "topic",
+              "label": "Canto",
+              "x": 50,
+              "y": 82,
+              "detail": "Di persona"
+            },
+            {
+              "id": "owner",
+              "kind": "human",
+              "label": "Tu",
+              "x": 19,
+              "y": 14,
+              "detail": "Una persona"
+            }
+          ],
+          "edges": [
+            {
+              "from": "persona-u2",
+              "to": "pin-centre",
+              "state": "possible"
+            },
+            {
+              "from": "persona-b",
+              "to": "pin-centre",
+              "state": "possible"
+            },
+            {
+              "from": "persona-u2",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "persona-b",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "owner",
+              "to": "persona-u2",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Trova compagnia per cantare",
+            "detail": "La Persona musicale trova compagnia in centro."
+          },
+          "source": {
+            "catalog": "OZ-FOLD-CATALOG-001",
+            "section": "personas",
+            "scenario": "personas-03",
+            "encounter": "personas-03.encounter.02",
+            "wires": [
+              "wire2",
+              "wire3"
+            ],
+            "items": [
+              "personas-03.tx.03-01",
+              "personas-03.tx.04-01"
+            ],
+            "active": [
+              {
+                "txId": "personas-03.tx.03-01",
+                "wire": "wire2",
+                "persona": "u2",
+                "human": "personas-03.human.you",
+                "pin": "centre",
+                "domain": "demo.metro",
+                "topic": "demo.topic.singing",
+                "role": "companionship",
+                "part": "DO",
+                "mode": "LOCAL"
+              },
+              {
+                "txId": "personas-03.tx.04-01",
+                "wire": "wire3",
+                "persona": "b",
+                "human": "personas-03.human.b",
+                "pin": "centre",
+                "domain": "demo.metro",
+                "topic": "demo.topic.singing",
+                "role": "companionship",
+                "part": "DO",
+                "mode": "LOCAL"
+              }
+            ]
+          },
+          "notes": [],
+          "durationMs": 4000,
+          "stages": [
+            {
+              "id": "participation",
+              "label": "Scelte della Persona",
+              "durationMs": 1600,
+              "edges": [
+                {
+                  "from": "owner",
+                  "to": "persona-u1",
+                  "state": "possible"
+                },
+                {
+                  "from": "owner",
+                  "to": "persona-u2",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Una persona. Persona separate.",
+                "detail": "Ogni Persona ha le proprie scelte di partecipazione. Cambia scena per vedere un altro legame."
+              },
+              "nodes": [
+                {
+                  "id": "owner",
+                  "kind": "human",
+                  "label": "Tu",
+                  "x": 50,
+                  "y": 20,
+                  "detail": "Una persona"
+                },
+                {
+                  "id": "persona-u1",
+                  "kind": "persona",
+                  "label": "Inventore",
+                  "x": 20,
+                  "y": 56,
+                  "detail": "Persona separata"
+                },
+                {
+                  "id": "persona-u2",
+                  "kind": "persona",
+                  "label": "Cantante",
+                  "x": 79,
+                  "y": 56,
+                  "detail": "Persona separata"
+                }
+              ]
+            },
+            {
+              "id": "possibility",
+              "label": "Opportunità",
+              "durationMs": 2400,
+              "edges": [
+                {
+                  "from": "persona-u2",
+                  "to": "pin-centre",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-b",
+                  "to": "pin-centre",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-u2",
+                  "to": "encounter-topic",
+                  "state": "match"
+                },
+                {
+                  "from": "persona-b",
+                  "to": "encounter-topic",
+                  "state": "match"
+                },
+                {
+                  "from": "owner",
+                  "to": "persona-u2",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Trova compagnia per cantare",
+                "detail": "La Persona musicale trova compagnia in centro."
+              }
+            }
+          ]
+        }
+      ],
+      "source": {
+        "catalog": "OZ-FOLD-CATALOG-001",
+        "section": "personas",
+        "scenario": "personas-03",
+        "configuration": {
+          "seed": 1204,
+          "personas": [
+            {
+              "id": "u1",
+              "color": "#a6dc87",
+              "side": "left",
+              "face": 2,
+              "variant": 1,
+              "owner": "you",
+              "index": 1,
+              "labelKey": "personas-03.persona.u1.name"
+            },
+            {
+              "id": "u2",
+              "color": "#c9b9f0",
+              "side": "left",
+              "face": 2,
+              "variant": 3,
+              "owner": "you",
+              "index": 2,
+              "labelKey": "personas-03.persona.u2.name"
+            },
+            {
+              "id": "a",
+              "color": "#c9b9f0",
+              "side": "right",
+              "face": 3,
+              "variant": 2,
+              "owner": "a",
+              "index": 1,
+              "labelKey": "personas-03.persona.a.name"
+            },
+            {
+              "id": "b",
+              "color": "#a0c5d9",
+              "side": "right",
+              "face": 4,
+              "variant": 2,
+              "owner": "b",
+              "index": 2,
+              "labelKey": "personas-03.persona.b.name"
+            }
+          ],
+          "pins": [
+            {
+              "id": "local",
+              "land": "school",
+              "icon": "",
+              "r": 0.2,
+              "labelKey": "personas-03.pin.local.label"
+            },
+            {
+              "id": "centre",
+              "land": "cafe",
+              "icon": "",
+              "r": 0.2,
+              "labelKey": "personas-03.pin.centre.label"
+            }
+          ],
+          "order": [
+            "local",
+            "centre"
+          ],
+          "links": [
+            {
+              "id": "wire0",
+              "person": "u1",
+              "pin": "local",
+              "side": "left",
+              "items": [
+                {
+                  "what": "ROBOTICS",
+                  "role": "creating",
+                  "sym": "work",
+                  "color": "#94baff",
+                  "mode": "LOCAL",
+                  "refinement": "COLLABORATING",
+                  "txId": "personas-03.tx.01-01",
+                  "topicId": "demo.topic.robotics",
+                  "interest": "DO",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "personas-03.human.you"
+            },
+            {
+              "id": "wire1",
+              "person": "a",
+              "pin": "local",
+              "side": "right",
+              "items": [
+                {
+                  "what": "ROBOTICS",
+                  "role": "creating",
+                  "sym": "work",
+                  "color": "#94baff",
+                  "mode": "LOCAL",
+                  "refinement": "COLLABORATING",
+                  "txId": "personas-03.tx.02-01",
+                  "topicId": "demo.topic.robotics",
+                  "interest": "DO",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "personas-03.human.a"
+            },
+            {
+              "id": "wire2",
+              "person": "u2",
+              "pin": "centre",
+              "side": "left",
+              "items": [
+                {
+                  "what": "SINGING",
+                  "role": "connecting",
+                  "sym": "friends",
+                  "color": "#e3c481",
+                  "mode": "LOCAL",
+                  "refinement": "COMPANIONSHIP",
+                  "txId": "personas-03.tx.03-01",
+                  "topicId": "demo.topic.singing",
+                  "interest": "DO",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "personas-03.human.you"
+            },
+            {
+              "id": "wire3",
+              "person": "b",
+              "pin": "centre",
+              "side": "right",
+              "items": [
+                {
+                  "what": "SINGING",
+                  "role": "connecting",
+                  "sym": "friends",
+                  "color": "#e3c481",
+                  "mode": "LOCAL",
+                  "refinement": "COMPANIONSHIP",
+                  "txId": "personas-03.tx.04-01",
+                  "topicId": "demo.topic.singing",
+                  "interest": "DO",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "personas-03.human.b"
+            }
+          ],
+          "extended": "gallery",
+          "ownerView": true,
+          "catalogId": "personas-03",
+          "editorial": {
+            "title_key": "personas-03.title",
+            "caption_key": "personas-03.caption",
+            "secondary_caption_key": "personas-03.secondary-caption",
+            "story_key": "personas-03.story",
+            "realization_key": "personas-03.realization",
+            "selection_reason_key": "personas-03.selection-reason",
+            "accessible_summary_key": "personas-03.accessible-summary"
+          },
+          "encounterOrder": [
+            {
+              "id": "personas-03.encounter.01",
+              "items": [
+                "personas-03.tx.01-01",
+                "personas-03.tx.02-01"
+              ],
+              "wires": [
+                "wire0",
+                "wire1"
+              ]
+            },
+            {
+              "id": "personas-03.encounter.02",
+              "items": [
+                "personas-03.tx.03-01",
+                "personas-03.tx.04-01"
+              ],
+              "wires": [
+                "wire2",
+                "wire3"
+              ]
+            }
+          ]
+        },
+        "editorial": {
+          "title": "Make & perform",
+          "caption": "You can be a maker and a singer.",
+          "secondary_caption": "Your private view · separate Personas.",
+          "story": "One of your Personas wants to build a small robot with a maker. Another wants company for singing in the city centre.",
+          "realization": "Creative identities can participate independently without choosing just one side of yourself.",
+          "selection_reason": "The moustache and sunglasses variants turn an abstract identity distinction into an immediately visible contrast.",
+          "accessible_summary": "One of your Personas wants to build a small robot with a maker. Another wants company for singing in the city centre. This is a fictional illustration, not live network activity."
+        },
+        "humanLabels": {
+          "you": "You",
+          "a": "Robot maker",
+          "b": "Music lover"
+        },
+        "personaLabels": {
+          "u1": "Inventor",
+          "u2": "Singer",
+          "a": "Robot maker",
+          "b": "Music lover"
+        },
+        "placeLabels": {
+          "local": "My neighbourhood",
+          "centre": "City centre"
+        },
+        "branches": [],
+        "participation": [
+          {
+            "txId": "personas-03.tx.01-01",
+            "wire": "wire0",
+            "persona": "u1",
+            "human": "personas-03.human.you",
+            "pin": "local",
+            "domain": "demo.metro",
+            "topic": "demo.topic.robotics",
+            "role": "collaborating",
+            "part": "DO",
+            "mode": "LOCAL"
+          },
+          {
+            "txId": "personas-03.tx.02-01",
+            "wire": "wire1",
+            "persona": "a",
+            "human": "personas-03.human.a",
+            "pin": "local",
+            "domain": "demo.metro",
+            "topic": "demo.topic.robotics",
+            "role": "collaborating",
+            "part": "DO",
+            "mode": "LOCAL"
+          },
+          {
+            "txId": "personas-03.tx.03-01",
+            "wire": "wire2",
+            "persona": "u2",
+            "human": "personas-03.human.you",
+            "pin": "centre",
+            "domain": "demo.metro",
+            "topic": "demo.topic.singing",
+            "role": "companionship",
+            "part": "DO",
+            "mode": "LOCAL"
+          },
+          {
+            "txId": "personas-03.tx.04-01",
+            "wire": "wire3",
+            "persona": "b",
+            "human": "personas-03.human.b",
+            "pin": "centre",
+            "domain": "demo.metro",
+            "topic": "demo.topic.singing",
+            "role": "companionship",
+            "part": "DO",
+            "mode": "LOCAL"
+          }
+        ],
+        "interaction": {
+          "scenarioTabs": "Proposition selector, same source catalog IDs",
+          "encounterTimeline": "Ordered scenario chooser with matched participants and timed stages",
+          "pinAndPersonaFocus": "Selectable graph nodes and their relevant connections",
+          "pause": "Page content play and pause control while tickers continue"
+        }
+      }
+    },
+    {
+      "id": "personas-04",
+      "label": "Un altro raggio d'azione",
+      "headline": [
+        "Un raggio diverso",
+        "per ogni tuo lato."
+      ],
+      "description": "Scegli separatamente come partecipa ogni Persona, dalla compagnia in quartiere a una partita in rete o una guida regionale.",
+      "skin": "off-leash",
+      "explore": {
+        "href": "/it/geo/",
+        "label": "Esplora dove si partecipa"
+      },
+      "scenarios": [
+        {
+          "id": "personas-04.encounter.01",
+          "label": "Passeggiate tra genitori",
+          "scope": "local",
+          "map": 0,
+          "context": "Il mio quartiere · Di persona",
+          "topic": {
+            "id": "demo.topic.parent-walks",
+            "label": "Passeggiate tra genitori"
+          },
+          "identities": [
+            "companionship"
+          ],
+          "nodes": [
+            {
+              "id": "persona-u1",
+              "kind": "persona",
+              "label": "Genitore",
+              "x": 19,
+              "y": 45,
+              "detail": "COMPAGNIA",
+              "identity": "companionship",
+              "href": "/it/roles/companionship/"
+            },
+            {
+              "id": "persona-a",
+              "kind": "persona",
+              "label": "Un altro genitore",
+              "x": 81,
+              "y": 45,
+              "detail": "COMPAGNIA",
+              "identity": "companionship",
+              "href": "/it/roles/companionship/"
+            },
+            {
+              "id": "pin-z0",
+              "kind": "place",
+              "label": "Il mio quartiere",
+              "x": 50,
+              "y": 47,
+              "detail": "Punto scelto"
+            },
+            {
+              "id": "encounter-topic",
+              "kind": "topic",
+              "label": "Passeggiate tra genitori",
+              "x": 50,
+              "y": 82,
+              "detail": "Di persona"
+            },
+            {
+              "id": "owner",
+              "kind": "human",
+              "label": "Tu",
+              "x": 19,
+              "y": 14,
+              "detail": "Una persona"
+            }
+          ],
+          "edges": [
+            {
+              "from": "persona-u1",
+              "to": "pin-z0",
+              "state": "possible"
+            },
+            {
+              "from": "persona-a",
+              "to": "pin-z0",
+              "state": "possible"
+            },
+            {
+              "from": "persona-u1",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "persona-a",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "owner",
+              "to": "persona-u1",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Passeggia nel quartiere",
+            "detail": "La Persona genitore incontra un altro genitore in cerca di compagnia."
+          },
+          "source": {
+            "catalog": "OZ-FOLD-CATALOG-001",
+            "section": "personas",
+            "scenario": "personas-04",
+            "encounter": "personas-04.encounter.01",
+            "wires": [
+              "wire0",
+              "wire1"
+            ],
+            "items": [
+              "personas-04.tx.01-01",
+              "personas-04.tx.02-01"
+            ],
+            "active": [
+              {
+                "txId": "personas-04.tx.01-01",
+                "wire": "wire0",
+                "persona": "u1",
+                "human": "personas-04.human.you",
+                "pin": "z0",
+                "domain": "demo.metro",
+                "topic": "demo.topic.parent-walks",
+                "role": "companionship",
+                "part": "DO",
+                "mode": "LOCAL"
+              },
+              {
+                "txId": "personas-04.tx.02-01",
+                "wire": "wire1",
+                "persona": "a",
+                "human": "personas-04.human.a",
+                "pin": "z0",
+                "domain": "demo.metro",
+                "topic": "demo.topic.parent-walks",
+                "role": "companionship",
+                "part": "DO",
+                "mode": "LOCAL"
+              }
+            ]
+          },
+          "notes": [],
+          "durationMs": 4000,
+          "stages": [
+            {
+              "id": "participation",
+              "label": "Scelte della Persona",
+              "durationMs": 1600,
+              "edges": [
+                {
+                  "from": "owner",
+                  "to": "persona-u1",
+                  "state": "possible"
+                },
+                {
+                  "from": "owner",
+                  "to": "persona-u2",
+                  "state": "possible"
+                },
+                {
+                  "from": "owner",
+                  "to": "persona-u3",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Una persona. Persona separate.",
+                "detail": "Ogni Persona ha le proprie scelte di partecipazione. Cambia scena per vedere un altro legame."
+              },
+              "nodes": [
+                {
+                  "id": "owner",
+                  "kind": "human",
+                  "label": "Tu",
+                  "x": 50,
+                  "y": 20,
+                  "detail": "Una persona"
+                },
+                {
+                  "id": "persona-u1",
+                  "kind": "persona",
+                  "label": "Genitore",
+                  "x": 20,
+                  "y": 56,
+                  "detail": "Persona separata"
+                },
+                {
+                  "id": "persona-u2",
+                  "kind": "persona",
+                  "label": "Il tuo lato scacchista",
+                  "x": 79,
+                  "y": 56,
+                  "detail": "Persona separata"
+                },
+                {
+                  "id": "persona-u3",
+                  "kind": "persona",
+                  "label": "Chi impara a riconoscere gli uccelli",
+                  "x": 50,
+                  "y": 78,
+                  "detail": "Persona separata"
+                }
+              ]
+            },
+            {
+              "id": "possibility",
+              "label": "Opportunità",
+              "durationMs": 2400,
+              "edges": [
+                {
+                  "from": "persona-u1",
+                  "to": "pin-z0",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-a",
+                  "to": "pin-z0",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-u1",
+                  "to": "encounter-topic",
+                  "state": "match"
+                },
+                {
+                  "from": "persona-a",
+                  "to": "encounter-topic",
+                  "state": "match"
+                },
+                {
+                  "from": "owner",
+                  "to": "persona-u1",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Passeggia nel quartiere",
+                "detail": "La Persona genitore incontra un altro genitore in cerca di compagnia."
+              }
+            }
+          ]
+        },
+        {
+          "id": "personas-04.encounter.02",
+          "label": "Scacchi",
+          "scope": "virtual",
+          "map": 1,
+          "context": "La mia città · In rete",
+          "topic": {
+            "id": "demo.topic.chess",
+            "label": "Scacchi",
+            "catalogId": "oz:activity:play-chess",
+            "catalogLabel": "Giocare a scacchi",
+            "href": "/app/?topic=oz%3Aactivity%3Aplay-chess"
+          },
+          "identities": [
+            "companionship"
+          ],
+          "nodes": [
+            {
+              "id": "persona-u2",
+              "kind": "persona",
+              "label": "Il tuo lato scacchista",
+              "x": 19,
+              "y": 45,
+              "detail": "COMPAGNIA",
+              "identity": "companionship",
+              "href": "/it/roles/companionship/"
+            },
+            {
+              "id": "persona-b",
+              "kind": "persona",
+              "label": "Giocatore di scacchi",
+              "x": 81,
+              "y": 45,
+              "detail": "COMPAGNIA",
+              "identity": "companionship",
+              "href": "/it/roles/companionship/"
+            },
+            {
+              "id": "pin-z1",
+              "kind": "place",
+              "label": "La mia città",
+              "x": 50,
+              "y": 47,
+              "detail": "Punto scelto"
+            },
+            {
+              "id": "encounter-topic",
+              "kind": "topic",
+              "label": "Scacchi",
+              "x": 50,
+              "y": 82,
+              "detail": "In rete",
+              "href": "/app/?topic=oz%3Aactivity%3Aplay-chess"
+            },
+            {
+              "id": "owner",
+              "kind": "human",
+              "label": "Tu",
+              "x": 19,
+              "y": 14,
+              "detail": "Una persona"
+            }
+          ],
+          "edges": [
+            {
+              "from": "persona-u2",
+              "to": "pin-z1",
+              "state": "possible"
+            },
+            {
+              "from": "persona-b",
+              "to": "pin-z1",
+              "state": "possible"
+            },
+            {
+              "from": "persona-u2",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "persona-b",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "owner",
+              "to": "persona-u2",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Gioca a scacchi in rete in città",
+            "detail": "La Persona degli scacchi cerca un avversario senza doversi incontrare di persona."
+          },
+          "source": {
+            "catalog": "OZ-FOLD-CATALOG-001",
+            "section": "personas",
+            "scenario": "personas-04",
+            "encounter": "personas-04.encounter.02",
+            "wires": [
+              "wire2",
+              "wire3"
+            ],
+            "items": [
+              "personas-04.tx.03-01",
+              "personas-04.tx.04-01"
+            ],
+            "active": [
+              {
+                "txId": "personas-04.tx.03-01",
+                "wire": "wire2",
+                "persona": "u2",
+                "human": "personas-04.human.you",
+                "pin": "z1",
+                "domain": "demo.metro",
+                "topic": "demo.topic.chess",
+                "role": "companionship",
+                "part": "DO",
+                "mode": "VIRTUAL"
+              },
+              {
+                "txId": "personas-04.tx.04-01",
+                "wire": "wire3",
+                "persona": "b",
+                "human": "personas-04.human.b",
+                "pin": "z1",
+                "domain": "demo.metro",
+                "topic": "demo.topic.chess",
+                "role": "companionship",
+                "part": "DO",
+                "mode": "VIRTUAL"
+              }
+            ]
+          },
+          "notes": [],
+          "durationMs": 4000,
+          "stages": [
+            {
+              "id": "participation",
+              "label": "Scelte della Persona",
+              "durationMs": 1600,
+              "edges": [
+                {
+                  "from": "owner",
+                  "to": "persona-u1",
+                  "state": "possible"
+                },
+                {
+                  "from": "owner",
+                  "to": "persona-u2",
+                  "state": "possible"
+                },
+                {
+                  "from": "owner",
+                  "to": "persona-u3",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Una persona. Persona separate.",
+                "detail": "Ogni Persona ha le proprie scelte di partecipazione. Cambia scena per vedere un altro legame."
+              },
+              "nodes": [
+                {
+                  "id": "owner",
+                  "kind": "human",
+                  "label": "Tu",
+                  "x": 50,
+                  "y": 20,
+                  "detail": "Una persona"
+                },
+                {
+                  "id": "persona-u1",
+                  "kind": "persona",
+                  "label": "Genitore",
+                  "x": 20,
+                  "y": 56,
+                  "detail": "Persona separata"
+                },
+                {
+                  "id": "persona-u2",
+                  "kind": "persona",
+                  "label": "Il tuo lato scacchista",
+                  "x": 79,
+                  "y": 56,
+                  "detail": "Persona separata"
+                },
+                {
+                  "id": "persona-u3",
+                  "kind": "persona",
+                  "label": "Chi impara a riconoscere gli uccelli",
+                  "x": 50,
+                  "y": 78,
+                  "detail": "Persona separata"
+                }
+              ]
+            },
+            {
+              "id": "possibility",
+              "label": "Opportunità",
+              "durationMs": 2400,
+              "edges": [
+                {
+                  "from": "persona-u2",
+                  "to": "pin-z1",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-b",
+                  "to": "pin-z1",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-u2",
+                  "to": "encounter-topic",
+                  "state": "match"
+                },
+                {
+                  "from": "persona-b",
+                  "to": "encounter-topic",
+                  "state": "match"
+                },
+                {
+                  "from": "owner",
+                  "to": "persona-u2",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Gioca a scacchi in rete in città",
+                "detail": "La Persona degli scacchi cerca un avversario senza doversi incontrare di persona."
+              }
+            }
+          ]
+        },
+        {
+          "id": "personas-04.encounter.03",
+          "label": "Osservazione degli uccelli",
+          "scope": "virtual",
+          "map": 2,
+          "context": "La mia regione · In rete",
+          "topic": {
+            "id": "demo.topic.birdwatching",
+            "label": "Osservazione degli uccelli",
+            "catalogId": "oz:activity:go-birdwatching",
+            "catalogLabel": "Andare a osservare gli uccelli",
+            "href": "/app/?topic=oz%3Aactivity%3Ago-birdwatching"
+          },
+          "identities": [
+            "learning",
+            "expertise"
+          ],
+          "nodes": [
+            {
+              "id": "persona-u3",
+              "kind": "persona",
+              "label": "Chi impara a riconoscere gli uccelli",
+              "x": 19,
+              "y": 45,
+              "detail": "IMPARO",
+              "identity": "learning",
+              "href": "/it/roles/learning/"
+            },
+            {
+              "id": "persona-c",
+              "kind": "persona",
+              "label": "Appassionato di birdwatching",
+              "x": 81,
+              "y": 45,
+              "detail": "COMPETENZE",
+              "identity": "expertise",
+              "href": "/it/roles/expertise/"
+            },
+            {
+              "id": "pin-z2",
+              "kind": "place",
+              "label": "La mia regione",
+              "x": 50,
+              "y": 47,
+              "detail": "Punto scelto"
+            },
+            {
+              "id": "encounter-topic",
+              "kind": "topic",
+              "label": "Osservazione degli uccelli",
+              "x": 50,
+              "y": 82,
+              "detail": "In rete",
+              "href": "/app/?topic=oz%3Aactivity%3Ago-birdwatching"
+            },
+            {
+              "id": "owner",
+              "kind": "human",
+              "label": "Tu",
+              "x": 19,
+              "y": 14,
+              "detail": "Una persona"
+            }
+          ],
+          "edges": [
+            {
+              "from": "persona-u3",
+              "to": "pin-z2",
+              "state": "possible"
+            },
+            {
+              "from": "persona-c",
+              "to": "pin-z2",
+              "state": "possible"
+            },
+            {
+              "from": "persona-u3",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "persona-c",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "owner",
+              "to": "persona-u3",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Impara a conoscere gli uccelli con qualcuno della regione",
+            "detail": "La Persona che osserva gli uccelli porta una domanda a chi ha esperienza."
+          },
+          "source": {
+            "catalog": "OZ-FOLD-CATALOG-001",
+            "section": "personas",
+            "scenario": "personas-04",
+            "encounter": "personas-04.encounter.03",
+            "wires": [
+              "wire4",
+              "wire5"
+            ],
+            "items": [
+              "personas-04.tx.05-01",
+              "personas-04.tx.06-01"
+            ],
+            "active": [
+              {
+                "txId": "personas-04.tx.05-01",
+                "wire": "wire4",
+                "persona": "u3",
+                "human": "personas-04.human.you",
+                "pin": "z2",
+                "domain": "demo.metro",
+                "topic": "demo.topic.birdwatching",
+                "role": "learning",
+                "part": "EXPLORE",
+                "mode": "VIRTUAL"
+              },
+              {
+                "txId": "personas-04.tx.06-01",
+                "wire": "wire5",
+                "persona": "c",
+                "human": "personas-04.human.c",
+                "pin": "z2",
+                "domain": "demo.metro",
+                "topic": "demo.topic.birdwatching",
+                "role": "expertise",
+                "part": "EXPLORE",
+                "mode": "VIRTUAL"
+              }
+            ]
+          },
+          "notes": [],
+          "durationMs": 4000,
+          "stages": [
+            {
+              "id": "participation",
+              "label": "Scelte della Persona",
+              "durationMs": 1600,
+              "edges": [
+                {
+                  "from": "owner",
+                  "to": "persona-u1",
+                  "state": "possible"
+                },
+                {
+                  "from": "owner",
+                  "to": "persona-u2",
+                  "state": "possible"
+                },
+                {
+                  "from": "owner",
+                  "to": "persona-u3",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Una persona. Persona separate.",
+                "detail": "Ogni Persona ha le proprie scelte di partecipazione. Cambia scena per vedere un altro legame."
+              },
+              "nodes": [
+                {
+                  "id": "owner",
+                  "kind": "human",
+                  "label": "Tu",
+                  "x": 50,
+                  "y": 20,
+                  "detail": "Una persona"
+                },
+                {
+                  "id": "persona-u1",
+                  "kind": "persona",
+                  "label": "Genitore",
+                  "x": 20,
+                  "y": 56,
+                  "detail": "Persona separata"
+                },
+                {
+                  "id": "persona-u2",
+                  "kind": "persona",
+                  "label": "Il tuo lato scacchista",
+                  "x": 79,
+                  "y": 56,
+                  "detail": "Persona separata"
+                },
+                {
+                  "id": "persona-u3",
+                  "kind": "persona",
+                  "label": "Chi impara a riconoscere gli uccelli",
+                  "x": 50,
+                  "y": 78,
+                  "detail": "Persona separata"
+                }
+              ]
+            },
+            {
+              "id": "possibility",
+              "label": "Opportunità",
+              "durationMs": 2400,
+              "edges": [
+                {
+                  "from": "persona-u3",
+                  "to": "pin-z2",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-c",
+                  "to": "pin-z2",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-u3",
+                  "to": "encounter-topic",
+                  "state": "match"
+                },
+                {
+                  "from": "persona-c",
+                  "to": "encounter-topic",
+                  "state": "match"
+                },
+                {
+                  "from": "owner",
+                  "to": "persona-u3",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Impara a conoscere gli uccelli con qualcuno della regione",
+                "detail": "La Persona che osserva gli uccelli porta una domanda a chi ha esperienza."
+              }
+            }
+          ]
+        }
+      ],
+      "source": {
+        "catalog": "OZ-FOLD-CATALOG-001",
+        "section": "personas",
+        "scenario": "personas-04",
+        "configuration": {
+          "seed": 1221,
+          "personas": [
+            {
+              "id": "u1",
+              "color": "#a6dc87",
+              "side": "left",
+              "face": 2,
+              "variant": 1,
+              "owner": "you",
+              "index": 1,
+              "labelKey": "personas-04.persona.u1.name"
+            },
+            {
+              "id": "u2",
+              "color": "#c9b9f0",
+              "side": "left",
+              "face": 2,
+              "variant": 2,
+              "owner": "you",
+              "index": 2,
+              "labelKey": "personas-04.persona.u2.name"
+            },
+            {
+              "id": "u3",
+              "color": "#e3c481",
+              "side": "left",
+              "face": 2,
+              "variant": 3,
+              "owner": "you",
+              "index": 3,
+              "labelKey": "personas-04.persona.u3.name"
+            },
+            {
+              "id": "a",
+              "color": "#a0c5d9",
+              "side": "right",
+              "face": 4,
+              "variant": 2,
+              "owner": "a",
+              "index": 1,
+              "labelKey": "personas-04.persona.a.name"
+            },
+            {
+              "id": "b",
+              "color": "#b7cda7",
+              "side": "right",
+              "face": 3,
+              "variant": 2,
+              "owner": "b",
+              "index": 2,
+              "labelKey": "personas-04.persona.b.name"
+            },
+            {
+              "id": "c",
+              "color": "#c9b9f0",
+              "side": "right",
+              "face": 0,
+              "variant": 2,
+              "owner": "c",
+              "index": 3,
+              "labelKey": "personas-04.persona.c.name"
+            }
+          ],
+          "pins": [
+            {
+              "id": "z0",
+              "land": "park",
+              "icon": "",
+              "r": 0.18,
+              "labelKey": "personas-04.pin.z0.label"
+            },
+            {
+              "id": "z1",
+              "land": "cafe",
+              "icon": "",
+              "r": 0.18,
+              "labelKey": "personas-04.pin.z1.label"
+            },
+            {
+              "id": "z2",
+              "land": "park",
+              "icon": "",
+              "r": 0.18,
+              "labelKey": "personas-04.pin.z2.label"
+            }
+          ],
+          "order": [
+            "z0",
+            "z1",
+            "z2"
+          ],
+          "links": [
+            {
+              "id": "wire0",
+              "person": "u1",
+              "pin": "z0",
+              "side": "left",
+              "items": [
+                {
+                  "what": "PARENT WALKS",
+                  "role": "connecting",
+                  "sym": "family",
+                  "color": "#c9b9f0",
+                  "mode": "LOCAL",
+                  "refinement": "COMPANIONSHIP",
+                  "txId": "personas-04.tx.01-01",
+                  "topicId": "demo.topic.parent-walks",
+                  "interest": "DO",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "personas-04.human.you"
+            },
+            {
+              "id": "wire1",
+              "person": "a",
+              "pin": "z0",
+              "side": "right",
+              "items": [
+                {
+                  "what": "PARENT WALKS",
+                  "role": "connecting",
+                  "sym": "family",
+                  "color": "#c9b9f0",
+                  "mode": "LOCAL",
+                  "refinement": "COMPANIONSHIP",
+                  "txId": "personas-04.tx.02-01",
+                  "topicId": "demo.topic.parent-walks",
+                  "interest": "DO",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "personas-04.human.a"
+            },
+            {
+              "id": "wire2",
+              "person": "u2",
+              "pin": "z1",
+              "side": "left",
+              "items": [
+                {
+                  "what": "CHESS",
+                  "role": "connecting",
+                  "sym": "games",
+                  "color": "#e4ca85",
+                  "mode": "VIRTUAL",
+                  "refinement": "COMPANIONSHIP",
+                  "txId": "personas-04.tx.03-01",
+                  "topicId": "demo.topic.chess",
+                  "interest": "DO",
+                  "participation": "VIRTUAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "personas-04.human.you"
+            },
+            {
+              "id": "wire3",
+              "person": "b",
+              "pin": "z1",
+              "side": "right",
+              "items": [
+                {
+                  "what": "CHESS",
+                  "role": "connecting",
+                  "sym": "games",
+                  "color": "#e4ca85",
+                  "mode": "VIRTUAL",
+                  "refinement": "COMPANIONSHIP",
+                  "txId": "personas-04.tx.04-01",
+                  "topicId": "demo.topic.chess",
+                  "interest": "DO",
+                  "participation": "VIRTUAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "personas-04.human.b"
+            },
+            {
+              "id": "wire4",
+              "person": "u3",
+              "pin": "z2",
+              "side": "left",
+              "items": [
+                {
+                  "what": "BIRDWATCHING",
+                  "role": "exploring",
+                  "sym": "learn",
+                  "color": "#8cd4e9",
+                  "mode": "VIRTUAL",
+                  "refinement": "LEARNING",
+                  "txId": "personas-04.tx.05-01",
+                  "topicId": "demo.topic.birdwatching",
+                  "interest": "EXPLORE",
+                  "participation": "VIRTUAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "personas-04.human.you"
+            },
+            {
+              "id": "wire5",
+              "person": "c",
+              "pin": "z2",
+              "side": "right",
+              "items": [
+                {
+                  "what": "BIRDWATCHING",
+                  "role": "offering",
+                  "sym": "learn",
+                  "color": "#8cd4e9",
+                  "mode": "VIRTUAL",
+                  "refinement": "EXPERTISE",
+                  "txId": "personas-04.tx.06-01",
+                  "topicId": "demo.topic.birdwatching",
+                  "interest": "EXPLORE",
+                  "participation": "VIRTUAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "personas-04.human.c"
+            }
+          ],
+          "extended": "topology",
+          "topology": true,
+          "topologyLayout": "parallel",
+          "ownerView": true,
+          "catalogId": "personas-04",
+          "editorial": {
+            "title_key": "personas-04.title",
+            "caption_key": "personas-04.caption",
+            "secondary_caption_key": "personas-04.secondary-caption",
+            "story_key": "personas-04.story",
+            "realization_key": "personas-04.realization",
+            "selection_reason_key": "personas-04.selection-reason",
+            "accessible_summary_key": "personas-04.accessible-summary"
+          },
+          "encounterOrder": [
+            {
+              "id": "personas-04.encounter.01",
+              "items": [
+                "personas-04.tx.01-01",
+                "personas-04.tx.02-01"
+              ],
+              "wires": [
+                "wire0",
+                "wire1"
+              ]
+            },
+            {
+              "id": "personas-04.encounter.02",
+              "items": [
+                "personas-04.tx.03-01",
+                "personas-04.tx.04-01"
+              ],
+              "wires": [
+                "wire2",
+                "wire3"
+              ]
+            },
+            {
+              "id": "personas-04.encounter.03",
+              "items": [
+                "personas-04.tx.05-01",
+                "personas-04.tx.06-01"
+              ],
+              "wires": [
+                "wire4",
+                "wire5"
+              ]
+            }
+          ]
+        },
+        "editorial": {
+          "title": "A different reach",
+          "caption": "Each Persona can choose a different reach.",
+          "secondary_caption": "Your private view · separate Personas.",
+          "story": "Your parent Persona wants a neighbourhood walk, your chess Persona wants a city opponent online, and your birdwatching Persona wants knowledge from someone interested in your region.",
+          "realization": "Geographic scope and manner of participation can differ between your Personas.",
+          "selection_reason": "Three independent rows make the practical consequence of separation visible without links between sibling Personas.",
+          "accessible_summary": "Your parent Persona wants a neighbourhood walk, your chess Persona wants a city opponent online, and your birdwatching Persona wants knowledge from someone interested in your region. This is a fictional illustration, not live network activity."
+        },
+        "humanLabels": {
+          "you": "You",
+          "a": "Parent peer",
+          "b": "Chess player",
+          "c": "Birdwatcher"
+        },
+        "personaLabels": {
+          "u1": "Parent",
+          "u2": "Your chess self",
+          "u3": "Bird learner",
+          "a": "Parent peer",
+          "b": "Chess player",
+          "c": "Birdwatcher"
+        },
+        "placeLabels": {
+          "z0": "My neighbourhood",
+          "z1": "My city",
+          "z2": "My region"
+        },
+        "branches": [],
+        "participation": [
+          {
+            "txId": "personas-04.tx.01-01",
+            "wire": "wire0",
+            "persona": "u1",
+            "human": "personas-04.human.you",
+            "pin": "z0",
+            "domain": "demo.metro",
+            "topic": "demo.topic.parent-walks",
+            "role": "companionship",
+            "part": "DO",
+            "mode": "LOCAL"
+          },
+          {
+            "txId": "personas-04.tx.02-01",
+            "wire": "wire1",
+            "persona": "a",
+            "human": "personas-04.human.a",
+            "pin": "z0",
+            "domain": "demo.metro",
+            "topic": "demo.topic.parent-walks",
+            "role": "companionship",
+            "part": "DO",
+            "mode": "LOCAL"
+          },
+          {
+            "txId": "personas-04.tx.03-01",
+            "wire": "wire2",
+            "persona": "u2",
+            "human": "personas-04.human.you",
+            "pin": "z1",
+            "domain": "demo.metro",
+            "topic": "demo.topic.chess",
+            "role": "companionship",
+            "part": "DO",
+            "mode": "VIRTUAL"
+          },
+          {
+            "txId": "personas-04.tx.04-01",
+            "wire": "wire3",
+            "persona": "b",
+            "human": "personas-04.human.b",
+            "pin": "z1",
+            "domain": "demo.metro",
+            "topic": "demo.topic.chess",
+            "role": "companionship",
+            "part": "DO",
+            "mode": "VIRTUAL"
+          },
+          {
+            "txId": "personas-04.tx.05-01",
+            "wire": "wire4",
+            "persona": "u3",
+            "human": "personas-04.human.you",
+            "pin": "z2",
+            "domain": "demo.metro",
+            "topic": "demo.topic.birdwatching",
+            "role": "learning",
+            "part": "EXPLORE",
+            "mode": "VIRTUAL"
+          },
+          {
+            "txId": "personas-04.tx.06-01",
+            "wire": "wire5",
+            "persona": "c",
+            "human": "personas-04.human.c",
+            "pin": "z2",
+            "domain": "demo.metro",
+            "topic": "demo.topic.birdwatching",
+            "role": "expertise",
+            "part": "EXPLORE",
+            "mode": "VIRTUAL"
+          }
+        ],
+        "interaction": {
+          "scenarioTabs": "Proposition selector, same source catalog IDs",
+          "encounterTimeline": "Ordered scenario chooser with matched participants and timed stages",
+          "pinAndPersonaFocus": "Selectable graph nodes and their relevant connections",
+          "pause": "Page content play and pause control while tickers continue"
+        }
+      }
+    },
+    {
+      "id": "choose-focus",
+      "label": "Ciò che tieni per te",
+      "headline": [
+        "Scegli su cosa concentrarti.",
+        "Mantieni attive le altre."
+      ],
+      "description": "Ogni Persona ha i propri interessi, contatti e conversazioni. Scegli quella su cui concentrarti.",
+      "skin": "networking",
+      "explore": {
+        "href": "/it/personas/#editorial-content",
+        "label": "Scopri come cambiare Persona"
+      },
+      "scenarios": [
+        {
+          "id": "focused-persona",
+          "label": "Scegli la Persona su cui concentrarti",
+          "scope": "concept",
+          "map": 3,
+          "context": "Vista privata · Contesti indipendenti",
+          "identities": [],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "Tu",
+              "x": 50,
+              "y": 16,
+              "detail": "La tua vista privata"
+            },
+            {
+              "id": "maker",
+              "kind": "persona",
+              "label": "Creatore",
+              "x": 24,
+              "y": 49,
+              "detail": "In primo piano"
+            },
+            {
+              "id": "music",
+              "kind": "persona",
+              "label": "Musica",
+              "x": 76,
+              "y": 49,
+              "detail": "Resta attiva"
+            },
+            {
+              "id": "interests",
+              "kind": "topic",
+              "label": "Interessi e conversazioni",
+              "x": 51,
+              "y": 81
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "maker",
+              "state": "possible",
+              "label": "Possiede"
+            },
+            {
+              "from": "you",
+              "to": "music",
+              "state": "possible",
+              "label": "Possiede"
+            },
+            {
+              "from": "maker",
+              "to": "interests",
+              "state": "match",
+              "label": "In primo piano"
+            }
+          ],
+          "outcome": {
+            "title": "Scegli il mondo in cui sei.",
+            "detail": "Puoi guardare il contesto di una Persona mentre ne resta attiva un'altra.",
+            "href": "/it/personas/#editorial-content"
+          },
+          "source": {
+            "html": "/personas/index.html [data-oz33-micro=\"persona\"]",
+            "options": [
+              "Maker",
+              "Music"
+            ]
+          },
+          "stages": [
+            {
+              "id": "persona-demo-0",
+              "label": "Creatore",
+              "nodes": [
+                {
+                  "id": "you",
+                  "kind": "participant",
+                  "label": "Tu",
+                  "x": 50,
+                  "y": 16,
+                  "detail": "La tua vista privata"
+                },
+                {
+                  "id": "maker",
+                  "kind": "persona",
+                  "label": "Creatore",
+                  "x": 24,
+                  "y": 49,
+                  "detail": "In primo piano"
+                },
+                {
+                  "id": "music",
+                  "kind": "persona",
+                  "label": "Musica",
+                  "x": 76,
+                  "y": 49,
+                  "detail": "Resta attiva"
+                },
+                {
+                  "id": "interests",
+                  "kind": "topic",
+                  "label": "Interessi e conversazioni",
+                  "x": 51,
+                  "y": 81
+                }
+              ],
+              "edges": [
+                {
+                  "from": "you",
+                  "to": "maker",
+                  "state": "possible",
+                  "label": "Possiede"
+                },
+                {
+                  "from": "you",
+                  "to": "music",
+                  "state": "possible",
+                  "label": "Possiede"
+                },
+                {
+                  "from": "maker",
+                  "to": "interests",
+                  "state": "match",
+                  "label": "In primo piano"
+                }
+              ],
+              "outcome": {
+                "title": "Creatore in primo piano.",
+                "detail": "Esempio: stai guardando gli interessi e le conversazioni della Persona artigiana. L'altra Persona attiva può restare attiva.",
+                "href": "/it/personas/#editorial-content"
+              },
+              "durationMs": 2200
+            },
+            {
+              "id": "persona-demo-1",
+              "label": "Musica",
+              "nodes": [
+                {
+                  "id": "you",
+                  "kind": "participant",
+                  "label": "Tu",
+                  "x": 50,
+                  "y": 16,
+                  "detail": "La tua vista privata"
+                },
+                {
+                  "id": "maker",
+                  "kind": "persona",
+                  "label": "Creatore",
+                  "x": 24,
+                  "y": 49,
+                  "detail": "Resta attiva"
+                },
+                {
+                  "id": "music",
+                  "kind": "persona",
+                  "label": "Musica",
+                  "x": 76,
+                  "y": 49,
+                  "detail": "In primo piano"
+                },
+                {
+                  "id": "interests",
+                  "kind": "topic",
+                  "label": "Interessi e conversazioni",
+                  "x": 51,
+                  "y": 81
+                }
+              ],
+              "edges": [
+                {
+                  "from": "you",
+                  "to": "maker",
+                  "state": "possible",
+                  "label": "Possiede"
+                },
+                {
+                  "from": "you",
+                  "to": "music",
+                  "state": "possible",
+                  "label": "Possiede"
+                },
+                {
+                  "from": "music",
+                  "to": "interests",
+                  "state": "match",
+                  "label": "In primo piano"
+                }
+              ],
+              "outcome": {
+                "title": "Incontratevi vicino a casa.",
+                "detail": "Esempio: stai guardando gli interessi e le conversazioni della Persona musicale. L'altra Persona attiva può restare attiva.",
+                "href": "/it/personas/#editorial-content"
+              },
+              "durationMs": 2200
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

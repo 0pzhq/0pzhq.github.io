@@ -1,0 +1,1038 @@
+{
+  "id": "about",
+  "route": "/ja/about/",
+  "label": "OZについて",
+  "propositions": [
+    {
+      "id": "the-idea",
+      "label": "共通の理由から始める",
+      "headline": [
+        "足りなかった材料は？",
+        "同じことを望む人。"
+      ],
+      "skin": "connecting",
+      "description": "プロジェクト、趣味、静かな夜。そこに足りないのは、同じことを望む人かもしれません。",
+      "explore": {
+        "href": "/ja/about/the-idea/",
+        "label": "アイデアを掘り下げる"
+      },
+      "scenarios": [
+        {
+          "id": "the-idea-illustration",
+          "label": "可能性をきっかけに人が出会う。",
+          "scope": "local",
+          "map": 0,
+          "context": "近所を散歩する",
+          "topic": {
+            "id": "oz:activity:meet-someone-new",
+            "label": "新しい人と出会う",
+            "href": "/ja/world-of-possibilities/people-relationships/walk-and-talk/#scene-e4c1ec8e3fa0f350"
+          },
+          "identities": [
+            "connecting"
+          ],
+          "nodes": [
+            {
+              "id": "left",
+              "kind": "person",
+              "label": "あなた",
+              "x": 18,
+              "y": 24
+            },
+            {
+              "id": "right",
+              "kind": "person",
+              "label": "まだ知らない人",
+              "x": 82,
+              "y": 23
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "散歩しながら話す",
+              "x": 50,
+              "y": 48,
+              "href": "/ja/world-of-possibilities/people-relationships/walk-and-talk/#scene-e4c1ec8e3fa0f350"
+            },
+            {
+              "id": "result",
+              "kind": "opportunity",
+              "label": "もう少し外にいる",
+              "x": 50,
+              "y": 79
+            }
+          ],
+          "edges": [
+            {
+              "from": "left",
+              "to": "topic",
+              "label": "相手の理由",
+              "state": "possible"
+            },
+            {
+              "from": "right",
+              "to": "topic",
+              "label": "相手の理由",
+              "state": "possible"
+            },
+            {
+              "from": "topic",
+              "to": "result",
+              "label": "一緒に",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "散歩がいつのまにか一時間延びる。",
+            "detail": "ふたりとも散歩に来た。話が弾んで、もう少し居たくなる。",
+            "href": "/ja/world-of-possibilities/people-relationships/walk-and-talk/#scene-e4c1ec8e3fa0f350"
+          },
+          "notes": [
+            "もう一時間ここにいたくなる理由になる、見知らぬ人。"
+          ],
+          "stages": [
+            {
+              "id": "start",
+              "label": "物語の一面",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "あなた",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "散歩しながら話す",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/ja/world-of-possibilities/people-relationships/walk-and-talk/#scene-e4c1ec8e3fa0f350"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "相手の理由",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "声をかける理由。",
+                "detail": "プロジェクトも趣味も静かな夜も、やりたいことから始められる。"
+              }
+            },
+            {
+              "id": "reveal",
+              "label": "ぴったりの理由",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "あなた",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "right",
+                  "kind": "person",
+                  "label": "まだ知らない人",
+                  "x": 82,
+                  "y": 23
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "散歩しながら話す",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/ja/world-of-possibilities/people-relationships/walk-and-talk/#scene-e4c1ec8e3fa0f350"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "相手の理由",
+                  "state": "possible"
+                },
+                {
+                  "from": "right",
+                  "to": "topic",
+                  "label": "相手の理由",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "もうひとり、合う人がいる。",
+                "detail": "同じ理由でも、誰かが加わると行動する意味が生まれる。"
+              }
+            },
+            {
+              "id": "opportunity",
+              "label": "何ができるようになるか",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "あなた",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "right",
+                  "kind": "person",
+                  "label": "まだ知らない人",
+                  "x": 82,
+                  "y": 23
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "散歩しながら話す",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/ja/world-of-possibilities/people-relationships/walk-and-talk/#scene-e4c1ec8e3fa0f350"
+                },
+                {
+                  "id": "result",
+                  "kind": "opportunity",
+                  "label": "もう少し外にいる",
+                  "x": 50,
+                  "y": 79
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "相手の理由",
+                  "state": "possible"
+                },
+                {
+                  "from": "right",
+                  "to": "topic",
+                  "label": "相手の理由",
+                  "state": "possible"
+                },
+                {
+                  "from": "topic",
+                  "to": "result",
+                  "label": "一緒に",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "散歩がいつのまにか一時間延びる。",
+                "detail": "ふたりとも散歩に来た。話が弾んで、もう少し居たくなる。",
+                "href": "/ja/world-of-possibilities/people-relationships/walk-and-talk/#scene-e4c1ec8e3fa0f350"
+              }
+            }
+          ],
+          "source": {
+            "route": "/about/",
+            "dom": "template[data-fold-template='0']",
+            "legacyQuestion": "What if the right person is out there?",
+            "legacyTitle": "People meet around possibilities.",
+            "legacyExplanation": "Sometimes the missing ingredient in a project, a hobby or a quiet evening is someone who wants the same thing.",
+            "legacyExplore": "/about/the-idea/",
+            "legacyScenario": {
+              "id": "oz:activity:meet-someone-new",
+              "href": "/world-of-possibilities/people-relationships/walk-and-talk/#scene-e4c1ec8e3fa0f350",
+              "label": "The stranger who becomes the reason you stay another hour.",
+              "anchor": "scene-e4c1ec8e3fa0f350"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "your-own-identity",
+      "label": "その場に合う一面を見せる",
+      "headline": [
+        "ひとりの人。",
+        "場面はひとつじゃない。"
+      ],
+      "skin": "glitching",
+      "description": "自分のあらゆる側面を一度に見せずに、異なる文脈に参加できます。",
+      "explore": {
+        "href": "/ja/about/your-own-identity/",
+        "label": "自分のいろんな面を知る"
+      },
+      "scenarios": [
+        {
+          "id": "your-own-identity-illustration",
+          "label": "人はひとつのプロフィールに収まらない。",
+          "scope": "concept",
+          "map": 1,
+          "context": "この近所のために力を貸せるひとり",
+          "topic": {
+            "id": "oz:activity:solve-a-neighborhood-problem",
+            "label": "近所の問題を解決する",
+            "href": "/ja/world-of-possibilities/community-causes/#scene-d16434509bdf06bd"
+          },
+          "identities": [
+            "glitching"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "person",
+              "label": "ひとりの人",
+              "x": 50,
+              "y": 14
+            },
+            {
+              "id": "active",
+              "kind": "persona",
+              "label": "近所のペルソナ",
+              "x": 22,
+              "y": 48
+            },
+            {
+              "id": "other",
+              "kind": "persona",
+              "label": "自分の別の一面",
+              "x": 79,
+              "y": 47
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "地元の困りごと",
+              "x": 24,
+              "y": 80,
+              "href": "/ja/world-of-possibilities/community-causes/#scene-d16434509bdf06bd"
+            },
+            {
+              "id": "peer",
+              "kind": "person",
+              "label": "仲間の候補",
+              "x": 76,
+              "y": 81
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "active",
+              "label": "自分で選ぶ",
+              "state": "match"
+            },
+            {
+              "from": "you",
+              "to": "other",
+              "label": "別々の場面",
+              "state": "possible"
+            },
+            {
+              "from": "active",
+              "to": "topic",
+              "label": "共通点",
+              "state": "match"
+            },
+            {
+              "from": "topic",
+              "to": "peer",
+              "label": "共通の理由",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "同じことに気づいた近所の人。",
+            "detail": "ふたりとも解決したい問題をきっかけにつながる。",
+            "href": "/ja/world-of-possibilities/community-causes/#scene-d16434509bdf06bd"
+          },
+          "notes": [
+            "それ、自分も直せたらと思っていたんです、と言ってくれる隣人。"
+          ],
+          "stages": [
+            {
+              "id": "choose",
+              "label": "ペルソナを選ぶ",
+              "nodes": [
+                {
+                  "id": "you",
+                  "kind": "person",
+                  "label": "ひとりの人",
+                  "x": 50,
+                  "y": 14
+                },
+                {
+                  "id": "active",
+                  "kind": "persona",
+                  "label": "近所のペルソナ",
+                  "x": 22,
+                  "y": 48
+                },
+                {
+                  "id": "other",
+                  "kind": "persona",
+                  "label": "自分の別の一面",
+                  "x": 79,
+                  "y": 47
+                }
+              ],
+              "edges": [
+                {
+                  "from": "you",
+                  "to": "active",
+                  "label": "自分で選ぶ",
+                  "state": "match"
+                },
+                {
+                  "from": "you",
+                  "to": "other",
+                  "label": "別々の場面",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "ひとりの人に、別々の場面。",
+                "detail": "その出会いに合うペルソナを選ぶ。"
+              }
+            },
+            {
+              "id": "share",
+              "label": "共有する内容を選ぶ",
+              "nodes": [
+                {
+                  "id": "you",
+                  "kind": "person",
+                  "label": "ひとりの人",
+                  "x": 50,
+                  "y": 14
+                },
+                {
+                  "id": "active",
+                  "kind": "persona",
+                  "label": "近所のペルソナ",
+                  "x": 22,
+                  "y": 48
+                },
+                {
+                  "id": "other",
+                  "kind": "persona",
+                  "label": "自分の別の一面",
+                  "x": 79,
+                  "y": 47
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "地元の困りごと",
+                  "x": 24,
+                  "y": 80,
+                  "href": "/ja/world-of-possibilities/community-causes/#scene-d16434509bdf06bd"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "you",
+                  "to": "active",
+                  "label": "自分で選ぶ",
+                  "state": "match"
+                },
+                {
+                  "from": "you",
+                  "to": "other",
+                  "label": "別々の場面",
+                  "state": "possible"
+                },
+                {
+                  "from": "active",
+                  "to": "topic",
+                  "label": "共通点",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "関係のあることだけに。",
+                "detail": "この出会いに合う事情を共有する。"
+              }
+            },
+            {
+              "id": "meet",
+              "label": "会う理由",
+              "nodes": [
+                {
+                  "id": "you",
+                  "kind": "person",
+                  "label": "ひとりの人",
+                  "x": 50,
+                  "y": 14
+                },
+                {
+                  "id": "active",
+                  "kind": "persona",
+                  "label": "近所のペルソナ",
+                  "x": 22,
+                  "y": 48
+                },
+                {
+                  "id": "other",
+                  "kind": "persona",
+                  "label": "自分の別の一面",
+                  "x": 79,
+                  "y": 47
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "地元の困りごと",
+                  "x": 24,
+                  "y": 80,
+                  "href": "/ja/world-of-possibilities/community-causes/#scene-d16434509bdf06bd"
+                },
+                {
+                  "id": "peer",
+                  "kind": "person",
+                  "label": "仲間の候補",
+                  "x": 76,
+                  "y": 81
+                }
+              ],
+              "edges": [
+                {
+                  "from": "you",
+                  "to": "active",
+                  "label": "自分で選ぶ",
+                  "state": "match"
+                },
+                {
+                  "from": "you",
+                  "to": "other",
+                  "label": "別々の場面",
+                  "state": "possible"
+                },
+                {
+                  "from": "active",
+                  "to": "topic",
+                  "label": "共通点",
+                  "state": "match"
+                },
+                {
+                  "from": "topic",
+                  "to": "peer",
+                  "label": "共通の理由",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "同じことに気づいた近所の人。",
+                "detail": "ふたりとも解決したい問題をきっかけにつながる。",
+                "href": "/ja/world-of-possibilities/community-causes/#scene-d16434509bdf06bd"
+              }
+            }
+          ],
+          "source": {
+            "route": "/about/",
+            "dom": "template[data-fold-template='1']",
+            "legacyQuestion": "What do you love?",
+            "legacyTitle": "A person is not a single profile.",
+            "legacyExplanation": "You can participate in different contexts without presenting every side of your life at once.",
+            "legacyExplore": "/about/your-own-identity/",
+            "legacyScenario": {
+              "id": "oz:activity:solve-a-neighborhood-problem",
+              "href": "/world-of-possibilities/community-causes/#scene-d16434509bdf06bd",
+              "label": "A neighbour who has been wishing someone would fix that too.",
+              "anchor": "scene-d16434509bdf06bd"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "your-own-discovery",
+      "label": "好奇心の向く方へ",
+      "headline": [
+        "入り方は",
+        "自分で決める。"
+      ],
+      "skin": "nosy",
+      "description": "関心事、活動、機会を眺める。参加するときに何を共有するか自分で決める。",
+      "explore": {
+        "href": "/ja/about/your-own-discovery/",
+        "label": "自分の発見の仕方を探る"
+      },
+      "scenarios": [
+        {
+          "id": "your-own-discovery-illustration",
+          "label": "何を探るかは自分で選ぶ。",
+          "scope": "concept",
+          "map": 2,
+          "context": "何を共有するか決める前に、その関心を見て回る",
+          "topic": {
+            "id": "oz:activity:make-a-new-friend",
+            "label": "新しい友達をつくる",
+            "href": "/ja/world-of-possibilities/people-relationships/#scene-1d483c4a422e80c3"
+          },
+          "identities": [],
+          "nodes": [
+            {
+              "id": "left",
+              "kind": "person",
+              "label": "見て回っているあなた",
+              "x": 18,
+              "y": 24
+            },
+            {
+              "id": "right",
+              "kind": "person",
+              "label": "同じくらい好奇心旺盛な人",
+              "x": 82,
+              "y": 23
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "知る人ぞ知る好きなこと",
+              "x": 50,
+              "y": 48,
+              "href": "/ja/world-of-possibilities/people-relationships/#scene-1d483c4a422e80c3"
+            },
+            {
+              "id": "result",
+              "kind": "opportunity",
+              "label": "新しい友だち",
+              "x": 50,
+              "y": 79
+            }
+          ],
+          "edges": [
+            {
+              "from": "left",
+              "to": "topic",
+              "label": "相手の理由",
+              "state": "possible"
+            },
+            {
+              "from": "right",
+              "to": "topic",
+              "label": "相手の理由",
+              "state": "possible"
+            },
+            {
+              "from": "topic",
+              "to": "result",
+              "label": "一緒に",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "小さなことから友だちになる。",
+            "detail": "参加を決めたら、その場に合うことを共有する。",
+            "href": "/ja/world-of-possibilities/people-relationships/#scene-1d483c4a422e80c3"
+          },
+          "notes": [
+            "同じ、あまり知られていないものへの熱中から始まる友情。"
+          ],
+          "stages": [
+            {
+              "id": "start",
+              "label": "物語の一面",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "見て回っているあなた",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "知る人ぞ知る好きなこと",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/ja/world-of-possibilities/people-relationships/#scene-1d483c4a422e80c3"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "相手の理由",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "声をかける理由。",
+                "detail": "何を共有するか選ぶ前に、関心、活動、機会を見て回る。"
+              }
+            },
+            {
+              "id": "reveal",
+              "label": "ぴったりの理由",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "見て回っているあなた",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "right",
+                  "kind": "person",
+                  "label": "同じくらい好奇心旺盛な人",
+                  "x": 82,
+                  "y": 23
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "知る人ぞ知る好きなこと",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/ja/world-of-possibilities/people-relationships/#scene-1d483c4a422e80c3"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "相手の理由",
+                  "state": "possible"
+                },
+                {
+                  "from": "right",
+                  "to": "topic",
+                  "label": "相手の理由",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "もうひとり、合う人がいる。",
+                "detail": "珍しいこだわりが、誰かにとっては自分もよく知る関心かもしれない。"
+              }
+            },
+            {
+              "id": "opportunity",
+              "label": "何ができるようになるか",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "見て回っているあなた",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "right",
+                  "kind": "person",
+                  "label": "同じくらい好奇心旺盛な人",
+                  "x": 82,
+                  "y": 23
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "知る人ぞ知る好きなこと",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/ja/world-of-possibilities/people-relationships/#scene-1d483c4a422e80c3"
+                },
+                {
+                  "id": "result",
+                  "kind": "opportunity",
+                  "label": "新しい友だち",
+                  "x": 50,
+                  "y": 79
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "相手の理由",
+                  "state": "possible"
+                },
+                {
+                  "from": "right",
+                  "to": "topic",
+                  "label": "相手の理由",
+                  "state": "possible"
+                },
+                {
+                  "from": "topic",
+                  "to": "result",
+                  "label": "一緒に",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "小さなことから友だちになる。",
+                "detail": "参加を決めたら、その場に合うことを共有する。",
+                "href": "/ja/world-of-possibilities/people-relationships/#scene-1d483c4a422e80c3"
+              }
+            }
+          ],
+          "source": {
+            "route": "/about/",
+            "dom": "template[data-fold-template='2']",
+            "legacyQuestion": "What could happen next?",
+            "legacyTitle": "You choose what to explore.",
+            "legacyExplanation": "Browse interests, activities and opportunities. Decide what to share when you participate.",
+            "legacyExplore": "/about/your-own-discovery/",
+            "legacyScenario": {
+              "id": "oz:activity:make-a-new-friend",
+              "href": "/world-of-possibilities/people-relationships/#scene-1d483c4a422e80c3",
+              "label": "A friendship that begins with the same obscure enthusiasm.",
+              "anchor": "scene-1d483c4a422e80c3"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "a-shared-world",
+      "label": "一緒に計画を立てる",
+      "headline": [
+        "ふたりが向かう、",
+        "同じ遠くの場所。"
+      ],
+      "skin": "networking",
+      "description": "共通の興味や活動を探し、トピックを通じて出会い、一緒に何をするか決められます。",
+      "explore": {
+        "href": "/ja/about/a-shared-world/",
+        "label": "共通の世界を探る"
+      },
+      "scenarios": [
+        {
+          "id": "a-shared-world-illustration",
+          "label": "知恵の形はひとつじゃない。",
+          "scope": "reach",
+          "map": 3,
+          "context": "ひとりで探検しなくてもいい、遠くの場所",
+          "topic": {
+            "id": "oz:activity:find-a-travel-buddy",
+            "label": "旅仲間を探す",
+            "href": "/ja/world-of-possibilities/travel-places/travel-without-an-itinerary/#scene-33a9fa9768905600"
+          },
+          "identities": [],
+          "nodes": [
+            {
+              "id": "left",
+              "kind": "person",
+              "label": "旅を考えているあなた",
+              "x": 18,
+              "y": 24
+            },
+            {
+              "id": "right",
+              "kind": "person",
+              "label": "旅仲間",
+              "x": 82,
+              "y": 23
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "旅仲間を探す",
+              "x": 50,
+              "y": 48,
+              "href": "/ja/world-of-possibilities/travel-places/travel-without-an-itinerary/#scene-33a9fa9768905600"
+            },
+            {
+              "id": "result",
+              "kind": "opportunity",
+              "label": "旅の予定を決める",
+              "x": 50,
+              "y": 79
+            }
+          ],
+          "edges": [
+            {
+              "from": "left",
+              "to": "topic",
+              "label": "相手の理由",
+              "state": "possible"
+            },
+            {
+              "from": "right",
+              "to": "topic",
+              "label": "相手の理由",
+              "state": "possible"
+            },
+            {
+              "from": "topic",
+              "to": "result",
+              "label": "一緒に",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "一緒に何ができるか考える。",
+            "detail": "共通の話題はつながるきっかけ。次にどうするかはふたりが決める。",
+            "href": "/ja/world-of-possibilities/travel-places/travel-without-an-itinerary/#scene-33a9fa9768905600"
+          },
+          "notes": [
+            "あなたと同じ遠い場所に、思いを向けている人。"
+          ],
+          "stages": [
+            {
+              "id": "start",
+              "label": "物語の一面",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "旅を考えているあなた",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "旅仲間を探す",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/ja/world-of-possibilities/travel-places/travel-without-an-itinerary/#scene-33a9fa9768905600"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "相手の理由",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "声をかける理由。",
+                "detail": "誰かと一緒に試したい意図や活動を見つける。"
+              }
+            },
+            {
+              "id": "reveal",
+              "label": "ぴったりの理由",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "旅を考えているあなた",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "right",
+                  "kind": "person",
+                  "label": "旅仲間",
+                  "x": 82,
+                  "y": 23
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "旅仲間を探す",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/ja/world-of-possibilities/travel-places/travel-without-an-itinerary/#scene-33a9fa9768905600"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "相手の理由",
+                  "state": "possible"
+                },
+                {
+                  "from": "right",
+                  "to": "topic",
+                  "label": "相手の理由",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "もうひとり、合う人がいる。",
+                "detail": "同じ遠くの場所を思い描いている人がいる。"
+              }
+            },
+            {
+              "id": "opportunity",
+              "label": "何ができるようになるか",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "旅を考えているあなた",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "right",
+                  "kind": "person",
+                  "label": "旅仲間",
+                  "x": 82,
+                  "y": 23
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "旅仲間を探す",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/ja/world-of-possibilities/travel-places/travel-without-an-itinerary/#scene-33a9fa9768905600"
+                },
+                {
+                  "id": "result",
+                  "kind": "opportunity",
+                  "label": "旅の予定を決める",
+                  "x": 50,
+                  "y": 79
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "相手の理由",
+                  "state": "possible"
+                },
+                {
+                  "from": "right",
+                  "to": "topic",
+                  "label": "相手の理由",
+                  "state": "possible"
+                },
+                {
+                  "from": "topic",
+                  "to": "result",
+                  "label": "一緒に",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "一緒に何ができるか考える。",
+                "detail": "共通の話題はつながるきっかけ。次にどうするかはふたりが決める。",
+                "href": "/ja/world-of-possibilities/travel-places/travel-without-an-itinerary/#scene-33a9fa9768905600"
+              }
+            }
+          ],
+          "source": {
+            "route": "/about/",
+            "dom": "template[data-fold-template='3']",
+            "legacyQuestion": "How do you begin?",
+            "legacyTitle": "More than one kind of intelligence.",
+            "legacyExplanation": "People can explore shared interests and activities, meet through Topics and decide what to do together.",
+            "legacyExplore": "/about/a-shared-world/",
+            "legacyScenario": {
+              "id": "oz:activity:find-a-travel-buddy",
+              "href": "/world-of-possibilities/travel-places/travel-without-an-itinerary/#scene-33a9fa9768905600",
+              "label": "Another person with the same faraway place in mind.",
+              "anchor": "scene-33a9fa9768905600"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "timing": {
+    "scenarioMs": 2000,
+    "propositionMs": 6000
+  }
+}

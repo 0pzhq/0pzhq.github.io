@@ -1,0 +1,1188 @@
+{
+  "id": "how-it-works",
+  "route": "/ko/how-it-works/",
+  "label": "이용 방법",
+  "propositions": [
+    {
+      "id": "reason",
+      "label": "이유 찾기",
+      "headline": [
+        "무언가부터 시작해요",
+        "내가 하고 싶은 것을."
+      ],
+      "description": "주제는 함께 시작할 자리예요. 활동이나 질문, 내어 줄 만한 것 하나를 골라요.",
+      "skin": "exploring",
+      "explore": {
+        "href": "/ko/how-it-works/choose-a-topic/",
+        "label": "주제 고르는 법 보기"
+      },
+      "scenarios": [
+        {
+          "id": "reason-example",
+          "label": "만날 이유를 찾아요.",
+          "scope": "concept",
+          "map": 0,
+          "context": "어디에서 시작하나요?",
+          "identities": [
+            "exploring"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "나",
+              "x": 18,
+              "y": 29
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "체스",
+              "x": 51,
+              "y": 79,
+              "href": "/app/?topic=oz%3Aactivity%3Aplay-chess"
+            },
+            {
+              "id": "move",
+              "kind": "action",
+              "label": "주제 고르기",
+              "x": 50,
+              "y": 39,
+              "href": "/ko/how-it-works/choose-a-topic/"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "다른 체스 플레이어",
+              "x": 81,
+              "y": 29
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "move",
+              "state": "possible"
+            },
+            {
+              "from": "move",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "두 번째 경기를 원하는 사람과의 첫 한 판.",
+            "detail": "좋아하는 것, 필요한 것, 제안하고 싶은 것, 하고 싶은 것을 고르세요.",
+            "href": "/ko/world-of-possibilities/games-hobbies/#scene-8933bccc2ac739d1"
+          },
+          "source": {
+            "html": "/how-it-works/index.html #home-hardcore",
+            "point": "0",
+            "question": "Where do you start?",
+            "heading": "Find a reason to meet.",
+            "subtitle": "A new possibility.",
+            "panelText": "Choose something you like, need, want to offer or want to do.",
+            "explore": "/how-it-works/choose-a-topic/",
+            "originalTopicId": "oz:activity:play-chess",
+            "originalPossibility": "A first game with someone who wants a second.",
+            "originalPossibilityHref": "/world-of-possibilities/games-hobbies/#scene-8933bccc2ac739d1"
+          },
+          "topic": "oz:activity:play-chess",
+          "stages": [
+            {
+              "id": "name-a-reason",
+              "label": "좋아하는 것을 골라요",
+              "nodes": [
+                {
+                  "id": "you",
+                  "kind": "participant",
+                  "label": "나",
+                  "x": 18,
+                  "y": 29
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "체스",
+                  "x": 51,
+                  "y": 79,
+                  "href": "/app/?topic=oz%3Aactivity%3Aplay-chess"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "you",
+                  "to": "topic",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "주제가 아이디어에 이름을 붙여 줘요.",
+                "href": "/app/?topic=oz%3Aactivity%3Aplay-chess"
+              },
+              "durationMs": 2200
+            },
+            {
+              "id": "find-the-topic",
+              "label": "관련 주제 찾기",
+              "nodes": [
+                {
+                  "id": "you",
+                  "kind": "participant",
+                  "label": "나",
+                  "x": 18,
+                  "y": 29
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "체스",
+                  "x": 51,
+                  "y": 79,
+                  "href": "/app/?topic=oz%3Aactivity%3Aplay-chess"
+                },
+                {
+                  "id": "move",
+                  "kind": "action",
+                  "label": "주제 고르기",
+                  "x": 50,
+                  "y": 39,
+                  "href": "/ko/how-it-works/choose-a-topic/"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "you",
+                  "to": "move",
+                  "state": "possible"
+                },
+                {
+                  "from": "move",
+                  "to": "topic",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "체스를 두고 싶을 때 체스 주제를 열어요.",
+                "href": "/app/?topic=oz%3Aactivity%3Aplay-chess"
+              },
+              "durationMs": 2200
+            },
+            {
+              "id": "someone-wants-a-game",
+              "label": "만남의 가능성",
+              "nodes": [
+                {
+                  "id": "you",
+                  "kind": "participant",
+                  "label": "나",
+                  "x": 18,
+                  "y": 29
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "체스",
+                  "x": 51,
+                  "y": 79,
+                  "href": "/app/?topic=oz%3Aactivity%3Aplay-chess"
+                },
+                {
+                  "id": "move",
+                  "kind": "action",
+                  "label": "주제 고르기",
+                  "x": 50,
+                  "y": 39,
+                  "href": "/ko/how-it-works/choose-a-topic/"
+                },
+                {
+                  "id": "other",
+                  "kind": "participant",
+                  "label": "다른 체스 플레이어",
+                  "x": 81,
+                  "y": 29
+                }
+              ],
+              "edges": [
+                {
+                  "from": "you",
+                  "to": "move",
+                  "state": "possible"
+                },
+                {
+                  "from": "move",
+                  "to": "topic",
+                  "state": "possible"
+                },
+                {
+                  "from": "other",
+                  "to": "topic",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "두 번째 경기를 원하는 사람과의 첫 한 판.",
+                "detail": "좋아하는 것, 필요한 것, 제안하고 싶은 것, 하고 싶은 것을 고르세요.",
+                "href": "/ko/world-of-possibilities/games-hobbies/#scene-8933bccc2ac739d1"
+              },
+              "durationMs": 2200
+            }
+          ]
+        },
+        {
+          "id": "spark-5",
+          "label": "테니스 파트너 찾기",
+          "scope": "concept",
+          "map": 1,
+          "context": "만날 또 다른 이유",
+          "identities": [
+            "exploring"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "나",
+              "x": 19,
+              "y": 32,
+              "detail": "만날 또 다른 이유",
+              "identity": "exploring"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "테니스 파트너 찾기",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Afind-a-tennis-partner"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "함께할 수 있는 상대",
+              "x": 81,
+              "y": 32,
+              "detail": "같은 활동을 찾고 있어요."
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "남는 라켓 하나가 일요일마다의 약속이 되는 일.",
+            "href": "/app/?topic=oz%3Aactivity%3Afind-a-tennis-partner"
+          },
+          "source": {
+            "html": "/how-it-works/index.html#spark-5",
+            "topicId": "oz:activity:find-a-tennis-partner",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Afind-a-tennis-partner"
+          },
+          "topic": "oz:activity:find-a-tennis-partner"
+        }
+      ]
+    },
+    {
+      "id": "share",
+      "label": "어울리는 면을 보여 줘요",
+      "headline": [
+        "누군가에게 보여 줘요",
+        "무엇을 하러 왔는지."
+      ],
+      "description": "이 주제에 어울리는 페르소나를 고르고 관심사, 기분, 의도 가운데 무엇을 보여 줄지 정해요.",
+      "skin": "connecting",
+      "explore": {
+        "href": "/ko/how-it-works/express-your-intention/",
+        "label": "의도를 표현하는 법 보기"
+      },
+      "scenarios": [
+        {
+          "id": "share-example",
+          "label": "무엇을 하러 왔는지 다른 사람에게 알려요.",
+          "scope": "concept",
+          "map": 1,
+          "context": "무엇을 공유할 수 있나요?",
+          "identities": [
+            "connecting"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "나",
+              "x": 18,
+              "y": 29
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "공동 창업자 찾기",
+              "x": 51,
+              "y": 79,
+              "href": "/app/?topic=oz%3Aactivity%3Afind-a-cofounder"
+            },
+            {
+              "id": "move",
+              "kind": "action",
+              "label": "무엇을 표현할지 고르기",
+              "x": 50,
+              "y": 39,
+              "href": "/ko/how-it-works/express-your-intention/"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "함께 작업할 수 있는 사람",
+              "x": 81,
+              "y": 29
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "move",
+              "state": "possible"
+            },
+            {
+              "from": "move",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "당신의 시제품을 보여 달라는 사람.",
+            "detail": "공유하기로 선택한 관련 관심사와 기분, 의도를 표시하세요.",
+            "href": "/ko/opportunities/find-a-cofounder/#scene-048e27764636f34e"
+          },
+          "source": {
+            "html": "/how-it-works/index.html #home-hardcore",
+            "point": "1",
+            "question": "What can you share?",
+            "heading": "Let others know what you are there for.",
+            "subtitle": "A reason to meet.",
+            "panelText": "Show the relevant interests, mood or intentions you choose to share.",
+            "explore": "/how-it-works/express-your-intention/",
+            "originalTopicId": "oz:activity:find-a-cofounder",
+            "originalPossibility": "The person who asks to see your prototype.",
+            "originalPossibilityHref": "/opportunities/find-a-cofounder/#scene-048e27764636f34e",
+            "demo": "enrol",
+            "options": [
+              "OFF",
+              "ENROLLED"
+            ]
+          },
+          "topic": "oz:activity:find-a-cofounder",
+          "stages": [
+            {
+              "id": "participation-0",
+              "label": "꺼짐",
+              "nodes": [
+                {
+                  "id": "you",
+                  "kind": "participant",
+                  "label": "나",
+                  "x": 18,
+                  "y": 29
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "공동 창업자 찾기",
+                  "x": 51,
+                  "y": 79,
+                  "href": "/app/?topic=oz%3Aactivity%3Afind-a-cofounder"
+                },
+                {
+                  "id": "move",
+                  "kind": "action",
+                  "label": "무엇을 표현할지 고르기",
+                  "x": 50,
+                  "y": 39,
+                  "href": "/ko/how-it-works/express-your-intention/"
+                },
+                {
+                  "id": "other",
+                  "kind": "participant",
+                  "label": "함께 작업할 수 있는 사람",
+                  "x": 81,
+                  "y": 29
+                }
+              ],
+              "edges": [
+                {
+                  "from": "you",
+                  "to": "move",
+                  "state": "possible"
+                },
+                {
+                  "from": "move",
+                  "to": "topic",
+                  "state": "possible"
+                },
+                {
+                  "from": "other",
+                  "to": "topic",
+                  "state": "blocked"
+                }
+              ],
+              "outcome": {
+                "title": "참여는 꺼진 채로 있어요.",
+                "detail": "예시: 참여가 꺼져 있으면 다른 사람이 이 주제를 통해 그 표현을 발견할 수 없어요.",
+                "href": "/app/?topic=oz%3Aactivity%3Afind-a-cofounder"
+              },
+              "durationMs": 2200
+            },
+            {
+              "id": "participation-1",
+              "label": "참여 등록됨",
+              "nodes": [
+                {
+                  "id": "you",
+                  "kind": "participant",
+                  "label": "나",
+                  "x": 18,
+                  "y": 29
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "공동 창업자 찾기",
+                  "x": 51,
+                  "y": 79,
+                  "href": "/app/?topic=oz%3Aactivity%3Afind-a-cofounder"
+                },
+                {
+                  "id": "move",
+                  "kind": "action",
+                  "label": "무엇을 표현할지 고르기",
+                  "x": 50,
+                  "y": 39,
+                  "href": "/ko/how-it-works/express-your-intention/"
+                },
+                {
+                  "id": "other",
+                  "kind": "participant",
+                  "label": "함께 작업할 수 있는 사람",
+                  "x": 81,
+                  "y": 29
+                }
+              ],
+              "edges": [
+                {
+                  "from": "you",
+                  "to": "move",
+                  "state": "possible"
+                },
+                {
+                  "from": "move",
+                  "to": "topic",
+                  "state": "possible"
+                },
+                {
+                  "from": "other",
+                  "to": "topic",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "다른 사람들도 이 표현을 발견할 수 있어요.",
+                "detail": "예시: 참여를 켜면 이 주제에서 선택한 표현이 다른 사람에게 보일 수 있어요.",
+                "href": "/app/?topic=oz%3Aactivity%3Afind-a-cofounder"
+              },
+              "durationMs": 2200
+            }
+          ]
+        },
+        {
+          "id": "spark-6",
+          "label": "함께 곡 만들기",
+          "scope": "concept",
+          "map": 2,
+          "context": "만날 또 다른 이유",
+          "identities": [
+            "connecting"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "나",
+              "x": 19,
+              "y": 32,
+              "detail": "만날 또 다른 이유",
+              "identity": "connecting"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "함께 곡 만들기",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Amake-a-track-together"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "함께할 수 있는 상대",
+              "x": 81,
+              "y": 32,
+              "detail": "같은 활동을 찾고 있어요."
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "베이스 선율이 들린다는 사람에게 미완성 후렴을 보내 보세요.",
+            "href": "/app/?topic=oz%3Aactivity%3Amake-a-track-together"
+          },
+          "source": {
+            "html": "/how-it-works/index.html#spark-6",
+            "topicId": "oz:activity:make-a-track-together",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Amake-a-track-together"
+          },
+          "topic": "oz:activity:make-a-track-together"
+        }
+      ]
+    },
+    {
+      "id": "spot",
+      "label": "스팟 만들기",
+      "headline": [
+        "누군가에게 자리를 마련해요",
+        "아이디어를 발견하도록."
+      ],
+      "description": "스팟은 다른 사람이 발견할 수 있는 초대예요. 하고 싶은 일을 올리고 관심이 있는지 상대가 결정하도록 해요.",
+      "skin": "offering",
+      "explore": {
+        "href": "/ko/how-it-works/create-a-spot/",
+        "label": "스팟 만드는 법 보기"
+      },
+      "scenarios": [
+        {
+          "id": "spot-example",
+          "label": "다른 사람이 나를 발견할 이유를 만들어요.",
+          "scope": "concept",
+          "map": 2,
+          "context": "어떻게 만나나요?",
+          "identities": [
+            "organizing"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "나",
+              "x": 18,
+              "y": 29
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "OZ에서 ‘마술 배우기’ 열기",
+              "x": 51,
+              "y": 79,
+              "href": "/app/?topic=oz%3Aactivity%3Alearn-a-magic-trick"
+            },
+            {
+              "id": "move",
+              "kind": "action",
+              "label": "스팟 만들기",
+              "x": 50,
+              "y": 39,
+              "href": "/ko/how-it-works/create-a-spot/"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "인내심 있는 선생님",
+              "x": 81,
+              "y": 29
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "move",
+              "state": "possible"
+            },
+            {
+              "from": "move",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "마술 하나, 인내심 있는 선생님 한 명, 나중에 깜짝 놀랄 친구 한 명.",
+            "detail": "아이디어나 활동을 스팟으로 세상에 내놓으세요.",
+            "href": "/ko/world-of-possibilities/a-world-of-play/#scene-d396acf614854a94"
+          },
+          "source": {
+            "html": "/how-it-works/index.html #home-hardcore",
+            "point": "2",
+            "question": "How do you meet?",
+            "heading": "Create a reason for someone to find you.",
+            "subtitle": "A different perspective.",
+            "panelText": "Put an idea or activity into the world as a Spot.",
+            "explore": "/how-it-works/create-a-spot/",
+            "originalTopicId": "oz:activity:learn-a-magic-trick",
+            "originalPossibility": "One trick, one patient teacher, one astonished friend later.",
+            "originalPossibilityHref": "/world-of-possibilities/a-world-of-play/#scene-d396acf614854a94"
+          },
+          "topic": "oz:activity:learn-a-magic-trick",
+          "stages": [
+            {
+              "id": "think-of-a-spot",
+              "label": "활동 고르기",
+              "nodes": [
+                {
+                  "id": "you",
+                  "kind": "participant",
+                  "label": "나",
+                  "x": 18,
+                  "y": 29
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "OZ에서 ‘마술 배우기’ 열기",
+                  "x": 51,
+                  "y": 79,
+                  "href": "/app/?topic=oz%3Aactivity%3Alearn-a-magic-trick"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "you",
+                  "to": "topic",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "배우고 싶은 요령 하나로 시작해요.",
+                "href": "/app/?topic=oz%3Aactivity%3Alearn-a-magic-trick"
+              },
+              "durationMs": 2200
+            },
+            {
+              "id": "place-the-invitation",
+              "label": "스팟을 찾을 수 있게 하기",
+              "nodes": [
+                {
+                  "id": "you",
+                  "kind": "participant",
+                  "label": "나",
+                  "x": 18,
+                  "y": 29
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "OZ에서 ‘마술 배우기’ 열기",
+                  "x": 51,
+                  "y": 79,
+                  "href": "/app/?topic=oz%3Aactivity%3Alearn-a-magic-trick"
+                },
+                {
+                  "id": "move",
+                  "kind": "action",
+                  "label": "스팟 만들기",
+                  "x": 50,
+                  "y": 39,
+                  "href": "/ko/how-it-works/create-a-spot/"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "you",
+                  "to": "move",
+                  "state": "possible"
+                },
+                {
+                  "from": "move",
+                  "to": "topic",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "그 활동에 대한 초대를 만들어요.",
+                "href": "/ko/how-it-works/create-a-spot/"
+              },
+              "durationMs": 2200
+            },
+            {
+              "id": "spot-discovered",
+              "label": "한 사람이 발견해요",
+              "nodes": [
+                {
+                  "id": "you",
+                  "kind": "participant",
+                  "label": "나",
+                  "x": 18,
+                  "y": 29
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "OZ에서 ‘마술 배우기’ 열기",
+                  "x": 51,
+                  "y": 79,
+                  "href": "/app/?topic=oz%3Aactivity%3Alearn-a-magic-trick"
+                },
+                {
+                  "id": "move",
+                  "kind": "action",
+                  "label": "스팟 만들기",
+                  "x": 50,
+                  "y": 39,
+                  "href": "/ko/how-it-works/create-a-spot/"
+                },
+                {
+                  "id": "other",
+                  "kind": "participant",
+                  "label": "인내심 있는 선생님",
+                  "x": 81,
+                  "y": 29
+                }
+              ],
+              "edges": [
+                {
+                  "from": "you",
+                  "to": "move",
+                  "state": "possible"
+                },
+                {
+                  "from": "move",
+                  "to": "topic",
+                  "state": "possible"
+                },
+                {
+                  "from": "other",
+                  "to": "topic",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "마술 하나, 인내심 있는 선생님 한 명, 나중에 깜짝 놀랄 친구 한 명.",
+                "detail": "아이디어나 활동을 스팟으로 세상에 내놓으세요.",
+                "href": "/ko/world-of-possibilities/a-world-of-play/#scene-d396acf614854a94"
+              },
+              "durationMs": 2200
+            }
+          ]
+        },
+        {
+          "id": "spark-7",
+          "label": "커피 마시러 만나기",
+          "scope": "concept",
+          "map": 3,
+          "context": "만날 또 다른 이유",
+          "identities": [
+            "organizing"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "나",
+              "x": 19,
+              "y": 32,
+              "detail": "만날 또 다른 이유",
+              "identity": "organizing"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "커피 마시러 만나기",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Ameet-for-coffee"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "함께할 수 있는 상대",
+              "x": 81,
+              "y": 32,
+              "detail": "같은 활동을 찾고 있어요."
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "한 잔 더 마셔야 할 것 같은 대화.",
+            "href": "/app/?topic=oz%3Aactivity%3Ameet-for-coffee"
+          },
+          "source": {
+            "html": "/how-it-works/index.html#spark-7",
+            "topicId": "oz:activity:meet-for-coffee",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Ameet-for-coffee"
+          },
+          "topic": "oz:activity:meet-for-coffee"
+        }
+      ]
+    },
+    {
+      "id": "connection",
+      "label": "대화 이어가기",
+      "headline": [
+        "좋은 만남",
+        "계속 이어질 수 있어요."
+      ],
+      "description": "만나고 싶은 사람을 찾으면 소개를 이용해요. 두 사람 모두 준비되었을 때 대화를 이어갈 수 있어요.",
+      "skin": "soft",
+      "explore": {
+        "href": "/ko/how-it-works/meet-and-continue/",
+        "label": "만나고 대화를 이어가는 법 보기"
+      },
+      "scenarios": [
+        {
+          "id": "connection-example",
+          "label": "좋은 만남이 다음으로 이어지게 해요.",
+          "scope": "concept",
+          "map": 3,
+          "context": "다음에는 어떤 일이 생기나요?",
+          "identities": [
+            "get-close"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "나",
+              "x": 18,
+              "y": 29
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "OZ에서 ‘독립 소책자 만들기’ 열기",
+              "x": 51,
+              "y": 79,
+              "href": "/app/?topic=oz%3Aactivity%3Amake-a-zine"
+            },
+            {
+              "id": "move",
+              "kind": "action",
+              "label": "소개하기",
+              "x": 50,
+              "y": 39,
+              "href": "/ko/how-it-works/meet-and-continue/"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "같은 일에 푹 빠진 사람",
+              "x": 81,
+              "y": 29
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "move",
+              "state": "possible"
+            },
+            {
+              "from": "move",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "당신의 별난 취향을 첫 잡지로 내도 좋겠다고 말하는 사람.",
+            "detail": "관심이 가는 사람에게 내 소개를 보내 보세요. 둘 다 준비됐을 때 대화를 이어 갈 수 있도록 연결을 유지하세요.",
+            "href": "/ko/world-of-possibilities/a-world-of-creation/#scene-391ba9125b7ada5c"
+          },
+          "source": {
+            "html": "/how-it-works/index.html #home-hardcore",
+            "point": "3",
+            "question": "What happens next?",
+            "heading": "Give a good encounter a future.",
+            "subtitle": "A place to begin.",
+            "panelText": "When you meet somebody interesting, make an introduction. Keep the connection and continue the conversation when both of you are ready.",
+            "explore": "/how-it-works/meet-and-continue/",
+            "originalTopicId": "oz:activity:make-a-zine",
+            "originalPossibility": "Someone who says your strange obsession deserves a first issue.",
+            "originalPossibilityHref": "/world-of-possibilities/a-world-of-creation/#scene-391ba9125b7ada5c"
+          },
+          "topic": "oz:activity:make-a-zine",
+          "stages": [
+            {
+              "id": "see-the-possibility",
+              "label": "누군가를 발견하기",
+              "nodes": [
+                {
+                  "id": "you",
+                  "kind": "participant",
+                  "label": "나",
+                  "x": 18,
+                  "y": 29
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "OZ에서 ‘독립 소책자 만들기’ 열기",
+                  "x": 51,
+                  "y": 79,
+                  "href": "/app/?topic=oz%3Aactivity%3Amake-a-zine"
+                },
+                {
+                  "id": "other",
+                  "kind": "participant",
+                  "label": "같은 일에 푹 빠진 사람",
+                  "x": 81,
+                  "y": 29
+                }
+              ],
+              "edges": [
+                {
+                  "from": "you",
+                  "to": "topic",
+                  "state": "possible"
+                },
+                {
+                  "from": "other",
+                  "to": "topic",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "둘 다 이야기할 이유가 있어요.",
+                "href": "/app/?topic=oz%3Aactivity%3Amake-a-zine"
+              },
+              "durationMs": 2200
+            },
+            {
+              "id": "approach",
+              "label": "소개하기",
+              "nodes": [
+                {
+                  "id": "you",
+                  "kind": "participant",
+                  "label": "나",
+                  "x": 18,
+                  "y": 29
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "OZ에서 ‘독립 소책자 만들기’ 열기",
+                  "x": 51,
+                  "y": 79,
+                  "href": "/app/?topic=oz%3Aactivity%3Amake-a-zine"
+                },
+                {
+                  "id": "move",
+                  "kind": "action",
+                  "label": "소개하기",
+                  "x": 50,
+                  "y": 39,
+                  "href": "/ko/how-it-works/meet-and-continue/"
+                },
+                {
+                  "id": "other",
+                  "kind": "participant",
+                  "label": "같은 일에 푹 빠진 사람",
+                  "x": 81,
+                  "y": 29
+                }
+              ],
+              "edges": [
+                {
+                  "from": "you",
+                  "to": "move",
+                  "state": "possible"
+                },
+                {
+                  "from": "move",
+                  "to": "other",
+                  "state": "possible"
+                },
+                {
+                  "from": "other",
+                  "to": "topic",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "관심이 가는 사람에게 다가가요.",
+                "href": "/ko/how-it-works/meet-and-continue/"
+              },
+              "durationMs": 2200
+            },
+            {
+              "id": "continue",
+              "label": "둘 다 이어가기를 선택해요",
+              "nodes": [
+                {
+                  "id": "you",
+                  "kind": "participant",
+                  "label": "나",
+                  "x": 18,
+                  "y": 29
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "OZ에서 ‘독립 소책자 만들기’ 열기",
+                  "x": 51,
+                  "y": 79,
+                  "href": "/app/?topic=oz%3Aactivity%3Amake-a-zine"
+                },
+                {
+                  "id": "move",
+                  "kind": "action",
+                  "label": "소개하기",
+                  "x": 50,
+                  "y": 39,
+                  "href": "/ko/how-it-works/meet-and-continue/"
+                },
+                {
+                  "id": "other",
+                  "kind": "participant",
+                  "label": "같은 일에 푹 빠진 사람",
+                  "x": 81,
+                  "y": 29
+                }
+              ],
+              "edges": [
+                {
+                  "from": "you",
+                  "to": "move",
+                  "state": "match"
+                },
+                {
+                  "from": "move",
+                  "to": "other",
+                  "state": "match"
+                },
+                {
+                  "from": "other",
+                  "to": "topic",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "당신의 별난 취향을 첫 잡지로 내도 좋겠다고 말하는 사람.",
+                "detail": "관심이 가는 사람에게 내 소개를 보내 보세요. 둘 다 준비됐을 때 대화를 이어 갈 수 있도록 연결을 유지하세요.",
+                "href": "/ko/world-of-possibilities/a-world-of-creation/#scene-391ba9125b7ada5c"
+              },
+              "durationMs": 2200
+            }
+          ]
+        },
+        {
+          "id": "spark-8",
+          "label": "공동체 정원 가꾸기",
+          "scope": "concept",
+          "map": 0,
+          "context": "만날 또 다른 이유",
+          "identities": [
+            "get-close"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "나",
+              "x": 19,
+              "y": 32,
+              "detail": "만날 또 다른 이유",
+              "identity": "get-close"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "공동체 정원 가꾸기",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Aplant-a-community-garden"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "함께할 수 있는 상대",
+              "x": 81,
+              "y": 32,
+              "detail": "같은 활동을 찾고 있어요."
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "함께 가꿀 작은 땅 한 조각, 알아갈 시간은 여름 내내.",
+            "href": "/app/?topic=oz%3Aactivity%3Aplant-a-community-garden"
+          },
+          "source": {
+            "html": "/how-it-works/index.html#spark-8",
+            "topicId": "oz:activity:plant-a-community-garden",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Aplant-a-community-garden"
+          },
+          "topic": "oz:activity:plant-a-community-garden"
+        }
+      ]
+    }
+  ],
+  "timing": {
+    "scenarioMs": 2000,
+    "propositionMs": 6000
+  }
+}

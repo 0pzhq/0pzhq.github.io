@@ -1,0 +1,653 @@
+{
+  "id": "intentions",
+  "route": "/zh/intentions/",
+  "label": "意图",
+  "propositions": [
+    {
+      "id": "different-response",
+      "label": "同一个发现",
+      "headline": [
+        "一张旧地图。",
+        "接下来去哪？"
+      ],
+      "description": "同一个发现可以通向两个方向。",
+      "skin": "nosy",
+      "explore": {
+        "href": "/zh/intentions/#editorial-content",
+        "label": "看看意图会带来什么变化"
+      },
+      "scenarios": [
+        {
+          "id": "rabbit-hole",
+          "label": "🧭钻进兔子洞",
+          "scope": "concept",
+          "map": 0,
+          "context": "你找到一张旧地图。",
+          "identities": [
+            "rabbit-hole"
+          ],
+          "nodes": [
+            {
+              "id": "moment",
+              "kind": "topic",
+              "label": "旧地图",
+              "x": 24,
+              "y": 52,
+              "detail": "你找到一张旧地图。"
+            },
+            {
+              "id": "choice",
+              "kind": "persona",
+              "label": "你的回应",
+              "x": 64,
+              "y": 29,
+              "detail": "顺着标记找下去",
+              "href": "/zh/intentions/rabbit-hole/",
+              "identity": "rabbit-hole"
+            },
+            {
+              "id": "direction",
+              "kind": "possibility",
+              "label": "顺着标记找下去",
+              "x": 74,
+              "y": 74,
+              "detail": "追一追这条线索。"
+            }
+          ],
+          "edges": [
+            {
+              "from": "moment",
+              "to": "choice",
+              "state": "possible"
+            },
+            {
+              "from": "choice",
+              "to": "direction",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "这些标记是什么？一起去查查。",
+            "detail": "追一追这条线索。",
+            "href": "/zh/intentions/rabbit-hole/"
+          },
+          "source": {
+            "html": "/intentions/index.html [data-oz33-micro=\"intention\"]",
+            "option": "0",
+            "identity": "rabbit-hole",
+            "identityHref": "/intentions/rabbit-hole/"
+          }
+        },
+        {
+          "id": "ally-up",
+          "label": "🕯️结盟",
+          "scope": "concept",
+          "map": 1,
+          "context": "你找到一张旧地图。",
+          "identities": [
+            "ally-up"
+          ],
+          "nodes": [
+            {
+              "id": "moment",
+              "kind": "topic",
+              "label": "旧地图",
+              "x": 24,
+              "y": 52,
+              "detail": "你找到一张旧地图。"
+            },
+            {
+              "id": "choice",
+              "kind": "persona",
+              "label": "你的回应",
+              "x": 64,
+              "y": 29,
+              "detail": "找个伙伴",
+              "href": "/zh/intentions/ally-up/",
+              "identity": "ally-up"
+            },
+            {
+              "id": "direction",
+              "kind": "possibility",
+              "label": "找个伙伴",
+              "x": 74,
+              "y": 74,
+              "detail": "把寻找变成一起做的事。"
+            }
+          ],
+          "edges": [
+            {
+              "from": "moment",
+              "to": "choice",
+              "state": "possible"
+            },
+            {
+              "from": "choice",
+              "to": "direction",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "谁想和我一起探索？",
+            "detail": "把寻找变成一起做的事。",
+            "href": "/zh/intentions/ally-up/"
+          },
+          "source": {
+            "html": "/intentions/index.html [data-oz33-micro=\"intention\"]",
+            "option": "1",
+            "identity": "ally-up",
+            "identityHref": "/intentions/ally-up/"
+          }
+        }
+      ]
+    },
+    {
+      "id": "choose-direction",
+      "label": "选一个方向",
+      "headline": [
+        "一个共同兴趣。",
+        "由你作出的选择。"
+      ],
+      "description": "找到你想走的方向，从学一支舞到和别人一起做东西。",
+      "skin": "networking",
+      "explore": {
+        "href": "/zh/intentions/#editorial-content",
+        "label": "查看所有示例"
+      },
+      "scenarios": [
+        {
+          "id": "spark-1",
+          "label": "寻找联合创始人",
+          "scope": "concept",
+          "map": 0,
+          "context": "我想把它做出来",
+          "identities": [
+            "ally-up"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "你",
+              "x": 19,
+              "y": 32,
+              "detail": "我想把它做出来",
+              "identity": "ally-up"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "寻找联合创始人",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Afind-a-cofounder"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "可能的联合创始人",
+              "x": 81,
+              "y": 32,
+              "detail": "他们能帮忙把草图变成实物"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "你天马行空的草图，对方擅长工程的脑袋，还有一场聊到深夜的对话。",
+            "href": "/app/?topic=oz%3Aactivity%3Afind-a-cofounder"
+          },
+          "source": {
+            "html": "/intentions/index.html#spark-1",
+            "topicId": "oz:activity:find-a-cofounder",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Afind-a-cofounder"
+          },
+          "topic": "oz:activity:find-a-cofounder"
+        },
+        {
+          "id": "spark-2",
+          "label": "在 OZ 打开“学习一种舞蹈”",
+          "scope": "local",
+          "map": 1,
+          "context": "我想学习",
+          "identities": [
+            "dissect"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "你",
+              "x": 19,
+              "y": 32,
+              "detail": "我想学习",
+              "identity": "dissect"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "在 OZ 打开“学习一种舞蹈”",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Alearn-a-dance"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "舞蹈老师",
+              "x": 81,
+              "y": 32,
+              "detail": "他们可以慢慢迈出第一步"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "请一个人教你的双脚一门新语言。",
+            "href": "/app/?topic=oz%3Aactivity%3Alearn-a-dance"
+          },
+          "source": {
+            "html": "/intentions/index.html#spark-2",
+            "topicId": "oz:activity:learn-a-dance",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Alearn-a-dance"
+          },
+          "topic": "oz:activity:learn-a-dance"
+        },
+        {
+          "id": "spark-3",
+          "label": "识破我的虚张声势",
+          "scope": "local",
+          "map": 2,
+          "context": "把它变成游戏",
+          "identities": [
+            "provoke"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "你",
+              "x": 19,
+              "y": 32,
+              "detail": "把它变成游戏",
+              "identity": "provoke"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "识破我的虚张声势",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Acall-my-bluff"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "一位扑克对手",
+              "x": 81,
+              "y": 32,
+              "detail": "他们欣赏以假乱真的虚张声势"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "给你最无辜的扑克脸找个旗鼓相当的对手。",
+            "href": "/app/?topic=oz%3Aactivity%3Acall-my-bluff"
+          },
+          "source": {
+            "html": "/intentions/index.html#spark-3",
+            "topicId": "oz:activity:call-my-bluff",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Acall-my-bluff"
+          },
+          "topic": "oz:activity:call-my-bluff"
+        },
+        {
+          "id": "spark-4",
+          "label": "拍一部短片",
+          "scope": "concept",
+          "map": 3,
+          "context": "我想让它成真",
+          "identities": [
+            "main-character"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "你",
+              "x": 19,
+              "y": 32,
+              "detail": "我想让它成真",
+              "identity": "main-character"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "拍一部短片",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Amake-a-short-film"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "一位演员",
+              "x": 81,
+              "y": 32,
+              "detail": "他们想试试看还没写出来的部分"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "你还不敢写的那部电影，有演员敢演。",
+            "href": "/app/?topic=oz%3Aactivity%3Amake-a-short-film"
+          },
+          "source": {
+            "html": "/intentions/index.html#spark-4",
+            "topicId": "oz:activity:make-a-short-film",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Amake-a-short-film"
+          },
+          "topic": "oz:activity:make-a-short-film"
+        }
+      ]
+    },
+    {
+      "id": "what-you-ask-for",
+      "label": "把意思说清",
+      "headline": [
+        "说出你想要的",
+        "从这一刻开始。"
+      ],
+      "description": "当你让自己的方向可见时，对方可以决定自己想怎么参与。",
+      "skin": "exploring",
+      "explore": {
+        "href": "/zh/intentions/#editorial-content",
+        "label": "查看所有示例"
+      },
+      "scenarios": [
+        {
+          "id": "spark-5",
+          "label": "在 OZ 打开“为对话提供翻译”",
+          "scope": "concept",
+          "map": 0,
+          "context": "帮他们弄明白",
+          "identities": [
+            "guard-dog"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "你",
+              "x": 19,
+              "y": 32,
+              "detail": "帮他们弄明白",
+              "identity": "guard-dog"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "在 OZ 打开“为对话提供翻译”",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Atranslate-a-conversation"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "两个人在聊天",
+              "x": 81,
+              "y": 32,
+              "detail": "他们可能需要翻译"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "让两个人终于能明白彼此。",
+            "href": "/app/?topic=oz%3Aactivity%3Atranslate-a-conversation"
+          },
+          "source": {
+            "html": "/intentions/index.html#spark-5",
+            "topicId": "oz:activity:translate-a-conversation",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Atranslate-a-conversation"
+          },
+          "topic": "oz:activity:translate-a-conversation"
+        },
+        {
+          "id": "spark-6",
+          "label": "分享一个秘密",
+          "scope": "concept",
+          "map": 1,
+          "context": "我想把它说出来",
+          "identities": [
+            "spill"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "你",
+              "x": 19,
+              "y": 32,
+              "detail": "我想把它说出来",
+              "identity": "spill"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "分享一个秘密",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Ashare-a-secret"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "值得信赖的倾听者",
+              "x": 81,
+              "y": 32,
+              "detail": "他们愿意听你把故事讲完"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "一场和已经熟悉你的人聊不出来的对话。",
+            "href": "/app/?topic=oz%3Aactivity%3Ashare-a-secret"
+          },
+          "source": {
+            "html": "/intentions/index.html#spark-6",
+            "topicId": "oz:activity:share-a-secret",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Ashare-a-secret"
+          },
+          "topic": "oz:activity:share-a-secret"
+        },
+        {
+          "id": "spark-7",
+          "label": "借一件工具",
+          "scope": "local",
+          "map": 2,
+          "context": "弄明白它怎么契合",
+          "identities": [
+            "dissect"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "你",
+              "x": 19,
+              "y": 32,
+              "detail": "弄明白它怎么契合",
+              "identity": "dissect"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "借一件工具",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Aborrow-a-tool"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "有工具的人",
+              "x": 81,
+              "y": 32,
+              "detail": "他们知道工具怎么用，也懂些诀窍"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "一件趁手的工具，还有一个懂得怎么用的人。",
+            "href": "/app/?topic=oz%3Aactivity%3Aborrow-a-tool"
+          },
+          "source": {
+            "html": "/intentions/index.html#spark-7",
+            "topicId": "oz:activity:borrow-a-tool",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Aborrow-a-tool"
+          },
+          "topic": "oz:activity:borrow-a-tool"
+        },
+        {
+          "id": "spark-8",
+          "label": "问一个没有答案的问题",
+          "scope": "local",
+          "map": 3,
+          "context": "顺着问题找下去",
+          "identities": [
+            "rabbit-hole"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "你",
+              "x": 19,
+              "y": 32,
+              "detail": "顺着问题找下去",
+              "identity": "rabbit-hole"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "问一个没有答案的问题",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Aask-an-impossible-question"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "合拍的晚餐伙伴",
+              "x": 81,
+              "y": 32,
+              "detail": "他们喜欢还没有答案的主意"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "有人愿意用整个晚餐的时间，聊一个没有答案的问题。",
+            "href": "/app/?topic=oz%3Aactivity%3Aask-an-impossible-question"
+          },
+          "source": {
+            "html": "/intentions/index.html#spark-8",
+            "topicId": "oz:activity:ask-an-impossible-question",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Aask-an-impossible-question"
+          },
+          "topic": "oz:activity:ask-an-impossible-question"
+        }
+      ]
+    }
+  ],
+  "timing": {
+    "scenarioMs": 2000,
+    "propositionMs": 6000
+  }
+}

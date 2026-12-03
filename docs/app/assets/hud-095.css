@@ -1,0 +1,492 @@
+/* HUD 2.1 — one workspace frame, six independent instrument zones.
+   The real controls are composed by hud-068.js. No cloned or proxy controls. */
+#device .hud095-rail[hidden],#device .hud095-rail [hidden]{display:none!important}
+#device .hud095-rail{display:none}
+#device #hud095-live-views,#device #hud095-live-management{display:contents}
+@media(min-width:601px){
+ #device[data-oz-hud][data-oz095-bilateral] #chrome{left:var(--hud-content-left)!important;right:var(--hud-content-right)!important;width:auto!important;max-width:none!important}
+ #device[data-oz-hud][data-oz095-bilateral]:not([data-oz-hud-measuring]) #client-navigation{max-width:var(--hud095-workspace-width);width:max-content}
+ #device[data-oz-hud][data-oz095-bilateral] #client-navigation .modebar{max-width:100%}
+ #device[data-oz-hud][data-oz095-bilateral] #chrome #personaSwitch{max-width:min(230px,calc(var(--hud095-workspace-width) - 115px));min-width:0}
+ #device[data-oz-hud][data-oz095-bilateral] .hud095-rail{position:absolute;top:var(--hud-content-top);bottom:var(--hud-content-bottom);width:var(--hud095-rail-width);box-sizing:border-box;display:flex;flex-direction:column;gap:8px;z-index:16;min-height:0;min-width:0;background:none;border:0;box-shadow:none;overflow:hidden;direction:ltr;pointer-events:none}
+ #device[data-oz095-bilateral] #hud095-left{left:var(--hud095-left-edge)}
+ #device[data-oz095-bilateral] #hud095-right{right:var(--hud095-right-edge)}
+ #device[data-oz095-bilateral] .hud095-zone{display:flex;flex-direction:column;align-items:stretch;min-height:0;min-width:0;width:100%;gap:7px;overflow:auto;scrollbar-width:thin;pointer-events:auto;box-sizing:border-box;padding:0 2px}
+ #device[data-oz095-bilateral] .hud095-zone:empty,#device[data-oz095-bilateral] .hud095-zone:not(:has(> :not([hidden]):not(:empty))){display:none}
+ #device[data-oz095-bilateral] .hud095-top{flex:0 1 auto}
+ #device[data-oz095-bilateral] .hud095-middle{flex:1 1 0;justify-content:safe center}
+ #device[data-oz095-bilateral] .hud095-bottom{flex:0 1 auto;margin-top:auto}
+ #device[data-oz095-bilateral] .hud095-rail:has(.hud095-middle > :not([hidden]):not(:empty)) .hud095-top{max-height:65%}
+ #device[data-oz095-bilateral] .hud095-rail:has(.hud095-bottom > :not([hidden]):not(:empty)) .hud095-bottom{max-height:48%}
+ #device[data-oz095-bilateral] #hud095-left-top:has(#live-tabs:not([hidden])){flex:1 1 auto;max-height:none}
+ /* Real original menu owners, no position:absolute descendants or inherited
+    pill panels. LIVE navigation and management retain their shared owner. */
+ #device[data-oz095-bilateral] #main-submenus,
+ #device[data-oz095-bilateral] #context-dock #gamebar-context,
+ #device[data-oz095-bilateral] #hud094-explore-actions:not([hidden]),
+ #device[data-oz095-bilateral] #hud094-context-pins:not([hidden]),
+ #device[data-oz095-bilateral] #context-dock #spot-radar-range:not([hidden]){position:static!important;inset:auto!important;transform:none!important;width:100%!important;max-width:100%!important;max-height:none!important;height:auto;min-height:0;min-width:0;display:flex;flex-direction:column;align-items:stretch;gap:3px;box-sizing:border-box;margin:0!important;padding:0!important;background:none!important;border:0!important;border-radius:0;box-shadow:none!important;overflow:visible;z-index:auto}
+ #device[data-oz095-bilateral] #main-submenus:has(#live-tabs:not([hidden])){flex:1 1 auto;height:100%;min-height:min-content}
+ #device[data-oz095-bilateral] .hud095-rail :is(#live-tabs,#people-submenu,#explore-tabs,.catalog-tabs,.oz-live-destinations,.oz-people-destinations,.oz-peers-modes,#root-modes,#modeLine,#modeTabs,#inlineFilters,#navigator-questions,#oz61-sort,#oz54-list-controls,#live-now-controls,#spot-online-controls,.oz54-spot-sort,#spot-range,#spot-membership,#topic-actions,#spot-gamebar,#spot-actions,#navigator-dock,.oz-radar-zoom):not([hidden]){display:flex!important;flex-direction:column;align-items:stretch;justify-content:flex-start;flex:0 0 auto;flex-wrap:nowrap;min-width:0;min-height:0;width:100%;max-width:100%;height:auto;box-sizing:border-box;gap:4px;padding:0!important;margin:0!important;background:none!important;border:0!important;border-radius:0;box-shadow:none!important;overflow:visible;white-space:normal}
+ #device[data-oz095-bilateral] .hud095-rail #live-tabs:not([hidden]),#device[data-oz095-bilateral] .hud095-rail #live-tabs .oz-live-destinations{flex:1 0 auto;min-height:min-content}
+ #device[data-oz095-bilateral] #hud095-live-views,#device[data-oz095-bilateral] #hud095-live-management{display:flex;flex-direction:column;gap:3px;width:100%;min-width:0}
+ #device[data-oz095-bilateral] #hud095-live-management{margin-top:auto;padding-top:12px}
+ #device[data-oz095-bilateral] #hud095-live-management #spot-create{color:var(--hud094-accent)!important;font-weight:650}
+ #device[data-oz095-bilateral] #hud095-live-title{display:block;margin:0 0 9px;font:600 14px/1.4 var(--oz40-font,system-ui);color:var(--hud094-ink)}
+ #device[data-oz095-bilateral] .hud095-rail :is(#navigator-dock,#navigator-questions):not(:has(:is(button,a):not([hidden]))){display:none!important}
+ #device[data-oz095-bilateral] .hud095-rail #navigator-dock:not(:has(> :not([hidden]):not(:empty))){display:none!important}
+ #device[data-oz095-bilateral] .hud095-rail #live-actions{display:none!important}
+ #device[data-oz095-bilateral] .hud095-rail .oz061-gamebar-content:empty,#device[data-oz095-bilateral] .hud095-rail #spot-information:empty,#device[data-oz095-bilateral] .hud095-rail #spot-join-scope:empty{display:none!important}
+ #device[data-oz095-bilateral] .hud095-rail :is(.oz061-gamebar-content,#spot-information,#spot-join-scope){width:100%;min-width:0;max-width:100%;height:auto;white-space:normal;overflow-wrap:anywhere;color:var(--hud094-muted);font-size:11px}
+ /* GOB-inspired hierarchy: surface-free sections, one state accent per row. */
+ #device[data-oz095-bilateral] .hud095-rail :is(button,a,.nav-facet){box-sizing:border-box;width:100%;min-width:0;max-width:100%;min-height:32px;height:auto;flex:0 0 auto;display:flex;justify-content:flex-start;align-items:center;text-align:start;gap:6px;margin:0!important;padding:6px 7px!important;font:550 12px/1.3 var(--oz40-font,system-ui,sans-serif);letter-spacing:0;white-space:normal;overflow-wrap:anywhere;word-break:normal;border:0!important;border-radius:4px!important;background:none!important;box-shadow:none!important;color:var(--hud094-muted);text-decoration:none;cursor:pointer;overflow:hidden}
+ #device[data-oz095-bilateral] .hud095-rail :is(button,a,.nav-facet)>:not(svg,input){min-width:0;white-space:normal;overflow-wrap:anywhere;text-wrap:wrap}
+ #device[data-oz095-bilateral] .hud095-rail :is(button,a,.nav-facet) svg{flex:none;width:15px;height:15px}
+ #device[data-oz095-bilateral] .hud095-rail :is(button,a,.nav-facet)::before{content:none}
+ #device[data-oz095-bilateral] .hud095-rail :is(button,a,.nav-facet):is([aria-pressed=true],[aria-current=page],[aria-checked=true],.selected,.restricted){color:var(--hud094-accent)!important;background:#eac18b12!important;box-shadow:inset 2px 0 var(--hud094-accent)!important}
+ #device[data-oz095-bilateral] .hud095-rail :is(button,a,.nav-facet):hover:not(:disabled):not([aria-disabled=true]){color:var(--hud094-ink)!important;background:#ffffff0b!important}
+ #device[data-oz095-bilateral] .hud095-rail :is(button:disabled,[aria-disabled=true]){opacity:.44;cursor:not-allowed}
+ #device[data-oz095-bilateral] .hud095-rail :focus-visible{outline:2px solid var(--hud094-accent);outline-offset:-2px}
+ #device[data-oz095-bilateral] .hud095-rail #modeTabs .compact-kind{display:none!important}
+ #device[data-oz095-bilateral] .hud095-rail #modeTabs [data-kind]{display:flex!important;opacity:1}
+ #device[data-oz095-bilateral] .hud095-rail :is(#modeTabs,#inlineFilters,.oz-peers-modes,.oz54-spot-sort,#oz61-sort,#spot-range,#spot-membership)[aria-label]::before{content:attr(aria-label);font:500 10px/1.3 system-ui,sans-serif;color:var(--hud094-muted);letter-spacing:.035em;padding:4px 7px 1px;overflow-wrap:anywhere;white-space:normal}
+ #device[data-oz095-bilateral] .hud095-rail #modeLine{gap:10px}
+ #device[data-oz095-bilateral] .hud095-rail #oz54-list-controls>.oz54-spot-sort{order:-1;margin:0 0 8px!important}
+ #device[data-oz095-bilateral] .hud095-rail :is(.v9-around,.oz-peers-online){box-sizing:border-box;display:flex!important;align-items:center;justify-content:space-between;gap:6px;width:100%;min-width:0;min-height:32px;height:auto;padding:5px 7px!important;margin:0!important;border:0;background:none;color:var(--hud094-ink);font:500 12px/1.3 var(--oz40-font,system-ui);white-space:normal;overflow-wrap:anywhere;cursor:pointer}
+ #device[data-oz095-bilateral] .hud095-rail :is(.v9-around,.oz-peers-online) input{flex:none;margin:0;position:relative;opacity:1;order:2}
+ #device[data-oz095-bilateral] .hud095-rail .nav-facet{position:relative;min-height:36px}
+ #device[data-oz095-bilateral] .hud095-rail .nav-facet select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+ #device[data-oz095-bilateral] .hud095-rail .oz-radar-zoom input{width:100%;min-width:0}
+ #device[data-oz095-bilateral] .hud095-rail .oz-radar-zoom :is(label,output){font-size:11px;color:var(--hud094-muted)}
+ #device[data-oz095-bilateral] #hud094-context-pins{padding:3px 7px!important}
+ #device[data-oz095-bilateral] #hud095-left-bottom #topic-save{width:100%;min-height:32px}
+ #device[data-oz095-bilateral] #hud095-left-bottom #topic-save::after{content:attr(aria-label);overflow-wrap:anywhere;min-width:0;text-align:start}
+}
+@media(min-width:601px) and (max-width:960px){
+ #device[data-oz095-bilateral] .hud095-rail :is(button,a,.nav-facet,.v9-around,.oz-peers-online){font-size:11px;padding-inline:4px!important}
+ #device[data-oz095-bilateral] .hud095-rail .hud095-zone{gap:5px;padding-inline:0}
+ #device[data-oz095-bilateral] #chrome .catalog-language select{max-width:100px}
+}
+@media(min-width:601px){
+ /* Existing LIVE declarations are unusually specific; make the two real
+    subgroups fill the rail, with the management block anchored at its foot. */
+ #device[data-oz-hud][data-oz095-bilateral] #main-submenus #live-tabs:not([hidden]){width:100%!important;min-width:0!important;max-width:none!important;flex:1 0 auto!important;align-items:stretch!important;min-height:min-content!important;height:auto!important;overflow:visible!important}
+ #device[data-oz-hud][data-oz095-bilateral] #main-submenus #live-tabs .oz-live-destinations{width:100%!important;flex:1 0 auto!important;min-height:min-content!important;overflow:visible!important;align-items:stretch!important}
+ #device[data-oz-hud][data-oz095-bilateral] #main-submenus #live-tabs button,#device[data-oz-hud][data-oz095-bilateral] #hud095-right #explore-tabs :is(button,.nav-facet){justify-content:flex-start!important;min-height:32px!important;text-align:start!important;align-items:center!important;font-size:12px!important;opacity:1}
+ #device[data-oz-hud][data-oz095-bilateral] #main-submenus #live-tabs button>span{flex:1;text-align:start;text-wrap:wrap}
+ #device[data-oz095-bilateral]:not([data-oz-hud-context-actions]) #hud095-left-bottom:not(:has(> :not([hidden]):not(#gamebar-context))){display:none}
+ #device[data-oz095-bilateral]:not([data-oz-hud-context-actions]) #hud095-left-bottom #gamebar-context{display:none!important}
+ #device[data-oz095-bilateral] #hud095-right #modeTabs button{font-size:12px!important;opacity:1!important}
+}
+@media(min-width:601px) and (max-width:960px){
+ #device[data-oz-hud][data-oz095-bilateral] #main-submenus #live-tabs button,#device[data-oz-hud][data-oz095-bilateral] #hud095-right #explore-tabs :is(button,.nav-facet){font-size:11px!important}
+}
+
+/* OZ resource 095 */
+
+/* HUD 2.2: the outer frame remains where 095 placed the chrome and Gamebar.
+   Only the world contracts. The exterior is not a second sidebar. */
+@media(min-width:601px){
+ #device[data-oz-hud][data-oz095-bilateral] #chrome{left:var(--hud-bottom-left)!important;right:var(--hud-bottom-right)!important}
+ #device[data-oz-hud][data-oz095-bilateral]:not([data-oz-hud-measuring]) #client-navigation{max-width:var(--hud096-outer-width)}
+ #device[data-oz-hud][data-oz095-bilateral] #chrome #personaSwitch{max-width:min(230px,calc(var(--hud096-outer-width) - 115px))}
+ /* No artificial full-height navigation wrapper: empty space stays empty. */
+ #device[data-oz095-bilateral] #hud095-left-top:has(#live-tabs:not([hidden])){flex:0 1 auto;max-height:none}
+ #device[data-oz095-bilateral] #main-submenus:has(#live-tabs:not([hidden])){flex:0 1 auto;height:auto;min-height:0}
+ #device[data-oz-hud][data-oz095-bilateral] #main-submenus #live-tabs:not([hidden]),#device[data-oz-hud][data-oz095-bilateral] #main-submenus #live-tabs .oz-live-destinations{flex:0 0 auto!important;min-height:0!important}
+ #device[data-oz095-bilateral] #hud095-live-management:empty{display:none}
+ #device[data-oz095-bilateral] #hud095-right-bottom #spot-create{color:var(--hud094-accent)!important;font-weight:650}
+ #device[data-oz095-bilateral] #hud095-right-bottom #hud094-explore-actions:not([hidden]){display:flex!important;flex-direction:column;align-items:stretch;width:100%;gap:3px}
+ #device[data-oz095-bilateral] .hud095-rail .oz-peers-modes[aria-label]::before{content:none}
+ #device[data-oz095-bilateral] .hud095-rail #hud096-people-online:not([hidden]){display:flex!important}
+ /* Spot's actual role summary retains the original selection callback, but
+    becomes one vertical section. No duplicated central row. */
+ #device[data-oz-hud][data-oz095-bilateral] #hud095-right-middle #oz93-spot-roles:not([hidden]){display:grid!important;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;gap:7px 4px;align-items:center;min-height:32px;flex:none;overflow:visible;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:4px 7px!important;text-align:start}
+ #device[data-oz095-bilateral] #oz93-spot-roles .oz93-role-summary-label{grid-column:1;grid-row:1;min-width:0;white-space:normal;font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--hud094-ink)}
+ #device[data-oz095-bilateral] #oz93-spot-roles .hud096-role-add{grid-column:2;grid-row:1;color:var(--hud094-accent);font-size:17px;font-weight:400;line-height:1}
+ #device[data-oz095-bilateral] #oz93-spot-roles .oz93-role-summary-values{grid-column:1/-1;grid-row:2;display:flex;flex-direction:column;align-items:flex-start;gap:5px;width:100%;min-width:0}
+ #device[data-oz095-bilateral] #oz93-spot-roles .oz93-role-summary-values:empty{display:none}
+ #device[data-oz095-bilateral] #oz93-spot-roles .oz93-role-summary-values>span{display:block;max-width:100%;box-sizing:border-box;overflow-wrap:anywhere;padding:4px 6px;background:#b8d6cc10;border:0;border-radius:2px;color:var(--hud094-ink);font-size:11px;font-weight:500}
+ #device[data-oz095-bilateral] #hud095-right-middle #hud094-context-pins:not([hidden]){flex:none;gap:3px;padding:4px 7px!important}
+ #device[data-oz095-bilateral] #hud094-context-pins .hud096-pin-heading{display:flex;align-items:center;justify-content:space-between;gap:4px;min-height:25px;width:100%;min-width:0}
+ #device[data-oz095-bilateral] #hud094-context-pins .hud096-pin-heading h3{margin:0;font-size:11px;font-weight:600;color:var(--hud094-ink);letter-spacing:.04em}
+ #device[data-oz095-bilateral] #hud094-context-pins .hud096-pin-edit{width:28px!important;min-width:28px;min-height:28px!important;flex:none;justify-content:center;padding:3px!important;color:var(--hud094-accent)!important}
+ #device[data-oz095-bilateral] #hud095-right-middle #hud094-context-pins .hud094-context-pin{align-self:flex-start;max-width:100%;padding:4px 6px;background:#b8d6cc0c;border-radius:2px;font-size:11px;line-height:1.3}
+ #device[data-oz095-bilateral] #hud095-right-middle:has(#oz93-spot-roles:not([hidden])){gap:20px}
+ /* Outside the original alignment: names, no heading, background, dots,
+    panel or card. Passive evidence only, never an editable Spot list. */
+ #device[data-oz-hud][data-oz095-bilateral] #hud096-floater-right:not([hidden]){position:absolute;top:var(--hud-content-top);bottom:var(--hud-content-bottom);right:var(--hud096-exterior-right);width:var(--hud095-rail-width);min-width:0;overflow:auto;scrollbar-width:thin;background:none;border:0;box-shadow:none;padding:0;z-index:16;pointer-events:none}
+ #device[data-oz-hud][data-oz095-bilateral] #hud096-floater-right #hud094-context-pins:not([hidden]){position:static!important;inset:auto!important;width:100%!important;max-width:100%!important;max-height:none!important;min-height:0;box-sizing:border-box;display:flex;flex-direction:column;gap:6px;margin:0!important;padding:0 4px!important;background:none!important;border:0!important;box-shadow:none!important;overflow:visible}
+ #device[data-oz095-bilateral] #hud096-floater-right .hud094-context-pin{padding:2px 0!important;margin:0!important;background:none!important;border:0!important;box-shadow:none!important;overflow-wrap:anywhere;font-weight:500;font-size:12px;line-height:1.4}
+}
+#device #hud096-floater-right[hidden],#device:not([data-oz096-inset]) #hud096-floater-right{display:none!important}
+@media(min-width:601px){#device[data-oz-hud][data-oz095-bilateral] #hud095-left #people-submenu .oz-peers-modes[aria-label]::before{content:none!important;display:none!important}}
+
+
+/* OZ resource 096 */
+
+/* HUD 2.3: separate the outer chrome and inner instrument boundaries. */
+@media(min-width:601px){
+ #device[data-oz-hud][data-oz095-bilateral] #chrome{left:var(--hud097-outer-left)!important;right:var(--hud097-outer-right)!important}
+ #device[data-oz-hud][data-oz095-bilateral] #oz-hud-pin-anchor:not([hidden]){display:flex;align-items:center;gap:5px;max-width:var(--hud095-workspace-width)}
+ #device[data-oz-hud][data-oz095-bilateral] #hud095-left #explore-tabs :is(button,.nav-facet){justify-content:flex-start!important;min-height:32px!important;text-align:start!important;font-size:12px!important;opacity:1}
+ #device[data-oz-hud][data-oz095-bilateral] .hud095-rail :is(#oz082-spot-primary,#oz081-topic-actions,.oz-peer-management,#oz097-topic-participation,.hud097-settings,#oz097-enrol-mode,#oz097-enrol-visibility,#oz097-enrol-pins,.e-segment,.oz46-wrap){display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;flex:0 0 auto;gap:3px;width:100%;min-width:0;max-width:100%;height:auto;padding:0;margin:0;border:0;background:none;box-shadow:none;overflow:visible;white-space:normal}
+ #device[data-oz-hud][data-oz095-bilateral] .hud095-rail :is(#oz081-topic-actions,#oz082-spot-primary):not(:has(>button:not([hidden]))){display:none!important}
+ #device[data-oz-hud][data-oz095-bilateral] .hud095-rail :is(#spot-enrol,#v9-enrol-action){color:var(--hud094-accent)!important;font-weight:700}
+ #device[data-oz-hud][data-oz095-bilateral] .hud095-rail :is(#topic-unenrol,#spot-withdraw,#topic-disconnect){color:var(--hud094-ink)!important;min-height:32px!important;justify-content:flex-start!important;font-size:12px!important}
+ #device[data-oz-hud][data-oz095-bilateral] #hud095-right-bottom #spot-actions{order:1}
+ #device[data-oz-hud][data-oz095-bilateral] #hud095-right-bottom :is(#oz082-spot-primary,#oz081-topic-actions,.oz-peer-management){order:2}
+ #device[data-oz-hud][data-oz095-bilateral] #hud095-right-bottom #spot-join-scope{order:3}
+ #device[data-oz-hud][data-oz095-bilateral] #hud095-left-top #spot-update{order:-2}
+ #device[data-oz-hud][data-oz095-bilateral] #hud095-left-top #spot-configure-action{order:-1}
+ #device[data-oz-hud][data-oz095-bilateral] #spot-information{display:none!important}
+ #device[data-oz-hud][data-oz095-bilateral] #hud095-left-bottom #topic-actions :is(button,a){justify-content:flex-start!important;text-align:start!important;padding-inline:7px!important;min-height:32px!important}
+ #device[data-oz-hud][data-oz095-bilateral] #hud095-right-top #topic-save{gap:7px;justify-content:flex-start!important;color:var(--hud094-ink)}
+ #device[data-oz-hud][data-oz095-bilateral] #hud095-right-top #topic-save>svg{display:none!important}
+ #device[data-oz-hud][data-oz095-bilateral] #hud095-right-top #topic-save [data-oz097-star]{font-size:19px;line-height:1;color:var(--hud094-accent);flex:none}
+ #device[data-oz-hud][data-oz095-bilateral] #hud095-right-top #topic-save [data-oz097-save-label]{font-size:12px;white-space:normal;overflow-wrap:anywhere}
+ #device[data-oz-hud][data-oz095-bilateral] #hud095-right-top #topic-save[aria-pressed=true]{background:none!important;box-shadow:none!important}
+ #device[data-oz-hud][data-oz095-bilateral] #hud095-right-middle #oz93-topic-roles:not([hidden]){display:grid!important;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;gap:7px 4px;align-items:center;min-height:32px;flex:none;overflow:visible;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:4px 7px!important;text-align:start}
+ #device[data-oz-hud][data-oz095-bilateral] #oz93-topic-roles .oz93-role-summary-label{grid-column:1;grid-row:1;white-space:normal;font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--hud094-ink)}
+ #device[data-oz-hud][data-oz095-bilateral] #oz93-topic-roles .hud096-role-add{grid-column:2;grid-row:1;color:var(--hud094-accent);font-size:17px;font-weight:400;line-height:1}
+ #device[data-oz-hud][data-oz095-bilateral] #oz93-topic-roles .oz93-role-summary-values{grid-column:1/-1;grid-row:2;display:flex;flex-direction:column;align-items:flex-start;gap:5px;width:100%;min-width:0}
+ #device[data-oz-hud][data-oz095-bilateral] #oz93-topic-roles .oz93-role-summary-values:empty{display:none}
+ #device[data-oz-hud][data-oz095-bilateral] #oz93-topic-roles .oz93-role-summary-values>span{display:block;max-width:100%;box-sizing:border-box;overflow-wrap:anywhere;padding:4px 6px;background:#b8d6cc10;border:0;border-radius:2px;color:var(--hud094-ink);font-size:11px;font-weight:500}
+ #device[data-oz-hud][data-oz095-bilateral] #hud095-right-middle :is(#oz93-topic-roles,#oz93-spot-roles){order:-3}
+ #device[data-oz-hud][data-oz095-bilateral] #hud095-right-middle :is(#oz097-topic-participation,#oz097-enrol-mode,#oz097-enrol-visibility){order:-2}
+ #device[data-oz-hud][data-oz095-bilateral] #hud095-right-middle :is(#hud094-context-pins,#oz097-enrol-pins){order:0}
+ #device[data-oz-hud][data-oz095-bilateral] #hud095-right-middle .hud097-settings{gap:3px;margin:3px 0 7px}
+ #device[data-oz-hud][data-oz095-bilateral] #hud095-right-middle :is(.hud097-settings,#oz097-enrol-mode,#oz097-enrol-visibility,#oz097-enrol-pins)>span{padding:4px 7px 1px;color:var(--hud094-ink);font-size:10px;line-height:1.3;font-weight:600;letter-spacing:.04em;text-transform:uppercase;white-space:normal;overflow-wrap:anywhere}
+ #device[data-oz-hud][data-oz095-bilateral] #hud095-right-middle :is(#oz097-enrol-pins,#oz097-enrol-visibility){margin-top:6px}
+ #device[data-oz-hud][data-oz095-bilateral] #hud095-right-middle #oz097-enrol-pins .oz46-wrap{max-height:none;flex-wrap:nowrap}
+ #device[data-oz-hud][data-oz095-bilateral] #hud095-right-top #topic-editor-star{font-size:20px;color:var(--hud094-accent)!important}
+ #device[data-oz-hud][data-oz095-bilateral][data-oz096-inset][data-screen=single-peer]:has(#hud096-floater-right:not([hidden])) #single-peer .hud094-peer-pins{display:none!important}
+}
+#device:not([data-oz095-bilateral]) #topic-save [data-oz097-star],#device:not([data-oz095-bilateral]) #topic-save [data-oz097-save-label]{display:none}
+#device .hud097-participation[hidden]{display:none!important}
+#device:not([data-oz095-bilateral]) .hud097-participation:not([hidden]){display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+#device .hud097-participation-dialog .hud097-editor{max-height:min(60dvh,560px);overflow:auto;min-width:0;scrollbar-width:thin}
+@media(min-width:601px){
+ #device[data-oz-hud][data-oz095-bilateral] #hud095-left-bottom #gamebar-context #topic-actions:not([hidden]){align-items:stretch!important;flex-wrap:nowrap!important;gap:3px!important;width:100%!important}
+ #device[data-oz-hud][data-oz095-bilateral] #hud095-left-bottom #gamebar-context #topic-actions :is(#topic-share,#oz48-footer-cc,#oz48-footer-url){display:flex!important;justify-content:flex-start!important;text-align:start!important;align-self:stretch!important;flex:0 0 auto!important;width:100%!important;min-width:0!important;min-height:32px!important;padding:6px 7px!important;font-size:12px!important}
+ #device[data-oz-hud][data-oz095-bilateral] #spot-membership[data-hud097-mode]::before{text-transform:uppercase}
+ #device[data-oz-hud][data-oz095-bilateral] #hud095-right-top #topic-save [data-oz097-save-label]{text-transform:uppercase}
+ #device[data-oz-hud][data-oz095-bilateral] #oz097-topic-participation small[role=status]{font-size:10px;color:var(--hud094-accent);padding:3px 7px;overflow-wrap:anywhere}
+}
+
+
+/* OZ resource 097 */
+
+/* HUD 2.4: participation controls are distributed across both rails.
+   Shared geometry and main context remain exactly as in 097. */
+@media(min-width:601px){
+ #device[data-oz-hud][data-oz095-bilateral] #hud095-left-middle :is(#oz93-spot-roles,#oz93-topic-roles):not([hidden]){display:grid!important;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;gap:5px 4px;align-items:center;min-height:28px;flex:none;overflow:visible;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;margin:0!important;padding:3px 5px!important;text-align:start;order:-3}
+ #device[data-oz095-bilateral] .hud095-rail :is(#oz93-spot-roles,#oz93-topic-roles) .oz93-role-summary-values{grid-column:1/-1;grid-row:2;display:flex;flex-direction:column;align-items:flex-start;gap:3px;width:100%;min-width:0}
+ #device[data-oz095-bilateral] .hud095-rail :is(#oz93-spot-roles,#oz93-topic-roles) .oz93-role-summary-values:empty{display:none}
+ #device[data-oz095-bilateral] .hud095-rail :is(#oz93-spot-roles,#oz93-topic-roles) .oz93-role-summary-values>span{white-space:normal;overflow-wrap:normal!important;word-break:normal!important;hyphens:auto;max-width:100%;font-size:11px;line-height:1.3;padding:3px 4px}
+ #device[data-oz-hud][data-oz095-bilateral] :is(#hud095-left-middle,#hud095-right-middle) .hud097-settings{display:flex;flex-direction:column;gap:2px;margin:3px 0 6px;width:100%;min-width:0}
+ #device[data-oz-hud][data-oz095-bilateral] :is(#hud095-left-middle,#hud095-right-middle) :is(.hud097-settings,#oz097-enrol-mode,#oz098-spot-edit-mode,#oz098-spot-edit-visibility)>span{padding:3px 5px 1px;color:var(--hud094-ink);font-size:10px;line-height:1.3;font-weight:600;letter-spacing:.04em;text-transform:uppercase;white-space:normal;overflow-wrap:normal}
+ #device[data-oz-hud][data-oz095-bilateral] .hud095-rail :is(#oz098-spot-edit-mode,#oz098-spot-edit-visibility,#oz098-editor-roles,#oz098-spot-edit-roles){display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:3px;width:100%;min-width:0;max-width:100%;height:auto;padding:0;margin:0;border:0;background:none;box-shadow:none;overflow:visible}
+ #device[data-oz-hud][data-oz095-bilateral] .hud095-rail :is(#oz098-editor-roles,#oz098-spot-edit-roles) .oz93-role-heading{display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:2px;padding:0}
+ #device[data-oz-hud][data-oz095-bilateral] .hud095-rail :is(#oz098-editor-roles,#oz098-spot-edit-roles) .oz93-role-heading .oz93-role-title{width:auto;flex:1;min-width:0}
+ #device[data-oz-hud][data-oz095-bilateral] .hud095-rail :is(#oz098-editor-roles,#oz098-spot-edit-roles) .oz93-role-heading .oz93-role-title small{display:none}
+ #device[data-oz-hud][data-oz095-bilateral] .hud095-rail :is(#oz098-editor-roles,#oz098-spot-edit-roles) .oz93-role-heading .oz93-role-all{width:auto;flex:0 0 auto;max-width:48%;font-size:10px;white-space:normal}
+ #device[data-oz-hud][data-oz095-bilateral] .hud095-rail :is(#oz098-editor-roles,#oz098-spot-edit-roles) .oz51-role-row{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:0;margin:0}
+ #device[data-oz-hud][data-oz095-bilateral] .hud095-rail :is(#oz098-editor-roles,#oz098-spot-edit-roles) .oz51-role-row button:not([aria-pressed=true]){display:none!important}
+ #device[data-oz-hud][data-oz095-bilateral] .hud095-rail :is(#oz098-editor-roles,#oz098-spot-edit-roles) .oz51-role-row button{white-space:normal;word-break:normal;overflow-wrap:normal;min-height:24px;font-size:11px;width:auto;padding:3px 5px!important}
+ /* The editor cards become empty source markers after fields move; retain the
+    real editor DOM and callbacks, not blank separators. */
+ #device[data-oz095-bilateral] :is(#topic-editor,#spot-configure-fields) .e-card:not(:has(> :not([hidden]))){display:none!important}
+ #device[data-oz095-bilateral] :is(#topic-editor,#spot-configure-fields) .oz053-sticky:not(:has(> :not([hidden]))),#device[data-oz095-bilateral] #spot-configure-fields .oz054-spot-visibility:not(:has(> :not([hidden]))){display:none!important}
+ #device[data-oz-hud][data-oz095-bilateral] #hud095-left-top #oz098-topic-edit{order:1}
+ #device[data-oz-hud][data-oz095-bilateral] #hud095-left-top #oz50-topic-qualify{order:2}
+ #device[data-oz-hud][data-oz095-bilateral] #hud095-left-top #spot-configure-action{order:-3}
+ #device[data-oz-hud][data-oz095-bilateral] #hud095-left-top #oz098-edit-done{color:var(--hud094-accent)!important;font-weight:650}
+ #device[data-oz-hud][data-oz095-bilateral] #hud095-right-top #spot-withdraw{order:2}
+ #device[data-oz-hud][data-oz095-bilateral] #hud095-right-bottom #oz098-join-shortcut{order:5;color:var(--hud094-accent)!important;font-weight:650}
+ #device[data-oz-hud][data-oz095-bilateral] #oz098-saving:not([hidden]){display:flex;align-items:center;gap:6px;padding:5px;min-height:30px;box-sizing:border-box;flex:none;color:var(--hud094-accent);font-size:11px;font-weight:600;order:99;overflow-wrap:normal}
+ #device[data-oz-hud][data-oz095-bilateral] #oz098-saving svg{width:15px;height:15px;flex:none}
+ #device[data-oz095-bilateral]:has(#oz098-saving:not([hidden])) :is(#spot-pending,#spot-configure-pending,#spot-edit-pending,#topic-pending){display:none!important}
+ #device[data-oz095-bilateral][data-screen=topic]:has(#oz50-topic-qualify:not([hidden])) #topic-people .oz47-action-row:has(button[data-questions]){display:none!important}
+ /* Compact passive Pin tags. Keep the full edit affordance and accessible
+    scroll fallback for pathological counts; avoid normal sidebar scrolling. */
+ #device[data-oz095-bilateral] #hud095-right-middle #hud094-context-pins:not([hidden]){display:flex!important;flex-flow:row wrap;align-items:center;justify-content:flex-start;gap:3px;padding:3px 5px!important}
+ #device[data-oz095-bilateral] #hud095-right-middle #hud094-context-pins .hud096-pin-heading{flex:0 0 100%}
+ #device[data-oz095-bilateral] #hud095-right-middle #hud094-context-pins .hud094-context-pin{padding:3px 5px;overflow-wrap:normal;word-break:normal;max-width:100%;flex:0 1 auto}
+ #device[data-oz095-bilateral] :is(#hud095-left-middle,#hud095-right-middle){gap:6px}
+ /* At narrower desktop widths give long role labels adequate room instead
+    of splitting words. The central content still has a responsive minimum. */
+ #device[data-oz095-bilateral] .hud095-rail :is(#spot-membership,#oz098-topic-mode,#oz098-topic-visibility,#oz097-enrol-mode,#oz097-enrol-visibility,#oz098-spot-edit-mode,#oz098-spot-edit-visibility) button{min-height:27px!important;padding-block:3px!important}
+}
+#device #oz098-saving[hidden],#device #oz098-edit-done[hidden],#device #oz098-join-shortcut[hidden]{display:none!important}
+#device #content :is(#topic,#explore) #navigator-questions:not(:empty){display:flex;align-items:center;justify-content:flex-start;padding:5px 0;margin:0 0 6px;position:static;inset:auto;width:auto;max-width:100%;min-height:0}
+#device #content :is(#topic,#explore) #navigator-questions .nav-question{display:flex;align-items:center;gap:8px;text-align:start;max-width:100%;width:auto;min-height:34px}
+@media(min-width:601px){
+ #device[data-oz-hud][data-oz095-bilateral] #hud095-left-top #oz50-topic-qualify:not([hidden]){justify-content:flex-start!important;text-align:start!important;font-size:12px!important;min-height:32px!important;padding:6px 7px!important}
+ #device[data-oz-hud][data-oz095-bilateral] #hud095-right-middle :is(#oz098-topic-visibility,#oz097-enrol-visibility,#oz098-spot-edit-visibility){order:-3}
+ #device[data-oz-hud][data-oz095-bilateral] #hud095-right-middle :is(#oz097-enrol-pins,#hud094-context-pins){order:0}
+ #device[data-oz-hud][data-oz095-bilateral] #hud095-left-middle :is(#oz097-enrol-mode,#oz098-spot-edit-mode)>span{text-align:start;align-self:stretch}
+ #device[data-oz095-bilateral] .hud095-rail :is(#oz93-spot-roles,#oz93-topic-roles) .oz93-role-summary-values>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap!important;hyphens:none}
+ #device[data-oz-hud][data-oz095-bilateral] .hud095-rail :is(#oz098-editor-roles,#oz098-spot-edit-roles) .oz51-role-row button{white-space:normal;word-break:normal!important;overflow-wrap:normal!important;overflow:hidden;text-overflow:ellipsis}
+}
+
+
+/* OZ resource 098 */
+
+/* 099: AROUND YOU is a peer of ACTIVE, not a switch. */
+@media(max-width:600px){
+ #device #navControls .oz061-nav-primary #nav-around-topics{flex:0 1 auto;margin:0;padding:3px 4px;min-height:29px;max-width:100%;height:auto;border:0;border-radius:0;background:transparent;box-shadow:none;color:var(--oz40-muted,#b5b2a5);opacity:.7;font:600 9px/1.2 var(--oz40-font,inherit);letter-spacing:.035em;white-space:normal;overflow-wrap:normal}
+ #device #navControls .oz061-nav-primary #nav-around-topics[aria-pressed=true]{color:var(--oz51-selected-ink,#e8bb83);opacity:1}
+}
+
+/* OZ resource 099 */
+
+/* CLIENT-100: retain HUD geometry while allowing the world to scroll. */
+#device[data-oz-hud] #content { min-block-size:0!important; min-inline-size:0!important; }
+#device[data-oz-hud] #content>:is(#peers,#single-peer):not([hidden]){margin-block:0!important;align-self:start;min-block-size:0;}
+#device[data-oz-hud][data-oz-hud-split] #content>:is(#peers,#single-peer,#chats):not([hidden]){align-self:stretch!important;justify-self:stretch!important;margin:0!important;width:100%;max-width:none!important;height:auto!important;min-height:0!important;min-width:0;box-sizing:border-box;}
+#device[data-oz-hud][data-oz-hud-split] #content>:is(#peers,#single-peer):not([hidden]){overflow-y:auto!important;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:thin;}
+#device[data-oz-hud][data-oz-hud-split] #content>#chats:not([hidden]):not(:has([data-conversation])){overflow-y:auto!important;overflow-x:hidden;}
+#device[data-oz-hud] #content>:is(section,details):not([hidden]){min-inline-size:0;box-sizing:border-box;}
+#device[data-oz-hud]:not([data-oz-hud-split]) #content>#single-peer:not([hidden]){max-height:none;overflow:visible;}
+/* The existing chat thread and enrolment editor keep their own scroll owners.
+   All other routes use #content's vertical scroller, not viewport scrolling. */
+#device[data-oz-hud]:not([data-oz-hud-split]):not(:has(#chats:not([hidden]) [data-conversation])):not(:has(#enrol:not([hidden]) .oz053-editor-body)) #content{overflow-y:auto!important;overflow-x:hidden;}
+#device[data-oz-hud] #content #topic-editor .oz053-editor-body{min-height:0;overflow-y:auto;overscroll-behavior:contain;}
+#device[data-oz-hud] #content #enrol:not([hidden]) #oz100-enrol-roles{display:none!important;}
+#device[data-oz-hud] #content #enrol .oz51-role-row{display:flex;flex-flow:row wrap;justify-content:flex-start;align-items:center;gap:4px;min-width:0;}
+#device[data-oz-hud] #content .oz51-role-row>button{flex:0 0 auto;white-space:nowrap;min-width:max-content;max-width:none;}
+#device[data-oz-hud] #content .oz51-role-row>button[hidden],#device #nav-rows .topic-row[hidden]{display:none!important;}
+@media(min-width:601px){#device[data-oz-hud][data-screen=enrol] #navControls:not([hidden]){display:none!important;}}
+@media(max-width:600px){#device[data-oz-hud][data-screen=enrol] #navControls :is(#title,#breadcrumbs,#topic-eye){display:none!important;}}
+/* Remove only the redundant contextual Pin readout, never the Default Pin or
+   Persona/Topic/Spot expression scope control, nor network/offline status. */
+#device[data-oz-hud] #spot-information,#device[data-oz-hud] #topic-pin-scope{display:none!important;}
+/* Full-height bottom instrument, aligned with the existing Pin cluster. */
+#device[data-oz-hud] .oz-network-row{height:var(--hud-pin-height,32px)!important;bottom:calc(var(--hud-bottom) + var(--hud-visible-bottom,0px))!important;align-items:stretch;}
+#device[data-oz-hud] .oz-network-row #networkMeter{height:100%!important;align-items:stretch;}
+#device[data-oz-hud] .oz-network-row #networkMeter>span{height:100%!important;}
+/* Mini meters remain discreet but use the actual available Topic row height. */
+#device #nav-rows .oz50-active-topic .trailing{align-self:center;align-items:center;min-width:0;}
+#device #nav-rows .oz50-active-topic .oz50-topic-heat{align-self:center;height:14px;min-height:14px;padding:0;align-items:center;}
+#device #nav-rows .oz50-active-topic .oz50-topic-heat>span{height:12px;min-height:12px;}
+#device .oz100-discovery-tags{display:flex;align-items:center;justify-content:flex-end;gap:3px;flex-wrap:nowrap;max-inline-size:min(42%,260px);min-inline-size:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;}
+#device .oz100-discovery-tags>bdi{display:inline-block;color:var(--hud094-muted,#a7b8b3);background:#a7b8b30d;border-radius:2px;font:500 10px/1.3 var(--oz40-font,system-ui);padding:1px 4px;white-space:nowrap;flex:none;}
+#device .oz100-toggle{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:4px 5px;min-height:28px;min-width:0;color:var(--hud094-ink,#d3d5d4);font:500 11px/1.25 var(--oz40-font,system-ui);cursor:pointer;}
+#device .oz100-toggle>:is(span,bdi){min-width:0;overflow-wrap:anywhere;}
+#device .oz100-toggle input{flex:none;margin:0;position:relative;opacity:1;}
+#device #oz100-around-pins{display:flex;flex-flow:column;gap:2px;min-width:0;}
+#device .oz100-pin-heading{font:600 10px/1.3 var(--oz40-font,system-ui);padding:3px 5px;color:var(--hud094-muted,#adb7bc);text-transform:uppercase;}
+#device :is(#oz100-hide-empty,#oz100-around-pins)[hidden]{display:none!important;}
+@media(min-width:601px){
+ #device[data-oz-hud][data-oz095-bilateral] #hud095-right-top #oz100-hide-empty{order:-5;width:100%;}
+ #device[data-oz-hud][data-oz095-bilateral] #hud095-right-top #oz61-sort{order:0;}
+ #device[data-oz-hud][data-oz095-bilateral] #hud095-right-middle #oz100-around-pins{width:100%;}
+ #device[data-oz-hud][data-oz095-bilateral] .hud095-rail #oz100-enrol-roles:not([hidden]){display:grid!important;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;gap:4px;align-items:center;min-height:28px;background:none!important;border:0!important;margin:0!important;padding:3px 5px!important;}
+ #device[data-oz-hud][data-oz095-bilateral] .hud095-rail #oz100-enrol-roles .oz93-role-summary-label{grid-column:1;grid-row:1;white-space:normal;font-size:11px;text-transform:uppercase;}
+ #device[data-oz-hud][data-oz095-bilateral] .hud095-rail #oz100-enrol-roles .hud096-role-add{grid-column:2;grid-row:1;color:var(--hud094-accent);font-size:17px;}
+ #device[data-oz-hud][data-oz095-bilateral] .hud095-rail #oz100-enrol-roles .oz93-role-summary-values{grid-column:1/-1;grid-row:2;display:flex;flex-wrap:wrap;gap:3px;min-width:0;}
+ #device[data-oz-hud][data-oz095-bilateral] .hud095-rail #oz100-enrol-roles .oz93-role-summary-values:empty{display:none;}
+ #device[data-oz-hud][data-oz095-bilateral] .hud095-rail #oz100-enrol-roles .oz93-role-summary-values>span{font-size:11px;padding:3px 4px;white-space:normal;word-break:normal;overflow-wrap:normal;}
+}
+@media(max-width:600px){
+ #device #oz100-around-pins:not([hidden]){flex-flow:row wrap;align-items:center;gap:2px 8px;}
+ #device #oz100-hide-empty:not([hidden]){display:inline-flex;gap:8px;}
+ #device .oz100-discovery-tags{max-inline-size:34%;}
+ #device[data-oz-hud] #content .oz51-role-row>button{min-width:0;max-width:100%;white-space:normal;}
+}
+
+
+/* OZ resource 100 */
+
+/* CLIENT-101: compact discovery and coherent contextual controls. */
+#device[data-oz-hud] #oz-hud-pin-anchor,#device[data-oz-hud] #oz51-pin-bar{display:none!important}
+#device[data-oz-hud] .oz-network-row{right:var(--hud-bottom-right,max(var(--hud-edge),var(--hud-safe-right)))!important}
+#device[data-oz-hud] #chrome #oz51-pin-edit{display:inline-flex;align-items:center;justify-content:center;flex:none;width:30px;height:30px;min-width:30px;min-height:30px;padding:4px;border:0;background:none;box-shadow:none;color:var(--hud094-muted,#a7b8b3);cursor:pointer;order:2}
+#device[data-oz-hud] #chrome #oz51-pin-edit svg{width:15px;height:15px;flex:none}
+#device[data-oz-hud] #chrome #oz51-pin-edit:focus-visible{outline:2px solid var(--hud094-accent);outline-offset:1px}
+#device[data-oz-hud] #nav-all-topics[hidden],#device[data-oz-hud] #oz101-only-new[hidden],#device[data-oz-hud] #oz101-topic-hide[hidden]{display:none!important}
+#device[data-oz-hud] #navControls .nav-orientation #nav-all-topics:not([hidden]){flex:none;min-height:26px;height:26px;padding:3px 8px;font:600 11px/1.2 var(--oz40-font);color:var(--oz40-muted);background:none;border:0}
+#device[data-oz-hud] #navControls .nav-orientation #nav-all-topics[aria-pressed=true]{color:var(--oz51-selected-ink);background:var(--oz51-selected-bg)}
+/* Prevent pin chips from expanding the topic rows. Allow a horizontal scroll
+   of the actual list when many Pins overlap, with complete names in tooltips. */
+#device #nav-rows .oz100-discovery-tags{justify-content:flex-start;max-height:19px;align-self:center;min-inline-size:0;overscroll-behavior-inline:contain}
+#device #nav-rows .oz100-discovery-tags::-webkit-scrollbar{display:none}
+#device #nav-rows .oz100-discovery-tags>bdi{max-inline-size:112px;text-overflow:ellipsis;overflow:hidden}
+#device #nav-rows .oz50-active-topic:has([data-oz099-geo-heat]){align-items:center}
+#device #nav-rows .oz50-active-topic:has([data-oz099-geo-heat]) .trailing{min-height:0;height:auto;flex:none;max-inline-size:58%;gap:4px}
+#device #nav-rows .oz50-active-topic:has([data-oz099-geo-heat]) .namebutton{min-width:0}
+#device[data-oz-hud] #hud094-context-pins[data-oz101-editable]:not([hidden]){display:flex!important;flex-flow:column nowrap;align-items:stretch;gap:1px;position:static!important;inset:auto!important;width:100%;max-width:100%;max-height:none;overflow:visible;min-width:0;background:none;border:0;box-shadow:none}
+#device #hud094-context-pins .oz101-context-pin{width:100%;box-sizing:border-box;min-height:27px;padding-block:2px}
+#device #hud094-context-pins .oz101-context-pin:has(input:disabled){opacity:.5;cursor:default}
+#device #hud094-context-pins input[type=radio].oz-switch{appearance:none;display:inline-block;box-sizing:border-box;width:17px;height:17px;min-width:17px;flex:none;margin:0;border:1px solid #79827c;border-radius:50%;background:#2c3030;cursor:pointer}
+#device #hud094-context-pins input[type=radio].oz-switch:checked{border:1px solid var(--hud094-accent);background:radial-gradient(circle,var(--hud094-accent) 0 39%,transparent 44%)}
+/* The real enrollment buttons retain the original event contract; only their
+   visual representation changes to a compact switch list. */
+#device .oz101-pin-choices .oz46-wrap{display:flex;flex-direction:column;align-items:stretch;gap:2px;width:100%}
+#device .oz101-pin-choices button[data-enrol-pin]{display:flex!important;align-items:center;justify-content:space-between;gap:5px;min-height:26px!important;max-width:100%;width:100%;padding:3px 5px!important;background:transparent!important;box-shadow:none!important;border:0!important;border-radius:0!important;text-align:start;white-space:normal}
+#device .oz101-pin-choices button[data-enrol-pin] bdi{flex:1;min-width:0;overflow-wrap:anywhere;text-align:start}
+#device .oz101-pin-choices button[data-enrol-pin]::after{content:"";box-sizing:border-box;display:block;width:27px;height:15px;flex:none;border:1px solid #686b65;border-radius:9px;background:radial-gradient(circle at 7px 50%,#aeb7b7 0 4px,transparent 4.5px),#343a3c}
+#device .oz101-pin-choices button[data-enrol-pin][aria-pressed=true]::after{background:radial-gradient(circle at 19px 50%,#29251c 0 4px,transparent 4.5px),var(--hud094-accent,#e0bf85);border-color:var(--hud094-accent,#e0bf85)}
+#device .oz101-pin-choices button[data-enrol-all-pins]{min-height:26px!important;white-space:normal}
+@media(min-width:601px){
+ #device[data-oz095-bilateral] #hud095-right-top #oz101-only-new{order:-4;width:100%}
+ #device[data-oz095-bilateral] #hud095-right-bottom #oz-gamebar-scope{order:-2}
+ #device[data-oz095-bilateral] #hud095-right-bottom #oz101-topic-hide{order:8}
+ #device[data-oz095-bilateral] #hud095-right-middle #oz101-spot-placement-pins{display:flex;flex-direction:column;min-width:0;max-width:100%;width:100%;padding:3px 5px;margin:0;border:0;background:none;box-shadow:none}
+ #device[data-oz095-bilateral] #hud095-right-middle #spot-pin-options{display:flex;flex-flow:column nowrap;gap:3px}
+ #device[data-oz095-bilateral] #hud095-right-middle #spot-pin-options label{display:flex;flex-direction:row-reverse;align-items:center;justify-content:space-between;gap:3px;width:100%;min-width:0;max-width:100%;white-space:normal;padding:3px 0;background:none;border:0}
+ #device[data-oz095-bilateral] #hud095-right-middle #spot-pin-options label bdi{min-width:0;overflow-wrap:anywhere}
+}
+@media(max-width:600px){
+ #device #oz101-only-new:not([hidden]){display:inline-flex;gap:8px}
+ #device[data-oz-hud] #content #hud094-context-pins[data-oz101-editable]:not([hidden]){padding:5px 0;max-width:100%;width:100%}
+ #device[data-oz-hud] #content #hud094-context-pins .oz101-context-pin{max-width:100%}
+ #device #nav-rows .oz50-active-topic:has([data-oz099-geo-heat]) .trailing{max-inline-size:54%}
+}
+
+
+/* OZ resource 101 */
+
+/* CLIENT-102 / ODIGO-001. The wing is a real in-flow disclosure, with native
+   keyboard semantics and context-owned role writes. No dialog or side rail. */
+#device[data-oz-hud] #content .oz102-role-wing {
+ display:block; flex:0 0 auto; min-inline-size:0; max-inline-size:100%;
+ box-sizing:border-box; margin:12px 0 0; padding:0; background:none;
+ border:0; border-top:1px solid #ffffff19; border-radius:0; box-shadow:none;
+}
+#device[data-oz-hud] #content .oz102-role-wing[hidden]{display:none!important}
+#device[data-oz-hud] #content .oz102-role-wing>summary {
+ display:flex; align-items:center; justify-content:flex-start; gap:12px;
+ min-block-size:38px; list-style:none; cursor:pointer; padding:7px 2px;
+ font:500 12px/1.35 var(--oz40-font,system-ui); color:var(--hud094-ink,#e3e5e4);
+}
+#device #content .oz102-role-wing>summary::-webkit-details-marker{display:none}
+#device #content .oz102-role-label{flex:none;font-size:10px;letter-spacing:.08em;font-weight:650;text-transform:uppercase;color:var(--hud094-muted,#aab6b5)}
+#device #content .oz102-role-selected{display:flex;flex:1 1 auto;flex-wrap:wrap;min-width:0;gap:3px 12px;color:var(--hud094-accent,#e7bd80);font-weight:550}
+#device #content .oz102-role-selected>bdi{overflow-wrap:break-word;max-inline-size:100%}
+#device #content .oz102-wing-chevron{margin-inline-start:auto;flex:none;width:16px;height:16px;color:var(--hud094-muted,#aab6b5);stroke-width:1.4}
+#device #content .oz102-role-wing[open] .oz102-wing-chevron{transform:rotate(180deg)}
+#device #content .oz102-role-wing:not([open])>.oz102-role-grid{display:none!important}
+#device #content .oz102-role-wing[open]>.oz102-role-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,132px),1fr));gap:12px 15px;padding:3px 0 10px;min-width:0;max-width:100%;box-sizing:border-box}
+#device #content .oz102-role-family{display:flex;flex-direction:column;align-items:stretch;min-width:0;gap:2px}
+#device[data-oz-hud] #content .oz102-role-family>button.oz51-role-text {
+ display:block!important; box-sizing:border-box; min-width:0; max-width:100%; width:100%;
+ text-align:start; padding:5px 4px!important; min-height:26px!important;
+ color:var(--hud094-muted,#a7b3b5)!important; background:none!important;
+ border:0!important; border-radius:0!important; box-shadow:none!important;
+ font:500 11px/1.3 var(--oz40-font,system-ui)!important;
+ white-space:normal!important; overflow-wrap:break-word; word-break:normal; cursor:pointer;
+}
+#device #content .oz102-role-family>button:first-child{font-weight:700!important}
+#device[data-oz-hud] #content .oz102-role-family>button[aria-pressed=true]{color:var(--hud094-accent,#e7bd80)!important;font-weight:650!important;background:none!important;box-shadow:none!important}
+#device #content .oz102-role-family>button:hover{color:var(--hud094-ink,#e3e5e4)!important}
+#device #content .oz102-role-wing :is(button,summary):focus-visible{outline:1px solid var(--hud094-accent,#e7bd80);outline-offset:1px}
+/* With short content the wing naturally occupies the lower edge; with a
+   long people list it follows that content in the existing workspace scroller. */
+#device[data-oz-hud]:is([data-screen=topic],[data-screen=spot-detail]) #content:has(>section>.oz102-role-wing:not([hidden])){display:flex!important;flex-direction:column;align-items:stretch;justify-content:flex-start}
+#device[data-oz-hud] #content>:is(#topic,#spot-detail):not([hidden]):has(>.oz102-role-wing:not([hidden])){display:flex!important;flex-direction:column;flex:1 0 auto;min-width:0;gap:0}
+#device[data-oz-hud] #content>:is(#topic,#spot-detail)>.oz102-role-wing{margin-top:auto}
+#device[data-oz-hud] #content>:is(#topic,#spot-detail)>:not(.oz102-role-wing):not([hidden]){flex-shrink:0}
+/* Global geographic readiness is independent of context participation. */
+#device #oz102-pin-health{display:flex;flex-direction:column;align-items:stretch;gap:3px;min-width:0;padding:4px 3px;margin:0 0 6px;color:var(--hud094-muted,#a7b3b5);font:500 11px/1.35 var(--oz40-font,system-ui)}
+#device #oz102-pin-health[hidden]{display:none!important}
+#device #oz102-pin-health .oz102-pin-title{font-size:10px;font-weight:650;text-transform:uppercase;letter-spacing:.08em}
+#device #oz102-pin-health .oz102-pin-status{display:flex;align-items:center;gap:6px;justify-content:space-between;min-width:0;padding:3px 0}
+#device #oz102-pin-health .oz102-pin-status>bdi{min-width:0;overflow-wrap:break-word}
+#device #oz102-pin-health .oz102-pin-status[data-ready=true]>span{color:#80baa7}
+#device #oz102-pin-health .oz102-pin-status[data-ready=false]{color:var(--hud094-muted,#a7b3b5)}
+#device #oz102-pin-health .oz102-pin-wait{font-size:10px;line-height:1.35;color:var(--hud094-accent,#e7bd80)}
+#device #oz102-pin-health .oz102-acquiring{font-weight:650;color:var(--hud094-accent,#e7bd80);text-transform:uppercase}
+#device[data-oz-hud] #oz102-pin-health button.oz102-add-pin{background:none!important;border:0!important;box-shadow:none!important;color:#ff9a38!important;font-weight:750;text-align:start;min-height:32px;padding:4px 0!important;text-transform:uppercase;white-space:normal;cursor:pointer}
+#device #oz102-pin-health button.oz102-add-pin:focus-visible{outline:2px solid #ff9a38;outline-offset:2px}
+@media(max-width:600px){#device #content .oz102-role-wing[open]>.oz102-role-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,118px),1fr));gap:8px}#device #content .oz102-role-family>button.oz51-role-text{min-height:36px!important;font-size:12px!important}#device #content #oz102-pin-health{margin-bottom:8px}}
+
+
+/* OZ resource 102 */
+
+/* CLIENT-103 / ODIGO-002. An in-context instrument, with stable interactive
+   Role positions, real capacity measurement, and one authoritative renderer. */
+#device #content .oz102-role-wing>summary,
+#client-controls .oz102-role-wing>summary{display:flex;align-items:center;justify-content:flex-start;gap:8px;min-block-size:36px;min-width:0;list-style:none;cursor:pointer;padding:3px 0}
+:is(#device,#client-controls) .oz102-role-wing>summary::-webkit-details-marker{display:none}
+:is(#device,#client-controls) .oz102-role-wing .oz103-compact{display:flex;align-items:center;gap:5px;flex:1 1 0;min-width:0;overflow:hidden;white-space:nowrap}
+:is(#device,#client-controls) .oz102-role-wing .oz103-compact>button.oz51-role-text{
+ flex:0 0 auto;min-width:0!important;min-height:26px!important;width:auto!important;max-width:none!important;
+ padding:4px 5px!important;margin:0!important;font:550 11px/1.25 var(--oz40-font,system-ui)!important;
+ white-space:nowrap!important;overflow-wrap:normal!important;word-break:normal!important;
+ color:var(--hud094-muted,#a7b3b5)!important;background:transparent!important;border:0!important;border-radius:2px!important;box-shadow:none!important;text-align:start;cursor:pointer;
+}
+:is(#device,#client-controls) .oz102-role-wing .oz103-compact>button.oz51-role-text[hidden]{display:none!important}
+:is(#device,#client-controls) .oz102-role-wing .oz103-compact>button.oz51-role-text[aria-pressed=true]{color:var(--hud094-accent,#e7bd80)!important;background:#e7bd8010!important;font-weight:550!important}
+:is(#device,#client-controls) .oz102-role-wing .oz103-compact>button.oz51-role-text:hover{background:#b4cbd00d!important;color:var(--hud094-ink,#e3e5e4)!important}
+#device #content .oz102-role-wing .oz102-role-family>button.oz51-role-text{font-weight:550!important;line-height:1.3!important;min-height:27px!important;border-radius:2px!important;padding-inline:5px!important}
+#device #content .oz102-role-wing .oz102-role-family>button.oz51-role-text:first-child{font-weight:700!important}
+#device #content .oz102-role-wing .oz102-role-family>button.oz51-role-text[aria-pressed=true]{background:#e7bd8010!important;color:var(--hud094-accent,#e7bd80)!important}
+#device #content .oz102-role-wing .oz103-filter-actions{display:flex;gap:3px;flex:none;align-items:center}
+#device #content .oz102-role-wing .oz103-filter-actions button{min-height:27px!important;padding:3px 4px!important;border:0!important;background:none!important;box-shadow:none!important;color:var(--hud094-muted,#a7b3b5)!important;font:550 10px/1.25 var(--oz40-font,system-ui)!important;white-space:nowrap}
+#device #content .oz102-role-wing .oz103-filter-actions button:hover{color:var(--hud094-ink,#e3e5e4)!important;background:#ffffff0a!important}
+#device #content .oz102-role-wing .oz102-wing-chevron{margin-inline-start:0!important;flex:none;width:16px;height:16px}
+/* The discovery wing belongs at the bottom of the actual scrollable context.
+   The editor uses the same in-flow bottom-anchor, with no covering overlay. */
+#device[data-oz-hud][data-screen=explore] #content:has(#oz103-discovery-wing:not([hidden])){display:flex!important;flex-direction:column;align-items:stretch;justify-content:flex-start}
+#device[data-oz-hud][data-screen=explore] #content>#explore:has(>#oz103-discovery-wing:not([hidden])){display:flex!important;flex-direction:column;flex:1 0 auto;min-width:0;gap:0}
+#device[data-oz-hud] #content>#explore>#oz103-discovery-wing{margin-top:auto}
+#device[data-oz-hud] #content>#explore:has(>#oz103-discovery-wing:not([hidden]))>:not(.oz102-role-wing):not([hidden]){flex-shrink:0}
+#device[data-oz-hud] #content #topic-editor .oz053-editor-body:has(>.oz102-role-wing){display:flex!important;flex-direction:column;align-items:stretch;justify-content:flex-start;min-block-size:0}
+#device[data-oz-hud] #content #topic-editor .oz053-editor-body:has(>.oz102-role-wing)>*{flex-shrink:0}
+#device[data-oz-hud] #content #topic-editor .oz053-editor-body>.oz102-role-wing{margin-top:auto}
+#device[data-oz-hud][data-screen=spot-configure] #content:has(#spot-configure-fields .oz102-role-wing){display:flex!important;flex-direction:column;align-items:stretch;justify-content:flex-start}
+#device[data-oz-hud] #content #spot-configure:has(.oz102-role-wing),#device[data-oz-hud] #content #spot-configure-fields:has(.oz102-role-wing),#device[data-oz-hud] #content #spot-configure-fields .oz46-enrol:has(>.oz102-role-wing){display:flex!important;flex-direction:column;flex:1 0 auto;min-inline-size:0;align-items:stretch;justify-content:flex-start}
+#device[data-oz-hud] #content #spot-configure-fields .oz46-enrol>.oz102-role-wing{margin-top:auto}
+/* INTRO's disclosure is also an ODIGO wing; its existing dialog is not replaced. */
+#client-controls dialog .oz102-role-wing{display:block;min-width:0;max-width:100%;padding:5px 0;border:0;border-top:1px solid #ffffff19;margin:4px 0;background:none;box-shadow:none}
+#client-controls dialog .oz102-role-label{font:600 11px/1.3 var(--oz40-font,system-ui);color:var(--hud094-muted,#a7b3b5);flex:none}
+#client-controls dialog .oz102-wing-chevron{width:16px;height:16px;flex:none}
+#client-controls dialog .oz102-role-wing[open] .oz102-wing-chevron{transform:rotate(180deg)}
+#client-controls dialog .oz102-role-wing[open]>.oz102-role-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,115px),1fr));gap:7px;min-width:0}
+#client-controls dialog .oz102-role-family{display:flex;flex-direction:column;min-width:0}
+#client-controls dialog .oz102-role-family>button.oz51-role-text{display:block;width:100%;min-width:0;min-height:29px;padding:4px;text-align:start;white-space:normal;overflow-wrap:break-word;border:0;border-radius:2px;background:none;color:var(--hud094-muted,#a7b3b5);font:550 11px/1.3 var(--oz40-font,system-ui)}
+#client-controls dialog .oz102-role-family>button.oz51-role-text[aria-pressed=true]{color:var(--hud094-accent,#e7bd80);background:#e7bd8010}
+/* One Navigator row, independent of optional metadata count. The name takes
+   the remaining width, and optional tags scroll horizontally without growing
+   the row. The qualification and navigation slots remain fixed. */
+#device[data-oz-hud] #content #nav-rows .oz103-topic-row{display:flex!important;align-items:center!important;justify-content:space-between!important;width:100%!important;min-width:0;box-sizing:border-box;min-height:36px!important;padding:0 2px!important;gap:8px;border-radius:0!important}
+#device[data-oz-hud] #content #nav-rows .oz103-topic-row>.namebutton{flex:1 1 0!important;width:auto!important;min-width:0!important;min-height:35px!important;padding:5px 1px!important;align-items:center;gap:8px;text-align:start;justify-content:flex-start}
+#device[data-oz-hud] #content #nav-rows .oz103-topic-row>.namebutton>.name{min-width:0;max-width:100%;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;overflow-wrap:normal!important;font-weight:560;line-height:1.3}
+#device[data-oz-hud] #content #nav-rows .oz103-topic-row>.oz103-trailing{display:flex!important;flex:0 1 auto!important;width:auto!important;min-width:0!important;max-inline-size:58%!important;height:auto!important;min-height:0!important;align-items:center!important;justify-content:flex-end!important;gap:5px!important;margin-inline-start:auto!important;margin-inline-end:0!important;padding:0!important;align-self:center!important}
+#device[data-oz-hud] #content #nav-rows .oz103-row-meta{display:flex;align-items:center;justify-content:flex-end;gap:3px;flex:0 0 auto;max-inline-size:100%;min-width:0}
+#device #nav-rows .oz103-row-meta:empty{display:none}
+#device #nav-rows .oz103-row-q,#device #nav-rows .oz103-row-arrow{display:flex;align-items:center;justify-content:center;flex:0 0 22px;width:22px;min-width:22px;max-width:22px;min-height:24px}
+#device #nav-rows .oz103-row-q:empty{visibility:hidden}
+#device #nav-rows .oz103-row-arrow>.tiny{padding:0!important;margin:0!important;min-width:22px!important;max-width:22px!important;min-height:27px!important;border:0!important;background:none!important;box-shadow:none!important}
+#device #nav-rows .oz103-row-arrow .chevron{padding:0!important;font-size:18px!important}
+#device #nav-rows .oz103-row-q>.nav-q{margin:0!important}
+#device[data-oz-hud] #content #nav-rows .oz103-topic-row .oz100-discovery-tags{flex:0 1 auto;display:flex;align-items:center;justify-content:flex-start;max-inline-size:min(32vw,360px);min-inline-size:0;max-block-size:20px;overflow-x:auto;overflow-y:hidden;white-space:nowrap;gap:4px;scrollbar-width:none}
+#device #nav-rows .oz103-topic-row .oz100-discovery-tags:empty{display:none}
+#device #nav-rows .oz103-topic-row .oz100-discovery-tags>bdi{flex:none;white-space:nowrap;max-inline-size:110px;overflow:hidden;text-overflow:ellipsis;padding:1px 4px}
+#device[data-oz-hud] #content #nav-rows .oz103-topic-row .oz50-topic-heat{flex:0 0 42px!important;inline-size:42px!important;min-inline-size:42px!important;max-inline-size:42px!important;height:14px!important;min-height:14px!important;max-height:14px!important;align-self:center!important;margin:0!important;padding:0!important}
+#device[data-oz-hud] #content #nav-rows .oz103-topic-row .oz50-topic-heat>span{height:12px!important;min-height:12px!important;max-height:12px!important}
+/* GOB-inspired right HUD: small squared check chips, muted neutral OFF,
+   restrained cool green ON. Retain the native input and keyboard semantics. */
+#device[data-oz-hud] :is(#hud095-right-top,#hud095-right-middle,#hud095-right-bottom) .oz100-toggle{min-height:27px;gap:7px;padding:3px 5px;align-items:center}
+#device[data-oz-hud] :is(#hud095-right-top,#hud095-right-middle,#hud095-right-bottom) :is(input[type=checkbox],input[type=radio]):is(.oz-switch,[name=spot-placement-pin],[data-peers-online]),
+#device[data-oz-hud] :is(#hud095-right-top,#hud095-right-middle,#hud095-right-bottom) input[role=switch]{appearance:none!important;box-sizing:border-box!important;position:relative!important;display:inline-block!important;flex:0 0 15px!important;width:15px!important;min-width:15px!important;max-width:15px!important;height:15px!important;min-height:15px!important;margin:0!important;padding:0!important;border:1px solid #73807d65!important;border-radius:2px!important;box-shadow:none!important;background:#202627!important;opacity:1!important;cursor:pointer;vertical-align:middle}
+#device[data-oz-hud] :is(#hud095-right-top,#hud095-right-middle,#hud095-right-bottom) :is(input.oz-switch,input[role=switch],input[name=spot-placement-pin],input[data-peers-online])::before{content:none!important}
+#device[data-oz-hud] :is(#hud095-right-top,#hud095-right-middle,#hud095-right-bottom) :is(input.oz-switch,input[role=switch],input[name=spot-placement-pin],input[data-peers-online])::after{content:none!important;position:absolute!important;transform:none!important}
+#device[data-oz-hud] :is(#hud095-right-top,#hud095-right-middle,#hud095-right-bottom) :is(input.oz-switch,input[role=switch],input[name=spot-placement-pin],input[data-peers-online]):checked{background:#334b46!important;border-color:#8db8aa9c!important;color:#bce0d2!important}
+#device[data-oz-hud] :is(#hud095-right-top,#hud095-right-middle,#hud095-right-bottom) :is(input.oz-switch,input[role=switch],input[name=spot-placement-pin],input[data-peers-online]):checked::after{content:""!important;display:block!important;position:absolute!important;width:6px!important;height:3px!important;border:solid #c1e3d6!important;border-width:0 0 1.5px 1.5px!important;background:none!important;box-shadow:none!important;left:3px!important;right:auto!important;top:4px!important;bottom:auto!important;border-radius:0!important;transform:rotate(-45deg)!important}
+#device[data-oz-hud] :is(#hud095-right-top,#hud095-right-middle,#hud095-right-bottom) :is(input.oz-switch,input[role=switch],input[name=spot-placement-pin],input[data-peers-online]):focus-visible{outline:2px solid #9bbab0!important;outline-offset:2px}
+#device[data-oz-hud] :is(#hud095-right-top,#hud095-right-middle,#hud095-right-bottom) :is(input.oz-switch,input[role=switch],input[name=spot-placement-pin],input[data-peers-online]):disabled{opacity:.38!important;cursor:default}
+#device[data-oz-hud] #hud095-right-middle .oz101-pin-choices button:is([data-enrol-pin],[data-enrol-all-pins])::after{width:15px!important;height:15px!important;border-radius:2px!important;border:1px solid #73807d65!important;background:#202627!important;color:#bce0d2!important;display:grid!important;place-items:center;font:600 11px/1 system-ui!important;content:""!important}
+#device[data-oz-hud] #hud095-right-middle .oz101-pin-choices button:is([data-enrol-pin],[data-enrol-all-pins])[aria-pressed=true]::after{content:"✓"!important;background:#334b46!important;border-color:#8db8aa9c!important}
+#device[data-oz-hud] #hud095-right-middle .oz101-pin-choices button:is([data-enrol-pin],[data-enrol-all-pins])[aria-pressed=true]{color:var(--hud094-ink,#d3d5d4)!important}
+#device[data-oz-hud] #hud095-right-middle .oz101-pin-choices button:is([data-enrol-pin],[data-enrol-all-pins]):disabled::after{opacity:.38!important}
+#device[data-oz-hud] :is(#hud095-right-top,#hud095-right-middle,#hud095-right-bottom) .oz100-toggle:hover{background:#9cbeb308;border-radius:2px}
+@media(max-width:800px){#device[data-oz-hud] #content #nav-rows .oz103-topic-row>.oz103-trailing{max-inline-size:54%!important;gap:3px!important}#device[data-oz-hud] #content #nav-rows .oz103-topic-row .oz100-discovery-tags{max-inline-size:min(25vw,180px)}#device #nav-rows .oz103-row-q,#device #nav-rows .oz103-row-arrow{flex-basis:18px;width:18px;min-width:18px;max-width:18px}}
+@media(max-width:600px){#device #content .oz102-role-wing>summary{gap:4px}#device #content .oz102-role-wing .oz103-filter-actions{gap:0}#device #content .oz102-role-wing .oz103-filter-actions button{min-height:36px!important}#device #content .oz102-role-wing .oz103-compact>button.oz51-role-text{min-height:36px!important}#device[data-oz-hud] #content #nav-rows .oz103-topic-row{min-height:40px!important}#device[data-oz-hud] #content #nav-rows .oz103-topic-row>.namebutton{min-height:39px!important}#device[data-oz-hud] #content #nav-rows .oz103-topic-row>.oz103-trailing{max-inline-size:54%!important}}
+
+#device[data-oz-hud] #hud095-right-middle .oz101-pin-choices button[data-enrol-all-pins]{display:flex!important;align-items:center;justify-content:space-between;gap:5px;width:100%;min-height:26px!important;padding:3px 5px!important;color:var(--hud094-ink,#d3d5d4)!important;background:transparent!important;border:0!important;box-shadow:none!important;text-align:start}
+
+
+/* OZ resource 103 */

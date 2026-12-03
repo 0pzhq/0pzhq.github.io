@@ -5,7 +5,8 @@ import {
   s as language, b as catalogStore, d as pinnedEntry, e as storeChanged,
   f as validBootstrapEntry
 } from "./preference.js";
-import {bootstrapResource, downloadCatalog} from "./catalog-https.js";
+import {bootstrapResource, downloadCatalog, catalogStatus} from "./catalog-https.js";
+import {catalogBootstrapText, catalogBootstrapError} from "./catalog-bootstrap-copy.js";
 
 const selector = document.getElementById("catalog-language");
 const pending = document.getElementById("catalog-pending");
@@ -15,7 +16,12 @@ let installedLocale, active, failed = false, started = false, ready;
 function render() {
   selector.value = language();
   pending.hidden = selector.value === installedLocale;
-  transfer.textContent = active?.receiving ? "DOWNLOADING" : "";
+  pending.setAttribute("role", "status");
+  const copy = catalogStatus(selector.value);
+  pending.textContent = installedLocale
+    ? copy.catalog + ": " + installedLocale + " · " + copy.requested + ": " + selector.value
+    : copy.notYet + ": " + selector.value;
+  transfer.textContent = active?.receiving ? copy.downloading : "";
 }
 
 function provision() {
@@ -27,11 +33,12 @@ function provision() {
   const job = active = {controller, locale, receiving: false};
   const current = () => active === job && !signal.aborted && language() === locale;
   failed = false;
-  selector.title = "Catalog language";
+  selector.title = catalogBootstrapText(locale,"title");
   render();
   ready = job.promise = (async () => {
     try {
       const store = await catalogStore, entry = pinnedEntry(locale);
+      if (!entry) throw Error(catalogStatus(locale).notYet + ": " + locale);
       await navigator.locks.request(store.name + ":acquire", {signal}, async () => {
         if (!current()) return;
         const local = await currentGraph().catch(() => null);
@@ -39,34 +46,40 @@ function provision() {
         installedLocale = local?.entry.locale;
         render();
         if (installedLocale === locale && local.entry.descriptor.hash === entry.descriptor.hash) {
-          status("catalog", "Available on this device");
+          status("catalog", catalogBootstrapText(locale,"available"));
           return;
         }
-        const target = store.forCatalog(entry, {canActivate: current});
+        const target = store.forCatalog(entry, {canActivate: current, afterActivate: async () => {
+          const graph = await currentGraph();
+          if (!current() || graph?.entry.descriptor.hash !== entry.descriptor.hash)
+            throw new DOMException("Catalog selection changed", "AbortError");
+        }});
         let bytes = (await target.getActive())?.bytes;
         if (!current()) return;
         if (!bytes) {
           job.receiving = true;
           render();
-          status("catalog", "Fetching language catalog");
+          status("catalog", catalogBootstrapText(locale,"fetching"));
           const resource = await bootstrapResource(entry, validBootstrapEntry, signal);
           bytes = await downloadCatalog(entry, resource, signal);
+          job.receiving = false; render();
         }
         if (!current()) return;
-        status("catalog", "Verifying language catalog");
+        status("catalog", catalogBootstrapText(locale,"verifying"));
         await target.commit(bytes, entry.descriptor, signal);
         storeChanged();
         dispatchEvent(new Event("oz:catalog-ready"));
         if (current()) {
           installedLocale = locale;
-          status("catalog", "Ready");
+          status("catalog", catalogBootstrapText(locale,"ready"));
         }
       });
     } catch (error) {
       if (current()) {
         failed = true;
-        selector.title = error.message + " · Select again to retry";
-        status("catalog", error.message);
+        const message = catalogBootstrapError(locale,error.message);
+        selector.title = message + " · " + catalogBootstrapText(locale,"retry");
+        status("catalog", message);
       }
     } finally {
       if (active === job) { active = undefined; render(); }
@@ -82,6 +95,7 @@ export function provisionWebCatalog() {
   started = true;
   for (const [id, item] of Object.entries(languages)) selector.add(new Option(item.name, id));
   selector.onchange = () => {
+    globalThis.ozWebsiteEntryLanguage = undefined;
     settings.setItem(localeKey, selector.value);
     window.dispatchEvent(new CustomEvent("oz:language", {detail: selector.value}));
   };
@@ -102,4 +116,4 @@ export function provisionWebCatalog() {
   return provision();
 }
 
-/* OZ resource 076 */
+/* OZ resource 091 */

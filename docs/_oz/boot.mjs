@@ -3,10 +3,26 @@ const selected=Object.create(null), running=Object.create(null), available=Objec
 const pending=new Map(), endpoints={client:"/app/build-info.json",web:"/website-release.json"};
 let controlling,workerRevision;
 const isApp=()=>/^\/app\/?$/.test(location.pathname);
+const controllerRecoveryKey = "oz.host.controller-recovery.v1";
+class ControllerRecoveryNavigation extends Error {}
+function recoverControllerOnce() {
+  // Chromium can bypass an activated worker for a hard reload. A new normal
+  // navigation joins the existing registration and leaves user data intact.
+  if (running.web || running.client) return false;
+  try {
+    if (sessionStorage.getItem(controllerRecoveryKey) === location.href) return false;
+    sessionStorage.setItem(controllerRecoveryKey, location.href);
+  } catch { return false; }
+  location.reload();
+  return true;
+}
+function clearControllerRecovery() {
+  try { sessionStorage.removeItem(controllerRecoveryKey); } catch {}
+}
 async function connectHost(signal) {
   const service=navigator.serviceWorker;
   if (!service) throw Error("A secure connection with Service Worker support is required for the live client");
-  const hostRevision = "?oz-host=076";
+  const hostRevision = "?oz-host=077";
   const ready = () => service.controller?.scriptURL.endsWith(hostRevision);
   const legacy=await service.getRegistration("/app/");
   signal.throwIfAborted();
@@ -17,8 +33,23 @@ async function connectHost(signal) {
   await service.register("/oz-sw.js" + hostRevision, {scope:"/",updateViaCache:"none"});
   signal.throwIfAborted();
   if (!ready()) {
+    const registration = await service.getRegistration(location.href);
+    signal.throwIfAborted();
+    const matchingActive = () => {
+      if (registration?.active?.state !== "activated") return false;
+      const script = new URL(registration.active.scriptURL);
+      return script.origin === location.origin &&
+        ["/oz-sw.js", "/app/sw.js"].includes(script.pathname) && script.search === hostRevision;
+    };
     await new Promise((resolve,reject)=>{
+      const repair = setTimeout(()=>{
+        if (!service.controller && matchingActive() && recoverControllerOnce()) {
+          done();
+          reject(new ControllerRecoveryNavigation());
+        }
+      },1500);
       function done(){
+        clearTimeout(repair);
         service.removeEventListener("controllerchange",change);
         signal.removeEventListener("abort",abort);
       }
@@ -29,6 +60,7 @@ async function connectHost(signal) {
       change();
     });
   }
+  clearControllerRecovery();
 }
 async function controller() {
   if (controlling) return controlling;
@@ -104,6 +136,8 @@ async function update(name) {
   if (ready!==running[name]) location.reload();
 }
 function failure(name,error,link=location.href) {
+  if (error instanceof ControllerRecoveryNavigation) return;
+  try{globalThis.OZGTM?.failure(name,"delivery");}catch{}
   console.warn("OZ "+name+" startup",error);
   const box=document.createElement("aside");box.setAttribute("role","status");box.dataset.ozDeliveryError=name;
   const label=document.createElement("span");label.textContent=(name==="client"?"OZ client":"Website features")+" could not open. ";
@@ -144,8 +178,9 @@ async function website() {
 }
 // A client can open and render with an unavailable website. A direct public page already contains its full content.
 if(isApp()){
-  try{await directClient();}catch(error){failure("client",error);}
-  try{await website();}catch(error){failure("web",error);}
+  let retrying = false;
+  try{await directClient();}catch(error){retrying=error instanceof ControllerRecoveryNavigation;failure("client",error);}
+  if (!retrying) try{await website();}catch(error){failure("web",error);}
 }else{
   try{await website();}catch(error){failure("web",error);}
 }

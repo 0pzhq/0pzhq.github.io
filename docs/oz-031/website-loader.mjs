@@ -1,4 +1,24 @@
 import {webText,registerWebMessages} from "./web-text.mjs";
+import {stageFor} from "./oz-pnb-stage.mjs";
+// OZ-WEBSITE-PUBLICATION-RECOVERY-001
+// An uncached lazy route may belong to a publication the origin has retired.
+// Only the host may commit a replacement; never mix its new bytes into this one.
+const publicationUpdates = new Set();
+async function refreshWebsitePublication(active) {
+  const shipping=window.ozShipping, pinned=shipping?.selected?.web;
+  if(!pinned || !active() || typeof shipping.published!=="function" || typeof shipping.update!=="function")return false;
+  try {
+    const published=await shipping.published("web");
+    if(!active() || !published?.version || published.version===pinned)return false;
+    const transition=pinned+":"+published.version;
+    if(publicationUpdates.has(transition))return false;
+    publicationUpdates.add(transition);
+    await shipping.update("web");
+    // update reloads only after a different complete snapshot has been verified.
+    // Same-version or failed staging must leave the existing retry UI available.
+    return !!shipping.available?.web && shipping.available.web!==(shipping.running?.web || pinned);
+  } catch {return false;}
+}
 const localized = {"hi":{"url":"/assets/locale-hi.mjs","legacy":["/assets/copy-hi.js.mjs","/assets/edition-in-hi.js.mjs"]},"es":{"url":"/assets/locale-es.mjs","legacy":["/assets/copy-es.js.mjs","/assets/edition-global-es.js.mjs"]},"ko":{"url":"/assets/locale-ko.mjs","legacy":["/assets/copy-ko.js.mjs","/assets/edition-kr-ko.js.mjs"]},"ja":{"url":"/assets/locale-ja.mjs","legacy":["/assets/copy-ja.js.mjs","/assets/edition-jp-ja.js.mjs"]},"zh-hans":{"url":"/assets/locale-zh-hans.mjs","legacy":["/assets/copy-zh-hans.js.mjs","/assets/edition-global-zh-hans.js.mjs"]},"pt-br":{"url":"/assets/locale-pt-br.mjs","legacy":["/assets/copy-pt.js.mjs","/assets/edition-br-pt.js.mjs"]}};
 // Route modules run inside their own abortable scope and share only this route's website state.
 const object = value => !!value && typeof value === "object" && !Array.isArray(value);
@@ -6,19 +26,21 @@ const isLocale = path => /\/(?:localization\.|oz-042-(?:en|he|ru|locale-core)\.)
 const importResource = (path, attempt) => import(window.ozShipping.url("web", path)+(attempt ? "?oz-retry="+attempt : ""));
 function localeFor(path) {
   const first=path.split("/")[1];
-  return ({pt:"pt-br",zh:"zh-hans"})[first] || (["hi","es","ko","ja","ru","he"].includes(first) ? first : "en");
+  return ({pt:"pt-br",zh:"zh-hans"})[first] || (["hi","es","ko","ja","ru","he","de","fr","it","pl","uk","nl","el","cs","sv"].includes(first) ? first : "en");
 }
-export async function websiteRoute053({url,root,signal,current,fetchRoute,scope,mount,workspace,finish,enter}) {
+export async function websiteRoute053({url,root,signal,current,fetchRoute,scope,mount,workspace,finish,enter,suppressReports=false}) {
   const requested=localeFor(url.pathname);
-  let generation=0, fallback=false, effective=requested, routeScope;
+  let generation=0, fallback=false, effective=requested, routeScope, publicationChecked=false;
   const aborted=()=>signal.aborted || !current();
   signal.addEventListener("abort",()=>routeScope?.abort(),{once:true});
   function report(error,stage,resource,recovered=false) {
+    if(!suppressReports)try { globalThis.OZGTM?.failure("web","module"); } catch {}
     console.warn("OZ website initialization",{version:window.ozShipping.selected.web,requested,effective,stage,resource,
       fallbackAttempted:fallback,fallbackSucceeded:recovered,exception:error?.name,stack:error?.stack},error);
   }
   function recovery(action,message,container=root) {
     const status=document.createElement("aside");status.className="oz-site-recovery";status.dataset.ozRetry="";
+    status.dataset.ozRecovery=message==="Showing English. The selected language is unavailable." ? "fallback" : "failure";
     const label=document.createElement("span");label.textContent=webText(requested,message);
     const retry=document.createElement("button");retry.type="button";retry.textContent=webText(requested,"Retry");
     retry.onclick=async()=>{retry.disabled=true;try {await action();}finally{retry.disabled=false;}};
@@ -90,7 +112,7 @@ export async function websiteRoute053({url,root,signal,current,fetchRoute,scope,
           const ctx=scope(child.signal,deferred),local=ctx.window;
           ctx.window=new Proxy(state,{get:(target,key)=>Object.hasOwn(local,key)?local[key]:target[key],set:(target,key,value)=>{target[key]=value;return true;}});
           await init(ctx);
-          if(path.includes("/analytics.")&&active())local.umami.track();
+
         } catch(error){stop();parent.signal.removeEventListener("abort",stop);throw error;}
       }
       for(const path of modules){
@@ -114,6 +136,11 @@ export async function websiteRoute053({url,root,signal,current,fetchRoute,scope,
       }
     }catch(error){
       if(!active())return;
+      if(stage==="route" && !publicationChecked){
+        publicationChecked=true;
+        if(await refreshWebsitePublication(active))return;
+        if(!active())return;
+      }
       report(error,stage,resource);fallback=true;
       if(requested!=="en"&&effective!=="en"&&path!=="/"&&localeFor(path)!=="en"){
         const english=route?.equivalents?.en??(path.replace(/^\/[^/]+(?=\/|$)/,"")||"/");
@@ -125,5 +152,25 @@ export async function websiteRoute053({url,root,signal,current,fetchRoute,scope,
   }
   await display(url.pathname);
 }
+/* OZ resource 096 */
 
-/* OZ resource 063 */
+// Prepare a connected destination for the shared PNB host. Mount and workspace
+// are scoped to the candidate; only the host commits its history and page head.
+export async function stageWebsiteRoute053(options) {
+  const {root,signal,current}=options;
+  if(!root?.isConnected)throw Error('Website route candidate must be connected');
+  let prepared=null,finished=false;
+  await websiteRoute053({...options,suppressReports:true,
+    mount(route){options.mount(route);prepared=route;},
+    workspace(route){options.workspace(route);},
+    finish(route){options.finish?.(route);finished=true;},
+  });
+  const ready=()=>!signal.aborted && current() && finished && !!prepared && !root.querySelector('[data-oz-retry]:not([data-oz-recovery="fallback"])');
+  if(signal.aborted||!current())throw new DOMException('Aborted','AbortError');
+  if(!ready())throw Error('Website route candidate did not initialize cleanly');
+  const stage=stageFor(root);
+  if(stage)stage.defer(()=>({finalize(){if(!signal.aborted)root.dispatchEvent(new Event('visibilitychange'));}}),{reversible:true});
+  return {route:prepared,ready};
+}
+
+/* OZ resource 102 */

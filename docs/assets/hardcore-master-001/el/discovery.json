@@ -1,0 +1,2150 @@
+{
+  "id": "discovery",
+  "route": "/el/discovery/",
+  "label": "Ανακάλυψη",
+  "propositions": [
+    {
+      "id": "discovery-01",
+      "label": "Επισκευή του ποδηλάτου μου",
+      "headline": [
+        "Ένα χαλασμένο ποδήλατο.",
+        "Κάποιος που μπορεί να βοηθήσει."
+      ],
+      "description": "Δύο άνθρωποι διαλέγουν την ίδια πόλη. Η Μίνα γίνεται σχετική γιατί προσφέρει τη βοήθεια που ψάχνεις.",
+      "skin": "offering",
+      "explore": {
+        "href": "/el/discovery/#editorial-content",
+        "label": "Δες ποιοι ταιριάζουν"
+      },
+      "scenarios": [
+        {
+          "id": "discovery-01.encounter.01",
+          "label": "Επισκευή ποδηλάτου",
+          "scope": "local",
+          "map": 1,
+          "context": "Η πόλη μου · Από κοντά",
+          "topic": {
+            "id": "demo.topic.bike-repair",
+            "label": "Επισκευή ποδηλάτου"
+          },
+          "identities": [
+            "seek-help",
+            "offer-help"
+          ],
+          "nodes": [
+            {
+              "id": "persona-u1",
+              "kind": "participant",
+              "label": "Εσύ",
+              "x": 19,
+              "y": 22,
+              "detail": "ΖΗΤΩ ΒΟΗΘΕΙΑ",
+              "identity": "seek-help",
+              "href": "/el/roles/seek-help/"
+            },
+            {
+              "id": "persona-a",
+              "kind": "participant",
+              "label": "Μίνα · επισκευάστρια",
+              "x": 81,
+              "y": 22,
+              "detail": "ΠΡΟΣΦΕΡΩ ΒΟΗΘΕΙΑ",
+              "identity": "offer-help",
+              "href": "/el/roles/offer-help/"
+            },
+            {
+              "id": "pin-city",
+              "kind": "place",
+              "label": "Η πόλη μου",
+              "x": 50,
+              "y": 57,
+              "detail": "Επιλεγμένη καρφίτσα"
+            },
+            {
+              "id": "encounter-topic",
+              "kind": "topic",
+              "label": "Επισκευή ποδηλάτου",
+              "x": 50,
+              "y": 82,
+              "detail": "Από κοντά"
+            },
+            {
+              "id": "persona-b",
+              "kind": "participant",
+              "label": "Παίκτης σκακιού",
+              "x": 80,
+              "y": 56,
+              "detail": "Ένα διαφορετικό θέμα"
+            }
+          ],
+          "edges": [
+            {
+              "from": "persona-u1",
+              "to": "pin-city",
+              "state": "possible"
+            },
+            {
+              "from": "persona-a",
+              "to": "pin-city",
+              "state": "possible"
+            },
+            {
+              "from": "persona-u1",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "persona-a",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "persona-b",
+              "to": "encounter-topic",
+              "state": "blocked"
+            }
+          ],
+          "outcome": {
+            "title": "Η Μίνα επισκευάζει ποδήλατα.",
+            "detail": "Η ανάγκη σου και η προσφορά της ταιριάζουν. Ο σκακιστής στην ίδια περιοχή έχει δικό του λόγο να συμμετάσχει."
+          },
+          "source": {
+            "catalog": "OZ-FOLD-CATALOG-001",
+            "section": "discovery",
+            "scenario": "discovery-01",
+            "encounter": "discovery-01.encounter.01",
+            "wires": [
+              "wire0",
+              "wire1"
+            ],
+            "items": [
+              "discovery-01.tx.01-01",
+              "discovery-01.tx.02-01"
+            ],
+            "active": [
+              {
+                "txId": "discovery-01.tx.01-01",
+                "wire": "wire0",
+                "persona": "u1",
+                "human": "discovery-01.human.you",
+                "pin": "city",
+                "domain": "demo.metro",
+                "topic": "demo.topic.bike-repair",
+                "role": "seek-help",
+                "part": "DO",
+                "mode": "LOCAL"
+              },
+              {
+                "txId": "discovery-01.tx.02-01",
+                "wire": "wire1",
+                "persona": "a",
+                "human": "discovery-01.human.a",
+                "pin": "city",
+                "domain": "demo.metro",
+                "topic": "demo.topic.bike-repair",
+                "role": "offer-help",
+                "part": "DO",
+                "mode": "LOCAL"
+              }
+            ]
+          },
+          "notes": [
+            "Η απεικόνιση δείχνει μια πιθανή συνάντηση. Ο καθένας διαλέγει αν θα συνδεθεί."
+          ],
+          "durationMs": 3600,
+          "stages": [
+            {
+              "id": "participation",
+              "label": "Συμμετοχή",
+              "durationMs": 1200,
+              "edges": [
+                {
+                  "from": "persona-u1",
+                  "to": "pin-city",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-a",
+                  "to": "pin-city",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-b",
+                  "to": "encounter-topic",
+                  "state": "blocked"
+                }
+              ],
+              "outcome": {
+                "title": "Διαφορετικοί λόγοι συμμετοχής.",
+                "detail": "Ο καθένας φέρνει δικό του θέμα, ρόλο, περιοχή και τρόπο συμμετοχής."
+              }
+            },
+            {
+              "id": "possibility",
+              "label": "Ευκαιρία",
+              "durationMs": 2400,
+              "edges": [
+                {
+                  "from": "persona-u1",
+                  "to": "pin-city",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-a",
+                  "to": "pin-city",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-u1",
+                  "to": "encounter-topic",
+                  "state": "match"
+                },
+                {
+                  "from": "persona-a",
+                  "to": "encounter-topic",
+                  "state": "match"
+                },
+                {
+                  "from": "persona-b",
+                  "to": "encounter-topic",
+                  "state": "blocked"
+                }
+              ],
+              "outcome": {
+                "title": "Η Μίνα επισκευάζει ποδήλατα.",
+                "detail": "Η ανάγκη σου και η προσφορά της ταιριάζουν. Ο σκακιστής στην ίδια περιοχή έχει δικό του λόγο να συμμετάσχει."
+              }
+            }
+          ]
+        }
+      ],
+      "source": {
+        "catalog": "OZ-FOLD-CATALOG-001",
+        "section": "discovery",
+        "scenario": "discovery-01",
+        "configuration": {
+          "seed": 1238,
+          "personas": [
+            {
+              "id": "u1",
+              "color": "#e4d59e",
+              "side": "left",
+              "face": null,
+              "variant": 0,
+              "owner": "you",
+              "index": 1,
+              "labelKey": "discovery-01.persona.u1.name"
+            },
+            {
+              "id": "a",
+              "color": "#b7cda7",
+              "side": "right",
+              "face": 4,
+              "variant": 2,
+              "owner": "a",
+              "index": 1,
+              "labelKey": "discovery-01.persona.a.name"
+            },
+            {
+              "id": "b",
+              "color": "#c9b9f0",
+              "side": "right",
+              "face": 0,
+              "variant": 2,
+              "owner": "b",
+              "index": 2,
+              "labelKey": "discovery-01.persona.b.name"
+            }
+          ],
+          "pins": [
+            {
+              "id": "city",
+              "land": "school",
+              "icon": "",
+              "r": 0.3,
+              "labelKey": "discovery-01.pin.city.label"
+            }
+          ],
+          "order": [
+            "city"
+          ],
+          "links": [
+            {
+              "id": "wire0",
+              "person": "u1",
+              "pin": "city",
+              "side": "left",
+              "items": [
+                {
+                  "what": "BIKE REPAIR",
+                  "role": "looking-for",
+                  "sym": "learn",
+                  "color": "#8cd4e9",
+                  "mode": "LOCAL",
+                  "refinement": "SEEK HELP",
+                  "txId": "discovery-01.tx.01-01",
+                  "topicId": "demo.topic.bike-repair",
+                  "interest": "DO",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "discovery-01.human.you"
+            },
+            {
+              "id": "wire1",
+              "person": "a",
+              "pin": "city",
+              "side": "right",
+              "items": [
+                {
+                  "what": "BIKE REPAIR",
+                  "role": "offering",
+                  "sym": "learn",
+                  "color": "#8cd4e9",
+                  "mode": "LOCAL",
+                  "refinement": "OFFER HELP",
+                  "txId": "discovery-01.tx.02-01",
+                  "topicId": "demo.topic.bike-repair",
+                  "interest": "DO",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "discovery-01.human.a"
+            },
+            {
+              "id": "wire2",
+              "person": "b",
+              "pin": "city",
+              "side": "right",
+              "items": [
+                {
+                  "what": "CHESS",
+                  "role": "connecting",
+                  "sym": "games",
+                  "color": "#e4ca85",
+                  "mode": "LOCAL",
+                  "refinement": "COMPANIONSHIP",
+                  "txId": "discovery-01.tx.03-01",
+                  "topicId": "demo.topic.chess",
+                  "interest": "DO",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "discovery-01.human.b"
+            }
+          ],
+          "extended": "gallery",
+          "reveal": true,
+          "catalogId": "discovery-01",
+          "editorial": {
+            "title_key": "discovery-01.title",
+            "caption_key": "discovery-01.caption",
+            "secondary_caption_key": "discovery-01.secondary-caption",
+            "story_key": "discovery-01.story",
+            "realization_key": "discovery-01.realization",
+            "selection_reason_key": "discovery-01.selection-reason",
+            "accessible_summary_key": "discovery-01.accessible-summary"
+          },
+          "encounterOrder": [
+            {
+              "id": "discovery-01.encounter.01",
+              "items": [
+                "discovery-01.tx.01-01",
+                "discovery-01.tx.02-01"
+              ],
+              "wires": [
+                "wire0",
+                "wire1"
+              ]
+            }
+          ]
+        },
+        "editorial": {
+          "title": "Fix my bike",
+          "caption": "Someone here may know how.",
+          "secondary_caption": "Illustrative possibilities · not live participants.",
+          "story": "You need bicycle help. Mina offers it in the same selected city. A chess player is also present, with a different intention.",
+          "realization": "A relevant skill distinguishes one possible encounter from ordinary background participation.",
+          "selection_reason": "A broken bicycle is a recognizable need; the unrelated player explains why visible does not mean compatible.",
+          "accessible_summary": "You need bicycle help. Mina offers it in the same selected city. A chess player is also present, with a different intention. This is a fictional illustration, not live network activity."
+        },
+        "humanLabels": {
+          "you": "You",
+          "a": "Mina",
+          "b": "Chess player"
+        },
+        "personaLabels": {
+          "u1": "You",
+          "a": "Mina · repairer",
+          "b": "Chess player"
+        },
+        "placeLabels": {
+          "city": "My city"
+        },
+        "branches": [],
+        "participation": [
+          {
+            "txId": "discovery-01.tx.01-01",
+            "wire": "wire0",
+            "persona": "u1",
+            "human": "discovery-01.human.you",
+            "pin": "city",
+            "domain": "demo.metro",
+            "topic": "demo.topic.bike-repair",
+            "role": "seek-help",
+            "part": "DO",
+            "mode": "LOCAL"
+          },
+          {
+            "txId": "discovery-01.tx.02-01",
+            "wire": "wire1",
+            "persona": "a",
+            "human": "discovery-01.human.a",
+            "pin": "city",
+            "domain": "demo.metro",
+            "topic": "demo.topic.bike-repair",
+            "role": "offer-help",
+            "part": "DO",
+            "mode": "LOCAL"
+          },
+          {
+            "txId": "discovery-01.tx.03-01",
+            "wire": "wire2",
+            "persona": "b",
+            "human": "discovery-01.human.b",
+            "pin": "city",
+            "domain": "demo.metro",
+            "topic": "demo.topic.chess",
+            "role": "companionship",
+            "part": "DO",
+            "mode": "LOCAL"
+          }
+        ],
+        "interaction": {
+          "scenarioTabs": "Proposition selector, same source catalog IDs",
+          "encounterTimeline": "Ordered scenario chooser with matched participants and timed stages",
+          "pinAndPersonaFocus": "Selectable graph nodes and their relevant connections",
+          "pause": "Page content play and pause control while tickers continue"
+        }
+      }
+    },
+    {
+      "id": "discovery-02",
+      "label": "Κοίτα ψηλά απόψε",
+      "headline": [
+        "Κοίτα ψηλά",
+        "με κάποιον."
+      ],
+      "description": "Εσύ και η Ιμάνι θέλετε παρέα για να κοιτάξετε τον νυχτερινό ουρανό. Μια κοινή περιέργεια αρκεί για να αρχίσετε.",
+      "skin": "nosy",
+      "explore": {
+        "href": "/el/discovery/#editorial-content",
+        "label": "Εξερεύνησε την κοινή περιέργεια"
+      },
+      "scenarios": [
+        {
+          "id": "discovery-02.encounter.01",
+          "label": "Παρατήρηση άστρων",
+          "scope": "local",
+          "map": 0,
+          "context": "Η περιφέρειά μου · Από κοντά",
+          "topic": {
+            "id": "demo.topic.astronomy",
+            "label": "Παρατήρηση άστρων",
+            "catalogId": "oz:od:60050402001000000",
+            "catalogLabel": "Ερασιτεχνική αστρονομία και αστρονομικά νέα",
+            "href": "/app/?topic=oz%3Aod%3A60050402001000000"
+          },
+          "identities": [
+            "companionship"
+          ],
+          "nodes": [
+            {
+              "id": "persona-u1",
+              "kind": "participant",
+              "label": "Εσύ",
+              "x": 19,
+              "y": 22,
+              "detail": "ΠΑΡΕΑ",
+              "identity": "companionship",
+              "href": "/el/roles/companionship/"
+            },
+            {
+              "id": "persona-a",
+              "kind": "participant",
+              "label": "Ιμάνι",
+              "x": 81,
+              "y": 22,
+              "detail": "ΠΑΡΕΑ",
+              "identity": "companionship",
+              "href": "/el/roles/companionship/"
+            },
+            {
+              "id": "pin-region",
+              "kind": "place",
+              "label": "Η περιοχή μου",
+              "x": 50,
+              "y": 57,
+              "detail": "Επιλεγμένη καρφίτσα"
+            },
+            {
+              "id": "encounter-topic",
+              "kind": "topic",
+              "label": "Παρατήρηση άστρων",
+              "x": 50,
+              "y": 82,
+              "detail": "Από κοντά",
+              "href": "/app/?topic=oz%3Aod%3A60050402001000000"
+            },
+            {
+              "id": "persona-b",
+              "kind": "participant",
+              "label": "Αρχάριος στην κηπουρική",
+              "x": 80,
+              "y": 56,
+              "detail": "Ένα διαφορετικό θέμα"
+            }
+          ],
+          "edges": [
+            {
+              "from": "persona-u1",
+              "to": "pin-region",
+              "state": "possible"
+            },
+            {
+              "from": "persona-a",
+              "to": "pin-region",
+              "state": "possible"
+            },
+            {
+              "from": "persona-u1",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "persona-a",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "persona-b",
+              "to": "encounter-topic",
+              "state": "blocked"
+            }
+          ],
+          "outcome": {
+            "title": "Κοιτάξτε ψηλά μαζί.",
+            "detail": "Η Ιμάνι μοιράζεται το ενδιαφέρον σου για τον νυχτερινό ουρανό. Αυτός που μαθαίνει κηπουρική διαλέγει άλλο θέμα."
+          },
+          "source": {
+            "catalog": "OZ-FOLD-CATALOG-001",
+            "section": "discovery",
+            "scenario": "discovery-02",
+            "encounter": "discovery-02.encounter.01",
+            "wires": [
+              "wire0",
+              "wire1"
+            ],
+            "items": [
+              "discovery-02.tx.01-01",
+              "discovery-02.tx.02-01"
+            ],
+            "active": [
+              {
+                "txId": "discovery-02.tx.01-01",
+                "wire": "wire0",
+                "persona": "u1",
+                "human": "discovery-02.human.you",
+                "pin": "region",
+                "domain": "demo.metro",
+                "topic": "demo.topic.astronomy",
+                "role": "companionship",
+                "part": "EXPLORE",
+                "mode": "LOCAL"
+              },
+              {
+                "txId": "discovery-02.tx.02-01",
+                "wire": "wire1",
+                "persona": "a",
+                "human": "discovery-02.human.a",
+                "pin": "region",
+                "domain": "demo.metro",
+                "topic": "demo.topic.astronomy",
+                "role": "companionship",
+                "part": "EXPLORE",
+                "mode": "LOCAL"
+              }
+            ]
+          },
+          "notes": [],
+          "durationMs": 3600,
+          "stages": [
+            {
+              "id": "participation",
+              "label": "Συμμετοχή",
+              "durationMs": 1200,
+              "edges": [
+                {
+                  "from": "persona-u1",
+                  "to": "pin-region",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-a",
+                  "to": "pin-region",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-b",
+                  "to": "encounter-topic",
+                  "state": "blocked"
+                }
+              ],
+              "outcome": {
+                "title": "Διαφορετικοί λόγοι συμμετοχής.",
+                "detail": "Ο καθένας φέρνει δικό του θέμα, ρόλο, περιοχή και τρόπο συμμετοχής."
+              }
+            },
+            {
+              "id": "possibility",
+              "label": "Ευκαιρία",
+              "durationMs": 2400,
+              "edges": [
+                {
+                  "from": "persona-u1",
+                  "to": "pin-region",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-a",
+                  "to": "pin-region",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-u1",
+                  "to": "encounter-topic",
+                  "state": "match"
+                },
+                {
+                  "from": "persona-a",
+                  "to": "encounter-topic",
+                  "state": "match"
+                },
+                {
+                  "from": "persona-b",
+                  "to": "encounter-topic",
+                  "state": "blocked"
+                }
+              ],
+              "outcome": {
+                "title": "Κοιτάξτε ψηλά μαζί.",
+                "detail": "Η Ιμάνι μοιράζεται το ενδιαφέρον σου για τον νυχτερινό ουρανό. Αυτός που μαθαίνει κηπουρική διαλέγει άλλο θέμα."
+              }
+            }
+          ]
+        }
+      ],
+      "source": {
+        "catalog": "OZ-FOLD-CATALOG-001",
+        "section": "discovery",
+        "scenario": "discovery-02",
+        "configuration": {
+          "seed": 1255,
+          "personas": [
+            {
+              "id": "u1",
+              "color": "#e4d59e",
+              "side": "left",
+              "face": null,
+              "variant": 0,
+              "owner": "you",
+              "index": 1,
+              "labelKey": "discovery-02.persona.u1.name"
+            },
+            {
+              "id": "a",
+              "color": "#b7cda7",
+              "side": "right",
+              "face": 5,
+              "variant": 3,
+              "owner": "a",
+              "index": 1,
+              "labelKey": "discovery-02.persona.a.name"
+            },
+            {
+              "id": "b",
+              "color": "#c9b9f0",
+              "side": "right",
+              "face": 1,
+              "variant": 2,
+              "owner": "b",
+              "index": 2,
+              "labelKey": "discovery-02.persona.b.name"
+            }
+          ],
+          "pins": [
+            {
+              "id": "region",
+              "land": "park",
+              "icon": "",
+              "r": 0.3,
+              "labelKey": "discovery-02.pin.region.label"
+            }
+          ],
+          "order": [
+            "region"
+          ],
+          "links": [
+            {
+              "id": "wire0",
+              "person": "u1",
+              "pin": "region",
+              "side": "left",
+              "items": [
+                {
+                  "what": "ASTRONOMY",
+                  "role": "connecting",
+                  "sym": "learn",
+                  "color": "#8cd4e9",
+                  "mode": "LOCAL",
+                  "refinement": "COMPANIONSHIP",
+                  "txId": "discovery-02.tx.01-01",
+                  "topicId": "demo.topic.astronomy",
+                  "interest": "EXPLORE",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "discovery-02.human.you"
+            },
+            {
+              "id": "wire1",
+              "person": "a",
+              "pin": "region",
+              "side": "right",
+              "items": [
+                {
+                  "what": "ASTRONOMY",
+                  "role": "connecting",
+                  "sym": "learn",
+                  "color": "#8cd4e9",
+                  "mode": "LOCAL",
+                  "refinement": "COMPANIONSHIP",
+                  "txId": "discovery-02.tx.02-01",
+                  "topicId": "demo.topic.astronomy",
+                  "interest": "EXPLORE",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "discovery-02.human.a"
+            },
+            {
+              "id": "wire2",
+              "person": "b",
+              "pin": "region",
+              "side": "right",
+              "items": [
+                {
+                  "what": "GARDENING",
+                  "role": "exploring",
+                  "sym": "learn",
+                  "color": "#8cd4e9",
+                  "mode": "LOCAL",
+                  "refinement": "LEARNING",
+                  "txId": "discovery-02.tx.03-01",
+                  "topicId": "demo.topic.gardening",
+                  "interest": "EXPLORE",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "discovery-02.human.b"
+            }
+          ],
+          "extended": "gallery",
+          "reveal": true,
+          "catalogId": "discovery-02",
+          "editorial": {
+            "title_key": "discovery-02.title",
+            "caption_key": "discovery-02.caption",
+            "secondary_caption_key": "discovery-02.secondary-caption",
+            "story_key": "discovery-02.story",
+            "realization_key": "discovery-02.realization",
+            "selection_reason_key": "discovery-02.selection-reason",
+            "accessible_summary_key": "discovery-02.accessible-summary"
+          },
+          "encounterOrder": [
+            {
+              "id": "discovery-02.encounter.01",
+              "items": [
+                "discovery-02.tx.01-01",
+                "discovery-02.tx.02-01"
+              ],
+              "wires": [
+                "wire0",
+                "wire1"
+              ]
+            }
+          ]
+        },
+        "editorial": {
+          "title": "Look up tonight",
+          "caption": "A shared curiosity can be enough.",
+          "secondary_caption": "Illustrative possibilities · not live participants.",
+          "story": "You and Imani want company for looking at the night sky within the region you selected. A gardening learner participates there too, without the same intention.",
+          "realization": "A shared curiosity can make someone relevant even when nobody is asking for help.",
+          "selection_reason": "The everyday act of looking up makes curiosity concrete; one background participant keeps selective relevance visible.",
+          "accessible_summary": "You and Imani want company for looking at the night sky within the region you selected. A gardening learner participates there too, without the same intention. This is a fictional illustration, not live network activity."
+        },
+        "humanLabels": {
+          "you": "You",
+          "a": "Imani",
+          "b": "Gardening learner"
+        },
+        "personaLabels": {
+          "u1": "You",
+          "a": "Imani",
+          "b": "Gardening learner"
+        },
+        "placeLabels": {
+          "region": "My region"
+        },
+        "branches": [],
+        "participation": [
+          {
+            "txId": "discovery-02.tx.01-01",
+            "wire": "wire0",
+            "persona": "u1",
+            "human": "discovery-02.human.you",
+            "pin": "region",
+            "domain": "demo.metro",
+            "topic": "demo.topic.astronomy",
+            "role": "companionship",
+            "part": "EXPLORE",
+            "mode": "LOCAL"
+          },
+          {
+            "txId": "discovery-02.tx.02-01",
+            "wire": "wire1",
+            "persona": "a",
+            "human": "discovery-02.human.a",
+            "pin": "region",
+            "domain": "demo.metro",
+            "topic": "demo.topic.astronomy",
+            "role": "companionship",
+            "part": "EXPLORE",
+            "mode": "LOCAL"
+          },
+          {
+            "txId": "discovery-02.tx.03-01",
+            "wire": "wire2",
+            "persona": "b",
+            "human": "discovery-02.human.b",
+            "pin": "region",
+            "domain": "demo.metro",
+            "topic": "demo.topic.gardening",
+            "role": "learning",
+            "part": "EXPLORE",
+            "mode": "LOCAL"
+          }
+        ],
+        "interaction": {
+          "scenarioTabs": "Proposition selector, same source catalog IDs",
+          "encounterTimeline": "Ordered scenario chooser with matched participants and timed stages",
+          "pinAndPersonaFocus": "Selectable graph nodes and their relevant connections",
+          "pause": "Page content play and pause control while tickers continue"
+        }
+      }
+    },
+    {
+      "id": "discovery-03",
+      "label": "Βρες συμπαίκτη για σκάκι",
+      "headline": [
+        "Ένα παιχνίδι.",
+        "Δύο πιθανοί συνεργάτες."
+      ],
+      "description": "Κάθε άνθρωπος με συμβατό λόγο μπορεί να γίνει σχετικός ανεξάρτητα από τους άλλους.",
+      "skin": "connecting",
+      "explore": {
+        "href": "/el/discovery/#editorial-content",
+        "label": "Εξερεύνησε ανεξάρτητες αντιστοιχίσεις"
+      },
+      "scenarios": [
+        {
+          "id": "discovery-03.encounter.01",
+          "label": "Σκάκι",
+          "scope": "local",
+          "map": 0,
+          "context": "Η γειτονιά μου · Από κοντά",
+          "topic": {
+            "id": "demo.topic.chess",
+            "label": "Σκάκι",
+            "catalogId": "oz:activity:play-chess",
+            "catalogLabel": "Παίξτε σκάκι",
+            "href": "/app/?topic=oz%3Aactivity%3Aplay-chess"
+          },
+          "identities": [
+            "companionship"
+          ],
+          "nodes": [
+            {
+              "id": "persona-u1",
+              "kind": "participant",
+              "label": "Εσύ",
+              "x": 19,
+              "y": 22,
+              "detail": "ΠΑΡΕΑ",
+              "identity": "companionship",
+              "href": "/el/roles/companionship/"
+            },
+            {
+              "id": "persona-a",
+              "kind": "participant",
+              "label": "Ίβα",
+              "x": 81,
+              "y": 22,
+              "detail": "ΠΑΡΕΑ",
+              "identity": "companionship",
+              "href": "/el/roles/companionship/"
+            },
+            {
+              "id": "pin-local",
+              "kind": "place",
+              "label": "Η γειτονιά μου",
+              "x": 50,
+              "y": 57,
+              "detail": "Επιλεγμένη καρφίτσα"
+            },
+            {
+              "id": "encounter-topic",
+              "kind": "topic",
+              "label": "Σκάκι",
+              "x": 50,
+              "y": 82,
+              "detail": "Από κοντά",
+              "href": "/app/?topic=oz%3Aactivity%3Aplay-chess"
+            },
+            {
+              "id": "persona-c",
+              "kind": "participant",
+              "label": "Άτομο που βγάζει βόλτα τον σκύλο",
+              "x": 80,
+              "y": 56,
+              "detail": "Μια ξεχωριστή δυνατότητα"
+            }
+          ],
+          "edges": [
+            {
+              "from": "persona-u1",
+              "to": "pin-local",
+              "state": "possible"
+            },
+            {
+              "from": "persona-a",
+              "to": "pin-local",
+              "state": "possible"
+            },
+            {
+              "from": "persona-u1",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "persona-a",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "persona-c",
+              "to": "encounter-topic",
+              "state": "blocked"
+            }
+          ],
+          "outcome": {
+            "title": "Ένα παιχνίδι με την Ίβα.",
+            "detail": "Η Ίβα ψάχνει αντίπαλο στο σκάκι στη γειτονιά, όπως κι εσύ."
+          },
+          "source": {
+            "catalog": "OZ-FOLD-CATALOG-001",
+            "section": "discovery",
+            "scenario": "discovery-03",
+            "encounter": "discovery-03.encounter.01",
+            "wires": [
+              "wire0",
+              "wire1"
+            ],
+            "items": [
+              "discovery-03.tx.01-01",
+              "discovery-03.tx.02-01"
+            ],
+            "active": [
+              {
+                "txId": "discovery-03.tx.01-01",
+                "wire": "wire0",
+                "persona": "u1",
+                "human": "discovery-03.human.you",
+                "pin": "local",
+                "domain": "demo.metro",
+                "topic": "demo.topic.chess",
+                "role": "companionship",
+                "part": "DO",
+                "mode": "LOCAL"
+              },
+              {
+                "txId": "discovery-03.tx.02-01",
+                "wire": "wire1",
+                "persona": "a",
+                "human": "discovery-03.human.a",
+                "pin": "local",
+                "domain": "demo.metro",
+                "topic": "demo.topic.chess",
+                "role": "companionship",
+                "part": "DO",
+                "mode": "LOCAL"
+              }
+            ]
+          },
+          "notes": [],
+          "durationMs": 3600,
+          "stages": [
+            {
+              "id": "participation",
+              "label": "Συμμετοχή",
+              "durationMs": 1200,
+              "edges": [
+                {
+                  "from": "persona-u1",
+                  "to": "pin-local",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-a",
+                  "to": "pin-local",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-c",
+                  "to": "encounter-topic",
+                  "state": "blocked"
+                }
+              ],
+              "outcome": {
+                "title": "Διαφορετικοί λόγοι συμμετοχής.",
+                "detail": "Ο καθένας φέρνει δικό του θέμα, ρόλο, περιοχή και τρόπο συμμετοχής."
+              }
+            },
+            {
+              "id": "possibility",
+              "label": "Ευκαιρία",
+              "durationMs": 2400,
+              "edges": [
+                {
+                  "from": "persona-u1",
+                  "to": "pin-local",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-a",
+                  "to": "pin-local",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-u1",
+                  "to": "encounter-topic",
+                  "state": "match"
+                },
+                {
+                  "from": "persona-a",
+                  "to": "encounter-topic",
+                  "state": "match"
+                },
+                {
+                  "from": "persona-c",
+                  "to": "encounter-topic",
+                  "state": "blocked"
+                }
+              ],
+              "outcome": {
+                "title": "Ένα παιχνίδι με την Ίβα.",
+                "detail": "Η Ίβα ψάχνει αντίπαλο στο σκάκι στη γειτονιά, όπως κι εσύ."
+              }
+            }
+          ]
+        },
+        {
+          "id": "discovery-03.encounter.02",
+          "label": "Σκάκι",
+          "scope": "local",
+          "map": 0,
+          "context": "Η γειτονιά μου · Από κοντά",
+          "topic": {
+            "id": "demo.topic.chess",
+            "label": "Σκάκι",
+            "catalogId": "oz:activity:play-chess",
+            "catalogLabel": "Παίξτε σκάκι",
+            "href": "/app/?topic=oz%3Aactivity%3Aplay-chess"
+          },
+          "identities": [
+            "companionship"
+          ],
+          "nodes": [
+            {
+              "id": "persona-u1",
+              "kind": "participant",
+              "label": "Εσύ",
+              "x": 19,
+              "y": 22,
+              "detail": "ΠΑΡΕΑ",
+              "identity": "companionship",
+              "href": "/el/roles/companionship/"
+            },
+            {
+              "id": "persona-b",
+              "kind": "participant",
+              "label": "Κάι",
+              "x": 81,
+              "y": 22,
+              "detail": "ΠΑΡΕΑ",
+              "identity": "companionship",
+              "href": "/el/roles/companionship/"
+            },
+            {
+              "id": "pin-local",
+              "kind": "place",
+              "label": "Η γειτονιά μου",
+              "x": 50,
+              "y": 57,
+              "detail": "Επιλεγμένη καρφίτσα"
+            },
+            {
+              "id": "encounter-topic",
+              "kind": "topic",
+              "label": "Σκάκι",
+              "x": 50,
+              "y": 82,
+              "detail": "Από κοντά",
+              "href": "/app/?topic=oz%3Aactivity%3Aplay-chess"
+            },
+            {
+              "id": "persona-c",
+              "kind": "participant",
+              "label": "Άτομο που βγάζει βόλτα τον σκύλο",
+              "x": 80,
+              "y": 56,
+              "detail": "Μια ξεχωριστή δυνατότητα"
+            }
+          ],
+          "edges": [
+            {
+              "from": "persona-u1",
+              "to": "pin-local",
+              "state": "possible"
+            },
+            {
+              "from": "persona-b",
+              "to": "pin-local",
+              "state": "possible"
+            },
+            {
+              "from": "persona-u1",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "persona-b",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "persona-c",
+              "to": "encounter-topic",
+              "state": "blocked"
+            }
+          ],
+          "outcome": {
+            "title": "Ένα παιχνίδι με τον Κάι.",
+            "detail": "Και ο Κάι θέλει να παίξει. Αυτός που βγάζει βόλτα τον σκύλο έχει ξεχωριστή δραστηριότητα."
+          },
+          "source": {
+            "catalog": "OZ-FOLD-CATALOG-001",
+            "section": "discovery",
+            "scenario": "discovery-03",
+            "encounter": "discovery-03.encounter.02",
+            "wires": [
+              "wire0",
+              "wire2"
+            ],
+            "items": [
+              "discovery-03.tx.01-01",
+              "discovery-03.tx.03-01"
+            ],
+            "active": [
+              {
+                "txId": "discovery-03.tx.01-01",
+                "wire": "wire0",
+                "persona": "u1",
+                "human": "discovery-03.human.you",
+                "pin": "local",
+                "domain": "demo.metro",
+                "topic": "demo.topic.chess",
+                "role": "companionship",
+                "part": "DO",
+                "mode": "LOCAL"
+              },
+              {
+                "txId": "discovery-03.tx.03-01",
+                "wire": "wire2",
+                "persona": "b",
+                "human": "discovery-03.human.b",
+                "pin": "local",
+                "domain": "demo.metro",
+                "topic": "demo.topic.chess",
+                "role": "companionship",
+                "part": "DO",
+                "mode": "LOCAL"
+              }
+            ]
+          },
+          "notes": [],
+          "durationMs": 3600,
+          "stages": [
+            {
+              "id": "participation",
+              "label": "Συμμετοχή",
+              "durationMs": 1200,
+              "edges": [
+                {
+                  "from": "persona-u1",
+                  "to": "pin-local",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-b",
+                  "to": "pin-local",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-c",
+                  "to": "encounter-topic",
+                  "state": "blocked"
+                }
+              ],
+              "outcome": {
+                "title": "Διαφορετικοί λόγοι συμμετοχής.",
+                "detail": "Ο καθένας φέρνει δικό του θέμα, ρόλο, περιοχή και τρόπο συμμετοχής."
+              }
+            },
+            {
+              "id": "possibility",
+              "label": "Ευκαιρία",
+              "durationMs": 2400,
+              "edges": [
+                {
+                  "from": "persona-u1",
+                  "to": "pin-local",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-b",
+                  "to": "pin-local",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-u1",
+                  "to": "encounter-topic",
+                  "state": "match"
+                },
+                {
+                  "from": "persona-b",
+                  "to": "encounter-topic",
+                  "state": "match"
+                },
+                {
+                  "from": "persona-c",
+                  "to": "encounter-topic",
+                  "state": "blocked"
+                }
+              ],
+              "outcome": {
+                "title": "Ένα παιχνίδι με τον Κάι.",
+                "detail": "Και ο Κάι θέλει να παίξει. Αυτός που βγάζει βόλτα τον σκύλο έχει ξεχωριστή δραστηριότητα."
+              }
+            }
+          ]
+        }
+      ],
+      "source": {
+        "catalog": "OZ-FOLD-CATALOG-001",
+        "section": "discovery",
+        "scenario": "discovery-03",
+        "configuration": {
+          "seed": 1272,
+          "personas": [
+            {
+              "id": "u1",
+              "color": "#e4d59e",
+              "side": "left",
+              "face": null,
+              "variant": 0,
+              "owner": "you",
+              "index": 1,
+              "labelKey": "discovery-03.persona.u1.name"
+            },
+            {
+              "id": "a",
+              "color": "#b7cda7",
+              "side": "right",
+              "face": 1,
+              "variant": 2,
+              "owner": "a",
+              "index": 1,
+              "labelKey": "discovery-03.persona.a.name"
+            },
+            {
+              "id": "b",
+              "color": "#c9b9f0",
+              "side": "right",
+              "face": 3,
+              "variant": 2,
+              "owner": "b",
+              "index": 2,
+              "labelKey": "discovery-03.persona.b.name"
+            },
+            {
+              "id": "c",
+              "color": "#a0c5d9",
+              "side": "right",
+              "face": 4,
+              "variant": 2,
+              "owner": "c",
+              "index": 3,
+              "labelKey": "discovery-03.persona.c.name"
+            }
+          ],
+          "pins": [
+            {
+              "id": "local",
+              "land": "park",
+              "icon": "",
+              "r": 0.3,
+              "labelKey": "discovery-03.pin.local.label"
+            }
+          ],
+          "order": [
+            "local"
+          ],
+          "links": [
+            {
+              "id": "wire0",
+              "person": "u1",
+              "pin": "local",
+              "side": "left",
+              "items": [
+                {
+                  "what": "CHESS",
+                  "role": "connecting",
+                  "sym": "games",
+                  "color": "#e4ca85",
+                  "mode": "LOCAL",
+                  "refinement": "COMPANIONSHIP",
+                  "txId": "discovery-03.tx.01-01",
+                  "topicId": "demo.topic.chess",
+                  "interest": "DO",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "discovery-03.human.you"
+            },
+            {
+              "id": "wire1",
+              "person": "a",
+              "pin": "local",
+              "side": "right",
+              "items": [
+                {
+                  "what": "CHESS",
+                  "role": "connecting",
+                  "sym": "games",
+                  "color": "#e4ca85",
+                  "mode": "LOCAL",
+                  "refinement": "COMPANIONSHIP",
+                  "txId": "discovery-03.tx.02-01",
+                  "topicId": "demo.topic.chess",
+                  "interest": "DO",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "discovery-03.human.a"
+            },
+            {
+              "id": "wire2",
+              "person": "b",
+              "pin": "local",
+              "side": "right",
+              "items": [
+                {
+                  "what": "CHESS",
+                  "role": "connecting",
+                  "sym": "games",
+                  "color": "#e4ca85",
+                  "mode": "LOCAL",
+                  "refinement": "COMPANIONSHIP",
+                  "txId": "discovery-03.tx.03-01",
+                  "topicId": "demo.topic.chess",
+                  "interest": "DO",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "discovery-03.human.b"
+            },
+            {
+              "id": "wire3",
+              "person": "c",
+              "pin": "local",
+              "side": "right",
+              "items": [
+                {
+                  "what": "DOG WALK",
+                  "role": "connecting",
+                  "sym": "friends",
+                  "color": "#e3c481",
+                  "mode": "LOCAL",
+                  "refinement": "COMPANIONSHIP",
+                  "txId": "discovery-03.tx.04-01",
+                  "topicId": "demo.topic.dog-walk",
+                  "interest": "DO",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "discovery-03.human.c"
+            }
+          ],
+          "extended": "gallery",
+          "reveal": true,
+          "catalogId": "discovery-03",
+          "editorial": {
+            "title_key": "discovery-03.title",
+            "caption_key": "discovery-03.caption",
+            "secondary_caption_key": "discovery-03.secondary-caption",
+            "story_key": "discovery-03.story",
+            "realization_key": "discovery-03.realization",
+            "selection_reason_key": "discovery-03.selection-reason",
+            "accessible_summary_key": "discovery-03.accessible-summary"
+          },
+          "encounterOrder": [
+            {
+              "id": "discovery-03.encounter.01",
+              "items": [
+                "discovery-03.tx.01-01",
+                "discovery-03.tx.02-01"
+              ],
+              "wires": [
+                "wire0",
+                "wire1"
+              ]
+            },
+            {
+              "id": "discovery-03.encounter.02",
+              "items": [
+                "discovery-03.tx.01-01",
+                "discovery-03.tx.03-01"
+              ],
+              "wires": [
+                "wire0",
+                "wire2"
+              ]
+            }
+          ]
+        },
+        "editorial": {
+          "title": "Find a chess partner",
+          "caption": "More than one person can fit.",
+          "secondary_caption": "Illustrative possibilities · not live participants.",
+          "story": "You, Eva and Kai each want a chess companion in the neighbourhood. A fourth participant wants a dog walk. Eva and Kai can each become relevant to you independently.",
+          "realization": "A broader group can contain several compatible people and someone with a different purpose.",
+          "selection_reason": "Repeating one clear intention makes multiple relevance easy to see without exposing anyone’s contacts.",
+          "accessible_summary": "You, Eva and Kai each want a chess companion in the neighbourhood. A fourth participant wants a dog walk. Eva and Kai can each become relevant to you independently. This is a fictional illustration, not live network activity."
+        },
+        "humanLabels": {
+          "you": "You",
+          "a": "Eva",
+          "b": "Kai",
+          "c": "Dog walker"
+        },
+        "personaLabels": {
+          "u1": "You",
+          "a": "Eva",
+          "b": "Kai",
+          "c": "Dog walker"
+        },
+        "placeLabels": {
+          "local": "My neighbourhood"
+        },
+        "branches": [],
+        "participation": [
+          {
+            "txId": "discovery-03.tx.01-01",
+            "wire": "wire0",
+            "persona": "u1",
+            "human": "discovery-03.human.you",
+            "pin": "local",
+            "domain": "demo.metro",
+            "topic": "demo.topic.chess",
+            "role": "companionship",
+            "part": "DO",
+            "mode": "LOCAL"
+          },
+          {
+            "txId": "discovery-03.tx.02-01",
+            "wire": "wire1",
+            "persona": "a",
+            "human": "discovery-03.human.a",
+            "pin": "local",
+            "domain": "demo.metro",
+            "topic": "demo.topic.chess",
+            "role": "companionship",
+            "part": "DO",
+            "mode": "LOCAL"
+          },
+          {
+            "txId": "discovery-03.tx.03-01",
+            "wire": "wire2",
+            "persona": "b",
+            "human": "discovery-03.human.b",
+            "pin": "local",
+            "domain": "demo.metro",
+            "topic": "demo.topic.chess",
+            "role": "companionship",
+            "part": "DO",
+            "mode": "LOCAL"
+          },
+          {
+            "txId": "discovery-03.tx.04-01",
+            "wire": "wire3",
+            "persona": "c",
+            "human": "discovery-03.human.c",
+            "pin": "local",
+            "domain": "demo.metro",
+            "topic": "demo.topic.dog-walk",
+            "role": "companionship",
+            "part": "DO",
+            "mode": "LOCAL"
+          }
+        ],
+        "interaction": {
+          "scenarioTabs": "Proposition selector, same source catalog IDs",
+          "encounterTimeline": "Ordered scenario chooser with matched participants and timed stages",
+          "pinAndPersonaFocus": "Selectable graph nodes and their relevant connections",
+          "pause": "Page content play and pause control while tickers continue"
+        }
+      }
+    },
+    {
+      "id": "discovery-04",
+      "label": "Δίδαξε και μετά μάθε",
+      "headline": [
+        "Ίδιοι άνθρωποι.",
+        "Ένας νέος λόγος."
+      ],
+      "description": "Δες ένα άλλο θέμα και μπορείτε να αλλάξετε θέση ανάμεσα στη μάθηση και την καθοδήγηση.",
+      "skin": "exploring",
+      "explore": {
+        "href": "/el/discovery/#editorial-content",
+        "label": "Εξερεύνησε μια δεύτερη σύνδεση"
+      },
+      "scenarios": [
+        {
+          "id": "discovery-04.encounter.01",
+          "label": "Ιταλικά",
+          "scope": "virtual",
+          "map": 1,
+          "context": "Η πόλη μου · Διαδικτυακά",
+          "topic": {
+            "id": "demo.topic.italian",
+            "label": "Ιταλικά",
+            "catalogId": "oz:od:50060609000000000",
+            "catalogLabel": "Ιταλικά",
+            "href": "/app/?topic=oz%3Aod%3A50060609000000000"
+          },
+          "identities": [
+            "expertise",
+            "learning"
+          ],
+          "nodes": [
+            {
+              "id": "persona-u1",
+              "kind": "participant",
+              "label": "Εσύ",
+              "x": 19,
+              "y": 22,
+              "detail": "ΕΙΔΙΚΗ ΓΝΩΣΗ",
+              "identity": "expertise",
+              "href": "/el/roles/expertise/"
+            },
+            {
+              "id": "persona-a",
+              "kind": "participant",
+              "label": "Ντάνα",
+              "x": 81,
+              "y": 22,
+              "detail": "ΜΑΘΑΙΝΩ",
+              "identity": "learning",
+              "href": "/el/roles/learning/"
+            },
+            {
+              "id": "pin-city",
+              "kind": "place",
+              "label": "Η πόλη μου",
+              "x": 50,
+              "y": 57,
+              "detail": "Επιλεγμένη καρφίτσα"
+            },
+            {
+              "id": "encounter-topic",
+              "kind": "topic",
+              "label": "Ιταλικά",
+              "x": 50,
+              "y": 82,
+              "detail": "Διαδικτυακά",
+              "href": "/app/?topic=oz%3Aod%3A50060609000000000"
+            }
+          ],
+          "edges": [
+            {
+              "from": "persona-u1",
+              "to": "pin-city",
+              "state": "possible"
+            },
+            {
+              "from": "persona-a",
+              "to": "pin-city",
+              "state": "possible"
+            },
+            {
+              "from": "persona-u1",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "persona-a",
+              "to": "encounter-topic",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "Ξέρεις ιταλικά.",
+            "detail": "Η Ντάνα θέλει να μάθει. Μπορείς να μοιραστείς όσα ξέρεις σε μια διαδικτυακή συζήτηση."
+          },
+          "source": {
+            "catalog": "OZ-FOLD-CATALOG-001",
+            "section": "discovery",
+            "scenario": "discovery-04",
+            "encounter": "discovery-04.encounter.01",
+            "wires": [
+              "wire0",
+              "wire1"
+            ],
+            "items": [
+              "discovery-04.tx.01-01",
+              "discovery-04.tx.02-01"
+            ],
+            "active": [
+              {
+                "txId": "discovery-04.tx.01-01",
+                "wire": "wire0",
+                "persona": "u1",
+                "human": "discovery-04.human.you",
+                "pin": "city",
+                "domain": "demo.metro",
+                "topic": "demo.topic.italian",
+                "role": "expertise",
+                "part": "EXPLORE",
+                "mode": "VIRTUAL"
+              },
+              {
+                "txId": "discovery-04.tx.02-01",
+                "wire": "wire1",
+                "persona": "a",
+                "human": "discovery-04.human.a",
+                "pin": "city",
+                "domain": "demo.metro",
+                "topic": "demo.topic.italian",
+                "role": "learning",
+                "part": "EXPLORE",
+                "mode": "VIRTUAL"
+              }
+            ]
+          },
+          "notes": [],
+          "durationMs": 3600,
+          "stages": [
+            {
+              "id": "participation",
+              "label": "Συμμετοχή",
+              "durationMs": 1200,
+              "edges": [
+                {
+                  "from": "persona-u1",
+                  "to": "pin-city",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-a",
+                  "to": "pin-city",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Διαφορετικοί λόγοι συμμετοχής.",
+                "detail": "Ο καθένας φέρνει δικό του θέμα, ρόλο, περιοχή και τρόπο συμμετοχής."
+              }
+            },
+            {
+              "id": "possibility",
+              "label": "Ευκαιρία",
+              "durationMs": 2400,
+              "edges": [
+                {
+                  "from": "persona-u1",
+                  "to": "pin-city",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-a",
+                  "to": "pin-city",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-u1",
+                  "to": "encounter-topic",
+                  "state": "match"
+                },
+                {
+                  "from": "persona-a",
+                  "to": "encounter-topic",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "Ξέρεις ιταλικά.",
+                "detail": "Η Ντάνα θέλει να μάθει. Μπορείς να μοιραστείς όσα ξέρεις σε μια διαδικτυακή συζήτηση."
+              }
+            }
+          ]
+        },
+        {
+          "id": "discovery-04.encounter.02",
+          "label": "Κιθάρα",
+          "scope": "virtual",
+          "map": 1,
+          "context": "Η πόλη μου · Διαδικτυακά",
+          "topic": {
+            "id": "demo.topic.guitar",
+            "label": "Κιθάρα",
+            "catalogId": "oz:od:40070506007000000",
+            "catalogLabel": "Κιθάρα",
+            "href": "/app/?topic=oz%3Aod%3A40070506007000000"
+          },
+          "identities": [
+            "learning",
+            "expertise"
+          ],
+          "nodes": [
+            {
+              "id": "persona-u1",
+              "kind": "participant",
+              "label": "Εσύ",
+              "x": 19,
+              "y": 22,
+              "detail": "ΜΑΘΑΙΝΩ",
+              "identity": "learning",
+              "href": "/el/roles/learning/"
+            },
+            {
+              "id": "persona-a",
+              "kind": "participant",
+              "label": "Ντάνα",
+              "x": 81,
+              "y": 22,
+              "detail": "ΕΙΔΙΚΗ ΓΝΩΣΗ",
+              "identity": "expertise",
+              "href": "/el/roles/expertise/"
+            },
+            {
+              "id": "pin-city",
+              "kind": "place",
+              "label": "Η πόλη μου",
+              "x": 50,
+              "y": 57,
+              "detail": "Επιλεγμένη καρφίτσα"
+            },
+            {
+              "id": "encounter-topic",
+              "kind": "topic",
+              "label": "Κιθάρα",
+              "x": 50,
+              "y": 82,
+              "detail": "Διαδικτυακά",
+              "href": "/app/?topic=oz%3Aod%3A40070506007000000"
+            }
+          ],
+          "edges": [
+            {
+              "from": "persona-u1",
+              "to": "pin-city",
+              "state": "possible"
+            },
+            {
+              "from": "persona-a",
+              "to": "pin-city",
+              "state": "possible"
+            },
+            {
+              "from": "persona-u1",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "persona-a",
+              "to": "encounter-topic",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "Η Ντάνα παίζει κιθάρα.",
+            "detail": "Άλλαξε το θέμα και τώρα μαθαίνεις εσύ. Η Ντάνα προσφέρει την εμπειρία της."
+          },
+          "source": {
+            "catalog": "OZ-FOLD-CATALOG-001",
+            "section": "discovery",
+            "scenario": "discovery-04",
+            "encounter": "discovery-04.encounter.02",
+            "wires": [
+              "wire0",
+              "wire1"
+            ],
+            "items": [
+              "discovery-04.tx.01-02",
+              "discovery-04.tx.02-02"
+            ],
+            "active": [
+              {
+                "txId": "discovery-04.tx.01-02",
+                "wire": "wire0",
+                "persona": "u1",
+                "human": "discovery-04.human.you",
+                "pin": "city",
+                "domain": "demo.metro",
+                "topic": "demo.topic.guitar",
+                "role": "learning",
+                "part": "EXPLORE",
+                "mode": "VIRTUAL"
+              },
+              {
+                "txId": "discovery-04.tx.02-02",
+                "wire": "wire1",
+                "persona": "a",
+                "human": "discovery-04.human.a",
+                "pin": "city",
+                "domain": "demo.metro",
+                "topic": "demo.topic.guitar",
+                "role": "expertise",
+                "part": "EXPLORE",
+                "mode": "VIRTUAL"
+              }
+            ]
+          },
+          "notes": [],
+          "durationMs": 3600,
+          "stages": [
+            {
+              "id": "participation",
+              "label": "Συμμετοχή",
+              "durationMs": 1200,
+              "edges": [
+                {
+                  "from": "persona-u1",
+                  "to": "pin-city",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-a",
+                  "to": "pin-city",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Διαφορετικοί λόγοι συμμετοχής.",
+                "detail": "Ο καθένας φέρνει δικό του θέμα, ρόλο, περιοχή και τρόπο συμμετοχής."
+              }
+            },
+            {
+              "id": "possibility",
+              "label": "Ευκαιρία",
+              "durationMs": 2400,
+              "edges": [
+                {
+                  "from": "persona-u1",
+                  "to": "pin-city",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-a",
+                  "to": "pin-city",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-u1",
+                  "to": "encounter-topic",
+                  "state": "match"
+                },
+                {
+                  "from": "persona-a",
+                  "to": "encounter-topic",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "Η Ντάνα παίζει κιθάρα.",
+                "detail": "Άλλαξε το θέμα και τώρα μαθαίνεις εσύ. Η Ντάνα προσφέρει την εμπειρία της."
+              }
+            }
+          ]
+        }
+      ],
+      "source": {
+        "catalog": "OZ-FOLD-CATALOG-001",
+        "section": "discovery",
+        "scenario": "discovery-04",
+        "configuration": {
+          "seed": 1289,
+          "personas": [
+            {
+              "id": "u1",
+              "color": "#e4d59e",
+              "side": "left",
+              "face": null,
+              "variant": 0,
+              "owner": "you",
+              "index": 1,
+              "labelKey": "discovery-04.persona.u1.name"
+            },
+            {
+              "id": "a",
+              "color": "#b7cda7",
+              "side": "right",
+              "face": 4,
+              "variant": 3,
+              "owner": "a",
+              "index": 1,
+              "labelKey": "discovery-04.persona.a.name"
+            }
+          ],
+          "pins": [
+            {
+              "id": "city",
+              "land": "cafe",
+              "icon": "",
+              "r": 0.3,
+              "labelKey": "discovery-04.pin.city.label"
+            }
+          ],
+          "order": [
+            "city"
+          ],
+          "links": [
+            {
+              "id": "wire0",
+              "person": "u1",
+              "pin": "city",
+              "side": "left",
+              "items": [
+                {
+                  "what": "ITALIAN",
+                  "role": "offering",
+                  "sym": "learn",
+                  "color": "#8cd4e9",
+                  "mode": "VIRTUAL",
+                  "refinement": "EXPERTISE",
+                  "txId": "discovery-04.tx.01-01",
+                  "topicId": "demo.topic.italian",
+                  "interest": "EXPLORE",
+                  "participation": "VIRTUAL"
+                },
+                {
+                  "what": "GUITAR",
+                  "role": "exploring",
+                  "sym": "learn",
+                  "color": "#8cd4e9",
+                  "mode": "VIRTUAL",
+                  "refinement": "LEARNING",
+                  "txId": "discovery-04.tx.01-02",
+                  "topicId": "demo.topic.guitar",
+                  "interest": "EXPLORE",
+                  "participation": "VIRTUAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "discovery-04.human.you"
+            },
+            {
+              "id": "wire1",
+              "person": "a",
+              "pin": "city",
+              "side": "right",
+              "items": [
+                {
+                  "what": "ITALIAN",
+                  "role": "exploring",
+                  "sym": "learn",
+                  "color": "#8cd4e9",
+                  "mode": "VIRTUAL",
+                  "refinement": "LEARNING",
+                  "txId": "discovery-04.tx.02-01",
+                  "topicId": "demo.topic.italian",
+                  "interest": "EXPLORE",
+                  "participation": "VIRTUAL"
+                },
+                {
+                  "what": "GUITAR",
+                  "role": "offering",
+                  "sym": "learn",
+                  "color": "#8cd4e9",
+                  "mode": "VIRTUAL",
+                  "refinement": "EXPERTISE",
+                  "txId": "discovery-04.tx.02-02",
+                  "topicId": "demo.topic.guitar",
+                  "interest": "EXPLORE",
+                  "participation": "VIRTUAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "discovery-04.human.a"
+            }
+          ],
+          "extended": "gallery",
+          "reveal": true,
+          "catalogId": "discovery-04",
+          "editorial": {
+            "title_key": "discovery-04.title",
+            "caption_key": "discovery-04.caption",
+            "secondary_caption_key": "discovery-04.secondary-caption",
+            "story_key": "discovery-04.story",
+            "realization_key": "discovery-04.realization",
+            "selection_reason_key": "discovery-04.selection-reason",
+            "accessible_summary_key": "discovery-04.accessible-summary"
+          },
+          "encounterOrder": [
+            {
+              "id": "discovery-04.encounter.01",
+              "items": [
+                "discovery-04.tx.01-01",
+                "discovery-04.tx.02-01"
+              ],
+              "wires": [
+                "wire0",
+                "wire1"
+              ]
+            },
+            {
+              "id": "discovery-04.encounter.02",
+              "items": [
+                "discovery-04.tx.01-02",
+                "discovery-04.tx.02-02"
+              ],
+              "wires": [
+                "wire0",
+                "wire1"
+              ]
+            }
+          ]
+        },
+        "editorial": {
+          "title": "Teach, then learn",
+          "caption": "You may have something to offer each other.",
+          "secondary_caption": "Illustrative possibilities · not live participants.",
+          "story": "You offer Italian expertise and want to learn guitar. Dana wants Italian guidance and can explain guitar. A second Topic reverses who has the knowledge.",
+          "realization": "Changing the Topic or role can reveal a different reason to meet the same person.",
+          "selection_reason": "The role reversal is specific, economical and visually legible with just two participants.",
+          "accessible_summary": "You offer Italian expertise and want to learn guitar. Dana wants Italian guidance and can explain guitar. A second Topic reverses who has the knowledge. This is a fictional illustration, not live network activity."
+        },
+        "humanLabels": {
+          "you": "You",
+          "a": "Dana"
+        },
+        "personaLabels": {
+          "u1": "You",
+          "a": "Dana"
+        },
+        "placeLabels": {
+          "city": "My city"
+        },
+        "branches": [],
+        "participation": [
+          {
+            "txId": "discovery-04.tx.01-01",
+            "wire": "wire0",
+            "persona": "u1",
+            "human": "discovery-04.human.you",
+            "pin": "city",
+            "domain": "demo.metro",
+            "topic": "demo.topic.italian",
+            "role": "expertise",
+            "part": "EXPLORE",
+            "mode": "VIRTUAL"
+          },
+          {
+            "txId": "discovery-04.tx.01-02",
+            "wire": "wire0",
+            "persona": "u1",
+            "human": "discovery-04.human.you",
+            "pin": "city",
+            "domain": "demo.metro",
+            "topic": "demo.topic.guitar",
+            "role": "learning",
+            "part": "EXPLORE",
+            "mode": "VIRTUAL"
+          },
+          {
+            "txId": "discovery-04.tx.02-01",
+            "wire": "wire1",
+            "persona": "a",
+            "human": "discovery-04.human.a",
+            "pin": "city",
+            "domain": "demo.metro",
+            "topic": "demo.topic.italian",
+            "role": "learning",
+            "part": "EXPLORE",
+            "mode": "VIRTUAL"
+          },
+          {
+            "txId": "discovery-04.tx.02-02",
+            "wire": "wire1",
+            "persona": "a",
+            "human": "discovery-04.human.a",
+            "pin": "city",
+            "domain": "demo.metro",
+            "topic": "demo.topic.guitar",
+            "role": "expertise",
+            "part": "EXPLORE",
+            "mode": "VIRTUAL"
+          }
+        ],
+        "interaction": {
+          "scenarioTabs": "Proposition selector, same source catalog IDs",
+          "encounterTimeline": "Ordered scenario chooser with matched participants and timed stages",
+          "pinAndPersonaFocus": "Selectable graph nodes and their relevant connections",
+          "pause": "Page content play and pause control while tickers continue"
+        }
+      }
+    }
+  ]
+}

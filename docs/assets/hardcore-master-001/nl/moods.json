@@ -1,0 +1,653 @@
+{
+  "id": "moods",
+  "route": "/nl/moods/",
+  "label": "Stemmingen",
+  "propositions": [
+    {
+      "id": "different-response",
+      "label": "Hetzelfde moment",
+      "headline": [
+        "Een rustig gesprek.",
+        "Twee manieren om te voelen."
+      ],
+      "description": "Hetzelfde moment kan heel verschillend overkomen.",
+      "skin": "nosy",
+      "explore": {
+        "href": "/nl/moods/#editorial-content",
+        "label": "Verken wat een stemming verandert"
+      },
+      "scenarios": [
+        {
+          "id": "nosy",
+          "label": "🔍Nieuwsgierig",
+          "scope": "concept",
+          "map": 0,
+          "context": "Een groepschat valt stil.",
+          "identities": [
+            "nosy"
+          ],
+          "nodes": [
+            {
+              "id": "moment",
+              "kind": "topic",
+              "label": "Rustige groepschat",
+              "x": 24,
+              "y": 52,
+              "detail": "Een groepschat valt stil."
+            },
+            {
+              "id": "choice",
+              "kind": "persona",
+              "label": "Jouw antwoord",
+              "x": 64,
+              "y": 29,
+              "detail": "Vraag wat er is gebeurd",
+              "href": "/nl/moods/nosy/",
+              "identity": "nosy"
+            },
+            {
+              "id": "direction",
+              "kind": "possibility",
+              "label": "Vraag wat er is gebeurd",
+              "x": 74,
+              "y": 74,
+              "detail": "Nieuwsgierigheid komt eerst."
+            }
+          ],
+          "edges": [
+            {
+              "from": "moment",
+              "to": "choice",
+              "state": "possible"
+            },
+            {
+              "from": "choice",
+              "to": "direction",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Wacht, wat heb ik gemist? Vertel.",
+            "detail": "Nieuwsgierigheid komt eerst.",
+            "href": "/nl/moods/nosy/"
+          },
+          "source": {
+            "html": "/moods/index.html [data-oz33-micro=\"mood\"]",
+            "option": "0",
+            "identity": "nosy",
+            "identityHref": "/moods/nosy/"
+          }
+        },
+        {
+          "id": "locked-in",
+          "label": "🎯Gefocust",
+          "scope": "concept",
+          "map": 1,
+          "context": "Een groepschat valt stil.",
+          "identities": [
+            "locked-in"
+          ],
+          "nodes": [
+            {
+              "id": "moment",
+              "kind": "topic",
+              "label": "Rustige groepschat",
+              "x": 24,
+              "y": 52,
+              "detail": "Een groepschat valt stil."
+            },
+            {
+              "id": "choice",
+              "kind": "persona",
+              "label": "Jouw antwoord",
+              "x": 64,
+              "y": 29,
+              "detail": "Hou je aandacht erbij",
+              "href": "/nl/moods/locked-in/",
+              "identity": "locked-in"
+            },
+            {
+              "id": "direction",
+              "kind": "possibility",
+              "label": "Hou je aandacht erbij",
+              "x": 74,
+              "y": 74,
+              "detail": "Rust kan een welkome pauze zijn."
+            }
+          ],
+          "edges": [
+            {
+              "from": "moment",
+              "to": "choice",
+              "state": "possible"
+            },
+            {
+              "from": "choice",
+              "to": "direction",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Perfect. Geen afleiding meer.",
+            "detail": "Rust kan een welkome pauze zijn.",
+            "href": "/nl/moods/locked-in/"
+          },
+          "source": {
+            "html": "/moods/index.html [data-oz33-micro=\"mood\"]",
+            "option": "1",
+            "identity": "locked-in",
+            "identityHref": "/moods/locked-in/"
+          }
+        }
+      ]
+    },
+    {
+      "id": "room-for-feeling",
+      "label": "Hoe het voelt",
+      "headline": [
+        "Neem de stemming van vandaag mee",
+        "die je hebt."
+      ],
+      "description": "Speel, maak of zit samen op een manier die bij jullie energie past.",
+      "skin": "soft",
+      "explore": {
+        "href": "/nl/moods/#editorial-content",
+        "label": "Bekijk alle uitgewerkte mogelijkheden"
+      },
+      "scenarios": [
+        {
+          "id": "spark-1",
+          "label": "Samen een track maken",
+          "scope": "concept",
+          "map": 0,
+          "context": "Een moeilijke dag",
+          "identities": [
+            "in-my-feels"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "Jij",
+              "x": 19,
+              "y": 32,
+              "detail": "Een moeilijke dag",
+              "identity": "in-my-feels"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Samen een track maken",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Amake-a-track-together"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "Een drummer",
+              "x": 81,
+              "y": 32,
+              "detail": "Muziek kan dat gevoel dragen"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Een drummer die het liedje hoort in jouw verschrikkelijke dag.",
+            "href": "/app/?topic=oz%3Aactivity%3Amake-a-track-together"
+          },
+          "source": {
+            "html": "/moods/index.html#spark-1",
+            "topicId": "oz:activity:make-a-track-together",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Amake-a-track-together"
+          },
+          "topic": "oz:activity:make-a-track-together"
+        },
+        {
+          "id": "spark-2",
+          "label": "Breng een nacht door onder de sterren",
+          "scope": "local",
+          "map": 1,
+          "context": "De muren komen op je af",
+          "identities": [
+            "itchy"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "Jij",
+              "x": 19,
+              "y": 32,
+              "detail": "De muren komen op je af",
+              "identity": "itchy"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Breng een nacht door onder de sterren",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Aspend-a-night-under-the-stars"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "Nog een nachtbraker",
+              "x": 81,
+              "y": 32,
+              "detail": "Diegene wil ook eens ergens anders heen"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Iemand om mee de stad uit te gaan als de muren op je af komen.",
+            "href": "/app/?topic=oz%3Aactivity%3Aspend-a-night-under-the-stars"
+          },
+          "source": {
+            "html": "/moods/index.html#spark-2",
+            "topicId": "oz:activity:spend-a-night-under-the-stars",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Aspend-a-night-under-the-stars"
+          },
+          "topic": "oz:activity:spend-a-night-under-the-stars"
+        },
+        {
+          "id": "spark-3",
+          "label": "Pottenbakken proberen",
+          "scope": "local",
+          "map": 2,
+          "context": "Ruimte voor een beetje rommel",
+          "identities": [
+            "soft"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "Jij",
+              "x": 19,
+              "y": 32,
+              "detail": "Ruimte voor een beetje rommel",
+              "identity": "soft"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Pottenbakken proberen",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Atry-pottery"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "Iemand anders met klei",
+              "x": 81,
+              "y": 32,
+              "detail": "Een rustig tempo is welkom"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Klei, gezelschap en alle vrijheid om iets heerlijk scheefs te maken.",
+            "href": "/app/?topic=oz%3Aactivity%3Atry-pottery"
+          },
+          "source": {
+            "html": "/moods/index.html#spark-3",
+            "topicId": "oz:activity:try-pottery",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Atry-pottery"
+          },
+          "topic": "oz:activity:try-pottery"
+        },
+        {
+          "id": "spark-4",
+          "label": "Een spontaan potje basketbal spelen",
+          "scope": "local",
+          "map": 3,
+          "context": "Energie over",
+          "identities": [
+            "heated"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "Jij",
+              "x": 19,
+              "y": 32,
+              "detail": "Energie over",
+              "identity": "heated"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Een spontaan potje basketbal spelen",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Aplay-pickup-basketball"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "Nog een speler",
+              "x": 81,
+              "y": 32,
+              "detail": "Ze willen een heel veld"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Een heel veld voor al die ongebruikte energie.",
+            "href": "/app/?topic=oz%3Aactivity%3Aplay-pickup-basketball"
+          },
+          "source": {
+            "html": "/moods/index.html#spark-4",
+            "topicId": "oz:activity:play-pickup-basketball",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Aplay-pickup-basketball"
+          },
+          "topic": "oz:activity:play-pickup-basketball"
+        }
+      ]
+    },
+    {
+      "id": "the-energy-you-bring",
+      "label": "Een andere energie",
+      "headline": [
+        "Verander het gevoel.",
+        "Verander de ontmoeting."
+      ],
+      "description": "Met een onderwerp heb je een reden om er te zijn. Een stemming geeft een voorproefje van hoe de ontmoeting kan voelen.",
+      "skin": "yolo",
+      "explore": {
+        "href": "/nl/moods/#editorial-content",
+        "label": "Bekijk alle uitgewerkte mogelijkheden"
+      },
+      "scenarios": [
+        {
+          "id": "spark-5",
+          "label": "Samen een ongemakkelijke stilte delen",
+          "scope": "local",
+          "map": 0,
+          "context": "Stilte mag er zijn",
+          "identities": [
+            "soft"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "Jij",
+              "x": 19,
+              "y": 32,
+              "detail": "Stilte mag er zijn",
+              "identity": "soft"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Samen een ongemakkelijke stilte delen",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Ashare-an-awkward-silence"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "Gezelschap op een bankje",
+              "x": 81,
+              "y": 32,
+              "detail": "Ze laten de stilte bestaan"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Gezelschap op een bankje dat de stilte niet meteen wil vullen.",
+            "href": "/app/?topic=oz%3Aactivity%3Ashare-an-awkward-silence"
+          },
+          "source": {
+            "html": "/moods/index.html#spark-5",
+            "topicId": "oz:activity:share-an-awkward-silence",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Ashare-an-awkward-silence"
+          },
+          "topic": "oz:activity:share-an-awkward-silence"
+        },
+        {
+          "id": "spark-6",
+          "label": "Pitch mij een filmidee",
+          "scope": "concept",
+          "map": 1,
+          "context": "Een verhaal heeft publiek nodig",
+          "identities": [
+            "delulu"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "Jij",
+              "x": 19,
+              "y": 32,
+              "detail": "Een verhaal heeft publiek nodig",
+              "identity": "delulu"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Pitch mij een filmidee",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Apitch-me-a-movie"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "Een filmliefhebber",
+              "x": 81,
+              "y": 32,
+              "detail": "Ze maken ruimte voor een eerste voorstel"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Publiek voor de film die je in de bus hebt bedacht.",
+            "href": "/app/?topic=oz%3Aactivity%3Apitch-me-a-movie"
+          },
+          "source": {
+            "html": "/moods/index.html#spark-6",
+            "topicId": "oz:activity:pitch-me-a-movie",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Apitch-me-a-movie"
+          },
+          "topic": "oz:activity:pitch-me-a-movie"
+        },
+        {
+          "id": "spark-7",
+          "label": "Oude meubels opknappen",
+          "scope": "local",
+          "map": 2,
+          "context": "Een klus om in op te gaan",
+          "identities": [
+            "locked-in"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "Jij",
+              "x": 19,
+              "y": 32,
+              "detail": "Een klus om in op te gaan",
+              "identity": "locked-in"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Oude meubels opknappen",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Arestore-old-furniture"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "Iemand die meubels opknapt",
+              "x": 81,
+              "y": 32,
+              "detail": "Ze maken graag een hele middag tijd voor de klus"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Twee mensen, één vernielde stoel en een middag die voldoening geeft.",
+            "href": "/app/?topic=oz%3Aactivity%3Arestore-old-furniture"
+          },
+          "source": {
+            "html": "/moods/index.html#spark-7",
+            "topicId": "oz:activity:restore-old-furniture",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Arestore-old-furniture"
+          },
+          "topic": "oz:activity:restore-old-furniture"
+        },
+        {
+          "id": "spark-8",
+          "label": "Laat me lachen",
+          "scope": "concept",
+          "map": 3,
+          "context": "Jij weet iets terug te zeggen",
+          "identities": [
+            "gremlin"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "Jij",
+              "x": 19,
+              "y": 32,
+              "detail": "Jij weet iets terug te zeggen",
+              "identity": "gremlin"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Laat me lachen",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Amake-me-laugh"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "Iemand met hetzelfde gevoel voor humor",
+              "x": 81,
+              "y": 32,
+              "detail": "Ze pakken het ritme op"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Iemand wiens lach vanzelf een gevat antwoord bij je losmaakt.",
+            "href": "/app/?topic=oz%3Aactivity%3Amake-me-laugh"
+          },
+          "source": {
+            "html": "/moods/index.html#spark-8",
+            "topicId": "oz:activity:make-me-laugh",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Amake-me-laugh"
+          },
+          "topic": "oz:activity:make-me-laugh"
+        }
+      ]
+    }
+  ],
+  "timing": {
+    "scenarioMs": 2000,
+    "propositionMs": 6000
+  }
+}

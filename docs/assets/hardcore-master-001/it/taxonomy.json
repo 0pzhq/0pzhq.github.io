@@ -1,0 +1,1161 @@
+{
+  "id": "taxonomy",
+  "route": "/it/taxonomy/",
+  "label": "Mondo di possibilità",
+  "propositions": [
+    {
+      "id": "follow-the-branch",
+      "label": "Approfondisci un argomento",
+      "headline": [
+        "Comincia da un argomento.",
+        "Arriva a qualcosa da fare."
+      ],
+      "skin": "exploring",
+      "description": "Passa da una categoria ampia a qualcosa che ti dia una vera ragione per incontrarti.",
+      "explore": {
+        "href": "/it/opportunities/build-something-together/",
+        "label": "Esplora qualcosa che puoi costruire"
+      },
+      "scenarios": [
+        {
+          "id": "follow-the-branch-illustration",
+          "label": "Approfondisci l'argomento.",
+          "scope": "concept",
+          "map": 1,
+          "context": "Da una categoria a un motivo concreto per incontrarsi",
+          "topic": {
+            "id": "oz:activity:sail-somewhere",
+            "label": "Andare da qualche parte in barca a vela",
+            "href": "/it/world-of-possibilities/travel-places/#scene-b3f0a07307a834db"
+          },
+          "identities": [
+            "exploring"
+          ],
+          "nodes": [
+            {
+              "id": "area",
+              "kind": "step",
+              "label": "Mondo di possibilità",
+              "x": 50,
+              "y": 12
+            },
+            {
+              "id": "tech",
+              "kind": "topic",
+              "label": "Tecnologia",
+              "x": 20,
+              "y": 47,
+              "href": "/it/world-of-possibilities/technology/"
+            },
+            {
+              "id": "travel",
+              "kind": "topic",
+              "label": "Viaggi e luoghi",
+              "x": 80,
+              "y": 46
+            },
+            {
+              "id": "make",
+              "kind": "opportunity",
+              "label": "Costruite insieme",
+              "x": 21,
+              "y": 80,
+              "href": "/it/opportunities/build-something-together/"
+            },
+            {
+              "id": "sail",
+              "kind": "opportunity",
+              "label": "Compagnia per una veleggiata",
+              "x": 78,
+              "y": 79,
+              "href": "/it/world-of-possibilities/travel-places/#scene-b3f0a07307a834db"
+            }
+          ],
+          "edges": [
+            {
+              "from": "area",
+              "to": "tech",
+              "label": "Segui",
+              "state": "possible"
+            },
+            {
+              "from": "area",
+              "to": "travel",
+              "label": "Un altro ingresso",
+              "state": "possible"
+            },
+            {
+              "from": "tech",
+              "to": "make",
+              "label": "Entra nel dettaglio",
+              "state": "match"
+            },
+            {
+              "from": "travel",
+              "to": "sail",
+              "label": "Entra nel dettaglio",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "Un velista. Un'altra isola.",
+            "detail": "Un altro ramo può portare a un motivo preciso per incontrarsi, come un velista in cerca di compagnia.",
+            "href": "/it/world-of-possibilities/travel-places/#scene-b3f0a07307a834db"
+          },
+          "notes": [
+            "Un marinaio che cerca compagnia per raggiungere la prossima isola."
+          ],
+          "stages": [
+            {
+              "id": "category",
+              "label": "Apri una categoria principale",
+              "nodes": [
+                {
+                  "id": "area",
+                  "kind": "step",
+                  "label": "Mondo di possibilità",
+                  "x": 50,
+                  "y": 12
+                },
+                {
+                  "id": "tech",
+                  "kind": "topic",
+                  "label": "Tecnologia",
+                  "x": 20,
+                  "y": 47,
+                  "href": "/it/world-of-possibilities/technology/"
+                },
+                {
+                  "id": "travel",
+                  "kind": "topic",
+                  "label": "Viaggi e luoghi",
+                  "x": 80,
+                  "y": 46
+                }
+              ],
+              "edges": [
+                {
+                  "from": "area",
+                  "to": "tech",
+                  "label": "Segui",
+                  "state": "possible"
+                },
+                {
+                  "from": "area",
+                  "to": "travel",
+                  "label": "Un altro ingresso",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Scegli un argomento ampio.",
+                "detail": "Tecnologia o Viaggi e luoghi aprono un altro insieme di rami."
+              }
+            },
+            {
+              "id": "branch",
+              "label": "Segui la pista più a fondo",
+              "nodes": [
+                {
+                  "id": "area",
+                  "kind": "step",
+                  "label": "Mondo di possibilità",
+                  "x": 50,
+                  "y": 12
+                },
+                {
+                  "id": "tech",
+                  "kind": "topic",
+                  "label": "Tecnologia",
+                  "x": 20,
+                  "y": 47,
+                  "href": "/it/world-of-possibilities/technology/"
+                },
+                {
+                  "id": "travel",
+                  "kind": "topic",
+                  "label": "Viaggi e luoghi",
+                  "x": 80,
+                  "y": 46
+                },
+                {
+                  "id": "make",
+                  "kind": "opportunity",
+                  "label": "Costruite insieme",
+                  "x": 21,
+                  "y": 80,
+                  "href": "/it/opportunities/build-something-together/"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "area",
+                  "to": "tech",
+                  "label": "Segui",
+                  "state": "possible"
+                },
+                {
+                  "from": "area",
+                  "to": "travel",
+                  "label": "Un altro ingresso",
+                  "state": "possible"
+                },
+                {
+                  "from": "tech",
+                  "to": "make",
+                  "label": "Entra nel dettaglio",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "Rendi concreto l'argomento.",
+                "detail": "La tecnologia può portare a un'attività che qualcun altro vuole fare con te."
+              }
+            },
+            {
+              "id": "specific",
+              "label": "Trova un motivo per incontrarti",
+              "nodes": [
+                {
+                  "id": "area",
+                  "kind": "step",
+                  "label": "Mondo di possibilità",
+                  "x": 50,
+                  "y": 12
+                },
+                {
+                  "id": "tech",
+                  "kind": "topic",
+                  "label": "Tecnologia",
+                  "x": 20,
+                  "y": 47,
+                  "href": "/it/world-of-possibilities/technology/"
+                },
+                {
+                  "id": "travel",
+                  "kind": "topic",
+                  "label": "Viaggi e luoghi",
+                  "x": 80,
+                  "y": 46
+                },
+                {
+                  "id": "make",
+                  "kind": "opportunity",
+                  "label": "Costruite insieme",
+                  "x": 21,
+                  "y": 80,
+                  "href": "/it/opportunities/build-something-together/"
+                },
+                {
+                  "id": "sail",
+                  "kind": "opportunity",
+                  "label": "Compagnia per una veleggiata",
+                  "x": 78,
+                  "y": 79,
+                  "href": "/it/world-of-possibilities/travel-places/#scene-b3f0a07307a834db"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "area",
+                  "to": "tech",
+                  "label": "Segui",
+                  "state": "possible"
+                },
+                {
+                  "from": "area",
+                  "to": "travel",
+                  "label": "Un altro ingresso",
+                  "state": "possible"
+                },
+                {
+                  "from": "tech",
+                  "to": "make",
+                  "label": "Entra nel dettaglio",
+                  "state": "match"
+                },
+                {
+                  "from": "travel",
+                  "to": "sail",
+                  "label": "Entra nel dettaglio",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "Un velista. Un'altra isola.",
+                "detail": "Un altro ramo può portare a un motivo preciso per incontrarsi, come un velista in cerca di compagnia.",
+                "href": "/it/world-of-possibilities/travel-places/#scene-b3f0a07307a834db"
+              }
+            }
+          ],
+          "source": {
+            "route": "/taxonomy/",
+            "dom": "template[data-fold-template='0']",
+            "legacyQuestion": "What is hiding inside technology?",
+            "legacyTitle": "Follow the subject deeper.",
+            "legacyExplanation": "Go from a broad category to something that gives you a real reason to meet.",
+            "legacyExplore": "/opportunities/build-something-together/",
+            "legacyScenario": {
+              "id": "oz:activity:sail-somewhere",
+              "href": "/world-of-possibilities/travel-places/#scene-b3f0a07307a834db",
+              "label": "A sailor who needs company for the next island.",
+              "anchor": "scene-b3f0a07307a834db"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "make-something",
+      "label": "Crea qualcosa",
+      "headline": [
+        "Un'idea può trovarti",
+        "mentre ti guardi intorno."
+      ],
+      "skin": "yolo",
+      "description": "Non devi trovare l’idea prima di entrare in OZ.",
+      "explore": {
+        "href": "/it/opportunities/play-games-together/",
+        "label": "Esplorate giochi insieme"
+      },
+      "scenarios": [
+        {
+          "id": "make-something-illustration",
+          "label": "Crea invece di consumare.",
+          "scope": "concept",
+          "map": 3,
+          "context": "Esplorare può portarti a un'attività a cui non avevi mai pensato",
+          "topic": {
+            "id": "oz:activity:learn-a-dance",
+            "label": "Imparare un ballo",
+            "href": "/it/opportunities/share-your-curiosity/try-it-together/#scene-77eeefb7e896df67"
+          },
+          "identities": [],
+          "nodes": [
+            {
+              "id": "source",
+              "kind": "step",
+              "label": "Esplora un ramo",
+              "x": 50,
+              "y": 14
+            },
+            {
+              "id": "play",
+              "kind": "topic",
+              "label": "Giocate insieme",
+              "x": 21,
+              "y": 47,
+              "href": "/it/opportunities/play-games-together/"
+            },
+            {
+              "id": "dance",
+              "kind": "topic",
+              "label": "Impara un ballo",
+              "x": 79,
+              "y": 48,
+              "href": "/it/opportunities/share-your-curiosity/try-it-together/#scene-77eeefb7e896df67"
+            },
+            {
+              "id": "partner",
+              "kind": "opportunity",
+              "label": "Trova un partner per il tango",
+              "x": 75,
+              "y": 79
+            }
+          ],
+          "edges": [
+            {
+              "from": "source",
+              "to": "play",
+              "label": "Prova un ramo",
+              "state": "possible"
+            },
+            {
+              "from": "source",
+              "to": "dance",
+              "label": "Trova un'altra attività",
+              "state": "possible"
+            },
+            {
+              "from": "dance",
+              "to": "partner",
+              "label": "Condividi l'attività",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "Trova qualcuno con cui provare.",
+            "detail": "L'attività può essere imparare un ballo con chi vuole provarlo a sua volta.",
+            "href": "/it/opportunities/share-your-curiosity/try-it-together/#scene-77eeefb7e896df67"
+          },
+          "notes": [
+            "Un partner di tango capace di rendere pericoloso persino camminare."
+          ],
+          "stages": [
+            {
+              "id": "explore",
+              "label": "Scegli un ramo",
+              "nodes": [
+                {
+                  "id": "source",
+                  "kind": "step",
+                  "label": "Esplora un ramo",
+                  "x": 50,
+                  "y": 14
+                },
+                {
+                  "id": "play",
+                  "kind": "topic",
+                  "label": "Giocate insieme",
+                  "x": 21,
+                  "y": 47,
+                  "href": "/it/opportunities/play-games-together/"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "source",
+                  "to": "play",
+                  "label": "Prova un ramo",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Comincia da ciò che attira il tuo sguardo.",
+                "detail": "Puoi esplorare un gioco prima di avere un'idea per uno tuo."
+              }
+            },
+            {
+              "id": "notice",
+              "label": "Spunta un'attività",
+              "nodes": [
+                {
+                  "id": "source",
+                  "kind": "step",
+                  "label": "Esplora un ramo",
+                  "x": 50,
+                  "y": 14
+                },
+                {
+                  "id": "play",
+                  "kind": "topic",
+                  "label": "Giocate insieme",
+                  "x": 21,
+                  "y": 47,
+                  "href": "/it/opportunities/play-games-together/"
+                },
+                {
+                  "id": "dance",
+                  "kind": "topic",
+                  "label": "Impara un ballo",
+                  "x": 79,
+                  "y": 48,
+                  "href": "/it/opportunities/share-your-curiosity/try-it-together/#scene-77eeefb7e896df67"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "source",
+                  "to": "play",
+                  "label": "Prova un ramo",
+                  "state": "possible"
+                },
+                {
+                  "from": "source",
+                  "to": "dance",
+                  "label": "Trova un'altra attività",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Fai spazio a una sorpresa.",
+                "detail": "Un altro ramo potrebbe offrire un'attività più inattesa."
+              }
+            },
+            {
+              "id": "act",
+              "label": "Incontratevi per farlo insieme",
+              "nodes": [
+                {
+                  "id": "source",
+                  "kind": "step",
+                  "label": "Esplora un ramo",
+                  "x": 50,
+                  "y": 14
+                },
+                {
+                  "id": "play",
+                  "kind": "topic",
+                  "label": "Giocate insieme",
+                  "x": 21,
+                  "y": 47,
+                  "href": "/it/opportunities/play-games-together/"
+                },
+                {
+                  "id": "dance",
+                  "kind": "topic",
+                  "label": "Impara un ballo",
+                  "x": 79,
+                  "y": 48,
+                  "href": "/it/opportunities/share-your-curiosity/try-it-together/#scene-77eeefb7e896df67"
+                },
+                {
+                  "id": "partner",
+                  "kind": "opportunity",
+                  "label": "Trova un partner per il tango",
+                  "x": 75,
+                  "y": 79
+                }
+              ],
+              "edges": [
+                {
+                  "from": "source",
+                  "to": "play",
+                  "label": "Prova un ramo",
+                  "state": "possible"
+                },
+                {
+                  "from": "source",
+                  "to": "dance",
+                  "label": "Trova un'altra attività",
+                  "state": "possible"
+                },
+                {
+                  "from": "dance",
+                  "to": "partner",
+                  "label": "Condividi l'attività",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "Trova qualcuno con cui provare.",
+                "detail": "L'attività può essere imparare un ballo con chi vuole provarlo a sua volta.",
+                "href": "/it/opportunities/share-your-curiosity/try-it-together/#scene-77eeefb7e896df67"
+              }
+            }
+          ],
+          "source": {
+            "route": "/taxonomy/",
+            "dom": "template[data-fold-template='1']",
+            "legacyQuestion": "Ever wanted to invent something?",
+            "legacyTitle": "Create, rather than consume.",
+            "legacyExplanation": "You do not have to find the idea before you enter OZ.",
+            "legacyExplore": "/opportunities/play-games-together/",
+            "legacyScenario": {
+              "id": "oz:activity:learn-a-dance",
+              "href": "/opportunities/share-your-curiosity/try-it-together/#scene-77eeefb7e896df67",
+              "label": "A tango partner who can make walking feel dangerous.",
+              "anchor": "scene-77eeefb7e896df67"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "a-small-curiosity",
+      "label": "Segui una piccola curiosità",
+      "headline": [
+        "Un progetto al tavolo di cucina.",
+        "Una possibilità più grande."
+      ],
+      "skin": "nosy",
+      "description": "A volte un’attività specifica sembra entusiasmante solo quando la vedi.",
+      "explore": {
+        "href": "/it/interests/",
+        "label": "Sfoglia gli interessi"
+      },
+      "scenarios": [
+        {
+          "id": "a-small-curiosity-illustration",
+          "label": "Segui una piccola curiosità.",
+          "scope": "concept",
+          "map": 2,
+          "context": "Un argomento diventa interessante quando vedi l'attività",
+          "topic": {
+            "id": "oz:activity:find-a-cofounder",
+            "label": "Trovare un cofondatore",
+            "href": "/it/opportunities/find-a-cofounder/#scene-37aa715efc0dab49"
+          },
+          "identities": [
+            "nosy"
+          ],
+          "nodes": [
+            {
+              "id": "left",
+              "kind": "person",
+              "label": "Una persona con un prototipo",
+              "x": 18,
+              "y": 24
+            },
+            {
+              "id": "right",
+              "kind": "person",
+              "label": "Possibile socio fondatore",
+              "x": 82,
+              "y": 23
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "L'idea di una piccola fabbrica",
+              "x": 50,
+              "y": 48,
+              "href": "/it/opportunities/find-a-cofounder/#scene-37aa715efc0dab49"
+            },
+            {
+              "id": "result",
+              "kind": "opportunity",
+              "label": "Esplorate insieme un'idea d'impresa",
+              "x": 50,
+              "y": 79
+            }
+          ],
+          "edges": [
+            {
+              "from": "left",
+              "to": "topic",
+              "label": "Il loro motivo",
+              "state": "possible"
+            },
+            {
+              "from": "right",
+              "to": "topic",
+              "label": "Il loro motivo",
+              "state": "possible"
+            },
+            {
+              "from": "topic",
+              "to": "result",
+              "label": "Insieme",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "Scopri che cosa può diventare l'idea.",
+            "detail": "Una persona da un altro angolo del catalogo vede nel tuo prototipo una piccola fabbrica.",
+            "href": "/it/opportunities/find-a-cofounder/#scene-37aa715efc0dab49"
+          },
+          "notes": [
+            "Un cofondatore che vede una piccola fabbrica nel prototipo sul tavolo della tua cucina."
+          ],
+          "stages": [
+            {
+              "id": "start",
+              "label": "Un lato della storia",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "Una persona con un prototipo",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "L'idea di una piccola fabbrica",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/it/opportunities/find-a-cofounder/#scene-37aa715efc0dab49"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "Il loro motivo",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Un motivo per farsi avanti.",
+                "detail": "A volte un'attività diventa interessante solo quando trovi un esempio concreto."
+              }
+            },
+            {
+              "id": "reveal",
+              "label": "Un motivo compatibile",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "Una persona con un prototipo",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "right",
+                  "kind": "person",
+                  "label": "Possibile socio fondatore",
+                  "x": 82,
+                  "y": 23
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "L'idea di una piccola fabbrica",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/it/opportunities/find-a-cofounder/#scene-37aa715efc0dab49"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "Il loro motivo",
+                  "state": "possible"
+                },
+                {
+                  "from": "right",
+                  "to": "topic",
+                  "label": "Il loro motivo",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Fa al caso tuo un'altra persona.",
+                "detail": "Qualcun altro può vedere una possibilità nel prototipo che stai già esplorando."
+              }
+            },
+            {
+              "id": "opportunity",
+              "label": "Che cosa diventa possibile",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "Una persona con un prototipo",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "right",
+                  "kind": "person",
+                  "label": "Possibile socio fondatore",
+                  "x": 82,
+                  "y": 23
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "L'idea di una piccola fabbrica",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/it/opportunities/find-a-cofounder/#scene-37aa715efc0dab49"
+                },
+                {
+                  "id": "result",
+                  "kind": "opportunity",
+                  "label": "Esplorate insieme un'idea d'impresa",
+                  "x": 50,
+                  "y": 79
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "Il loro motivo",
+                  "state": "possible"
+                },
+                {
+                  "from": "right",
+                  "to": "topic",
+                  "label": "Il loro motivo",
+                  "state": "possible"
+                },
+                {
+                  "from": "topic",
+                  "to": "result",
+                  "label": "Insieme",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "Scopri che cosa può diventare l'idea.",
+                "detail": "Una persona da un altro angolo del catalogo vede nel tuo prototipo una piccola fabbrica.",
+                "href": "/it/opportunities/find-a-cofounder/#scene-37aa715efc0dab49"
+              }
+            }
+          ],
+          "source": {
+            "route": "/taxonomy/",
+            "dom": "template[data-fold-template='2']",
+            "legacyQuestion": "What do you not know you love yet?",
+            "legacyTitle": "Follow a small curiosity.",
+            "legacyExplanation": "Sometimes a specific activity sounds exciting only when you see it.",
+            "legacyExplore": "/interests/",
+            "legacyScenario": {
+              "id": "oz:activity:find-a-cofounder",
+              "href": "/opportunities/find-a-cofounder/#scene-37aa715efc0dab49",
+              "label": "A cofounder who sees a small factory inside your kitchen-table prototype.",
+              "anchor": "scene-37aa715efc0dab49"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "seventeen-entrances",
+      "label": "Apri rami diversi",
+      "headline": [
+        "Diciassette ingressi.",
+        "Un motivo tutto tuo."
+      ],
+      "skin": "networking",
+      "description": "Da Persone e relazioni a Tecnologia, Arte e cultura e Apprendimento e idee. Questo è un piccolo esempio, non l’intero catalogo aggiornato.",
+      "explore": {
+        "href": "/it/discovery/",
+        "label": "Segui un percorso di scoperta"
+      },
+      "scenarios": [
+        {
+          "id": "seventeen-entrances-illustration",
+          "label": "17 ingressi principali. Sotto, tanti livelli.",
+          "scope": "concept",
+          "map": 2,
+          "context": "Un piccolo assaggio del catalogo OZ",
+          "topic": {
+            "id": "oz:od:60020601001000000",
+            "label": "Fossili",
+            "href": "/it/opportunities/get-outside/notice-more/#scene-95534f4a6e1451d2"
+          },
+          "identities": [],
+          "nodes": [
+            {
+              "id": "catalog",
+              "kind": "step",
+              "label": "17 ingressi principali",
+              "x": 50,
+              "y": 13
+            },
+            {
+              "id": "relationships",
+              "kind": "topic",
+              "label": "Persone e relazioni",
+              "x": 16,
+              "y": 45,
+              "href": "/it/world-of-possibilities/people-relationships/"
+            },
+            {
+              "id": "technology",
+              "kind": "topic",
+              "label": "Tecnologia",
+              "x": 50,
+              "y": 45,
+              "href": "/it/world-of-possibilities/technology/"
+            },
+            {
+              "id": "arts",
+              "kind": "topic",
+              "label": "Arte e cultura",
+              "x": 83,
+              "y": 45,
+              "href": "/it/world-of-possibilities/arts-culture/"
+            },
+            {
+              "id": "learning",
+              "kind": "topic",
+              "label": "Apprendimento e idee",
+              "x": 24,
+              "y": 78
+            },
+            {
+              "id": "fossils",
+              "kind": "opportunity",
+              "label": "Vai in cerca di fossili",
+              "x": 77,
+              "y": 78,
+              "href": "/it/opportunities/get-outside/notice-more/#scene-95534f4a6e1451d2"
+            }
+          ],
+          "edges": [
+            {
+              "from": "catalog",
+              "to": "relationships",
+              "label": "Un ingresso",
+              "state": "possible"
+            },
+            {
+              "from": "catalog",
+              "to": "technology",
+              "label": "Un ingresso",
+              "state": "possible"
+            },
+            {
+              "from": "catalog",
+              "to": "arts",
+              "label": "Un ingresso",
+              "state": "possible"
+            },
+            {
+              "from": "catalog",
+              "to": "learning",
+              "label": "Un ingresso",
+              "state": "possible"
+            },
+            {
+              "from": "learning",
+              "to": "fossils",
+              "label": "Un'attività d'esempio",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "Incontra chi sa sotto quali pietre guardare.",
+            "detail": "Un mondo ampio di Temi può portare a un invito molto concreto.",
+            "href": "/it/opportunities/get-outside/notice-more/#scene-95534f4a6e1451d2"
+          },
+          "notes": [
+            "Un cercatore di fossili che sa quali pietre voltare."
+          ],
+          "stages": [
+            {
+              "id": "overview",
+              "label": "Scopri alcuni ingressi",
+              "nodes": [
+                {
+                  "id": "catalog",
+                  "kind": "step",
+                  "label": "17 ingressi principali",
+                  "x": 50,
+                  "y": 13
+                },
+                {
+                  "id": "relationships",
+                  "kind": "topic",
+                  "label": "Persone e relazioni",
+                  "x": 16,
+                  "y": 45,
+                  "href": "/it/world-of-possibilities/people-relationships/"
+                },
+                {
+                  "id": "technology",
+                  "kind": "topic",
+                  "label": "Tecnologia",
+                  "x": 50,
+                  "y": 45,
+                  "href": "/it/world-of-possibilities/technology/"
+                },
+                {
+                  "id": "arts",
+                  "kind": "topic",
+                  "label": "Arte e cultura",
+                  "x": 83,
+                  "y": 45,
+                  "href": "/it/world-of-possibilities/arts-culture/"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "catalog",
+                  "to": "relationships",
+                  "label": "Un ingresso",
+                  "state": "possible"
+                },
+                {
+                  "from": "catalog",
+                  "to": "technology",
+                  "label": "Un ingresso",
+                  "state": "possible"
+                },
+                {
+                  "from": "catalog",
+                  "to": "arts",
+                  "label": "Un ingresso",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Più di un ingresso.",
+                "detail": "Persone, tecnologia e arti portano a parti diverse del catalogo."
+              }
+            },
+            {
+              "id": "browse",
+              "label": "Trova un'altra zona",
+              "nodes": [
+                {
+                  "id": "catalog",
+                  "kind": "step",
+                  "label": "17 ingressi principali",
+                  "x": 50,
+                  "y": 13
+                },
+                {
+                  "id": "relationships",
+                  "kind": "topic",
+                  "label": "Persone e relazioni",
+                  "x": 16,
+                  "y": 45,
+                  "href": "/it/world-of-possibilities/people-relationships/"
+                },
+                {
+                  "id": "technology",
+                  "kind": "topic",
+                  "label": "Tecnologia",
+                  "x": 50,
+                  "y": 45,
+                  "href": "/it/world-of-possibilities/technology/"
+                },
+                {
+                  "id": "arts",
+                  "kind": "topic",
+                  "label": "Arte e cultura",
+                  "x": 83,
+                  "y": 45,
+                  "href": "/it/world-of-possibilities/arts-culture/"
+                },
+                {
+                  "id": "learning",
+                  "kind": "topic",
+                  "label": "Apprendimento e idee",
+                  "x": 24,
+                  "y": 78
+                }
+              ],
+              "edges": [
+                {
+                  "from": "catalog",
+                  "to": "relationships",
+                  "label": "Un ingresso",
+                  "state": "possible"
+                },
+                {
+                  "from": "catalog",
+                  "to": "technology",
+                  "label": "Un ingresso",
+                  "state": "possible"
+                },
+                {
+                  "from": "catalog",
+                  "to": "arts",
+                  "label": "Un ingresso",
+                  "state": "possible"
+                },
+                {
+                  "from": "catalog",
+                  "to": "learning",
+                  "label": "Un ingresso",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Dietro ogni ingresso ci sono altri livelli.",
+                "detail": "Questo è un piccolo esempio del catalogo."
+              }
+            },
+            {
+              "id": "find",
+              "label": "Un'attività precisa",
+              "nodes": [
+                {
+                  "id": "catalog",
+                  "kind": "step",
+                  "label": "17 ingressi principali",
+                  "x": 50,
+                  "y": 13
+                },
+                {
+                  "id": "relationships",
+                  "kind": "topic",
+                  "label": "Persone e relazioni",
+                  "x": 16,
+                  "y": 45,
+                  "href": "/it/world-of-possibilities/people-relationships/"
+                },
+                {
+                  "id": "technology",
+                  "kind": "topic",
+                  "label": "Tecnologia",
+                  "x": 50,
+                  "y": 45,
+                  "href": "/it/world-of-possibilities/technology/"
+                },
+                {
+                  "id": "arts",
+                  "kind": "topic",
+                  "label": "Arte e cultura",
+                  "x": 83,
+                  "y": 45,
+                  "href": "/it/world-of-possibilities/arts-culture/"
+                },
+                {
+                  "id": "learning",
+                  "kind": "topic",
+                  "label": "Apprendimento e idee",
+                  "x": 24,
+                  "y": 78
+                },
+                {
+                  "id": "fossils",
+                  "kind": "opportunity",
+                  "label": "Vai in cerca di fossili",
+                  "x": 77,
+                  "y": 78,
+                  "href": "/it/opportunities/get-outside/notice-more/#scene-95534f4a6e1451d2"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "catalog",
+                  "to": "relationships",
+                  "label": "Un ingresso",
+                  "state": "possible"
+                },
+                {
+                  "from": "catalog",
+                  "to": "technology",
+                  "label": "Un ingresso",
+                  "state": "possible"
+                },
+                {
+                  "from": "catalog",
+                  "to": "arts",
+                  "label": "Un ingresso",
+                  "state": "possible"
+                },
+                {
+                  "from": "catalog",
+                  "to": "learning",
+                  "label": "Un ingresso",
+                  "state": "possible"
+                },
+                {
+                  "from": "learning",
+                  "to": "fossils",
+                  "label": "Un'attività d'esempio",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "Incontra chi sa sotto quali pietre guardare.",
+                "detail": "Un mondo ampio di Temi può portare a un invito molto concreto.",
+                "href": "/it/opportunities/get-outside/notice-more/#scene-95534f4a6e1451d2"
+              }
+            }
+          ],
+          "source": {
+            "route": "/taxonomy/",
+            "dom": "template[data-fold-template='3']",
+            "legacyQuestion": "How many worlds are there?",
+            "legacyTitle": "17 main entrances. Many layers beneath.",
+            "legacyExplanation": "From People & Relationships to Technology, Arts & Culture and Learning & Ideas. Here is a small sample, not the entire live catalog.",
+            "legacyExplore": "/discovery/",
+            "legacyScenario": {
+              "id": "oz:od:60020601001000000",
+              "href": "/opportunities/get-outside/notice-more/#scene-95534f4a6e1451d2",
+              "label": "A fossil hunter who knows which stones to turn.",
+              "anchor": "scene-95534f4a6e1451d2"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "timing": {
+    "scenarioMs": 2000,
+    "propositionMs": 6000
+  }
+}

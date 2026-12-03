@@ -1,0 +1,991 @@
+{
+  "id": "capabilities",
+  "route": "/ru/capabilities/",
+  "label": "Открытые горизонты",
+  "propositions": [
+    {
+      "id": "build-together",
+      "label": "Объедините два навыка",
+      "headline": [
+        "Эскиз.",
+        "И тот, кто заставит его звучать."
+      ],
+      "skin": "glitching",
+      "description": "Возможно, вашей идее не хватает лишь другого навыка.",
+      "explore": {
+        "href": "/ru/opportunities/build-something-together/",
+        "label": "Посмотреть, как создавать вместе"
+      },
+      "scenarios": [
+        {
+          "id": "build-together-illustration",
+          "label": "От эскиза к настоящей вещи.",
+          "scope": "local",
+          "map": 0,
+          "context": "Два разных навыка встречаются в работе над прототипом",
+          "topic": {
+            "id": "oz:activity:hack-a-musical-instrument",
+            "label": "Модифицировать музыкальный инструмент",
+            "href": "/ru/world-of-possibilities/technology/#scene-94d2353c5ea22c6f"
+          },
+          "identities": [
+            "collaborating"
+          ],
+          "nodes": [
+            {
+              "id": "left",
+              "kind": "person",
+              "label": "Мастер музыкальных инструментов",
+              "x": 18,
+              "y": 24
+            },
+            {
+              "id": "right",
+              "kind": "person",
+              "label": "Инженер",
+              "x": 82,
+              "y": 23
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Переделать музыкальный инструмент",
+              "x": 50,
+              "y": 48,
+              "href": "/ru/world-of-possibilities/technology/#scene-94d2353c5ea22c6f"
+            },
+            {
+              "id": "result",
+              "kind": "opportunity",
+              "label": "Сделать прототип",
+              "x": 50,
+              "y": 79
+            }
+          ],
+          "edges": [
+            {
+              "from": "left",
+              "to": "topic",
+              "label": "Повод другого человека",
+              "state": "possible"
+            },
+            {
+              "from": "right",
+              "to": "topic",
+              "label": "Повод другого человека",
+              "state": "possible"
+            },
+            {
+              "from": "topic",
+              "to": "result",
+              "label": "Вместе",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "Два сильных навыка дают реальный результат.",
+            "detail": "Недостающий навык может превратить эскиз в инструмент, который вы сделаете вместе.",
+            "href": "/ru/world-of-possibilities/technology/#scene-94d2353c5ea22c6f"
+          },
+          "notes": [
+            "Ваши старые инженерные навыки — внутри чьего-то невероятного нового инструмента."
+          ],
+          "stages": [
+            {
+              "id": "start",
+              "label": "Одна сторона истории",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "Мастер музыкальных инструментов",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Переделать музыкальный инструмент",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/ru/world-of-possibilities/technology/#scene-94d2353c5ea22c6f"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "Повод другого человека",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Повод обратиться к кому-то.",
+                "detail": "У мастера есть идея инструмента, которого ещё не существует."
+              }
+            },
+            {
+              "id": "reveal",
+              "label": "Общий повод",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "Мастер музыкальных инструментов",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "right",
+                  "kind": "person",
+                  "label": "Инженер",
+                  "x": 82,
+                  "y": 23
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Переделать музыкальный инструмент",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/ru/world-of-possibilities/technology/#scene-94d2353c5ea22c6f"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "Повод другого человека",
+                  "state": "possible"
+                },
+                {
+                  "from": "right",
+                  "to": "topic",
+                  "label": "Повод другого человека",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Находится подходящий человек.",
+                "detail": "Ваш инженерный опыт может помочь с тем, что мастер не может сделать самостоятельно."
+              }
+            },
+            {
+              "id": "opportunity",
+              "label": "Новые возможности",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "Мастер музыкальных инструментов",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "right",
+                  "kind": "person",
+                  "label": "Инженер",
+                  "x": 82,
+                  "y": 23
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Переделать музыкальный инструмент",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/ru/world-of-possibilities/technology/#scene-94d2353c5ea22c6f"
+                },
+                {
+                  "id": "result",
+                  "kind": "opportunity",
+                  "label": "Сделать прототип",
+                  "x": 50,
+                  "y": 79
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "Повод другого человека",
+                  "state": "possible"
+                },
+                {
+                  "from": "right",
+                  "to": "topic",
+                  "label": "Повод другого человека",
+                  "state": "possible"
+                },
+                {
+                  "from": "topic",
+                  "to": "result",
+                  "label": "Вместе",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "Два сильных навыка дают реальный результат.",
+                "detail": "Недостающий навык может превратить эскиз в инструмент, который вы сделаете вместе.",
+                "href": "/ru/world-of-possibilities/technology/#scene-94d2353c5ea22c6f"
+              }
+            }
+          ],
+          "source": {
+            "route": "/capabilities/",
+            "dom": "template[data-fold-template='0']",
+            "legacyQuestion": "What could you build with another mind?",
+            "legacyTitle": "From a sketch to something real.",
+            "legacyExplanation": "Perhaps the only thing missing from your idea is a different skill.",
+            "legacyExplore": "/opportunities/build-something-together/",
+            "legacyScenario": {
+              "id": "oz:activity:hack-a-musical-instrument",
+              "href": "/world-of-possibilities/technology/#scene-94d2353c5ea22c6f",
+              "label": "Your old engineering skills, inside somebody's impossible new instrument.",
+              "anchor": "scene-94d2353c5ea22c6f"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "offer-skills",
+      "label": "Примените свои знания",
+      "headline": [
+        "То, что знаете вы.",
+        "То, что нужно кому-то ещё."
+      ],
+      "skin": "offering",
+      "description": "Чтобы предложить что-то полезное, не нужна громкая должность.",
+      "explore": {
+        "href": "/ru/opportunities/offer-your-skills/",
+        "label": "Посмотреть, как предложить свои навыки"
+      },
+      "scenarios": [
+        {
+          "id": "offer-skills-illustration",
+          "label": "Пусть ваши знания пригодятся и подальше.",
+          "scope": "reach",
+          "map": 1,
+          "context": "Два разных вида практических знаний",
+          "topic": {
+            "id": "oz:activity:find-a-cofounder",
+            "label": "Найти сооснователя",
+            "href": "/ru/opportunities/find-a-cofounder/#scene-160c39bfbf27a8a0"
+          },
+          "identities": [
+            "offering"
+          ],
+          "nodes": [
+            {
+              "id": "left",
+              "kind": "person",
+              "label": "Пекарь",
+              "x": 18,
+              "y": 24
+            },
+            {
+              "id": "right",
+              "kind": "person",
+              "label": "Программистка",
+              "x": 82,
+              "y": 23
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Неожиданная идея для бизнеса",
+              "x": 50,
+              "y": 48,
+              "href": "/ru/opportunities/find-a-cofounder/#scene-160c39bfbf27a8a0"
+            },
+            {
+              "id": "result",
+              "kind": "opportunity",
+              "label": "Найти сооснователя",
+              "x": 50,
+              "y": 79
+            }
+          ],
+          "edges": [
+            {
+              "from": "left",
+              "to": "topic",
+              "label": "Повод другого человека",
+              "state": "possible"
+            },
+            {
+              "from": "right",
+              "to": "topic",
+              "label": "Повод другого человека",
+              "state": "possible"
+            },
+            {
+              "from": "topic",
+              "to": "result",
+              "label": "Вместе",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "Обычные навыки находят новое применение.",
+            "detail": "Их опыт дополняет друг друга, и это повод вместе рассмотреть бизнес-идею.",
+            "href": "/ru/opportunities/find-a-cofounder/#scene-160c39bfbf27a8a0"
+          },
+          "notes": [
+            "Пекарь и программист придумали один и тот же невероятный бизнес."
+          ],
+          "stages": [
+            {
+              "id": "start",
+              "label": "Одна сторона истории",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "Пекарь",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Неожиданная идея для бизнеса",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/ru/opportunities/find-a-cofounder/#scene-160c39bfbf27a8a0"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "Повод другого человека",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Повод обратиться к кому-то.",
+                "detail": "Пекарь знает своё ремесло и видит идею, которую стоит проверить."
+              }
+            },
+            {
+              "id": "reveal",
+              "label": "Общий повод",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "Пекарь",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "right",
+                  "kind": "person",
+                  "label": "Программистка",
+                  "x": 82,
+                  "y": 23
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Неожиданная идея для бизнеса",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/ru/opportunities/find-a-cofounder/#scene-160c39bfbf27a8a0"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "Повод другого человека",
+                  "state": "possible"
+                },
+                {
+                  "from": "right",
+                  "to": "topic",
+                  "label": "Повод другого человека",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Находится подходящий человек.",
+                "detail": "Программист привносит другой навык и замечает ту же возможность."
+              }
+            },
+            {
+              "id": "opportunity",
+              "label": "Новые возможности",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "Пекарь",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "right",
+                  "kind": "person",
+                  "label": "Программистка",
+                  "x": 82,
+                  "y": 23
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Неожиданная идея для бизнеса",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/ru/opportunities/find-a-cofounder/#scene-160c39bfbf27a8a0"
+                },
+                {
+                  "id": "result",
+                  "kind": "opportunity",
+                  "label": "Найти сооснователя",
+                  "x": 50,
+                  "y": 79
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "Повод другого человека",
+                  "state": "possible"
+                },
+                {
+                  "from": "right",
+                  "to": "topic",
+                  "label": "Повод другого человека",
+                  "state": "possible"
+                },
+                {
+                  "from": "topic",
+                  "to": "result",
+                  "label": "Вместе",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "Обычные навыки находят новое применение.",
+                "detail": "Их опыт дополняет друг друга, и это повод вместе рассмотреть бизнес-идею.",
+                "href": "/ru/opportunities/find-a-cofounder/#scene-160c39bfbf27a8a0"
+              }
+            }
+          ],
+          "source": {
+            "route": "/capabilities/",
+            "dom": "template[data-fold-template='1']",
+            "legacyQuestion": "Could your knowledge open a door?",
+            "legacyTitle": "Let what you know travel further.",
+            "legacyExplanation": "You do not need an impressive title to offer something useful.",
+            "legacyExplore": "/opportunities/offer-your-skills/",
+            "legacyScenario": {
+              "id": "oz:activity:find-a-cofounder",
+              "href": "/opportunities/find-a-cofounder/#scene-160c39bfbf27a8a0",
+              "label": "A baker and a programmer with the same unlikely business idea.",
+              "anchor": "scene-160c39bfbf27a8a0"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "outside-your-circle",
+      "label": "Встретьтесь с другой точкой зрения",
+      "headline": [
+        "Привычный круг общения",
+        "знает не всё."
+      ],
+      "skin": "nosy",
+      "description": "Новое знакомство может принести новый образ мышления, а не просто ещё один контакт.",
+      "explore": {
+        "href": "/ru/interests/",
+        "label": "Проследить за общим интересом"
+      },
+      "scenarios": [
+        {
+          "id": "outside-your-circle-illustration",
+          "label": "Встретьтесь за пределами привычного круга.",
+          "scope": "virtual",
+          "map": 3,
+          "context": "Разговор на стыке двух миров",
+          "topic": {
+            "id": "oz:activity:debate-a-scientific-mystery",
+            "label": "Обсудить научную загадку",
+            "href": "/ru/opportunities/explore-unusual-ideas/hear-me-out/#scene-d8a27a6178cda52e"
+          },
+          "identities": [
+            "nosy"
+          ],
+          "nodes": [
+            {
+              "id": "left",
+              "kind": "person",
+              "label": "Любознательный человек",
+              "x": 18,
+              "y": 24
+            },
+            {
+              "id": "right",
+              "kind": "person",
+              "label": "Морской биолог",
+              "x": 82,
+              "y": 23
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Научная загадка",
+              "x": 50,
+              "y": 48,
+              "href": "/ru/opportunities/explore-unusual-ideas/hear-me-out/#scene-d8a27a6178cda52e"
+            },
+            {
+              "id": "result",
+              "kind": "opportunity",
+              "label": "Поговорить о внеземной жизни",
+              "x": 50,
+              "y": 79
+            }
+          ],
+          "edges": [
+            {
+              "from": "left",
+              "to": "topic",
+              "label": "Повод другого человека",
+              "state": "possible"
+            },
+            {
+              "from": "right",
+              "to": "topic",
+              "label": "Повод другого человека",
+              "state": "possible"
+            },
+            {
+              "from": "topic",
+              "to": "result",
+              "label": "Вместе",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "Кто-то помогает вам взглянуть иначе.",
+            "detail": "Общий вопрос сводит в одном разговоре совершенно разные взгляды.",
+            "href": "/ru/opportunities/explore-unusual-ideas/hear-me-out/#scene-d8a27a6178cda52e"
+          },
+          "notes": [
+            "Морской биолог готов поспорить с вами о внеземной жизни."
+          ],
+          "stages": [
+            {
+              "id": "start",
+              "label": "Одна сторона истории",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "Любознательный человек",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Научная загадка",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/ru/opportunities/explore-unusual-ideas/hear-me-out/#scene-d8a27a6178cda52e"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "Повод другого человека",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Повод обратиться к кому-то.",
+                "detail": "У вас есть вопрос, который в привычном кругу так и не успевают обсудить."
+              }
+            },
+            {
+              "id": "reveal",
+              "label": "Общий повод",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "Любознательный человек",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "right",
+                  "kind": "person",
+                  "label": "Морской биолог",
+                  "x": 82,
+                  "y": 23
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Научная загадка",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/ru/opportunities/explore-unusual-ideas/hear-me-out/#scene-d8a27a6178cda52e"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "Повод другого человека",
+                  "state": "possible"
+                },
+                {
+                  "from": "right",
+                  "to": "topic",
+                  "label": "Повод другого человека",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Находится подходящий человек.",
+                "detail": "Тот, кто изучает жизнь в океане, тоже хочет услышать этот вопрос."
+              }
+            },
+            {
+              "id": "opportunity",
+              "label": "Новые возможности",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "Любознательный человек",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "right",
+                  "kind": "person",
+                  "label": "Морской биолог",
+                  "x": 82,
+                  "y": 23
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Научная загадка",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/ru/opportunities/explore-unusual-ideas/hear-me-out/#scene-d8a27a6178cda52e"
+                },
+                {
+                  "id": "result",
+                  "kind": "opportunity",
+                  "label": "Поговорить о внеземной жизни",
+                  "x": 50,
+                  "y": 79
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "Повод другого человека",
+                  "state": "possible"
+                },
+                {
+                  "from": "right",
+                  "to": "topic",
+                  "label": "Повод другого человека",
+                  "state": "possible"
+                },
+                {
+                  "from": "topic",
+                  "to": "result",
+                  "label": "Вместе",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "Кто-то помогает вам взглянуть иначе.",
+                "detail": "Общий вопрос сводит в одном разговоре совершенно разные взгляды.",
+                "href": "/ru/opportunities/explore-unusual-ideas/hear-me-out/#scene-d8a27a6178cda52e"
+              }
+            }
+          ],
+          "source": {
+            "route": "/capabilities/",
+            "dom": "template[data-fold-template='2']",
+            "legacyQuestion": "Who might take you somewhere new?",
+            "legacyTitle": "Meet outside your familiar world.",
+            "legacyExplanation": "A new connection can bring a new way of thinking, not just another contact.",
+            "legacyExplore": "/interests/",
+            "legacyScenario": {
+              "id": "oz:activity:debate-a-scientific-mystery",
+              "href": "/opportunities/explore-unusual-ideas/hear-me-out/#scene-d8a27a6178cda52e",
+              "label": "A marine biologist willing to argue about alien life with you.",
+              "anchor": "scene-d8a27a6178cda52e"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "missing-piece",
+      "label": "Дополните другую сторону",
+      "headline": [
+        "Кому-то нужно",
+        "то, что вы предлагаете."
+      ],
+      "skin": "connecting",
+      "description": "При записи на участие выберите подходящую роль. Пусть связь начнётся с реального повода.",
+      "explore": {
+        "href": "/ru/opportunities/",
+        "label": "Посмотреть возможности"
+      },
+      "scenarios": [
+        {
+          "id": "missing-piece-illustration",
+          "label": "Одному нужно. Другой предлагает.",
+          "scope": "local",
+          "map": 2,
+          "context": "Комната, исполнитель и те, кто хочет послушать",
+          "topic": {
+            "id": "oz:activity:play-a-tiny-living-room-concert",
+            "label": "Устроить маленький домашний концерт",
+            "href": "/ru/world-of-possibilities/arts-culture/#scene-92950f5cdcdfdb66"
+          },
+          "identities": [
+            "connecting"
+          ],
+          "nodes": [
+            {
+              "id": "left",
+              "kind": "person",
+              "label": "Человек, который хочет послушать песни",
+              "x": 18,
+              "y": 24
+            },
+            {
+              "id": "right",
+              "kind": "person",
+              "label": "Человек, которому есть чем порадовать слушателей",
+              "x": 82,
+              "y": 23
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Концерт в гостиной",
+              "x": 50,
+              "y": 48,
+              "href": "/ru/world-of-possibilities/arts-culture/#scene-92950f5cdcdfdb66"
+            },
+            {
+              "id": "result",
+              "kind": "opportunity",
+              "label": "Комната полна слушателей",
+              "x": 50,
+              "y": 79
+            }
+          ],
+          "edges": [
+            {
+              "from": "left",
+              "to": "topic",
+              "label": "Повод другого человека",
+              "state": "possible"
+            },
+            {
+              "from": "right",
+              "to": "topic",
+              "label": "Повод другого человека",
+              "state": "possible"
+            },
+            {
+              "from": "topic",
+              "to": "result",
+              "label": "Вместе",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "Небольшой концерт может состояться.",
+            "detail": "Вы можете выбрать подходящую роль и вместе воплотить возможность.",
+            "href": "/ru/world-of-possibilities/arts-culture/#scene-92950f5cdcdfdb66"
+          },
+          "notes": [
+            "Гостиная полна людей, пришедших послушать ваши песни."
+          ],
+          "stages": [
+            {
+              "id": "start",
+              "label": "Одна сторона истории",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "Человек, который хочет послушать песни",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Концерт в гостиной",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/ru/world-of-possibilities/arts-culture/#scene-92950f5cdcdfdb66"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "Повод другого человека",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Повод обратиться к кому-то.",
+                "detail": "Выберите роль, которая соответствует тому, что вы ищете."
+              }
+            },
+            {
+              "id": "reveal",
+              "label": "Общий повод",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "Человек, который хочет послушать песни",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "right",
+                  "kind": "person",
+                  "label": "Человек, которому есть чем порадовать слушателей",
+                  "x": 82,
+                  "y": 23
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Концерт в гостиной",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/ru/world-of-possibilities/arts-culture/#scene-92950f5cdcdfdb66"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "Повод другого человека",
+                  "state": "possible"
+                },
+                {
+                  "from": "right",
+                  "to": "topic",
+                  "label": "Повод другого человека",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Находится подходящий человек.",
+                "detail": "Кто-то ещё записывается с предложением, которое отвечает этой потребности."
+              }
+            },
+            {
+              "id": "opportunity",
+              "label": "Новые возможности",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "Человек, который хочет послушать песни",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "right",
+                  "kind": "person",
+                  "label": "Человек, которому есть чем порадовать слушателей",
+                  "x": 82,
+                  "y": 23
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Концерт в гостиной",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/ru/world-of-possibilities/arts-culture/#scene-92950f5cdcdfdb66"
+                },
+                {
+                  "id": "result",
+                  "kind": "opportunity",
+                  "label": "Комната полна слушателей",
+                  "x": 50,
+                  "y": 79
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "Повод другого человека",
+                  "state": "possible"
+                },
+                {
+                  "from": "right",
+                  "to": "topic",
+                  "label": "Повод другого человека",
+                  "state": "possible"
+                },
+                {
+                  "from": "topic",
+                  "to": "result",
+                  "label": "Вместе",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "Небольшой концерт может состояться.",
+                "detail": "Вы можете выбрать подходящую роль и вместе воплотить возможность.",
+                "href": "/ru/world-of-possibilities/arts-culture/#scene-92950f5cdcdfdb66"
+              }
+            }
+          ],
+          "source": {
+            "route": "/capabilities/",
+            "dom": "template[data-fold-template='3']",
+            "legacyQuestion": "What if you are the missing piece?",
+            "legacyTitle": "A need on one side. An offer on the other.",
+            "legacyExplanation": "Choose the appropriate role when you enrol. Let a connection begin with a real reason.",
+            "legacyExplore": "/opportunities/",
+            "legacyScenario": {
+              "id": "oz:activity:play-a-tiny-living-room-concert",
+              "href": "/world-of-possibilities/arts-culture/#scene-92950f5cdcdfdb66",
+              "label": "A living room full of people who came to hear your songs.",
+              "anchor": "scene-92950f5cdcdfdb66"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "timing": {
+    "scenarioMs": 2000,
+    "propositionMs": 6000
+  }
+}

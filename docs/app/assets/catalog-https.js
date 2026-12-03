@@ -7,6 +7,11 @@ import {runtime as ozRuntime, navigator} from "../_host/runtime.mjs";
 const INDEX = new URL(ozRuntime.appURL("catalog/releases/index.json"));
 const BOOTSTRAP = new URL(ozRuntime.appURL("catalog/bootstrap/manifest.json"));
 const MAX_INDEX = 512 * 1024, MAX_OBJECT = 20 * 1024 * 1024;
+const ozCatalogStatus = {"en":["Catalog","Requested","Catalog not yet available","DOWNLOADING"],"he":["קטלוג","מבוקש","הקטלוג עדיין אינו זמין","מוריד"],"ru":["Каталог","Запрошено","Каталог пока недоступен","ЗАГРУЗКА"],"ja":["カタログ","選択した言語","カタログはまだ利用できません","ダウンロード中"],"ko":["카탈로그","요청한 언어","카탈로그를 아직 사용할 수 없습니다","다운로드 중"],"zh-hans":["目录","请求语言","目录暂不可用","正在下载"],"es":["Catálogo","Solicitado","El catálogo aún no está disponible","DESCARGANDO"],"pt-br":["Catálogo","Solicitado","O catálogo ainda não está disponível","BAIXANDO"],"hi":["कैटलॉग","अनुरोधित","कैटलॉग अभी उपलब्ध नहीं है","डाउनलोड हो रहा है"],"de":["Katalog","Angefordert","Katalog noch nicht verfügbar","WIRD GELADEN"],"fr":["Catalogue","Demandé","Catalogue pas encore disponible","TÉLÉCHARGEMENT"],"it":["Catalogo","Richiesto","Catalogo non ancora disponibile","DOWNLOAD IN CORSO"],"pl":["Katalog","Wybrano","Katalog nie jest jeszcze dostępny","POBIERANIE"],"uk":["Каталог","Запитано","Каталог ще недоступний","ЗАВАНТАЖЕННЯ"],"nl":["Catalogus","Gevraagd","Catalogus nog niet beschikbaar","DOWNLOADEN"],"el":["Κατάλογος","Ζητήθηκε","Ο κατάλογος δεν είναι ακόμη διαθέσιμος","ΛΗΨΗ"],"cs":["Katalog","Požadováno","Katalog zatím není dostupný","STAHOVÁNÍ"],"sv":["Katalog","Begärt","Katalogen är ännu inte tillgänglig","HÄMTAR"]};
+export function catalogStatus(locale) {
+  const [catalog, requested, notYet, downloading] = ozCatalogStatus[locale] ?? ozCatalogStatus.en;
+  return {catalog, requested, notYet, downloading};
+}
 const pending = new Map();
 let inventory;
 const abortError = () => new DOMException("Catalog workflow cancelled", "AbortError");
@@ -179,16 +184,21 @@ export class HTTPSCatalogController extends EventTarget {
   }
   async start() {
     try {
-      const entries = await (await this.store()).installed();
-      if (entries.some(entry => this.isGraph(entry) && this.eligible(entry)))
-        this.graphReady = !!(await this.prepareGraph().catch(() => {}));
-      this.checked = true; this.locale = this.language(); this.advance();
+      // Recheck if language changed while the installed graph was loading.
+      let locale;
+      do { locale = this.language(); await this.localChange(); } while (locale !== this.language());
+      this.checked = true; this.locale = locale; this.advance();
     } catch {
       this.show("blocked", "Local catalog storage could not be opened.", {action: "reload"});
     }
   }
   async localChange() {
-    if (!this.graphReady && await this.prepareGraph().catch(() => {})) this.graphReady = true;
+    const locale = this.language();
+    const entries = await (await this.store()).installed();
+    const matching = entries.some(entry => this.isGraph(entry) && this.eligible(entry));
+    const graph = matching && await this.prepareGraph().catch(() => null);
+    if (locale !== this.language()) return;
+    this.graphReady = !!graph;
     this.dispatchEvent(new Event("change"));
   }
   connectivity() {
@@ -198,6 +208,10 @@ export class HTTPSCatalogController extends EventTarget {
     if (!this.checked || !changed && !languageChanged) return;
     if (!online || languageChanged) { this.job?.abort(); this.job = undefined; }
     if (languageChanged) {
+      // Retain the old installed graph on disk while the requested language is
+      // unavailable, but never claim that it is ready for the new language.
+      this.graphReady = false;
+      void this.localChange().catch(() => {});
       if (this.pending && !this.eligible(this.pending)) this.pending = undefined;
       this.plan = this.plan.filter(entry => this.eligible(entry));
     }
@@ -228,6 +242,8 @@ export class HTTPSCatalogController extends EventTarget {
           const offered = this.plan.find(entry => this.isGraph(entry) && this.eligible(entry));
           const installed = (await (await this.store()).installed()).find(this.isGraph);
           if (offered && (!this.graphReady || !installed || !sameRelease(offered, installed))) selected = offered;
+          else if (!offered && (!installed || !this.eligible(installed)))
+            throw Error(catalogStatus(this.language()).notYet + ": " + this.language());
         }
       }
       if (selected && this.eligible(selected) && this.plan.some(entry => sameRelease(entry, selected)))
@@ -244,8 +260,15 @@ export class HTTPSCatalogController extends EventTarget {
   }
   async acquire(entry, signal, show) {
     const store = await this.store();
+    let prepared = false;
     const target = store.forCatalog(entry, {
       canActivate: () => this.eligible(entry),
+      afterActivate: async () => {
+        if (!this.isGraph(entry)) return;
+        await this.prepareGraph();
+        if (signal.aborted || !this.eligible(entry)) throw abortError();
+        prepared = true;
+      },
       onPhase: phase => show(phase, phase === "validating" ? "Validating catalog content…" : "Installing the verified package…")
     });
     await navigator.locks.request(store.name + ":acquire", {signal}, async () => {
@@ -264,7 +287,10 @@ export class HTTPSCatalogController extends EventTarget {
         await target.commit(bytes, entry.descriptor, signal); changed = true;
       }
       if (this.isGraph(entry)) {
-        show("preparing", "Preparing Navigator…"); await this.prepareGraph(); this.graphReady = true;
+        show("preparing", "Preparing Navigator…");
+        if (!prepared) await this.prepareGraph();
+        if (signal.aborted || !this.eligible(entry)) throw abortError();
+        this.graphReady = true;
       }
       if (changed) this.onStoreChange();
       this.lastInstall = (entry.displayName || entry.id) + " · " + entry.release;
@@ -284,4 +310,4 @@ export class HTTPSCatalogController extends EventTarget {
   get busy() { return !!this.job; }
 }
 
-/* OZ resource 076 */
+/* OZ resource 091 */

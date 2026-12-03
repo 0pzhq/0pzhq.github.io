@@ -1,0 +1,929 @@
+{
+  "id": "interests",
+  "route": "/ja/interests/",
+  "label": "関心事",
+  "propositions": [
+    {
+      "id": "intersections",
+      "label": "共通の関心",
+      "headline": [
+        "違う暮らし。",
+        "惹かれるものは同じ。"
+      ],
+      "description": "暮らしが違う人同士も、同じ関心から話し始められる。",
+      "skin": "exploring",
+      "explore": {
+        "href": "/ja/open-horizons/",
+        "label": "暮らしが交わるところを見る"
+      },
+      "scenarios": [
+        {
+          "id": "shared-subjects",
+          "label": "プログラマーと音楽家が出会う",
+          "scope": "concept",
+          "map": 0,
+          "context": "背景は違っても、関心は同じ",
+          "identities": [
+            "exploring"
+          ],
+          "nodes": [
+            {
+              "id": "one",
+              "kind": "participant",
+              "label": "プログラマー",
+              "x": 21,
+              "y": 32
+            },
+            {
+              "id": "two",
+              "kind": "participant",
+              "label": "音楽家",
+              "x": 80,
+              "y": 32
+            },
+            {
+              "id": "ai",
+              "kind": "topic",
+              "label": "人工知能",
+              "x": 41,
+              "y": 65,
+              "href": "/app/?topic=oz%3Aod%3A60050303001000000"
+            },
+            {
+              "id": "track",
+              "kind": "topic",
+              "label": "一緒に曲を作る",
+              "x": 69,
+              "y": 81,
+              "href": "/app/?topic=oz%3Aactivity%3Amake-a-track-together"
+            }
+          ],
+          "edges": [
+            {
+              "from": "one",
+              "to": "ai",
+              "state": "possible"
+            },
+            {
+              "from": "two",
+              "to": "ai",
+              "state": "possible"
+            },
+            {
+              "from": "one",
+              "to": "track",
+              "state": "possible"
+            },
+            {
+              "from": "two",
+              "to": "track",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "話すきっかけがふたつ。",
+            "detail": "プログラマーと音楽家を想像してください。二人とも人工知能（AI）を探究することや、一緒に楽曲を作ることに興味があります。",
+            "href": "/ja/open-horizons/"
+          },
+          "source": {
+            "html": "/interests/index.html #home-hardcore",
+            "point": "0",
+            "question": "Where do your worlds cross?",
+            "heading": "Meet at an intersection.",
+            "subtitle": "The same interest can connect very different lives.",
+            "panelText": "Imagine a programmer and a musician. They both enjoy exploring Artificial intelligence and Make a Track Together.",
+            "explore": "/open-horizons/",
+            "originalTopicId": "oz:activity:hack-a-musical-instrument",
+            "originalPossibility": "A violinist curious enough to let you solder something onto it.",
+            "originalPossibilityHref": "/world-of-possibilities/technology/#scene-982c0e394e88be79"
+          }
+        },
+        {
+          "id": "spark-1",
+          "label": "OZで「楽器を改造する」を開く",
+          "scope": "concept",
+          "map": 0,
+          "context": "探ってみたい可能性",
+          "identities": [
+            "exploring"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "あなた",
+              "x": 19,
+              "y": 32,
+              "detail": "探ってみたい可能性",
+              "identity": "exploring"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "OZで「楽器を改造する」を開く",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Ahack-a-musical-instrument"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "同じものに惹かれる人",
+              "x": 81,
+              "y": 32,
+              "detail": "共通の関心が話を始める理由になる。"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "楽器にはんだ付けすることまで許してくれる、好奇心旺盛なヴァイオリニスト。",
+            "href": "/ja/world-of-possibilities/technology/#scene-982c0e394e88be79"
+          },
+          "source": {
+            "html": "/interests/index.html #home-hardcore",
+            "topicId": "oz:activity:hack-a-musical-instrument",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Ahack-a-musical-instrument",
+            "point": "0",
+            "question": "Where do your worlds cross?",
+            "heading": "Meet at an intersection.",
+            "subtitle": "The same interest can connect very different lives.",
+            "panelText": "Imagine a programmer and a musician. They both enjoy exploring Artificial intelligence and Make a Track Together.",
+            "explore": "/open-horizons/",
+            "originalTopicId": "oz:activity:hack-a-musical-instrument",
+            "originalPossibility": "A violinist curious enough to let you solder something onto it.",
+            "originalPossibilityHref": "/world-of-possibilities/technology/#scene-982c0e394e88be79"
+          },
+          "topic": "oz:activity:hack-a-musical-instrument"
+        },
+        {
+          "id": "spark-5",
+          "label": "市民科学のプロジェクトを作る",
+          "scope": "concept",
+          "map": 1,
+          "context": "交わるところを探す",
+          "identities": [
+            "exploring"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "あなた",
+              "x": 19,
+              "y": 32,
+              "detail": "交わるところを探す",
+              "identity": "exploring"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "市民科学のプロジェクトを作る",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Abuild-a-citizen-science-project"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "違う視点を持ってくる人",
+              "x": 81,
+              "y": 32,
+              "detail": "相手も試したい。"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "近所の鳥の鳴き声を測りたい技術者。",
+            "href": "/app/?topic=oz%3Aactivity%3Abuild-a-citizen-science-project"
+          },
+          "source": {
+            "html": "/interests/index.html#spark-5",
+            "topicId": "oz:activity:build-a-citizen-science-project",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Abuild-a-citizen-science-project"
+          },
+          "topic": "oz:activity:build-a-citizen-science-project"
+        }
+      ]
+    },
+    {
+      "id": "several-crossings",
+      "label": "共通点がいくつもある",
+      "headline": [
+        "共通点ひとつから始まる。",
+        "共通点は関係を深める。"
+      ],
+      "description": "学生と経験豊富な作り手は、ふたりともやりたいことを複数見つけられる。",
+      "skin": "nosy",
+      "explore": {
+        "href": "/ja/world-of-possibilities/",
+        "label": "話題の世界を巡る"
+      },
+      "scenarios": [
+        {
+          "id": "several-shared-subjects",
+          "label": "学生と作り手が出会う",
+          "scope": "concept",
+          "map": 1,
+          "context": "交わる可能性がいくつもある",
+          "identities": [
+            "nosy"
+          ],
+          "nodes": [
+            {
+              "id": "one",
+              "kind": "participant",
+              "label": "学生",
+              "x": 19,
+              "y": 30
+            },
+            {
+              "id": "two",
+              "kind": "participant",
+              "label": "経験豊富な作り手",
+              "x": 81,
+              "y": 30
+            },
+            {
+              "id": "embedded",
+              "kind": "topic",
+              "label": "組み込みシステム",
+              "x": 24,
+              "y": 78,
+              "href": "/app/?topic=oz%3Aod%3A20040605000000000"
+            },
+            {
+              "id": "robot",
+              "kind": "topic",
+              "label": "ロボットを作る",
+              "x": 52,
+              "y": 64,
+              "href": "/app/?topic=oz%3Aactivity%3Abuild-a-robot"
+            },
+            {
+              "id": "computer",
+              "kind": "topic",
+              "label": "古いパソコンをよみがえらせる",
+              "x": 79,
+              "y": 80,
+              "href": "/app/?topic=oz%3Aactivity%3Arevive-an-old-computer"
+            }
+          ],
+          "edges": [
+            {
+              "from": "one",
+              "to": "embedded",
+              "state": "possible"
+            },
+            {
+              "from": "one",
+              "to": "robot",
+              "state": "possible"
+            },
+            {
+              "from": "one",
+              "to": "computer",
+              "state": "possible"
+            },
+            {
+              "from": "two",
+              "to": "embedded",
+              "state": "possible"
+            },
+            {
+              "from": "two",
+              "to": "robot",
+              "state": "possible"
+            },
+            {
+              "from": "two",
+              "to": "computer",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "始める理由をひとつ選ぶ。",
+            "detail": "学生と経験豊かなものづくり好きが、「組み込みシステム」「ロボットを作る」「古いパソコンを復活させる」に共通の関心を持っているかもしれません。",
+            "href": "/ja/world-of-possibilities/"
+          },
+          "source": {
+            "html": "/interests/index.html #home-hardcore",
+            "point": "1",
+            "question": "What if one thing is not enough?",
+            "heading": "More than one intersection.",
+            "subtitle": "Every common point gives another reason to meet.",
+            "panelText": "A student and an experienced maker may share Embedded Systems, Build a Robot and Revive an Old Computer.",
+            "explore": "/world-of-possibilities/",
+            "originalTopicId": "oz:activity:ferment-something",
+            "originalPossibility": "A scientist who treats your pickle jars like tiny universes.",
+            "originalPossibilityHref": "/world-of-possibilities/food-drink/#scene-f46369153582d33c"
+          }
+        },
+        {
+          "id": "spark-2",
+          "label": "OZで「発酵食品を作る」を開く",
+          "scope": "concept",
+          "map": 1,
+          "context": "探ってみたい可能性",
+          "identities": [
+            "nosy"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "あなた",
+              "x": 19,
+              "y": 32,
+              "detail": "探ってみたい可能性",
+              "identity": "nosy"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "OZで「発酵食品を作る」を開く",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Aferment-something"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "同じものに惹かれる人",
+              "x": 81,
+              "y": 32,
+              "detail": "共通の関心が話を始める理由になる。"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "あなたの漬物の瓶を、小さな宇宙として扱う科学者。",
+            "href": "/ja/world-of-possibilities/food-drink/#scene-f46369153582d33c"
+          },
+          "source": {
+            "html": "/interests/index.html #home-hardcore",
+            "topicId": "oz:activity:ferment-something",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Aferment-something",
+            "point": "1",
+            "question": "What if one thing is not enough?",
+            "heading": "More than one intersection.",
+            "subtitle": "Every common point gives another reason to meet.",
+            "panelText": "A student and an experienced maker may share Embedded Systems, Build a Robot and Revive an Old Computer.",
+            "explore": "/world-of-possibilities/",
+            "originalTopicId": "oz:activity:ferment-something",
+            "originalPossibility": "A scientist who treats your pickle jars like tiny universes.",
+            "originalPossibilityHref": "/world-of-possibilities/food-drink/#scene-f46369153582d33c"
+          },
+          "topic": "oz:activity:ferment-something"
+        },
+        {
+          "id": "spark-6",
+          "label": "短編映画を作る",
+          "scope": "concept",
+          "map": 2,
+          "context": "交わるところを探す",
+          "identities": [
+            "nosy"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "あなた",
+              "x": 19,
+              "y": 32,
+              "detail": "交わるところを探す",
+              "identity": "nosy"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "短編映画を作る",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Amake-a-short-film"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "違う視点を持ってくる人",
+              "x": 81,
+              "y": 32,
+              "detail": "相手も試したい。"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "あなたの無声映画を語らせる、踊り手。",
+            "href": "/app/?topic=oz%3Aactivity%3Amake-a-short-film"
+          },
+          "source": {
+            "html": "/interests/index.html#spark-6",
+            "topicId": "oz:activity:make-a-short-film",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Amake-a-short-film"
+          },
+          "topic": "oz:activity:make-a-short-film"
+        }
+      ]
+    },
+    {
+      "id": "unexpected",
+      "label": "思いがけないつながり",
+      "headline": [
+        "普段は話さないことを、",
+        "ここへ持ち寄る。"
+      ],
+      "description": "珍しい関心があると、別の背景を持つ人にも声をかける理由ができる。",
+      "skin": "off-leash",
+      "explore": {
+        "href": "/ja/discovery/",
+        "label": "思いがけない発見を探る"
+      },
+      "scenarios": [
+        {
+          "id": "spark-3",
+          "label": "古い家具を修復する",
+          "scope": "concept",
+          "map": 2,
+          "context": "思いがけない共通の関心",
+          "identities": [
+            "off-leash"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "あなた",
+              "x": 19,
+              "y": 32,
+              "detail": "思いがけない共通の関心",
+              "identity": "off-leash"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "古い家具を修復する",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Arestore-old-furniture"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "別の家具修理好き",
+              "x": 81,
+              "y": 32,
+              "detail": "あの椅子が生まれ変わる姿が相手にも見える。"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "歩道で拾ったものに、美しい椅子を見る人。",
+            "href": "/ja/world-of-possibilities/home-living/share-a-renovation/#scene-10408adb275f46e1"
+          },
+          "source": {
+            "html": "/interests/index.html #home-hardcore",
+            "topicId": "oz:activity:restore-old-furniture",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Arestore-old-furniture",
+            "point": "2",
+            "question": "What have you never told anyone you love?",
+            "heading": "Start with the unexpected.",
+            "subtitle": "The obscure thing might be the best thing.",
+            "panelText": "You do not need the same background to share a fascination.",
+            "explore": "/discovery/",
+            "originalTopicId": "oz:activity:restore-old-furniture",
+            "originalPossibility": "Someone who sees a beautiful chair in your pavement find.",
+            "originalPossibilityHref": "/world-of-possibilities/home-living/share-a-renovation/#scene-10408adb275f46e1"
+          },
+          "topic": "oz:activity:restore-old-furniture"
+        },
+        {
+          "id": "spark-7",
+          "label": "OZで「家庭に伝わるレシピを学ぶ」を開く",
+          "scope": "concept",
+          "map": 3,
+          "context": "交わるところを探す",
+          "identities": [
+            "off-leash"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "あなた",
+              "x": 19,
+              "y": 32,
+              "detail": "交わるところを探す",
+              "identity": "off-leash"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "OZで「家庭に伝わるレシピを学ぶ」を開く",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Alearn-a-family-recipe"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "違う視点を持ってくる人",
+              "x": 81,
+              "y": 32,
+              "detail": "相手も試したい。"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "おばあちゃんのスープの背景を知りたい歴史家。",
+            "href": "/app/?topic=oz%3Aactivity%3Alearn-a-family-recipe"
+          },
+          "source": {
+            "html": "/interests/index.html#spark-7",
+            "topicId": "oz:activity:learn-a-family-recipe",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Alearn-a-family-recipe"
+          },
+          "topic": "oz:activity:learn-a-family-recipe"
+        }
+      ]
+    },
+    {
+      "id": "keep-private",
+      "label": "非公開を選ぶ",
+      "headline": [
+        "好きなことは自分のもの。",
+        "合うものを共有する。"
+      ],
+      "description": "関心を保存しても自分にしか見えない。参加するときは、その場に合うものを選ぶ。",
+      "skin": "soft",
+      "explore": {
+        "href": "/ja/personas/",
+        "label": "ペルソナで場面を分ける方法を見る"
+      },
+      "scenarios": [
+        {
+          "id": "private-collection",
+          "label": "非公開で保存",
+          "scope": "concept",
+          "map": 3,
+          "context": "ひとつのペルソナにある関心",
+          "identities": [
+            "soft"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "あなた",
+              "x": 17,
+              "y": 32
+            },
+            {
+              "id": "private",
+              "kind": "persona",
+              "label": "非公開コレクション",
+              "x": 46,
+              "y": 65
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "書道",
+              "x": 81,
+              "y": 33,
+              "href": "/app/?topic=oz%3Aod%3A50011010001000000"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "private",
+              "state": "possible"
+            },
+            {
+              "from": "private",
+              "to": "topic",
+              "state": "blocked"
+            }
+          ],
+          "outcome": {
+            "title": "非公開の選択。",
+            "detail": "関心を保存しても公開されません。参加するときに、その場に関係のある関心を選びます。",
+            "href": "/ja/discovery/shared-curiosity/#scene-947e599b994ecf6d"
+          },
+          "source": {
+            "html": "/interests/index.html #home-hardcore",
+            "point": "3",
+            "question": "Want to keep some things private?",
+            "heading": "Choose which intersections to reveal.",
+            "subtitle": "Your interests are yours.",
+            "panelText": "Saving an interest does not publish it. When you participate, select the interests that matter in that context.",
+            "explore": "/personas/",
+            "originalTopicId": "oz:od:50011010001000000",
+            "originalPossibility": "A calligrapher for the words you want to keep forever.",
+            "originalPossibilityHref": "/discovery/shared-curiosity/#scene-947e599b994ecf6d",
+            "demo": "save",
+            "options": [
+              "NOT SAVED",
+              "SAVED ★"
+            ]
+          },
+          "topic": "oz:od:50011010001000000",
+          "stages": [
+            {
+              "id": "interest-demo-0",
+              "label": "未保存",
+              "nodes": [
+                {
+                  "id": "you",
+                  "kind": "participant",
+                  "label": "あなた",
+                  "x": 17,
+                  "y": 32
+                },
+                {
+                  "id": "private",
+                  "kind": "persona",
+                  "label": "非公開コレクション",
+                  "x": 46,
+                  "y": 65
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "書道",
+                  "x": 81,
+                  "y": 33,
+                  "href": "/app/?topic=oz%3Aod%3A50011010001000000"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "you",
+                  "to": "private",
+                  "state": "possible"
+                },
+                {
+                  "from": "private",
+                  "to": "topic",
+                  "state": "blocked"
+                }
+              ],
+              "outcome": {
+                "title": "非公開の関心",
+                "detail": "例：この話題は非公開コレクションに入らない。",
+                "href": "/app/?topic=oz%3Aod%3A50011010001000000"
+              },
+              "durationMs": 2200,
+              "context": "ひとつのペルソナにある関心"
+            },
+            {
+              "id": "interest-demo-1",
+              "label": "保存済み ★",
+              "nodes": [
+                {
+                  "id": "you",
+                  "kind": "participant",
+                  "label": "あなた",
+                  "x": 17,
+                  "y": 32
+                },
+                {
+                  "id": "private",
+                  "kind": "persona",
+                  "label": "非公開コレクション",
+                  "x": 46,
+                  "y": 65
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "書道",
+                  "x": 81,
+                  "y": 33,
+                  "href": "/app/?topic=oz%3Aod%3A50011010001000000"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "you",
+                  "to": "private",
+                  "state": "possible"
+                },
+                {
+                  "from": "private",
+                  "to": "topic",
+                  "state": "match",
+                  "label": "保存済み"
+                }
+              ],
+              "outcome": {
+                "title": "非公開の関心",
+                "detail": "例：話題の星印を押すと、そのペルソナの非公開コレクションに加わる。保存しても参加は公開されない。",
+                "href": "/app/?topic=oz%3Aod%3A50011010001000000"
+              },
+              "durationMs": 2200,
+              "context": "ひとつのペルソナにある関心"
+            }
+          ]
+        },
+        {
+          "id": "spark-4",
+          "label": "書道",
+          "scope": "concept",
+          "map": 3,
+          "context": "探ってみたい可能性",
+          "identities": [
+            "soft"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "あなた",
+              "x": 19,
+              "y": 32,
+              "detail": "探ってみたい可能性",
+              "identity": "soft"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "書道",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aod%3A50011010001000000"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "同じものに惹かれる人",
+              "x": 81,
+              "y": 32,
+              "detail": "共通の関心が話を始める理由になる。"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "ずっと残したい言葉のための、書家。",
+            "href": "/ja/discovery/shared-curiosity/#scene-947e599b994ecf6d"
+          },
+          "source": {
+            "html": "/interests/index.html #home-hardcore",
+            "topicId": "oz:od:50011010001000000",
+            "topicHref": "/app/?topic=oz%3Aod%3A50011010001000000",
+            "point": "3",
+            "question": "Want to keep some things private?",
+            "heading": "Choose which intersections to reveal.",
+            "subtitle": "Your interests are yours.",
+            "panelText": "Saving an interest does not publish it. When you participate, select the interests that matter in that context.",
+            "explore": "/personas/",
+            "originalTopicId": "oz:od:50011010001000000",
+            "originalPossibility": "A calligrapher for the words you want to keep forever.",
+            "originalPossibilityHref": "/discovery/shared-curiosity/#scene-947e599b994ecf6d"
+          },
+          "topic": "oz:od:50011010001000000"
+        },
+        {
+          "id": "spark-8",
+          "label": "OZで「模型を作る」を開く",
+          "scope": "concept",
+          "map": 0,
+          "context": "交わるところを探す",
+          "identities": [
+            "soft"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "あなた",
+              "x": 19,
+              "y": 32,
+              "detail": "交わるところを探す",
+              "identity": "soft"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "OZで「模型を作る」を開く",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Abuild-a-model"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "違う視点を持ってくる人",
+              "x": 81,
+              "y": 32,
+              "detail": "相手も試したい。"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "ミニチュアの山村のための、鉄道に夢中な人。",
+            "href": "/app/?topic=oz%3Aactivity%3Abuild-a-model"
+          },
+          "source": {
+            "html": "/interests/index.html#spark-8",
+            "topicId": "oz:activity:build-a-model",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Abuild-a-model"
+          },
+          "topic": "oz:activity:build-a-model"
+        }
+      ]
+    }
+  ],
+  "timing": {
+    "scenarioMs": 2000,
+    "propositionMs": 6000
+  }
+}

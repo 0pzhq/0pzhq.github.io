@@ -1,20 +1,39 @@
+import "./oz-analytics-087.js";
 import {runtime as ozRuntime, localStorage, sessionStorage, indexedDB, navigator, BroadcastChannel} from "../_host/runtime.mjs";
-import {installHud068, syncHud068Route, hud068PeerList, hud068ScrollHost, anchorHud068Dialog} from "./hud-068.js";
+import {installHud068, syncHud068Route, hud068PeerList, hud068ScrollHost, anchorHud068Dialog, showHudSelector} from "./hud-068.js";
 import {versionVisibility} from "./version-visibility.js";
 import {createPersonaCallsign, personaCallsignPattern} from "./index.js";
 import {clientExperienceText, clientInterfaceText} from "./client-copy.js";
+import {clientClosureText} from "./client-closure-copy.js";
+import {chatEntryText} from "./chat-entry-copy.js";
+import {topicCopy} from "./topic-copy.js";
+import {creativeOption, creativeRole} from "./creative-copy.js";
+import {emptyStateText} from "./empty-state-copy.js";
+import {activityText, activityCount, activityRelative} from "./chat-activity-copy.js";
+import {chatAccessibilityText} from "./chat-accessibility-copy.js";
+import {profileLabel} from "./profile-labels.js";
+import {questionnaireText} from "./questionnaire-copy.js";
+import {profileDialogText} from "./profile-dialog-copy.js";
+import {fixedOptionLabel} from "./fixed-option-labels.js";
+import {fixedOptionMeaning, fixedValidationMessage, fixedNotice} from "./fixed-meaning-copy.js";
+import {peerText} from "./peer-copy.js";
 import {localizeClientShell} from "./client-static-copy.js";
 import {radarLayout, radarMarkerSize, radarZoomMin, radarZoomMax} from "./radar-layout.js";
 import {renderMembership061} from "./membership-061.js";
-import {publicationFields,conversationGroups} from "./peer-knowledge.js";
+import {publicationFields,conversationGroups,sourceObservations} from "./peer-knowledge.js";
 import {TopicEdits} from "./topic-edits.js";
 import {SpotEdits054} from "./spot-edits.js";
 import {SpotVisitors054} from "./spot-visitors.js";
 import { HTTPSCatalogController } from "./catalog-https.js";
 import {TopicHeat} from "./topic-heat.js";
+import {GeoTopicDiscovery,geoTopicCopy,geoTopicReceiptLabel} from "./geo-topic-099.js";
 import {SpotLists054,spotText054,rangeCoverage054} from "./spot-lists.js";
 import {pinViewText, renderViewSelector, selectValidPinId, spotOrigins} from "./pin-views.js";
-import { installPinManager } from "./pin-manager.js";
+import { installPinManager, pinHudCopy102 } from "./pin-manager.js";
+import {hudUxText093} from "./hud-ux-copy-093.js";
+const ux093 = key => hudUxText093(Ih(),key);
+const oz094RetryCopy={en:'Not confirmed. Review and try again.',he:'לא נשמר. יש לבדוק ולנסות שוב.',ru:'Не сохранено. Проверьте и повторите.',ja:'保存できませんでした。確認して再試行してください。',zh:'未保存。请检查后重试。',ko:'저장되지 않았습니다. 확인 후 다시 시도하세요.',es:'No se guardó. Revisa e inténtalo de nuevo.',pt:'Não foi salvo. Revise e tente novamente.',hi:'सहेजा नहीं गया। जाँचें और फिर कोशिश करें।',de:'Nicht gespeichert. Prüfen und erneut versuchen.',fr:'Non enregistré. Vérifiez et réessayez.',it:'Non salvato. Controlla e riprova.',pl:'Nie zapisano. Sprawdź i spróbuj ponownie.',uk:'Не збережено. Перевірте й повторіть.',nl:'Niet opgeslagen. Controleer en probeer opnieuw.',el:'Δεν αποθηκεύτηκε. Ελέγξτε και δοκιμάστε ξανά.',cs:'Neuloženo. Zkontrolujte a zkuste znovu.',sv:'Inte sparat. Granska och försök igen.'};
+const oz094Copy=key=>oz094RetryCopy[Ih().split('-')[0]]??oz094RetryCopy.en;
 import {GeoIpBootstrap} from "./geoip-bootstrap.js";
 import {aw as geoIpEncode, X as geoIpBounds} from "./index.js";
 import { restorePinBindings } from "./pin-restore.js";
@@ -23,7 +42,7 @@ import {controllers052,reachabilityController052,policy052} from "./protocol-con
 import {peerOrder as oz45PeerOrder, topicRef as oz45TopicRef, aggregateTopics as oz45AggregateTopics, topicFields as oz45TopicFields, differenceFields as oz45DifferenceFields, stableCompare as oz45StableCompare} from "./peer-order.js";
 const __vite__mapDeps = (i, m = __vite__mapDeps, d = m.f || (m.f = ["./web-bootstrap.js", "./index.js", "./preference.js"])) => i.map(i => d[i]);
 
-import { e as Co, v as yh, a as T0, c as qt, r as _o, d as wi, f as q0, g as Fs, h as jn, E as Hc, i as cf, t as Yn, j as ru, k as En, l as Fc, m as bh, b as Fe, n as $0, o as Ns, p as kr, q as Gs, u as au, w as Za, x as Si, y as Zs, z as cu, A as lo, B as ud, C as O0, D as wh, F as Es, G as M0, H as lf, I as Os, J as dl, K as ni, L as Mn, M as L0, N as N0, O as df, P as j0, Q as verifySpotAnnouncement, R as rr, S as B0, T as ul, U as signSpotAnnouncement, V as H0, W as F0, X as fl, Y as fd, Z as K0, _ as Go, $ as V0, a0 as W0, a1 as kh, a2 as lu, a3 as Ms, a4 as J0, a5 as Sh, a6 as uo, a7 as _0, a8 as G0, a9 as Z0, aa as Lo, ab as xh, ac as Ya, ad as Y0, ae as Q0, af as Eh, ag as eo, ah as Qa, ai as X0, aj as ev, ak as zh, al as tv, am as nv, an as Ah, ao as Na, ap as pl, aq as sv, ar as uf, as as iv, at as ov, au as rv, s as Zo, av } from "./index.js";
+import { e as Co, v as yh, a as T0, c as qt, r as _o, d as wi, f as q0, g as Fs, h as jn, E as Hc, i as cf, t as Yn, j as ru, k as En, l as fixedBaseLabel, m as bh, b as Fe, n as $0, o as Ns, p as kr, q as Gs, u as au, w as Za, x as Si, y as Zs, z as cu, A as lo, B as ud, C as O0, D as wh, F as Es, G as M0, H as lf, I as Os, J as dl, K as ni, L as Mn, M as L0, N as N0, O as df, P as j0, Q as verifySpotAnnouncement, R as rr, S as B0, T as ul, U as signSpotAnnouncement, V as H0, W as F0, X as fl, Y as fd, Z as K0, _ as Go, $ as V0, a0 as W0, a1 as fixedBaseChoices, a2 as lu, a3 as Ms, a4 as J0, a5 as Sh, a6 as uo, a7 as _0, a8 as G0, a9 as Z0, aa as Lo, ab as xh, ac as Ya, ad as Y0, ae as Q0, af as Eh, ag as eo, ah as Qa, ai as X0, aj as ev, ak as zh, al as tv, am as nv, an as Ah, ao as Na, ap as pl, aq as sv, ar as uf, as as iv, at as ov, au as rv, s as Zo, av } from "./index.js";
 
 import { h as cv, N as lv, c as Xs, m as du, R as li, g as Yo, b as gs, j as Vn, k as dv, e as Ch, s as Ih, r as uv } from "./preference.js";
 
@@ -2793,6 +2812,39 @@ const Q = t => document.getElementById(t),
   })[e]);
 
 const ui067 = (key, values) => clientInterfaceText(Ih(), key, values);
+const uiClosure = (key, values) => clientClosureText(Ih(), key, values);
+const uiShell = key => clientExperienceText(Ih()).shell[key];
+const chatAccessibility = (key, values) => chatAccessibilityText(Ih(), key, values);
+const profileText = key => profileLabel(Ih(), key);
+const profileDialog = (key, values) => profileDialogText(Ih(), key, values);
+// Keep protocol and persistence on the canonical index functions; localize only display results.
+function Fc(field, value, context) {
+  const fallback = fixedBaseLabel(field, value, context);
+  if (!['gender','age','relationship'].includes(field) || typeof value !== 'string') return fallback;
+  const id = field === 'relationship' ? value : ud(field, value);
+  return fixedOptionLabel(Ih(), field, id) ?? fallback;
+}
+function fixedUiOption(field, option) {
+  if (!option || !['gender','age','relationship'].includes(field)) return option;
+  const original = fixedBaseChoices(field, [option.id]).find(item => item.id === option.id) ?? option;
+  const translated = fixedOptionLabel(Ih(), field, option.id);
+  return translated === undefined ? original : {...original, label:translated, meaning:fixedOptionMeaning(Ih(), field, option.id, original.meaning), fixedFamily:field};
+}
+function kh(field, selected) {
+  const options = fixedBaseChoices(field, selected);
+  return ['gender','age','relationship'].includes(field) ? options.map(item => fixedUiOption(field, item)) : options;
+}
+function profileFacetName(key) {
+  const direct = profileLabel(Ih(), key);
+  if (direct !== undefined) return direct;
+  const interfaceKeys = {roles:'opportunityRoles', iam:'iAm', want:'iWant'};
+  if (Object.hasOwn(interfaceKeys, key)) return ui067(interfaceKeys[key]);
+  if (key === 'mode') return String(Ih() ?? '').toLowerCase().split('-')[0] === 'en' ? 'Virtual / IRL' : ui067('virtualMode') + ' / ' + ui067('physicalMode');
+  return Yn[key] ?? key;
+}
+function profileFacetChoice(field, value) {
+  return ru(field, value) === 'Participant kind' ? profileText('participantKind') : profileFacetName(field);
+}
 const ui067Html = (key, values) => K(ui067(key, values));
 
 function ct(t) {
@@ -3396,6 +3448,25 @@ function relationshipIdentity053(owner,key){
 }
 function canonical053(owner,key){return Ft.memory.identity(owner,key);}
 function samePeer053(owner,a,b){return canonical053(owner,a)===canonical053(owner,b);}
+function unreadMessageIds084(conversation) {
+  if (!conversation.unseenMessages?.length) return [];
+  const messages = new Set((conversation.messages ?? []).filter(message => !message.mine && !message.kind).map(message => message.id));
+  return [...new Set(conversation.unseenMessages ?? [])].filter(id => messages.has(id));
+}
+function unreadSummary084(state, identity, eligible) {
+  const peers = new Map(), conversations = [];
+  let total = 0;
+  for (const conversation of Object.values(state?.convs ?? {})) {
+    if (!eligible(conversation)) continue;
+    const count = unreadMessageIds084(conversation).length;
+    if (!count) continue;
+    const peer = identity(conversation.peerKey);
+    peers.set(peer, (peers.get(peer) ?? 0) + count);
+    conversations.push(conversation.id);
+    total += count;
+  }
+  return {total, peers, conversations};
+}
 function ia(t, e) {
   const {
       games: n,
@@ -3428,6 +3499,7 @@ function ia(t, e) {
     blocked: io(t, e.peerKey),
     messages: h,
     pendingIds: d,
+    unseenMessages: unreadMessageIds084(e),
     unread: d.length,
     pending: !!d.length,
     at: e.lastMessageAt ?? 0
@@ -3547,8 +3619,8 @@ async function Tu(t, e) {
   return s;
 }
 
-async function Ot(t, e, n = !1) {
-  return Qi(t.owner), navigator.locks.request("oz-private-txn/" + t.owner, async () => {
+async function Ot(t, e, n = !1, signal) {
+  return Qi(t.owner), navigator.locks.request("oz-private-txn/" + t.owner, signal?{signal}:{}, async () => {
     wi(t.owner);
     const s = [],
       i = await Tu(t.owner, s),
@@ -3558,6 +3630,7 @@ async function Ot(t, e, n = !1) {
     for (const l of o) i.out[l] || ((i.retired ??= {})[l] = a);
     t.requestId && i.requests[t.requestId] && (i.requests[t.requestId].changedAt = a), t.conversationId && i.convs[t.conversationId] && (i.convs[t.conversationId].changedAt = a);
     const c = s.length ? structuredClone(i) : i;
+    signal?.throwIfAborted();
     return s.forEach(l => l(c)), wi(t.owner), await Th(t.owner, c), Nt.set(t.owner, i), qg.postMessage(t), n || Og(t), r;
   });
 }
@@ -3605,7 +3678,7 @@ function Mg(t, e, n, s) {
       peerCard: r,
       lastMessageAt: c?.lastMessageAt ?? 0,
       pendingIds: [],
-      unseenMessages: [],
+      unseenMessages: c ? unreadMessageIds084(c) : [],
       ownHud: go(o),
       peerHud: go(r),
       ownHudRevision: 0,
@@ -4193,9 +4266,17 @@ const mt = {
   hasUnreadContactMessage(t) {
     return this.unreadConversations(t).length > 0;
   },
+  unreadSummary(t) {
+    const state = Nt.get(t);
+    return unreadSummary084(state, key => canonical053(t, key), conversation => !!Qo(state, conversation));
+  },
   unreadConversations(t) {
-    const e = sn(t);
-    return Object.values(e.convs).filter(n => n.unseenMessages?.length && Qo(e, n)).map(n => n.id);
+    return this.unreadSummary(t).conversations;
+  },
+  unreadForPeer(t, key) {
+    if (!t || !key || !Nt.has(t)) return 0;
+    const state = Nt.get(t), peer = canonical053(t, key);
+    return Object.values(state.convs).reduce((total, conversation) => total + (conversation.unseenMessages?.length && Qo(state, conversation) && canonical053(t, conversation.peerKey) === peer ? unreadMessageIds084(conversation).length : 0), 0);
   },
   async viewedMessages(t, e, n, s) {
     const i = new Set(s);
@@ -4205,7 +4286,7 @@ const mt = {
       conversationId: e
     }, o => {
       const r = o.convs[e];
-      r?.requestId === n && Qo(o, r) && (r.unseenMessages = r.unseenMessages?.filter(a => !i.has(a)));
+      r?.requestId === n && Qo(o, r) && (r.unseenMessages = unreadMessageIds084(r).filter(a => !i.has(a)));
     }));
   },
   conversations(t) {
@@ -4304,15 +4385,20 @@ const mt = {
   },
   async sendIntro(t, e, n) {
     const s=Ln(n),cardDigest=Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(JSON.stringify(s))))).join(",");
+    // Repeated equivalent submissions recover the same durable request, even
+    // when the original response to the local UI was lost. Never re-enqueue.
+    const matches=g=>g.direction==='sent'&&g.status==='pending'&&!g.recovered&&samePeer053(t,g.peerKey,e.peerKey)&&JSON.stringify(g.card)===JSON.stringify(s)&&g.origin?.token===e.origin?.token&&g.origin?.key===e.origin?.key&&g.origin?.revision===e.origin?.revision;
+    const prior=Object.values(sn(t).requests).find(matches);if(prior)return prior.id;
     return kt.introduction(t,e,async(signal)=>{
     if (Qi(t), ra(t, e), io(t, e.peerKey)) throw Error("Unblock this peer to send an INTRO.");
     const i=crypto.randomUUID();
-    return await Ot({
+    const existing=await Ot({
       owner: t,
       kind: "send",
       requestId: i
     }, async o => {
       if (Qn(o, e.peerKey)) throw Error("This peer is blocked.");
+      const previous=Object.values(o.requests).find(matches);if(previous)return previous.id;
       if (Object.values(o.convs).some(g => samePeer053(t,g.peerKey,e.peerKey) && g.active && !o.requests[g.requestId]?.recovered) || Object.values(o.requests).some(g => samePeer053(t,g.peerKey,e.peerKey) && g.status === "pending" && !g.recovered)) throw Error("This peer already has an active or pending Introduction.");
       const r = Object.values(o.convs).find(g => samePeer053(t,g.peerKey,e.peerKey) && !g.active && !o.requests[g.requestId]?.recovered),
         a = r ? {
@@ -4356,7 +4442,7 @@ const mt = {
           previous: r.id
         } : {})
       });
-    }), Yt(), i;
+    },false,signal); Yt();return existing||i;
     },{cardDigest});
   },
   async resolveIntro(t, e, n, s) {
@@ -4800,6 +4886,7 @@ function Ye(t = location.hash) {
       screen: "peers",
       mode: n.length ? n[0] === "my" || n[0] === "contacts" ? "contacts" : "active" : undefined
     };
+    if (e === "live" && n.length === 1 && n[0] === "around") return {screen:"explore",liveAround:true};
     if (e === "live" && n.length === 1 && n[0] === "now") return {
       screen: "live"
     };
@@ -4883,8 +4970,16 @@ function No(t, e) {
   }, "");
 }
 
+const peerUi = (key, values) => peerText(Ih(), key, values);
+const ozPeerDetailCopy = {"en":{"details":"Peer persona details","firstSeen":"First seen","shared":"Shared across Topics","unavailable":"This peer is unavailable to this Persona.","viewChat":"VIEW CHAT","chat":"CHAT","viewSent":"View sent INTRO","viewReceived":"View received INTRO","reviewIntro":"REVIEW INTRO","addressMissing":"The private address for this participation is unavailable.","introUnavailable":"This participation is unavailable for INTRO.","cancelPending":"Cancellation pending","introPending":"Introduction pending","restoredContact":"Restored contact","previousContact":"Previous contact","discovered":"Discovered","removeReference":"Remove reference","spotCount":"Spots · {count}","yourIntro":"Your introduction","theirResponse":"Their response","theirIntro":"Their introduction","yourResponse":"Your response","showIntro":"Show Introduction","deletePeer":"DELETE PEER","opening":"Opening this Persona’s peer workspace…","otherWorkspace":"This peer belongs to another Persona workspace.","myPeers":"My peers","current":"Current","remembered":"Remembered","withdrawn":"Withdrawn","deleteConfirm":"Delete this peer, their private history, drafts and pending deliveries from this Persona?"},"he":{"details":"פרטי הפרסונה של המשתתף","firstSeen":"נראה לראשונה","shared":"משותף לנושאים","unavailable":"המשתתף אינו זמין לפרסונה זו.","viewChat":"הצגת צ׳אט","chat":"צ׳אט","viewSent":"הצגת INTRO שנשלח","viewReceived":"הצגת INTRO שהתקבל","reviewIntro":"בדיקת INTRO","addressMissing":"הכתובת הפרטית של השתתפות זו אינה זמינה.","introUnavailable":"ההשתתפות אינה זמינה ל-INTRO.","cancelPending":"הביטול ממתין","introPending":"ההיכרות ממתינה","restoredContact":"איש קשר ששוחזר","previousContact":"איש קשר קודם","discovered":"התגלה","removeReference":"הסרת הפניה","spotCount":"ספוטים · {count}","yourIntro":"ההיכרות שלך","theirResponse":"התגובה שלהם","theirIntro":"ההיכרות שלהם","yourResponse":"התגובה שלך","showIntro":"הצגת היכרות","deletePeer":"מחיקת משתתף","opening":"פותח את סביבת המשתתפים של הפרסונה…","otherWorkspace":"המשתתף שייך לסביבת פרסונה אחרת.","myPeers":"המשתתפים שלי","current":"נוכחי","remembered":"נשמר בזיכרון","withdrawn":"בוטל","deleteConfirm":"למחוק את המשתתף, ההיסטוריה הפרטית, הטיוטות והמשלוחים הממתינים שלו מפרסונה זו?"},"ru":{"details":"Данные персоны участника","firstSeen":"Впервые замечен","shared":"Общее для тем","unavailable":"Этот участник недоступен для данной персоны.","viewChat":"ОТКРЫТЬ ЧАТ","chat":"ЧАТ","viewSent":"Открыть отправленное INTRO","viewReceived":"Открыть полученное INTRO","reviewIntro":"ПРОСМОТРЕТЬ INTRO","addressMissing":"Приватный адрес этого участия недоступен.","introUnavailable":"Это участие недоступно для INTRO.","cancelPending":"Отмена ожидается","introPending":"Знакомство ожидается","restoredContact":"Восстановленный контакт","previousContact":"Прежний контакт","discovered":"Обнаружен","removeReference":"Удалить ссылку","spotCount":"Споты · {count}","yourIntro":"Ваше знакомство","theirResponse":"Их ответ","theirIntro":"Их знакомство","yourResponse":"Ваш ответ","showIntro":"Показать знакомство","deletePeer":"УДАЛИТЬ УЧАСТНИКА","opening":"Открываем пространство участников этой персоны…","otherWorkspace":"Этот участник относится к пространству другой персоны.","myPeers":"Мои участники","current":"Текущее","remembered":"Сохранено в памяти","withdrawn":"Отозвано","deleteConfirm":"Удалить этого участника, его личную историю, черновики и ожидающие доставки данные из этой персоны?"},"ja":{"details":"相手のペルソナ詳細","firstSeen":"初回確認","shared":"トピック間で共通","unavailable":"このペルソナでは相手を利用できません。","viewChat":"チャットを見る","chat":"チャット","viewSent":"送信済みINTROを見る","viewReceived":"受信したINTROを見る","reviewIntro":"INTROを確認","addressMissing":"この参加のプライベートアドレスは利用できません。","introUnavailable":"この参加ではINTROを利用できません。","cancelPending":"キャンセル待ち","introPending":"紹介待ち","restoredContact":"復元された連絡先","previousContact":"以前の連絡先","discovered":"発見済み","removeReference":"参照を削除","spotCount":"スポット · {count}","yourIntro":"あなたの紹介","theirResponse":"相手の応答","theirIntro":"相手の紹介","yourResponse":"あなたの応答","showIntro":"紹介を表示","deletePeer":"相手を削除","opening":"このペルソナの相手ワークスペースを開いています…","otherWorkspace":"この相手は別のペルソナのワークスペースに属しています。","myPeers":"相手一覧","current":"現在","remembered":"記録済み","withdrawn":"取り下げ済み","deleteConfirm":"この相手、非公開履歴、下書き、保留中の配信をこのペルソナから削除しますか？"},"ko":{"details":"상대 페르소나 세부 정보","firstSeen":"처음 확인","shared":"주제 간 공유","unavailable":"이 페르소나에서는 상대를 사용할 수 없습니다.","viewChat":"채팅 보기","chat":"채팅","viewSent":"보낸 INTRO 보기","viewReceived":"받은 INTRO 보기","reviewIntro":"INTRO 검토","addressMissing":"이 참여의 비공개 주소를 사용할 수 없습니다.","introUnavailable":"이 참여에서는 INTRO를 사용할 수 없습니다.","cancelPending":"취소 대기 중","introPending":"소개 대기 중","restoredContact":"복원된 연락처","previousContact":"이전 연락처","discovered":"발견됨","removeReference":"참조 제거","spotCount":"스팟 · {count}","yourIntro":"내 소개","theirResponse":"상대의 응답","theirIntro":"상대의 소개","yourResponse":"내 응답","showIntro":"소개 보기","deletePeer":"상대 삭제","opening":"이 페르소나의 상대 작업 공간을 여는 중…","otherWorkspace":"이 상대는 다른 페르소나 작업 공간에 속합니다.","myPeers":"내 상대","current":"현재","remembered":"기억됨","withdrawn":"철회됨","deleteConfirm":"이 페르소나에서 상대, 비공개 기록, 초안 및 대기 중인 전송을 삭제하시겠습니까?"},"zh":{"details":"对方身份详情","firstSeen":"首次发现","shared":"话题间共享","unavailable":"此身份无法访问该参与者。","viewChat":"查看聊天","chat":"聊天","viewSent":"查看已发送的 INTRO","viewReceived":"查看收到的 INTRO","reviewIntro":"查看 INTRO","addressMissing":"此参与的私密地址不可用。","introUnavailable":"此参与无法用于 INTRO。","cancelPending":"等待取消","introPending":"等待介绍","restoredContact":"已恢复的联系人","previousContact":"以前的联系人","discovered":"已发现","removeReference":"移除引用","spotCount":"地点 · {count}","yourIntro":"你的介绍","theirResponse":"对方的回应","theirIntro":"对方的介绍","yourResponse":"你的回应","showIntro":"显示介绍","deletePeer":"删除参与者","opening":"正在打开此身份的参与者工作区…","otherWorkspace":"该参与者属于其他身份工作区。","myPeers":"我的参与者","current":"当前","remembered":"已记住","withdrawn":"已撤回","deleteConfirm":"要从此身份中删除该参与者、其私密历史、草稿和待发送内容吗？"},"es":{"details":"Detalles de la Persona de la otra persona","firstSeen":"Visto por primera vez","shared":"Compartido entre temas","unavailable":"Esta persona no está disponible para esta Persona.","viewChat":"VER CHAT","chat":"CHAT","viewSent":"Ver INTRO enviado","viewReceived":"Ver INTRO recibido","reviewIntro":"REVISAR INTRO","addressMissing":"La dirección privada de esta participación no está disponible.","introUnavailable":"Esta participación no está disponible para INTRO.","cancelPending":"Cancelación pendiente","introPending":"Introducción pendiente","restoredContact":"Contacto restaurado","previousContact":"Contacto anterior","discovered":"Descubierto","removeReference":"Eliminar referencia","spotCount":"Spots · {count}","yourIntro":"Tu presentación","theirResponse":"Su respuesta","theirIntro":"Su presentación","yourResponse":"Tu respuesta","showIntro":"Mostrar presentación","deletePeer":"ELIMINAR PERSONA","opening":"Abriendo el espacio de personas de esta Persona…","otherWorkspace":"Esta persona pertenece al espacio de otra Persona.","myPeers":"Mis contactos","current":"Actual","remembered":"Recordado","withdrawn":"Retirado","deleteConfirm":"¿Eliminar de esta Persona a esta persona, su historial privado, borradores y entregas pendientes?"},"pt":{"details":"Detalhes da Persona da outra pessoa","firstSeen":"Visto pela primeira vez","shared":"Compartilhado entre Tópicos","unavailable":"Esta pessoa não está disponível para esta Persona.","viewChat":"VER CHAT","chat":"CHAT","viewSent":"Ver INTRO enviado","viewReceived":"Ver INTRO recebido","reviewIntro":"REVISAR INTRO","addressMissing":"O endereço privado desta participação não está disponível.","introUnavailable":"Esta participação não está disponível para INTRO.","cancelPending":"Cancelamento pendente","introPending":"Apresentação pendente","restoredContact":"Contato restaurado","previousContact":"Contato anterior","discovered":"Descoberto","removeReference":"Remover referência","spotCount":"Spots · {count}","yourIntro":"Sua apresentação","theirResponse":"Resposta da outra pessoa","theirIntro":"Apresentação da outra pessoa","yourResponse":"Sua resposta","showIntro":"Mostrar apresentação","deletePeer":"EXCLUIR PESSOA","opening":"Abrindo o espaço de pessoas desta Persona…","otherWorkspace":"Esta pessoa pertence ao espaço de outra Persona.","myPeers":"Minhas pessoas","current":"Atual","remembered":"Memorizado","withdrawn":"Retirado","deleteConfirm":"Excluir desta Persona esta pessoa, seu histórico privado, rascunhos e entregas pendentes?"},"hi":{"details":"दूसरे व्यक्ति की पर्सोना का विवरण","firstSeen":"पहली बार देखा","shared":"विषयों में साझा","unavailable":"यह व्यक्ति इस पर्सोना के लिए उपलब्ध नहीं है।","viewChat":"चैट देखें","chat":"चैट","viewSent":"भेजा गया INTRO देखें","viewReceived":"प्राप्त INTRO देखें","reviewIntro":"INTRO की समीक्षा","addressMissing":"इस भागीदारी का निजी पता उपलब्ध नहीं है।","introUnavailable":"यह भागीदारी INTRO के लिए उपलब्ध नहीं है।","cancelPending":"रद्द करना लंबित","introPending":"परिचय लंबित","restoredContact":"बहाल संपर्क","previousContact":"पिछला संपर्क","discovered":"खोजा गया","removeReference":"संदर्भ हटाएँ","spotCount":"स्पॉट · {count}","yourIntro":"आपका परिचय","theirResponse":"उनका जवाब","theirIntro":"उनका परिचय","yourResponse":"आपका जवाब","showIntro":"परिचय दिखाएँ","deletePeer":"व्यक्ति हटाएँ","opening":"इस पर्सोना का व्यक्ति कार्यक्षेत्र खुल रहा है…","otherWorkspace":"यह व्यक्ति किसी अन्य पर्सोना के कार्यक्षेत्र से जुड़ा है।","myPeers":"मेरे लोग","current":"वर्तमान","remembered":"याद रखा गया","withdrawn":"वापस लिया गया","deleteConfirm":"इस पर्सोना से इस व्यक्ति, उनके निजी इतिहास, ड्राफ़्ट और लंबित डिलीवरी को हटाएँ?"},"de":{"details":"Persona-Details der anderen Person","firstSeen":"Erstmals gesehen","shared":"Themenübergreifend geteilt","unavailable":"Diese Person ist für diese Persona nicht verfügbar.","viewChat":"CHAT ANSEHEN","chat":"CHAT","viewSent":"Gesendetes INTRO ansehen","viewReceived":"Empfangenes INTRO ansehen","reviewIntro":"INTRO PRÜFEN","addressMissing":"Die private Adresse dieser Teilnahme ist nicht verfügbar.","introUnavailable":"Diese Teilnahme ist für INTRO nicht verfügbar.","cancelPending":"Stornierung ausstehend","introPending":"Vorstellung ausstehend","restoredContact":"Wiederhergestellter Kontakt","previousContact":"Früherer Kontakt","discovered":"Entdeckt","removeReference":"Verweis entfernen","spotCount":"Spots · {count}","yourIntro":"Deine Vorstellung","theirResponse":"Antwort der anderen Person","theirIntro":"Vorstellung der anderen Person","yourResponse":"Deine Antwort","showIntro":"Vorstellung anzeigen","deletePeer":"PERSON LÖSCHEN","opening":"Personenbereich dieser Persona wird geöffnet…","otherWorkspace":"Diese Person gehört zum Bereich einer anderen Persona.","myPeers":"Meine Personen","current":"Aktuell","remembered":"Gemerkt","withdrawn":"Zurückgezogen","deleteConfirm":"Diese Person samt privatem Verlauf, Entwürfen und ausstehenden Zustellungen aus dieser Persona löschen?"},"fr":{"details":"Détails de la Persona de la personne","firstSeen":"Première apparition","shared":"Partagé entre les sujets","unavailable":"Cette personne est indisponible pour cette Persona.","viewChat":"VOIR LE CHAT","chat":"CHAT","viewSent":"Voir l’INTRO envoyé","viewReceived":"Voir l’INTRO reçu","reviewIntro":"EXAMINER L’INTRO","addressMissing":"L’adresse privée de cette participation est indisponible.","introUnavailable":"Cette participation est indisponible pour INTRO.","cancelPending":"Annulation en attente","introPending":"Présentation en attente","restoredContact":"Contact restauré","previousContact":"Ancien contact","discovered":"Découvert","removeReference":"Retirer la référence","spotCount":"Spots · {count}","yourIntro":"Votre présentation","theirResponse":"Sa réponse","theirIntro":"Sa présentation","yourResponse":"Votre réponse","showIntro":"Afficher la présentation","deletePeer":"SUPPRIMER LA PERSONNE","opening":"Ouverture de l’espace de personnes de cette Persona…","otherWorkspace":"Cette personne appartient à l’espace d’une autre Persona.","myPeers":"Mes personnes","current":"Actuel","remembered":"Mémorisé","withdrawn":"Retiré","deleteConfirm":"Supprimer de cette Persona cette personne, son historique privé, ses brouillons et ses envois en attente ?"},"it":{"details":"Dettagli della Persona dell’altra persona","firstSeen":"Prima apparizione","shared":"Condiviso tra gli argomenti","unavailable":"Questa persona non è disponibile per questa Persona.","viewChat":"VEDI CHAT","chat":"CHAT","viewSent":"Vedi INTRO inviato","viewReceived":"Vedi INTRO ricevuto","reviewIntro":"ESAMINA INTRO","addressMissing":"L’indirizzo privato di questa partecipazione non è disponibile.","introUnavailable":"Questa partecipazione non è disponibile per INTRO.","cancelPending":"Annullamento in sospeso","introPending":"Presentazione in sospeso","restoredContact":"Contatto ripristinato","previousContact":"Contatto precedente","discovered":"Scoperto","removeReference":"Rimuovi riferimento","spotCount":"Spot · {count}","yourIntro":"La tua presentazione","theirResponse":"La sua risposta","theirIntro":"La sua presentazione","yourResponse":"La tua risposta","showIntro":"Mostra presentazione","deletePeer":"ELIMINA PERSONA","opening":"Apertura dello spazio persone di questa Persona…","otherWorkspace":"Questa persona appartiene allo spazio di un’altra Persona.","myPeers":"Le mie persone","current":"Attuale","remembered":"Memorizzato","withdrawn":"Ritirato","deleteConfirm":"Eliminare da questa Persona questa persona, la sua cronologia privata, le bozze e gli invii in sospeso?"},"pl":{"details":"Szczegóły Persony drugiej osoby","firstSeen":"Pierwszy raz widziano","shared":"Wspólne dla tematów","unavailable":"Ta osoba jest niedostępna dla tej Persony.","viewChat":"ZOBACZ CZAT","chat":"CZAT","viewSent":"Zobacz wysłane INTRO","viewReceived":"Zobacz otrzymane INTRO","reviewIntro":"SPRAWDŹ INTRO","addressMissing":"Prywatny adres tego uczestnictwa jest niedostępny.","introUnavailable":"To uczestnictwo jest niedostępne dla INTRO.","cancelPending":"Oczekiwanie na anulowanie","introPending":"Oczekiwanie na przedstawienie","restoredContact":"Przywrócony kontakt","previousContact":"Poprzedni kontakt","discovered":"Odkryto","removeReference":"Usuń odniesienie","spotCount":"Spoty · {count}","yourIntro":"Twoje przedstawienie","theirResponse":"Odpowiedź drugiej osoby","theirIntro":"Przedstawienie drugiej osoby","yourResponse":"Twoja odpowiedź","showIntro":"Pokaż przedstawienie","deletePeer":"USUŃ OSOBĘ","opening":"Otwieranie przestrzeni osób tej Persony…","otherWorkspace":"Ta osoba należy do przestrzeni innej Persony.","myPeers":"Moje osoby","current":"Bieżące","remembered":"Zapamiętane","withdrawn":"Wycofane","deleteConfirm":"Usunąć z tej Persony tę osobę, jej prywatną historię, szkice i oczekujące wiadomości?"},"uk":{"details":"Дані Персони іншої людини","firstSeen":"Вперше помічено","shared":"Спільне для тем","unavailable":"Ця людина недоступна для цієї Персони.","viewChat":"ПЕРЕГЛЯНУТИ ЧАТ","chat":"ЧАТ","viewSent":"Переглянути надіслане INTRO","viewReceived":"Переглянути отримане INTRO","reviewIntro":"ПЕРЕГЛЯНУТИ INTRO","addressMissing":"Приватна адреса цієї участі недоступна.","introUnavailable":"Ця участь недоступна для INTRO.","cancelPending":"Очікується скасування","introPending":"Очікується знайомство","restoredContact":"Відновлений контакт","previousContact":"Попередній контакт","discovered":"Знайдено","removeReference":"Видалити посилання","spotCount":"Споти · {count}","yourIntro":"Ваше представлення","theirResponse":"Їхня відповідь","theirIntro":"Їхнє представлення","yourResponse":"Ваша відповідь","showIntro":"Показати представлення","deletePeer":"ВИДАЛИТИ ЛЮДИНУ","opening":"Відкриваємо простір людей цієї Персони…","otherWorkspace":"Ця людина належить до простору іншої Персони.","myPeers":"Мої люди","current":"Поточне","remembered":"Збережене в пам’яті","withdrawn":"Відкликане","deleteConfirm":"Видалити з цієї Персони цю людину, її приватну історію, чернетки та доставки в очікуванні?"},"nl":{"details":"Persona-details van de ander","firstSeen":"Voor het eerst gezien","shared":"Gedeeld tussen Topics","unavailable":"Deze persoon is niet beschikbaar voor deze Persona.","viewChat":"CHAT BEKIJKEN","chat":"CHAT","viewSent":"Verzonden INTRO bekijken","viewReceived":"Ontvangen INTRO bekijken","reviewIntro":"INTRO BEOORDELEN","addressMissing":"Het privéadres voor deze deelname is niet beschikbaar.","introUnavailable":"Deze deelname is niet beschikbaar voor INTRO.","cancelPending":"Annulering in behandeling","introPending":"Voorstelling in behandeling","restoredContact":"Hersteld contact","previousContact":"Eerder contact","discovered":"Ontdekt","removeReference":"Verwijzing verwijderen","spotCount":"Spots · {count}","yourIntro":"Jouw introductie","theirResponse":"Hun reactie","theirIntro":"Hun introductie","yourResponse":"Jouw reactie","showIntro":"Introductie tonen","deletePeer":"PERSOON VERWIJDEREN","opening":"Personenwerkruimte van deze Persona openen…","otherWorkspace":"Deze persoon hoort bij de werkruimte van een andere Persona.","myPeers":"Mijn personen","current":"Huidig","remembered":"Onthouden","withdrawn":"Ingetrokken","deleteConfirm":"Deze persoon, de privégeschiedenis, concepten en wachtende verzendingen uit deze Persona verwijderen?"},"el":{"details":"Στοιχεία Περσόνας του άλλου ατόμου","firstSeen":"Πρώτη εμφάνιση","shared":"Κοινά στα Θέματα","unavailable":"Αυτό το άτομο δεν είναι διαθέσιμο για αυτή την Περσόνα.","viewChat":"ΠΡΟΒΟΛΗ ΣΥΝΟΜΙΛΙΑΣ","chat":"ΣΥΝΟΜΙΛΙΑ","viewSent":"Προβολή απεσταλμένου INTRO","viewReceived":"Προβολή ληφθέντος INTRO","reviewIntro":"ΕΛΕΓΧΟΣ INTRO","addressMissing":"Η ιδιωτική διεύθυνση αυτής της συμμετοχής δεν είναι διαθέσιμη.","introUnavailable":"Αυτή η συμμετοχή δεν είναι διαθέσιμη για INTRO.","cancelPending":"Εκκρεμεί ακύρωση","introPending":"Εκκρεμεί γνωριμία","restoredContact":"Επαφή που επαναφέρθηκε","previousContact":"Προηγούμενη επαφή","discovered":"Εντοπίστηκε","removeReference":"Αφαίρεση αναφοράς","spotCount":"Spot · {count}","yourIntro":"Η παρουσίασή σας","theirResponse":"Η απάντησή τους","theirIntro":"Η παρουσίασή τους","yourResponse":"Η απάντησή σας","showIntro":"Προβολή παρουσίασης","deletePeer":"ΔΙΑΓΡΑΦΗ ΑΤΟΜΟΥ","opening":"Άνοιγμα χώρου ατόμων αυτής της Περσόνας…","otherWorkspace":"Αυτό το άτομο ανήκει στον χώρο άλλης Περσόνας.","myPeers":"Τα άτομα μου","current":"Τρέχον","remembered":"Απομνημονευμένο","withdrawn":"Αποσυρμένο","deleteConfirm":"Να διαγραφούν από αυτή την Περσόνα το άτομο, το ιδιωτικό ιστορικό, τα πρόχειρα και οι εκκρεμείς αποστολές του;"},"cs":{"details":"Údaje Persony druhé osoby","firstSeen":"Poprvé viděno","shared":"Sdílené napříč Tématy","unavailable":"Tato osoba není pro tuto Personu dostupná.","viewChat":"ZOBRAZIT CHAT","chat":"CHAT","viewSent":"Zobrazit odeslané INTRO","viewReceived":"Zobrazit přijaté INTRO","reviewIntro":"ZKONTROLOVAT INTRO","addressMissing":"Soukromá adresa této účasti není dostupná.","introUnavailable":"Tuto účast nelze použít pro INTRO.","cancelPending":"Čeká na zrušení","introPending":"Čeká na představení","restoredContact":"Obnovený kontakt","previousContact":"Předchozí kontakt","discovered":"Objeveno","removeReference":"Odebrat odkaz","spotCount":"Spoty · {count}","yourIntro":"Vaše představení","theirResponse":"Jejich odpověď","theirIntro":"Jejich představení","yourResponse":"Vaše odpověď","showIntro":"Zobrazit představení","deletePeer":"SMAZAT OSOBU","opening":"Otevírání prostoru osob této Persony…","otherWorkspace":"Tato osoba patří do prostoru jiné Persony.","myPeers":"Moje osoby","current":"Aktuální","remembered":"Zapamatované","withdrawn":"Odvolané","deleteConfirm":"Smazat z této Persony tuto osobu, její soukromou historii, koncepty a čekající doručení?"},"sv":{"details":"Personuppgifter för den andras Persona","firstSeen":"Sågs första gången","shared":"Delat mellan ämnen","unavailable":"Den här personen är inte tillgänglig för denna Persona.","viewChat":"VISA CHATT","chat":"CHATT","viewSent":"Visa skickat INTRO","viewReceived":"Visa mottaget INTRO","reviewIntro":"GRANSKA INTRO","addressMissing":"Den privata adressen för deltagandet är inte tillgänglig.","introUnavailable":"Det här deltagandet är inte tillgängligt för INTRO.","cancelPending":"Avbokning väntar","introPending":"Introduktion väntar","restoredContact":"Återställd kontakt","previousContact":"Tidigare kontakt","discovered":"Upptäckt","removeReference":"Ta bort referens","spotCount":"Spots · {count}","yourIntro":"Din introduktion","theirResponse":"Deras svar","theirIntro":"Deras introduktion","yourResponse":"Ditt svar","showIntro":"Visa introduktion","deletePeer":"TA BORT PERSON","opening":"Öppnar denna Personas personyta…","otherWorkspace":"Den här personen tillhör en annan Personas arbetsyta.","myPeers":"Mina personer","current":"Aktuell","remembered":"I minnet","withdrawn":"Återkallad","deleteConfirm":"Ta bort personen, dess privata historik, utkast och väntande leveranser från denna Persona?"}};
+function ozPeerDetail(key, values={}) {
+  const lang=String(Ih()||"en").toLowerCase().split(/[-_]/)[0];
+  const text=(ozPeerDetailCopy[lang]??ozPeerDetailCopy.en)[key]??ozPeerDetailCopy.en[key]??"";
+  return text.replace(/\{(\w+)\}/g,(token,name)=>Object.hasOwn(values,name)?String(values[name]):token);
+}
+
 function cb(t) {
-  return t?.personaBadges?.length ? `<details class="oz-public-persona"><summary>Public Persona badges</summary>
+  return t?.personaBadges?.length ? `<details class="oz-public-persona"><summary>${K(peerUi("badges"))}</summary>
     <ul>${t.personaBadges.map(e => `<li><strong>${K(e.outcome)}</strong> · ${K(e.title)}</li>`).join("")}</ul>
   </details>` : "";
 }
@@ -4893,11 +4988,13 @@ const Ug = t => new Date(t).toISOString();
 
 function Hg(t, e) {
   const n = Math.max(0, Math.floor((e - t) / 1e3));
-  return "Last seen " + (n < 60 ? n + "s" : n < 3600 ? Math.floor(n / 60) + "m" : n < 86400 ? Math.floor(n / 3600) + "h" : Math.floor(n / 86400) + "d") + " ago";
+  if (String(Ih()).toLowerCase().split('-')[0] === 'en') return "Last seen " + (n < 60 ? n + "s" : n < 3600 ? Math.floor(n / 60) + "m" : n < 86400 ? Math.floor(n / 3600) + "h" : Math.floor(n / 86400) + "d") + " ago";
+  const [amount, unit] = n < 60 ? [n, 'second'] : n < 3600 ? [Math.floor(n / 60), 'minute'] : n < 86400 ? [Math.floor(n / 3600), 'hour'] : [Math.floor(n / 86400), 'day'];
+  return ui067('lastSeen', {time:new Intl.RelativeTimeFormat(Ih(), {numeric:'always', style:'short'}).format(-amount, unit)});
 }
 
 function Hr(t, e = Date.now(), n = !0) {
-  return t ? `<time class="oz-last-seen" data-live="${n}" datetime="${Ug(t)}" title="${K(new Date(t).toLocaleString())}"><i class="oz-seen-lamp${n && e - t < 9e4 ? " recent" : ""}"></i>${Hg(t, e)}</time>` : '<span class="oz-last-seen"><i class="oz-seen-lamp"></i>Last seen unknown</span>';
+  return t ? `<time class="oz-last-seen" data-live="${n}" datetime="${Ug(t)}" title="${K(new Date(t).toLocaleString())}"><i class="oz-seen-lamp${n && e - t < 9e4 ? " recent" : ""}"></i>${Hg(t, e)}</time>` : `<span class="oz-last-seen"><i class="oz-seen-lamp"></i>${K(ui067('lastSeenUnknown'))}</span>`;
 }
 
 function lb(t) {
@@ -4925,6 +5022,22 @@ function oz46KnownEvent(row){
 function oz45PeerListOrder(peer) {
   return {key:peer.key,online:!!peer.status?.online,at:peer.status?.at,name:oz46KnownEvent(peer.sample)?.expression?.name || peer.conversation?.peerPresentation?.name || peer.conversation?.peerName};
 }
+function oz094ObservedPins(memory,rows){
+ const ids=new Set(),now=Date.now(),brokers=wt.status();
+ for(const row of rows){
+  if(!memory.current(row,now))continue;
+  const receipt=memory.received.get(JSON.stringify([row.owner,row.context]));
+  for(const epoch of receipt?.epochs??[]){const path=epoch.path??row.path;
+   if(!path||!memory.published(row,path,now)||now-(epoch.at??receipt.at)>=90000||(epoch.until??row.event.until)<=now)continue;
+   if(!brokers.some(b=>['READY','CONNECTED','RESTORING'].includes(b.state)&&b.id===epoch.id&&b.lastConnection===epoch.connection&&b.subscriptions.some(sub=>sub.topic===path&&sub.status==='acknowledged')))continue;
+   if(path.startsWith('/oz/geohash/')){for(const pin of pins.match(path))ids.add(pin.id);}
+   else if(ds(row.event)&&path===row.event.key){const spot=Bn.memory.get(path),link=Bn.relation(path,row.owner);if(spot&&Bn.viewable(spot,row.owner)){for(const pin of spotOrigins(spot,Bn.info(spot).cell,pins.enabled(),undefined,now-Es))ids.add(pin.id);if(link?.author&&link.pinWorkspace===pins.workspaceId&&pins.resolve(link.pinId))ids.add(link.pinId);}}
+  }
+ }
+ return pins.enabled().filter(pin=>ids.has(pin.id));
+}
+function oz094PinEvidence(memory,rows){const found=oz094ObservedPins(memory,rows);return found.length?`<section class="hud094-peer-pins"><h2>${K(pinViewText(Ih()).via)} · ${K(pinViewText(Ih()).pins)}</h2><div>${found.map(pin=>`<span><i aria-hidden="true"></i><bdi>${K(pin.name)}</bdi></span>`).join('')}</div></section>`:'';}
+function oz094ExpressionLink(family,value,content,label){return `<button type="button" class="hud094-expression" data-hud094-family="${K(family)}" data-hud094-value="${K(value)}" title="${K(label)}" aria-label="${K(label)}">${content}</button>`;}
 function oz45TopicLink(id,label,extra='') {
   const ref=oz45TopicRef(id);
   return ref ? `<a ${extra.includes('class=') ? '' : 'class="oz45-topic-link"'} data-peer-topic href="${K($n(ref))}" ${extra}>${K(label)}</a>` : `<span ${extra}>${K(label)}</span>`;
@@ -4936,7 +5049,7 @@ function pr(t, e = new Map(), n = {}) {
     card = n.card ?? conversation?.peerCard,
     expression = t?.expression ?? {},
     fields = { ...(card?.fields ?? {}), ...(expression.traits ?? {}) },
-    name = n.name || expression.name?.trim() || conversation?.peerPresentation?.name || (card?.presentation === "persona" ? card.name : "") || conversation?.peerName || "Anonymous participant",
+    name = n.name || expression.name?.trim() || conversation?.peerPresentation?.name || (card?.presentation === "persona" ? card.name : "") || conversation?.peerName || peerUi("anonymousParticipant"),
     context = n.context ?? (t ? JSON.stringify([t.kind, t.source, t.key, t.token]) : ""),
     owner = n.owner ?? window.OZPeers?.currentOwner?.()?.id ?? "",
     requestedKey = n.key ?? conversation?.peerKey ?? "",
@@ -4963,7 +5076,7 @@ function pr(t, e = new Map(), n = {}) {
   if (languages.length) metadata.push(`<span class="oz-peer-languages" title="${K(languages.map(value => Fc("languages", value)).join(" · "))}">${K(languages.map(value => /^[a-z]{2,3}(?:-[a-z0-9]+)*$/i.test(value) ? value.toUpperCase() : Fc("languages", value)).join(" · "))}</span>`);
   const icon = (value, family) => {
     const glyph = family === "emojis" ? value : value === "neutral" ? "○" : Co(family === "moods" ? "iam" : "want", value)?.emoji;
-    const label=family==="emojis"?value:value==="neutral"?"Neutral":Co(family==="moods"?"iam":"want",value)?.label??value;
+    const label=family==="emojis"?value:value==="neutral"?"Neutral":localizedExpression(family==="moods"?"iam":"want",value)?.label??value;
     return glyph ? `<span class="oz-peer-expression" data-expression="${family}" role="img" title="${K(label)}" aria-label="${K(label)}">${K(glyph)}</span>` : "";
   }, icons = ["moods", "intentions", "emojis"].map(family => list(hud[family]).map(value => icon(value, family)).join("")).join(""),
     relevants = n.relevants ?? (t ? t.relevants ?? [] : card?.interests ?? []),
@@ -4973,10 +5086,10 @@ function pr(t, e = new Map(), n = {}) {
       return oz45TopicLink(item.id,label,`class="oz-peer-chip oz45-topic-link" data-oz-peer-topic="${K(item.id)}" title="${K(label)}"`);
     }).join(""),
     intro = n.note ? `<span class="oz-peer-note" title="${K(n.note)}">${K(n.note)}</span>` : "",
-    stateText = online ? "Online" : "Offline",
-    statusTitle = [contact ? "Contact" : "", active ? "Active on a Topic or Spot" : "", stateText].filter(Boolean).join(" · "),
-    status = `<span class="oz-peer-presence${online ? " is-online" : ""}" data-peer-presence data-presence-owner="${K(owner)}" data-presence-key="${K(key)}" data-presence-context="${K(context)}" title="${K(statusTitle)}" aria-label="${K(statusTitle)}"><span class="oz-peer-dot" aria-hidden="true"></span><span class="oz-peer-status-label">${stateText}</span></span>`,
-    flags = `${n.anonymous ? '<span class="oz46-anonymous" title="Currently anonymous" aria-label="Currently anonymous">◉</span>' : ""}${contact ? '<span class="oz-peer-contact" title="Contact" aria-label="Contact">◇</span>' : ""}${active ? '<span class="oz-peer-active" title="Active on a Topic or Spot" aria-label="Active on a Topic or Spot">Active</span>' : ""}`,
+    stateText = peerUi(online ? "online" : "offline"),
+    statusTitle = [contact ? peerUi("contact") : "", active ? peerUi("activeContext") : "", stateText].filter(Boolean).join(" · "),
+    status = `<span class="oz-peer-presence${online ? " is-online" : ""}" data-peer-presence data-presence-owner="${K(owner)}" data-presence-key="${K(key)}" data-presence-context="${K(context)}" title="${K(statusTitle)}" aria-label="${K(statusTitle)}"><span class="oz-peer-dot" aria-hidden="true"></span><span class="oz-peer-status-label">${K(stateText)}</span></span>`,
+    flags = `${n.anonymous ? `<span class="oz46-anonymous" title="${K(peerUi('anonymous'))}" aria-label="${K(peerUi('anonymous'))}">◉</span>` : ""}${contact ? `<span class="oz-peer-contact" title="${K(peerUi('contact'))}" aria-label="${K(peerUi('contact'))}">◇</span>` : ""}${active ? `<span class="oz-peer-active" title="${K(peerUi('activeContext'))}" aria-label="${K(peerUi('activeContext'))}">${K(peerUi('active'))}</span>` : ""}`,
     isAI = gender === "gender.ai" || String(gender ?? "").toLowerCase() === "ai",
     monogram = Array.from(String(name).trim())[0]?.toUpperCase() || "?",
     avatar = `<span class="oz-peer-avatar${isAI ? " is-ai" : ""}${online ? " is-online" : ""}" aria-hidden="true" title="${K(statusTitle)}">${K(monogram)}</span>`,
@@ -4984,16 +5097,17 @@ function pr(t, e = new Map(), n = {}) {
     send = n.send,
     relevantActions = n.relevantActions,
     action = n.action,
-    heading = send ? `<button type="button" class="topic-peer-profile" aria-label="Open ${K(name)}">${identity}</button>` : identity,
-    controls = relevantActions ? `<button type="button" class="topic-peer-send oz47-invite-peer" data-oz47-peer-action="invite" title="Invite to enrol">INVITE TO ENROL</button><button type="button" class="topic-peer-send" data-oz47-peer-action="send">SEND</button>` : send ? `<button type="button" class="topic-peer-send" data-topic-send="${K(send.id)}" data-request-id="${K(send.requestId)}" data-owner="${K(send.owner)}" aria-label="Send Topic to ${K(name)}">SEND</button>` : "",
-    alerts = `${n.unread ? `<b class="ozpc-unread" aria-label="${Number(n.unread)} unread messages">${Number(n.unread)}</b>` : n.pending ? '<b class="ozpc-pending" aria-label="Acknowledgement pending">●</b>' : ""}`,
-    content = `<span class="oz-peer-identity-row">${heading}<span class="oz-peer-expressions">${icons}</span></span><span class="oz-peer-detail-row"><span class="oz-peer-relevants" aria-label="Relevant topics">${chips}<span class="oz-peer-more" hidden></span></span>${intro}<span class="oz-peer-tail">${flags}${alerts}${status}${controls}</span></span>`,
+    heading = send ? `<button type="button" class="topic-peer-profile" aria-label="${K(ui067('openNamed', {name}))}">${identity}</button>` : identity,
+    controls = relevantActions ? `<button type="button" class="topic-peer-send oz47-invite-peer" data-oz47-peer-action="invite" title="${K(peerUi('inviteTitle'))}">${K(peerUi('inviteButton'))}</button><button type="button" class="topic-peer-send" data-oz47-peer-action="send">${K(String(Ih()).toLowerCase().split('-')[0]==='en' ? 'SEND' : ui067('send'))}</button>` : send ? `<button type="button" class="topic-peer-send" ${send.spot ? 'data-spot-send' : 'data-topic-send'}="${K(send.id)}" data-request-id="${K(send.requestId)}" data-owner="${K(send.owner)}" aria-label="${K(ui067(send.spot ? 'sendSpotTo' : 'sendTopicTo', {name}))}">${K(String(Ih()).toLowerCase().split('-')[0]==='en' ? 'SEND' : ui067('send'))}</button>` : "",
+    unread = n.unread ?? (owner && key ? mt.unreadForPeer(owner, key) : 0),
+    alerts = `${unread ? `<b class="ozpc-unread" aria-label="${K(ui067('unreadMessageCount084', {count: unread}))}">${Number(unread)}</b>` : n.pending ? `<b class="ozpc-pending" aria-label="${K(peerUi('ackPending'))}">●</b>` : ""}`,
+    content = `<span class="oz-peer-identity-row">${heading}<span class="oz-peer-expressions">${icons}</span></span><span class="oz-peer-detail-row"><span class="oz-peer-relevants" aria-label="${K(peerUi('relevantTopics'))}">${chips}<span class="oz-peer-more" hidden></span></span>${intro}<span class="oz-peer-tail">${flags}${alerts}${status}${controls}</span></span>`,
     common = `data-participant="${K(t?.token ?? "")}" data-peer-key="${K(key)}" data-peer-context="${K(context)}"`,
     classes = "oz-person oz-peer-card" + (action?.pc ? " ozpc-entry" : action?.request ? " oz-intro-row" : "");
   if (n.topicHeader) return `<span class="${classes} oz45-topic-header"><span class="oz-peer-identity-row">${identity}<span class="oz-peer-expressions">${icons}<small class="oz45-topic-state">${K(n.topicHeader.status)}</small></span></span></span>`;
   oz34PreparePeerRows();
-  if (action) return `<article role="button" tabindex="0" class="${classes}" ${common}${action.pc ? ` data-pc="${K(action.pc)}"` : ""}${action.id ? ` data-id="${K(action.id)}"` : ""}${action.requestId ? ` data-request-id="${K(action.requestId)}"` : ""}${action.request ? ` data-request="${K(action.request)}"` : ""} aria-label="${K(action.label ?? "Open " + name)}">${content}</article>`;
-  return `<article class="${classes}" ${send ? "" : `role="link" tabindex="0" aria-label="Open ${K(name)}"`} ${common}${n.label || n.subtitle ? ` title="${K([n.subtitle, n.label].filter(Boolean).join(" · "))}"` : ""}>${content}</article>`;
+  if (action) return `<article role="button" tabindex="0" class="${classes}" ${common}${action.pc ? ` data-pc="${K(action.pc)}"` : ""}${action.id ? ` data-id="${K(action.id)}"` : ""}${action.requestId ? ` data-request-id="${K(action.requestId)}"` : ""}${action.request ? ` data-request="${K(action.request)}"` : ""} aria-label="${K(action.label ?? ui067('openNamed', {name}))}">${content}</article>`;
+  return `<article class="${classes}" ${send ? "" : `role="link" tabindex="0" aria-label="${K(ui067('openNamed', {name}))}"`} ${common}${n.label || n.subtitle ? ` title="${K([n.subtitle, n.label].filter(Boolean).join(" · "))}"` : ""}>${content}</article>`;
 }
 const oz34PeerLabels = new Map(), oz34PeerObservedRows = new Set();
 let oz34PeerLabelsPromise, oz34PeerLabelGeneration = 0, oz34PeerFrame = 0, oz34PeerObserver, oz34PeerResize;
@@ -5041,7 +5155,7 @@ function oz34FitPeerTopics(row) {
  if(!count){count=1;const first=map.get(ordered[0]);first.style.maxWidth=Math.max(20,width-reserve)+'px';}
  state.count=count;more.textContent='+'+(chips.length-count);more.hidden=count===chips.length;
  const visible=new Set(ordered.slice(0,count));for(const chip of chips)chip.hidden=!visible.has(chip.dataset.ozPeerTopic);for(const [index,id] of ordered.entries())map.get(id)?.classList.toggle("oz48-separator",index>0);
- const hidden=ordered.slice(count).map(id=>map.get(id)?.textContent||id);more.title=hidden.join(' · ');more.setAttribute('aria-label',hidden.length+' more topics: '+hidden.join(', '));
+ const hidden=ordered.slice(count).map(id=>map.get(id)?.textContent||id);more.title=hidden.join(' · ');more.setAttribute('aria-label',peerUi('moreTopics', {count:hidden.length, topics:hidden.join(', ')}));
 }
 setInterval(()=>{if(!document.hidden){for(const [key,state] of oz47Rotation)if(Date.now()-state.touched>600000)oz47Rotation.delete(key);for(const row of oz34PeerObservedRows)if(row.isConnected&&row.getClientRects().length)oz34FitPeerTopics(row);}},1000);
 function oz34RefreshPeerPresence(root = document) {
@@ -5050,8 +5164,8 @@ function oz34RefreshPeerPresence(root = document) {
   for (const element of root.querySelectorAll("[data-peer-presence]")) {
     const state = api.presence(element.dataset.presenceOwner, element.dataset.presenceKey || { context: element.dataset.presenceContext });
     if (!state) continue;
-    const text = state.online ? "Online" : "Offline", label = element.querySelector(".oz-peer-status-label"),
-      title = [state.contact ? "Contact" : "", state.active ? "Active on a Topic or Spot" : "", text, state.at ? "Last seen " + new Date(state.at).toLocaleString() : ""].filter(Boolean).join(" · ");
+    const text = peerUi(state.online ? "online" : "offline"), label = element.querySelector(".oz-peer-status-label"),
+      title = [state.contact ? peerUi("contact") : "", state.active ? peerUi("activeContext") : "", text, state.at ? ui067('lastSeen', {time:new Date(state.at).toLocaleString(Ih())}) : ""].filter(Boolean).join(" · ");
     element.classList.toggle("is-online", !!state.online);
     const avatar = element.closest(".oz-peer-card")?.querySelector(".oz-peer-avatar");
     if (avatar) { avatar.classList.toggle("is-online", !!state.online); avatar.title = title; }
@@ -5069,6 +5183,7 @@ function oz34PreparePeerRows() {
     document.fonts?.ready?.then(oz34QueuePeerRows);
     window.addEventListener("oz:private-change", () => oz34RefreshPeerPresence());
     window.addEventListener("oz:peers-presence", () => oz34RefreshPeerPresence());
+    window.addEventListener("oz:language", () => oz34RefreshPeerPresence());
     window.addEventListener("offline", () => oz34RefreshPeerPresence());
     wt.addEventListener("status", () => oz34RefreshPeerPresence());
     Xs.addEventListener("change", () => { oz34PeerLabelGeneration++; oz34PeerLabels.clear(); oz34PeerLabelsPromise = void 0; oz34PreparePeerRows(); });
@@ -5113,7 +5228,22 @@ function oz47RestoreTopics(){
   for(const owner of Le.owners)for(const grant of Ee.records(owner.id))topicEdits053.restore(grant,row=>Number.isFinite(row.due)&&Mn(row.disclosure,true)&&Go(row.snapshot));
   Ee.addEventListener("change",()=>{for(const id of topicEdits053.entries.keys())topicEdits053.check(id);});
 }
+import {extraAppCopy, extraTopicRows} from "./client-extra-copy.js";
+function ozTopicRow(key) {
+  const locale = String(Ih() || 'en').toLowerCase().split('-')[0];
+  return (extraTopicRows[locale] || extraTopicRows.en)[key];
+}
+function ozTopicCount(raw) {
+  const locale = String(Ih() || 'en').toLowerCase().split('-')[0];
+  const forms = (extraTopicRows[locale] || extraTopicRows.en).count;
+  const value = Number(raw);
+  const numeric = Number.isFinite(value);
+  const category = numeric ? new Intl.PluralRules(locale).select(value) : 'other';
+  const formatted = numeric ? new Intl.NumberFormat(locale).format(value) : String(raw);
+  return (forms[category] || forms.other).replace('{count}', () => formatted);
+}
 const labels053={
+ ...extraAppCopy.labels053,
  en:["Visibility","Anonymous","JOIN","Publication pending","UPDATE","DISCONNECT","Save topic","ASK REVEAL","REVEAL REQUESTED","REVEAL","Cancel","Remove","Remove contact","A new introduction will be needed to send again.","Previously published","Earlier conversations","Bearing unknown","Stay anonymous","Request sent","ACCEPT AND JOIN"],
  he:["נראות","אנונימי","הצטרפות","ממתין לפרסום","עדכון","התנתקות","שמירת נושא","בקשת חשיפה","בקשת חשיפה התקבלה","חשיפה","ביטול","הסרה","הסרת איש קשר","כדי לשלוח שוב תידרש היכרות חדשה.","פורסם בעבר","שיחות קודמות","כיוון לא ידוע","להישאר אנונימי","הבקשה נשלחה","אישור והצטרפות"],
  ru:["Видимость","Анонимно","ВСТУПИТЬ","Ожидает публикации","ИЗМЕНИТЬ","ОТКЛЮЧИТЬСЯ","Сохранить тему","УЗНАТЬ ИМЯ","ЗАПРОС ИМЕНИ","РАСКРЫТЬ","Отмена","Удалить","Удалить контакт","Чтобы написать снова, потребуется новое знакомство.","Публиковалось ранее","Предыдущие беседы","Направление неизвестно","Остаться анонимным","Запрос отправлен","ПОДТВЕРДИТЬ И ВСТУПИТЬ"],
@@ -5127,11 +5257,24 @@ const labels053={
 const labelKeys053="visibility anonymous join pending update disconnect saveTopic ask requested reveal cancel remove removeContact removeMessage previous history bearing stay sent acceptJoin".split(" ");
 function ui053(key){return (labels053[Ih().split("-")[0]]??labels053.en)[labelKeys053.indexOf(key)];}
 function confirmRemove053(anchor,name,remove){
- const dialog=oz46Dialog(anchor,ui053("removeContact"),`<p><bdi>${K(name)}</bdi> · ${K(ui053("removeMessage"))}</p><button type="button" data-remove-confirm>${K(ui053("remove"))}</button>`,async(button,d)=>{
+ const dialog=oz46Dialog(anchor,ui053("removeContact"),`<p><bdi>${K(name)}</bdi> · ${K(ui053("removeMessage"))}</p><button type="button" data-remove-confirm data-oz-danger>${K(ui053("remove"))}</button>`,async(button,d)=>{
    if(!button.hasAttribute("data-remove-confirm")||button.disabled)return;
    button.disabled=true;try{await remove();d.close();}catch(error){ct(error.message);button.disabled=false;}
  });
+ dialog.classList.add("oz-confirm-dialog");
  const cancel=dialog.querySelector("[data-oz46-close]");cancel.textContent=ui053("cancel");cancel.focus();
+}
+// Use the same client confirmation surface for peer history deletion. The
+// existing localized warning and deletion operation retain their meaning.
+function confirmDeletePeer092(anchor,remove){
+ const dialog=oz46Dialog(anchor,ozPeerDetail("deletePeer"),`<p>${K(ozPeerDetail("deleteConfirm"))}</p><button type="button" data-confirm-delete-peer>${K(ozPeerDetail("deletePeer"))}</button>`,async(button,d)=>{
+   if(!button.hasAttribute("data-confirm-delete-peer")||button.disabled)return;
+   button.disabled=true;
+   try{await remove();d.close();}catch(error){ct(error.message);button.disabled=false;}
+ });
+ dialog.classList.add("oz-confirm-dialog");
+ const cancel=dialog.querySelector("[data-oz46-close]");cancel.textContent=ui053("cancel");cancel.focus();
+ return dialog;
 }
 const gamebarExpressionKeys = {
   iam: {label: 'iAm', all: 'allMoods', share: 'shareIAm'},
@@ -5145,7 +5288,7 @@ function oz55BarChips(valuesFor, attribute, enabled = true, fields = ['iam', 'wa
   return fields.map(field => {
     const options = zn(field, true);
     const values = (valuesFor(field) ?? []).map(value => {
-      const option = options.find(item => item.id === value) ?? (field === 'emojis' ? null : Co(field, value));
+      const option = options.find(item => item.id === value) ?? (field === 'emojis' ? null : localizedExpression(field, value));
       return {label: option?.label ?? value, glyph: option?.emoji ?? value, text: !option?.emoji && field !== 'emojis'};
     });
     const label = [gamebarExpressionLabel(field), ...values.map(value => value.label)].join(' · ');
@@ -5170,24 +5313,135 @@ function oz55SpotSnapshot(source,owner,link){
 function topicEditorSnapshot(grant) {
   const stored=oz47PendingSnapshot(grant)??grant.enrolSnapshot;
   const draft=stored?On(stored):Qg(grant.disclosure);
-  draft.pinIds=Ee.pinSelection(stored?.pinWorkspace?stored:grant,true);
-  draft.pinWorkspace=pins.workspaceId;
+  Object.assign(draft, topicPinBinding081(stored?.pinWorkspace?stored:grant));
   return draft;
+}
+// ODIGO-002: context-bound state, stable positions, one selection path.
+let oz103WingRoute=location.hash,oz103PreviousOrder=[],oz103FitQueued=false,oz103DiscoveryKey='';
+const oz103WingStates=new Map(),oz103SpotDrafts=new Map();
+function oz102WingKey(owner,kind,context=''){return JSON.stringify([owner,kind,context]);}
+function oz103SyncWingRoute(){
+ if(oz103WingRoute===location.hash)return;
+ oz103WingRoute=location.hash;oz103DiscoveryKey='';
+ for(const [key,state] of oz103WingStates){if(state.route!==location.hash)oz103WingStates.delete(key);}
+}
+addEventListener('hashchange',()=>{oz103SyncWingRoute();oz103ScheduleFit();});
+function oz103WingState(key,values,openDefault=false){
+ oz103SyncWingRoute();
+ let state=oz103WingStates.get(key);
+ if(!state){const known=fd.flat(),previous=oz103PreviousOrder.filter(id=>known.includes(id)),order=[...new Set([...previous,...known])];state={open:!!openDefault,order,initial:new Set(values??[]),fitted:false,route:location.hash};oz103WingStates.set(key,state);}
+ return state;
+}
+// Real measured capacity, not a fixed number of chips. Toggle events never
+// change the composed order. Prefer previous positions when all selections fit.
+function oz103FitCompact(compact){
+ if(!compact?.isConnected||!compact.clientWidth)return;
+ const wing=compact.closest('.oz102-role-wing'),state=oz103WingStates.get(wing.dataset.oz102Wing);if(!state)return;
+ let buttons=[...compact.children];const widths=new Map();
+ for(const b of buttons){b.hidden=false;widths.set(b.dataset.oz103Role,b.getBoundingClientRect().width);}
+ const gap=parseFloat(getComputedStyle(compact).columnGap)||0,room=compact.clientWidth;
+ const fits=order=>{let used=0,count=0;for(const id of order){const next=(widths.get(id)??0)+(count?gap:0);if(used+next>room+.5)break;used+=next;count++;}return count;};
+ if(!state.fitted){const visible=new Set(state.order.slice(0,fits(state.order)));if([...state.initial].some(id=>!visible.has(id))){state.order=[...state.order.filter(id=>state.initial.has(id)),...state.order.filter(id=>!state.initial.has(id))];const byId=new Map(buttons.map(b=>[b.dataset.oz103Role,b]));state.order.forEach(id=>compact.append(byId.get(id)));buttons=[...compact.children];}state.fitted=true;oz103PreviousOrder=[...state.order];}
+ const count=fits(state.order);buttons.forEach((b,i)=>{b.hidden=i>=count;});
+}
+const oz103Resize=new ResizeObserver(entries=>{for(const item of entries)oz103FitCompact(item.target);});
+const oz103Observed=new WeakSet();
+function oz103ScheduleFit(){if(oz103FitQueued)return;oz103FitQueued=true;requestAnimationFrame(()=>{oz103FitQueued=false;for(const compact of document.querySelectorAll('.oz103-compact')){if(!oz103Observed.has(compact)){oz103Observed.add(compact);oz103Resize.observe(compact);}oz103FitCompact(compact);}});}
+const oz103RoleFilterCopy={en:['Clear','All','No matching Role evidence yet'],he:['נקה','הכול','אין עדיין התאמת תפקידים'],ru:['Очистить','Все','Нет подтверждённых совпадений ролей'],es:['Limpiar','Todos','Sin coincidencias de roles confirmadas'],pt:['Limpar','Todos','Ainda sem correspondências de papéis'],hi:['साफ़ करें','सभी','भूमिकाओं का मिलान अभी नहीं मिला'],ja:['クリア','すべて','一致するロール情報はまだありません'],ko:['해제','모두','일치하는 역할 정보가 아직 없습니다'],zh:['清除','全部','暂无匹配的角色信息'],de:['Leeren','Alle','Noch keine bestätigten Rollenübereinstimmungen'],fr:['Effacer','Tout','Aucun rôle correspondant confirmé'],it:['Azzera','Tutti','Nessun ruolo corrispondente confermato'],pl:['Wyczyść','Wszystkie','Brak potwierdzonych dopasowań ról'],uk:['Очистити','Усі','Немає підтверджених збігів ролей'],nl:['Wissen','Alle','Nog geen bevestigde rolmatches'],el:['Εκκαθάριση','Όλοι','Δεν έχουν επιβεβαιωθεί αντίστοιχοι ρόλοι'],cs:['Vymazat','Vše','Zatím žádné potvrzené shody rolí'],sv:['Rensa','Alla','Inga bekräftade rollmatchningar ännu']};
+function oz103Copy(){return oz103RoleFilterCopy[Ih().split('-')[0]]??oz103RoleFilterCopy.en;}
+function oz102RoleContents(values,attrs,state,filter=false){
+ const selected=new Set(values??[]),known=fd.flat();state??={order:known};
+ const button=id=>oz51RoleText(id,selected.has(id),{...attrs(id),'oz103-role':id});
+ const copy=filter?oz103Copy():[];
+ return `<summary><span class="oz102-role-label">${K(ui067('roles'))}</span><span class="oz103-compact">${state.order.map(button).join('')}</span>${filter?`<span class="oz103-filter-actions"><button type="button" data-oz103-role-filter="clear">${K(copy[0])}</button><button type="button" data-oz103-role-filter="all">${K(copy[1])}</button></span>`:''}<svg class="oz102-wing-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></summary><div class="oz102-role-grid">${fd.map(group=>`<div class="oz102-role-family">${group.map(button).join('')}</div>`).join('')}</div>`;
+}
+function oz103WingMarkup(values,owner,kind,attrs,context=''){const key=oz102WingKey(owner,kind,context),state=oz103WingState(key,values,true);if(kind==='topic-editor')state.route='#enrol';else if(kind==='spot-editor'&&!['#spot-draft','#enrol'].includes(location.hash)&&!location.hash.startsWith('#spot-configure/'))state.route=context?'#enrol':'#spot-draft';oz103ScheduleFit();return `<details class="oz102-role-wing" data-oz102-wing="${K(key)}"${state.open?' open':''}>${oz102RoleContents(values,attrs,state)}</details>`;}
+function oz102EditorWing(values,owner,kind,context=''){return oz103WingMarkup(values,owner,kind,id=>({field:'roles',value:id}),context);}
+// Native summary keyboard and pointer activation, with interactive compact
+// buttons exempted from the disclosure's default toggle action.
+document.addEventListener('click',event=>{const summary=event.target.closest?.('.oz102-role-wing>summary');if(!summary||event.defaultPrevented)return;const wing=summary.parentElement;if(event.target.closest('button')){event.preventDefault();return;}event.preventDefault();wing.open=!wing.open;const state=oz103WingStates.get(wing.dataset.oz102Wing);if(state)state.open=wing.open;if(wing.open)requestAnimationFrame(()=>{if(wing.isConnected&&wing.open)wing.scrollIntoView({block:'nearest',inline:'nearest'});});oz103ScheduleFit();},true);
+function oz102ChangeRole(values,roleId,change){if(!fd.flat().includes(roleId))return;const next=oz46ToggleRole(values??[],roleId);oz46Remember('roles',next);return change(next);}
+function oz103RenderWing(node,key,values,change,{open=false,filter=false}={}){
+ const state=oz103WingState(key,values,open),changed=node.dataset.oz102Wing!==key;node.dataset.oz102Wing=key;
+ if(changed||node.open!==state.open)node.open=state.open;
+ const selected=new Set(values??[]),signature=JSON.stringify([key,Ih(),filter]);
+ if(node.dataset.draw!==signature){node.innerHTML=oz102RoleContents(values,id=>({rolepick:id}),state,filter);node.dataset.draw=signature;}
+ // Update only pressed states in-place. Do not destroy the target under the cursor.
+ for(const button of node.querySelectorAll('[data-oz103-role]')){const pressed=String(selected.has(button.dataset.oz103Role));if(button.getAttribute('aria-pressed')!==pressed)button.setAttribute('aria-pressed',pressed);}
+ node.onclick=event=>{const button=event.target.closest('button');if(!button||node.hidden)return;const roleId=button.dataset.rolepick,action=button.dataset.oz103RoleFilter;if(roleId||action)change(roleId,action);};
+ oz103ScheduleFit();
+}
+function oz93RoleSummary(id,before,values,change,visible=true,autoOpen=false){
+ let node=document.getElementById(id);const parent=before.closest('#topic,#spot-detail')||before.parentElement;
+ if(!node){node=document.createElement('details');node.id=id;node.className='oz102-role-wing';parent.append(node);}
+ if(node.parentNode!==parent)parent.append(node);node.hidden=!visible;if(!visible)return;
+ const key=oz102WingKey(Le.owner?.id,id,location.hash);
+ oz103RenderWing(node,key,values,change,{open:autoOpen});
+}
+function oz103SpotDraft(owner,id){const key=JSON.stringify([owner.id,id]);let values=oz103SpotDrafts.get(key);if(!values){values=[...oo(owner).roles];oz103SpotDrafts.set(key,values);if(oz103SpotDrafts.size>128)oz103SpotDrafts.delete(oz103SpotDrafts.keys().next().value);}return values;}
+function oz103SetSpotDraft(owner,id,values){oz103SpotDrafts.set(JSON.stringify([owner.id,id]),[...values]);}
+// CLIENT-100: prospective controls are a private, owner/topic-scoped draft.
+const oz100Prejoin=new Map();
+const oz100PrejoinKey=(owner,topic)=>JSON.stringify([owner.id,topic.source,topic.key]);
+function oz100PrejoinDraft(owner,topic){
+ const key=oz100PrejoinKey(owner,topic);let draft=oz100Prejoin.get(key);
+ if(!draft){const defaults=newTopicEditorSnapshot(owner,Le.interests);draft={presentation:defaults.presentation,roles:[...defaults.roles]};oz100Prejoin.set(key,draft);if(oz100Prejoin.size>128)oz100Prejoin.delete(oz100Prejoin.keys().next().value);}
+ return draft;
+}
+function oz100IsVisitor(owner,topic){return Ye().screen==='topic'&&Le.owner?.id===owner.id&&Le.selected?.source===topic.source&&Le.selected?.key===topic.key&&!Ee.record(owner.id,topic)?.intended;}
+function oz100PrejoinChange(owner,topic,apply){if(!oz100IsVisitor(owner,topic))return;apply(oz100PrejoinDraft(owner,topic));oz47RenderTopicBar(owner,topic,false);}
+function oz097TopicCurrent(owner,topic){
+ return Ye().screen==='topic'&&Le.owner===owner&&Le.selected===topic&&Ee.canUpdate(owner.id,topic)?Ee.record(owner.id,topic):null;
+}
+function oz097TopicChange(owner,topic,change,operation){
+ const grant=oz097TopicCurrent(owner,topic);if(!grant||operation!==undefined&&grant.operation!==operation)return false;
+ try{
+  const draft=topicEditorSnapshot(grant);change(draft);
+  const snapshot=bc(draft,owner),disclosure=Jn(ro(snapshot,snapshot.personaName??owner.name),owner.id,topic.source==='semantic'?topic.key:undefined,snapshot.badge);
+  if(!Mn(disclosure,true))throw Error(ui067('checkSelectedFields'));
+  oz47QueueTopic(owner,topic,grant,snapshot,disclosure);oz47RenderTopicBar(owner,topic,true);return true;
+ }catch(error){ct(error.message);return false;}
+}
+function oz097TopicParticipation(owner,topic,grant){
+ let host=Q('oz097-topic-participation');if(!host){host=document.createElement('div');host.id='oz097-topic-participation';host.className='hud097-participation';Q('topic-people').before(host);}
+ const editable=!!grant&&!!oz097TopicCurrent(owner,topic),visitor=oz100IsVisitor(owner,topic);host.hidden=!(editable||visitor);
+ // Retain the real groups on the host whenever they are not in a desktop HUD slot.
+ const draft=editable?topicEditorSnapshot(grant):visitor?oz100PrejoinDraft(owner,topic):null;
+ for(const [id,field,title,options] of [
+  ['oz098-topic-mode','mode',ui067('mode'),[['VIRTUAL',ui067('virtualMode'),'virtualMode'],['IRL',ui067('physicalMode'),'physicalMode']]],
+  ['oz098-topic-visibility','presentation',ui053('visibility'),[['anonymous',ui053('anonymous'),'053.anonymous'],['persona',owner.name]]]
+ ]){
+  let group=Q(id);if(!group){group=document.createElement('div');group.id=id;group.className='hud097-settings';host.append(group);}
+  const visible=editable||visitor&&field==='presentation';group.hidden=!visible;if(!visible)continue;
+  const html=`<span>${K(title)}</span>${Nf(field,options,draft[field])}`;
+  if(group.dataset.draw!==html){group.innerHTML=html;group.dataset.draw=html;}
+  group.onclick=event=>{const button=event.target.closest('button[data-field]');if(!button||button.disabled||button.dataset.field!==field)return;const value=button.dataset.value;if(!options.some(option=>option[0]===value))return;
+   if(visitor)oz100PrejoinChange(owner,topic,d=>{d.presentation=value;});else oz097TopicChange(owner,topic,d=>{d[field]=value;if(field==='presentation')d.personaName=owner.name;},grant.operation);
+  };
+ }
 }
 function oz47RenderTopicBar(owner,topic,enrolled){
  const bar=Q('oz47-topic-gamebar');
  let expressions=Q('oz75-topic-expressions');
  bar.hidden=!enrolled||Ye().screen!=='topic';
- const grant=!bar.hidden&&Ee.record(owner.id,topic);
- if(!grant){bar.hidden=true;if(expressions)expressions.hidden=true;return;}
+ const grant=!bar.hidden&&Ee.record(owner.id,topic),visitor=oz100IsVisitor(owner,topic);
+ oz93RoleSummary('oz93-topic-roles',Q('topic-people'),grant?topicEditorSnapshot(grant).roles:visitor?oz100PrejoinDraft(owner,topic).roles:[],roleId=>{
+  if(Ye().screen!=='topic'||Le.owner?.id!==owner.id||Le.selected!==topic)return;
+  if(oz100IsVisitor(owner,topic)){oz102ChangeRole(oz100PrejoinDraft(owner,topic).roles,roleId,roles=>oz100PrejoinChange(owner,topic,d=>{d.roles=[...roles];}));return;}
+  if(!grant||!Ee.canUpdate(owner.id,topic))return;
+  oz102ChangeRole(topicEditorSnapshot(Ee.record(owner.id,topic)??grant).roles,roleId,roles=>oz097TopicChange(owner,topic,draft=>{draft.roles=roles;},grant.operation));
+ },Ye().screen==='topic'&&(!!grant||visitor),visitor);
+ const roleSummary=Q('oz93-topic-roles');if(roleSummary)roleSummary.dataset.oz100Prejoin=String(visitor);
+ oz097TopicParticipation(owner,topic,grant);oz101HideControl(owner,topic);
+ if(!grant){bar.hidden=true;if(expressions)expressions.hidden=true;const edit=Q('oz098-topic-edit');if(edit)edit.hidden=true;return;}
  // Keep one live expression host. HUD relocates it; UPDATE stays with Topic actions.
  if(!expressions){expressions=document.createElement('div');expressions.id='oz75-topic-expressions';expressions.className='oz47-topic-hud';bar.prepend(expressions);}
  expressions.hidden=false;
  const draft=topicEditorSnapshot(grant), html=oz55BarChips(field=>oz46ExprValues(draft,owner,field),'data-oz47-hud');
  if(expressions.dataset.draw!==html){expressions.innerHTML=html;expressions.dataset.draw=html;}
- let update=bar.querySelector('[data-oz47-hud-full]');
+ let update=Q('oz098-topic-edit')||bar.querySelector('[data-oz47-hud-full]');
  if(!update){update=document.createElement('button');update.type='button';update.setAttribute('data-oz47-hud-full','');bar.append(update);}
- update.setAttribute('aria-label',ui053('update'));update.textContent='⚙ '+ui053('update');
+ update.id='oz098-topic-edit';update.hidden=false;update.setAttribute('aria-label',oz098Text('edit'));update.textContent=oz098Text('edit');
  const currentContext=()=>Ye().screen==='topic'&&Le.owner?.id===owner.id&&Le.selected===topic&&Ee.canUpdate(owner.id,topic);
  update.onclick=()=>{if(currentContext())Q('topic-tune').click();};
  expressions.onclick=event=>{
@@ -5221,13 +5475,14 @@ function oz48DirectPeers(owner,events){
  return [...out.values()];
 }
 function oz48TopicUrl(topic){return topic.source==='semantic'?new URL(ozRuntime.appURL('?topic='+encodeURIComponent(topic.key))).href:new URL(ozRuntime.appURL($n(topic))).href;}
+const ozTopicText = key => topicCopy(Ih(),key);
 const oz48CopyState=new Map();
 function oz48CopyFeedback(button,url){
  const key=url,until=Date.now()+2000;oz48CopyState.set(key,until);
- const refresh=()=>{for(const node of document.querySelectorAll('[data-oz47-copy],#oz48-footer-cc'))if(node.dataset.oz47Copy===key){const copied=(oz48CopyState.get(key)??0)>Date.now();node.classList.toggle('oz48-copied',copied);node.setAttribute('aria-label',copied?'Copied to clipboard':'Copy Topic invitation');}};
+ const refresh=()=>{for(const node of document.querySelectorAll('[data-oz47-copy],#oz48-footer-cc'))if(node.dataset.oz47Copy===key){const copied=(oz48CopyState.get(key)??0)>Date.now();node.classList.toggle('oz48-copied',copied);node.setAttribute('aria-label',copied?ozTopicText('copied'):ozTopicText('copy'));}};
  refresh();setTimeout(()=>{if(oz48CopyState.get(key)===until){oz48CopyState.delete(key);refresh();}},2000);
 }
-function oz48CopyTopic(button,topic,enrolled){const url=oz48TopicUrl(topic),text=`🌐 ${enrolled?'Join me here on OZ!':'Found this on OZ!'}\n\n✨ ${topic.label}\n\n${url}`;
+function oz48CopyTopic(button,topic,enrolled){const url=oz48TopicUrl(topic),text=`🌐 ${ozTopicText(enrolled?'joinClipboard':'foundClipboard')}\n\n✨ ${topic.label}\n\n${url}`;
  return navigator.clipboard.writeText(text).then(()=>oz48CopyFeedback(button,url)).catch(error=>ct(error.message));}
 function oz48Footer(topic,enrolled){const url=oz48TopicUrl(topic),cc=Q('oz48-footer-cc'),link=Q('oz48-footer-url');cc.dataset.oz47Copy=url;link.href=url;cc.classList.toggle('oz48-copied',(oz48CopyState.get(url)??0)>Date.now());cc.onclick=()=>void oz48CopyTopic(cc,topic,enrolled);}
 function oz47RelevantPeers(owner,topic,direct,filter){
@@ -5244,20 +5499,20 @@ function oz47RelevantPeers(owner,topic,direct,filter){
 }
 function oz47InviteRow(topic,enrolled,question,earned){
  const url=oz48TopicUrl(topic);
- return `<div class="oz47-empty-actions"><div class="oz47-action-row"><span>${enrolled?'Join me here :':'Found this on OZ :'}</span><a class="oz47-subtle" href="${K(url)}" target="_blank" rel="noopener noreferrer">↗ URL</a><button type="button" data-oz47-copy="${K(url)}" class="oz47-subtle oz48-cc${(oz48CopyState.get(url)??0)>Date.now()?' oz48-copied':''}" aria-label="Copy Topic invitation"><span class="oz48-cc-label">⧉ CC</span><span class="oz48-cc-check" aria-hidden="true">✓</span></button><button type="button" data-oz47-invite class="oz47-strong">INVITE</button></div>${question?`<div class="oz47-action-row"><span>${earned?'Challenge someone':'Earn the badge'}</span><button type="button" class="oz47-strong" ${earned?'data-oz47-challenge':`data-questions="${K(topic.key)}" data-context="${K(question)}" data-topic-label="${K(topic.label)}"`}>${earned?'CHALLENGE':'QUALIFY'}</button></div>`:''}</div>`;
+ return `<div class="oz47-empty-actions"><div class="oz47-action-row"><span>${K(ozTopicText(enrolled?'joinLabel':'foundLabel'))}</span><a class="oz47-subtle" href="${K(url)}" target="_blank" rel="noopener noreferrer">↗ URL</a><button type="button" data-oz47-copy="${K(url)}" class="oz47-subtle oz48-cc${(oz48CopyState.get(url)??0)>Date.now()?' oz48-copied':''}" aria-label="${K(ozTopicText('copy'))}"><span class="oz48-cc-label">⧉ CC</span><span class="oz48-cc-check" aria-hidden="true">✓</span></button><button type="button" data-oz47-invite class="oz47-strong">${K(ozTopicText('invite'))}</button></div>${question?`<div class="oz47-action-row"><span>${K(ozTopicText(earned?'challengePrompt':'earnPrompt'))}</span><button type="button" class="oz47-strong" ${earned?'data-oz47-challenge':`data-questions="${K(topic.key)}" data-context="${K(question)}" data-topic-label="${K(topic.label)}"`}>${K(ozTopicText(earned?'challenge':'qualify'))}</button></div>`:''}</div>`;
 }
 function db(t,e,n,s=t.length,i=false,o='Disconnected',r,extras){
  const now=Date.now();t=t.slice().sort((a,b)=>oz45PeerOrder({key:a.token,name:a.expression?.name,online:true,at:a.at},{key:b.token,name:b.expression?.name,online:true,at:b.at},now));
- const relevant=extras?.relevant??[],head=`<div class="oz-people-head"><strong>PEOPLE</strong>${t.length?`<span>${t.length}</span>`:''}</div>`;
+ const relevant=extras?.relevant??[],head=`<div class="oz-people-head"><strong>${K(ozTopicText('people'))}</strong>${t.length?`<span>${t.length}</span>`:''}</div>`;
  const people=t.length?`<div class="oz-people-list">${t.map(l=>pr(l,e,{send:r?.get(l)})).join('')}</div>`:'';
- const related=relevant.length?`<div class="oz-people-head oz47-relevant-head"><strong>RELEVANT</strong><span>${relevant.length}</span></div><div class="oz-people-list">${relevant.map(peer=>pr(oz46KnownEvent(peer.sample),e,{owner:extras.owner,key:peer.key,context:peer.sample.context,anonymous:!peer.sample.event.expression?.name,at:peer.status.at,online:peer.status.online,active:peer.status.active,contact:peer.status.contact,conversation:peer.conversation,relevantActions:true})).join('')}</div>`:'';
+ const related=relevant.length?`<div class="oz-people-head oz47-relevant-head"><strong>${K(ozTopicText('relevant'))}</strong><span>${relevant.length}</span></div><div class="oz-people-list">${relevant.map(peer=>pr(oz46KnownEvent(peer.sample),e,{owner:extras.owner,key:peer.key,context:peer.sample.context,anonymous:!peer.sample.event.expression?.name,at:peer.status.at,online:peer.status.online,active:peer.status.active,contact:peer.status.contact,conversation:peer.conversation,relevantActions:true})).join('')}</div>`:'';
  return head+people+(!t.length&&extras?oz47InviteRow(extras.topic,extras.enrolled,extras.question,extras.earned):'')+related;
 }
 
 
 function Rd(t, e, n) {
   const s = t.relation(e, n),text=spotText054(Ih());
-  return s?.imported ? "Enrol to use" : s?.state === "observer" ? text.visitorMode : s?.state === "participant" ? t.pinHeld(s) ? spotPinText("paused") : text.memberMode : text.notEnrolled;
+  return s?.imported ? ozTopicText("enrolToUse") : s?.state === "observer" ? text.visitorMode : s?.state === "participant" ? t.pinHeld(s) ? spotPinText("paused") : text.memberMode : text.notEnrolled;
 }
 
 function oz54OwnSpot(store, spot, owner) {
@@ -5274,13 +5529,26 @@ function renderSpotRow(store, spot, owner, memberCount, {muted = false, index, p
   const count=own?store.visitorCount?.(spot.id,owner):undefined;
   const visitors=own?`<span class="oz54-spot-visitors" title="${K(Number.isFinite(count)?text.visitors:text.unknown)}">${Number.isFinite(count)?count:'—'} ${K(text.visitors)}</span>`:'';
   const members=own&&memberCount!==undefined?`<span class="oz54-spot-members">${memberCount} ${K(text.members)}</span>`:'';
-  const heat=`<span class="oz50-topic-heat" data-oz54-spot-heat="${K(spot.id)}" dir="ltr" role="img" aria-label="Recent Spot activity, three minute cells followed by three ten-second cells">${'<span aria-hidden="true"></span>'.repeat(6)}</span>`;
+  const heat=`<span class="oz50-topic-heat" data-oz54-spot-heat="${K(spot.id)}" dir="ltr" role="img" aria-label="${K(ozEntryMessage('spotHeat'))}">${'<span aria-hidden="true"></span>'.repeat(6)}</span>`;
   const detail = pin?.name ?? proximity;
   return `<div class="oz54-spot-row${own?' oz54-spot-owned':''}${muted?' oz54-spot-muted':''}" data-oz54-spot-row="${K(spot.id)}" data-oz54-label="${K(info.title)}" data-oz54-owned="${Number(own)}" role="listitem"><button type="button" class="oz54-spot-open" data-spot="${K(spot.id)}" aria-label="${K(info.title)}">${index?`<span class="oz54-radar-number" aria-hidden="true">${index}</span>`:'<span class="oz54-spot-symbol" aria-hidden="true">⌖</span>'}<span class="oz54-spot-title"><strong dir="auto">${K(info.title)}</strong>${detail?`<small dir="auto">${K(detail)}</small>`:''}</span></button><div class="oz54-spot-trailing">${visitors}${members}${own?`<button type="button" class="oz54-spot-edit" data-spot-edit="${K(spot.id)}" aria-label="${K(text.edit+' '+info.title)}">${K(text.edit)}</button>`:''}${heat}</div></div>`;
 }
 
 const fb = t => t === "moods" ? "iam" : t === "intentions" ? "want" : "emojis";
 
+function localizedRole(id) { return creativeRole(id, Ih(), jn(id)); }
+function localizedExpression(family, id) { return creativeOption(family, Co(family, id), Ih()); }
+function refreshCreativeDialogs() {
+  for (const node of document.querySelectorAll('dialog[open] [data-oz-creative-family]')) {
+    const family = node.dataset.ozCreativeFamily, id = node.dataset.ozCreativeId;
+    if (family === 'roles') { const label = localizedRole(id); node.textContent = label; node.title = label; continue; }
+    const option = localizedExpression(family, id); if (!option) continue;
+    node.title = option.description ?? option.meaning ?? option.label;
+    node.setAttribute('aria-label', option.label);
+    const label = node.querySelector('.oz-tile-name'); if (label) label.textContent = option.label;
+  }
+}
+window.addEventListener('oz:language', refreshCreativeDialogs);
 function zn(t, e = !1) {
   return t === "emojis" ? Hc.map(([n, s]) => ({
     id: n,
@@ -5290,7 +5558,7 @@ function zn(t, e = !1) {
     id: "neutral",
     label: "Neutral",
     emoji: "○"
-  }, ...cf[t]] : cf[t];
+  }, ...cf[t].map(option => ({...creativeOption(t, option, Ih()), creativeFamily:t}))] : cf[t].map(option => ({...creativeOption(t, option, Ih()), creativeFamily:t}));
 }
 
 function qu(t, e) {
@@ -5302,8 +5570,9 @@ function Kg(t) {
 }
 
 function Ai(t, e, n, s = !1, i = !1) {
+  if (t.creativeFamily) t = {...(localizedExpression(t.creativeFamily, t.id) ?? t), creativeFamily:t.creativeFamily};
   const o = t.description ?? t.meaning ?? t.label;
-  return `<button type="button" class="oz-tile${s ? " oz-icon-tile" : ""}"${Kg(n)}
+  return `<button type="button" class="oz-tile${s ? " oz-icon-tile" : ""}"${Kg(n)}${t.creativeFamily ? ` data-oz-creative-family="${K(t.creativeFamily)}" data-oz-creative-id="${K(t.id)}"` : ""}
     aria-pressed="${e}" aria-label="${K(t.label)}" title="${K(o)}"${i ? " disabled" : ""}>${qu(t, s)}</button>`;
 }
 
@@ -5322,7 +5591,7 @@ function Fr(t, e, n = !1) {
       label: s
     };
     return `<span class="oz-summary-chip" title="${K(i.label)}"${n ? ` role="img" aria-label="${K(i.label)}"` : ""}>${qu(i, n)}</span>`;
-  }).join("") : '<span class="pf-empty">Not set</span>';
+  }).join("") : `<span class="pf-empty">${K(profileText("notSet"))}</span>`;
 }
 
 function vc(t, e = !1, n = !1) {
@@ -5330,9 +5599,9 @@ function vc(t, e = !1, n = !1) {
 }
 
 const Ba = {
-  moods: zn("iam", !0),
-  intentions: zn("want", !0),
-  emojis: zn("emojis")
+  get moods() { return zn("iam", !0); },
+  get intentions() { return zn("want", !0); },
+  get emojis() { return zn("emojis"); }
 };
 
 function ki(t, e) {
@@ -5341,21 +5610,26 @@ function ki(t, e) {
   return n ? n.emoji + " " + n.label : e;
 }
 
+function localizedKi(family, id) {
+  if (id === 'neutral') return 'Neutral';
+  const option = localizedExpression(family === 'moods' ? 'iam' : 'want', id);
+  return option ? option.emoji + ' ' + option.label : id;
+}
 function hr(t, e) {
   const n = [];
   for (const [r, a] of Object.entries(t.fields || {})) {
     if (!Object.hasOwn(Yn, r)) continue;
     const c = Array.isArray(a) ? a : [a],
-      l = r === "gender" || r === "age" ? ru(r, c[0] ?? "") : Yn[r],
-      d = r === "relationship" && En(c) ? " · conflicting declaration" : "";
+      l = r === "gender" || r === "age" ? profileFacetChoice(r, c[0] ?? "") : profileFacetName(r),
+      d = r === "relationship" && En(c) ? " · " + fixedNotice(Ih(), "conflict") : "";
     n.push([l, c.map(u => Fc(r, u)).join(" · ") + d]);
   }
-  const s = (t.interests ?? []).map(r => ({id:r.id,label:e?.get(r.id) ?? r.label}));
+  const s = (t.interests ?? []).map(r => ({id:r.id,label:oz34PeerTopicLabel(r.id,e,r.label)}));
    t.spots?.length && n.push(["Spots", t.spots.map(r => r.label).join(" · ")]);
   const i = t.roles ?? (t.role ? [t.role] : []);
-  i.length && n.push(["Opportunity role", i.map(jn).join(" · ")]), n.push(["Mood", (t.moods ?? []).map(r => ki("moods", r)).join(" · ")]), n.push(["Intention", (t.intentions ?? []).map(r => ki("intentions", r)).join(" · ")]), t.emojis?.length && n.push(["Emojis", t.emojis.join(" ")]), t.reference && t.reference.kind!=="topic" && n.push(["Reason · " + t.reference.kind, t.reference.label]);
-  const o = s.length ? `<details class="oz-compact-interests"><summary>Interests · ${s.length}</summary><div class="oz45-chips">${s.map(r=>oz45TopicLink(r.id,r.label)).join("")}</div></details>` : "";
-  return `<article class="oz-intro-card"><div class="oz-intro-identity"><span class="oz-person-icon" aria-hidden="true">◇</span><strong>${K(t.presentation === "persona" ? t.name : "Anonymous")}</strong></div><dl>${n.map(([r, a]) => `<div><dt>${K(r)}</dt><dd>${K(a)}</dd></div>`).join("")}</dl>${t.reference?.kind==="topic"?`<div class="oz45-intro-reason">Reason · ${oz45TopicLink(t.reference.id??t.reference.value,t.reference.label)}</div>`:""}${o}</article>`;
+  i.length && n.push(["Opportunity role", i.map(localizedRole).join(" · ")]), n.push(["Mood", (t.moods ?? []).map(r => localizedKi("moods", r)).join(" · ")]), n.push(["Intention", (t.intentions ?? []).map(r => localizedKi("intentions", r)).join(" · ")]), t.emojis?.length && n.push(["Emojis", t.emojis.join(" ")]), t.reference && t.reference.kind!=="topic" && n.push(["Reason · " + t.reference.kind, t.reference.label]);
+  const o = s.length ? `<details class="oz-compact-interests"${e?" open":""}><summary>${K(profileText("interests"))} · ${s.length}</summary><div class="oz45-chips">${s.map(r=>e?oz45TopicLink(r.id,r.label):`<span>${K(r.label)}</span>`).join("")}</div></details>` : "";
+  return `<article class="oz-intro-card"><div class="oz-intro-identity"><span class="oz-person-icon" aria-hidden="true">◇</span><strong>${K(t.presentation === "persona" ? t.name : "Anonymous")}</strong></div><dl>${n.map(([r, a]) => `<div><dt>${K(r)}</dt><dd>${K(a)}</dd></div>`).join("")}</dl>${t.reference?.kind==="topic"?`<div class="oz45-intro-reason">${K(introText("reasonTitle"))} · ${e?oz45TopicLink(t.reference.id??t.reference.value,oz34PeerTopicLabel(t.reference.id??t.reference.value,e,t.reference.label)):K(oz34PeerTopicLabel(t.reference.id??t.reference.value,e,t.reference.label))}</div>`:""}${o}</article>`;
 }
 
 const Vg = (t, e) => "#single-peer/" + encodeURIComponent(t) + "/" + encodeURIComponent(e);
@@ -5408,7 +5682,7 @@ function pb(t, e, n, s) {
     heardPublic052 = new Map(),
     probeAfter = new Map(),
     peopleChoices = new Map();
-  const oz45OpenFolds=new Map();
+  const oz45OpenFolds=new Map(),oz101SeenSpotFolds=new Set();
   let oz45DetailSeen="";
   let probing=0, demandTimer052, wakeQueued052=false;
   let demand052={id:'',attempts:0};
@@ -5562,7 +5836,7 @@ function pb(t, e, n, s) {
     if (screen === 'peers' && route.mode) changeChoice(owner, screen, 'mode', route.mode);
     const state = choices(owner, screen);
     const {people} = clientExperienceText(Ih());
-    const filter = menu.querySelector('[data-peers-filter]');
+    const filter = Q('hud096-people-filter') ?? menu.querySelector('[data-peers-filter]');
     filter.textContent = people[0];
     filter.setAttribute('aria-pressed', String(!!filterFor(owner)?.enabled));
     for (const [index, button] of [...menu.querySelectorAll('[data-peers-mode]')].entries()) {
@@ -5570,7 +5844,7 @@ function pb(t, e, n, s) {
       button.setAttribute('aria-pressed', String(button.dataset.peersMode === state.mode));
     }
     Q('people-online-label').textContent = people[3];
-    menu.querySelector('[data-peers-online]').checked = state.online;
+    (Q('hud096-people-online')?.querySelector('[data-peers-online]') ?? menu.querySelector('[data-peers-online]')).checked = state.online;
   }
   function chatListFilter(owner) {
     const {mode, online} = choices(owner, 'chats');
@@ -5662,7 +5936,7 @@ function pb(t, e, n, s) {
       if(omitHud && ['iam','want','emojis'].includes(field))continue;
       const list=[...values];
       if(field==='relevants'){
-        put('Relevants',`<span class="oz45-chips">${list.map(([id,value])=>{
+        put(profileText('relevantsShort'),`<span class="oz45-chips">${list.map(([id,value])=>{
           const label=oz34PeerTopicLabel(value,o), ref=oz45TopicRef(value);
           const saved=ref && t.interestsOwner===owner && t.interests.some(item=>item.source===ref.source&&item.key===ref.key);
           return wrap(field,id,`<span class="oz45-collect-chip">${oz45TopicLink(value,label)}${ref?`<button type="button" class="oz45-collect" data-oz45-collect="${K(ref.source+':'+ref.key)}" data-oz45-label="${K(label)}" aria-label="${K(saved?'Saved '+label:'Save '+label)}" ${saved?'disabled':''}>${saved?'✓':'+'}</button>`:''}</span>`);
@@ -5671,13 +5945,13 @@ function pb(t, e, n, s) {
       if(field==='name') {const html=list.filter(([,value])=>value!==peerName).map(([id,value])=>wrap(field,id,K(value))).join(' · ');put('Name',html);continue;}
       if(field==='iam'||field==='want'||field==='emojis'){
         const family=field==='iam'?'moods':field==='want'?'intentions':'emojis';
-        const html=list.map(([id,value])=>{const item=field==='emojis'?{emoji:value,label:value}:Co(field,value);const glyph=item?.emoji??(value==='neutral'?'○':'');return glyph?wrap(field,id,`<span class="oz45-expression" role="img" title="${K(item?.label??value)}" aria-label="${K(item?.label??value)}">${K(glyph)}</span>`):'';}).join('');
+        const html=list.map(([id,value])=>{const item=field==='emojis'?{emoji:value,label:value}:localizedExpression(field,value);const glyph=item?.emoji??(value==='neutral'?'○':'');return glyph?wrap(field,id,field==='emojis'?`<span class="oz45-expression" role="img" title="${K(item?.label??value)}" aria-label="${K(item?.label??value)}">${K(glyph)}</span>`:oz094ExpressionLink(family,value,K(glyph),item?.label??value)):'';}).join('');
         put(field==='iam'?'Mood':field==='want'?'Intention':'Emojis',html);continue;
       }
       const trait=field.startsWith('trait:')?field.slice(6):null;
-      const labels={mode:'Mode',roles:'Role',gender:'Gender',age:'Age group',words:'My words',badges:'Topic badges',personaBadges:'Public Persona badges'};
-      const label=trait?(Yn[trait]??trait):labels[field];if(!label)continue;
-      put(label,list.map(([id,value])=>wrap(field,id,K(field==='roles'?jn(value):field==='gender'||field==='age'?Fc(field,value):trait?Fc(trait,value):field==='badges'||field==='personaBadges'?value.outcome+' · '+value.title:String(value)))).join(' · '));
+      const labels={mode:ui067('mode'),roles:profileText('role'),gender:profileText('gender'),age:profileText('age'),words:profileText('words'),badges:profileText('badges'),personaBadges:profileText('personaBadges')};
+      const label=trait?profileFacetName(trait):labels[field];if(!label)continue;
+      put(label,list.map(([id,value])=>wrap(field,id,field==='roles'?oz094ExpressionLink('roles',value,K(localizedRole(value)),localizedRole(value)):K(field==='gender'||field==='age'?Fc(field,value):trait?Fc(trait,value):field==='badges'||field==='personaBadges'?value.outcome+' · '+value.title:String(value)))).join(' · '));
     }
     return rows.length?`<dl class="oz-person-fields oz45-fields">${rows.join('')}</dl>`:'';
   }
@@ -5689,7 +5963,7 @@ function pb(t, e, n, s) {
     const values = field => [...(fields.get(field)?.values() ?? [])];
     const expressions = Object.fromEntries([['moods','iam'], ['intentions','want'], ['emojis','emojis']].map(([family, field]) =>
       [family, [...new Set([...(contact?.peerHud?.[family] ?? []), ...values(field)])]]));
-    const glyphs = ozChatExpressionValues(expressions);
+    const glyphs = ozChatExpressionValues(expressions,{reply:(family,value,text,title)=>family==='emojis'?`<span class="expression-value" title="${K(title)}">${text}</span>`:oz094ExpressionLink(family,value,text,title)});
     const card = contact?.peerCard?.fields ?? {};
     const attributes = ['gender', 'age', ...new Set([
       ...[...fields.keys()].filter(field => field.startsWith('trait:')).map(field => field.slice(6)),
@@ -5699,14 +5973,14 @@ function pb(t, e, n, s) {
       const disclosed = new Set([...values(field === 'gender' || field === 'age' ? field : 'trait:' + field), ...[shared].flat()]);
       return [...disclosed].map(value => {
         const label = Fc(field, value);
-        return `<bdi title="${K((Yn[field] ?? field) + ' · ' + label)}">${K(label)}</bdi>`;
+        return `<bdi title="${K(profileFacetName(field) + ' · ' + label)}">${K(label)}</bdi>`;
       });
     });
     const badges = values('personaBadges').map(({outcome, title}) =>
       `<bdi class="oz-single-peer-badge" title="${K(title)}">${K(outcome)} · ${K(title)}</bdi>`);
     const words = values('words').map(value => `<bdi>${K(value)}</bdi>`);
     const details = [...attributes, ...badges, ...words].join('');
-    return glyphs || details ? `<div class="oz-single-peer-hud" role="group" aria-label="Peer persona details">${details}${glyphs ? `<div class="peer-expressions expression-strip" role="group" aria-label="Peer expressions">${glyphs}</div>` : ''}</div>` : '';
+    return glyphs || details ? `<div class="oz-single-peer-hud" role="group" aria-label="${K(ozPeerDetail('details'))}">${details}${glyphs ? `<div class="peer-expressions expression-strip" role="group" aria-label="${K(ui067('peerExpressions'))}">${glyphs}</div>` : ''}</div>` : '';
   }
   function oz45Topics(records, owner, peerName, personaFields) {
     const {groups,common,commonTopics}=oz45AggregateTopics(records,row=>i.published(row));
@@ -5730,7 +6004,7 @@ function pb(t, e, n, s) {
       group.unique=oz45DifferenceFields(oz45DifferenceFields(group.fields,common),personaFields);
       group.past=oz45DifferenceFields(group.past,personaFields);
     }
-    const label=group=>o.get(group.primary.event.key)??group.primary.label;
+    const label=group=>oz34PeerTopicLabel(group.primary.event.key,o,group.primary.label);
     const names=new Map(groups.map(group=>[group.id,label(group)]));
     const rank={Current:0,Remembered:1,Withdrawn:2};
     groups.sort((a,b)=>rank[a.status]-rank[b.status]||oz45StableCompare(label(a),label(b))||oz45StableCompare(a.id,b.id));
@@ -5738,15 +6012,15 @@ function pb(t, e, n, s) {
     const html=groups.map(group=>{
       const row=group.primary, values=key=>[...(group.unique.get(key)?.values()??[])];
       const hud={moods:values('iam'),intentions:values('want'),emojis:values('emojis')};
-      const summary=pr(undefined,o,{name:label(group),hud,topicHeader:{id:group.id,status:group.status+(row.oz46Anonymous?" · Anonymous":"")}});
+      const summary=pr(undefined,o,{name:label(group),hud,topicHeader:{id:group.id,status:({Current:ozPeerDetail("current"),Remembered:ozPeerDetail("remembered"),Withdrawn:ozPeerDetail("withdrawn")}[group.status]??group.status)+(row.oz46Anonymous?" · "+peerUi("anonymousParticipant"):"")}});
       const fields=oz45PeerFields(group.unique,owner,peerName,{omitHud:true});
       const past=oz45PeerFields(group.past,owner,"");
       const heard = [...new Set(group.records.flatMap(record=>Object.keys(i.geoPaths(record)).flatMap(path=>pins.match(path).map(pin=>pin.name))))];
       const areaInfo = heard.length ? `<small class="oz45-context-date" dir="auto">${K(pinViewText(Ih()).via)} · ${K(heard.join(' · '))}</small>` : "";
       const history=past?`<section class="oz053-past"><small>${K(ui053("previous"))}</small>${past}</section>`:"";
-      return `<details class="oz45-topic-fold ${group.status==="Current"?"":"oz053-past"}" data-oz45-fold-key="${K('topic:'+group.id)}"><summary>${summary}<span class="oz45-chevron" aria-hidden="true">⌄</span></summary><div class="oz45-topic-body"><small class="oz45-context-date">First seen · ${Il(row.firstSeen??row.event.at)}</small>${areaInfo}${fields}${history}</div></details>`;
+      return `<details class="oz45-topic-fold ${group.status==="Current"?"":"oz053-past"}" data-oz45-fold-key="${K('topic:'+group.id)}"><summary>${summary}<span class="oz45-chevron" aria-hidden="true">⌄</span></summary><div class="oz45-topic-body"><small class="oz45-context-date">${K(ozPeerDetail("firstSeen"))} · ${Il(row.firstSeen??row.event.at)}</small>${areaInfo}${fields}${history}</div></details>`;
     }).join('');
-    return (commonHtml?`<section class="oz-peer-section oz45-common"><h2>Shared across Topics</h2>${commonHtml}</section>`:'')+(html?`<section class="oz-peer-section oz45-topics"><h2>Topics <small>${groups.length}</small></h2>${html}</section>`:'');
+    return (commonHtml?`<section class="oz-peer-section oz45-common"><h2>${K(ozPeerDetail("shared"))}</h2>${commonHtml}</section>`:'')+(html?`<section class="oz-peer-section oz45-topics"><h2>${K(clientExperienceText(Ih()).pulse[5])} <small>${groups.length}</small></h2>${html}</section>`:'');
   }
   function $(A) {
     const orderNow = Date.now(), {mode, online: only} = choices(A, 'peers'),
@@ -5793,19 +6067,19 @@ function pb(t, e, n, s) {
       R = J.find(B => i.current(B)),
       D = J.find(B => B.event.action === "upsert"),
       publishedName=J.find(row=>i.published(row)&&oz46KnownEvent(row)?.expression?.name),
-      ne = oz46KnownEvent(publishedName)?.expression?.name || M.contact?.peerName || M.pending?.peerName || M.history?.peerName || oz46KnownEvent(D)?.expression?.name || "Anonymous participant",
+      ne = oz46KnownEvent(publishedName)?.expression?.name || M.contact?.peerName || M.pending?.peerName || M.history?.peerName || oz46KnownEvent(D)?.expression?.name || peerUi("anonymousParticipant"),
       F = ca([M.lastSeen, ...J.map(B => B.lastSeen)]),
       X = ca([M.lastSeen, ...J.filter(B => !B.historical && !B.left).map(B => B.lastSeen)]);
-    if (!J.length && !M.contact && !M.pending && !M.history) return '<p class="oz-people-empty">This peer is unavailable to this Persona.</p>';
+    if (!J.length && !M.contact && !M.pending && !M.history) return `<p class="oz-people-empty">${K(ozPeerDetail("unavailable"))}</p>`;
     const peerPresence = presence(A,Z);
     oz45DetailSeen=Hr(peerPresence.at ?? F,Date.now(),peerPresence.online);
     const ie = mt.isBlocked(A, Z);
     let ce = "";
-    if (M.contact) ce = `<button type="button" class="oz-enrol-primary" data-peer-chat="${K(M.contact.id)}" data-request-id="${K(M.contact.requestId)}">${ie ? "VIEW CHAT" : "CHAT"}</button>`;else if (M.pending) ce = `<button type="button" class="oz-enrol-primary" data-peer-pending>${M.pending.direction === "sent" ? "View sent INTRO" : ie ? "View received INTRO" : "REVIEW INTRO"}</button>`;else if (ie) ce = "<p>This peer is blocked.</p>";else if (O && b(O)) ce = `<button type="button" class="oz-enrol-primary" data-peer-intro="${K(O.context)}">INTRO</button><small>${K(Pl(O))}</small>`;else {
+    if (M.contact) ce = `<button type="button" class="oz-enrol-primary" data-peer-chat="${K(M.contact.id)}" data-request-id="${K(M.contact.requestId)}">${K(ozPeerDetail(ie ? "viewChat" : "chat"))}</button>`;else if (M.pending) ce = `<button type="button" class="oz-enrol-primary" data-peer-pending>${K(ozPeerDetail(M.pending.direction === "sent" ? "viewSent" : ie ? "viewReceived" : "reviewIntro"))}</button>`;else if (ie) ce = `<p>${K(ui067("peerBlocked"))}</p>`;else if (O && b(O)) ce = `<button type="button" class="oz-enrol-primary" data-peer-intro="${K(O.context)}">INTRO</button>`;else {
       const B = J.find(b);
-      ce = `<p role="status">${O && (i.current(O) || i.remembered(O)) ? "The private address for this participation is unavailable." : "This participation is unavailable for INTRO."}</p>` + (B ? `<button type="button" data-intro-context="${K(B.context)}">Open ${K(o.get(B.event.key) ?? B.label)}</button>` : "");
+      ce = `<p role="status">${K(ozPeerDetail(O && (i.current(O) || i.remembered(O)) ? "addressMissing" : "introUnavailable"))}</p>` + (B ? `<button type="button" data-intro-context="${K(B.context)}">${K(ui067("openNamed",{name:o.get(B.event.key) ?? B.label}))}</button>` : "");
     }
-    const te = M.contact ? "Contact" : M.pending ? M.pending.cancelRequested ? "Cancellation pending" : "Introduction pending" : M.history?.requiresAuthorization && M.history.admitted ? "Restored contact" : M.history ? "Previous contact" : "Discovered",
+    const te = M.contact ? peerUi("contact") : ozPeerDetail(M.pending ? M.pending.cancelRequested ? "cancelPending" : "introPending" : M.history?.requiresAuthorization && M.history.admitted ? "restoredContact" : M.history ? "previousContact" : "discovered"),
       spotSection = () => {
         const refs=J.filter(row=>ds(row.event)&&!e.relation(row.event.key,A)?.hiddenRefs?.includes(row.context)), ids=new Set();
         let physical=0,virtual=0;
@@ -5816,31 +6090,32 @@ function pb(t, e, n, s) {
           const people=i.forOwner(A).filter(x=>ds(x.event)&&x.event.key===spot.id&&xr(x.event,A));
           const past=!refs.some(ref=>ref.event.key===spot.id&&i.published(ref));
           const peopleCount=new Set(people.filter(ref=>i.published(ref)).map(ref=>i.identity(A,ref.peerKey))).size;
-          return '<div'+(past?' class="oz053-past"':'')+'>'+renderSpotRow(e,spot,A,people.length?peopleCount:undefined,{muted:relation?.state!=='participant'})+'</div>'+(relation?.state!=='participant'?`<button type="button" class="oz45-remove-ref" data-remove-spot-ref="${K(row.context)}">Remove reference</button>`:'');
+          return '<div'+(past?' class="oz053-past"':'')+'>'+renderSpotRow(e,spot,A,people.length?peopleCount:undefined,{muted:relation?.state!=='participant'})+'</div>'+(relation?.state!=='participant'?`<button type="button" class="oz45-remove-ref" data-remove-spot-ref="${K(row.context)}">${K(ozPeerDetail("removeReference"))}</button>`:'');
         }).join('');
-        return html?`<details class="oz45-section-fold" data-oz45-fold-key="spots"><summary><strong>${ids.size} ${ids.size===1?'Spot':'Spots'}</strong><small>${[virtual?virtual+' Virtual':'',physical?physical+' Physical':''].filter(Boolean).join(' · ')}</small><span class="oz45-chevron" aria-hidden="true">⌄</span></summary><div>${html}</div></details>`:'';
+        return html?`<details class="oz45-section-fold" data-oz45-fold-key="spots"><summary><strong>${K(ozPeerDetail("spotCount",{count:ids.size}))}</strong><small>${[virtual?virtual+" "+K(clientExperienceText(Ih()).shell.virtual):"",physical?physical+" "+K(clientExperienceText(Ih()).shell.physical):""].filter(Boolean).join(' · ')}</small><span class="oz45-chevron" aria-hidden="true">⌄</span></summary><div>${html}</div></details>`:'';
       },
       fe = (M.cards ?? []).map(B => {
         if (!B.card) return "";
-        const W = B.direction === "sent" ? ["Your introduction", "Their response"] : ["Their introduction", "Your response"];
+        const W = B.direction === "sent" ? [ozPeerDetail("yourIntro"), ozPeerDetail("theirResponse")] : [ozPeerDetail("theirIntro"), ozPeerDetail("yourResponse")];
         return `<section class="oz-peer-context"><h3>${K(W[0])}</h3><p>${Il(B.at)}</p>${hr(B.card, o)}${B.responseCard ? `<h3>${K(W[1])}</h3>${hr(B.responseCard, o)}` : ""}</section>`;
       });
     const {current} = publicationFields(J,(row,path)=>i.published(row,path));
     const personaFields = new Map([...current].filter(([field])=>ozSinglePeerPersonaField(field)));
     const topics = oz45Topics(J.filter(row=>!ds(row.event)),A,ne,personaFields);
     const canDelete = mt.canDeletePeer(A,Z);
-    if (!M.contact && M.history && !M.pending) ce += `<button type="button" data-peer-chat="${K(M.history.id)}" data-request-id="${K(M.history.requestId)}">VIEW CHAT</button>`;
-    return `<header data-peer-key="${K(Z)}"><div class="oz-peer-heading"><div class="oz-person-icon" aria-hidden="true">◇</div><div><h1${!publishedName&&!M.contact?.peerName&&!M.pending?.peerName&&!M.history?.peerName&&D?.event.expression?.name?' class="oz053-past"':''}>${K(ne)}</h1><p>${K(te)}${R&&!R.event.expression?.name?" · Anonymous now":""} <span data-oz45-detail-seen></span></p></div></div>
+    if (!M.contact && M.history && !M.pending) ce += `<button type="button" data-peer-chat="${K(M.history.id)}" data-request-id="${K(M.history.requestId)}">${K(ozPeerDetail("viewChat"))}</button>`;
+    return `<header data-peer-key="${K(Z)}"><div class="oz-peer-heading"><div class="oz-person-icon" aria-hidden="true">◇</div><div><h1${!publishedName&&!M.contact?.peerName&&!M.pending?.peerName&&!M.history?.peerName&&D?.event.expression?.name?' class="oz053-past"':''}>${K(ne)}</h1><p>${K(te)}${R&&!R.event.expression?.name?" · "+K(peerUi("anonymous")):""} <span data-oz45-detail-seen></span></p></div></div>
       ${ozSinglePeerHud(personaFields,M.contact)}</header><div class="oz-peer-actions oz-peer-primary">${ce}</div>
       ${topics}${spotSection()}
-      ${fe.some(Boolean)?`<details class="oz45-section-fold oz45-introduction" data-oz45-fold-key="intro"><summary><strong>Show Introduction</strong><span class="oz45-chevron" aria-hidden="true">⌄</span></summary><div>${fe.join('')}</div></details>`:''}
-      <div class="oz-peer-actions oz-peer-management">${M.contact&&!canDelete?'<button type="button" data-peer-remove>REMOVE CONTACT</button>':''}<button type="button" data-peer-block>${ie ? "UNBLOCK" : "BLOCK"}</button>${canDelete?'<button type="button" data-delete-peer>DELETE PEER</button>':''}</div>`;
+      ${fe.some(Boolean)?`<details class="oz45-section-fold oz45-introduction" data-oz45-fold-key="intro"><summary><strong>${K(ozPeerDetail("showIntro"))}</strong><span class="oz45-chevron" aria-hidden="true">⌄</span></summary><div>${fe.join('')}</div></details>`:''}
+      <div class="oz-peer-actions oz-peer-management">${M.contact&&!canDelete?`<button type="button" data-peer-remove>${K(ui067("removeContact"))}</button>`:""}<button type="button" data-peer-block>${K(ui067(ie ? "unblock" : "block"))}</button>${canDelete?`<button type="button" data-delete-peer>${K(ozPeerDetail("deletePeer"))}</button>`:""}</div>${oz094PinEvidence(i,J)}`;
   }
   function P() {
     syncPeopleSubmenu();
     const A = Ye(),
       Z = t.owner?.id;
     const retained = hud068PeerList(A, Z), list = Q("peers");
+    if(Z&&(A.screen==='peers'||retained)&&choices(Z,'peers').mode==='active')e.discoverPeers(Z);
     if (retained && Z && window.OZPrivate) {
       const html = $(Z);
       if (list.dataset.hud068Draw !== html || list.dataset.hud068Owner !== Z) {
@@ -5860,19 +6135,19 @@ function pb(t, e, n, s) {
     const M = Q(A.screen);
     if (A.screen === 'peers') { delete M.dataset.hud068Draw; delete M.dataset.hud068Owner; }
     if (!window.OZPrivate) {
-      M.innerHTML = '<p class="oz-people-empty">Opening this Persona’s peer workspace…</p>';
+      M.innerHTML = `<p class="oz-people-empty">${K(ozPeerDetail("opening"))}</p>`;
       return;
     }
-    let J = A.screen === "peers" ? $(Z) : A.owner === Z ? v(Z, A.peer) : '<p class="oz-people-empty">This peer belongs to another Persona workspace.</p><button type="button" data-go="#peers">My peers</button>';
+    let J = A.screen === "peers" ? $(Z) : A.owner === Z ? v(Z, A.peer) : `<p class="oz-people-empty">${K(ozPeerDetail("otherWorkspace"))}</p><button type="button" data-go="#peers">${K(ozPeerDetail("myPeers"))}</button>`;
     if (i.error && (J += `<p role="alert">${K(i.error)}</p>`), J !== a || c !== location.hash) {
       const O = document.activeElement instanceof HTMLElement && M.contains(document.activeElement) ? document.activeElement : void 0,
         R = O ? Array.from(O.attributes).filter(X => X.name.startsWith("data-")) : [],
         D = bs(),
         ne = X => X.dataset.oz45FoldKey ?? [X.closest("[data-peer-key]")?.dataset.peerKey, X.closest(".oz-intro-card")?.querySelector(".oz-intro-identity strong")?.textContent, X.querySelector("summary")?.textContent].join(`
 `),
-        F = c === location.hash ? new Set([...M.querySelectorAll("details[open]")].map(ne)) : new Set(oz45OpenFolds.get(location.hash)??[]);
+        F = c === location.hash ? new Set([...M.querySelectorAll("details[open]")].map(ne)) : new Set(oz45OpenFolds.get(location.hash)??["spots"]);
       M.innerHTML = J;
-      for (const X of M.querySelectorAll("details")) X.open = F.has(ne(X));
+      for (const X of M.querySelectorAll("details")) {const key=ne(X);X.open=F.has(key)||(key==='spots'&&!oz101SeenSpotFolds.has(location.hash)&&!oz45OpenFolds.has(location.hash));if(key==='spots')oz101SeenSpotFolds.add(location.hash);}
       oz34RefreshPeerPresence(M);
       if (a = J, c = location.hash, R.length) {
         const X = M.querySelectorAll("button,input,a[href],[role=link],[role=button]");
@@ -5899,13 +6174,20 @@ function pb(t, e, n, s) {
   }
   function N(A) {
     const Z = A.closest("[data-peer-context]");
-    if (!Z || A.closest("details,summary,[data-pc],[data-request],[data-topic-send],[data-oz47-peer-action],[data-peer-action],[data-peer-topic-overflow]") || !t.owner) return !1;
+    if (!Z || A.closest("details,summary,[data-pc],[data-request],[data-topic-send],[data-spot-send],[data-oz47-peer-action],[data-peer-action],[data-peer-topic-overflow]") || !t.owner) return !1;
     const M = Z.dataset.peerContext,
       J = M && i.byContext(t.owner.id, M),
       E = Z.dataset.peerKey || J && J.peerKey;
     return E ? (yc(t.owner.id, E, M || void 0), !0) : !1;
   }
   document.addEventListener("click", event => {
+    const creative=event.target instanceof Element&&event.target.closest('[data-hud094-family]');
+    if(creative&&Ye().screen==='single-peer'){
+      event.preventDefault();event.stopPropagation();
+      const family=creative.dataset.hud094Family,value=creative.dataset.hud094Value;
+      const item=family==='roles'?{label:localizedRole(value)}:localizedExpression(family==='moods'?'iam':'want',value);
+      if(item?.label){oz46Dialog(creative,item.label,`<div class="hud094-inspector"><strong>${K(item.label)}</strong>${item.description?`<p>${K(item.description)}</p>`:''}</div>`,()=>{});}return;
+    }
     const link=event.target instanceof Element && event.target.closest("a[data-peer-topic]");
     if (!link || event.defaultPrevented || event.button!==0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     const ref=Ye(link.hash);
@@ -6003,15 +6285,17 @@ function pb(t, e, n, s) {
       return;
     }
     const T = mt.relationship(E, J.peer);
-    if (M.hasAttribute("data-delete-peer")) confirm("Delete this peer, their private history, drafts and pending deliveries from this Persona?") && mt.deletePeer(E, J.peer, (O, R) => i.deletePeer(O, R)).then(() => {
-      location.hash = "#peers/my";
-    }).catch(O => ct(O.message));else if (M.hasAttribute("data-peer-block")) mt.setBlocked(E, J.peer, !mt.isBlocked(E, J.peer)).catch(O => ct(O.message));else if (M.hasAttribute("data-peer-chat")) {
+    if (M.hasAttribute("data-delete-peer")) confirmDeletePeer092(M,async()=>{
+      if(t.owner?.id!==E)throw Error("Persona changed");
+      await mt.deletePeer(E, J.peer, (O, R) => i.deletePeer(O, R));
+      if(t.owner?.id===E&&Ye().screen==="single-peer"&&Ye().peer===J.peer)location.hash="#peers/my";
+    });else if (M.hasAttribute("data-peer-block")) mt.setBlocked(E, J.peer, !mt.isBlocked(E, J.peer)).catch(O => ct(O.message));else if (M.hasAttribute("data-peer-chat")) {
       const O = M.dataset.peerChat && mt.conversation(E, M.dataset.peerChat);
       O && O.peerKey === J.peer && O.requestId === M.dataset.requestId ? s ? s.openChat(E, O.id) : location.hash = "#chats/private/" + encodeURIComponent(E) + "/" + encodeURIComponent(O.id) : ct(ui067("conversationUnavailable"));
     } else if (M.dataset.introContext) {
       const O = i.byContext(E, M.dataset.introContext);
       if (!O || O.peerKey !== J.peer || !b(O)) {
-        ct("This participation is unavailable for INTRO.");
+        ct(ozChatNotice("introParticipation"));
         return;
       }
       history.replaceState({
@@ -6031,7 +6315,7 @@ function pb(t, e, n, s) {
     }));else if (M.dataset.peerIntro) {
       const O = i.byContext(E, M.dataset.peerIntro);
       if (!O || O.peerKey !== J.peer || T.contact || T.pending) {
-        ct("INTRO availability changed. Review the current peer actions.");
+        ct(ozChatNotice("introChanged"));
         return;
       }
       const R = Xo(O),
@@ -6041,7 +6325,7 @@ function pb(t, e, n, s) {
           owner: E,
           resolve: D
         }
-      })) : ct("The peer’s address changed. Reopen their current context.");
+      })) : ct(ozChatNotice("addressChanged"));
     } else M.hasAttribute("data-peer-remove") && T.contact && confirmRemove053(M,T.contact.peerName,()=>{if(t.owner?.id!==E)throw Error("Persona changed");return mt.removeContact(E,T.contact.id);});
   });
   for (const A of [i, Ee, kt, e]) A.addEventListener("change", L);
@@ -6135,10 +6419,8 @@ function Rl(t) {
   }) : "";
 }
 
-function la(t) {
-  if (!t || !Number.isFinite(t)) return "";
-  const e = Math.max(0, Math.floor((Date.now() - t) / 1e3));
-  return e < 60 ? e === 0 ? "just now" : `${e}s ago` : e < 3600 ? `${Math.floor(e / 60)}m ago` : e < 86400 ? `${Math.floor(e / 3600)}h ago` : `${Math.floor(e / 86400)}d ago`;
+function la(t, compact = false) {
+  return activityRelative(Ih(), t, Date.now(), compact);
 }
 
 function Ji(t) {
@@ -6197,12 +6479,12 @@ function gt(t, e, n = "") {
 }
 
 function chatGroup053(group) {
-  const primary=$u(group.primary,"open");
+  const primary=$u(group.primary,"open",[group.primary,...group.others].reduce((total,chat)=>total+(chat.canSend?unreadMessageIds084(chat).length:0),0));
   if(!group.others.length)return primary;
   const links=group.others.map(c=>`<button type="button" data-pc="open" data-id="${K(c.id)}" data-peer-key="${K(c.peerKey)}" data-request-id="${K(c.requestId)}">${K(new Date(c.at).toLocaleString())}</button>`).join("");
   return primary+`<details class="oz053-transcripts" data-chat-history="${K(group.primary.peerKey)}"><summary>${K(ui053("history"))} · ${group.others.length}</summary>${links}</details>`;
 }
-function $u(t, e) {
+function $u(t, e, unread = t.canSend ? unreadMessageIds084(t).length : 0) {
   return pr(void 0, oz34PeerLabels, {
     conversation: t,
     owner: t.owner,
@@ -6210,7 +6492,7 @@ function $u(t, e) {
     name: Tt(t),
     at: t.lastSeen,
     contact: !!t.active,
-    unread: t.canSend ? t.unseenMessages?.length ?? 0 : 0,
+    unread,
     pending: t.pending,
     note: t.blocked ? ui067("blocked") : t.requiresAuthorization ? ui067("restored") : t.active ? "" : ui067("history"),
     action: { pc: e, id: t.id, requestId: t.requestId, label: ui067(e === "share-spot" ? "sendSpotTo" : e === "share" ? "sendTopicTo" : "openNamed", {name: Tt(t)}) }
@@ -6259,6 +6541,33 @@ function da(t, e) {
   return (e.side === "mine" ? t.ownHudRevision : t.peerHudRevision) === e.revision && !!s?.[n[0]]?.includes(e.id) && (e.label === vi(n[0], e.id) || e.label === e.id);
 }
 
+import {chatHudCopy} from "./chat-hud-copy.js";
+function ozChatHudText(key) {
+ const locale = String(Ih() || 'en').toLowerCase().split('-')[0];
+ return (chatHudCopy[locale] || chatHudCopy.en)[key];
+}
+import {chatFormatCopy} from "./chat-format-copy.js";
+function ozChatFormatText(key, values = {}) {
+ const locale=String(Ih() || 'en').toLowerCase().split('-')[0];
+ const template=(chatFormatCopy[locale] || chatFormatCopy.en)[key] ?? chatFormatCopy.en[key] ?? '';
+ return template.replace(/\{(\w+)\}/g,(token,name)=>Object.hasOwn(values,name)?String(values[name]):token);
+}
+function ozChatFormatHtml(key, values = {}) { return K(ozChatFormatText(key, values)); }
+function ozChatFormatError(message) {
+ const known={"Conversation changed":"errConversation","Conversation changed.":"errConversation","Workspace changed.":"errWorkspace","Admission changed.":"errAdmission","Choose at least one Contact.":"errContact","Admission ended":"errEnded","Use an HTTP or HTTPS link without credentials.":"errUrl","Write a message first.":"errWrite","Persona or conversation changed.":"errPersona","The reviewed Persona changed.":"errReviewed"};
+ return Object.hasOwn(known, message) ? ozChatFormatText(known[message]) : message;
+}
+import {chatEmojiCopy} from "./chat-emoji-copy.js";
+function ozChatEmojiLabel(glyph, fallback) {
+ const locale=String(Ih() || 'en').toLowerCase().split('-')[0];
+ return (chatEmojiCopy[locale] || chatEmojiCopy.en)[glyph] ?? fallback;
+}
+const ozChatQuestionCopy = {"en":{"openQuestions":"OPEN QUESTIONS","play":"PLAY","dismiss":"DISMISS","viewResults":"VIEW RESULTS","viewStatus":"VIEW STATUS","invitation":"Invitation","completedMsg":"Completed","sharedQuestionnaires":"Shared questionnaires","receivedSuffix":"received invitation","you":"You","undetermined":"Undetermined result","same":"Same result","different":"Different results","waitShared":"Waiting for {name}’s shared result.","waitComplete":"Waiting for {name} to complete and share.","private":"Your result is private.","completeToShare":"Complete the questionnaire to share your result.","completed":"completed","available":"available","sharingAuthorized":"sharing authorized","completionUnknown":"completion unknown","receivedInvitation":"Received invitation","sendIcebreaker":"Send an Icebreaker","outgoingPending":"Outgoing invitation pending","inviteAgain":"INVITE AGAIN","invite":"INVITE","results":"RESULTS","status":"STATUS","unavailableInTopics":"This questionnaire is unavailable in the current shared Topics.","noEligible":"No eligible questionnaires for your shared Topics."},"he":{"openQuestions":"פתיחת השאלות","play":"משחק","dismiss":"סגירה","viewResults":"צפייה בתוצאות","viewStatus":"צפייה בסטטוס","invitation":"הזמנה","completedMsg":"הושלם","sharedQuestionnaires":"שאלונים משותפים","receivedSuffix":"התקבלה הזמנה","you":"את/ה","undetermined":"תוצאה לא נקבעה","same":"אותה תוצאה","different":"תוצאות שונות","waitShared":"בהמתנה לתוצאה ש-{name} ישתף/תשתף.","waitComplete":"בהמתנה לכך ש-{name} ישלים/תשלים וישתף/תשתף.","private":"התוצאה שלך פרטית.","completeToShare":"יש להשלים את השאלון כדי לשתף את התוצאה.","completed":"הושלם","available":"זמין","sharingAuthorized":"השיתוף אושר","completionUnknown":"לא ידוע אם הושלם","receivedInvitation":"התקבלה הזמנה","sendIcebreaker":"שליחת שובר קרח","outgoingPending":"הזמנה שנשלחה ממתינה","inviteAgain":"הזמנה חוזרת","invite":"הזמנה","results":"תוצאות","status":"סטטוס","unavailableInTopics":"השאלון אינו זמין בנושאים המשותפים הנוכחיים.","noEligible":"אין שאלונים מתאימים לנושאים המשותפים."},"ru":{"openQuestions":"ОТКРЫТЬ ВОПРОСЫ","play":"ИГРАТЬ","dismiss":"ЗАКРЫТЬ","viewResults":"ПОСМОТРЕТЬ РЕЗУЛЬТАТЫ","viewStatus":"ПОСМОТРЕТЬ СТАТУС","invitation":"Приглашение","completedMsg":"Завершено","sharedQuestionnaires":"Общие опросники","receivedSuffix":"получено приглашение","you":"Вы","undetermined":"Результат не определён","same":"Одинаковый результат","different":"Разные результаты","waitShared":"Ожидание результата, которым поделится {name}.","waitComplete":"Ожидание, пока {name} завершит опросник и поделится результатом.","private":"Ваш результат приватен.","completeToShare":"Завершите опросник, чтобы поделиться результатом.","completed":"завершено","available":"доступно","sharingAuthorized":"разрешено поделиться","completionUnknown":"завершение неизвестно","receivedInvitation":"Получено приглашение","sendIcebreaker":"Отправить ледокол","outgoingPending":"Отправленное приглашение ожидает ответа","inviteAgain":"ПРИГЛАСИТЬ СНОВА","invite":"ПРИГЛАСИТЬ","results":"РЕЗУЛЬТАТЫ","status":"СТАТУС","unavailableInTopics":"Этот опросник недоступен в текущих общих темах.","noEligible":"Для ваших общих тем нет подходящих опросников."},"es":{"openQuestions":"ABRIR PREGUNTAS","play":"JUGAR","dismiss":"CERRAR","viewResults":"VER RESULTADOS","viewStatus":"VER ESTADO","invitation":"Invitación","completedMsg":"Completado","sharedQuestionnaires":"Cuestionarios compartidos","receivedSuffix":"invitación recibida","you":"Tú","undetermined":"Resultado indeterminado","same":"Mismo resultado","different":"Resultados diferentes","waitShared":"Esperando el resultado compartido de {name}.","waitComplete":"Esperando a que {name} termine y comparta.","private":"Tu resultado es privado.","completeToShare":"Completa el cuestionario para compartir tu resultado.","completed":"completado","available":"disponible","sharingAuthorized":"uso compartido autorizado","completionUnknown":"finalización desconocida","receivedInvitation":"Invitación recibida","sendIcebreaker":"Enviar un rompehielos","outgoingPending":"Invitación enviada pendiente","inviteAgain":"INVITAR DE NUEVO","invite":"INVITAR","results":"RESULTADOS","status":"ESTADO","unavailableInTopics":"Este cuestionario no está disponible en los temas compartidos actuales.","noEligible":"No hay cuestionarios aptos para vuestros temas compartidos."},"pt":{"openQuestions":"ABRIR PERGUNTAS","play":"JOGAR","dismiss":"FECHAR","viewResults":"VER RESULTADOS","viewStatus":"VER STATUS","invitation":"Convite","completedMsg":"Concluído","sharedQuestionnaires":"Questionários compartilhados","receivedSuffix":"convite recebido","you":"Você","undetermined":"Resultado indeterminado","same":"Mesmo resultado","different":"Resultados diferentes","waitShared":"Aguardando o resultado compartilhado de {name}.","waitComplete":"Aguardando {name} concluir e compartilhar.","private":"Seu resultado é privado.","completeToShare":"Conclua o questionário para compartilhar seu resultado.","completed":"concluído","available":"disponível","sharingAuthorized":"compartilhamento autorizado","completionUnknown":"conclusão desconhecida","receivedInvitation":"Convite recebido","sendIcebreaker":"Enviar um quebra-gelo","outgoingPending":"Convite enviado pendente","inviteAgain":"CONVIDAR NOVAMENTE","invite":"CONVIDAR","results":"RESULTADOS","status":"STATUS","unavailableInTopics":"Este questionário não está disponível nos Tópicos compartilhados atuais.","noEligible":"Não há questionários elegíveis para seus Tópicos compartilhados."},"hi":{"openQuestions":"प्रश्न खोलें","play":"खेलें","dismiss":"बंद करें","viewResults":"नतीजे देखें","viewStatus":"स्थिति देखें","invitation":"आमंत्रण","completedMsg":"पूरा हुआ","sharedQuestionnaires":"साझा प्रश्नावलियाँ","receivedSuffix":"आमंत्रण मिला","you":"आप","undetermined":"नतीजा तय नहीं हुआ","same":"एक जैसा नतीजा","different":"अलग नतीजे","waitShared":"{name} के साझा किए गए नतीजे की प्रतीक्षा है।","waitComplete":"{name} के पूरा करके साझा करने की प्रतीक्षा है।","private":"आपका नतीजा निजी है।","completeToShare":"नतीजा साझा करने के लिए प्रश्नावली पूरी करें।","completed":"पूरा हुआ","available":"उपलब्ध","sharingAuthorized":"साझा करने की अनुमति है","completionUnknown":"पूरा होने की स्थिति अज्ञात","receivedInvitation":"आमंत्रण मिला","sendIcebreaker":"बात शुरू करने का संकेत भेजें","outgoingPending":"भेजा गया आमंत्रण लंबित","inviteAgain":"फिर आमंत्रित करें","invite":"आमंत्रित करें","results":"नतीजे","status":"स्थिति","unavailableInTopics":"यह प्रश्नावली मौजूदा साझा विषयों में उपलब्ध नहीं है।","noEligible":"आपके साझा विषयों के लिए कोई योग्य प्रश्नावली नहीं है।"},"ja":{"openQuestions":"質問を開く","play":"プレイ","dismiss":"閉じる","viewResults":"結果を見る","viewStatus":"状況を見る","invitation":"招待","completedMsg":"完了","sharedQuestionnaires":"共有された質問票","receivedSuffix":"招待を受信","you":"あなた","undetermined":"結果は未確定","same":"同じ結果","different":"異なる結果","waitShared":"{name}が結果を共有するのを待っています。","waitComplete":"{name}が完了して共有するのを待っています。","private":"あなたの結果は非公開です。","completeToShare":"結果を共有するには質問票を完了してください。","completed":"完了","available":"利用可能","sharingAuthorized":"共有が許可されています","completionUnknown":"完了状況は不明","receivedInvitation":"招待を受信","sendIcebreaker":"アイスブレーカーを送る","outgoingPending":"送信した招待は保留中","inviteAgain":"もう一度招待","invite":"招待","results":"結果","status":"状況","unavailableInTopics":"この質問票は現在の共通トピックでは利用できません。","noEligible":"共通トピックに利用できる質問票はありません。"},"ko":{"openQuestions":"질문 열기","play":"플레이","dismiss":"닫기","viewResults":"결과 보기","viewStatus":"상태 보기","invitation":"초대","completedMsg":"완료","sharedQuestionnaires":"공유 설문","receivedSuffix":"초대 받음","you":"나","undetermined":"결과 미확정","same":"같은 결과","different":"다른 결과","waitShared":"{name} 님이 결과를 공유하기를 기다리는 중입니다.","waitComplete":"{name} 님이 완료하고 공유하기를 기다리는 중입니다.","private":"내 결과는 비공개입니다.","completeToShare":"결과를 공유하려면 설문을 완료하세요.","completed":"완료","available":"사용 가능","sharingAuthorized":"공유 허용됨","completionUnknown":"완료 여부 알 수 없음","receivedInvitation":"초대 받음","sendIcebreaker":"아이스브레이커 보내기","outgoingPending":"보낸 초대 대기 중","inviteAgain":"다시 초대","invite":"초대","results":"결과","status":"상태","unavailableInTopics":"현재 공통 주제에서는 이 설문을 사용할 수 없습니다.","noEligible":"공통 주제에 해당하는 설문이 없습니다."},"zh":{"openQuestions":"打开问题","play":"开始","dismiss":"关闭","viewResults":"查看结果","viewStatus":"查看状态","invitation":"邀请","completedMsg":"已完成","sharedQuestionnaires":"共享问卷","receivedSuffix":"收到邀请","you":"你","undetermined":"结果未确定","same":"结果相同","different":"结果不同","waitShared":"正在等待{name}分享结果。","waitComplete":"正在等待{name}完成并分享。","private":"你的结果是私密的。","completeToShare":"完成问卷后才能分享结果。","completed":"已完成","available":"可用","sharingAuthorized":"已授权分享","completionUnknown":"完成状态未知","receivedInvitation":"收到邀请","sendIcebreaker":"发送破冰消息","outgoingPending":"已发送的邀请待回应","inviteAgain":"再次邀请","invite":"邀请","results":"结果","status":"状态","unavailableInTopics":"当前共同话题中无法使用此问卷。","noEligible":"你的共同话题中没有符合条件的问卷。"},"de":{"openQuestions":"FRAGEN ÖFFNEN","play":"SPIELEN","dismiss":"VERWERFEN","viewResults":"ERGEBNISSE ANSEHEN","viewStatus":"STATUS ANSEHEN","invitation":"Einladung","completedMsg":"Abgeschlossen","sharedQuestionnaires":"Gemeinsame Fragebögen","receivedSuffix":"Einladung erhalten","you":"Du","undetermined":"Ergebnis unbestimmt","same":"Gleiches Ergebnis","different":"Unterschiedliche Ergebnisse","waitShared":"Warte auf das geteilte Ergebnis von {name}.","waitComplete":"Warte darauf, dass {name} abschließt und teilt.","private":"Dein Ergebnis ist privat.","completeToShare":"Schließe den Fragebogen ab, um dein Ergebnis zu teilen.","completed":"abgeschlossen","available":"verfügbar","sharingAuthorized":"Teilen erlaubt","completionUnknown":"Abschluss unbekannt","receivedInvitation":"Einladung erhalten","sendIcebreaker":"Einen Eisbrecher senden","outgoingPending":"Gesendete Einladung ausstehend","inviteAgain":"ERNEUT EINLADEN","invite":"EINLADEN","results":"ERGEBNISSE","status":"STATUS","unavailableInTopics":"Dieser Fragebogen ist in den aktuell gemeinsamen Themen nicht verfügbar.","noEligible":"Für eure gemeinsamen Themen sind keine geeigneten Fragebögen verfügbar."},"fr":{"openQuestions":"OUVRIR LES QUESTIONS","play":"JOUER","dismiss":"IGNORER","viewResults":"VOIR LES RÉSULTATS","viewStatus":"VOIR LE STATUT","invitation":"Invitation","completedMsg":"Terminé","sharedQuestionnaires":"Questionnaires partagés","receivedSuffix":"invitation reçue","you":"Vous","undetermined":"Résultat indéterminé","same":"Même résultat","different":"Résultats différents","waitShared":"En attente du résultat partagé par {name}.","waitComplete":"En attente que {name} termine et partage.","private":"Votre résultat est privé.","completeToShare":"Terminez le questionnaire pour partager votre résultat.","completed":"terminé","available":"disponible","sharingAuthorized":"partage autorisé","completionUnknown":"achèvement inconnu","receivedInvitation":"Invitation reçue","sendIcebreaker":"Envoyer un brise-glace","outgoingPending":"Invitation envoyée en attente","inviteAgain":"INVITER À NOUVEAU","invite":"INVITER","results":"RÉSULTATS","status":"STATUT","unavailableInTopics":"Ce questionnaire est indisponible dans les sujets actuellement partagés.","noEligible":"Aucun questionnaire admissible pour vos sujets partagés."},"it":{"openQuestions":"APRI LE DOMANDE","play":"GIOCA","dismiss":"IGNORA","viewResults":"VEDI RISULTATI","viewStatus":"VEDI STATO","invitation":"Invito","completedMsg":"Completato","sharedQuestionnaires":"Questionari condivisi","receivedSuffix":"invito ricevuto","you":"Tu","undetermined":"Risultato indeterminato","same":"Stesso risultato","different":"Risultati diversi","waitShared":"In attesa del risultato condiviso da {name}.","waitComplete":"In attesa che {name} completi e condivida.","private":"Il tuo risultato è privato.","completeToShare":"Completa il questionario per condividere il risultato.","completed":"completato","available":"disponibile","sharingAuthorized":"condivisione autorizzata","completionUnknown":"completamento sconosciuto","receivedInvitation":"Invito ricevuto","sendIcebreaker":"Invia un rompighiaccio","outgoingPending":"Invito inviato in sospeso","inviteAgain":"INVITA DI NUOVO","invite":"INVITA","results":"RISULTATI","status":"STATO","unavailableInTopics":"Questo questionario non è disponibile negli argomenti attualmente condivisi.","noEligible":"Nessun questionario idoneo per i vostri argomenti condivisi."},"pl":{"openQuestions":"OTWÓRZ PYTANIA","play":"GRAJ","dismiss":"ODRZUĆ","viewResults":"ZOBACZ WYNIKI","viewStatus":"ZOBACZ STATUS","invitation":"Zaproszenie","completedMsg":"Ukończono","sharedQuestionnaires":"Wspólne kwestionariusze","receivedSuffix":"otrzymano zaproszenie","you":"Ty","undetermined":"Wynik nieokreślony","same":"Taki sam wynik","different":"Różne wyniki","waitShared":"Oczekiwanie na udostępniony wynik osoby {name}.","waitComplete":"Oczekiwanie, aż {name} ukończy i udostępni wynik.","private":"Twój wynik jest prywatny.","completeToShare":"Ukończ kwestionariusz, aby udostępnić wynik.","completed":"ukończono","available":"dostępne","sharingAuthorized":"udostępnianie dozwolone","completionUnknown":"ukończenie nieznane","receivedInvitation":"Otrzymane zaproszenie","sendIcebreaker":"Wyślij pytanie na przełamanie lodów","outgoingPending":"Wysłane zaproszenie oczekuje","inviteAgain":"ZAPROŚ PONOWNIE","invite":"ZAPROŚ","results":"WYNIKI","status":"STATUS","unavailableInTopics":"Ten kwestionariusz jest niedostępny w obecnych wspólnych Tematach.","noEligible":"Brak kwalifikujących się kwestionariuszy dla wspólnych Tematów."},"uk":{"openQuestions":"ВІДКРИТИ ЗАПИТАННЯ","play":"ГРАТИ","dismiss":"ВІДХИЛИТИ","viewResults":"ПЕРЕГЛЯНУТИ РЕЗУЛЬТАТИ","viewStatus":"ПЕРЕГЛЯНУТИ СТАТУС","invitation":"Запрошення","completedMsg":"Завершено","sharedQuestionnaires":"Спільні опитувальники","receivedSuffix":"отримане запрошення","you":"Ви","undetermined":"Невизначений результат","same":"Однаковий результат","different":"Різні результати","waitShared":"Очікуємо на поширений результат від {name}.","waitComplete":"Очікуємо, поки {name} завершить і поділиться результатом.","private":"Ваш результат приватний.","completeToShare":"Завершіть опитувальник, щоб поділитися результатом.","completed":"завершено","available":"доступно","sharingAuthorized":"поширення дозволено","completionUnknown":"статус завершення невідомий","receivedInvitation":"Отримане запрошення","sendIcebreaker":"Надіслати запитання для знайомства","outgoingPending":"Надіслане запрошення очікує","inviteAgain":"ЗАПРОСИТИ ЗНОВУ","invite":"ЗАПРОСИТИ","results":"РЕЗУЛЬТАТИ","status":"СТАТУС","unavailableInTopics":"Цей опитувальник недоступний у поточних спільних Темах.","noEligible":"Для ваших спільних Тем немає відповідних опитувальників."},"nl":{"openQuestions":"VRAGEN OPENEN","play":"SPELEN","dismiss":"NEGEREN","viewResults":"RESULTATEN BEKIJKEN","viewStatus":"STATUS BEKIJKEN","invitation":"Uitnodiging","completedMsg":"Voltooid","sharedQuestionnaires":"Gedeelde vragenlijsten","receivedSuffix":"ontvangen uitnodiging","you":"Jij","undetermined":"Onbepaald resultaat","same":"Hetzelfde resultaat","different":"Verschillende resultaten","waitShared":"Wachten op het gedeelde resultaat van {name}.","waitComplete":"Wachten tot {name} afrondt en deelt.","private":"Je resultaat is privé.","completeToShare":"Rond de vragenlijst af om je resultaat te delen.","completed":"voltooid","available":"beschikbaar","sharingAuthorized":"delen toegestaan","completionUnknown":"voltooiing onbekend","receivedInvitation":"Ontvangen uitnodiging","sendIcebreaker":"Een ijsbreker sturen","outgoingPending":"Verzonden uitnodiging in behandeling","inviteAgain":"OPNIEUW UITNODIGEN","invite":"UITNODIGEN","results":"RESULTATEN","status":"STATUS","unavailableInTopics":"Deze vragenlijst is niet beschikbaar in de huidige gedeelde Topics.","noEligible":"Geen geschikte vragenlijsten voor jullie gedeelde Topics."},"el":{"openQuestions":"ΑΝΟΙΓΜΑ ΕΡΩΤΗΣΕΩΝ","play":"ΠΑΙΞΤΕ","dismiss":"ΑΠΟΡΡΙΨΗ","viewResults":"ΠΡΟΒΟΛΗ ΑΠΟΤΕΛΕΣΜΑΤΩΝ","viewStatus":"ΠΡΟΒΟΛΗ ΚΑΤΑΣΤΑΣΗΣ","invitation":"Πρόσκληση","completedMsg":"Ολοκληρώθηκε","sharedQuestionnaires":"Κοινά ερωτηματολόγια","receivedSuffix":"λήφθηκε πρόσκληση","you":"Εσείς","undetermined":"Απροσδιόριστο αποτέλεσμα","same":"Ίδιο αποτέλεσμα","different":"Διαφορετικά αποτελέσματα","waitShared":"Αναμονή για το κοινοποιημένο αποτέλεσμα του {name}.","waitComplete":"Αναμονή για να ολοκληρώσει και να κοινοποιήσει ο/η {name}.","private":"Το αποτέλεσμά σας είναι ιδιωτικό.","completeToShare":"Ολοκληρώστε το ερωτηματολόγιο για να κοινοποιήσετε το αποτέλεσμά σας.","completed":"ολοκληρώθηκε","available":"διαθέσιμο","sharingAuthorized":"επιτρέπεται η κοινοποίηση","completionUnknown":"η ολοκλήρωση είναι άγνωστη","receivedInvitation":"Ληφθείσα πρόσκληση","sendIcebreaker":"Αποστολή ερώτησης γνωριμίας","outgoingPending":"Η απεσταλμένη πρόσκληση εκκρεμεί","inviteAgain":"ΠΡΟΣΚΛΗΣΗ ΞΑΝΑ","invite":"ΠΡΟΣΚΛΗΣΗ","results":"ΑΠΟΤΕΛΕΣΜΑΤΑ","status":"ΚΑΤΑΣΤΑΣΗ","unavailableInTopics":"Αυτό το ερωτηματολόγιο δεν είναι διαθέσιμο στα τρέχοντα κοινά Θέματα.","noEligible":"Δεν υπάρχουν επιλέξιμα ερωτηματολόγια για τα κοινά σας Θέματα."},"cs":{"openQuestions":"OTEVŘÍT OTÁZKY","play":"HRÁT","dismiss":"ODMÍTNOUT","viewResults":"ZOBRAZIT VÝSLEDKY","viewStatus":"ZOBRAZIT STAV","invitation":"Pozvánka","completedMsg":"Dokončeno","sharedQuestionnaires":"Sdílené dotazníky","receivedSuffix":"přijatá pozvánka","you":"Vy","undetermined":"Neurčený výsledek","same":"Stejný výsledek","different":"Odlišné výsledky","waitShared":"Čekání na sdílený výsledek od {name}.","waitComplete":"Čekání, až {name} dokončí dotazník a výsledek nasdílí.","private":"Váš výsledek je soukromý.","completeToShare":"Dokončete dotazník, abyste mohli výsledek sdílet.","completed":"dokončeno","available":"dostupné","sharingAuthorized":"sdílení povoleno","completionUnknown":"dokončení není známo","receivedInvitation":"Přijatá pozvánka","sendIcebreaker":"Poslat otázku na prolomení ledů","outgoingPending":"Odeslaná pozvánka čeká","inviteAgain":"POZVAT ZNOVU","invite":"POZVAT","results":"VÝSLEDKY","status":"STAV","unavailableInTopics":"Tento dotazník není v současných společných Tématech dostupný.","noEligible":"Pro vaše společná Témata nejsou žádné vhodné dotazníky."},"sv":{"openQuestions":"ÖPPNA FRÅGOR","play":"SPELA","dismiss":"AVVISA","viewResults":"VISA RESULTAT","viewStatus":"VISA STATUS","invitation":"Inbjudan","completedMsg":"Slutfört","sharedQuestionnaires":"Delade frågeformulär","receivedSuffix":"mottagen inbjudan","you":"Du","undetermined":"Obestämt resultat","same":"Samma resultat","different":"Olika resultat","waitShared":"Väntar på {name}s delade resultat.","waitComplete":"Väntar på att {name} ska slutföra och dela.","private":"Ditt resultat är privat.","completeToShare":"Slutför frågeformuläret för att dela ditt resultat.","completed":"slutfört","available":"tillgängligt","sharingAuthorized":"delning godkänd","completionUnknown":"slutförande okänt","receivedInvitation":"Mottagen inbjudan","sendIcebreaker":"Skicka en isbrytare","outgoingPending":"Skickad inbjudan väntar","inviteAgain":"BJUD IN IGEN","invite":"BJUD IN","results":"RESULTAT","status":"STATUS","unavailableInTopics":"Detta frågeformulär är inte tillgängligt i de nuvarande gemensamma ämnena.","noEligible":"Det finns inga lämpliga frågeformulär för era gemensamma ämnen."}}
+function ozChatQuestion(key, values={}) {
+  const locale=String(Ih()||"en").toLowerCase().split(/[-_]/)[0];
+  const msg=(ozChatQuestionCopy[locale]??ozChatQuestionCopy.en)[key]??ozChatQuestionCopy.en[key]??"";
+  return msg.replace(/\{(\w+)\}/g,(token,name)=>Object.hasOwn(values,name)?String(values[name]):token);
+}
 function bb(t, e, n, s) {
   let i,
     o = {
@@ -6288,13 +6597,13 @@ function bb(t, e, n, s) {
     const q = i,
       p = structuredClone(x);
     o = p, c.set(g(q), p), m = m.then(() => e.setDraft(q.owner, q.id, p)).catch(y => {
-      b(q) && ct("Draft save failed. " + Fn(y));
+      b(q) && ct(ozChatNotice("draftFailed") + Fn(y));
     });
   }
   function w(x, q, anchor) {
     r?.close();
     const p = document.createElement("dialog");
-    return r = p, p.className = "ozpc-sheet", p.setAttribute("aria-label", x), p.innerHTML = `<header><h2>${K(x)}</h2><button type="button" data-close aria-label="Close ${K(x)}">✕</button></header><div class="ozpc-sheet-body">${q}</div><p class="ozpc-error" role="status"></p>`, p.querySelector("[data-close]").onclick = () => p.close(), p.addEventListener("close", () => {
+    return r = p, p.className = "ozpc-sheet", p.setAttribute("aria-label", x), p.innerHTML = `<header><h2>${K(x)}</h2><button type="button" data-close aria-label="${ozChatFormatHtml("close", {name:x})}">✕</button></header><div class="ozpc-sheet-body">${q}</div><p class="ozpc-error" role="status"></p>`, p.querySelector("[data-close]").onclick = () => p.close(), p.addEventListener("close", () => {
       p.remove(), r === p && (r = void 0);
     }, {
       once: !0
@@ -6308,7 +6617,7 @@ function bb(t, e, n, s) {
     try {
       await x();
     } catch (p) {
-      q?.open ? I(q, Fn(p)) : ct(Fn(p));
+      const message=ozChatFormatError(Fn(p)); q?.open ? I(q, message) : ct(message);
     }
   }
   function v(x) {
@@ -6327,8 +6636,8 @@ function bb(t, e, n, s) {
   function A(x, q = !1) {
     return ozChatExpressionValues(x.peerHud, {
       detailed: q,
-      suffix: x.peerHudRevision ? '' : ' · initial accepted card',
-      reply: Rt(x) ? (family, value, text, title) => gt('expression', text, `class="expression-value" data-family="${family}" data-value="${K(value)}" data-revision="${K(x.peerHudRevision)}" title="${K(title)}" aria-label="Reply to ${K(title)}"`) : undefined
+      suffix: x.peerHudRevision ? '' : ' · ' + chatAccessibility('initialCard'),
+      reply: Rt(x) ? (family, value, text, title) => gt('expression', text, `class="expression-value" data-family="${family}" data-value="${K(value)}" data-revision="${K(x.peerHudRevision)}" title="${K(title)}" aria-label="${K(chatAccessibility('replyTo', {name:title}))}"`) : undefined
     });
   }
   function Z(x) {
@@ -6340,35 +6649,35 @@ function bb(t, e, n, s) {
       C = p.incomingPingId,
       _ = Z(x),
       j = _.some(Me => Me.invites.some(_e => !_e.mine && _e.state === "pending")),
-      de = Me => Me ? `<span class="ice-time"> · ${K(la(Me).replace(" ago", "").replace("just now", "now"))}</span>` : "",
+      de = Me => Me ? `<span class="ice-time"> · ${K(la(Me, true))}</span>` : "",
       Se = C ? "PONG" : "PING",
       Ne = (Me, _e, rt, dt, ft = "") => gt(y ? Me : "expand", (y ? `<span class="ice-icon" aria-hidden="true">${_e}</span>` : "") + rt, `class="ice-chip" title="${K(dt)}" aria-label="${K(dt)}" ${ft}`),
-      Ge = (y ? "Send POKE. " : "POKE. ") + p.mine + " unanswered by peer, " + p.peer + " unanswered by you",
-      Je = (y ? C ? "Return oldest PING" : "Send PING" : "PING / PONG") + ". " + p.outgoingPings + " outgoing unanswered, " + p.incomingPings + " incoming outstanding, " + p.rallies + " completed",
-      et = Ne("poke", "☞", `POKE <b>${p.mine}</b>${de(p.pokeAt)}`, Ge, `data-peer-key="${K(x.peerKey)}"`) + Ne(C ? "pong" : "ping", "↔", `${Se} <b>${p.outgoingPings}</b><span class="ice-rallies"> · ✓${p.rallies}</span>${de(p.rallyAt)}`, Je, C ? `data-ping-id="${K(C)}"` : "") + (_.length ? gt("q", "[Q]" + (j ? '<span aria-hidden="true"> •</span>' : ""), `class="ice-chip ${j ? "ozpc-invited" : ""}" aria-label="Shared questionnaires${j ? " · received invitation" : ""}"`) : "");
-    return q ? `<section class="hud-detail"><h3>Icebreakers</h3><p>POKE · ${p.mine} outgoing unanswered · ${p.peer} incoming unanswered${p.pokeAt ? " · " + K(la(p.pokeAt)) : ""}</p>
-      <p>PING / PONG · ${p.outgoingPings} outgoing unanswered · ${p.incomingPings} incoming outstanding · ${p.rallies} completed${p.rallyAt ? " · " + K(la(p.rallyAt)) : ""}</p>
-      <div class="hud-actions">${y ? et : ""}${y && C ? gt("ping", "Send another PING") : ""}</div>
+      Ge = activityText(Ih(), y ? "pokeSend" : "pokePassive", {mine:activityCount(Ih(),p.mine),peer:activityCount(Ih(),p.peer)}),
+      Je = activityText(Ih(), y ? C ? "returnPing" : "sendPing" : "pingPong") + ". " + activityText(Ih(), "pingCounts", {outgoing:activityCount(Ih(),p.outgoingPings),incoming:activityCount(Ih(),p.incomingPings),completed:activityCount(Ih(),p.rallies)}),
+      et = Ne("poke", "☞", `POKE <b>${K(activityCount(Ih(),p.mine))}</b>${de(p.pokeAt)}`, Ge, `data-peer-key="${K(x.peerKey)}"`) + Ne(C ? "pong" : "ping", "↔", `${Se} <b>${K(activityCount(Ih(),p.outgoingPings))}</b><span class="ice-rallies"> · ✓${K(activityCount(Ih(),p.rallies))}</span>${de(p.rallyAt)}`, Je, C ? `data-ping-id="${K(C)}"` : "") + (_.length ? gt("q", "[Q]" + (j ? '<span aria-hidden="true"> •</span>' : ""), `class="ice-chip ${j ? "ozpc-invited" : ""}" aria-label="${K(chatAccessibility(j ? 'sharedInvite' : 'shared'))}"`) : "");
+    return q ? `<section class="hud-detail"><h3>${K(ozChatHudText("icebreakers"))}</h3><p>${K(activityText(Ih(), "pokeDetail", {mine:activityCount(Ih(),p.mine),peer:activityCount(Ih(),p.peer)}))}${p.pokeAt ? " · " + K(la(p.pokeAt)) : ""}</p>
+      <p>${K(activityText(Ih(), "pingDetail", {outgoing:activityCount(Ih(),p.outgoingPings),incoming:activityCount(Ih(),p.incomingPings),completed:activityCount(Ih(),p.rallies)}))}${p.rallyAt ? " · " + K(la(p.rallyAt)) : ""}</p>
+      <div class="hud-actions">${y ? et : ""}${y && C ? gt("ping", K(ozChatHudText("sendAgain"))) : ""}</div>
       ${x.iceDelivery ? `<small>${K(Ua(x.iceDelivery))}</small>` : ""}</section>` : et;
   }
   function J(x, q) {
     return `<div class="local-expressions expression-strip">${oi.flatMap(([y]) => (oz46HudDrafts.get("hud:"+i.owner+":"+x.id)??x.ownHud)[y].map(C => {
       const _ = N(y, C);
       return _ ? gt(Rt(x) ? "local" : "configure", K(_), `class="expression-value" data-family="${y}" aria-label="${ui067Html(L[y])}"`) : "";
-    })).join("")}</div>` + gt("configure", `<span aria-hidden="true">⚙</span><small>${K(q)}</small>`, `class="local-config" aria-label="Configure expressions for ${K(q)}" title="${K(q)} · conversation expressions"`);
+    })).join("")}</div>` + gt("configure", `<span aria-hidden="true">⚙</span><small>${K(q)}</small>`, `class="local-config" aria-label="${K(chatAccessibility('configure',{name:q}))}" title="${K(chatAccessibility('conversationExpressions',{name:q}))}"`);
   }
   function E(x, q) {
-    if (q === "receive") return `<p class="hud-source">${x.peerHudRevision ? "Last received expressions" : "Initial expressions from the accepted introduction"}</p>` + A(x, !0) + M(x, !0);
+    if (q === "receive") return `<p class="hud-source">${K(ozChatHudText(x.peerHudRevision ? "lastReceived" : "initialExpressions"))}</p>` + A(x, !0) + M(x, !0);
     const p = oi.map(([C]) => {
         const _ = (oz46HudDrafts.get("hud:"+i.owner+":"+x.id)??x.ownHud)[C].map(j => [N(C, j), C === "emojis" ? Rf(j) : vi(C, j)].filter(Boolean).join(" ")).join(" · ") || "—";
         return gt("edit-hud", `<strong>${ui067Html(L[C])}</strong><span>${K(_)}</span>`, `class="local-family" data-family="${C}" ${Rt(x) ? "" : "disabled"}`);
       }).join(""),
       y = Rt(x) && t.owner?.name !== x.ownCard.name && t.owner?.name !== x.ownPresentation?.name;
-    return p + (x.hudDelivery ? `<p aria-live="polite">${K(Ua(x.hudDelivery))}</p>` : "") + (y ? gt("disclose", "Share my name") : "");
+    return p + (x.hudDelivery ? `<p aria-live="polite">${K(Ua(x.hudDelivery))}</p>` : "") + (y ? gt("disclose", K(ozChatPrivacyText("shareName"))) : "");
   }
   function T(x, q, anchor) {
     const p = q === "receive" ? Tt(x) : t.owners.find(C => C.id === i?.owner)?.name || "Persona",
-      y = w(p + (q === "receive" ? " · Communication HUD" : " · My expressions"), E(x, q), anchor);
+      y = w(p + " · " + ozChatHudText(q === "receive" ? "communicationHud" : "myExpressions"), E(x, q), anchor);
     y.dataset.panel = q, y.addEventListener("click", ge);
   }
   const O = x => Array.from(x.children).forEach((q, p) => {
@@ -6412,7 +6721,7 @@ function bb(t, e, n, s) {
       const C = p.question && q.find(Je => Je.key === p.question && p.request === x.requestId),
         _ = C && C.invites.find(Je => Je.id === p.id),
         j = y > 0 && x.messages[y - 1].mine === p.mine,
-        de = C && p.kind === "q-invite" && _ && !p.mine && _.state === "pending" ? gt("play", C.mineDone ? "OPEN QUESTIONS" : "PLAY") + gt("dismiss", "DISMISS") : C && p.kind === "q-done" ? gt("results", C.comparison ? "VIEW RESULTS" : "VIEW STATUS") : "",
+        de = C && p.kind === "q-invite" && _ && !p.mine && _.state === "pending" ? gt("play", K(ozChatQuestion(C.mineDone ? "openQuestions" : "play"))) + gt("dismiss", K(ozChatQuestion("dismiss"))) : C && p.kind === "q-done" ? gt("results", K(ozChatQuestion(C.comparison ? "viewResults" : "viewStatus"))) : "",
         Se = p.ice,
         Ne = Se?.kind === "question" ? '<div class="ozpc-options">' + Se.choices.map((Je, et) => {
           const Me = x.messages.some(_e => _e.ice?.kind === "answer" && _e.ice.question === p.id && _e.mine);
@@ -6421,7 +6730,7 @@ function bb(t, e, n, s) {
         Ge = p.mine ? p.acknowledged ? ui067("acknowledged") : Ua(p.delivery) : "";
       return `<article class="ozpc-message ${p.mine ? "ozpc-mine" : ""} ${j ? "ozpc-grouped" : ""}" data-message="${K(p.id)}" ${p.question ? `data-qkey="${K(p.question)}"` : ""}>
         ${p.reply ? `<blockquote>${K(Tl(p.reply))}</blockquote>` : p.replyUnavailable ? `<blockquote>${ui067Html("replyUnavailable")}</blockquote>` : ""}
-        ${p.spot ? gt("open-spot",`<span class="ozpc-topic-mark" aria-hidden="true">◎</span><span class="ozpc-topic-copy"><small>${ui067Html("spot")}</small><strong>${K(p.text)}</strong></span><span class="ozpc-topic-arrow" aria-hidden="true">›</span>`,`class="ozpc-topic" aria-label="${ui067Html("openSpot", {name: p.text})}"`) : p.topic ? gt("open-topic", `<span class="ozpc-topic-mark" aria-hidden="true">◇</span><span class="ozpc-topic-copy"><small>${ui067Html("topic")}</small><strong>${K(p.text)}</strong>${p.topic.trail.length ? "<span>" + K(p.topic.trail.join(" › ")) + "</span>" : ""}</span><span class="ozpc-topic-arrow" aria-hidden="true">›</span>`, `class="ozpc-topic" aria-label="${ui067Html("openTopic", {name: p.text})}"`) : `<p class="${Tf(p.format)}">${p.kind === "q-invite" ? "[Q] Invitation · " : p.kind === "q-done" ? "[Q] Completed · " : ""}${p.kind ? K(p.text) : gb(p.text)}</p>${Ji(p.url) ? gt("url", K(p.url), 'class="ozpc-url"') : ""}`}
+        ${p.spot ? gt("open-spot",`<span class="ozpc-topic-mark" aria-hidden="true">◎</span><span class="ozpc-topic-copy"><small>${ui067Html("spot")}</small><strong>${K(p.text)}</strong></span><span class="ozpc-topic-arrow" aria-hidden="true">›</span>`,`class="ozpc-topic" aria-label="${ui067Html("openSpot", {name: p.text})}"`) : p.topic ? gt("open-topic", `<span class="ozpc-topic-mark" aria-hidden="true">◇</span><span class="ozpc-topic-copy"><small>${ui067Html("topic")}</small><strong>${K(p.text)}</strong>${p.topic.trail.length ? "<span>" + K(p.topic.trail.join(" › ")) + "</span>" : ""}</span><span class="ozpc-topic-arrow" aria-hidden="true">›</span>`, `class="ozpc-topic" aria-label="${ui067Html("openTopic", {name: p.text})}"`) : `<p class="${Tf(p.format)}">${p.kind === "q-invite" ? "[Q] "+K(ozChatQuestion("invitation"))+" · " : p.kind === "q-done" ? "[Q] "+K(ozChatQuestion("completedMsg"))+" · " : ""}${p.kind ? K(p.text) : gb(p.text)}</p>${Ji(p.url) ? gt("url", K(p.url), 'class="ozpc-url"') : ""}`}
         <div class="ozpc-line ozpc-message-footer"><time title="${K(Rl(p.at))}">${K(new Date(p.at).toLocaleTimeString(void 0, {
         hour: "2-digit",
         minute: "2-digit"
@@ -6437,16 +6746,16 @@ function bb(t, e, n, s) {
     const q = Z(x),
       p = i.question,
       y = p ? q.filter(C => C.key === p) : q;
-    n.innerHTML = `<section class="ozpc ozpc-questions" data-question-screen><h2>Shared questionnaires</h2><small>${K(Tt(x))} · ${K(t.owner?.name || "")}</small>
+    n.innerHTML = `<section class="ozpc ozpc-questions" data-question-screen><h2>${K(ozChatQuestion("sharedQuestionnaires"))}</h2><small>${K(Tt(x))} · ${K(t.owner?.name || "")}</small>
     ${y.map(C => {
       const _ = C.invites.filter(Ne => !Ne.mine && Ne.state === "pending"),
         j = C.comparison,
         de = C.invites.some(Ne => Ne.mine && Ne.state === "pending"),
-        Se = j ? `<div class="ozpc-comparison ${j.same === !0 ? "same" : j.same === !1 ? "different" : ""}"><div><small>You</small><strong>${K(j.mine.label)}</strong></div><div><small>${K(Tt(x))}</small><strong>${K(j.peer.label)}</strong></div></div><small>${j.same === null ? "Undetermined result" : j.same ? "Same result" : "Different results"}</small>` : `<p>${C.mineDone ? C.shared ? C.peerDone ? "Waiting for " + K(Tt(x)) + "’s shared result." : "Waiting for " + K(Tt(x)) + " to complete and share." : "Your result is private." : "Complete the questionnaire to share your result."}</p>`;
-      return `<article data-qkey="${K(C.key)}"><h3>${K(C.label)}</h3><small>${q.some(Ne => Ne.key !== C.key && Ne.label === C.label) ? K(C.level) + " · " : ""}${K(C.package.split(".").slice(2, -1).join(" "))} · ${K(C.version)}</small><p>You · ${C.mineDone ? "completed" : "available"}${C.shared ? " · sharing authorized" : ""}　 ${K(Tt(x))} · ${C.peerDone ? "completed" : "completion unknown"}</p>
-      ${_.map(Ne => `<div data-invite="${K(Ne.id)}"><small>Received invitation</small> ${gt("play", C.mineDone ? "OPEN QUESTIONS" : "PLAY")} ${gt("dismiss", "DISMISS")}</div>`).join("")}
-      <div class="ozpc-options">${Af(C).length ? gt("ice-choose", "Send an Icebreaker") : ""}${_.length ? "" : gt("play", C.mineDone ? "OPEN QUESTIONS" : "PLAY")}${de ? "<small>Outgoing invitation pending</small>" : gt("invite", C.invites.some(Ne => Ne.mine) ? "INVITE AGAIN" : "INVITE")}${C.mineDone && !C.shared ? gt("share-result", "Share my result") : ""}${!p && (j || C.peerDone || C.shared) ? gt("results", j ? "RESULTS" : "STATUS") : ""}</div>${p ? Se : ""}</article>`;
-    }).join("") || `<p>${Rt(x) ? p ? "This questionnaire is unavailable in the current shared Topics." : "No eligible questionnaires for your shared Topics." : Ce(x)}</p>`}</section>`;
+        Se = j ? `<div class="ozpc-comparison ${j.same === !0 ? "same" : j.same === !1 ? "different" : ""}"><div><small>${K(ozChatQuestion("you"))}</small><strong>${K(j.mine.label)}</strong></div><div><small>${K(Tt(x))}</small><strong>${K(j.peer.label)}</strong></div></div><small>${K(ozChatQuestion(j.same === null ? "undetermined" : j.same ? "same" : "different"))}</small>` : `<p>${K(ozChatQuestion(C.mineDone ? C.shared ? C.peerDone ? "waitShared" : "waitComplete" : "private" : "completeToShare",{name:Tt(x)}))}</p>`;
+      return `<article data-qkey="${K(C.key)}"><h3>${K(C.label)}</h3><small>${q.some(Ne => Ne.key !== C.key && Ne.label === C.label) ? K(C.level) + " · " : ""}${K(C.package.split(".").slice(2, -1).join(" "))} · ${K(C.version)}</small><p>${K(ozChatQuestion("you"))} · ${K(ozChatQuestion(C.mineDone ? "completed" : "available"))}${C.shared ? " · "+K(ozChatQuestion("sharingAuthorized")) : ""}　 ${K(Tt(x))} · ${K(ozChatQuestion(C.peerDone ? "completed" : "completionUnknown"))}</p>
+      ${_.map(Ne => `<div data-invite="${K(Ne.id)}"><small>${K(ozChatQuestion("receivedInvitation"))}</small> ${gt("play", K(ozChatQuestion(C.mineDone ? "openQuestions" : "play")))} ${gt("dismiss", K(ozChatQuestion("dismiss")))}</div>`).join("")}
+      <div class="ozpc-options">${Af(C).length ? gt("ice-choose", K(ozChatQuestion("sendIcebreaker"))) : ""}${_.length ? "" : gt("play", K(ozChatQuestion(C.mineDone ? "openQuestions" : "play")))}${de ? "<small>"+K(ozChatQuestion("outgoingPending"))+"</small>" : gt("invite", K(ozChatQuestion(C.invites.some(Ne => Ne.mine) ? "inviteAgain" : "invite")))}${C.mineDone && !C.shared ? gt("share-result", K(ozChatPrivacyText("shareResult"))) : ""}${!p && (j || C.peerDone || C.shared) ? gt("results", K(ozChatQuestion(j ? "results" : "status"))) : ""}</div>${p ? Se : ""}</article>`;
+    }).join("") || `<p>${Rt(x) ? K(ozChatQuestion(p ? "unavailableInTopics" : "noEligible")) : Ce(x)}</p>`}</section>`;
   }
   function fe(x) {
     x.style.height = "auto", x.value && (x.style.height = Math.min(64, Math.max(33, x.scrollHeight + 2)) + "px");
@@ -6522,17 +6831,17 @@ function bb(t, e, n, s) {
   function G(x = !1) {
     if (!i || !b(i)) return;
     if (i.mode === "spot") {
-      n.innerHTML = '<div class="ozpc"><h2>Spot conversations</h2><p class="ozpc-empty">Group conversations are unavailable on this Spot participation service.</p><a href="#spots" class="ozpc-entry">Browse Spots ›</a></div>';
+      n.innerHTML = `<div class="ozpc"><h2>${K(chatEntryText(Ih(),"spotTitle"))}</h2><p class="ozpc-empty">${K(chatEntryText(Ih(),"groupUnavailable"))}</p><a href="#spots" class="ozpc-entry">${K(chatEntryText(Ih(),"browseSpots"))}</a></div>`;
       return;
     }
     if (!i.id) {
       const p = e.conversations(i.owner);
-      n.innerHTML = `<div class="ozpc ozpc-list">${conversationGroups(p).map(chatGroup053).join("") || '<p class="ozpc-empty">No private conversations yet. An accepted INTRO opens a conversation here.</p>'}</div>`;
+      n.innerHTML = `<div class="ozpc ozpc-list">${conversationGroups(p).map(chatGroup053).join("") || `<p class="ozpc-empty">${K(chatEntryText(Ih(),"noPrivate"))}</p>`}</div>`;
       return;
     }
     const q = f();
     if (!q) {
-      n.innerHTML = '<div class="ozpc"><p class="ozpc-empty">This conversation is unavailable in its owning workspace.</p></div>';
+      n.innerHTML = `<div class="ozpc"><p class="ozpc-empty">${K(chatEntryText(Ih(),"workspaceUnavailable"))}</p></div>`;
       return;
     }
     if (i.question !== void 0) {
@@ -6554,7 +6863,7 @@ function bb(t, e, n, s) {
       `, anchor);
     function Ne() {
       const Ge = y[p];
-      Se.querySelector("[data-count]").textContent = `${Ge.length} · choose ${p === "emojis" ? "0–5" : "1–3"}`, Se.querySelectorAll("[data-value]").forEach(Je => {
+      Se.querySelector("[data-count]").textContent = `${new Intl.NumberFormat(Ih()).format(Ge.length)} · ${ozChatFormatText("choose", {count:p === "emojis" ? "0–5" : "1–3"})}`, Se.querySelectorAll("[data-value]").forEach(Je => {
         Je.disabled = !Ge.includes(Je.dataset.value) && Ge.length >= _;
       });
     }
@@ -6566,7 +6875,7 @@ function bb(t, e, n, s) {
       const et = Je.closest("[data-hud-group]").dataset.hudGroup,
         Me = Je.dataset.value;
       if (y[et].includes(Me)) y[et] = y[et].filter(_e => _e !== Me);else if (y[et].length < (et === "emojis" ? 5 : 3)) y[et].push(Me);else {
-        I(Se, `Choose up to ${et === "emojis" ? 5 : 3}.`);
+        I(Se, ozChatFormatText("chooseUpTo", {count:et === "emojis" ? 5 : 3}));
         return;
       }
       I(Se, ""), Je.setAttribute("aria-pressed", String(y[et].includes(Me))), Ne();
@@ -6578,7 +6887,7 @@ function bb(t, e, n, s) {
   function me(x, q) {
     const p = f();
     if (!b(x) || !p?.active || !da(p, q)) {
-      ct("This reply target has changed. Choose again.");
+      ct(ozChatNotice("replyChanged"));
       return;
     }
     k({
@@ -6600,9 +6909,9 @@ function bb(t, e, n, s) {
           side: j,
           revision: Se
         })));
-      C += y(j === "mine" ? "Your HUD" : `${Tt(q)} · HUD`, Ne);
+      C += y(j === "mine" ? ozChatFormatText("yourHud") : `${Tt(q)} · HUD`, Ne);
     }
-    C += y("Messages", q.messages.slice().reverse().map(j => ({
+    C += y(ozChatFormatText("messages"), q.messages.slice().reverse().map(j => ({
       kind: "message",
       id: j.id,
       label: j.text.slice(0, 120)
@@ -6643,10 +6952,10 @@ function bb(t, e, n, s) {
     });
   }
   function Te(x, q) {
-    const p = w("Local conversation history", `<p>Clear selected messages or this entire transcript on this device. The contact and the peer’s copy are separate.</p><div class="ozpc-history">${q.messages.map(y => Tr({
+    const p = w(ozChatPrivacyText("historyTitle"), `<p>${ozChatPrivacyHtml("historyExplanation")}</p><div class="ozpc-history">${q.messages.map(y => Tr({
       id: y.id,
-      label: (y.mine ? "You" : y.senderName || Tt(q)) + " · " + y.text.slice(0, 180)
-    }, !1, {}, !1, !1, `<span><small>${y.mine ? "You" : K(y.senderName || Tt(q))} · ${K(Rl(y.at))}</small>${K(y.text.slice(0, 180))}</span>`)).join("") || "<p>No local messages.</p>"}</div>${q.messages.length ? '<div class="ozpc-options"><button data-picked disabled>Clear selected…</button><button data-all>Clear all…</button></div>' : ""}`);
+      label: (y.mine ? ozChatPrivacyText("you") : y.senderName || Tt(q)) + " · " + y.text.slice(0, 180)
+    }, !1, {}, !1, !1, `<span><small>${y.mine ? ozChatPrivacyText("you") : K(y.senderName || Tt(q))} · ${K(Rl(y.at))}</small>${K(y.text.slice(0, 180))}</span>`)).join("") || `<p>${ozChatPrivacyHtml("noMessages")}</p>`}</div>${q.messages.length ? `<div class="ozpc-options"><button data-picked disabled>${ozChatPrivacyHtml("clearSelected")}</button><button data-all>${ozChatPrivacyHtml("clearAll")}</button></div>` : ""}`);
     p.addEventListener("change", () => {
       const y = p.querySelector("[data-picked]");
       y && (y.disabled = !p.querySelector("input:checked"));
@@ -6655,10 +6964,10 @@ function bb(t, e, n, s) {
       if (!C || !b(x)) return;
       const j = C.hasAttribute("data-all") ? q.messages.map(Se => Se.id) : [...p.querySelectorAll("input:checked")].map(Se => Se.value);
       if (!j.length) {
-        I(p, "Select messages to clear.");
+        I(p, ozChatPrivacyText("chooseMessages"));
         return;
       }
-      const de = w("Clear local messages", `<p>Clear ${j.length} ${j.length === 1 ? "message" : "messages"} from this device’s history with ${K(Tt(q))}?</p><button type="button" data-clear class="ozpc-commit">Clear local messages</button>`);
+      const de = w(ozChatPrivacyText("clearTitle"), `<p>${ozChatPrivacyHtml("clearConfirm", {count: new Intl.NumberFormat(Ih()).format(j.length), name: Tt(q)})}</p><button type="button" data-clear class="ozpc-commit">${ozChatPrivacyHtml("clearTitle")}</button>`);
       de.querySelector("button[data-clear]").addEventListener("click", () => void $(async () => {
         if (!b(x)) throw Error("Workspace changed.");
         await e.clearHistory(x.owner, q.id, j), de.close(), G();
@@ -6667,12 +6976,12 @@ function bb(t, e, n, s) {
   }
   function B(x, q, p) {
     const y = e.conversations(x.owner).filter(de => Rt(de) && de.id !== q.id),
-      C = w("Send to other Contacts", `<p>${p.reply ? "The reply context stays in this conversation. Review the text for the recipients you select." : "Review this content for each selected Contact."}</p><blockquote>${K(p.text)}${p.url ? "<br>" + K(p.url) : ""}</blockquote><div>${y.length ? pn(y.map(de => Tr({
+      C = w(ozChatHudText("sendContacts"), `<p>${K(ozChatHudText(p.reply ? "replyContext" : "reviewContent"))}</p><blockquote>${K(p.text)}${p.url ? "<br>" + K(p.url) : ""}</blockquote><div>${y.length ? pn(y.map(de => Tr({
         id: de.id,
         label: Tt(de)
       }, !1, {
         to: de.id
-      })).join(""), !1, !0) : "<p>No other admitted Contacts in this workspace.</p>"}</div>${y.length ? '<button type="button" data-forward class="ozpc-commit" disabled>Send to selected Contacts</button>' : ""}<div data-results role="status"></div>`),
+      })).join(""), !1, !0) : `<p>${K(ozChatHudText("noContacts"))}</p>`}</div>${y.length ? `<button type="button" data-forward class="ozpc-commit" disabled>${K(ozChatHudText("sendSelected"))}</button>` : ""}<div data-results role="status"></div>`),
       _ = C.querySelector("[data-forward]");
     if (!_) return;
     const j = () => {
@@ -6689,9 +6998,9 @@ function bb(t, e, n, s) {
           Ge = document.createElement("p");
         try {
           if (!Ne?.active) throw Error("Admission ended");
-          await e.chat(x.owner, Ne.id, "message", se(p, !1)), Ge.textContent = `${Tt(Ne)} · locally submitted`, Se.checked = !1, Se.disabled = !0;
+          await e.chat(x.owner, Ne.id, "message", se(p, !1)), Ge.textContent = `${Tt(Ne)} · ${ozChatHudText("locallySubmitted")}`, Se.checked = !1, Se.disabled = !0;
         } catch (Je) {
-          Ge.textContent = (Ne ? Tt(Ne) : "Contact") + " · " + Fn(Je);
+          Ge.textContent = (Ne ? Tt(Ne) : ozChatFormatText("contact")) + " · " + ozChatFormatError(Fn(Je));
         }
         C.querySelector("[data-results]").append(Ge);
       }
@@ -6699,7 +7008,7 @@ function bb(t, e, n, s) {
     }, C);
   }
   function W(x, q, p) {
-    const y = w("Message actions", `<blockquote>${K(p.text)}</blockquote>${Rt(q) ? `<div class="ozpc-options"><button type="button" data-reply>Reply to message</button>${p.topic ? "" : '<button type="button" data-forward>Forward…</button>'}</div>` : ""}`);
+    const y = w(ui067("messageActions"), `<blockquote>${K(p.text)}</blockquote>${Rt(q) ? `<div class="ozpc-options"><button type="button" data-reply>${K(ozChatHudText("replyMessage"))}</button>${p.topic ? "" : `<button type="button" data-forward>${K(ozChatHudText("forward"))}</button>`}</div>` : ""}`);
     y.querySelector("[data-reply]")?.addEventListener("click", () => {
       y.close(), me(x, {
         kind: "message",
@@ -6712,7 +7021,7 @@ function bb(t, e, n, s) {
   }
   function V(x, q) {
     const p = o.format || {},
-      y = w("Composition tools", `<fieldset><legend>Text appearance</legend><div class="ozpc-options"><label>Font <select data-font>${Wg.map(_ => `<option value="${_}" ${p.font === _ ? "selected" : ""}>${_ === "sans" ? "Sans serif" : _ === "serif" ? "Serif" : "Monospace"}</option>`).join("")}</select></label><label>Color <select data-color>${Jg.map(_ => `<option value="${_}" ${p.color === _ ? "selected" : ""}>${_}</option>`).join("")}</select></label></div><label class="ozpc-check">${vc("data-bold", !!p.bold)} Bold</label><label class="ozpc-check">${vc("data-italic", !!p.italic)} Italic</label></fieldset><fieldset><legend>Emoticons</legend><div class="ozpc-options">${Hc.map(([_, j]) => `<button type="button" data-emoji="${K(_)}" aria-label="${K(j)}">${K(_)}</button>`).join("")}</div></fieldset><label>Link with message <input type="url" data-url placeholder="https://" value="${K(o.url || "")}"></label><button class="ozpc-commit" type="button" data-apply>Apply to draft</button><button type="button" data-multi>Send draft to other Contacts…</button>`);
+      y = w(ui067("composeTools"), `<fieldset><legend>${ozChatFormatHtml("appearance")}</legend><div class="ozpc-options"><label>${ozChatFormatHtml("font")} <select data-font>${Wg.map(_ => `<option value="${_}" ${p.font === _ ? "selected" : ""}>${ozChatFormatHtml(_ === "sans" ? "sans" : _ === "serif" ? "serif" : "mono")}</option>`).join("")}</select></label><label>${ozChatFormatHtml("color")} <select data-color>${Jg.map(_ => `<option value="${_}" ${p.color === _ ? "selected" : ""}>${ozChatFormatHtml(_)}</option>`).join("")}</select></label></div><label class="ozpc-check">${vc("data-bold", !!p.bold)} ${ozChatFormatHtml("bold")}</label><label class="ozpc-check">${vc("data-italic", !!p.italic)} ${ozChatFormatHtml("italic")}</label></fieldset><fieldset><legend>${ozChatFormatHtml("emoticons")}</legend><div class="ozpc-options">${Hc.map(([_, j]) => `<button type="button" data-emoji="${K(_)}" aria-label="${K(ozChatEmojiLabel(_, j))}">${K(_)}</button>`).join("")}</div></fieldset><label>${ozChatFormatHtml("link")} <input type="url" data-url placeholder="https://" value="${K(o.url || "")}"></label><button class="ozpc-commit" type="button" data-apply>${ozChatFormatHtml("apply")}</button><button type="button" data-multi>${ozChatFormatHtml("sendDraft")}</button>`);
     function C() {
       if (!b(x) || !f()?.active) throw Error("Admission changed.");
       const _ = y.querySelector("[data-url]").value.trim();
@@ -6731,7 +7040,7 @@ function bb(t, e, n, s) {
       try {
         C(), y.close();
       } catch (_) {
-        I(y, Fn(_));
+        I(y, ozChatFormatError(Fn(_)));
       }
     }), y.addEventListener("click", _ => {
       const j = _.target.closest("[data-emoji]");
@@ -6741,14 +7050,14 @@ function bb(t, e, n, s) {
           text: (o.text || "") + j.dataset.emoji
         }), y.close(), G(), n.querySelector("textarea")?.focus();
       } catch (de) {
-        I(y, Fn(de));
+        I(y, ozChatFormatError(Fn(de)));
       }
     }), y.querySelector("[data-multi]").addEventListener("click", () => {
       try {
         if (C(), !o.text.trim()) throw Error("Write a message first.");
         B(x, q, o);
       } catch (_) {
-        I(y, Fn(_));
+        I(y, ozChatFormatError(Fn(_)));
       }
     });
   }
@@ -6763,22 +7072,24 @@ function bb(t, e, n, s) {
       q = f();
     if (!x || !q || !Rt(q) || l.has(g(x))) return;
     if (!o.text?.trim()) {
-      ct("Write a message before sending.");
+      ct(ozChatNotice("chooseMessage"));
       return;
     }
     if (o.url && !Ji(o.url)) {
-      ct("Review the link in Composition tools.");
+      ct(ozChatNotice("reviewLink"));
       return;
     }
     if (o.reply && !da(q, o.reply)) {
-      ct("The reply target changed. Review or remove it.");
+      ct(ozChatNotice("replyReview"));
       return;
     }
     const p = g(x),
       y = o;
     c.set(p, y), l.add(p), G();
     try {
-      if (await m, await e.chat(x.owner, q.id, "message", se(y)), c.get(p) === y) {
+      await m; await e.chat(x.owner, q.id, "message", se(y));
+      globalThis.OZGTM?.track("chat_message_submitted",{action:"local_submission"});
+      if(c.get(p) === y) {
         const C = {
           text: ""
         };
@@ -6864,7 +7175,7 @@ function bb(t, e, n, s) {
         })), y === "dismiss" && de && $(() => e.dismissQuestion(p.owner, C.id, j.key, de)), y === "play" && $(async () => {
           s.play(p.owner, C.id, j, de);
         }), y === "share-result") {
-          const Se = w("Share my result", `<p>Share your result for ${K(j.label)} with ${K(Tt(C))}? Both participants must complete and share before either can see the comparison.</p><button class="ozpc-commit" data-authorize>Share my result</button>`);
+          const Se = w(ozChatPrivacyText("shareResult"), `<p>${ozChatPrivacyHtml("resultConfirm", {topic: j.label, name: Tt(C)})}</p><button class="ozpc-commit" data-authorize>${ozChatPrivacyHtml("shareResult")}</button>`);
           Se.querySelector("[data-authorize]").onclick = () => void $(async () => {
             if (!b(p)) throw Error("Conversation changed.");
             await e.shareQuestion(p.owner, C.id, j.key), Se.close();
@@ -6877,7 +7188,7 @@ function bb(t, e, n, s) {
           j = Z(C).find(Ne => Ne.key === _);
         if (!j) return;
         const de = Af(j),
-          Se = w("Choose an Icebreaker", de.map((Ne, Ge) => '<button type="button" data-ice-prompt="' + Ge + '">' + K(Ne.prompt) + "</button>").join(""));
+          Se = w(ozChatHudText("chooseIcebreaker"), de.map((Ne, Ge) => '<button type="button" data-ice-prompt="' + Ge + '">' + K(Ne.prompt) + "</button>").join(""));
         Se.addEventListener("click", Ne => {
           const Ge = Ne.target.closest("[data-ice-prompt]");
           if (!Ge || !b(p)) return;
@@ -6923,7 +7234,7 @@ function bb(t, e, n, s) {
       }
       if (y === "disclose" && Rt(C)) {
         const _ = t.owner.name,
-          j = w("Share your Persona name", `<p>Share <strong>${K(_)}</strong> with ${K(Tt(C))} in this conversation?</p><button class="ozpc-commit" data-share-name>Share my name</button>`);
+          j = w(ozChatPrivacyText("sharePersona"), `<p>${ozChatPrivacyHtml("nameConfirm", {persona: _, name: Tt(C)}, "persona")}</p><button class="ozpc-commit" data-share-name>${ozChatPrivacyHtml("shareName")}</button>`);
         j.querySelector("[data-share-name]").onclick = () => void $(async () => {
           if (!b(p) || t.owner?.name !== _) throw Error("The reviewed Persona changed.");
           await e.chat(p.owner, C.id, "disclose", {
@@ -7195,7 +7506,7 @@ class kb extends EventTarget {
     return n.screen === "single-peer" && n.owner === this.owner?.id;
   }
   topicOrigin(e) {
-    return typeof e == "string" && (e.startsWith("#explore") || e === "#topic-entry-page" || e === "#saved" || e === "#personas" || e.startsWith("#spot-detail/") || this.chatOrigin(e) || this.peerOrigin(e));
+    return typeof e == "string" && (e.startsWith("#explore") || e === "#live/around" || e === "#topic-entry-page" || e === "#saved" || e === "#personas" || e.startsWith("#spot-detail/") || this.chatOrigin(e) || this.peerOrigin(e));
   }
   restoreTopicEntry() {
     const e = history.state,
@@ -7362,7 +7673,7 @@ const os = () => window.OZPrivate,
   }),
   Sb = (t, e) => "intro.settings.rc10." + t + "." + e,
   fa = t => t.recovered ? "Restored · original device required" : t.cancelRequested && t.status === "pending" ? "Cancellation pending" : Ua(t.delivery) || (t.direction === "received" ? "Received on this client" : "Submitted locally"),
-  si = (t, e) => `<section class="oz-intro-section"><h3>${K(t)}</h3>${e}</section>`,
+  si = (t, e, kind = "") => `<section class="oz-intro-section${kind ? " oz-intro-" + kind : ""}"><h3>${K(t)}</h3>${e}</section>`,
   ri = new Map();
 
 function Mf(t, e) {
@@ -7409,7 +7720,7 @@ function Li(t, e, n, s, i) {
     a = (u, h) => o.set(Zg(u, h), {
       key: u,
       value: h,
-      title: (u === "gender" || u === "age" ? ru(u, h) : Yn[u]) + " · " + Fc(u, h, r)
+      title: (u === "gender" || u === "age" ? profileFacetChoice(u, h) : profileFacetName(u)) + " · " + Fc(u, h, r)
     });
   for (const u of ["gender", "age"]) {
     const h = Si(u, n[u] ?? "");
@@ -7529,8 +7840,31 @@ function pa(t, e, n) {
   return s;
 }
 
+import {introCopy} from "./intro-copy.js";
+import {introControlsText} from "./intro-controls-copy.js";
+import {introResidualText, introResidualStatus} from "./intro-residual-copy.js";
+const introRes = key => introResidualText(Ih(), key);
+const introCtl = (key, values) => introControlsText(Ih(), key, values);
+function introText(key) {
+  const lang = String(Ih() || 'en').toLowerCase().split('-')[0];
+  return (introCopy[lang] || introCopy.en)[key];
+}
 function Cb(t, e, n) {
   let s, i;
+  const operations=new Map(),noticeRecords=new Map();
+  const refreshNotices=()=>{for(const row of document.querySelectorAll('#hud094-intro-transactions > aside')){row.hidden=row.dataset.owner!==t.owner?.id;const record=noticeRecords.get(row.dataset.key);if(record){try{const current=os()?.request(record.owner,record.id);if(current)row.querySelector('span').textContent=(record.name?record.name+' · ':'')+introResidualStatus(Ih(),current.status==='pending'?fa(current):current.status==='accepted'?'INTRO accepted.':fa(current));}catch{}}}};
+  t.addEventListener('owner',refreshNotices);
+  const operationKey=(v,target)=>JSON.stringify([v.owner,v.view==='sender'?target?.peerKey??v.binding:v.requestId]);
+  function notifyOperation(v,key,message,action){
+    let tray=document.getElementById('hud094-intro-transactions');
+    if(!tray){tray=document.createElement('div');tray.id='hud094-intro-transactions';tray.setAttribute('aria-live','polite');document.getElementById('client-controls').append(tray);}
+    let row=[...tray.children].find(el=>el.dataset.key===key);
+    if(!row){row=document.createElement('aside');row.dataset.key=key;tray.append(row);}row.dataset.owner=v.owner;row.hidden=t.owner?.id!==v.owner;
+    row.replaceChildren();const label=document.createElement('span');label.textContent=v.recipientName?v.recipientName+' · '+message:message;row.append(label);
+    if(action){const button=document.createElement('button');button.type='button';button.textContent=action.label;button.onclick=()=>{if(t.owner?.id!==v.owner)return;noticeRecords.delete(key);row.remove();action.run();};row.append(button);}
+    const close=document.createElement('button');close.type='button';close.textContent='×';close.setAttribute('aria-label',ui067('close'));close.onclick=()=>{noticeRecords.delete(key);row.remove();};row.append(close);
+    while(tray.children.length>12){const old=tray.firstElementChild;noticeRecords.delete(old.dataset.key);old.remove();}
+  }
   const o = v => t.owners.find(P => P.id === v);
   Qy(async (v, P, L) => {
     const N = o(v);
@@ -7569,8 +7903,11 @@ function Cb(t, e, n) {
   function d(v) {
     v.dialog.open && v.dialog.close(), v.dialog.remove(), s === v && (s = void 0);
   }
-  function u(v) {
+  function u(v,force=false) {
     if (!l(v)) return;
+    // The prior renderer destroyed an open native select/nested picker on
+    // unrelated private-change events. Do not replace an active subinteraction.
+    if(v.dialog.querySelector('dialog[open]')||(!force&&v.phase==='edit'&&v.dialog.querySelector('details[data-detail="reason"][open]')))return;
     const P = o(v.owner),
       L = c(v),
       N = r(v);
@@ -7582,19 +7919,19 @@ function Cb(t, e, n) {
     const J = !v.busy && !v.finding && !v.awaiting && !v.changedOffer;
     let E = "",
       T = "";
-    const O = v.busy ? v.status : v.finding ? "Loading " + P.name + "’s visiting card choices…" : "";
-    if (L ? E += si(L.direction === "received" ? "Received visiting card" : "Submitted visiting card", hr(L.card) + `<p class="oz-intro-note">${K(fa(L))} · ${K(new Date(L.at).toLocaleString())}</p>` + (L.card.reference?.id && h(L.card.reference, v.owner) ? '<button class="oz-intro-link" data-action="visit">Open referenced context</button>' : "") + '<button class="oz-intro-link" data-action="peer">Open SINGLE PEER</button>') : v.view === "sender" && (E += si("To " + v.recipientName, `<p class="oz-intro-note">${K(v.origin?.label)}</p>`)), L?.recovered || v.phase === "closed" || v.phase === "pending" || v.view === "sent" || v.view === "recipient" && !M) L?.status === "accepted" && L.conversationId && (T += '<button data-action="chat" data-primary>Open private chat</button>'), L?.status === "pending" && !location.hash.startsWith("#chats/introductions") && (T += `<button data-action="inbox">Open ${L.direction.toUpperCase()}</button>`), L?.status === "pending" && L.direction === "sent" && !L.recovered && !L.cancelRequested && (T += `<button data-action="cancel-request" ${J ? "" : "disabled"}>CANCEL INTRO</button>`), L?.direction === "sent" && !L.recovered && !L.cancelRequested && ["accepted", "pending"].includes(L.status) && (T += '<button data-action="external">COPY AS LINK</button>'), T += '<button data-action="close">Close</button>';else if (v.phase === "preview") {
+    const O = v.busy ? v.status : v.finding ? introCtl("loading", {name:P.name}) : "";
+    if (L ? E += si(introCtl(L.direction === "received" ? "receivedCard" : "submittedCard"), hr(L.card) + `<p class="oz-intro-note">${K(introResidualStatus(Ih(), fa(L)))} · ${K(new Date(L.at).toLocaleString())}</p>` + (L.card.reference?.id && h(L.card.reference, v.owner) ? `<button class="oz-intro-link" data-action="visit">${K(introCtl("openContext"))}</button>` : "") + `<button class="oz-intro-link" data-action="peer">${K(introCtl("openPeer"))}</button>`) : v.view === "sender" && (E += si(introCtl("toName", {name:v.recipientName}), `<p class="oz-intro-note">${K(v.origin?.label)}</p>`)), L?.recovered || v.phase === "closed" || v.phase === "pending" || v.view === "sent" || v.view === "recipient" && !M) L?.status === "accepted" && L.conversationId && (T += `<button data-action="chat" data-primary>${K(introCtl("openPrivate"))}</button>`), L?.status === "pending" && !location.hash.startsWith("#chats/introductions") && (T += `<button data-action="inbox">${K(L.direction === "received" ? introCtl("openReceived") : L.direction === "sent" ? introCtl("openSent") : "Open " + L.direction.toUpperCase())}</button>`), L?.status === "pending" && L.direction === "sent" && !L.recovered && !L.cancelRequested && (T += `<button data-action="cancel-request" ${J ? "" : "disabled"}>${K(introCtl("cancelIntro"))}</button>`), L?.direction === "sent" && !L.recovered && !L.cancelRequested && ["accepted", "pending"].includes(L.status) && (T += `<button data-action="external">${K(introCtl("copyAsLink"))}</button>`), T += `<button data-action="close">${K(ui067("close"))}</button>`;else if (v.phase === "preview") {
       try {
         const ce = pa(Z, P, A);
         if (JSON.stringify(ce) !== v.reviewed) throw Error("The card changed. Edit and review the current values.");
-        E += si(v.view === "recipient" ? "Response preview" : "Visiting card preview", hr(ce));
+        E += si(introRes(v.view === "recipient" ? "responsePreview" : "cardPreview"), hr(ce), "preview");
       } catch (ce) {
-        v.reviewed = void 0, v.status = ce.message;
+        v.reviewed = void 0, v.status = fixedValidationMessage(Ih(), ce.message);
       }
       const ie = J && M && !!v.reviewed;
-      M || (E += '<p class="oz-intro-error">The original private destination is currently unavailable.</p>'), E += `<p class="oz-intro-note">${v.view === "recipient" ? "Accept shares this response and admits the private conversation when confirmed." : "Send shares this reviewed card privately with the selected peer."}</p>`, T += `<button data-action="edit" ${v.busy ? "disabled" : ""}>Edit</button><button data-action="submit" data-primary ${ie ? "" : "disabled"}>${v.view === "recipient" ? "Accept" : "Send"}</button>`;
+      M || (E += `<p class="oz-intro-error">${K(introText("dest"))}</p>`), E += `<p class="oz-intro-note oz-intro-consent">${K(introText(v.view === "recipient" ? "acceptWarning" : "sendWarning"))}</p>`, T += `<button data-action="edit" ${v.busy ? "disabled" : ""}>${K(introCtl("edit"))}</button><button data-action="submit" data-primary ${ie ? "" : "disabled"}>${K(v.view === "recipient" ? introCtl("accept") : ui067("send"))}</button>`;
     } else {
-      E += `<div class="oz46-row"><span>How I appear</span><div class="oz-intro-pair"><button data-mode="anonymous" aria-pressed="${Z.presentation === "anonymous"}">Anonymous</button><button data-mode="persona" aria-pressed="${Z.presentation === "persona"}">${K(P.name)}</button></div></div>`;
+      E += `<fieldset class="oz-intro-presentation"><legend>${K(introText("howAppear"))}</legend><div class="oz-intro-pair"><button type="button" data-mode="anonymous" aria-pressed="${Z.presentation === "anonymous"}">${K(introText("anonymous"))}</button><button type="button" data-mode="persona" aria-pressed="${Z.presentation === "persona"}"><bdi>${K(P.name)}</bdi></button></div></fieldset>`;
       const ie = (ce, te, ae, fe) => {
         const we = Z[ce],
           Ce = new Set(ae.map(ee => ee.id)),
@@ -7602,13 +7939,15 @@ function Cb(t, e, n) {
         if (!ae.length && !re.length) return "";
         if(['roles','moods','intentions','emojis'].includes(ce)){
           const kind=ce==='roles'?'roles':fb(ce), selected=we.length?we:ce==='roles'?[]:ce==='moods'?lo('iam',P.iam??[]).slice(0,3):ce==='intentions'?lo('want',P.want??[]).slice(0,3):[...(P.emojis??[])].slice(0,5);
-          return `<div class="oz46-row"><span>${K(ce==='roles'?'Roles':ce==='moods'?'I AM':ce==='intentions'?'WHAT I WANT':'MY EMOJIS')}</span><div class="oz46-chips">${oz46Chips(kind,selected,ae,id=>({'intro-pick':ce,value:id}),ce!=='roles',Number(fe)||Infinity)}</div><button type="button" class="oz46-more" data-intro-more="${ce}" aria-label="All ${K(te)}">+</button></div>`;
+          if(ce==='roles')return oz103WingMarkup(selected,v.owner,'intro-roles',id=>({'intro-pick':'roles',value:id}),v.requestId??v.recipientName??v.view);
+          if(ce==='moods'||ce==='intentions')return `<div class="oz-intro-family"><button type="button" class="oz93-expression-open" data-intro-more="${ce}" aria-haspopup="dialog"><span class="oz-intro-family-label">${K(ui067(ce==='moods'?'iAm':'iWant'))}<small>${selected.length} / ${K(fe)}</small></span><span class="oz93-expression-values">${oz93ExpressionSummary(kind,selected)||`<span class="oz93-expression-empty">${K(ui067(ce==='moods'?'allMoods':'allIntentions'))}</span>`}</span><span class="oz93-picker-arrow" aria-hidden="true">＋</span></button></div>`;
+          return `<div class="oz46-row oz-intro-family" role="group" aria-label="${K(te)}"><span class="oz-intro-family-label">${K(ui067(ce==='roles'?'roles':ce==='moods'?'iAm':ce==='intentions'?'iWant':'myEmojis'))}${fe ? `<small>${selected.length} / ${K(fe)}</small>` : ""}</span><div class="oz46-chips">${oz46Chips(kind,selected,ae,id=>({'intro-pick':ce,value:id}),ce!=='roles',Number(fe)||Infinity)}</div><button type="button" class="oz46-more" data-intro-more="${ce}" aria-haspopup="dialog" aria-label="${K(String(Ih()).toLowerCase().split('-')[0] === 'en' ? 'All ' + te : ui067(ce==='roles'?'allRoles':ce==='moods'?'allMoods':ce==='intentions'?'allIntentions':'allEmojis'))}">+</button></div>`;
         }
-        if(ce==='fields')return `<div class="oz46-row oz46-attributes"><div class="oz46-chips">${ae.map(x=>Tr(x,we.includes(x.id),{section:ce})).join('')}</div></div>`;
+        if(ce==='fields')return `<fieldset class="oz-intro-fields"><legend>${K(te)}</legend><div class="oz46-chips">${ae.map(x=>Tr(x,we.includes(x.id),{section:ce})).join('')}</div></fieldset>`;
         const ye = ce === "emojis",
           G = [...ae, ...re.map(ee => ({
             id: ee,
-            label: "Unavailable choice · remove"
+            label: introRes("unavailableChoice")
           }))],
           pe = Z.fields.map(ee => A.fields.get(ee)).filter(ee => ee?.key === "relationship").map(ee => ee.value),
           me = G.map(ee => {
@@ -7619,29 +7958,48 @@ function Cb(t, e, n) {
               section: ce
             }, ye, B);
           }).join("");
-        return `<details data-detail="${ce}" ${v.openDetails.has(ce) ? "open" : ""}><summary>${K(te)} · ${we.length}${fe ? " / " + K(fe) : ""}</summary>
+        return `<details class="oz-intro-choices" data-detail="${ce}" ${v.openDetails.has(ce) ? "open" : ""}><summary><span>${K(te)}</span><span class="oz-intro-count">${we.length}${fe ? " / " + K(fe) : ""}</span></summary>
           ${we.length ? `<div class="oz-field-summary">${Fr(G, we, ye)}</div>` : ""}${pn(me, ye, !fe)}</details>`;
       };
-      if (E += si("Optional disclosure", ie("fields", "Profile fields", [...A.fields].map(([ce, te]) => ({
+      if (E += si(introRes("optionalDisclosure"), ie("fields", introRes("profileFields"), [...A.fields].map(([ce, te]) => ({
         id: ce,
         label: te.title
-      }))) + ie("interests", "Interests", A.interests) + ie("spots", "Spots", A.spots) + ie("roles", "Opportunity role", Gg.map(ce => ({
+      }))) + ie("interests", profileText("interests"), A.interests) + ie("spots", introRes("spots"), A.spots) + ie("roles", String(Ih()).toLowerCase().split("-")[0] === "en" ? "Opportunity role" : ui067("opportunityRoles"), Gg.map(ce => ({
         id: ce,
         label: jn(ce)
-      })))), E += si("Private emotional HUD", ie("moods", "Mood · optional · up to 3", Ba.moods, "3") + ie("intentions", "Intention · optional · up to 3", Ba.intentions, "3") + ie("emojis", "Emojis · optional", Ba.emojis, "5")), v.view === "sender") {
+      }))), "disclosure"), E += si(introRes("privateHud"), ie("moods", introRes("moodOptional"), Ba.moods, "3") + ie("intentions", introRes("intentOptional"), Ba.intentions, "3") + ie("emojis", introRes("emojiOptional"), Ba.emojis, "5"), "hud"), v.view === "sender") {
         const ce = !Z.reference || A.references.some(te => qs(te) === qs(Z.reference));
-        E += si("Reason for this INTRO", `<select class="oz-intro-select" aria-label="Optional reason for this INTRO" data-reference><option value="">None</option>${A.references.map(te => `<option value="${K(qs(te))}" ${Z.reference && qs(te) === qs(Z.reference) ? "selected" : ""}>${K(te.kind + " · " + te.label)}</option>`).join("")}${ce ? "" : "<option selected disabled>Unavailable · choose again</option>"}</select>`);
+        const reasonLabel=ref=>ref.kind==='interest'||ref.kind==='topic'?oz34PeerTopicLabel(ref.id,oz34PeerLabels,ref.label):ref.kind==='role'?localizedRole(ref.value):ref.kind==='mood'||ref.kind==='intention'?localizedExpression(ref.kind==='mood'?'iam':'want',ref.value)?.label??ref.label:ref.label;
+        const current=Z.reference?(ce?reasonLabel(Z.reference):introRes("unavailablePick")):introRes("none");
+        const reasonMarkup=si(introText("reasonTitle"), `<details class="hud094-reason" data-detail="reason"><summary>${K(current)}</summary><div class="hud094-reason-options"><button type="button" data-intro-reason="" aria-pressed="${!Z.reference}">${K(introRes("none"))}</button>${A.references.map(te=>`<button type="button" data-intro-reason="${K(qs(te))}" aria-pressed="${!!Z.reference&&qs(te)===qs(Z.reference)}">${K(reasonLabel(te))}</button>`).join('')}</div></details>`,"reason");
+        // Reason belongs next to the recipient before the disclosure controls.
+        const split=E.indexOf('<fieldset class="oz-intro-presentation"');
+        E=split>=0?E.slice(0,split)+reasonMarkup+E.slice(split):E+reasonMarkup;
       }
-      M || (E += '<p class="oz-intro-error">The original private destination is currently unavailable.</p>'), v.view === "recipient" ? T += `<button data-action="decline" ${J ? "" : "disabled"}>Decline</button><button data-action="ignore">Close for now</button>` : T += '<button data-action="discard">Cancel</button>', T += `<button data-action="preview" data-primary ${J && M ? "" : "disabled"}>${v.view === "recipient" ? "Preview response" : "Preview"}</button>`;
+      M || (E += `<p class="oz-intro-error">${K(introText("dest"))}</p>`), v.view === "recipient" ? T += `<button data-action="decline" ${J ? "" : "disabled"}>${K(introCtl("decline"))}</button><button data-action="ignore">${K(introText("closeForNow"))}</button>` : T += `<button data-action="discard">${K(introCtl("cancel"))}</button>`, T += `<button data-action="preview" data-primary ${J && M ? "" : "disabled"}>${K(introCtl(v.view === "recipient" ? "previewResponse" : "preview"))}</button>`;
     }
-    const R = v.dialog.scrollTop,
+    const R = v.dialog.querySelector('.oz-intro-body')?.scrollTop??0,
       D = v.dialog.contains(document.activeElement) ? document.activeElement : null,
       ne = D?.dataset.action,
       F = D?.dataset.section,
-      X = D?.value;
-    v.dialog.innerHTML = `<header class="oz-intro-head"><div><strong>${v.view === "sender" ? "INTRODUCTION" : v.view === "sent" ? "SENT INTRO" : "RECEIVED INTRO"}</strong><small>Local workspace · ${K(P.name)}</small></div><button type="button" data-action="close" aria-label="Close introduction">×</button></header><div class="oz-intro-body">${E}</div><p class="oz-intro-message" role="status">${K(O || v.status)}</p><footer class="oz-intro-buttons">${T}</footer>`, v.dialog.scrollTop = R, (F && X ? v.dialog.querySelector(`[data-section="${CSS.escape(F)}"][value="${CSS.escape(X)}"]`) : ne ? v.dialog.querySelector(`[data-action="${CSS.escape(ne)}"]`) : null)?.focus({
-      preventScroll: !0
-    });
+      X = D?.value,
+      focusSelector = F && X ? `[data-section="${CSS.escape(F)}"][value="${CSS.escape(X)}"]` :
+        ne ? `[data-action="${CSS.escape(ne)}"]` :
+        D?.dataset.mode ? `[data-mode="${CSS.escape(D.dataset.mode)}"]` :
+        D?.dataset.introPick ? `[data-intro-pick="${CSS.escape(D.dataset.introPick)}"][data-value="${CSS.escape(D.dataset.value)}"]` :
+        D?.dataset.introMore ? `[data-intro-more="${CSS.escape(D.dataset.introMore)}"]` :
+        D?.hasAttribute("data-reference") ? "[data-reference]" :
+        D?.matches("summary") && D.parentElement?.dataset.detail ? `details[data-detail="${CSS.escape(D.parentElement.dataset.detail)}"] > summary` : null;
+    v.dialog.dataset.introView = v.view;
+    v.dialog.dataset.introPhase = v.phase;
+    v.dialog.setAttribute("aria-labelledby", "oz-intro-title");
+    const markup = `<header class="oz-intro-head"><div><h2 id="oz-intro-title" tabindex="-1">${K(introCtl(v.view === "sender" ? "introTitle" : v.view === "sent" ? "sentTitle" : "receivedTitle"))}</h2><small>${K(introCtl("workspace", {name:P.name}))}</small></div><button type="button" data-action="close" aria-label="${K(introCtl("closeAria"))}">×</button></header><div class="oz-intro-body">${E}</div><p class="oz-intro-message" role="status">${K(introResidualStatus(Ih(), O || v.status))}</p><footer class="oz-intro-buttons">${T}</footer>`;
+    if(v.lastMarkup===markup)return;
+    v.lastMarkup=markup;v.dialog.innerHTML=markup;
+    const body=v.dialog.querySelector('.oz-intro-body');if(body)body.scrollTop=R;
+    // Repainting a selection must not drop keyboard focus out of the dialog.
+    // A new phase starts at its heading, never at an irreversible action.
+    if (D) (focusSelector && v.dialog.querySelector(focusSelector) || v.dialog.querySelector("h2"))?.focus({preventScroll: !0});
   }
   function h(v, P) {
     return !v.id || t.owner?.id !== P ? !1 : v.kind === "spot" ? e.records.get(v.id)?.persona === P || Ee.spots().some(L => L.key === v.id) : v.kind === "topic" || v.kind === "interest" ? [...t.interests, ...Ee.records(P).map(L => L.topic)].some(L => fn(L) === v.id) : !1;
@@ -7662,6 +8020,32 @@ function Cb(t, e, n) {
       if (P !== "send" && (!M || M.status !== "pending" || M.direction === "sent" != (P === "cancel"))) throw Error("This INTRO is no longer available for that action.");
       if (M && v.offer !== JSON.stringify(M.card)) throw Error("The offered card changed. Close it and review the current offer.");
       if ((P === "send" || P === "accept") && (A = pa(v.draft, L, Li(t, e, L, Z)), v.phase !== "preview" || JSON.stringify(A) !== v.reviewed)) throw Error("Review the current visiting card first.");
+      if(P==='send'){
+        const key=operationKey(v,Z);
+        if(operations.has(key)){d(v);return;}
+        // Save the reviewed draft before attempting local private custody. The
+        // transaction remains in this controller; the workspace is released
+        // immediately, not held until storage/network completion.
+        v.busy=true;operations.set(key,true);
+        const draft=JSON.stringify({version:1,...v.draft});
+        const saved=Mf(v.draftKey,draft);
+        d(v);
+        notifyOperation(v,key,introRes('saving'));
+        try{
+          await saved;
+          const requestId=await N.sendIntro(v.owner,Z,A);
+          if(!requestId)throw Error('Unconfirmed introduction');
+          a(v,true);Mf(Sb(v.owner,'sender'),zb(v.draft,v.owner,e)).catch(()=>{});
+          const record=N.request(v.owner,requestId);noticeRecords.set(key,{id:requestId,owner:v.owner,name:v.recipientName});
+          notifyOperation(v,key,introResidualStatus(Ih(),fa(record??{delivery:'Submitted locally'})),{label:introCtl('openSent'),run:()=>{location.hash='#chats/introductions/sent';}});
+          $();
+        }catch(error){
+          let pending;try{const reviewed=JSON.stringify(Ln(A));pending=N.pending(v.owner,'sent').find(item=>samePeer053(v.owner,item.peerKey,Z.peerKey)&&JSON.stringify(item.card)===reviewed&&item.origin?.token===Z.origin?.token&&item.origin?.key===Z.origin?.key&&item.origin?.revision===Z.origin?.revision);}catch{}
+          if(pending){noticeRecords.set(key,{id:pending.id,owner:v.owner,name:v.recipientName});a(v,true);notifyOperation(v,key,introResidualStatus(Ih(),fa(pending)),{label:introCtl('openSent'),run:()=>{location.hash='#chats/introductions/sent';}});}
+          else{console.warn('OZ INTRO local queue',error);notifyOperation(v,key,oz094Copy('introRetry'),{label:introCtl('edit'),run:()=>{if(t.owner?.id===v.owner)k(v.owner,v.resolve);}});}
+        }finally{operations.delete(key);}
+        return;
+      }
       v.busy = !0, v.status = {
         send: "Saving outgoing introduction…",
         accept: "Accepting introduction…",
@@ -7687,7 +8071,7 @@ function Cb(t, e, n) {
   function g(v) {
     if (!l(v)) return;
     const P = c(v);
-    if (P && v.offer && JSON.stringify(P.card) !== v.offer && (v.changedOffer = !0, v.reviewed = void 0, v.status = "This offer changed. Close and reopen to review the current offer."), v.requestId && (P?.status !== "pending" || v.submitted || v.awaiting)) {
+    if (P && v.offer && JSON.stringify(P.card) !== v.offer && (v.changedOffer = !0, v.reviewed = void 0, v.status = introText("offerChanged")), v.requestId && (P?.status !== "pending" || v.submitted || v.awaiting)) {
       if (P?.status === "accepted" && P.conversationId && v.awaiting === "accept") {
         d(v), n.openChat(v.owner, P.conversationId);
         return;
@@ -7713,12 +8097,12 @@ function Cb(t, e, n) {
           Z = v.draft[A],
           M = A === "moods" || A === "intentions" ? 3 : A === "emojis" ? 5 : 1 / 0;
         if (N.checked && !Z.includes(N.value) && Z.length >= M) {
-          N.checked = !1, v.status = "Choose up to " + M + " " + A + ".", u(v);
+          N.checked = !1, v.status = "Choose up to " + M + " " + A + ".", u(v,true);
           return;
         }
         v.draft[A] = N.checked ? [...new Set([...Z, N.value])] : Z.filter(J => J !== N.value);
       }
-      v.reviewed = void 0, v.status = "", a(v), u(v);
+      v.reviewed = void 0, v.status = "", a(v), u(v,true);
     }, P.onclick = L => {
       if (!l(v)) return;
       const N = L.target.closest("button"),
@@ -7729,31 +8113,36 @@ function Cb(t, e, n) {
         return;
       }
       if (v.busy || v.finding) return;
-      if(N.dataset.introPick||N.dataset.introMore){const key=N.dataset.introPick??N.dataset.introMore,owner=o(v.owner),kind=key==='roles'?'roles':fb(key),max=key==='roles'?18:key==='emojis'?5:3,opts=key==='roles'?Gg.map(id=>({id,label:jn(id)})):Ba[key],selected=v.draft[key].length?v.draft[key]:key==='roles'?[]:key==='moods'?lo('iam',owner.iam??[]).slice(0,3):key==='intentions'?lo('want',owner.want??[]).slice(0,3):[...(owner.emojis??[])].slice(0,5);
+      if(N.hasAttribute('data-intro-reason')){
+        const owner=o(v.owner),target=r(v);if(!owner||v.phase!=='edit')return;
+        v.draft.reference=Li(t,e,owner,target).references.find(ref=>qs(ref)===N.dataset.introReason);
+        v.reviewed=void 0;v.status='';N.closest('details').open=false;v.openDetails.delete('reason');a(v);u(v,true);v.dialog.querySelector('details[data-detail="reason"] summary')?.focus({preventScroll:true});return;
+      }
+      if(N.dataset.introPick||N.dataset.introMore){const key=N.dataset.introPick??N.dataset.introMore,owner=o(v.owner),kind=key==='roles'?'roles':fb(key),max=key==='roles'?18:key==='emojis'?5:3,opts=key==='roles'?Gg.map(id=>({id,label:localizedRole(id)})):Ba[key],selected=v.draft[key].length?v.draft[key]:key==='roles'?[]:key==='moods'?lo('iam',owner.iam??[]).slice(0,3):key==='intentions'?lo('want',owner.want??[]).slice(0,3):[...(owner.emojis??[])].slice(0,5);
         const apply=values=>{v.draft[key]=values;oz46Remember(kind,values);v.reviewed=void 0;v.status='';a(v);};
-        if(N.dataset.introMore){if(key==='roles'){const popup=oz46RolePopup(N,selected,apply);const dlg=P.querySelector('dialog[open]');popup?.addEventListener('close',()=>u(v),{once:true});}else{let values=[...selected];const draw=()=>pn(opts.map(x=>Ai(x,values.includes(x.id),{pick:x.id},key==='emojis',!values.includes(x.id)&&values.length>=max)).join(''),key==='emojis');const dlg=oz46Dialog(N,key,draw(),(b,d)=>{if(!b.dataset.pick)return;const id=b.dataset.pick;values=values.includes(id)?values.filter(x=>x!==id):[...values,id].slice(0,max);apply(values);d.querySelector('.oz46-dialog-body').innerHTML=draw();});dlg.addEventListener('close',()=>u(v),{once:true});}return;}
-        const id=N.dataset.value;apply(key==='roles'?oz46ToggleRole(selected,id):selected.includes(id)?selected.filter(x=>x!==id):[...selected,id].slice(0,max));u(v);return;
+        if(N.dataset.introMore||key==='moods'||key==='intentions'){let values=[...selected];const draw=()=>pn(opts.map(x=>Ai(x,values.includes(x.id),{pick:x.id},key==='emojis',!values.includes(x.id)&&values.length>=max)).join(''),key==='emojis');const dlg=oz46Dialog(N,key,draw(),(b,d)=>{if(!b.dataset.pick)return;const id=b.dataset.pick;values=values.includes(id)?values.filter(x=>x!==id):[...values,id].slice(0,max);apply(values);d.querySelector('.oz46-dialog-body').innerHTML=draw();});dlg.addEventListener('close',()=>u(v,true),{once:true});return;}
+        const id=N.dataset.value;apply(key==='roles'?oz46ToggleRole(selected,id):selected.includes(id)?selected.filter(x=>x!==id):[...selected,id].slice(0,max));u(v,true);return;
       }
       if (N.dataset.mode === "anonymous" || N.dataset.mode === "persona") {
-        v.draft.presentation = N.dataset.mode, v.reviewed = void 0, v.status = "", a(v), u(v);
+        v.draft.presentation = N.dataset.mode, v.reviewed = void 0, v.status = "", a(v), u(v,true);
         return;
       }
       if (A === "preview") {
         try {
           if (v.view === "sender" && !r(v)) throw Error("The bound recipient is no longer available.");
           const M = o(v.owner);
-          v.reviewed = JSON.stringify(pa(v.draft, M, Li(t, e, M, r(v)))), v.phase = "preview", v.status = "", u(v), P.scrollTop = 0;
+          v.reviewed = JSON.stringify(pa(v.draft, M, Li(t, e, M, r(v)))), v.phase = "preview", v.status = "", u(v,true), P.scrollTop = 0;
         } catch (M) {
           v.status = M.message;
           const J = v.status.includes("moods") ? "moods" : v.status.includes("intentions") ? "intentions" : v.status.includes("emojis") ? "emojis" : null;
-          J && v.openDetails.add(J), u(v), J && v.dialog.querySelector(`[data-detail="${J}"] summary`)?.scrollIntoView({
+          J && v.openDetails.add(J), u(v,true), J && v.dialog.querySelector(`[data-detail="${J}"] summary`)?.scrollIntoView({
             block: "nearest"
           });
         }
         return;
       }
       if (A === "edit") {
-        v.phase = "edit", v.reviewed = void 0, v.status = "", u(v);
+        v.phase = "edit", v.reviewed = void 0, v.status = "", u(v,true);
         return;
       }
       if (A === "submit") return void m(v, v.view === "sender" ? "send" : "accept");
@@ -7762,12 +8151,12 @@ function Cb(t, e, n) {
       const Z = c(v);
       if (A === "external" && Z?.direction === "sent") {
         const M = document.createElement("dialog");
-        M.className = "oz-intro-dialog", document.getElementById("client-controls").append(M), v.dialog.addEventListener("close", () => {
+        M.className = "oz-intro-dialog oz-intro-external", M.setAttribute("aria-labelledby", "oz-intro-link-title"), document.getElementById("client-controls").append(M), v.dialog.addEventListener("close", () => {
           M.open && M.close();
         }, {
           once: !0
-        }), M.innerHTML = "<h3>Share this Introduction by link</h3><p>Anyone with the link can read this card for 24 hours.</p>" + hr(zu(Z.card)) + '<p role="status"></p><button type="button">Publish and copy</button> <button type="button">Close</button>';
-        const [J, E] = M.querySelectorAll("button");
+        }), M.innerHTML = `<header class="oz-intro-head"><h2 id="oz-intro-link-title">${K(introText("linkTitle"))}</h2></header><div class="oz-intro-body"><p class="oz-intro-consent">${K(introText("linkWarning"))}</p>${hr(zu(Z.card))}</div><p class="oz-intro-message" role="status"></p><footer class="oz-intro-buttons"><button type="button" data-intro-publish data-primary>${K(introText("publishCopy"))}</button><button type="button" data-intro-link-close>${K(introText("close"))}</button></footer>`;
+        const J = M.querySelector("[data-intro-publish]"), E = M.querySelector("[data-intro-link-close]");
         E.onclick = () => M.close(), M.addEventListener("close", () => M.remove(), {
           once: !0
         });
@@ -7775,9 +8164,9 @@ function Cb(t, e, n) {
         J.onclick = async O => {
           O.stopPropagation(), J.disabled = !0;
           try {
-            T || (T = await os().copyExternal(v.owner, Z.id)), await navigator.clipboard.writeText(T), M.querySelector("[role=status]").textContent = "Introduction link copied.", J.textContent = "Copy again";
+            T || (T = await os().copyExternal(v.owner, Z.id)), await navigator.clipboard.writeText(T), M.querySelector("[role=status]").textContent = introText("copied"), J.textContent = introText("copyAgain");
           } catch (R) {
-            M.querySelector("[role=status]").textContent = R instanceof Error ? R.message : "Link unavailable", T && (J.textContent = "Copy published link");
+            M.querySelector("[role=status]").textContent = R instanceof Error ? R.message : introText("linkUnavailable"), T && (J.textContent = introText("copyPublished"));
           } finally {
             J.disabled = !1;
           }
@@ -7809,7 +8198,7 @@ function Cb(t, e, n) {
     if (t.owner?.id !== P || !o(P)) return;
     s && d(s);
     const N = document.createElement("dialog");
-    N.className = "oz-intro-dialog", N.setAttribute("aria-label", v === "sender" ? "Send introduction" : v === "recipient" ? "Review introduction" : "Sent introduction");
+    N.className = "oz-intro-dialog", N.setAttribute("aria-label", introCtl(v === "sender" ? "sendDialog" : v === "recipient" ? "reviewDialog" : "sentDialog"));
     const A = {
       dialog: N,
       owner: P,
@@ -7823,11 +8212,12 @@ function Cb(t, e, n) {
       openDetails: new Set(),
       ...L
     };
+    N.addEventListener('keydown',event=>{if(event.key==='Escape'&&!N.querySelector('dialog[open]')){event.preventDefault();d(A);}});
     v !== "sent" && (A.draftKey = "intro.draft.rc10." + JSON.stringify([P, v, v === "sender" ? A.binding : A.requestId])), s = A, f(A), N.addEventListener("close", () => {
       N.remove(), s === A && (s = void 0);
     }, {
       once: !0
-    }), document.getElementById("client-controls").append(N), u(A), N.showModal(), A.finding && Promise.all([xb(A.draftKey), Ns("live.interests." + P)]).then(([Z, M]) => {
+    }), document.getElementById("client-controls").append(N), u(A), N.show(), N.querySelector('h2')?.focus({preventScroll:true}), A.finding && Promise.all([xb(A.draftKey), Ns("live.interests." + P)]).then(([Z, M]) => {
       if (!l(A)) return;
       const J = o(P);
       if (A.draft = Z ? Eb(Z) : Ab(J, Li(t, e, J, r(A), JSON.parse(M ?? "[]"))), A.finding = !1, Z) {
@@ -7842,9 +8232,10 @@ function Cb(t, e, n) {
   function k(v, P) {
     const L = P();
     if (!L?.route || !L.origin) {
-      ct("The selected private destination is unavailable.");
+      ct(ozChatNotice("destinationUnavailable"));
       return;
     }
+    if(operations.has(JSON.stringify([v,L.peerKey])))return;
     b("sender", v, {
       resolve: P,
       recipientName: L.peerName,
@@ -7857,12 +8248,12 @@ function Cb(t, e, n) {
   async function w(v, P) {
     const L = o(v);
     if (!L) {
-      ct("This INTRO's workspace is unavailable.");
+      ct(ozChatNotice("introWorkspace"));
       return;
     }
     const N = os()?.request(v, P);
     if (!N || N.status !== "pending") {
-      ct("This INTRO is no longer pending.");
+      ct(ozChatNotice("introNotPending"));
       return;
     }
     t.owner?.id !== v && (await t.switchPersona(L)), !(t.owner?.id !== v || os()?.request(v, P)?.status !== "pending") && b(N.direction === "sent" ? "sent" : "recipient", v, {
@@ -7936,7 +8327,7 @@ function Cb(t, e, n) {
     const P = v.detail;
     P?.owner && P?.id && w(P.owner, P.id);
   }), window.addEventListener("oz:private-change", () => {
-    $(), s && !s.busy && g(s);
+    $(), refreshNotices(), s && !s.busy && g(s);
   }), window.addEventListener("oz:private-notice", v => {
     const {
       kind: P,
@@ -7948,7 +8339,7 @@ function Cb(t, e, n) {
     A.className = "oz-intro-notice", A.setAttribute("aria-label", "Introduction notification");
     const Z = os()?.request(L, N),
       M = Z?.card.presentation === "persona" && Z.card.name ? Z.card.name : "Anonymous participant";
-    A.innerHTML = `<span>INTRO from ${K(M)} · ${K(o(L)?.name)}</span><button type="button" data-review>Review</button><button type="button" aria-label="Dismiss">×</button>`, A.onclick = async T => {
+    A.innerHTML = `<span>${K(uiClosure("introFrom",{name:M}))} · ${K(o(L)?.name)}</span><button type="button" data-review>${K(uiClosure("review"))}</button><button type="button" aria-label="${K(uiClosure("dismiss"))}">×</button>`, A.onclick = async T => {
       const O = T.target.closest("button");
       O && (A.remove(), O.hasAttribute("data-review") && (location.hash = "#chats/introductions/received", await w(L, N)));
     };
@@ -7958,7 +8349,7 @@ function Cb(t, e, n) {
       os()?.request(L, N)?.status !== "pending" && (A.remove(), window.removeEventListener("oz:private-change", E));
     };
     window.addEventListener("oz:private-change", E);
-  }), t.addEventListener("owner", () => {
+  }), window.addEventListener('hashchange',()=>{if(s&&!s.busy)d(s);}), t.addEventListener("owner", () => {
     s && t.owner?.id !== s.owner && d(s), $();
   }), t.addEventListener("profile", () => {
     s && g(s);
@@ -8071,14 +8462,15 @@ function qb(t, e, n) {
   let r,
     a = !1,
     c = "",challenge="";
+  const inTopicContext=topic=>location.hash===$n(topic)||(Ye().screen==="enrol"&&!history.state?.ozSpotEnrolReturn&&t.selected===topic);
   function l() {
-    if (t.owner && t.selected && location.hash === $n(t.selected)) return {
+    if (t.owner && t.selected && inTopicContext(t.selected)) return {
       owner: t.owner.id,
       topic: t.selected,
       placement: t.context?.placement
     };
   }
-  const d = f => t.owner?.id === f.owner && t.selected === f.topic && location.hash === $n(f.topic);
+  const d = f => t.owner?.id === f.owner && t.selected === f.topic && inTopicContext(f.topic);
   function u(f, b) {
     const k = e.byContext(f, uu(b));
     if (!k || k.recoveryOnly || k.event.sequence !== b.sequence || k.event.publicKey !== b.publicKey) return;
@@ -8144,7 +8536,7 @@ function qb(t, e, n) {
       k = r;
     if(!b||!k||!s.open)return;
     const q=challenge&&mt.questions(k.owner,b.dataset.id).find(x=>JSON.parse(x.key).at(-1)===challenge);s.close();
-    if(challenge){if(!q){ct('This questionnaire is not available in that conversation.');return;}mt.inviteQuestion(k.owner,b.dataset.id,q.key).then(()=>n(k.owner,b.dataset.id)).catch(error=>ct(error.message));}
+    if(challenge){if(!q){ct(ozChatNotice("questionnaireUnavailable"));return;}mt.inviteQuestion(k.owner,b.dataset.id,q.key).then(()=>n(k.owner,b.dataset.id)).catch(error=>ct(error.message));}
     else h(k,{id:b.dataset.id,requestId:b.dataset.requestId});
   }, Q("topic-people").addEventListener("click", f => {
     const action=f.target.closest('button,a');if(!action)return;
@@ -8154,8 +8546,8 @@ function qb(t, e, n) {
     if(action.hasAttribute('data-questions')){Ri.action(action);return;}
     if(action.hasAttribute('data-oz47-challenge')){r=current;challenge=gh(r.topic.key,true);c='';Q('topic-share-heading').textContent=ui067("challengeSomeone");Q('topic-share-title').textContent=r.topic.label;m();s.showModal();return;}
     if(action.dataset.oz47PeerAction){f.stopPropagation();const card=action.closest('.oz-peer-card'),peer=card?.dataset.peerKey,context=card?.dataset.peerContext;if(!peer||mt.isBlocked(current.owner,peer))return;
-      if(!oz47RelevantPeers(current.owner,current.topic,Ee.people(current.owner,current.topic),void 0).some(x=>x.key===peer)){ct('This peer is no longer relevant here.');return;}
-      const contact=mt.contactAddress(current.owner,peer);if(contact){if(action.dataset.oz47PeerAction==='invite')h(current,contact);else n(current.owner,contact.id);}else{yc(current.owner,peer,context);ct('Introduce yourself to this peer first.');}return;}
+      if(!oz47RelevantPeers(current.owner,current.topic,Ee.people(current.owner,current.topic),void 0).some(x=>x.key===peer)){ct(ozChatNotice("peerNotRelevant"));return;}
+      const contact=mt.contactAddress(current.owner,peer);if(contact){if(action.dataset.oz47PeerAction==='invite')h(current,contact);else n(current.owner,contact.id);}else{yc(current.owner,peer,context);ct(ozChatNotice("introduceFirst"));}return;}
     const b = f.target.closest("[data-topic-send]");
     if (!b) return;
     f.stopPropagation();
@@ -8164,7 +8556,7 @@ function qb(t, e, n) {
     if (!k || k.owner !== b.dataset.owner || !w) return;
     const I = e.byContext(k.owner, w),
       $ = I && I.event.source === k.topic.source && I.event.key === k.topic.key && e.current(I) && u(k.owner, I.event);
-    $ && $.id === b.dataset.topicSend && $.requestId === b.dataset.requestId ? h(k, $) : ct("This peer is no longer available for sharing here.");
+    $ && $.id === b.dataset.topicSend && $.requestId === b.dataset.requestId ? h(k, $) : ct(ozChatNotice("peerUnavailable"));
   });
   const g = () => {
     s.open && s.close();
@@ -8312,6 +8704,7 @@ function Qg(t) {
     mode: t?.mode ?? "VIRTUAL",
     roles: [...(t?.roles ?? [])],
     relevants: [...(t?.relevants ?? [])],
+    relevantsEnabled: t?.relevantsEnabled !== false,
     iam: lo("iam", e.iam ?? []),
     want: lo("want", e.want ?? []),
     emojis: [...(e.emojis ?? [])],
@@ -8333,7 +8726,7 @@ function Qg(t) {
 
 function On(t) {
   const e = structuredClone(t);
-  return e.traits = e.traits ?? {}, e.iam = lo("iam", e.iam), e.want = lo("want", e.want), e;
+  return e.traits = e.traits ?? {}, e.relevantsEnabled ??= true, e.iam = lo("iam", e.iam), e.want = lo("want", e.want), e;
 }
 
 function oo(t, e = []) {
@@ -8348,7 +8741,7 @@ function oo(t, e = []) {
     words: !0,
     age: !!n.age,
     gender: !!n.gender
-  }, n.relevants = e.map(s => s.source + ":" + s.key), Gs(t.fields006b)) for (const s of Zs) {
+  }, n.relevants = [], Gs(t.fields006b)) for (const s of Zs) {
     const i = t.fields006b.values[s] ?? [];
     if (s === "relationship" && En(i)) continue;
     const o = i.filter(r => cu(s, r));
@@ -8446,7 +8839,8 @@ function spotPinText(key) {
     local: ["Your Pin", "הנעיצה שלך", "Ваша метка"],
     paused: ["Paused", "מושהה", "Приостановлено"]
   };
-  return strings[key][language === "he" ? 1 : language === "ru" ? 2 : 0];
+  const extra = {"de":{"label":"Pin","choose":"Wähle einen aktivierten Pin.","missing":"Pin nicht verfügbar","disabled":"Nicht verfügbar","fixed":"Feste Spot-Zelle","signed":"Dieser Spot behält seine veröffentlichte Zelle. Um den Pin zu ändern, wähle einen, der die Zelle mit dieser Genauigkeit abdeckt.","held":"Pausiert · Pin für den festen Standort dieses Spots nicht verfügbar","local":"Dein Pin","paused":"Pausiert"},"fr":{"label":"Pin","choose":"Sélectionnez un Pin activé.","missing":"Pin indisponible","disabled":"Indisponible","fixed":"Cellule fixe du Spot","signed":"Ce Spot conserve sa cellule publiée. Pour changer son Pin, choisissez-en un qui couvre la cellule à cette précision.","held":"En pause · Pin indisponible pour l’emplacement fixe de ce Spot","local":"Votre Pin","paused":"En pause"},"it":{"label":"Pin","choose":"Seleziona un Pin abilitato.","missing":"Pin non disponibile","disabled":"Non disponibile","fixed":"Cella fissa dello Spot","signed":"Questo Spot mantiene la cella pubblicata. Per cambiare Pin, scegline uno che copra la cella con questa precisione.","held":"In pausa · Pin non disponibile per la posizione fissa di questo Spot","local":"Il tuo Pin","paused":"In pausa"},"pl":{"label":"Pin","choose":"Wybierz włączony Pin.","missing":"Pin niedostępny","disabled":"Niedostępny","fixed":"Stała komórka Spotu","signed":"Ten Spot zachowuje opublikowaną komórkę. Aby zmienić Pin, wybierz taki, który obejmuje ją z tą dokładnością.","held":"Wstrzymano · Pin jest niedostępny dla stałej lokalizacji tego Spotu","local":"Twój Pin","paused":"Wstrzymano"},"uk":{"label":"Пін","choose":"Виберіть увімкнений Пін.","missing":"Пін недоступний","disabled":"Недоступно","fixed":"Фіксована комірка Споту","signed":"Цей Спот зберігає опубліковану комірку. Щоб змінити Пін, виберіть той, що покриває комірку з цією точністю.","held":"Призупинено · Пін недоступний для фіксованого розташування цього Споту","local":"Ваш Пін","paused":"Призупинено"},"nl":{"label":"Pin","choose":"Selecteer een ingeschakelde Pin.","missing":"Pin niet beschikbaar","disabled":"Niet beschikbaar","fixed":"Vaste Spotcel","signed":"Deze Spot behoudt de gepubliceerde cel. Kies voor een andere Pin een Pin die de cel met deze nauwkeurigheid dekt.","held":"Gepauzeerd · Pin niet beschikbaar voor de vaste locatie van deze Spot","local":"Je Pin","paused":"Gepauzeerd"},"el":{"label":"Pin","choose":"Επιλέξτε ένα ενεργοποιημένο Pin.","missing":"Μη διαθέσιμο Pin","disabled":"Μη διαθέσιμο","fixed":"Σταθερό κελί Spot","signed":"Αυτό το Spot διατηρεί το δημοσιευμένο κελί του. Για να αλλάξετε Pin, επιλέξτε ένα που καλύπτει το κελί με αυτή την ακρίβεια.","held":"Σε παύση · Το Pin δεν είναι διαθέσιμο για τη σταθερή τοποθεσία αυτού του Spot","local":"Το Pin σας","paused":"Σε παύση"},"cs":{"label":"Pin","choose":"Vyberte zapnutý Pin.","missing":"Nedostupný Pin","disabled":"Nedostupné","fixed":"Pevná buňka Spotu","signed":"Tento Spot si ponechává zveřejněnou buňku. Pro změnu Pinu vyberte takový, který buňku při této přesnosti pokrývá.","held":"Pozastaveno · Pin není dostupný pro pevnou polohu tohoto Spotu","local":"Váš Pin","paused":"Pozastaveno"},"sv":{"label":"Pin","choose":"Välj en aktiverad Pin.","missing":"Pin inte tillgänglig","disabled":"Inte tillgänglig","fixed":"Fast Spot-cell","signed":"Den här Spotten behåller sin publicerade cell. Om du vill byta Pin väljer du en som täcker cellen med denna precision.","held":"Pausad · Pin är inte tillgänglig för Spottens fasta plats","local":"Din Pin","paused":"Pausad"}};
+  return extra[language]?.[key] ?? strings[key][language === "he" ? 1 : language === "ru" ? 2 : 0];
 }
 function spotPinAllows(link, cell) {
   if (!link || !cell || link.pinWorkspace !== pins.workspaceId) return false;
@@ -8465,6 +8859,8 @@ function spotPinForReview(draft, link, fixedCell) {
   if (link && link.pinId === pin.id && spotPinAllows(link, draft.cell)) return pin;
   if (pin.geohash.startsWith(draft.cell)) return pin;
 }
+// Authored definitions and Spot membership renewals are independent clocks.
+const spotAnnouncementInterval085 = 60000;
 class Lb extends EventTarget {
   memberPackets052 = new WeakMap();
   sent054 = new Map();
@@ -8478,7 +8874,7 @@ class Lb extends EventTarget {
     this.edits054 = new SpotEdits054({storage:Fe,relation:(id,owner)=>this.relation(id,owner),descriptor:id=>this.descriptor(id),ready:()=>this.ready&&this.synchronized,apply:(...args)=>this.applyEdit054(...args),published:(...args)=>this.editPublished054(...args)});
     this.edits054.addEventListener('change',()=>this.change());
     this.visitors054 = new SpotVisitors054({storage:Fe,relation:(id,owner)=>this.relation(id,owner),descriptor:id=>this.descriptor(id),owners:()=>[...this.links.values()].filter(link=>link.author&&!link.deleted&&['participant','observer'].includes(link.state)),servers:()=>wt.status().filter(server=>Bi(server.state)),ack:(server,id)=>this.acknowledged(server,id),publish:packet=>wt.publish(packet),changed:()=>this.change(),running:()=>Ee.running,interval:ul});
-    controllers052.register('spot-enrolment','Independent signed Spot participation and QoS 0 renewals; event-driven authored definitions',()=>({state:this.ready?'active':'loading',enrolments:[...this.links.values()].filter(link=>link.state==='participant').length,subscriptions:this.leases.size,pending:this.jobs.size,refreshMs:ul,qos:0}));
+    controllers052.register('spot-enrolment','Independent signed Spot participation and QoS 0 renewals; authored definitions every 60 seconds',()=>({state:this.ready?'active':'loading',enrolments:[...this.links.values()].filter(link=>link.state==='participant').length,subscriptions:this.leases.size,pending:this.jobs.size,refreshMs:ul,announcementMs:spotAnnouncementInterval085,qos:0}));
   }
   get ready() {
     return this.initialized;
@@ -8542,6 +8938,23 @@ class Lb extends EventTarget {
     if(!link)this.links.set(next.key,next);
     this.visits054.set(next.key,Date.now()+900000);
     this.syncLeases();this.tick();
+  }
+  // ACTIVE asks the existing passive Spot channel for all already-discoverable
+  // memberships. This does not JOIN, publish a Persona or send visitor leases.
+  discoverPeers(owner=this.ws.owner?.id) {
+    if(!owner||owner!==this.ws.owner?.id||_o.has(owner)||!Ee.running)return;
+    const until=Date.now()+900000;
+    let acquired=false;
+    for(const record of this.memory.values()) {
+      const link=this.relation(record.id,owner);
+      if(!record.descriptor||link?.deleted||link?.state==='ignore'||!this.viewable(record,owner))continue;
+      if(link?.state==='participant')continue;
+      const next=link??{...Do(record.id,owner),state:'observer'};
+      if(!link){this.links.set(next.key,next);acquired=true;}
+      if((this.visits054.get(next.key)??0)<until-60000)this.visits054.set(next.key,until);
+    }
+    this.syncLeases();
+    if(acquired)this.tick();
   }
   visitView(id,owner=this.ws.owner?.id) {
     const key=id&&owner?wh(owner,id):'';
@@ -9154,8 +9567,10 @@ class Lb extends EventTarget {
             continue;
           }
           const o = i.lastConnection ?? 0;
-          if (this.epochs.get(i.id) !== o) {
-            this.epochs.set(i.id, o);
+          const generation = i.generation ?? 0;
+          const epoch = JSON.stringify([generation,o]);
+          if (this.epochs.get(i.id) !== epoch) {
+            this.epochs.set(i.id, epoch);
             for (const r of this.next.keys()) r.startsWith(i.id + "|") && this.next.delete(r);
           }
           for (const owner of n) {
@@ -9166,14 +9581,15 @@ class Lb extends EventTarget {
               activeKeys.add(key);
               const due = this.next.get(key) ?? 0;
               if (!this.jobs.has(key) && due <= e) {
-                this.next.set(key, Infinity);
+                this.next.set(key, e + spotAnnouncementInterval085);
                 this.run(key, async () => {
                   const scope=JSON.stringify([record.descriptor.sig,path]);
                   if(!signing.has(scope))signing.set(scope,signSpotAnnouncement(record.descriptor,owner.author,path,e,e));
                   const packet=await signing.get(scope),link=this.links.get(owner.key);
-                  if(!this.connected(i.id,o)||!link||!this.mayPublish(link)||this.descriptor(owner.id)?.sig!==record.descriptor.sig)return;
+                  if(!this.connected(i.id,o,generation)||!link||!this.mayPublish(link)||this.descriptor(owner.id)?.sig!==record.descriptor.sig)return;
                   const sent=await wt.publish({server: i.id, topic: path, payload: JSON.stringify(packet), qos: 0, timeout: 4000});
-                  if(sent==='sent'&&this.descriptor(owner.id)?.sig===record.descriptor.sig){const evidence=this.sent054.get(owner.key)??{revision:0,paths:new Map()};evidence.paths.set(path,record.descriptor.sig);this.sent054.set(owner.key,evidence);this.edits054.resume();}
+                  if(sent!=='sent')throw Error('Spot announcement not sent');
+                  if(this.connected(i.id,o,generation)&&this.descriptor(owner.id)?.sig===record.descriptor.sig){const evidence=this.sent054.get(owner.key)??{revision:0,paths:new Map()};evidence.paths.set(path,record.descriptor.sig);this.sent054.set(owner.key,evidence);this.edits054.resume();}
                 });
               }
               s = Math.min(s, this.next.get(key) ?? s);
@@ -9196,11 +9612,18 @@ class Lb extends EventTarget {
       }
     }
   }
-  connected(e, n) {
-    return Ee.running && wt.status().some(s => s.id === e && s.lastConnection === n && Bi(s.state));
+  connected(e, n, generation) {
+    return Ee.running && wt.status().some(s => s.id === e && s.lastConnection === n && (generation === undefined || (s.generation ?? 0) === generation) && Bi(s.state));
   }
   run(e, n) {
-    this.jobs.add(e), n().catch(() => this.next.set(e, Date.now() + 3e3)).finally(() => this.jobs.delete(e));
+    const due = this.next.get(e);
+    this.jobs.add(e), n().catch(() => {
+      // An invalidation or reconnect must not be overwritten by an old job.
+      if (this.next.get(e) === due) this.next.set(e, Date.now() + 3e3);
+    }).finally(() => {
+      this.jobs.delete(e);
+      if (e.includes("|announcement|")) this.tick();
+    });
   }
   async prepareMember052(link,descriptor,withdraw,held){
     const authorized=()=>{
@@ -9285,10 +9708,9 @@ function oz46RecentKey(kind){return 'oz.046.recent.'+kind+(kind==='roles'?'':'.'
 function oz46Recent(kind){try{return JSON.parse(Fe.getItem(oz46RecentKey(kind))||'[]');}catch{return [];}}
 function oz46Remember(kind,values){try{Fe.setItem(oz46RecentKey(kind),JSON.stringify([...new Set([...values,...oz46Recent(kind)])].slice(0,32)));}catch{}}
 function oz46Choices(kind,selected,options,count=5){const ids=[...new Set([...selected,...oz46Recent(kind),...options.map(x=>x.id)])];return ids.filter(id=>options.some(x=>x.id===id)).slice(0,Math.max(count,selected.length)).map(id=>options.find(x=>x.id===id));}
-function oz51RoleText(id,selected,attrs){return `<button type="button" class="oz51-role-text"${Kg(attrs)} aria-pressed="${selected}" title="${K(jn(id))}">${K(jn(id))}</button>`;}
+function oz51RoleText(id,selected,attrs){return `<button type="button" class="oz51-role-text"${Kg(attrs)} data-oz-creative-family="roles" data-oz-creative-id="${K(id)}" aria-pressed="${selected}" title="${K(localizedRole(id))}">${K(localizedRole(id))}</button>`;}
 function oz46Chips(kind,selected,options,attrs,iconOnly=false,limit=Infinity){return oz46Choices(kind,selected,options,5).map(x=>kind==='roles'?oz51RoleText(x.id,selected.includes(x.id),attrs(x.id)):Ai(x,selected.includes(x.id),attrs(x.id),iconOnly,selected.length>=limit&&!selected.includes(x.id))).join('');}
-function oz46Dialog(anchor,title,content,click){const d=document.createElement('dialog');d.className='oz-expression-dialog oz46-dialog';if(anchor.closest('.oz46-enrol,#topic-editor'))d.classList.add('oz061-editor-dialog');d.setAttribute('aria-label',title);d.innerHTML=`<header><h2>${K(title)}</h2><button type="button" data-oz46-close>${ui067Html("done")}</button></header><div class="oz46-dialog-body">${content}</div>`;d.onclick=ev=>{ev.stopPropagation();const b=ev.target.closest('button');if(!b)return;if(b.hasAttribute('data-oz46-close'))d.close();else click(b,d);};d.addEventListener('close',()=>{d.remove();if(anchor.isConnected)anchor.focus({preventScroll:true});},{once:true});(anchor.closest('dialog')??document.getElementById('client-controls')).append(d);d.showModal();anchorHud068Dialog(d,anchor);return d;}
-function oz46RolePopup(anchor,selected,change){let values=[...selected];const draw=()=>fd.map(group=>`<div class="oz46-role-group">${group.map(id=>oz51RoleText(id,values.includes(id),{rolepick:id})).join('')}</div>`).join('');return oz46Dialog(anchor,ui067('opportunityRoles'),draw(),(b,d)=>{if(!b.dataset.rolepick)return;values=oz46ToggleRole(values,b.dataset.rolepick);oz46Remember('roles',values);change([...values]);d.querySelector('.oz46-dialog-body').innerHTML=draw();});}
+function oz46Dialog(anchor,title,content,click){const d=document.createElement('dialog');d.className='oz-expression-dialog oz46-dialog';if(anchor.closest('.oz46-enrol,#topic-editor'))d.classList.add('oz061-editor-dialog');d.setAttribute('aria-label',title);d.innerHTML=`<header><h2>${K(title)}</h2><button type="button" data-oz46-close>${ui067Html("done")}</button></header><div class="oz46-dialog-body">${content}</div>`;d.onclick=ev=>{ev.stopPropagation();const b=ev.target.closest('button,[data-pc=share-spot]');if(!b||b.getAttribute('aria-disabled')==='true')return;if(b.hasAttribute('data-oz46-close'))d.close();else click(b,d);};d.addEventListener('close',()=>{d.remove();if(anchor.isConnected)anchor.focus({preventScroll:true});},{once:true});(anchor.closest('dialog')??document.getElementById('client-controls')).append(d);if(d.querySelector("[data-oz-danger],[data-confirm-delete-peer]")){d.showModal();anchorHud068Dialog(d,anchor);}else showHudSelector(d,anchor);return d;}
 function oz46ToggleRole(values,id){return values.includes(id)?values.filter(value=>value!==id):[...new Set([...values,id])];}
 function oz46ExprValues(draft,actor,field){if(draft.oz46Overrides?.[field]===false)return oo(actor)[field]??[];if(draft.oz46Overrides?.[field]||draft[field]?.length)return draft[field]??[];return oo(actor)[field]??[];}
 function oz46SetExpression(draft,actor,field,values){draft.oz46Overrides??={};draft.oz46Overrides[field]=values.length>0;draft[field]=values.length?[...values]:[...(oo(actor)[field]??[])];if(!values.length)draft.oz46Overrides[field]=false;oz46Remember(field,values);}
@@ -9297,35 +9719,40 @@ function oz46QueuePersona(owner,previous){const key='oz.046.pending.persona.'+ow
 function oz46ResumePersona(id,record){const key='oz.046.pending.persona.'+id;oz46Schedule(key,async()=>{const owner=Le.owners.find(x=>x.id===id);if(!owner){Fe.removeItem(key);return;}if(!Ee.available||!Ee.running||!Bn.ready)throw Error('Participation is not ready');await Ee.refreshPersona(id,grant=>{if(!grant.enrolSnapshot)return;const pending=oz47PendingSnapshot(grant),snapshot=oz46Projection(pending??grant.enrolSnapshot,record.previous,owner),disclosure=Jn(ro(snapshot,snapshot.personaName??owner.name),id,grant.topic.source==='semantic'?grant.topic.key:void 0,snapshot.badge);if(pending){oz47QueueTopic(owner,grant.topic,grant,snapshot,disclosure);return;}return {snapshot,disclosure};});await Bn.refreshOwner(id);for(const conv of mt.conversations(id)){if(!conv.active)continue;const key='hud:'+id+':'+conv.id;if(oz46HudDrafts.has(key))continue;const previous=record.previous,next={...conv.ownHud};for(const [hud,field,max] of [['moods','iam',3],['intentions','want',3],['emojis','emojis',5]]){const before=(previous[field]??[]).slice(0,max);if($l(next[hud],before)||!next[hud]?.length)next[hud]=(owner[field]??[]).slice(0,max);}if(!$l(next,conv.ownHud))await mt.chat(id,conv.id,'hud',next);}const latest=JSON.parse(Fe.getItem(key)||'null');if(!latest||latest.due===record.due)Fe.removeItem(key);},Math.max(0,record.due-Date.now()));}
 function oz46RestorePending(){for(const owner of Le.owners){try{const p=JSON.parse(Fe.getItem('oz.046.pending.persona.'+owner.id)||'null');if(p?.previous&&Number.isFinite(p.due))oz46ResumePersona(owner.id,p);}catch{}}}
 
+function oz93ExpressionSummary(field, values) {
+  const options=zn(field);
+  return values.map(id=>{const option=options.find(x=>x.id===id)??localizedExpression(field,id);return `<span class="oz93-expression-value" title="${K(option?.label??id)}"><span aria-hidden="true">${K(option?.emoji??'')}</span><span>${K(option?.label??id)}</span></span>`;}).join('');
+}
 function Or(field, values) {
   const options = zn(field), {label, all} = gamebarExpressionKeys[field];
+  if(field==='iam'||field==='want')return `<div class="oz-expression-field oz46-row"><button type="button" class="oz93-expression-open" data-expression="${field}" aria-haspopup="dialog"><span class="oz46-label" data-oz-copy="${label}">${ui067Html(label)}</span><span class="oz93-expression-values">${oz93ExpressionSummary(field,values)||`<span class="oz93-expression-empty" data-oz-copy="${all}">${ui067Html(all)}</span>`}</span><span class="oz93-picker-arrow" aria-hidden="true">＋</span></button></div>`;
   const chips = oz46Chips(field, values, options, id => ({expression: field, quick: id}), true, field === 'emojis' ? 5 : Infinity);
   return `<div class="oz-expression-field oz46-row"><span class="oz46-label" data-oz-copy="${label}">${ui067Html(label)}</span><div class="oz46-chips oz-expression-summary">${chips}</div><button type="button" class="oz46-more" aria-haspopup="dialog" data-expression="${field}" data-oz-aria-copy="${all}" aria-label="${ui067Html(all)}">+</button></div>`;
 }
-function Ou(t,e,n){const kind=t.dataset.expression,opts=zn(kind),max=kind==='emojis'?5:Infinity;let values=[...e];const apply=id=>{values=values.includes(id)?values.filter(x=>x!==id):[...values,id].slice(0,max);oz46Remember(kind,values);n([...values]);};if(t.dataset.quick){apply(t.dataset.quick);const field=t.closest('.oz-expression-field');if(field?.isConnected)field.outerHTML=Or(kind,values);return;}
-const draw=()=>pn(opts.map(x=>Ai(x,values.includes(x.id),{pick:x.id},kind==='emojis',!values.includes(x.id)&&values.length>=max)).join(''),kind==='emojis');const d=oz46Dialog(t,gamebarExpressionLabel(kind),draw(),(b,dialog)=>{if(!b.dataset.pick)return;apply(b.dataset.pick);dialog.querySelector('.oz46-dialog-body').innerHTML=draw();});d.addEventListener('close',()=>{const field=t.closest('.oz-expression-field');if(field?.isConnected)field.outerHTML=Or(kind,values);},{once:true});}
+function Ou(t,e,n){const kind=t.dataset.expression,opts=zn(kind),max=kind==='emojis'?5:Infinity,returnHost=t.closest('.oz-expression-field')?.parentElement;let values=[...e];const apply=id=>{values=values.includes(id)?values.filter(x=>x!==id):[...values,id].slice(0,max);oz46Remember(kind,values);n([...values]);};if(t.dataset.quick&&kind==='emojis'){apply(t.dataset.quick);const field=t.closest('.oz-expression-field');if(field?.isConnected)field.outerHTML=Or(kind,values);return;}
+const draw=()=>pn(opts.map(x=>Ai(x,values.includes(x.id),{pick:x.id},kind==='emojis',!values.includes(x.id)&&values.length>=max)).join(''),kind==='emojis');const d=oz46Dialog(t,gamebarExpressionLabel(kind),draw(),(b,dialog)=>{if(!b.dataset.pick)return;apply(b.dataset.pick);dialog.querySelector('.oz46-dialog-body').innerHTML=draw();});d.addEventListener('close',()=>{const field=t.closest('.oz-expression-field');if(field?.isConnected)field.outerHTML=Or(kind,values);const focus=returnHost?.querySelector(`[data-expression="${kind}"]`);if(focus?.getClientRects().length)focus.focus({preventScroll:true});},{once:true});}
 
 const gn=(t,e)=>`<section class="e-card oz46-section">${t?`<div class="e-cardtitle">${K(t)}</div>`:''}${e}</section>`,
   jb=(t,e,n,s)=>`<button type="button" class="e-chip${s?' on':''}" data-field="${K(t)}" data-value="${K(e)}" aria-pressed="${s}">${K(n)}</button>`,
-  Lf=(t,e)=>`<div class="e-chips">${t.map(n=>jb('roles',n,jn(n),e.includes(n))).join('')}</div>`,
+  Lf=(t,e)=>`<div class="e-chips">${t.map(n=>jb('roles',n,localizedRole(n),e.includes(n))).join('')}</div>`,
   er=(t,key,n,s=false)=>`<label class="e-check oz46-share">${vc(`data-share="${t}" data-oz-aria-copy="${key}" aria-label="${ui067Html(key)}"`,n,s)}</label>`,
   Nf=(t,e,n)=>`<div class="e-segment">${e.map(([s,i,key])=>`<button type="button" data-field="${t}" data-value="${K(s)}" class="${n===s?'on':''}" aria-pressed="${n===s}"${key ? ` data-oz-copy="${key}"` : ''}>${K(i)}</button>`).join('')}</div>`,
   qd=(t,e)=>`<div class="oz47-enrol-head"><h2 class="oz46-topic-title">${K(e.label)}</h2><span class="oz47-title-chip">${K(t)}</span></div>`,
   jf=(t,e,n)=>n[t]?`<label class="oz-tile oz46-attribute" title="${K(e)}"><input type="checkbox" class="oz-tile-input" data-share="${t}" ${n.share[t]?'checked':''} aria-label="${K(e)}">${K(Fc(t,n[t]))}</label>`:'';
 function $d(t,e,n,s,i,o,r=false,a,c=i){
- const profile=oo(e),available=Gs(e.fields006b)?e.fields006b.values:{},traits=Zs.map(k=>{const selected=t.traits?.[k]??[],valid=(available[k]??[]).filter(v=>cu(k,v)),vals=[...new Set([...selected,...valid])];return vals.map(v=>Tr({id:v,label:Fc(k,v,s)},selected.includes(v),{trait:k,'trait-value':v},false,k==='relationship'&&!selected.includes(v)&&!!En([...selected,v]))).join('');}).join(''),h=new Map(s.map(k=>[fn(k),k.label])),m=[...new Set([...h.keys(),...t.relevants])],g=m.map(k=>Tr({id:k,label:h.get(k)??k},t.relevantsEnabled!==false&&t.relevants.includes(k),{relevant:k})).join(''),attrs=jf('gender','Gender',t)+jf('age','Age group',t)+traits,roles=oz46Chips('roles',t.roles,fd.flat().map(id=>({id,label:jn(id)})),id=>({field:'roles',value:id}));
+ const profile=oo(e),available=Gs(e.fields006b)?e.fields006b.values:{},traits=Zs.map(k=>{const selected=t.traits?.[k]??[],valid=(available[k]??[]).filter(v=>cu(k,v)),vals=[...new Set([...selected,...valid])];return vals.map(v=>Tr({id:v,label:Fc(k,v,s)},selected.includes(v),{trait:k,'trait-value':v},false,k==='relationship'&&!selected.includes(v)&&!!En([...selected,v]))).join('');}).join(''),h=new Map(s.map(k=>[fn(k),k.label])),m=[...new Set([...h.keys(),...t.relevants])],g=m.map(k=>Tr({id:k,label:h.get(k)??k},t.relevants.includes(k),{relevant:k},false,t.relevantsEnabled===false)).join(''),attrs=jf('gender','Gender',t)+jf('age','Age group',t)+traits;
  const expression=key=>`<div class="oz46-expression">${Or(key,oz46ExprValues(t,e,key))}${er(key,gamebarExpressionKeys[key].share,t.share[key])}</div>`;
  return `<div class="e-page oz46-enrol" data-oz-screen="enrol">
  ${!r?'<div class="oz053-editor-body">':''}
  ${r?'':'<span class="oz46-screen-title oz47-inline-enrol" hidden>ENROL</span>'}
- ${gn('',`<div class="oz46-row"><span data-oz-copy="roles">${ui067Html("roles")}</span><div class="oz46-chips oz51-role-row">${roles}</div><button type="button" data-roles-popup class="oz46-more" data-oz-aria-copy="allRoles" aria-label="${ui067Html("allRoles")}">+</button></div>`)}
  ${n.authored?'':gn('',`<div class="oz46-row"><span data-oz-copy="mode">${ui067Html('mode')}</span>${Nf('mode',[['VIRTUAL',ui067('virtualMode'),'virtualMode'],['IRL',ui067('physicalMode'),'physicalMode']],t.mode)}</div>`)}
  ${gn('',`<div class="oz46-row"><input class="oz46-words" data-text="words" data-oz-placeholder-copy="whatInMind" placeholder="${ui067Html("whatInMind")}" value="${K(t.words)}"><button type="button" class="oz46-more" data-expand-words data-oz-aria-copy="openTextEditor" aria-label="${ui067Html("openTextEditor")}">⤢</button>${er('words','shareWords',t.share.words)}</div>`)}
  ${attrs?gn('',`<div class="oz46-row oz46-attributes"><div class="oz46-chips">${attrs}</div></div>`):''}
  ${gn('',expression('iam'))}${gn('',expression('want'))}${gn('',expression('emojis'))}
  ${!n.spot&&a?gn(ui067('myBadges'),`<div class="oz46-chips"><label class="oz-tile"><input type="checkbox" class="oz-tile-input" data-share-badge="${K(a.id)}" ${t.badge===a.id?'checked':''}>${K(a.outcome)}</label></div>`):''}
 
- ${g?gn('',`<div class="oz51-relevants-head"><span>MY RELEVANTS</span>${vc('data-relevants-enabled aria-label="Share my relevants"',t.relevantsEnabled!==false)}</div><div class="oz46-wrap" data-oz51-relevants>${g}</div>`):''}
+ ${g?gn('',`<div class="oz51-relevants-head"><span>${K(ozDisclosureText("myRelevants"))}</span>${vc(`data-relevants-enabled aria-label="${K(uiClosure("shareRelevants"))}"`,t.relevantsEnabled!==false)}</div><div class="oz46-wrap" data-oz51-relevants>${g}</div>`):''}
+ ${oz102EditorWing(t.roles,e.id,n.spot?'spot-editor':'topic-editor',n.key??n.label??'')}
  ${!r?'</div><div class="oz061-enrol-action-slot"></div>':''}
  ${!r||n.spot?`<div class="${r?'oz054-spot-visibility':'oz053-sticky'}"><div class="oz053-visibility" dir="${Ih().startsWith("he")?"rtl":"ltr"}"><span data-oz-copy="053.visibility">${K(ui053("visibility"))}</span>${Nf('presentation',[['anonymous',ui053('anonymous'),'053.anonymous'],['persona',e.name]],t.presentation)}</div>${n.spot?'':enrolPinChoices(t)}${!n.spot&&c?`<button type="button" id="topic-disconnect" class="e-quiet" data-oz-copy="053.disconnect">${K(ui053('disconnect'))}</button>`:''}</div>`:''}
  </div>`;
@@ -9351,19 +9778,21 @@ function Od(t, e, n, s, i) {
       a.traits[u] = c.checked ? [...new Set([...m, h])] : m.filter(g => g !== h), s(), u === "relationship" && pc(t, n);
     }
     if(c.hasAttribute('data-relevants-enabled')){
-      // Disabled groups contain no selected Relevants. Re-enabling is deliberate
-      // selection, never an implicit select-all of inherited private interests.
-      if(!c.checked||a.relevantsEnabled===false)a.relevants=[];
+      // Enabling the section never selects topics. Explicit choices survive a
+      // pause and rerender; ro() excludes them from publication while paused.
       a.relevantsEnabled=c.checked;
-      for(const input of t.querySelectorAll('[data-relevant]'))input.checked=a.relevants.includes(input.dataset.relevant);
+      for(const input of t.querySelectorAll('[data-relevant]')){
+        input.checked=a.relevants.includes(input.dataset.relevant);
+        input.disabled=!c.checked;
+      }
       s();return;
     }
     if(d&&c.checked&&a.relevantsEnabled===false){
-      a.relevants=[];a.relevantsEnabled=true;
+      a.relevantsEnabled=true;
       const master=t.querySelector('[data-relevants-enabled]');if(master)master.checked=true;
     }
     l && (a.share[l] = c.checked), d && (a.relevants = c.checked ? [...new Set([...a.relevants, d])] : a.relevants.filter(h => h !== d)), c.hasAttribute("data-share-badge") && (a.badge = c.checked ? c.dataset.shareBadge : void 0), (l || d || c.hasAttribute("data-share-badge")) && s();
-  }, t.addEventListener("click", o => {
+  };const editorClick = o => {
     const r = e(),
       a = o.target.closest("button");
     if (!r || !a) return;
@@ -9378,8 +9807,8 @@ function Od(t, e, n, s, i) {
       });
       return;
     }
-    if(a.hasAttribute('data-roles-popup')){oz46RolePopup(a,c.roles,values=>{if(e()?.draft===c){c.roles=values;s();}});const dlg=(a.closest('dialog')??document.getElementById('client-controls')).querySelector('dialog.oz46-dialog[open]');dlg?.addEventListener('close',()=>pc(t,n),{once:true});return;}
-    if(a.hasAttribute('data-expand-words')){const dlg=oz46Dialog(a,'What I have in mind',`<textarea class="e-textarea" aria-label="What I have in mind">${K(c.words)}</textarea>`,()=>{});const input=dlg.querySelector('textarea');input.oninput=()=>{if(e()?.draft===c){c.words=input.value;const field=t.querySelector('[data-text=words]');if(field)field.value=c.words;s();}};return;}
+
+    if(a.hasAttribute('data-expand-words')){const dlg=oz46Dialog(a,ui067('whatInMind'),`<textarea class="e-textarea" aria-label="${K(ui067('whatInMind'))}">${K(c.words)}</textarea>`,()=>{});const input=dlg.querySelector('textarea');input.oninput=()=>{if(e()?.draft===c){c.words=input.value;const field=t.querySelector('[data-text=words]');if(field)field.value=c.words;s();}};return;}
     const u = a.dataset.value ?? "";
     switch (a.dataset.field) {
       case "presentation":
@@ -9405,7 +9834,9 @@ function Od(t, e, n, s, i) {
         if (a.hasAttribute("data-advanced")) c.advanced = !c.advanced;else if (a.hasAttribute("data-clear")) c.roles = [];else if (a.hasAttribute("data-use-name")) c.personaName = l.name;else if (a.hasAttribute("data-use-identity")) c.gender = Si("gender", l.gender ?? ""), c.age = Si("age", l.age ?? ""), c.gender || (c.share.gender = !1), c.age || (c.share.age = !1);else return;
     }
     s(a.dataset.field === "presentation"), pc(t, n);
-  });
+  };
+  t.addEventListener('click',editorClick);
+  if(['topic-editor','spot-configure-fields'].includes(t.id))document.addEventListener('click',event=>{if(Ye().screen===(t.id==='topic-editor'?'enrol':'spot-configure')&&!t.contains(event.target)&&event.target.closest?.('[data-oz097-owner="'+t.id+'"]'))editorClick(event);});
 }
 
 const Db = ["name", "gender", "age"],
@@ -9420,6 +9851,20 @@ function Df(t, e) {
 const Pe = t => document.getElementById(t),
   bt = t => Pe(t);
 
+import {extraDisclosureText} from "./client-extra-copy.js";
+function ozDisclosureText(key) {
+  const locale = String(Ih() || 'en').toLowerCase().split('-')[0];
+  return (extraDisclosureText[locale] || extraDisclosureText.en)[key];
+}
+function ozDisclosureField(field) {
+  const labels = {"Shared persona name": ozDisclosureText("sharedPersonaName"),
+    "I AM": ui067("iAm"), "WHAT I WANT": ui067("iWant"), "MY EMOJIS": ui067("myEmojis"),
+    "My words": profileText("words"), "Gender": profileText("gender"), "Age group": profileText("age"),
+    "MY BADGES": ui067("myBadges"), "Public Persona badges": profileText("personaBadges"),
+    "Relationship type": profileText("relationship"), "Languages": profileText("languages"),
+    "Occupation": profileText("occupation"), "Skills / capabilities": profileText("capabilities")};
+  return Object.hasOwn(labels, field) ? labels[field] : field;
+}
 function Ub(t, e, n, s) {
   const i = () => t.owner;
   const text061 = key => {
@@ -9432,7 +9877,8 @@ function Ub(t, e, n, s) {
       pt:['OCULTAR','VISÍVEL','EDITAR','visitantes','membros visíveis agora','Detalhes do Spot','Não compartilhado'],
       ja:['非表示','表示','編集','訪問者','現在見えるメンバー','スポットの詳細','共有しない'],
       ko:['숨기기','보임','편집','방문자','현재 보이는 멤버','스팟 정보','공유 안 함'],
-      zh:['隐藏','可见','编辑','访客','当前可见成员','地点详情','未分享']
+      zh:['隐藏','可见','编辑','访客','当前可见成员','地点详情','未分享'],
+      de:["AUSBLENDEN","SICHTBAR","BEARBEITEN","Besucher","aktuell sichtbare Mitglieder","Spot-Details","Nicht geteilt"],fr:["MASQUER","VISIBLE","MODIFIER","visiteurs","membres actuellement visibles","Détails du Spot","Non partagé"],it:["NASCONDI","VISIBILE","MODIFICA","visitatori","membri attualmente visibili","Dettagli dello Spot","Non condiviso"],pl:["UKRYJ","WIDOCZNY","EDYTUJ","odwiedzający","obecnie widoczni członkowie","Szczegóły Spotu","Nieudostępnione"],uk:["ПРИХОВАТИ","ВИДИМО","РЕДАГУВАТИ","відвідувачі","зараз видимі учасники","Деталі Споту","Не поширено"],nl:["VERBERGEN","ZICHTBAAR","BEWERKEN","bezoekers","momenteel zichtbare leden","Spotdetails","Niet gedeeld"],el:["ΑΠΟΚΡΥΨΗ","ΟΡΑΤΟ","ΕΠΕΞΕΡΓΑΣΙΑ","επισκέπτες","μέλη που φαίνονται τώρα","Λεπτομέρειες Spot","Δεν κοινοποιείται"],cs:["SKRÝT","VIDITELNÉ","UPRAVIT","návštěvníci","právě viditelní členové","Podrobnosti Spotu","Nesdíleno"],sv:["DÖLJ","SYNLIG","REDIGERA","besökare","medlemmar som syns nu","Spotdetaljer","Delas inte"]
     };
     return (words[Ih().split('-')[0]]??words.en)[['hide','seen','edit','visitors','members','details','unshared'].indexOf(key)];
   };
@@ -9449,7 +9895,7 @@ function Ub(t, e, n, s) {
     visitor.hidden=!link?.author;
     if(link?.author){
       const value=e.visitorCount(N,owner);count061(visitor,value,text061('visitors'));
-      visitor.title=value===undefined?'Visitor count is unavailable until live observation is established.':'Current visits reported by compatible clients. Visitors remain anonymous.';
+      visitor.title=uiClosure(value===undefined?'visitorWait':'visitorLive');
     }
     members.hidden=!available;
     if(available){count061(members,(rows??w(N,owner)).filter(row=>s.current(row)).length,text061('members'));members.title=text061('members');}
@@ -9463,11 +9909,7 @@ function Ub(t, e, n, s) {
     radarZoom = 1,
     h = "",
     m = 0,
-    radarEntry = null, radarPin = "", browsePin = "", livePin = "";
-  function scopeFor(id) {
-    const pin = pins.resolve(id);
-    return pin ? [pin] : [];
-  }
+    radarEntry = null, defaultPin088 = "";
   function supportedRange(scope) {
     return Math.max(3, ...scope.map(pin => pin.geohash.length));
   }
@@ -9481,7 +9923,10 @@ function Ub(t, e, n, s) {
     } catch {}
     a = ["my","member"].includes(y.mode) ? y.mode : "online", c = y.view === "list" ? "list" : "radar";
     radarZoom = Number.isFinite(y.zoom) ? Math.max(radarZoomMin, Math.min(radarZoomMax, y.zoom)) : 1;
-    radarPin = y.radarPin ?? ""; browsePin = y.browsePin ?? ""; livePin = y.livePin ?? "";
+    // Migrate the legacy view preferences without assigning them discovery authority.
+    const scope = pins.enabled();
+    const preferred = [y.defaultPin, y.livePin, y.browsePin, y.radarPin];
+    defaultPin088 = preferred.find(id => scope.some(pin => pin.id === id)) ?? preferred.find(id => typeof id === "string" && id) ?? "";
     l = [3, 4, 5, 6].includes(y.range) ? y.range : 3;
     spotSort054 = ["activity","owner","abc"].includes(y.sort) ? y.sort : "activity";
   }
@@ -9496,7 +9941,7 @@ function Ub(t, e, n, s) {
       mode: a,
       view: c,
       sort: spotSort054,
-      range: l, radarPin, browsePin, livePin,
+      range: l, defaultPin: defaultPin088, radarPin: defaultPin088, browsePin: defaultPin088, livePin: defaultPin088,
       zoom: radarZoom
     }));
   }
@@ -9537,14 +9982,14 @@ function Ub(t, e, n, s) {
   function drawRadar() {
     const diameter = radarField.clientWidth;
     if (radarView.hidden || !radarState || !diameter) return;
-    const {spots, origin, ceiling, owner} = radarState;
+    const {spots, scope, ceiling, owner} = radarState;
     const locale = Ih(), {radar: copy} = clientExperienceText(locale);
     const numbers = new Intl.NumberFormat(locale, {maximumFractionDigits: 2});
     const contacts = spots.map(spot => ({spot, id: spot.id, ...e.info(spot)}));
     const markerSize = radarMarkerSize(diameter, contacts.length);
     radarField.style.setProperty('--radar-marker-size', markerSize + 'px');
     radarField.classList.toggle('oz-radar-dense', markerSize === 24);
-    const rings = radarLayout(contacts, origin?.geohash ?? '', {diameter, zoom: radarZoom, ceiling});
+    const rings = radarLayout(contacts, scope.map(pin => pin.geohash), {diameter, zoom: radarZoom, ceiling});
     const markers = [], rows = [], positions = [];
     for (const [ringIndex, ring] of rings.entries()) {
       const proximity = ring.precision ? `${copy[4]} · ${numbers.format(ring.precision)}` : copy[5];
@@ -9561,8 +10006,8 @@ function Ub(t, e, n, s) {
     }
     radarField.setAttribute('aria-label', copy[0]);
     const center = Pe('radar-center');
-    center.setAttribute('aria-label', [copy[6], origin?.name].filter(Boolean).join(' · '));
-    center.classList.toggle('oz-radar-centered', !!origin);
+    center.setAttribute('aria-label', scope.length ? pinViewText(locale).all : pinViewText(locale).none);
+    center.classList.toggle('oz-radar-centered', !!scope.length);
     updateRadarMarkup(radarRings, rings.map(ring =>
       `<span class="oz-radar-ring" data-precision="${ring.precision}" style="--ring-diameter:${(ring.radius * 2).toFixed(2)}px"></span>`).join(''));
     updateRadarMarkup(radarMarkers, markers.join(''));
@@ -9578,7 +10023,7 @@ function Ub(t, e, n, s) {
     Pe('radar-zoom-value').textContent = zoomLabel;
     Pe('radar-zoom-label').textContent = copy[1];
     Pe('radar-empty').hidden = !!positions.length;
-    Pe('radar-empty').textContent = copy[origin ? 2 : 3];
+    Pe('radar-empty').textContent = scope.length ? copy[2] : pinViewText(locale).none;
   }
 
   const pulse = Pe('network-pulse');
@@ -9651,12 +10096,12 @@ function Ub(t, e, n, s) {
     const p = bt("spot-topic-id").value,
       y = o.some(_ => _.id === p),
       C = Pe("spot-add-topic");
-    C.disabled = !p || y, C.textContent = y ? "Topic added" : "Add selected Topic";
+    C.disabled = !p || y, C.textContent = y ? uiClosure("topicAdded") : uiShell("addSelectedTopic");
   }
   Pe("spot-topic-id").addEventListener("change", I);
   function $() {
     I();
-    Pe("spot-tags").innerHTML = o.map(p => `<button type="button" data-remove-tag="${K(p.id)}" aria-label="Remove ${K(p.label)}">${K(p.label)} ×</button>`).join("");
+    Pe("spot-tags").innerHTML = o.map(p => `<button type="button" data-remove-tag="${K(p.id)}" aria-label="${K(ui053("remove"))} ${K(p.label)}">${K(p.label)} ×</button>`).join("");
   }
   Pe("spot-tags").onclick = p => {
     const y = p.target.closest("[data-remove-tag]")?.dataset.removeTag;
@@ -9687,7 +10132,7 @@ function Ub(t, e, n, s) {
       draft: L
     } : void 0;
   function F() {
-    Pe("spot-draft").querySelector(".v9-overline").textContent = v ? "SPOT SETTINGS" : "CREATE SPOT";
+    Pe("spot-draft").querySelector(".v9-overline").textContent = v ? uiShell("spotSettings") : uiShell("createSpot");
     Pe("spot-draft").querySelector("h2").textContent = v ? e.records.get(v)?.title ?? ui067("spot") : ui067("newSpot");
     Pe("spot-draft-actions").hidden = !!v;
     Pe("spot-edit-pending").hidden = !v || !e.pendingEdit?.(v,P?.id);
@@ -9703,7 +10148,7 @@ function Ub(t, e, n, s) {
   });
   function X(p, y = !1, C = !1) {
     const _ = new Map(t.interests.map(j => [fn(j), j.label]));
-    return [["Presentation", p.expression?.name ?? "Anonymous · Spot-scoped"], ...(y ? [["Peer identity", wc(C)], ["Privately addressable", "Direct Spot listeners can send an eligible INTRO."]] : []), ["Participation mode", p.mode], ["Roles", p.roles.map(jn).join(" · ") || "None"], ["MY RELEVANTS", p.relevants.map(j => _.get(j) ?? j).join(" · ") || "None"], ...Fs(p.expression).filter(([j]) => y || j !== "Public Persona badges")];
+    return [[ozDisclosureText("presentation"), p.expression?.name ?? ozDisclosureText("anonymous")], ...(y ? [[ozDisclosureText("peerIdentity"), ozDisclosureText(C ? "recognizable" : "contextScoped")], [ozDisclosureText("privatelyAddressable"), ozDisclosureText("introExplanation")]] : []), [ozDisclosureText("participationMode"), p.mode === "VIRTUAL" ? ui067("virtualMode") : p.mode === "IRL" ? ui067("physicalMode") : p.mode], [ozDisclosureText("roles"), p.roles.map(localizedRole).join(" · ") || ozDisclosureText("none")], [ozDisclosureText("myRelevants"), p.relevants.map(j => _.get(j) ?? j).join(" · ") || ozDisclosureText("none")], ...Fs(p.expression).filter(([j]) => y || j !== "Public Persona badges").map(([field, value]) => [ozDisclosureField(field), value])];
   }
   const ie = ["spot-draft-title", "spot-description", "spot-mode", "spot-scope", "spot-topic-search", "spot-topic-id"],
     ce = Pe("spot-configure-fields");
@@ -9725,12 +10170,12 @@ function Ub(t, e, n, s) {
     const p=te();if(!p)return;
     const state=e.edits054?.status(p.id,p.owner.id),pending=!!e.pendingEdit?.(p.id,p.owner.id);
     Pe("spot-configure-pending").hidden=!pending;
-    Pe("spot-configure-status").textContent=p.error??state?.error??(pending?(wt.status().some(server=>Bi(server.state))?"Changes pending":"Changes pending · offline"):"");
+    Pe("spot-configure-status").textContent=p.error??state?.error??(pending?(uiClosure(wt.status().some(server=>Bi(server.state))?"changesPending":"changesOffline")):"");
   }
   Od(ce,()=>{const p=te();return p?{actor:p.owner,draft:p.draft}:undefined;},fe,()=>{
     const p=te(),y=ae();if(!p||!y)return;
     const snapshot=bc(p.draft,p.owner),creator={snapshot,disclosure:ro(snapshot,snapshot.personaName??p.owner.name)};
-    if(!Mn(creator.disclosure,true)){p.error="Check the length and values of the selected fields.";we();return;}
+    if(!Mn(creator.disclosure,true)){p.error=ui067("checkSelectedFields");we();return;}
     p.error=undefined;e.edit(p.id,p.owner.id,{creator});we();
   },ct);
   function G() {
@@ -9804,7 +10249,7 @@ function Ub(t, e, n, s) {
       P = p, v = y.editing || "";
       spotPinId = typeof y.pinId === "string" ? y.pinId : (currentLink()?.pinId ?? "home");
       spotPinWorkspace = typeof y.pinWorkspace === "string" ? y.pinWorkspace : (currentLink()?.pinWorkspace ?? pins.workspaceId);
-      o = y.tags ?? [], r = y.spotExpression ?? {}, m++, $(), L = y.enrol ? On(y.enrol) : {...oo(p, t.interests),relevantsEnabled:false};
+      o = y.tags ?? [], r = y.spotExpression ?? {}, m++, $(), L = y.enrol ? On(y.enrol) : {...oo(p, t.interests),relevantsEnabled:true};
       const pending=v&&e.localEdit?.(v,p.id);
       if(pending?.creator)L=On(pending.creator.snapshot);
       for (const C of ie) C !== "spot-topic-id" && typeof y.values[C] == "string" && (bt(C).value = y.values[C]);
@@ -9938,7 +10383,8 @@ function Ub(t, e, n, s) {
   }, bt("spot-fine").onchange = x;
   function qe(p, y) {
     const C = i();
-    C && (O(y), v = "", spotPinId = pins.defaultId(), spotPinWorkspace = pins.workspaceId, o = [], r = {}, m++, $(), Pe("spot-draft-form").reset(), Pe("spot-topic-choice").hidden = !1, P = C, L = {...oo(C, t.interests),relevantsEnabled:false}, bt("spot-draft-title").value = p, F(), bt("spot-fine").checked = !1, Pe("spot-draft-owner").textContent = C.name, Pe("spot-result").textContent = "", me(), location.hash = "spot-draft", No("spot-draft", P?.id), x());
+    g();
+    C && (O(y), v = "", spotPinId = selectValidPinId(pins.enabled(), [defaultPin088]), spotPinWorkspace = pins.workspaceId, o = [], r = {}, m++, $(), Pe("spot-draft-form").reset(), Pe("spot-topic-choice").hidden = !1, P = C, L = {...oo(C, t.interests),relevantsEnabled:true}, bt("spot-draft-title").value = p, F(), bt("spot-fine").checked = !1, Pe("spot-draft-owner").textContent = C.name, Pe("spot-result").textContent = "", me(), location.hash = "spot-draft", No("spot-draft", P?.id), x());
   }
   Pe("anything-form").onsubmit = p => {
     p.preventDefault();
@@ -9965,6 +10411,7 @@ function Ub(t, e, n, s) {
     const valid=()=>M===intent&&i()?.id===intent.persona&&Ye().screen==="spot-draft"&&JSON.stringify(buildSpotIntent054(false)?.publication)===JSON.stringify(intent.publication);
     try{
       const id=await e.create(intent.publication,valid);
+      globalThis.OZGTM?.track("spot_created",{action:"create"});
       if(valid()){
         Fe.removeItem("oz.spot.draft."+intent.persona);
         Fe.removeItem("oz.spot.private."+intent.persona);
@@ -10008,7 +10455,7 @@ function Ub(t, e, n, s) {
     const pending=v&&e.localEdit?.(v,owner.id),publication=pending?.publication,descriptor=publication??e.descriptor(N);
     o=structuredClone(descriptor?.topics??[]);r=structuredClone(descriptor?.expression??{});
     spotPinId=publication?.pinId??link?.pinId??"";spotPinWorkspace=publication?.pinWorkspace??link?.pinWorkspace??"";
-    L=On(pending?.creator?.snapshot??record.creator?.snapshot??{...oo(owner,t.interests),relevantsEnabled:false});
+    L=On(pending?.creator?.snapshot??record.creator?.snapshot??{...oo(owner,t.interests),relevantsEnabled:true});
     if(!pending)for(const field of ["iam","want","emojis"])if(r[field]?.length){L[field]=[...r[field]];L.share[field]=true;L.oz46Overrides??={};L.oz46Overrides[field]=true;}
     bt("spot-draft-title").value=publication?.title??record.title;
     bt("spot-mode").value=publication?.mode??record.mode;
@@ -10020,8 +10467,10 @@ function Ub(t, e, n, s) {
     if(p)requestAnimationFrame(()=>Pe("spot-draft-enrol-title").focus());
   }
   Pe("spot-update").onclick = () => Ke(), Pe("spot-configure-action").onclick = () => {
-    location.hash = Bg(N), requestAnimationFrame(() => Pe("spot-configure").querySelector("h2")?.focus());
-  }, Pe("spot-withdraw").onclick = () => void e.withdraw(N, i()?.id ?? "").then(()=>x()).catch(p => ct(p.message)), Pe("spot-retry").onclick = () => e.retry(N);
+    const actor=i(),link=actor&&e.relation(N,actor.id);
+    if(Ye().screen!=='spot-detail'||!link?.grant||!link.saved||link.deleted||!['participant','observer'].includes(link.state))return;
+    location.hash=Bg(N);requestAnimationFrame(()=>Pe('spot-configure').querySelector('h2')?.focus());
+  }, Pe("spot-withdraw").onclick = () => {const owner=i();if(!owner||Pe("spot-withdraw").disabled||Pe("spot-withdraw").hidden)return;oz101NetworkFeedback();void e.withdraw(N, owner.id).then(()=>x()).catch(p => ct(p.message));}, Pe("spot-retry").onclick = () => e.retry(N);
   function U() {
     const p = e.memory.get(N);
     !p || !i() || Ye().screen !== "spot-detail" || n({
@@ -10065,19 +10514,55 @@ function Ub(t, e, n, s) {
       dialog061.classList.add('oz061-spot-expression-dialog');
     };
   }
+  let spotSendBusy084=false;
+  const spotCurrent084=(owner,id)=>i()?.id===owner&&N===id&&Ye().screen==='spot-detail'&&Ye().id===id;
+  function spotRecipient084(owner,row){
+    const address=mt.contactAddress(owner,row.peerKey);
+    return address&&{...address,owner,spot:true};
+  }
+  async function sendSpot084(owner,id,address,stillEligible=()=>true){
+    if(spotSendBusy084||!spotCurrent084(owner,id))return false;
+    spotSendBusy084=true;
+    try{
+      if(e.pendingEdit(id,owner)){await e.edits054.flush(e.edits054.key(id,owner));await e.edits054.settle(id,owner);}
+      if(!spotCurrent084(owner,id)||!stillEligible())throw Error(ui067('conversationUnavailable'));
+      const current=e.descriptor(id);
+      if(!current||!await _0(current))throw Error(ui067('spotUnavailable'));
+      const conversation=mt.conversation(owner,address.id);
+      if(!spotCurrent084(owner,id)||!stillEligible()||!conversation?.canSend||conversation.requestId!==address.requestId)throw Error(ui067('conversationUnavailable'));
+      await mt.chat(owner,conversation.id,'message',{text:current.title,spot:{descriptor:structuredClone(current)}},conversation.requestId);
+      return true;
+    }catch(error){ct(Fn(error));return false;}
+    finally{spotSendBusy084=false;}
+  }
+  Pe('spot-people').addEventListener('click',async event=>{
+    const button=event.target.closest('button[data-spot-send]');
+    if(!button)return;
+    event.preventDefault();event.stopPropagation();
+    const owner=i()?.id,id=N,card=button.closest('[data-peer-context]');
+    if(!owner||button.dataset.owner!==owner||!card||button.disabled)return;
+    const address={id:button.dataset.spotSend,requestId:button.dataset.requestId};
+    const eligible=()=>w(id,owner).some(row=>row.context===card.dataset.peerContext&&canonical053(owner,row.peerKey)===canonical053(owner,card.dataset.peerKey)&&(()=>{const fresh=spotRecipient084(owner,row);return fresh?.id===address.id&&fresh.requestId===address.requestId;})());
+    button.disabled=true;
+    try{if(await sendSpot084(owner,id,address,eligible)&&spotCurrent084(owner,id))Gr(owner,address.id);}
+    finally{button.disabled=false;}
+  });
   Pe('spot-share').onclick=async()=>{
-    const owner=i(),id=N;if(!owner||Ye().screen!=='spot-detail')return;
-    try{if(e.pendingEdit(id,owner.id)){await e.edits054.flush(e.edits054.key(id,owner.id));await e.edits054.settle(id,owner.id);}}catch(error){ct(error.message);return;}
-    const descriptor=e.descriptor(id);if(!descriptor||i()?.id!==owner.id||N!==id||Ye().screen!=='spot-detail')return;
-    const now=Date.now(),order=chat=>{const presence=window.OZPeers?.presence(owner.id,chat.peerKey);return {key:chat.peerKey,name:Tt(chat),online:!!presence?.online,at:presence?.at??chat.lastSeen};};
-    const rows=mt.conversations(owner.id).filter(chat=>chat.canSend).sort((a,b)=>oz45PeerOrder(order(a),order(b),now));
+    const owner=i()?.id,id=N;if(!owner||!spotCurrent084(owner,id))return;
+    const descriptor=e.descriptor(id);if(!descriptor)return;
+    const now=Date.now(),order=chat=>{const presence=window.OZPeers?.presence(owner,chat.peerKey);return {key:chat.peerKey,name:Tt(chat),online:!!presence?.online,at:presence?.at??chat.lastSeen};};
+    const rows=mt.conversations(owner).filter(chat=>chat.canSend).sort((a,b)=>oz45PeerOrder(order(a),order(b),now));
     const dialog=oz46Dialog(Pe('spot-share'),ui067('shareSpot'),`<p><bdi>${K(descriptor.title)}</bdi></p><div class="oz54-spot-share-contacts">${rows.map(chat=>$u(chat,'share-spot')).join('')||`<p class="ozpc-empty">${ui067Html("noShareContacts")}</p>`}</div>`,async(button,layer)=>{
-      if(button.dataset.pc!=='share-spot'||button.disabled)return;
-      if(i()?.id!==owner.id||N!==id||Ye().screen!=='spot-detail'){layer.close();return;}
-      const conversation=mt.conversation(owner.id,button.dataset.id);
-      if(!conversation?.canSend||conversation.requestId!==button.dataset.requestId)return;
-      button.disabled=true;
-      try{const current=e.descriptor(id);if(!current||!await _0(current))throw Error(ui067("spotUnavailable"));await mt.chat(owner.id,conversation.id,'message',{text:current.title,spot:{descriptor:structuredClone(current)}},conversation.requestId);layer.close();Gr(owner.id,conversation.id);}catch(error){ct(error.message);button.disabled=false;}
+      if(button.dataset.pc!=='share-spot'||button.getAttribute('aria-disabled')==='true')return;
+      if(!spotCurrent084(owner,id)){layer.close();return;}
+      const address={id:button.dataset.id,requestId:button.dataset.requestId};
+      button.setAttribute('aria-disabled','true');
+      try{
+        if(await sendSpot084(owner,id,address,()=>layer.open)){
+          if(layer.open)layer.close();
+          if(spotCurrent084(owner,id))Gr(owner,address.id);
+        }
+      }finally{button.removeAttribute('aria-disabled');}
     });
   };
   let modeBusy054=false;
@@ -10089,14 +10574,15 @@ function Ub(t, e, n, s) {
     modeBusy054=true;button.disabled=true;
     try{
       if(mode==='observer'){
-        if(link?.state==='participant')await e.setState(id,owner.id,'observer');
+        if(link?.state==='participant'){oz101NetworkFeedback();await e.setState(id,owner.id,'observer');}
         else e.observe(id,owner.id);
       }else if(mode==='participant'&&link?.state!=='participant'){
         const pending=e.localEdit(id,owner.id)?.creator;
         const creator=pending??link?.grant;
         if(!creator){U();return;}
         if(!Mn(creator.disclosure,true))throw Error(ui067("checkSpotVisibility"));
-        await e.join(id,owner.id,creator,()=>i()?.id===owner.id&&N===id&&Ye().screen==='spot-detail');
+        oz101NetworkFeedback();await e.join(id,owner.id,creator,()=>i()?.id===owner.id&&N===id&&Ye().screen==='spot-detail');
+        globalThis.OZGTM?.track('spot_joined',{action:'join'});
       }
     }catch(error){ct(error.message);}finally{modeBusy054=false;x();}
   }, Pe("spot-delete").onclick = async () => {
@@ -10120,36 +10606,68 @@ function Ub(t, e, n, s) {
   const oz51PinDialog=Pe('oz51-pin-dialog'), oz51PinButton=Pe('oz51-pin-switch');
   function oz51SelectPin(value){
     if (!pins.resolve(value)) return;
-    livePin=browsePin=radarPin=value; radarZoom=1;k();x();
+    g();
+    if (defaultPin088 !== value) { defaultPin088 = value; k(); }
+    // The default is a placement preference, not a filter or a network state.
+    Pe("live-view-pin").value = Pe("spot-view-pin").value = value;
+    oz51DrawPinBar();
   }
   function oz51PinSelector(){const screen=Ye().screen;return screen==='live'||(Q('device').hasAttribute('data-oz-hud')&&screen!=='spots')?Pe('live-view-pin'):Pe('spot-view-pin');}
   function oz51DrawPinBar(){
-    const select=oz51PinSelector(), option=select.selectedOptions[0];
+    const select=oz51PinSelector(),option=select.selectedOptions[0],current=option?.value??'';
     Pe('oz51-current-pin').textContent=option?.textContent??pinViewText(Ih()).none;
-    oz51PinButton.dataset.selected=String(!!option?.value);
-    oz51PinButton.title=option?.textContent??'';
-    oz51PinButton.setAttribute('aria-label', [pinViewText(Ih()).pins, option?.textContent].filter(Boolean).join(' · '));
-    Pe('oz51-pin-title').textContent=select===Pe('spot-view-pin')&&c==='radar'?pinViewText(Ih()).radar:pinViewText(Ih()).pins;
+    oz51PinButton.dataset.selected=String(!!current);
+    oz51PinButton.title=ux093('defaultPin')+' · '+(option?.textContent??'');
+    oz51PinButton.setAttribute('aria-label',oz51PinButton.title);
+    let label=oz51PinButton.querySelector('.oz93-pin-label');
+    if(!label){label=document.createElement('small');label.className='oz93-pin-label';Pe('oz51-current-pin').before(label);}
+    label.textContent=ux093('defaultPin');
+    const manager=Pe('oz51-pin-edit');manager.title=ux093('managePins');manager.setAttribute('aria-label',ux093('managePins'));
+    Pe('oz51-pin-title').textContent=ux093('defaultPin');
+    const editAll=oz51PinDialog.querySelector('[data-pin-edit]');editAll.textContent=ux093('managePins');
+    let add=oz51PinDialog.querySelector('[data-pin-add]');
+    if(!add){add=document.createElement('button');add.type='button';add.setAttribute('data-pin-add','');editAll.before(add);}
+    add.textContent='＋ '+ux093('addPin');
+    let note=oz51PinDialog.querySelector('.oz93-pin-note');
+    if(!note){note=document.createElement('p');note.className='oz93-pin-note';Pe('oz51-pin-options').before(note);}
+    note.textContent=ux093('discoveryNote');
+    let search=oz51PinDialog.querySelector('[data-hud094-pin-search]');
+    if(!search){search=document.createElement('input');search.type='search';search.dataset.hud094PinSearch='';search.addEventListener('input',()=>{for(const row of Pe('oz51-pin-options').children)row.hidden=!row.textContent.toLocaleLowerCase().includes(search.value.trim().toLocaleLowerCase());});Pe('oz51-pin-options').before(search);}
+    search.placeholder=({en:'Search Pins',he:'חיפוש נעיצות',ru:'Поиск меток',es:'Buscar pines',pt:'Buscar Pins',hi:'पिन खोजें',ja:'ピンを検索',ko:'핀 검색',zh:'搜索图钉',de:'Pins suchen',fr:'Rechercher des Pins',it:'Cerca Pin',pl:'Szukaj pinów',uk:'Пошук пінів',nl:'Pins zoeken',el:'Αναζήτηση Pins',cs:'Hledat piny',sv:'Sök Pins'})[Ih().split('-')[0]]??'Search Pins';search.setAttribute('aria-label',pinViewText(Ih()).pins);
+    oz51PinDialog.querySelector('[data-close]').setAttribute('aria-label',ui067('close'));
+    if(oz51PinButton.dataset.defaultPin!==current){oz51PinButton.dataset.defaultPin=current;window.dispatchEvent(new Event('oz:default-pin'));}
     if(!oz51PinDialog.open)return;
-    const options=Pe('oz51-pin-options'), signature=JSON.stringify([...select.options].map(o=>[o.value,o.textContent,o.selected]));
+    const options=Pe('oz51-pin-options'),saved=pins.list(),signature=JSON.stringify([Ih(),current,saved.map(pin=>[pin.id,pin.name,pin.enabled,pin.location,pins.resolve(pin.id)?.geohash])]);
     if(options.dataset.draw===signature)return;
-    options.dataset.draw=signature;options.replaceChildren(...[...select.options].map(option=>{
-      const button=document.createElement('button');button.type='button';button.dataset.pinView=option.value;button.setAttribute('aria-pressed',String(option.selected));button.textContent=option.textContent;button.disabled=!pins.enabled().length;return button;
+    options.dataset.draw=signature;options.replaceChildren(...saved.map(pin=>{
+      const row=document.createElement('div');row.className='oz93-pin-choice';
+      const button=document.createElement('button');button.type='button';button.dataset.pinView=pin.id;button.setAttribute('aria-pressed',String(pin.id===current));button.disabled=!pin.enabled||!pins.resolve(pin.id);
+      const name=document.createElement('bdi');name.textContent=pin.name;
+      const state=document.createElement('small'),live=pins.resolve(pin.id);
+      state.textContent=!pin.enabled?ux093('paused'):!live?ux093('configurePin'):[pin.location?.city,pin.location?.country].filter(Boolean).join(' · ')||live.geohash;
+      const mark=document.createElement('span');mark.className='hud094-pin-mark';mark.textContent=pin.id===current?'✓':live?'·':'○';mark.setAttribute('aria-hidden','true');
+      button.append(name,state,mark);
+      const edit=document.createElement('button');edit.type='button';edit.dataset.pinConfigure=pin.id;edit.textContent=ux093('editPin');edit.setAttribute('aria-label',ux093('editPin')+' · '+pin.name);
+      row.append(button,edit);row.hidden=!!search.value&&!row.textContent.toLocaleLowerCase().includes(search.value.trim().toLocaleLowerCase());return row;
     }));
   }
-  function oz51EditPins(){
+  function oz51EditPins(id,adding=false){
     const origin=location.hash||'#live';if(oz51PinDialog.open)oz51PinDialog.close();
+    if(id||adding){window.dispatchEvent(new CustomEvent('oz:pin-edit-context',{detail:{id,anchor:oz51PinButton}}));return;}
+    if(location.hash==='#area')return;
     location.hash='#area';history.replaceState({...history.state,ozAreaReturn:origin},'');
   }
   oz51PinButton.onclick=()=>{
     const anchor=oz51PinButton.getBoundingClientRect();
     oz51PinDialog.style.setProperty('--quick-right', (window.innerWidth-anchor.right)+'px');
     oz51PinDialog.style.setProperty('--oz-pin-bottom', (window.innerHeight-anchor.top+6)+'px');
-    oz51PinDialog.showModal();oz51PinButton.setAttribute('aria-expanded','true');oz51DrawPinBar();anchorHud068Dialog(oz51PinDialog,oz51PinButton);
+    if(oz51PinDialog.open){oz51PinDialog.close();return;}
+    const search=oz51PinDialog.querySelector('[data-hud094-pin-search]');if(search){search.value='';Pe('oz51-pin-options').dataset.draw='';}
+    showHudSelector(oz51PinDialog,oz51PinButton);oz51PinButton.setAttribute('aria-expanded','true');oz51DrawPinBar();
   };
-  oz51PinDialog.addEventListener('close',()=>{oz51PinButton.setAttribute('aria-expanded','false');if(Ye().screen==='live'||Ye().screen==='spots'||Q('device').hasAttribute('data-oz-hud'))oz51PinButton.focus({preventScroll:true});});
-  oz51PinDialog.onclick=event=>{const button=event.target.closest('button');if(!button)return;if(button.hasAttribute('data-pin-view')){oz51SelectPin(button.dataset.pinView);oz51PinDialog.close();}else if(button.hasAttribute('data-pin-edit'))oz51EditPins();else if(button.hasAttribute('data-close'))oz51PinDialog.close();};
-  Pe('oz51-pin-edit').onclick=oz51EditPins;
+  oz51PinDialog.addEventListener('close',()=>{oz51PinButton.setAttribute('aria-expanded','false');if(document.getElementById('pin-editor')?.open)return;if(Ye().screen==='live'||Ye().screen==='spots'||Q('device').hasAttribute('data-oz-hud'))oz51PinButton.focus({preventScroll:true});});
+  oz51PinDialog.onclick=event=>{const button=event.target.closest('button');if(!button||button.disabled)return;if(button.hasAttribute('data-pin-view')){oz51SelectPin(button.dataset.pinView);oz51PinDialog.close();}else if(button.hasAttribute('data-pin-configure'))oz51EditPins(button.dataset.pinConfigure);else if(button.hasAttribute('data-pin-add'))oz51EditPins(null,true);else if(button.hasAttribute('data-pin-edit'))oz51EditPins();else if(button.hasAttribute('data-close'))oz51PinDialog.close();};
+  Pe('oz51-pin-edit').onclick=()=>oz51EditPins();
   function x() {
     Pe("spot-resume").hidden = true;
     if(P?.id===i()?.id&&v){Pe("spot-edit-pending").hidden=!e.pendingEdit?.(v,P.id);const pending=e.edits054?.status(v,P.id);if(pending?.error)Pe("spot-result").textContent=pending.error;}
@@ -10164,35 +10682,32 @@ function Ub(t, e, n, s) {
     const y = i()?.id ?? "", allPins = pins.enabled(), labels = pinViewText(Ih()),text054=spotText054(Ih());
     const {live: liveText} = clientExperienceText(Ih());
     const radar = c === "radar" && a === "online";
-    const liveScreen=p.screen==="live"||p.screen==="spots";
+    const liveScreen=p.screen==="live"||p.screen==="spots"||!!p.liveAround;
     Pe('live-tabs').hidden=!liveScreen;Pe('live-actions').hidden=!liveScreen;
     pulse.hidden=p.screen!=='live'||!y;
     radarView.hidden=p.screen!=='spots'||!radar;
     Pe('browse-spot-results').hidden=!radarView.hidden;
-    Pe('oz54-list-controls').hidden=!liveScreen||p.screen==='spots'&&radar;
+    Pe('oz54-list-controls').hidden=!!p.liveAround||!liveScreen||p.screen==='spots'&&radar;
     Pe('live-now-controls').hidden=p.screen!=='live';
     Pe('spot-online-controls').hidden=p.screen!=='spots'||a!=='online'||radar;
     Pe('spot-radar-range').hidden=p.screen!=='spots'||!radar;
     Pe('spots').dataset.view=radar?'radar':'list';
     Pe('live-now').setAttribute('aria-pressed',String(p.screen==='live'));
-    for(const [index,node] of [...Pe('live-tabs').querySelectorAll('[data-live-label]')].entries())node.textContent=liveText[index];
+    const aroundCopy=geoTopicCopy(Ih())[0],liveAround=Pe('live-around-topics');if(liveAround.textContent!==aroundCopy)liveAround.textContent=aroundCopy;if(liveAround.getAttribute('aria-pressed')!==String(!!p.liveAround))liveAround.setAttribute('aria-pressed',String(!!p.liveAround));
+    for(const [index,key] of ['now','member','online','radar','create','my'].entries()){const node=Pe('live-tabs').querySelector(`[data-live-label="${key}"]`)??Pe('spot-create').querySelector(`[data-live-label="${key}"]`);if(node)node.textContent=liveText[index];}
     for(const button of Pe('live-tabs').querySelectorAll('[data-spot-mode]'))button.setAttribute('aria-pressed',String(p.screen==='spots'&&button.dataset.spotMode===(radar?'radar':a)));
     for(const button of Pe('oz54-list-controls').querySelectorAll('[data-spot-sort]')){button.textContent=text054[button.dataset.spotSort];button.setAttribute('aria-pressed',String(button.dataset.spotSort===spotSort054));}
-    // Migrate legacy All Pins/empty/stale choices only when real Pins exist.
-    // Preserve a valid saved selection; synchronise all three view selectors.
-    // Never persist an empty selection during asynchronous Pin startup.
+    // Preserve the valid default; never persist an empty selection while Pins load.
     if (allPins.length) {
-      const preferred = p.screen === "spots" ? (radar ? [radarPin,browsePin,livePin] : [browsePin,livePin,radarPin]) : [livePin,browsePin,radarPin];
-      const current = selectValidPinId(allPins, preferred);
-      if (livePin !== current || browsePin !== current || radarPin !== current) {
-        livePin=browsePin=radarPin=current; radarZoom=1; k();
-      }
+      const current = selectValidPinId(allPins, [defaultPin088]);
+      if (defaultPin088 !== current) { defaultPin088 = current; k(); }
     }
-    const selectedView = renderViewSelector(Pe("spot-view-pin"),Pe("spot-view-pin-label"),allPins,radar ? radarPin : browsePin,labels,radar);
-    const liveSelected=renderViewSelector(Pe("live-view-pin"),Pe("live-view-pin-label"),allPins,livePin,labels);
+    renderViewSelector(Pe("spot-view-pin"),Pe("spot-view-pin-label"),allPins,defaultPin088,labels);
+    renderViewSelector(Pe("live-view-pin"),Pe("live-view-pin-label"),allPins,defaultPin088,labels);
     oz51DrawPinBar();
     Pe("around-pin-label").textContent = labels.near;
-    const liveScope = scopeFor(liveSelected), browseScope = scopeFor(selectedView), radarOrigin = browseScope[0];
+    // Discovery is the union of all enabled Pins. Only explicit range controls filter it.
+    const liveScope = allPins, browseScope = allPins;
     const _ = f(l,browseScope);
     for(const item of e.activity){
       if(item.owner&&item.owner!==y||item.event&&item.event.action!=='upsert')continue;
@@ -10227,7 +10742,7 @@ function Ub(t, e, n, s) {
       Je = !liveScope.length ? labels.none : !Ge ? labels.offline : Ne.includes("subscribed") ? labels.noSpots : Ne.includes("rejected") ? labels.rejected : labels.connecting;
     if (p.screen === "spots") {
       const Y = a === "online",
-        he = Y ? e.onlineSpots(_, y,Date.now(),browseScope).filter(spot=>radar||!oz54OwnSpot(e,spot,y)&&!oz54MemberSpot(e,spot,y)) : e.saved(y).filter(spot=>(a==='my'?oz54OwnSpot(e,spot,y):!oz54OwnSpot(e,spot,y)&&oz54MemberSpot(e,spot,y))&&(!selectedView||e.inRange(spot,0,browseScope)||(e.relation(spot.id,y)?.pinWorkspace===pins.workspaceId&&e.relation(spot.id,y)?.pinId===selectedView)));
+        he = Y ? e.onlineSpots(_, y,Date.now(),browseScope).filter(spot=>radar||!oz54OwnSpot(e,spot,y)&&!oz54MemberSpot(e,spot,y)) : e.saved(y).filter(spot=>a==='my'?oz54OwnSpot(e,spot,y):!oz54OwnSpot(e,spot,y)&&oz54MemberSpot(e,spot,y));
       const ve = Pe("spot-range"),rangeHost=Pe(radar?'spot-radar-range':'spot-online-controls');
       if(ve.parentElement!==rangeHost)rangeHost.append(ve);
       const maxDigits = supportedRange(browseScope);
@@ -10239,7 +10754,7 @@ function Ub(t, e, n, s) {
       if(ve.dataset.draw!==rangeHTML){ve.innerHTML=rangeHTML;ve.dataset.draw=rangeHTML;}
       ve.setAttribute('aria-label',text054.range+' · '+text054.coverage);
       if (radar) {
-        radarState = {spots: he, origin: radarOrigin, ceiling: b(_), owner: y};
+        radarState = {spots: he, scope: browseScope, ceiling: b(_), owner: y};
         drawRadar();
       } else de('browse-spot-results', Se(he, !Y));
       const paths = new Set(browseScope.map(pin => "/oz/geohash/" + pin.geohash.slice(0,_)));
@@ -10253,7 +10768,7 @@ function Ub(t, e, n, s) {
       const saved = e.saved(y);
       const ve = saved.filter(spot => {
         const link = e.relation(spot.id,y);
-        return link?.state === "participant" && !e.pinHeld(link) && (!livePin || !pins.resolve(livePin) || e.inRange(spot,0,liveScope));
+        return link?.state === "participant" && !e.pinHeld(link);
       });
       de("live-active-spots", Se(ve) || `<p class="oz-people-empty">${ui067Html("noActiveSpots")}</p>`);
       if (y) {
@@ -10263,9 +10778,9 @@ function Ub(t, e, n, s) {
       }
       const Ae = e.activity.filter(xe => {
         const Re = e.memory.get(xe.id);
-        return Re && (!xe.owner || xe.owner === y) && (!xe.event || xr(xe.event, y)) && e.viewable(Re, y) && ((!livePin || !pins.resolve(livePin)) && !Y || e.inRange(Re,Y ? 4 : 0,liveScope));
+        return Re && (!xe.owner || xe.owner === y) && (!xe.event || xr(xe.event, y)) && e.viewable(Re, y) && (!Y || e.inRange(Re,4,liveScope));
       }).slice(0, 12);
-      de("live-spot-activity", Ae.map(xe => `<p><time>${K(new Date(xe.at).toLocaleTimeString())}</time> ${K(e.info(e.memory.get(xe.id)).title)} · ${K(xe.text)}</p>`).join("") || (Y ? '<p class="oz-people-empty">No recent Spot activity in this area.</p>' : '<p class="oz-people-empty">No recent Spot activity.</p>'));
+      de("live-spot-activity", Ae.map(xe => `<p><time>${K(new Date(xe.at).toLocaleTimeString())}</time> ${K(e.info(e.memory.get(xe.id)).title)} · ${K(xe.text)}</p>`).join("") || `<p class="oz-people-empty">${K(emptyStateText(Ih(), Y ? 'noRecentInArea' : 'noRecent'))}</p>`);
     } else pulseView = undefined;
     queueMicrotask(()=>paint054(true));
     e.visitView(p.screen==='spot-detail'?N:undefined,y);
@@ -10296,7 +10811,27 @@ function Ub(t, e, n, s) {
     Pe('spot-details').hidden=!(rt?.description||rt?.topics?.length||spotIcons.length);
     Pe('spot-details-label').textContent=text061('details');
     Pe("spot-membership").hidden = !_e || !et?.descriptor;
-    const member=!!Me?.grant&&!!Me?.saved&&['participant','observer'].includes(Me.state);
+    Pe('spot-membership').setAttribute('aria-label',ui067('mode'));
+    const member=!!Me?.grant&&!!Me?.saved&&!Me.deleted&&!Me.imported&&['participant','observer'].includes(Me.state);
+    const roleSnapshot=member?(e.localEdit(N,y)?.creator?.snapshot??Me.grant.snapshot):null;
+    const spotVisitor=!!_e&&!!et?.descriptor&&!member&&!!i();
+    oz93RoleSummary('oz93-spot-roles',Pe('spot-people'),roleSnapshot?.roles??(spotVisitor?oz103SpotDraft(i(),N):[]),roleId=>{
+      const spotId=N,actor=i(),route=Ye();if(route.screen!=='spot-detail'||route.id!==spotId||actor?.id!==y)return;
+      if(!member){oz102ChangeRole(oz103SpotDraft(actor,spotId),roleId,values=>{oz103SetSpotDraft(actor,spotId,values);x();});return;}
+      const link=e.relation(spotId,y),fence=link?.identity?.token??link?.author?.token??'';
+      if(!link?.grant||!link.saved||link.deleted||!['participant','observer'].includes(link.state))return;
+      // The same existing role picker and queued Spot edit used by configuration.
+      // Re-read the latest snapshot at every selection to preserve pending edits.
+      oz102ChangeRole((e.localEdit(spotId,y)?.creator?.snapshot??link.grant.snapshot).roles,roleId,values=>{
+        const current=e.relation(spotId,y),active=Ye();
+        if(active.screen!=='spot-detail'||active.id!==spotId||i()?.id!==y||!current?.grant||!current.saved||current.deleted||!['participant','observer'].includes(current.state)||(current.identity?.token??current.author?.token??'')!==fence)return;
+        const draft=On(e.localEdit(spotId,y)?.creator?.snapshot??current.grant.snapshot);draft.roles=values;
+        const snapshot=bc(draft,i()),creator={snapshot,disclosure:ro(snapshot,snapshot.personaName??i().name)};
+        if(!Mn(creator.disclosure,true)){ct(ui067('checkSelectedFields'));return;}
+        try{e.edit(spotId,y,{creator});}catch(error){ct(error?.message??ui067('checkSelectedFields'));}
+      });
+    },!!_e&&!!et?.descriptor&&(member||spotVisitor),spotVisitor);
+    Pe('spot-membership').hidden=!member||!_e||!et?.descriptor;
     const eye=Pe('spot-eye');eye.hidden=!_e;renderMembership061(eye,member,dt);
     for (const Y of Pe("spot-membership").querySelectorAll("button")) {
       const he = Y.dataset.spotState,
@@ -10307,13 +10842,15 @@ function Ub(t, e, n, s) {
     }
     const enrol=Pe("spot-enrol");
     enrol.hidden=member||!_e||!et?.descriptor;
-    enrol.textContent=ui053("join");
-    enrol.title=ui053("join")+" · "+(rt?.title??"");
+    const spotActionCopy082=({...extraAppCopy.spotActions,en:['JOIN SPOT','LEAVE SPOT'],he:['הצטרפות לספוט','עזיבת ספוט'],ru:['ВСТУПИТЬ В СПОТ','ПОКИНУТЬ СПОТ'],es:['UNIRSE AL SPOT','SALIR DEL SPOT'],pt:['ENTRAR NO SPOT','SAIR DO SPOT'],hi:['स्पॉट से जुड़ें','स्पॉट छोड़ें'],ja:['スポットに参加','スポットから退出'],ko:['스팟 참여','스팟 나가기'],zh:['加入地点','退出地点']})[Ih().split('-')[0]]??['JOIN SPOT','LEAVE SPOT'];
+    enrol.textContent=spotActionCopy082[0];
+    enrol.title=spotActionCopy082[0]+" · "+(rt?.title??"");
+    Pe("spot-withdraw").textContent=spotActionCopy082[1];
     const St = wt.status().some(Y => ["READY", "RESTORING", "CONNECTED"].includes(Y.state) && Y.subscriptions.some(he => he.topic === N && he.status === "acknowledged"));
-    Pe("spot-join-scope").textContent = e.pinHeld(Me) ? spotPinText('paused') : !Ge?'Offline':'';
+    Pe("spot-join-scope").textContent = e.pinHeld(Me) ? spotPinText('paused') : !Ge?ui067('networkOffline'):'';
     Pe("spot-outcome").textContent = _e ? Me?.recoveryState ? "Restored " + Me.recoveryState + " intent · review before reconnecting" : Me?.imported ? "Imported · review before publishing" : "" : "No Spot details available for this Persona.";
     Pe("spot-update").hidden = !(Me?.author || Me?.imported && !et?.descriptor) || !!Me?.deleted;
-    Pe("spot-update").textContent = Me?.imported ? ui067("createFromCopy") : text061("edit");
+    Pe("spot-update").textContent = Me?.imported ? ui067("createFromCopy") : text061("edit")+' · '+text061('details');
     Pe("spot-configure-action").textContent = '⚙ '+text061('edit');
     Pe("spot-configure-action").title = ui067('editParticipation',{spot: rt?.title ?? ui067('thisSpot')});
     Pe("spot-configure-action").hidden = !member;
@@ -10331,6 +10868,7 @@ function Ub(t, e, n, s) {
       context: Y.context,
       at: Y.lastSeen,
       owner: y,
+      send: et?.descriptor && spotRecipient084(y,Y),
       historical: Y.historical || Y.left || Y.event.action === "withdraw",
       subtitle: Y.left ? 'Previously here' : Y.historical ? 'Previously here' : ''
     })}</div>`).join("") : `<p class="oz-people-empty">${ui067Html("noOneHere")}</p>`)+'</div>');
@@ -10398,6 +10936,7 @@ function Ub(t, e, n, s) {
     });
   }
   window.addEventListener("oz:language", x);
+  window.addEventListener("oz:private-change", event => {if(event.detail?.owner===i()?.id&&Ye().screen==='spot-detail')x();});
   return pins.addEventListener("change", x), Xs.addEventListener("change", x), t.addEventListener("topic", x), t.addEventListener("profile", x), t.addEventListener("owner", x), s.addEventListener("change", x), ee(), Ee.addEventListener("change", x), e.addEventListener("change", x), x(), {
     refreshHudPin: oz51DrawPinBar,
     back(p) {
@@ -10591,7 +11130,18 @@ function enrolPinText(key) {
     he: {pins:"נעיצות", audience:"קהל לפי אזור", none:"ללא פרסום גאוגרפי", unavailable:"לא זמינה", missing:"נעיצה שהוסרה", all:"בחירת נעיצות", select:"יש לבחור נעיצה פעילה להרשמה זו.", area:"יש להפעיל או להציב נעיצה לפני ההתחברות.", done:"סיום", paused:"מושהה", levels:["מרחב","מחוז","אזור מקומי","שכונה"]},
     ru: {pins:"Метки", audience:"География публикации", none:"Без географической публикации", unavailable:"недоступна", missing:"Удалённая метка", all:"Выбрать метки", select:"Выберите активную метку для участия.", area:"Включите или установите метку для подключения.", done:"Готово", paused:"Приостановлено", levels:["Регион","Район","Местность","Квартал"]}
   };
+  Object.assign(strings, {"es": {"pins": "Pines", "audience": "Audiencia geográfica", "none": "Sin publicación geográfica", "unavailable": "no disponible", "missing": "Pin eliminado", "all": "Elegir pines", "select": "Elige un Pin activo para esta inscripción.", "area": "Activa o coloca un Pin antes de conectar.", "done": "Listo", "paused": "En pausa", "levels": ["Región", "Distrito", "Local", "Barrio"]}, "pt": {"pins": "Pins", "audience": "Público geográfico", "none": "Sem publicação geográfica", "unavailable": "indisponível", "missing": "Pin removido", "all": "Escolher Pins", "select": "Selecione um Pin ativo para esta inscrição.", "area": "Ative ou posicione um Pin antes de conectar.", "done": "Concluído", "paused": "Pausado", "levels": ["Região", "Distrito", "Local", "Bairro"]}, "hi": {"pins": "पिन", "audience": "भौगोलिक दर्शक", "none": "भौगोलिक प्रकाशन नहीं", "unavailable": "उपलब्ध नहीं", "missing": "हटाया गया पिन", "all": "पिन चुनें", "select": "इस नामांकन के लिए एक सक्रिय पिन चुनें।", "area": "कनेक्ट करने से पहले पिन सक्रिय करें या लगाएं।", "done": "पूर्ण", "paused": "रोका गया", "levels": ["क्षेत्र", "जिला", "स्थानीय", "पड़ोस"]}, "ja": {"pins": "ピン", "audience": "地理的な公開範囲", "none": "地理的な公開なし", "unavailable": "利用不可", "missing": "削除されたピン", "all": "ピンを選択", "select": "この参加登録に使用する有効なピンを選択してください。", "area": "接続する前にピンを有効にするか設置してください。", "done": "完了", "paused": "一時停止", "levels": ["地域", "地区", "ローカル", "近隣"]}, "ko": {"pins": "핀", "audience": "지리적 공개 대상", "none": "지리적 공개 없음", "unavailable": "사용 불가", "missing": "삭제된 핀", "all": "핀 선택", "select": "이 참여에 사용할 활성 핀을 선택하세요.", "area": "연결하기 전에 핀을 활성화하거나 배치하세요.", "done": "완료", "paused": "일시 중지", "levels": ["지역", "구역", "로컬", "동네"]}, "zh": {"pins": "图钉", "audience": "地理受众", "none": "不进行地理发布", "unavailable": "不可用", "missing": "已移除的图钉", "all": "选择图钉", "select": "请选择一个已启用的图钉用于此次加入。", "area": "连接前请启用或放置图钉。", "done": "完成", "paused": "已暂停", "levels": ["区域", "地区", "本地", "街区"]}, "de": {"pins": "Pins", "audience": "Geografische Zielgruppe", "none": "Keine geografische Veröffentlichung", "unavailable": "nicht verfügbar", "missing": "Entfernter Pin", "all": "Pins auswählen", "select": "Wähle einen aktiven Pin für diese Teilnahme.", "area": "Aktiviere oder setze einen Pin, bevor du dich verbindest.", "done": "Fertig", "paused": "Pausiert", "levels": ["Region", "Bezirk", "Lokal", "Nachbarschaft"]}, "fr": {"pins": "Pins", "audience": "Audience géographique", "none": "Aucune publication géographique", "unavailable": "indisponible", "missing": "Pin supprimé", "all": "Choisir les Pins", "select": "Choisis un Pin actif pour cette inscription.", "area": "Active ou place un Pin avant de te connecter.", "done": "Terminé", "paused": "En pause", "levels": ["Région", "District", "Local", "Quartier"]}, "it": {"pins": "Pin", "audience": "Pubblico geografico", "none": "Nessuna pubblicazione geografica", "unavailable": "non disponibile", "missing": "Pin rimosso", "all": "Scegli i Pin", "select": "Seleziona un Pin attivo per questa iscrizione.", "area": "Attiva o posiziona un Pin prima di connetterti.", "done": "Fatto", "paused": "In pausa", "levels": ["Regione", "Distretto", "Locale", "Quartiere"]}, "pl": {"pins": "Piny", "audience": "Odbiorcy według obszaru", "none": "Brak publikacji geograficznej", "unavailable": "niedostępny", "missing": "Usunięty Pin", "all": "Wybierz Piny", "select": "Wybierz aktywny Pin dla tego uczestnictwa.", "area": "Włącz lub umieść Pin przed połączeniem.", "done": "Gotowe", "paused": "Wstrzymano", "levels": ["Region", "Dzielnica", "Lokalnie", "Okolica"]}, "uk": {"pins": "Піни", "audience": "Географічна аудиторія", "none": "Без географічної публікації", "unavailable": "недоступний", "missing": "Видалений Пін", "all": "Обрати Піни", "select": "Оберіть активний Пін для цієї реєстрації.", "area": "Увімкніть або розмістіть Пін перед підключенням.", "done": "Готово", "paused": "Призупинено", "levels": ["Регіон", "Район", "Місцевість", "Околиці"]}, "nl": {"pins": "Pins", "audience": "Geografisch publiek", "none": "Geen geografische publicatie", "unavailable": "niet beschikbaar", "missing": "Verwijderde Pin", "all": "Pins kiezen", "select": "Kies een actieve Pin voor deze aanmelding.", "area": "Activeer of plaats een Pin voordat je verbinding maakt.", "done": "Gereed", "paused": "Gepauzeerd", "levels": ["Regio", "District", "Lokaal", "Buurt"]}, "el": {"pins": "Pins", "audience": "Γεωγραφικό κοινό", "none": "Χωρίς γεωγραφική δημοσίευση", "unavailable": "μη διαθέσιμο", "missing": "Pin που αφαιρέθηκε", "all": "Επιλογή Pins", "select": "Επίλεξε ένα ενεργό Pin για αυτή τη συμμετοχή.", "area": "Ενεργοποίησε ή τοποθέτησε ένα Pin πριν συνδεθείς.", "done": "Τέλος", "paused": "Σε παύση", "levels": ["Περιφέρεια", "Περιοχή", "Τοπικά", "Γειτονιά"]}, "cs": {"pins": "Piny", "audience": "Geografické publikum", "none": "Bez geografického zveřejnění", "unavailable": "nedostupný", "missing": "Odebraný Pin", "all": "Vybrat Piny", "select": "Pro tuto účast vyberte aktivní Pin.", "area": "Před připojením aktivujte nebo umístěte Pin.", "done": "Hotovo", "paused": "Pozastaveno", "levels": ["Region", "Okres", "Místní", "Sousedství"]}, "sv": {"pins": "Pinnar", "audience": "Geografisk målgrupp", "none": "Ingen geografisk publicering", "unavailable": "inte tillgänglig", "missing": "Borttagen Pin", "all": "Välj Pinnar", "select": "Välj en aktiv Pin för detta deltagande.", "area": "Aktivera eller placera en Pin innan du ansluter.", "done": "Klart", "paused": "Pausad", "levels": ["Region", "Distrikt", "Lokalt", "Grannskap"]}});
   return (strings[Ih().split("-")[0]] ?? strings.en)[key];
+}
+// Preserve explicitly reviewed subsets from earlier releases. New JOINs use a
+// dynamic all-Pin scope; changing a display Pin never modifies this binding.
+function topicPinBinding081(record) {
+  const pinWorkspace=pins.workspaceId;
+  const pinMode=!record || (record.pinWorkspace===pinWorkspace && record.pinMode==='all' && !record.requiresAuthorization) ? 'all' : 'custom';
+  return {pinWorkspace,pinMode,pinIds:pinMode==='all'?pins.enabled().map(pin=>pin.id):Ee.pinSelection(record,true)};
+}
+function allPinsLabel081() {
+  return ({en:'All Pins',he:'כל הנעיצות',ru:'Все метки',es:'Todos los pines',pt:'Todos os pinos',hi:'सभी पिन',ja:'すべてのピン',ko:'모든 핀',zh:'所有图钉',de:"Alle Pins",fr:"Tous les Pins",it:"Tutti i Pin",pl:"Wszystkie Piny",uk:"Усі Піни",nl:"Alle Pins",el:"Όλα τα Pin",cs:"Všechny Piny",sv:"Alla Pins"})[Ih().split('-')[0]]??'All Pins';
 }
 function enrolPinChoices(draft, all=false) {
   const selected = Ee.pinSelection(draft);
@@ -10602,9 +11152,10 @@ function enrolPinChoices(draft, all=false) {
     const label = name + (available?"":" · "+enrolPinText("unavailable"));
     return `<button type="button" class="e-chip${on?" on":""}" data-enrol-pin="${K(id)}" aria-pressed="${on}" title="${K(label)}" ${!on && !available?"disabled":""}><bdi>${K(label)}</bdi></button>`;
   };
-  if (all) return '<div class="oz46-wrap">'+ids.map(button).join("")+'</div>';
-  const more=ids.length>3?`<button type="button" class="oz46-more" data-enrol-pins-more aria-haspopup="dialog" aria-label="${K(enrolPinText("all"))}">+${ids.length-3}</button>`:"";
-  return `<div class="oz46-row oz49-enrol-pins" dir="${Ih().startsWith("he")?"rtl":"ltr"}"><span>${K(enrolPinText("pins"))}</span><div class="oz46-wrap">${ids.slice(0,3).map(button).join("")}</div>${more}</div>`;
+  const allOn=draft.pinWorkspace===pins.workspaceId && draft.pinMode==='all';
+  const allButton=`<button type="button" class="e-chip${allOn?' on':''}" data-enrol-all-pins aria-pressed="${allOn}">${K(allPinsLabel081())}</button>`;
+  if (all) return '<div class="oz46-wrap">'+allButton+ids.map(button).join("")+'</div>';
+  return `<div class="oz46-row oz49-enrol-pins oz101-pin-choices" dir="${Ih().startsWith("he")?"rtl":"ltr"}"><span>${K(enrolPinText("pins"))}</span><div class="oz46-wrap">${allButton}${ids.map(button).join("")}</div></div>`;
 }
 function enrolPinAudience(draft) {
   const selected=Ee.pinSelection(draft);
@@ -10647,13 +11198,15 @@ class Zx {
       this.syncPresentation();
     });
     const s = () => this.syncPresentation();
-    Ee.addEventListener("change", s), n.addEventListener("change", s), Q("topic-tune").onclick = () => this.open(), Q("v9-enrol-action").onclick = () => this.open(), Q("topic-unenrol").onclick = () => this.disconnect(), this.enrolButton.onclick = () => this.initialEnrol(), topicEdits053.addEventListener("change",s), Q("topic-save").onclick = () => void this.toggleSaved(), this.editor.onclick = i => void this.click(i), Od(this.editor, () => {
+    document.addEventListener('click',event=>{if(Ye().screen==='enrol'&&!this.editor.contains(event.target)&&event.target.closest?.('[data-oz097-owner="topic-editor"],#topic-disconnect'))void this.click(event);});
+    Ee.addEventListener("change", s), n.addEventListener("change", s), Q("topic-tune").onclick = () => this.open(), Q("v9-enrol-action").onclick = () => this.open(), Q("topic-unenrol").onclick = () => this.disconnect(), this.enrolButton.onclick = () => this.initialEnrol(), topicEdits053.addEventListener("change",()=>{s();const owner=this.ws.owner,topic=this.ws.selected;if(owner&&topic&&oz097TopicCurrent(owner,topic))oz47RenderTopicBar(owner,topic,true);window.dispatchEvent(new Event('oz:participation-pending'));}), Q("topic-save").onclick = () => void this.toggleSaved(), this.editor.onclick = i => void this.click(i), Od(this.editor, () => {
       const i = this.ws.owner;
       return i && this.draft && !this.busy ? {
         actor: i,
         draft: this.draft
       } : void 0;
-    }, () => this.paint(), () => {this.rememberEditor();this.queueEdit();}, i => this.msg(i)), e.addEventListener("profile", () => {
+    }, () => this.paint(), () => {this.rememberEditor();this.queueEdit();
+    }, i => this.msg(i)), e.addEventListener("profile", () => {
       this.expanded && this.paint();
     });
   }
@@ -10669,7 +11222,7 @@ class Zx {
   async disconnect(){
     const owner=this.ws.owner, topic=this.ws.selected,grant=owner&&topic&&Ee.record(owner.id,topic);
     if(this.busy||!grant?.intended)return;
-    this.busy=true;
+    this.busy=true;oz101NetworkFeedback();
     try{
       await topicEdits053.disconnect(grant,current=>Ee.disconnect(owner.id,topic,current.revision));
       this.ws.privateTopics.clearDraft(owner,topic);
@@ -10689,12 +11242,15 @@ class Zx {
         const revision=this.spots.descriptor(spot.id)?.revision;
         if(!revision)throw Error("Waiting for current Spot details.");
         await this.spots.join(spot.id,owner.id,{snapshot,disclosure:ro(snapshot,snapshot.personaName??owner.name)},()=>current()&&this.spots.descriptor(spot.id)?.revision===revision);
-        rememberEnrolExpressions(owner.id,snapshot);
+        globalThis.OZGTM?.track("spot_joined",{action:"join"});
+        rememberEnrolExpressions(owner.id,snapshot);oz103SpotDrafts.delete(JSON.stringify([owner.id,spot.id]));
         if(current()){this.close();location.hash=Ds(spot.id);}
       }else{
         if(!enrolPinAudience(snapshot).some(pin=>pin.cell))throw Error(enrolPinText("select"));
         const revision=Ee.record(owner.id,topic)?.revision??0, identity=await Ee.prepareIdentity(owner.id,topic);
         await Ee.enrol(owner.id,topic,fields,revision,current,identity,snapshot);
+        oz100Prejoin.delete(oz100PrejoinKey(owner,topic));
+        globalThis.OZGTM?.track("topic_enrolled",{action:"enrol"});
         rememberEnrolExpressions(owner.id,snapshot);
         this.ws.privateTopics.clearDraft(owner,topic);Fe.removeItem("oz.enrol.editor."+owner.id);
         if(current()){this.msg("");this.close();}
@@ -10730,13 +11286,12 @@ class Zx {
     this.scope = !e && s ? JSON.stringify([n.id, s.source, s.key]) : "";
     if (i?.intended) this.draft = topicEditorSnapshot(i);
     else if (spotGrant) this.draft = On(spotGrant.snapshot);
-    else if (e) this.draft = oo(n, this.ws.interests);
-    else this.draft = newTopicEditorSnapshot(n, this.ws.interests);
-    if (!i?.intended && !spotGrant) this.draft.relevantsEnabled = false;
-    this.draft.relevantsEnabled===false && (this.draft.relevants=[]), !e && !i?.intended && s?.source === "semantic" && (this.draft.badge = pd(n.id, s.key)?.id), !e && Object.assign(this.draft,{
-      pinWorkspace:pins.workspaceId,
-      pinIds:i ? Ee.pinSelection(oz47PendingSnapshot(i)??i,true) : pins.defaultId() ? [pins.defaultId()] : []
-    }), this.expanded = !0, this.rememberEditor(), this.paint(), location.hash = "enrol", history.replaceState({
+    else if (e) {this.draft = oo(n, this.ws.interests);this.draft.roles=[...oz103SpotDraft(n,e.id)];}
+    else {this.draft = newTopicEditorSnapshot(n, this.ws.interests);
+      const prospective=oz100PrejoinDraft(n,s);this.draft.presentation=prospective.presentation;this.draft.roles=[...prospective.roles];
+    }
+    if (!i?.intended && !spotGrant) { this.draft.relevantsEnabled = true; this.draft.relevants = []; }
+    !e && !i?.intended && s?.source === "semantic" && (this.draft.badge = pd(n.id, s.key)?.id), !e && Object.assign(this.draft,topicPinBinding081(i?.intended?oz47PendingSnapshot(i)??i:undefined)), this.expanded = !0, this.rememberEditor(), this.paint(), location.hash = "enrol", history.replaceState({
       ...history.state,
       ozSpotEnrolReturn: e ? Ds(e.id) : void 0
     }, ""), requestAnimationFrame(() => {
@@ -10770,9 +11325,7 @@ class Zx {
       const i = s.target,
         o = s.spot,
         r = o && this.spots.descriptor(o.id);
-      return o && (!r || this.spots.relation(o.id, n.id)?.deleted) || !o && (!i || i.key !== this.ws.selected?.key || i.source !== this.ws.selected?.source) || (o ? r.revision : Ee.record(n.id, i)?.revision ?? 0) !== s.revision ? !1 : (this.spot = o, this.scope = o ? "" : JSON.stringify([n.id, i.source, i.key]), this.expanded = !0, this.draft = On(s.draft), this.draft.relevantsEnabled===false && (this.draft.relevants=[]), !o && Object.assign(this.draft,{
-        pinWorkspace:pins.workspaceId, pinIds:Ee.pinSelection(s.draft,true)
-      }), this.paint(), e === "review" && (history.replaceState(history.state, "", "#enrol"), window.dispatchEvent(new HashChangeEvent("hashchange", {
+      return o && (!r || this.spots.relation(o.id, n.id)?.deleted) || !o && (!i || i.key !== this.ws.selected?.key || i.source !== this.ws.selected?.source) || (o ? r.revision : Ee.record(n.id, i)?.revision ?? 0) !== s.revision ? !1 : (this.spot = o, this.scope = o ? "" : JSON.stringify([n.id, i.source, i.key]), this.expanded = !0, this.draft = On(s.draft), !o && Object.assign(this.draft,topicPinBinding081(s.draft)), this.paint(), e === "review" && (history.replaceState(history.state, "", "#enrol"), window.dispatchEvent(new HashChangeEvent("hashchange", {
         oldURL: location.href,
         newURL: location.href
       }))), !0);
@@ -10783,6 +11336,9 @@ class Zx {
   close() {
     const e = this.spot;
     const active=this.ws.owner&&this.ws.selected&&Ee.record(this.ws.owner.id,this.ws.selected);
+    if(!this.spot&&!active?.intended&&this.ws.owner&&this.ws.selected&&this.draft&&this.scope===oz100PrejoinKey(this.ws.owner,this.ws.selected)){
+      oz100Prejoin.set(this.scope,{presentation:this.draft.presentation,roles:[...this.draft.roles]});
+    }
     if (this.ws.owner && Fe.removeItem("oz.enrol.editor." + this.ws.owner.id), this.spot = void 0, this.draft = void 0, this.expanded = !1, this.paint(), Ye().screen === "enrol") {
       const n = this.ws.selected;
       location.hash = e ? Ds(e.id) : n ? $n(n) : "#explore";
@@ -10806,7 +11362,7 @@ class Zx {
       key: n.id,
       label: n.title
     } : s, this.ws.interests, !!(!n && s && Ee.canUpdate(e.id, s)), n ? "Direct Spot listeners · persistent participation" : Ee.state(e.id, s), !1, !n && s?.source === "semantic" ? pd(e.id, s.key) : void 0, a), !a && !n && s && this.ws.privateTopics.readDraft(e, s) && this.editor.querySelector(".oz46-screen-title")?.insertAdjacentHTML("afterend", '<button class="e-quiet oz46-resume" data-resume>Resume ★</button>');
-    this.editor.querySelector('.oz061-enrol-action-slot')?.append(this.enrolButton);
+    (Q('device').hasAttribute('data-oz-hud')?Q('v9-enrol-head'):this.editor.querySelector('.oz061-enrol-action-slot'))?.append(this.enrolButton);
     this.syncPresentation();
   }
   syncPresentation() {
@@ -10832,24 +11388,27 @@ class Zx {
       i = this.spot ? void 0 : this.ws.selected,
       o = this.ws.owner;
     if (!(!n || !s || !o || this.busy)) {
-      if (i && (n.dataset.enrolPin || n.hasAttribute("data-enrol-pins-more"))) {
-        const toggle = id => {
+      if (i && (n.dataset.enrolPin || n.hasAttribute("data-enrol-all-pins") || n.hasAttribute("data-enrol-pins-more"))) {
+        const toggle = (id,selectAll=false) => {
           if (this.draft!==s || this.spot || this.ws.owner?.id!==o.id) return;
-          const ids=Ee.pinSelection(s);
-          if (!ids.includes(id) && !pins.resolve(id)) return;
+          const ids=Ee.pinSelection(s), enabled=pins.enabled().map(pin=>pin.id);
+          if (!selectAll && !ids.includes(id) && !pins.resolve(id)) return;
+          const next=selectAll?enabled:ids.includes(id)?ids.filter(item=>item!==id):[...ids,id];
           s.pinWorkspace=pins.workspaceId;
-          s.pinIds=ids.includes(id)?ids.filter(item=>item!==id):[...ids,id];
+          s.pinMode=selectAll || (enabled.length>0 && enabled.every(pin=>next.includes(pin)))?'all':'custom';
+          s.pinIds=s.pinMode==='all'?enabled:next;
           this.rememberEditor();this.queueEdit();
         };
-        if (n.dataset.enrolPin) {
-          toggle(n.dataset.enrolPin); this.paint();
-          this.editor.querySelector('[data-enrol-pin="'+CSS.escape(n.dataset.enrolPin)+'"]')?.focus({preventScroll:true});
+        const selector=button=>button.hasAttribute('data-enrol-all-pins')?'[data-enrol-all-pins]':'[data-enrol-pin="'+CSS.escape(button.dataset.enrolPin)+'"]';
+        if (n.dataset.enrolPin || n.hasAttribute('data-enrol-all-pins')) {
+          toggle(n.dataset.enrolPin,n.hasAttribute('data-enrol-all-pins')); this.paint();
+          this.editor.querySelector(selector(n))?.focus({preventScroll:true});
         } else {
           const dialog=oz46Dialog(n,enrolPinText("all"),enrolPinChoices(s,true),(button,layer)=>{
-            if (!button.dataset.enrolPin) return;
-            toggle(button.dataset.enrolPin);
+            if (!button.dataset.enrolPin && !button.hasAttribute('data-enrol-all-pins')) return;
+            toggle(button.dataset.enrolPin,button.hasAttribute('data-enrol-all-pins'));
             layer.querySelector(".oz46-dialog-body").innerHTML=enrolPinChoices(s,true);
-            layer.querySelector('[data-enrol-pin="'+CSS.escape(button.dataset.enrolPin)+'"]')?.focus({preventScroll:true});
+            layer.querySelector(selector(button))?.focus({preventScroll:true});
           });
           dialog.dir=Ih().startsWith("he")?"rtl":"ltr";
           dialog.querySelector("[data-oz46-close]").textContent=enrolPinText("done");
@@ -10874,7 +11433,7 @@ class Zx {
         try {
           const r = this.ws.privateTopics.readDraft(o, i);
           if (!r || r.revision !== (Ee.record(o.id, i)?.revision ?? 0)) throw Error();
-          this.draft = On(r.draft), this.draft.relevantsEnabled===false && (this.draft.relevants=[]), Object.assign(this.draft,{pinIds:Ee.pinSelection(r.draft,true),pinWorkspace:pins.workspaceId}), this.rememberEditor(), this.paint();
+          this.draft = On(r.draft), Object.assign(this.draft,topicPinBinding081(r.draft)), this.rememberEditor(), this.paint();
         } catch {
           this.msg("The effective grant changed. Start from its current fields.");
         }
@@ -10923,7 +11482,7 @@ function ih(t) {
       s = kh(e, n),
       i = n.filter(r => !s.some(a => a.id === r)).map(r => ({
         id: r,
-        label: lu(e, r)
+        label: ['gender','age','relationship'].includes(e) ? Fc(e, r) : lu(e, r)
       })),
       o = r => {
         const a = n.includes(r.id),
@@ -10934,9 +11493,9 @@ function ih(t) {
           value: r.id
         }, !1, !a && !!(c || l));
       };
-    return `<fieldset class="oz-identity-field"><legend>${K(Yn[e])}</legend>${pn([...s.filter(r => r.id !== Ms), ...i].map(o).join(""), !1, !0)}
-      ${e === "gender" ? `<span class="oz-pick-kind">Participant kind</span>${pn(o(J0("gender", Ms)), !1, !0)}${n.length ? `<small class="pf-empty">${n.includes(Ms) ? "Clear AI to choose a gender." : "Clear your gender to choose AI."}</small>` : ""}` : ""}
-      ${e === "relationship" && En(n) ? `<small role="alert">${K(En(n))}</small>` : ""}</fieldset>`;
+    return `<fieldset class="oz-identity-field"><legend>${K(profileFacetName(e))}</legend>${pn([...s.filter(r => r.id !== Ms), ...i].map(o).join(""), !1, !0)}
+      ${e === "gender" ? `<span class="oz-pick-kind">${K(profileText("participantKind"))}</span>${pn(o(fixedUiOption("gender", J0("gender", Ms))), !1, !0)}${n.length ? `<small class="pf-empty">${n.includes(Ms) ? K(fixedNotice(Ih(), "clearAI")) : K(fixedNotice(Ih(), "clearGender"))}</small>` : ""}` : ""}
+      ${e === "relationship" && En(n) ? `<small role="alert">${K(fixedValidationMessage(Ih(), En(n)))}</small>` : ""}</fieldset>`;
   }).join("");
 }
 
@@ -11489,7 +12048,7 @@ class n1 {
     this[e]++, s && this.issues.add(n, s);
   }
   summary() {
-    return this.restored + " restored · " + this.unchanged + " unchanged · " + this.skipped + " skipped · " + this.conflict + " conflicts" + (this.held ? " · " + this.held + (this.held === 1 ? " requires" : " require") + " device authorization" : "") + (this.issues.count ? ". " + this.issues.text() : "");
+    return uiClosure("restoreSummary",{restored:this.restored,unchanged:this.unchanged,skipped:this.skipped,conflict:this.conflict}) + (this.held ? " · " + uiClosure("deviceAuthorization",{count:this.held}) : "") + (this.issues.count ? ". " + this.issues.text() : "");
   }
 }
 
@@ -12214,7 +12773,7 @@ function h1(t) {
     m = Q("persona-import-cancel");
   function g(w = !1) {
     for (const I of ["persona-export-all", "persona-export", "persona-show-export", "persona-import"]) Q(I).disabled = l;
-    u.disabled = l || !o.value.trim(), u.textContent = w ? "Restoring…" : "Restore", h.disabled = l, m.disabled = l, o.readOnly = l;
+    u.disabled = l || !o.value.trim(), u.textContent = w ? uiClosure("restoring") : uiShell("restore"), h.disabled = l, m.disabled = l, o.readOnly = l;
   }
   o.addEventListener("input", () => {
     r.textContent = "", g();
@@ -12222,12 +12781,12 @@ function h1(t) {
     l && w.preventDefault();
   });
   function f() {
-    s.value = a, Q("persona-export-help").textContent = c + ". Select all to copy the complete text.", n.showModal(), s.setSelectionRange(0, 0);
+    s.value = a, Q("persona-export-help").textContent = c + ". " + uiShell("copyExport"), n.showModal(), s.setSelectionRange(0, 0);
   }
   async function b(w) {
     const I = await b0(t, w),
       $ = t1(I, w),
-      P = (w ? t.owners.find(L => L.id === w)?.name ?? "Persona" : "All Personas") + " · " + I.records.length + " records · " + $.status + (I.issues.count ? " · " + I.issues.text() : "");
+      P = (w ? t.owners.find(L => L.id === w)?.name ?? "Persona" : uiClosure("allPersonas")) + " · " + uiClosure("recordCount",{count:I.records.length}) + " · " + uiClosure($.status) + (I.issues.count ? " · " + I.issues.text() : "");
     return {
       text: JSON.stringify($, null, 2),
       description: P
@@ -12236,16 +12795,16 @@ function h1(t) {
   async function k(w) {
     if (l) return;
     const I = d;
-    l = !0, g(), e.textContent = w ? "Preparing " + (t.owner?.name ?? "Persona") + "’s export…" : "Preparing all Personas’ private memory…";
+    l = !0, g(), e.textContent = w ? uiClosure("preparingPersona",{name:t.owner?.name ?? "Persona"}) : uiClosure("preparingAll");
     try {
       const $ = b(w),
         v = p1($.then(N => N.text)),
         P = await $,
         L = await v;
       if (I !== d) return;
-      a = P.text, c = P.description, e.textContent = c + (L ? " · Copied." : " · Clipboard unavailable. Use Show export to copy.");
+      a = P.text, c = P.description, e.textContent = c + " · " + uiClosure(L ? "copied" : "clipboardUnavailable");
     } catch {
-      I === d && (e.textContent = "Could not prepare the export." + (a ? " The previous export is still available." : ""));
+      I === d && (e.textContent = uiClosure("exportFailed") + (a ? " " + uiClosure("previousExport") : ""));
     } finally {
       l = !1, g();
     }
@@ -12258,14 +12817,14 @@ function h1(t) {
     l = !0, g();
     try {
       if (!a) {
-        e.textContent = "Preparing all Personas’ private memory…";
+        e.textContent = uiClosure("preparingAll");
         const I = await b();
         if (w !== d) return;
         a = I.text, c = I.description, e.textContent = c;
       }
       f();
     } catch {
-      w === d && (e.textContent = "Could not display the export.");
+      w === d && (e.textContent = uiClosure("displayFailed"));
     } finally {
       l = !1, g();
     }
@@ -12285,23 +12844,23 @@ function h1(t) {
     try {
       const I = await navigator.clipboard.readText();
       if (!i.open || l || o.value !== w) return;
-      o.value = I, r.textContent = I.trim() ? "" : "The clipboard contains no text.";
+      o.value = I, r.textContent = I.trim() ? "" : uiClosure("clipboardEmpty");
     } catch {
-      r.textContent = "Paste directly into the text box.";
+      r.textContent = uiClosure("pasteDirect");
     }
     g(), o.focus();
   }, Q("persona-import-confirm").onclick = async () => {
     if (!l) {
-      l = !0, g(!0), r.textContent = "Reading records…";
+      l = !0, g(!0), r.textContent = uiClosure("readingRecords");
       try {
         const w = o.value,
           I = new n1(),
           $ = await a1(w, I);
         if (!$.length) {
-          r.textContent = "No recoverable records. " + I.summary();
+          r.textContent = uiClosure("noRecoverable") + " " + I.summary();
           return;
         }
-        r.textContent = "Restoring " + $.length + " backup records…";
+        r.textContent = uiClosure("restoringRecords",{count:$.length});
         const v = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(w)),
           P = Array.from(new Uint8Array(v), A => A.toString(16).padStart(2, "0")).join(""),
           L = await Ah(async () => {
@@ -12319,7 +12878,7 @@ function h1(t) {
         } catch {}
         history.replaceState(null, "", L || "#live"), location.reload();
       } catch (w) {
-        r.textContent = w.message || "Restore interrupted. Paste the same JSON to continue.";
+        r.textContent = w.message || uiClosure("restoreInterrupted");
       } finally {
         l = !1, g();
       }
@@ -12336,7 +12895,7 @@ function h1(t) {
 }
 
 function Dc(t, e) {
-  return t.length ? t.map(n => `<span class="pf-chip">${K(e.find(s => s.id === n)?.label ?? n)}</span>`).join("") : '<span class="pf-empty">Not set</span>';
+  return t.length ? t.map(n => `<span class="pf-chip">${K(e.find(s => s.id === n)?.label ?? n)}</span>`).join("") : `<span class="pf-empty">${K(profileText("notSet"))}</span>`;
 }
 
 function w0(t, e, n, s, i, o = 32, r) {
@@ -12345,31 +12904,32 @@ function w0(t, e, n, s, i, o = 32, r) {
     l = r ? c ? zn(r) : kh(r, s) : n,
     d = [...l, ...s.filter(w => !l.some(I => I.id === w)).map(w => ({
       id: w,
-      label: r && !c ? lu(r, w) : w + " (saved earlier)"
+      label: r && !c ? (['gender','age','relationship'].includes(r) ? Fc(r, w) : lu(r, w)) : w + " " + profileDialog("savedEarlier")
     }))],
     u = document.createElement("dialog");
-  u.className = "pf-dialog", u.setAttribute("aria-label", e), u.innerHTML = `<header><strong>${K(e)}</strong><button type="button" data-close aria-label="Cancel">✕</button></header>
-    <input type="search" placeholder="Search ${K(e.toLowerCase())}" aria-label="Search ${K(e)}">
-    <div class="pf-selected" aria-label="Selected"></div><div class="pf-options"></div>
-    <footer><button type="button" data-clear>Clear</button><button type="button" data-close>Cancel</button><button type="button" class="pf-primary" data-done>Done</button></footer>`;
+  u.className = "pf-dialog", u.setAttribute("aria-label", e), u.innerHTML = `<header><strong>${K(e)}</strong><button type="button" data-close aria-label="${K(profileDialog("cancel"))}">✕</button></header>
+    <input type="search" placeholder="${K(profileDialog("search", {field:e}))}" aria-label="${K(profileDialog("search", {field:e}))}">
+    <div class="pf-selected" aria-label="${K(profileDialog("selected"))}"></div><div class="pf-options"></div>
+    <footer><button type="button" data-clear>${K(profileDialog("clear"))}</button><button type="button" data-close>${K(profileDialog("cancel"))}</button><button type="button" class="pf-primary" data-done>${ui067Html("done")}</button></footer>`;
   const h = u.querySelector("input"),
     m = u.querySelector(".pf-selected"),
     g = u.querySelector(".pf-options"),
     f = () => {
-      m.innerHTML = a.length ? a.map($ => `<button type="button" data-option="${K($)}" class="pf-selected-chip" aria-label="Remove ${K(d.find(v => v.id === $)?.label ?? $)}">${K(d.find(v => v.id === $)?.label ?? $)} ×</button>`).join("") : '<span class="pf-empty">Nothing selected</span>';
+      const liveOptions = d.map(option => option.creativeFamily ? {...(localizedExpression(option.creativeFamily, option.id) ?? option), creativeFamily:option.creativeFamily} : option.fixedFamily ? fixedUiOption(option.fixedFamily, option) : option);
+      m.innerHTML = a.length ? a.map($ => `<button type="button" data-option="${K($)}" class="pf-selected-chip" aria-label="${K(profileDialog("remove", {name:liveOptions.find(v => v.id === $)?.label ?? $}))}">${K(liveOptions.find(v => v.id === $)?.label ?? $)} ×</button>`).join("") : `<span class="pf-empty">${K(profileDialog("nothingSelected"))}</span>`;
       const w = h.value.toLocaleLowerCase().trim();
       if (r) {
         g.classList.add("oz-picker-options");
-        const $ = d.filter(L => !w || [L.label, L.id, L.description].some(N => N?.toLocaleLowerCase().includes(w))),
+        const $ = liveOptions.filter(L => !w || [L.label, L.id, L.description].some(N => N?.toLocaleLowerCase().includes(w))),
           v = L => Ai(L, a.includes(L.id), {
             option: L.id
           }, r === "emojis", !a.includes(L.id) && a.length >= o),
           P = $.filter(L => L.id !== Ms);
-        g.innerHTML = (P.length ? pn(P.map(v).join(""), r === "emojis", !c) : "") + ($.some(L => L.id === Ms) ? '<span class="oz-pick-kind">Participant kind</span>' + pn(v(d.find(L => L.id === Ms)), !1, !0) : "") + ($.length ? "" : '<p class="pf-empty">No matches.</p>');
+        g.innerHTML = (P.length ? pn(P.map(v).join(""), r === "emojis", !c) : "") + ($.some(L => L.id === Ms) ? `<span class="oz-pick-kind">${K(profileText('participantKind'))}</span>` + pn(v(liveOptions.find(L => L.id === Ms)), !1, !0) : "") + ($.length ? "" : `<p class="pf-empty">${K(profileDialog("noMatches"))}</p>`);
         return;
       }
-      const I = d.filter($ => !a.includes($.id) && (!w || $.label.toLocaleLowerCase().includes(w) || $.id.toLocaleLowerCase().includes(w)));
-      g.innerHTML = I.length ? I.map($ => `<button type="button" data-option="${K($.id)}">${K($.label)} <span>+</span></button>`).join("") : `<p class="pf-empty">${w ? "No matches for “" + K(h.value.trim()) + "”." : d.length ? "All available choices selected." : "No choices available for this Persona."}</p>`;
+      const I = liveOptions.filter($ => !a.includes($.id) && (!w || $.label.toLocaleLowerCase().includes(w) || $.id.toLocaleLowerCase().includes(w)));
+      g.innerHTML = I.length ? I.map($ => `<button type="button" data-option="${K($.id)}">${K($.label)} <span>+</span></button>`).join("") : `<p class="pf-empty">${w ? K(profileDialog("noMatchesFor", {query:h.value.trim()})) : K(profileDialog(liveOptions.length ? "allSelected" : "noneAvailable"))}</p>`;
     };
   h.oninput = f, u.onclick = w => {
     w.stopPropagation();
@@ -12397,11 +12957,29 @@ function w0(t, e, n, s, i, o = 32, r) {
       });
     }
   };
+  const updateCreativePicker = () => {
+    if (!u.open) return;
+    const fieldKey = t.dataset?.personalField ?? t.dataset?.pick ?? r;
+    const title = fieldKey && Object.hasOwn(Yn, fieldKey) ? profileFacetName(fieldKey) : e;
+    u.setAttribute("aria-label", title);
+    const heading=u.querySelector("header strong"); if(heading) heading.textContent=title;
+    const close=u.querySelector("header [data-close]"); if(close) close.setAttribute("aria-label", profileDialog("cancel"));
+    h.placeholder=profileDialog("search",{field:title}); h.setAttribute("aria-label",h.placeholder);
+    m.setAttribute("aria-label",profileDialog("selected"));
+    const clear=u.querySelector("[data-clear]"), cancel=u.querySelector("footer [data-close]"), done=u.querySelector("[data-done]");
+    if(clear) clear.textContent=profileDialog("clear"); if(cancel) cancel.textContent=profileDialog("cancel"); if(done) done.textContent=ui067("done");
+    const active = document.activeElement, option = active?.dataset?.option, inputFocus = active === h, scroll = g.scrollTop;
+    f(); g.scrollTop = scroll;
+    if (option !== undefined) [...u.querySelectorAll('[data-option]')].find(node => node.dataset.option === option)?.focus({preventScroll:true});
+    else if (inputFocus) h.focus({preventScroll:true});
+  };
+  window.addEventListener('oz:language', updateCreativePicker);
   const b = t.closest("dialog"),
     k = () => u.close();
   b?.addEventListener("close", k, {
     once: !0
   }), u.addEventListener("close", () => {
+    window.removeEventListener("oz:language", updateCreativePicker);
     b?.removeEventListener("close", k), u.remove();
     const w = t.isConnected ? t : b?.querySelector(`[data-pick="${CSS.escape(t.dataset.pick ?? "")}"]`);
     w?.getClientRects().length && w.focus({
@@ -12413,14 +12991,14 @@ function w0(t, e, n, s, i, o = 32, r) {
 }
 
 function g1(t, e) {
-  if (!t.length) return '<p class="oz-persona-empty">No enrolled topics under this persona. Private bookmarks and ENROL are independent.</p>';
+  if (!t.length) return `<p class="oz-persona-empty">${K(profileDialog("noEnrolled"))}</p>`;
   const n = t.map((i, o) => {
       const r = e(i.topic),
         a = r === "Discoverable";
-      return `<button type="button" class="oz-persona-enrol" data-mine="${o}"><span class="oz-persona-enrol-title">${K(i.topic.label)}<small>${K(i.topic.source === "semantic" ? "Navigator topic" : "Free-text topic")}</small></span><span class="oz-persona-state ${a ? "confirmed" : ""}">${K(r)}</span><span class="oz-persona-arrow" aria-hidden="true">›</span></button>`;
+      return `<button type="button" class="oz-persona-enrol" data-mine="${o}"><span class="oz-persona-enrol-title">${K(i.topic.label)}<small>${K(profileDialog(i.topic.source === "semantic" ? "navigatorTopic" : "freeTextTopic"))}</small></span><span class="oz-persona-state ${a ? "confirmed" : ""}">${K(r)}</span><span class="oz-persona-arrow" aria-hidden="true">›</span></button>`;
     }),
     s = 4;
-  return `<div class="oz-persona-enrol-list">${n.slice(0, s).join("")}${n.length > s ? `<details class="oz-compact-interests"><summary>${n.length - s} more enrolled Topics</summary>${n.slice(s).join("")}</details>` : ""}</div>`;
+  return `<div class="oz-persona-enrol-list">${n.slice(0, s).join("")}${n.length > s ? `<details class="oz-compact-interests"><summary>${K(profileDialog("moreEnrolled", {count:n.length - s}))}</summary>${n.slice(s).join("")}</details>` : ""}</div>`;
 }
 
 function m1(t) {
@@ -12464,7 +13042,7 @@ function m1(t) {
     }
   };
   function f() {
-    Q("persona-fields").innerHTML = ih(a) + c.map(R => `<section class="pf-profile-row"><div><strong>${K(Yn[R])}</strong><div class="pf-summary">${Dc(a[R] ?? [], Na(R, t.interests))}</div></div><button type="button" data-personal-field="${R}" class="e-quiet" aria-label="Edit ${K(Yn[R])}">Edit</button></section>`).join("");
+    Q("persona-fields").innerHTML = ih(a) + c.map(R => `<section class="pf-profile-row"><div><strong>${K(profileFacetName(R))}</strong><div class="pf-summary">${Dc(a[R] ?? [], Na(R, t.interests))}</div></div><button type="button" data-personal-field="${R}" class="e-quiet" aria-label="${K(profileText('edit'))} ${K(profileFacetName(R))}">${K(profileText('edit'))}</button></section>`).join("");
   }
   let b = "";
   const k = () => ({
@@ -12481,7 +13059,7 @@ function m1(t) {
   function P(){if(!l||e.inert)return;const owner=l, value=structuredClone(k()), encoded=JSON.stringify(value);if(encoded===b)return;
     const name=value.name.trim(),gender=value.personal.gender?.[0]??'',age=value.personal.age?.[0]??'';if(!name||/[\p{Cc}\p{Cs}\p{Bidi_Control}]/u.test(name+gender+age)||En(value.personal.relationship??[])){Q('persona-message').textContent=ui067("checkPersonaFields");return;}
     b=encoded;const fields={};for(const key of Zs)fields[key]=[...(value.personal[key]??[])];const update={name,gender,age,iam:value.iam,want:value.want,emojis:value.emojis,fields006b:{version:1,values:fields}};
-    pendingSave=pendingSave.catch(()=>{}).then(async()=>{$=true;try{await t.savePersona(owner,update);Fe.removeItem('oz.profile.draft.'+owner.id);if(l===owner)Q('persona-message').textContent='';}catch(err){if(l===owner){b='';Q('persona-message').textContent=err.message;}}finally{$=false;}});
+    pendingSave=pendingSave.catch(()=>{}).then(async()=>{$=true;try{await t.savePersona(owner,update);Fe.removeItem('oz.profile.draft.'+owner.id);if(l===owner)Q('persona-message').textContent='';}catch(err){if(l===owner){b='';Q('persona-message').textContent=fixedValidationMessage(Ih(), err.message);}}finally{$=false;}});
   }
 
   const personaBar=Q("persona-gamebar"), expressions=Q("gamebar-expressions");
@@ -12523,7 +13101,7 @@ function m1(t) {
       qt("Persona editor");
     }
     if(l&&!R&&JSON.stringify(k())!==b)P();
-    v(), Q("persona-message").textContent = R ? "Persona fields are invalid or from a newer version. They were not changed." : "";
+    v(), Q("persona-message").textContent = R ? uiClosure("invalidPersona") : "";
   }
   const N = Q("persona-badges");
   function A() {
@@ -12532,8 +13110,8 @@ function m1(t) {
       <div class="oz-earned-badge">
         <div><strong>◆ ${K(D.outcome)}</strong><small>${K(D.title)}</small></div>
         <label class="e-check"><input type="checkbox" class="oz-switch" role="switch" data-public-badge="${K(D.topic)}"
-          aria-label="Public badge for ${K(D.title)}" ${D.public ? "checked" : ""}> Public</label>
-      </div>`).join("") : '<p class="oz-personas-note">No badges earned by this Persona yet.</p>';
+          aria-label="${K(uiClosure("publicBadge",{name:D.title}))}" ${D.public ? "checked" : ""}> ${K(uiClosure("public"))}</label>
+      </div>`).join("") : `<p class="oz-personas-note">${K(emptyStateText(Ih(), 'noBadges'))}</p>`;
   }
   N.onchange = R => {
     const D = R.target,
@@ -12596,9 +13174,9 @@ function m1(t) {
             relationship: [...(M.relationship ?? [])]
           }
         }
-      }), X && Fe.removeItem("oz.profile.new." + X), J.reset(), M = {}, T(), J.querySelector("details").open = !1;
+      }), globalThis.OZGTM?.track("persona_created",{action:"create"}), X && Fe.removeItem("oz.profile.new." + X), J.reset(), M = {}, T(), J.querySelector("details").open = !1;
     } catch (ie) {
-      Q("persona-message").textContent = ie.message;
+      Q("persona-message").textContent = fixedValidationMessage(Ih(), ie.message);
     } finally {
       F.disabled = !1, F.textContent = ui067("createPersona");
     }
@@ -12616,7 +13194,7 @@ function m1(t) {
     if (ne) {
       const ce = ne.dataset.personalField,
         te = l;
-      w0(ne, Yn[ce], Na(ce, t.interests), a[ce] ?? [], ae => {
+      w0(ne, profileFacetName(ce), Na(ce, t.interests), a[ce] ?? [], ae => {
         if (te !== l || l !== t.owner) return;
         a[ce] = ae, P();
         const fe = ne.closest("section")?.querySelector(".pf-summary");
@@ -12660,7 +13238,7 @@ function uh(t, e) {
 
 function v1(t, e) {
   const n = document.createElement("dialog");
-  n.className = "pf-sidebar", n.setAttribute("aria-label", "People filters"), Q("device").append(n);
+  n.className = "pf-sidebar", n.setAttribute("aria-label", profileDialog("peopleFilters")), Q("device").append(n);
   const s = event => {
     n.open || (a(), n.showModal(), anchorHud068Dialog(n,event?.currentTarget??Q("people-filter-open")));
   };
@@ -12669,13 +13247,13 @@ function v1(t, e) {
   function o(c, l) {
     return c === "iam" || c === "want" || c === "emojis" ? Fr(zn(c), l, c === "emojis") : pl(c) ? Dc(l, l.map(d => ({
       id: d,
-      label: lu(c, d)
+      label: ['gender','age','relationship'].includes(c) ? Fc(c, d) : lu(c, d)
     }))) : Dc(l, uh(c, t));
   }
   function r(c, l) {
-    const d = l.length ? o(c, l) : "Any";
+    const d = l.length ? o(c, l) : K(profileDialog("any"));
     return `<button type="button" class="pf-group-row" data-pick="${c}" aria-haspopup="dialog">
-      <strong>${K(Yn[c])}</strong>
+      <strong>${K(profileFacetName(c))}</strong>
       <span class="pf-value${l.length ? " selected" : ""}">${d}</span>
       <span class="pf-forward" aria-hidden="true">›</span>
     </button>`;
@@ -12683,14 +13261,14 @@ function v1(t, e) {
   function a() {
     if (!n.open && !t.owner) return;
     const c = e.state;
-    i = t.owner?.id ?? "", Q("people-filter-open").classList.toggle("pf-active", !!c?.enabled), n.innerHTML = `<header><div><h2>People filters</h2><p>Private to ${K(t.owner?.name ?? "this Persona")}</p></div>
-      <button type="button" data-close aria-label="Close people filters">✕</button></header>
-      ${e.error ? `<p class="pf-error" role="alert">${K(e.error)}</p>` : c ? `<label class="pf-switch"><span><strong>Filters ${c.enabled ? "ON" : "OFF"}</strong>
-            <small>${c.enabled ? "Applied to eligible people" : "Choices are saved, but not applied"}</small></span>
-            ${vc('data-master aria-label="Apply people filters"', c.enabled)}</label>
-          <p class="pf-note">Match any choice in a group and every selected group.</p>
+    i = t.owner?.id ?? "", Q("people-filter-open").classList.toggle("pf-active", !!c?.enabled), n.innerHTML = `<header><div><h2>${K(profileDialog("peopleFilters"))}</h2><p>${K(profileDialog("privateTo", {name:t.owner?.name ?? profileDialog("thisPersona")}))}</p></div>
+      <button type="button" data-close aria-label="${K(profileDialog("closeFilters"))}">✕</button></header>
+      ${e.error ? `<p class="pf-error" role="alert">${K(e.error)}</p>` : c ? `<label class="pf-switch"><span><strong>${K(profileDialog(c.enabled ? "filtersOn" : "filtersOff"))}</strong>
+            <small>${K(profileDialog(c.enabled ? "applied" : "savedNotApplied"))}</small></span>
+            ${vc('data-master aria-label="' + K(profileDialog('applyFilters')) + '"', c.enabled)}</label>
+          <p class="pf-note">${K(profileDialog("matchRule"))}</p>
           <div class="pf-groups">${uf.map(l => r(l, c.groups[l] ?? [])).join("")}</div>
-          <button type="button" class="pf-clear-all" data-clear-all ${uf.some(l => c.groups[l]?.length) ? "" : "disabled"}>Clear all criteria</button>` : '<p class="pf-empty">Loading filter settings…</p>'}`;
+          <button type="button" class="pf-clear-all" data-clear-all ${uf.some(l => c.groups[l]?.length) ? "" : "disabled"}>${K(profileDialog("clearAll"))}</button>` : `<p class="pf-empty">${K(profileDialog("loading"))}</p>`}`;
   }
   n.onchange = c => {
     const l = c.target;
@@ -12713,7 +13291,7 @@ function v1(t, e) {
     const d = l.dataset.pick;
     if (d && e.state) {
       const u = t.owner?.id;
-      w0(l, Yn[d], uh(d, t), e.state.groups[d] ?? [], h => {
+      w0(l, profileFacetName(d), uh(d, t), e.state.groups[d] ?? [], h => {
         u !== t.owner?.id || u !== e.owner || e.mutate(m => {
           h.length ? m.groups[d] = h : delete m.groups[d];
         });
@@ -12817,7 +13395,7 @@ function b1(t, e, n, s, i) {
     const L = Q("topic-save"),
       N = t.interestsOwner === k.id,
       A = N && t.interests.some(ie => fn(b) === fn(ie));
-    L.disabled = !N, L.setAttribute("aria-pressed", String(A));
+    L.disabled = !N, L.setAttribute("aria-pressed", String(A));const star=L.querySelector('[data-oz097-star]');if(star)star.textContent=A?'★':'☆';const saveLabel=L.querySelector('[data-oz097-save-label]');if(saveLabel)saveLabel.textContent=ui053('saveTopic');
     const Z = N ? (A ? "Remove private bookmark" : "Save interest privately") + " · " + k.name : "Loading private bookmarks for " + k.name;
     L.title = Z, L.setAttribute("aria-label", Z);
     const M = Ee.canUpdate(k.id,b);
@@ -12843,7 +13421,7 @@ function b1(t, e, n, s, i) {
         if (F !== a) return;
         if (s.owner !== k.id || !s.state) {
           delete Q("topic-people").dataset.oz45Draw;
-          Q("topic-people").innerHTML = `<div class="oz-people-head"><strong>PEOPLE</strong></div><p class="oz-people-empty">${K(s.error || "Loading people filters…")}</p>`;
+          Q("topic-people").innerHTML = `<div class="oz-people-head"><strong>${K(ozDisclosureText("people"))}</strong></div><p class="oz-people-empty">${K(s.error || ozDisclosureText("loadingPeople"))}</p>`;
           return;
         }
         const ce = s.state.enabled ? T.filter(te => bh(te, s.state)) : T;
@@ -12910,17 +13488,21 @@ function rd(t, e, n) {
   }) || e === "all" && s === "B";
 }
 
+const ozFacetLabels = {"en":{"axes":{"Cadence":"Cadence","Channel":"Channel","Commitment":"Commitment","Company":"Company","Delivery":"Delivery","Environment":"Environment","Format":"Format","Handoff":"Handoff","Horizon":"Horizon","Medium":"Medium","Meeting":"Meeting","Pattern":"Pattern","Place":"Place","Reach":"Reach","Scale":"Scale","Scope":"Scope","Setting":"Setting","Stay":"Stay","Style":"Style","Team":"Team","Timing":"Timing","Who for":"Who for"},"values":{"ADULT":"Adult","AIR":"Air","AT HOME":"At home","CASUAL":"Casual","CHILD":"Child","COMPETITIVE":"Competitive","DAY":"Day","DAY TRIP":"Day trip","DIGITAL":"Digital","FAR":"Far","GROUP":"Group","HOME":"Home","IN PERSON":"In person","INDOOR":"Indoor","LAND":"Land","LOCAL":"Local","NEAR":"Near","NOW":"Now","OLDER ADULT":"Older adult","ON-SITE":"On-site","ONE SESSION":"One session","ONE-OFF":"One-off","ONGOING":"Ongoing","ONLINE":"Online","OUT":"Out","OUTDOOR":"Outdoor","OVERNIGHT":"Overnight","PHYSICAL":"Physical","PROJECT":"Project","QUICK":"Quick","REGULAR":"Regular","REMOTE":"Remote","SCHEDULED":"Scheduled","SOLO":"Solo (one-to-one)","TEAM":"Team","VERY FAR":"Very far","WATER":"Water","WIDER":"Wider","WORKSHOP":"Workshop"},"controls":{"any":"Any","untagged":"Include untagged","reset":"Reset"}},"he":{"axes":{"Cadence":"תדירות","Channel":"ערוץ","Commitment":"היקף המחויבות","Company":"הרכב המשתתפים","Delivery":"אופן מתן השירות","Environment":"סביבה","Format":"פורמט","Handoff":"אופן מסירה","Horizon":"מרחק","Medium":"מדיה","Meeting":"מפגש","Pattern":"דפוס","Place":"מקום","Reach":"טווח השפעה","Scale":"היקף","Scope":"סוג המשימה","Setting":"מסגרת","Stay":"שהייה","Style":"סגנון","Team":"צוות","Timing":"מועד","Who for":"למי מיועד"},"values":{"ADULT":"מבוגר","AIR":"אוויר","AT HOME":"בבית","CASUAL":"לא תחרותי","CHILD":"ילד","COMPETITIVE":"תחרותי","DAY":"יום","DAY TRIP":"טיול יום","DIGITAL":"דיגיטלי","FAR":"רחוק","GROUP":"קבוצה","HOME":"בית","IN PERSON":"פנים אל פנים","INDOOR":"בפנים","LAND":"יבשה","LOCAL":"מקומי","NEAR":"קרוב","NOW":"עכשיו","OLDER ADULT":"מבוגר יותר","ON-SITE":"במקום","ONE SESSION":"מפגש אחד","ONE-OFF":"חד־פעמי","ONGOING":"מתמשך","ONLINE":"מקוון","OUT":"בחוץ","OUTDOOR":"באוויר הפתוח","OVERNIGHT":"כולל לינה","PHYSICAL":"פיזי","PROJECT":"פרויקט","QUICK":"מהיר","REGULAR":"קבוע","REMOTE":"מרחוק","SCHEDULED":"מתוכנן","SOLO":"אחד על אחד","TEAM":"צוות","VERY FAR":"רחוק מאוד","WATER":"מים","WIDER":"רחב יותר","WORKSHOP":"סדנה"},"controls":{"any":"הכול","untagged":"כולל ללא תיוג","reset":"איפוס"}},"ru":{"axes":{"Cadence":"Периодичность","Channel":"Канал","Commitment":"Обязательства","Company":"Компания","Delivery":"Формат оказания","Environment":"Среда","Format":"Формат","Handoff":"Передача","Horizon":"Расстояние","Medium":"Среда проведения","Meeting":"Встреча","Pattern":"Регулярность","Place":"Место","Reach":"Охват","Scale":"Масштаб","Scope":"Объём","Setting":"Условия","Stay":"Пребывание","Style":"Стиль","Team":"Команда","Timing":"Время","Who for":"Для кого"},"values":{"ADULT":"ВЗРОСЛЫЙ","AIR":"ВОЗДУХ","AT HOME":"ДОМА","CASUAL":"НЕФОРМАЛЬНО","CHILD":"РЕБЁНОК","COMPETITIVE":"СОРЕВНОВАТЕЛЬНО","DAY":"ДЕНЬ","DAY TRIP":"ОДНОДНЕВНАЯ ПОЕЗДКА","DIGITAL":"ЦИФРОВОЙ","FAR":"ДАЛЕКО","GROUP":"ГРУППА","HOME":"ДОМ","IN PERSON":"ЛИЧНО","INDOOR":"В ПОМЕЩЕНИИ","LAND":"СУША","LOCAL":"МЕСТНО","NEAR":"РЯДОМ","NOW":"СЕЙЧАС","OLDER ADULT":"ПОЖИЛОЙ ВЗРОСЛЫЙ","ON-SITE":"НА МЕСТЕ","ONE SESSION":"ОДИН СЕАНС","ONE-OFF":"РАЗОВО","ONGOING":"ПОСТОЯННО","ONLINE":"ОНЛАЙН","OUT":"ВНЕ ДОМА","OUTDOOR":"НА УЛИЦЕ","OVERNIGHT":"С НОЧЁВКОЙ","PHYSICAL":"ФИЗИЧЕСКИЙ","PROJECT":"ПРОЕКТ","QUICK":"БЫСТРО","REGULAR":"РЕГУЛЯРНО","REMOTE":"УДАЛЁННО","SCHEDULED":"ПО РАСПИСАНИЮ","SOLO":"Один на один","TEAM":"КОМАНДА","VERY FAR":"ОЧЕНЬ ДАЛЕКО","WATER":"ВОДА","WIDER":"ШИРЕ","WORKSHOP":"МАСТЕРСКАЯ"},"controls":{"any":"Любой","untagged":"Включить без меток","reset":"Сбросить"}},"ja":{"axes":{"Cadence":"頻度","Channel":"方法","Commitment":"関わり方","Company":"参加人数","Delivery":"提供方法","Environment":"環境","Format":"形式","Handoff":"受け渡し","Horizon":"距離","Medium":"媒体","Meeting":"会い方","Pattern":"実施パターン","Place":"場所","Reach":"範囲","Scale":"規模","Scope":"作業範囲","Setting":"実施環境","Stay":"滞在","Style":"スタイル","Team":"チーム","Timing":"時期","Who for":"対象者"},"values":{"ADULT":"大人","AIR":"空","AT HOME":"自宅で","CASUAL":"気軽に","CHILD":"子ども","COMPETITIVE":"競技志向","DAY":"日中","DAY TRIP":"日帰り","DIGITAL":"デジタル","FAR":"遠い","GROUP":"グループ","HOME":"自宅","IN PERSON":"対面","INDOOR":"屋内","LAND":"陸","LOCAL":"地域内","NEAR":"近い","NOW":"今","OLDER ADULT":"高齢者","ON-SITE":"現地","ONE SESSION":"1回","ONE-OFF":"単発","ONGOING":"継続","ONLINE":"オンライン","OUT":"外出先","OUTDOOR":"屋外","OVERNIGHT":"宿泊あり","PHYSICAL":"実物","PROJECT":"プロジェクト","QUICK":"短時間","REGULAR":"定期的","REMOTE":"遠隔","SCHEDULED":"予定あり","SOLO":"1対1","TEAM":"チーム","VERY FAR":"とても遠い","WATER":"水辺","WIDER":"広域","WORKSHOP":"作業場"},"controls":{"any":"すべて","untagged":"未分類も含める","reset":"リセット"}},"ko":{"axes":{"Cadence":"주기","Channel":"방식","Commitment":"참여 기간","Company":"함께하는 사람","Delivery":"제공 방식","Environment":"환경","Format":"형식","Handoff":"전달 방식","Horizon":"거리","Medium":"매체","Meeting":"만남","Pattern":"진행 형태","Place":"장소","Reach":"범위","Scale":"규모","Scope":"작업 범위","Setting":"진행 환경","Stay":"체류","Style":"스타일","Team":"팀","Timing":"시기","Who for":"대상"},"values":{"ADULT":"성인","AIR":"공중","AT HOME":"집에서","CASUAL":"가볍게","CHILD":"어린이","COMPETITIVE":"경쟁적","DAY":"낮","DAY TRIP":"당일 여행","DIGITAL":"디지털","FAR":"먼 곳","GROUP":"그룹","HOME":"집","IN PERSON":"대면","INDOOR":"실내","LAND":"육지","LOCAL":"지역","NEAR":"가까운 곳","NOW":"지금","OLDER ADULT":"고령자","ON-SITE":"현장","ONE SESSION":"한 번","ONE-OFF":"일회성","ONGOING":"지속적","ONLINE":"온라인","OUT":"외출","OUTDOOR":"야외","OVERNIGHT":"숙박","PHYSICAL":"실물","PROJECT":"프로젝트","QUICK":"빠르게","REGULAR":"정기적","REMOTE":"원격","SCHEDULED":"예정됨","SOLO":"일대일","TEAM":"팀","VERY FAR":"매우 먼 곳","WATER":"물","WIDER":"더 넓은 범위","WORKSHOP":"작업실"},"controls":{"any":"전체","untagged":"태그 없는 항목 포함","reset":"초기화"}},"zh-hans":{"axes":{"Cadence":"频率","Channel":"渠道","Commitment":"投入方式","Company":"参与人数","Delivery":"服务方式","Environment":"环境","Format":"形式","Handoff":"交付方式","Horizon":"距离","Medium":"媒介","Meeting":"会面方式","Pattern":"模式","Place":"地点","Reach":"覆盖范围","Scale":"规模","Scope":"任务范围","Setting":"场景","Stay":"停留","Style":"风格","Team":"团队","Timing":"时间","Who for":"适用对象"},"values":{"ADULT":"成人","AIR":"空中","AT HOME":"在家","CASUAL":"休闲","CHILD":"儿童","COMPETITIVE":"竞技","DAY":"白天","DAY TRIP":"一日游","DIGITAL":"数字","FAR":"远","GROUP":"团体","HOME":"家","IN PERSON":"面对面","INDOOR":"室内","LAND":"陆地","LOCAL":"本地","NEAR":"近","NOW":"现在","OLDER ADULT":"老年人","ON-SITE":"现场","ONE SESSION":"一次活动","ONE-OFF":"一次性","ONGOING":"持续","ONLINE":"在线","OUT":"外出","OUTDOOR":"户外","OVERNIGHT":"过夜","PHYSICAL":"实体","PROJECT":"项目","QUICK":"快速","REGULAR":"定期","REMOTE":"远程","SCHEDULED":"已安排","SOLO":"一对一","TEAM":"团队","VERY FAR":"很远","WATER":"水上","WIDER":"更广范围","WORKSHOP":"工作坊"},"controls":{"any":"不限","untagged":"包含未标记项","reset":"重置"}},"es":{"axes":{"Cadence":"Frecuencia","Channel":"Canal","Commitment":"Compromiso","Company":"Compañía","Delivery":"Entrega","Environment":"Entorno","Format":"Formato","Handoff":"Entrega a otra persona","Horizon":"Horizonte","Medium":"Medio","Meeting":"Encuentro","Pattern":"Patrón","Place":"Lugar","Reach":"Alcance","Scale":"Escala","Scope":"Ámbito","Setting":"Ambiente","Stay":"Estancia","Style":"Estilo","Team":"Equipo","Timing":"Momento","Who for":"Para quién"},"values":{"ADULT":"Adulto","AIR":"Aire","AT HOME":"En casa","CASUAL":"Informal","CHILD":"Niño","COMPETITIVE":"Competitivo","DAY":"Día","DAY TRIP":"Excursión de un día","DIGITAL":"Digital","FAR":"Lejos","GROUP":"Grupo","HOME":"Hogar","IN PERSON":"Presencial","INDOOR":"Interior","LAND":"Tierra","LOCAL":"Local","NEAR":"Cerca","NOW":"Ahora","OLDER ADULT":"Persona mayor","ON-SITE":"En el lugar","ONE SESSION":"Una sesión","ONE-OFF":"Puntual","ONGOING":"Continuo","ONLINE":"En línea","OUT":"Fuera","OUTDOOR":"Al aire libre","OVERNIGHT":"Con pernocta","PHYSICAL":"Físico","PROJECT":"Proyecto","QUICK":"Rápido","REGULAR":"Regular","REMOTE":"A distancia","SCHEDULED":"Programado","SOLO":"Uno a uno","TEAM":"Equipo","VERY FAR":"Muy lejos","WATER":"Agua","WIDER":"Más amplio","WORKSHOP":"Taller"},"controls":{"any":"Cualquiera","untagged":"Incluir sin etiqueta","reset":"Restablecer"}},"pt-br":{"axes":{"Cadence":"Frequência","Channel":"Canal","Commitment":"Compromisso","Company":"Companhia","Delivery":"Entrega","Environment":"Ambiente","Format":"Formato","Handoff":"Transferência","Horizon":"Horizonte","Medium":"Meio","Meeting":"Encontro","Pattern":"Padrão","Place":"Lugar","Reach":"Alcance","Scale":"Escala","Scope":"Escopo","Setting":"Contexto","Stay":"Estadia","Style":"Estilo","Team":"Equipe","Timing":"Momento","Who for":"Para quem"},"values":{"ADULT":"Adulto","AIR":"Ar","AT HOME":"Em casa","CASUAL":"Casual","CHILD":"Criança","COMPETITIVE":"Competitivo","DAY":"Dia","DAY TRIP":"Passeio de um dia","DIGITAL":"Digital","FAR":"Longe","GROUP":"Grupo","HOME":"Casa","IN PERSON":"Presencial","INDOOR":"Em ambiente fechado","LAND":"Terra","LOCAL":"Local","NEAR":"Perto","NOW":"Agora","OLDER ADULT":"Pessoa idosa","ON-SITE":"No local","ONE SESSION":"Uma sessão","ONE-OFF":"Pontual","ONGOING":"Contínuo","ONLINE":"On-line","OUT":"Fora","OUTDOOR":"Ao ar livre","OVERNIGHT":"Com pernoite","PHYSICAL":"Físico","PROJECT":"Projeto","QUICK":"Rápido","REGULAR":"Regular","REMOTE":"Remoto","SCHEDULED":"Agendado","SOLO":"Um a um","TEAM":"Equipe","VERY FAR":"Muito longe","WATER":"Água","WIDER":"Mais amplo","WORKSHOP":"Oficina"},"controls":{"any":"Qualquer","untagged":"Incluir sem etiqueta","reset":"Redefinir"}},"hi":{"axes":{"Cadence":"आवृत्ति","Channel":"माध्यम","Commitment":"प्रतिबद्धता","Company":"साथ","Delivery":"डिलीवरी","Environment":"परिवेश","Format":"प्रारूप","Handoff":"हस्तांतरण","Horizon":"समय-सीमा","Medium":"माध्यम का प्रकार","Meeting":"मुलाक़ात","Pattern":"पैटर्न","Place":"स्थान","Reach":"पहुँच","Scale":"पैमाना","Scope":"दायरा","Setting":"वातावरण","Stay":"ठहराव","Style":"शैली","Team":"टीम","Timing":"समय","Who for":"किसके लिए"},"values":{"ADULT":"वयस्क","AIR":"हवा","AT HOME":"घर पर","CASUAL":"अनौपचारिक","CHILD":"बच्चा","COMPETITIVE":"प्रतिस्पर्धी","DAY":"दिन","DAY TRIP":"एक दिन की यात्रा","DIGITAL":"डिजिटल","FAR":"दूर","GROUP":"समूह","HOME":"घर","IN PERSON":"आमने-सामने","INDOOR":"भीतर","LAND":"ज़मीन","LOCAL":"स्थानीय","NEAR":"पास","NOW":"अभी","OLDER ADULT":"वरिष्ठ वयस्क","ON-SITE":"मौके पर","ONE SESSION":"एक सत्र","ONE-OFF":"एक बार","ONGOING":"जारी","ONLINE":"ऑनलाइन","OUT":"बाहर","OUTDOOR":"खुले में","OVERNIGHT":"रात भर","PHYSICAL":"भौतिक","PROJECT":"परियोजना","QUICK":"जल्दी","REGULAR":"नियमित","REMOTE":"दूरस्थ","SCHEDULED":"निर्धारित","SOLO":"एक-से-एक","TEAM":"टीम","VERY FAR":"बहुत दूर","WATER":"पानी","WIDER":"अधिक व्यापक","WORKSHOP":"कार्यशाला"},"controls":{"any":"कोई भी","untagged":"बिना टैग वाले शामिल करें","reset":"रीसेट करें"}},"de":{"axes":{"Cadence":"Häufigkeit","Channel":"Kanal","Commitment":"Verbindlichkeit","Company":"Gesellschaft","Delivery":"Bereitstellung","Environment":"Umgebung","Format":"Format","Handoff":"Übergabe","Horizon":"Zeithorizont","Medium":"Medium","Meeting":"Treffen","Pattern":"Muster","Place":"Ort","Reach":"Reichweite","Scale":"Größenordnung","Scope":"Umfang","Setting":"Rahmen","Stay":"Aufenthalt","Style":"Stil","Team":"Team","Timing":"Zeitpunkt","Who for":"Für wen"},"values":{"ADULT":"Erwachsene","AIR":"Luft","AT HOME":"Zu Hause","CASUAL":"Ungezwungen","CHILD":"Kind","COMPETITIVE":"Wettbewerbsorientiert","DAY":"Tag","DAY TRIP":"Tagesausflug","DIGITAL":"Digital","FAR":"Weit entfernt","GROUP":"Gruppe","HOME":"Zuhause","IN PERSON":"Persönlich","INDOOR":"Drinnen","LAND":"Land","LOCAL":"Lokal","NEAR":"In der Nähe","NOW":"Jetzt","OLDER ADULT":"Ältere Erwachsene","ON-SITE":"Vor Ort","ONE SESSION":"Eine Sitzung","ONE-OFF":"Einmalig","ONGOING":"Fortlaufend","ONLINE":"Online","OUT":"Unterwegs","OUTDOOR":"Draußen","OVERNIGHT":"Mit Übernachtung","PHYSICAL":"Physisch","PROJECT":"Projekt","QUICK":"Schnell","REGULAR":"Regelmäßig","REMOTE":"Aus der Ferne","SCHEDULED":"Geplant","SOLO":"Eins zu eins","TEAM":"Team","VERY FAR":"Sehr weit entfernt","WATER":"Wasser","WIDER":"Weiter gefasst","WORKSHOP":"Workshop"},"controls":{"any":"Beliebig","untagged":"Ohne Zuordnung einschließen","reset":"Zurücksetzen"}},"fr":{"axes":{"Cadence":"Fréquence","Channel":"Canal","Commitment":"Engagement","Company":"Compagnie","Delivery":"Livraison","Environment":"Environnement","Format":"Format","Handoff":"Transmission","Horizon":"Horizon","Medium":"Support","Meeting":"Rencontre","Pattern":"Rythme","Place":"Lieu","Reach":"Portée","Scale":"Échelle","Scope":"Périmètre","Setting":"Cadre","Stay":"Séjour","Style":"Style","Team":"Équipe","Timing":"Moment","Who for":"Pour qui"},"values":{"ADULT":"Adulte","AIR":"Air","AT HOME":"À domicile","CASUAL":"Décontracté","CHILD":"Enfant","COMPETITIVE":"Compétitif","DAY":"Jour","DAY TRIP":"Excursion d’une journée","DIGITAL":"Numérique","FAR":"Loin","GROUP":"Groupe","HOME":"Domicile","IN PERSON":"En personne","INDOOR":"À l’intérieur","LAND":"Terre","LOCAL":"Local","NEAR":"À proximité","NOW":"Maintenant","OLDER ADULT":"Personne âgée","ON-SITE":"Sur place","ONE SESSION":"Une séance","ONE-OFF":"Ponctuel","ONGOING":"En cours","ONLINE":"En ligne","OUT":"À l’extérieur","OUTDOOR":"En plein air","OVERNIGHT":"Avec nuitée","PHYSICAL":"Physique","PROJECT":"Projet","QUICK":"Rapide","REGULAR":"Régulier","REMOTE":"À distance","SCHEDULED":"Planifié","SOLO":"En tête-à-tête","TEAM":"Équipe","VERY FAR":"Très loin","WATER":"Eau","WIDER":"Plus large","WORKSHOP":"Atelier"},"controls":{"any":"Indifférent","untagged":"Inclure les éléments sans étiquette","reset":"Réinitialiser"}},"it":{"axes":{"Cadence":"Frequenza","Channel":"Canale","Commitment":"Impegno","Company":"Compagnia","Delivery":"Consegna","Environment":"Ambiente","Format":"Formato","Handoff":"Passaggio di consegne","Horizon":"Orizzonte","Medium":"Mezzo","Meeting":"Incontro","Pattern":"Schema","Place":"Luogo","Reach":"Portata","Scale":"Scala","Scope":"Ambito","Setting":"Contesto","Stay":"Soggiorno","Style":"Stile","Team":"Squadra","Timing":"Momento","Who for":"Per chi"},"values":{"ADULT":"Adulto","AIR":"Aria","AT HOME":"A casa","CASUAL":"Informale","CHILD":"Bambino","COMPETITIVE":"Competitivo","DAY":"Giorno","DAY TRIP":"Gita in giornata","DIGITAL":"Digitale","FAR":"Lontano","GROUP":"Gruppo","HOME":"Casa","IN PERSON":"Di persona","INDOOR":"Al chiuso","LAND":"Terra","LOCAL":"Locale","NEAR":"Vicino","NOW":"Ora","OLDER ADULT":"Persona anziana","ON-SITE":"Sul posto","ONE SESSION":"Una sessione","ONE-OFF":"Occasionale","ONGOING":"Continuativo","ONLINE":"Online","OUT":"Fuori","OUTDOOR":"All’aperto","OVERNIGHT":"Con pernottamento","PHYSICAL":"Fisico","PROJECT":"Progetto","QUICK":"Rapido","REGULAR":"Regolare","REMOTE":"A distanza","SCHEDULED":"Programmato","SOLO":"Uno a uno","TEAM":"Squadra","VERY FAR":"Molto lontano","WATER":"Acqua","WIDER":"Più ampio","WORKSHOP":"Laboratorio"},"controls":{"any":"Qualsiasi","untagged":"Includi senza etichetta","reset":"Reimposta"}},"pl":{"axes":{"Company":"Towarzystwo","Meeting":"Spotkanie","Delivery":"Realizacja","Timing":"Termin","Pattern":"Częstotliwość","Place":"Miejsce","Who for":"Dla kogo","Environment":"Otoczenie","Scope":"Zakres","Commitment":"Zaangażowanie","Setting":"Warunki","Team":"Zespół","Format":"Forma","Handoff":"Przekazanie","Horizon":"Odległość","Stay":"Pobyt","Channel":"Kanał","Medium":"Medium","Style":"Styl","Scale":"Skala","Cadence":"Rytm","Reach":"Zasięg"},"values":{"ADULT":"Dorosły","AIR":"Powietrze","AT HOME":"W domu","CASUAL":"Rekreacyjnie","CHILD":"Dziecko","COMPETITIVE":"Rywalizacja","DAY":"Dzień","DAY TRIP":"Wycieczka jednodniowa","DIGITAL":"Cyfrowy","FAR":"Daleko","GROUP":"Grupa","HOME":"Dom","IN PERSON":"Osobiście","INDOOR":"W pomieszczeniu","LAND":"Ląd","LOCAL":"Lokalnie","NEAR":"Blisko","NOW":"Teraz","OLDER ADULT":"Starsza osoba","ON-SITE":"Na miejscu","ONE SESSION":"Jedna sesja","ONE-OFF":"Jednorazowo","ONGOING":"Ciągle","ONLINE":"Online","OUT":"Poza domem","OUTDOOR":"Na zewnątrz","OVERNIGHT":"Z noclegiem","PHYSICAL":"Fizyczny","PROJECT":"Projekt","QUICK":"Szybko","REGULAR":"Regularnie","REMOTE":"Zdalnie","SCHEDULED":"Zaplanowane","SOLO":"Jeden na jeden","TEAM":"Zespół","VERY FAR":"Bardzo daleko","WATER":"Woda","WIDER":"Szerzej","WORKSHOP":"Warsztat"},"controls":{"any":"Dowolny","untagged":"Uwzględnij bez etykiety","reset":"Resetuj"}},"uk":{"axes":{"Company":"Компанія","Meeting":"Зустріч","Delivery":"Надання","Timing":"Час","Pattern":"Періодичність","Place":"Місце","Who for":"Для кого","Environment":"Середовище","Scope":"Обсяг","Commitment":"Залученість","Setting":"Умови","Team":"Команда","Format":"Формат","Handoff":"Передача","Horizon":"Відстань","Stay":"Перебування","Channel":"Канал","Medium":"Носій","Style":"Стиль","Scale":"Масштаб","Cadence":"Ритм","Reach":"Охоплення"},"values":{"ADULT":"Дорослий","AIR":"Повітря","AT HOME":"Удома","CASUAL":"Невимушено","CHILD":"Дитина","COMPETITIVE":"Змагальний","DAY":"День","DAY TRIP":"Одноденна поїздка","DIGITAL":"Цифровий","FAR":"Далеко","GROUP":"Група","HOME":"Дім","IN PERSON":"Особисто","INDOOR":"У приміщенні","LAND":"Суша","LOCAL":"Локально","NEAR":"Поблизу","NOW":"Зараз","OLDER ADULT":"Людина старшого віку","ON-SITE":"На місці","ONE SESSION":"Одна сесія","ONE-OFF":"Одноразово","ONGOING":"Постійно","ONLINE":"Онлайн","OUT":"Поза домом","OUTDOOR":"Надворі","OVERNIGHT":"З ночівлею","PHYSICAL":"Фізичний","PROJECT":"Проєкт","QUICK":"Швидко","REGULAR":"Регулярно","REMOTE":"Віддалено","SCHEDULED":"Заплановано","SOLO":"Один на один","TEAM":"Команда","VERY FAR":"Дуже далеко","WATER":"Вода","WIDER":"Ширше","WORKSHOP":"Майстерня"},"controls":{"any":"Будь-який","untagged":"Включити без позначки","reset":"Скинути"}},"nl":{"axes":{"Company":"Gezelschap","Meeting":"Ontmoeting","Delivery":"Uitvoering","Timing":"Tijdstip","Pattern":"Patroon","Place":"Plaats","Who for":"Voor wie","Environment":"Omgeving","Scope":"Omvang","Commitment":"Betrokkenheid","Setting":"Setting","Team":"Team","Format":"Vorm","Handoff":"Overdracht","Horizon":"Afstand","Stay":"Verblijf","Channel":"Kanaal","Medium":"Medium","Style":"Stijl","Scale":"Schaal","Cadence":"Frequentie","Reach":"Bereik"},"values":{"ADULT":"Volwassene","AIR":"Lucht","AT HOME":"Thuis","CASUAL":"Ontspannen","CHILD":"Kind","COMPETITIVE":"Competitief","DAY":"Dag","DAY TRIP":"Dagtocht","DIGITAL":"Digitaal","FAR":"Ver","GROUP":"Groep","HOME":"Thuis","IN PERSON":"Persoonlijk","INDOOR":"Binnen","LAND":"Land","LOCAL":"Lokaal","NEAR":"Dichtbij","NOW":"Nu","OLDER ADULT":"Oudere","ON-SITE":"Op locatie","ONE SESSION":"Eén sessie","ONE-OFF":"Eenmalig","ONGOING":"Doorlopend","ONLINE":"Online","OUT":"Buitenshuis","OUTDOOR":"Buiten","OVERNIGHT":"Met overnachting","PHYSICAL":"Fysiek","PROJECT":"Project","QUICK":"Snel","REGULAR":"Regelmatig","REMOTE":"Op afstand","SCHEDULED":"Gepland","SOLO":"Eén op één","TEAM":"Team","VERY FAR":"Heel ver","WATER":"Water","WIDER":"Breder","WORKSHOP":"Werkplaats"},"controls":{"any":"Alles","untagged":"Zonder label opnemen","reset":"Resetten"}},"el":{"axes":{"Company":"Παρέα","Meeting":"Συνάντηση","Delivery":"Παροχή","Timing":"Χρόνος","Pattern":"Συχνότητα","Place":"Τοποθεσία","Who for":"Για ποιον","Environment":"Περιβάλλον","Scope":"Εύρος","Commitment":"Δέσμευση","Setting":"Πλαίσιο","Team":"Ομάδα","Format":"Μορφή","Handoff":"Παράδοση","Horizon":"Απόσταση","Stay":"Διαμονή","Channel":"Κανάλι","Medium":"Μέσο","Style":"Στυλ","Scale":"Κλίμακα","Cadence":"Ρυθμός","Reach":"Εμβέλεια"},"values":{"ADULT":"Ενήλικος","AIR":"Αέρας","AT HOME":"Στο σπίτι","CASUAL":"Χαλαρά","CHILD":"Παιδί","COMPETITIVE":"Ανταγωνιστικά","DAY":"Ημέρα","DAY TRIP":"Ημερήσια εκδρομή","DIGITAL":"Ψηφιακό","FAR":"Μακριά","GROUP":"Ομάδα","HOME":"Σπίτι","IN PERSON":"Διά ζώσης","INDOOR":"Σε εσωτερικό χώρο","LAND":"Ξηρά","LOCAL":"Τοπικά","NEAR":"Κοντά","NOW":"Τώρα","OLDER ADULT":"Ηλικιωμένος","ON-SITE":"Επιτόπου","ONE SESSION":"Μία συνεδρία","ONE-OFF":"Μεμονωμένα","ONGOING":"Σε εξέλιξη","ONLINE":"Διαδικτυακά","OUT":"Εκτός σπιτιού","OUTDOOR":"Σε εξωτερικό χώρο","OVERNIGHT":"Με διανυκτέρευση","PHYSICAL":"Φυσικό","PROJECT":"Έργο","QUICK":"Γρήγορα","REGULAR":"Τακτικά","REMOTE":"Εξ αποστάσεως","SCHEDULED":"Προγραμματισμένα","SOLO":"Ένας προς έναν","TEAM":"Ομάδα","VERY FAR":"Πολύ μακριά","WATER":"Νερό","WIDER":"Ευρύτερα","WORKSHOP":"Εργαστήριο"},"controls":{"any":"Οποιοδήποτε","untagged":"Να συμπεριληφθούν χωρίς ετικέτα","reset":"Επαναφορά"}},"cs":{"axes":{"Company":"Společnost","Meeting":"Setkání","Delivery":"Provedení","Timing":"Čas","Pattern":"Pravidelnost","Place":"Místo","Who for":"Pro koho","Environment":"Prostředí","Scope":"Rozsah","Commitment":"Závazek","Setting":"Prostředí setkání","Team":"Tým","Format":"Forma","Handoff":"Předání","Horizon":"Vzdálenost","Stay":"Pobyt","Channel":"Kanál","Medium":"Médium","Style":"Styl","Scale":"Měřítko","Cadence":"Frekvence","Reach":"Dosah"},"values":{"ADULT":"Dospělý","AIR":"Vzduch","AT HOME":"Doma","CASUAL":"Rekreačně","CHILD":"Dítě","COMPETITIVE":"Soutěžně","DAY":"Den","DAY TRIP":"Jednodenní výlet","DIGITAL":"Digitální","FAR":"Daleko","GROUP":"Skupina","HOME":"Domov","IN PERSON":"Osobně","INDOOR":"Uvnitř","LAND":"Země","LOCAL":"Místní","NEAR":"Blízko","NOW":"Nyní","OLDER ADULT":"Starší dospělý","ON-SITE":"Na místě","ONE SESSION":"Jedno setkání","ONE-OFF":"Jednorázově","ONGOING":"Průběžně","ONLINE":"Online","OUT":"Mimo domov","OUTDOOR":"Venku","OVERNIGHT":"S přenocováním","PHYSICAL":"Fyzický","PROJECT":"Projekt","QUICK":"Rychle","REGULAR":"Pravidelně","REMOTE":"Na dálku","SCHEDULED":"Naplánováno","SOLO":"Jeden na jednoho","TEAM":"Tým","VERY FAR":"Velmi daleko","WATER":"Voda","WIDER":"Širší","WORKSHOP":"Dílna"},"controls":{"any":"Libovolné","untagged":"Zahrnout bez označení","reset":"Resetovat"}},"sv":{"axes":{"Company":"Sällskap","Meeting":"Möte","Delivery":"Utförande","Timing":"Tid","Pattern":"Mönster","Place":"Plats","Who for":"För vem","Environment":"Miljö","Scope":"Omfattning","Commitment":"Engagemang","Setting":"Sammanhang","Team":"Lag","Format":"Format","Handoff":"Överlämning","Horizon":"Avstånd","Stay":"Vistelse","Channel":"Kanal","Medium":"Medium","Style":"Stil","Scale":"Skala","Cadence":"Frekvens","Reach":"Räckvidd"},"values":{"ADULT":"Vuxen","AIR":"Luft","AT HOME":"Hemma","CASUAL":"Avslappnat","CHILD":"Barn","COMPETITIVE":"Tävlingsinriktat","DAY":"Dag","DAY TRIP":"Dagsutflykt","DIGITAL":"Digitalt","FAR":"Långt","GROUP":"Grupp","HOME":"Hem","IN PERSON":"På plats","INDOOR":"Inomhus","LAND":"Land","LOCAL":"Lokalt","NEAR":"Nära","NOW":"Nu","OLDER ADULT":"Äldre vuxen","ON-SITE":"På plats","ONE SESSION":"Ett tillfälle","ONE-OFF":"Engångs","ONGOING":"Pågående","ONLINE":"Online","OUT":"Utanför hemmet","OUTDOOR":"Utomhus","OVERNIGHT":"Med övernattning","PHYSICAL":"Fysiskt","PROJECT":"Projekt","QUICK":"Snabbt","REGULAR":"Regelbundet","REMOTE":"På distans","SCHEDULED":"Planerat","SOLO":"En mot en","TEAM":"Lag","VERY FAR":"Mycket långt","WATER":"Vatten","WIDER":"Bredare","WORKSHOP":"Verkstad"},"controls":{"any":"Alla","untagged":"Inkludera utan etikett","reset":"Återställ"}}}
 function w1(t, e) {
-  const n = i => i ? i[0] + i.slice(1).toLowerCase() : "Any",
-    s = t.map(i => {
-      const o = e.values[i.name] ?? "",
-        r = ["", ...i.values].map(a => `<option value="${K(a)}"${o === a ? " selected" : ""}>${K(n(a))}</option>`);
-      return `<label class="nav-facet${o ? " restricted" : ""}">
-      <span aria-hidden="true">${K(i.name)}: <b>${K(n(o))}</b></span>
-      <select data-axis="${K(i.name)}" aria-label="${K(i.name)}">${r.join("")}</select>
+  const copy = ozFacetLabels[Ih()] ?? ozFacetLabels.en;
+  const axisLabel = name => copy.axes[name] ?? name;
+  const valueLabel = value => value ? (copy.values[value] ?? value) : copy.controls.any;
+  const s = t.map(axis => {
+    const selected = e.values[axis.name] ?? "";
+    const options = ["", ...axis.values].map(value => `<option value="${K(value)}"${selected === value ? " selected" : ""}>${K(valueLabel(value))}</option>`);
+    return `<label class="nav-facet${selected ? " restricted" : ""}">
+      <span aria-hidden="true">${K(axisLabel(axis.name))}: <b>${K(valueLabel(selected))}</b></span>
+      <select data-axis="${K(axis.name)}" aria-label="${K(axisLabel(axis.name))}">${options.join("")}</select>
     </label>`;
-    });
-  return Object.values(e.values).some(Boolean) && s.push(`<button class="filter-more" data-filter="unknown" role="switch" aria-checked="${e.unknown}"><span class="oz-rail" aria-hidden="true"></span> Include untagged</button><button class="filter-reset" data-filter="reset">Reset</button>`), s.join("");
+  });
+  if (Object.values(e.values).some(Boolean)) s.push(`<button class="filter-more" data-filter="unknown" role="switch" aria-checked="${e.unknown}"><span class="oz-rail" aria-hidden="true"></span> ${K(copy.controls.untagged)}</button><button class="filter-reset" data-filter="reset">${K(copy.controls.reset)}</button>`);
+  return s.join("");
 }
 
 const k1 = {
@@ -12958,14 +13540,35 @@ function x1(t, e) {
   return n === "A" ? '<span class="catmark activity">✳</span>' : n === "I" ? '<span class="catmark">◇</span>' : '<span class="catmark branch">⌁</span>';
 }
 
-function E1(t, e, n, s, i, o, r, a = "", peerActivity = "", heatKey = "", membership = "") {
+import {navigatorCopy} from "./navigator-copy.js";
+function ozNavText(key, values = {}) {
+ const locale=String(Ih() || 'en').toLowerCase().split('-')[0];
+ const value=(navigatorCopy[locale] || navigatorCopy.en)[key] ?? navigatorCopy.en[key] ?? '';
+ return value.replace(/\{(\w+)\}/g,(token,name)=>Object.hasOwn(values,name)?String(values[name]):token);
+}
+import {navigatorCounts} from "./navigator-count-copy.js";
+function ozNavCountLabel(key) {
+ const language=String(Ih() || 'en').toLowerCase().split('-')[0];
+ return (navigatorCounts[language] || navigatorCounts.en).labels[key];
+}
+function ozNavCountText(key, count) {
+ const locale=String(Ih() || 'en').toLowerCase();
+ const language=locale.split('-')[0];
+ const forms=(navigatorCounts[language] || navigatorCounts.en).counts[key];
+ const category=new Intl.PluralRules(locale).select(count);
+ const number=new Intl.NumberFormat(locale).format(count);
+ return (forms[category] || forms.other).replace('{count}', () => number);
+}
+function E1(t, e, n, s, i, o, r, a = "", peerActivity = "", heatKey = "", membership = "", geoKey = "") {
   const c = 'data-nav-id="' + K(t.id) + '"', l = K(e), d = x1(t,n);
   const questionKey=t.target?.key??t.concept?.conceptId??t.id;
-  const q = r ? `<button type="button" class="nav-q" data-questions="${K(questionKey)}" data-context="${K(gh(questionKey,!t.branch))}" data-topic-label="${l}" title="Questions · ${l}" aria-label="Start questions for ${l}">Q</button>` : "";
-  const arrow = `<button type="button" class="tiny" ${c} aria-label="Open ${l}"><span class="chevron">›</span></button>`;
-  const heat = heatKey ? `<span class="oz50-topic-heat" data-oz50-topic-heat="${K(heatKey)}" dir="ltr" role="img" aria-label="Recent topic activity, three minute cells followed by three ten-second cells">${'<span aria-hidden="true"></span>'.repeat(6)}</span>` : "";
+  const q = r ? `<button type="button" class="nav-q" data-questions="${K(questionKey)}" data-context="${K(gh(questionKey,!t.branch))}" data-topic-label="${l}" title="${K(questionnaireText(Ih(), "questions") + " · " + e)}" aria-label="${K(ozNavText("startQuestions", {name:e}))}">Q</button>` : "";
+  const arrow = `<button type="button" class="tiny" ${c} aria-label="${ui067Html("openNamed", {name:e})}"><span class="chevron">›</span></button>`;
+  const meterKey = geoKey || heatKey;
+  const heat = meterKey ? `<span class="oz50-topic-heat" ${geoKey?'data-oz099-geo-heat':'data-oz50-topic-heat'}="${K(meterKey)}" dir="ltr" role="img" aria-label="${K(geoKey?geoTopicReceiptLabel(Ih(),0):ozNavText("topicHeat"))}">${'<span aria-hidden="true"></span>'.repeat(6)}</span>` : "";
   const membershipAttribute = membership ? ` data-topic-membership="${membership}"` : "";
-  return `<div class="topic-row${heatKey?' oz50-active-topic':''}${membership==='member'?' oz51-joined-topic':''}"${membershipAttribute} data-oz51-row="${K(t.id)}" data-oz51-label="${l}" role="listitem"><button type="button" class="namebutton" aria-label="${l}" ${c}>${d}<span class="name">${l}</span>${i?'<span class="itemmeta">Untagged</span>':''}</button><div class="trailing">${a?'<span class="nav-spot '+a+'" aria-label="'+(a==='direct'?'Live Spot on this Topic':'Live Spot below this Topic')+'">[S]</span>':''}${!heatKey&&peerActivity?`<span class="nav-spot ${peerActivity}" title="${K(pinViewText(Ih())[peerActivity==='direct'?'peerHere':'peerBelow'])}" aria-label="${K(pinViewText(Ih())[peerActivity==='direct'?'peerHere':'peerBelow'])}">[P]</span>`:''}${s}${o&&t.leaves!==void 0?`<span class="right-tag">${t.leaves} topics</span>`:''}${heatKey?arrow+q+heat:q+arrow}</div></div>`;
+  return `<div class="topic-row oz103-topic-row${meterKey?' oz50-active-topic':''}${membership==='member'?' oz51-joined-topic':''}"${membershipAttribute} data-oz51-row="${K(t.id)}" data-oz51-label="${l}" role="listitem"><button type="button" class="namebutton" aria-label="${l}" ${c}>${d}<span class="name">${l}</span>${i?'<span class="itemmeta">'+K(ozTopicRow('untagged'))+'</span>':''}</button><div class="trailing oz103-trailing"><div class="oz103-row-meta">${a?'<span class="nav-spot '+a+'" aria-label="'+(K(ozTopicRow(a==='direct'?'liveHere':'liveBelow')))+'">[S]</span>':''}${!meterKey&&peerActivity?`<span class="nav-spot ${peerActivity}" title="${K(pinViewText(Ih())[peerActivity==='direct'?'peerHere':'peerBelow'])}" aria-label="${K(pinViewText(Ih())[peerActivity==='direct'?'peerHere':'peerBelow'])}">[P]</span>`:''}${s}${o&&t.leaves!==void 0?`<span class="right-tag">${K(ozTopicCount(t.leaves))}</span>`:''}</div><span class="oz103-row-q">${q}</span>${geoKey?'<span class="oz100-discovery-tags" tabindex="-1"></span>':''}<span class="oz103-row-arrow">${arrow}</span>${heat}</div></div>`;
+
 }
 
 const ad = "saved",
@@ -12984,6 +13587,26 @@ function cd(t, e) {
   }
 }
 
+const oz100DiscoveryLabels={"en":["RECENCY","HIDE EMPTY"],"he":["עדכניות","הסתר ריקים"],"ru":["ПО ВРЕМЕНИ","СКРЫТЬ ПУСТЫЕ"],"ja":["新着順","空を非表示"],"zh":["最近活动","隐藏空话题"],"ko":["최근 활동","빈 항목 숨기기"],"es":["RECIENTES","OCULTAR VACÍOS"],"pt":["RECENTES","OCULTAR VAZIOS"],"hi":["हाल की गतिविधि","खाली छिपाएँ"],"de":["AKTUALITÄT","LEERE AUSBLENDEN"],"fr":["RÉCENTS","MASQUER LES VIDES"],"it":["PIÙ RECENTI","NASCONDI VUOTI"],"pl":["OSTATNIE","UKRYJ PUSTE"],"uk":["НЕДАВНІ","ПРИХОВАТИ ПОРОЖНІ"],"nl":["RECENT","LEGE VERBERGEN"],"el":["ΠΡΟΣΦΑΤΑ","ΑΠΟΚΡΥΨΗ ΚΕΝΩΝ"],"cs":["NEJNOVĚJŠÍ","SKRÝT PRÁZDNÉ"],"sv":["SENASTE","DÖLJ TOMMA"]};
+function oz100DiscoveryCopy(locale){return oz100DiscoveryLabels[String(locale).toLowerCase().split(/[-_]/)[0]]??oz100DiscoveryLabels.en;}
+const oz101Labels={"en":["ONLY NEW","HIDE","UNHIDE"],"he":["חדשים בלבד","הסתר","בטל הסתרה"],"ru":["ТОЛЬКО НОВЫЕ","СКРЫТЬ","ПОКАЗАТЬ"],"ja":["未参加のみ","非表示","再表示"],"zh":["仅未加入","隐藏","取消隐藏"],"ko":["미가입만","숨기기","숨기기 해제"],"es":["SOLO NUEVOS","OCULTAR","MOSTRAR"],"pt":["SÓ NOVOS","OCULTAR","REEXIBIR"],"hi":["केवल नए","छिपाएँ","फिर दिखाएँ"],"de":["NUR NEUE","AUSBLENDEN","EINBLENDEN"],"fr":["NOUVEAUX SEULEMENT","MASQUER","RÉAFFICHER"],"it":["SOLO NUOVI","NASCONDI","MOSTRA"],"pl":["TYLKO NOWE","UKRYJ","ODSŁOŃ"],"uk":["ЛИШЕ НОВІ","ПРИХОВАТИ","ПОКАЗАТИ"],"nl":["ALLEEN NIEUWE","VERBERGEN","TONEN"],"el":["ΜΟΝΟ ΝΕΑ","ΑΠΟΚΡΥΨΗ","ΕΜΦΑΝΙΣΗ"],"cs":["JEN NOVÉ","SKRÝT","ZOBRAZIT"],"sv":["ENDAST NYA","DÖLJ","VISA"]};
+function oz101Copy(){return oz101Labels[Ih().split('-')[0]]??oz101Labels.en;}
+const oz101HiddenKey=owner=>'oz.navigator.hidden-topics.'+owner;
+function oz101Hidden(owner){try{const value=JSON.parse(Fe.getItem(oz101HiddenKey(owner))||'[]');return new Set(Array.isArray(value)?value.filter(id=>typeof id==='string'):[]);}catch{return new Set();}}
+function oz101TopicId(topic){return topic.source==='semantic'?topic.key:JSON.stringify([topic.source,topic.key]);}
+function oz101Joined(owner,topic){const grant=Ee.record(owner,topic);return !!grant?.intended&&!grant.requiresAuthorization;}
+function oz101VisibleTopics(topics,owner,onlyNew){const hidden=oz101Hidden(owner);return topics.filter(topic=>{const joined=oz101Joined(owner,topic);return (!onlyNew||!joined)&&(joined||!hidden.has(oz101TopicId(topic)));});}
+function oz101HideControl(owner,topic){
+ let button=Q('oz101-topic-hide');if(!button){button=document.createElement('button');button.type='button';button.id='oz101-topic-hide';Q('topic-people').before(button);}
+ const valid=()=>Ye().screen==='topic'&&Le.owner?.id===owner.id&&Le.selected?.key===topic.key&&Le.selected?.source===topic.source;
+ const update=()=>{const hidden=oz101Hidden(owner.id).has(oz101TopicId(topic));button.hidden=!valid();const label=oz101Copy()[hidden?2:1];if(button.textContent!==label)button.textContent=label;button.setAttribute('aria-pressed',String(hidden));};
+ update();button.onclick=()=>{if(!valid())return;try{const values=oz101Hidden(owner.id),id=oz101TopicId(topic);values.has(id)?values.delete(id):values.add(id);Fe.setItem(oz101HiddenKey(owner.id),JSON.stringify([...values]));update();window.dispatchEvent(new Event('oz:topic-discovery-filter'));}catch(error){ct(error.message);}};
+}
+function oz103FilterRoles(owner){try{const raw=JSON.parse(Fe.getItem('oz.odigo.discovery.roles.'+owner)??'null');return Array.isArray(raw)?new Set(raw.filter(id=>fd.flat().includes(id))):new Set(fd.flat());}catch{return new Set(fd.flat());}}
+function oz103RoleMatch(topic,selected,owner,now=Date.now()){
+ if(fd.flat().every(id=>selected.has(id)))return true;if(!selected.size||!owner)return false;
+ return Ee.people(owner,topic).some(event=>event.kind==='participant'&&event.action==='upsert'&&event.until>now&&!mt.isBlocked(owner,canonical053(owner,'scope:'+uu(event)))&&(event.roles??[]).some(id=>selected.has(id)));
+}
 function z1(t, e, n) {
   let s,
     i = "",
@@ -12998,16 +13621,56 @@ function z1(t, e, n) {
     d = "",
     u = "en",
     h = Fe.getItem("oz.navigator.mode") ?? "all",
-    oz51Sort = Fe.getItem("oz.navigator.active.sort") === "abc" ? "abc" : "activity",
+    oz51Sort = ["abc","recency"].includes(Fe.getItem("oz.navigator.active.sort")) ? Fe.getItem("oz.navigator.active.sort") : "activity",
     browseSort = Fe.getItem("oz.navigator.browse.sort"),
-    m = (Fe.getItem("oz.navigator.active") ?? Fe.getItem("oz.navigator.online")) === "true";
+    m = (Fe.getItem("oz.navigator.active") ?? Fe.getItem("oz.navigator.online")) === "true",
+    around099 = Fe.getItem("oz.navigator.geoMode") === "around";
+  if(around099)m=false;
+  function setDiscovery099(mode){
+    m=mode==='active';around099=mode==='around';
+    Fe.setItem('oz.navigator.active',String(m));
+    Fe.setItem('oz.navigator.geoMode',around099?'around':m?'active':'browse');
+  }
   ["all", "interests", "activities"].includes(h) || (h = "all");
   const g = new Map(),
     f = Q("nav-rows"),
     b = Q("navControls"),
     k = Q("nav-active"),
+    aroundButton099=Q("nav-around-topics"), allButton101=Q("nav-all-topics"),
     w = Q("globalSearch"),
     sort = Q("oz61-sort");
+  // Local-only filter state. All enabled Pins selected by default.
+  const oz100HiddenPins=new Set();let oz100PinWorkspace=pins.workspaceId,oz100HideEmpty=false,oz101OnlyNew=false;
+  const hideGroup=document.createElement('label');hideGroup.id='oz100-hide-empty';hideGroup.className='oz100-toggle';hideGroup.hidden=true;
+  const hideLabel=document.createElement('span'),hideInput=document.createElement('input');hideInput.type='checkbox';hideInput.className='oz-switch';hideInput.setAttribute('role','switch');hideGroup.append(hideLabel,hideInput);sort.before(hideGroup);
+  const onlyGroup=document.createElement('label');onlyGroup.id='oz101-only-new';onlyGroup.className='oz100-toggle';onlyGroup.hidden=true;
+  const onlyLabel=document.createElement('span'),onlyInput=document.createElement('input');onlyInput.type='checkbox';onlyInput.className='oz-switch';onlyInput.setAttribute('role','switch');onlyGroup.append(onlyLabel,onlyInput);sort.before(onlyGroup);
+  onlyInput.onchange=()=>{oz101OnlyNew=onlyInput.checked;d='';ee();};
+  const recency=document.createElement('button');recency.type='button';recency.dataset.navSort='recency';recency.setAttribute('aria-pressed','false');recency.hidden=true;sort.insertBefore(recency,sort.querySelector('[data-nav-sort=abc]'));
+  const pinFilters=document.createElement('div');pinFilters.id='oz100-around-pins';pinFilters.hidden=true;sort.after(pinFilters);
+  hideInput.onchange=()=>{oz100HideEmpty=hideInput.checked;d='';ee();};
+  function oz100SelectedPins(){
+   if(oz100PinWorkspace!==pins.workspaceId){oz100PinWorkspace=pins.workspaceId;oz100HiddenPins.clear();}
+   return pins.enabled().filter(pin=>!oz100HiddenPins.has(pin.id));
+  }
+  function oz100GeoStats(now=Date.now()){
+   return geoDiscovery099.snapshot(now,pins.routes(undefined,oz100SelectedPins().map(pin=>pin.id)));
+  }
+  function oz103DiscoveryWing(active,around){
+   let node=Q('oz103-discovery-wing');if(!node){node=document.createElement('details');node.id='oz103-discovery-wing';node.className='oz102-role-wing';Q('explore').append(node);}node.hidden=!active;if(!active){oz103DiscoveryKey='';return;}
+   oz103SyncWingRoute();const owner=t.owner?.id??'',key=oz102WingKey(owner,around?'around-filter':'active-filter',location.hash),selected=oz103FilterRoles(owner);if(oz103DiscoveryKey!==key){oz103WingStates.delete(key);oz103DiscoveryKey=key;node.dataset.draw='';}
+   oz103RenderWing(node,key,[...selected],(id,action)=>{if(!c||!t.owner||t.owner.id!==owner||node.hidden)return;const values=oz103FilterRoles(owner);if(action==='clear')values.clear();else if(action==='all')fd.flat().forEach(x=>values.add(x));else if(fd.flat().includes(id))values.has(id)?values.delete(id):values.add(id);else return;try{Fe.setItem('oz.odigo.discovery.roles.'+owner,JSON.stringify([...values]));}catch(error){ct(error.message);return;}d='';ee();},{filter:true});
+  }
+  function oz100RenderFilters(active,around){
+   const [,hideText]=oz100DiscoveryCopy(Ih());hideLabel.textContent===hideText||(hideLabel.textContent=hideText);hideInput.setAttribute('aria-label',hideText);
+   hideGroup.hidden=!active;recency.hidden=!active;pinFilters.hidden=!around;onlyGroup.hidden=!active;const copy=oz101Copy()[0];if(onlyLabel.textContent!==copy)onlyLabel.textContent=copy;onlyInput.setAttribute('aria-label',copy);
+   if(!around)return;
+   const enabled=pins.enabled();oz100SelectedPins();
+   const html=`<span class="oz100-pin-heading">${K(pinViewText(Ih()).pins)}</span>`+enabled.map(pin=>`<label class="oz100-toggle"><bdi>${K(pin.name)}</bdi><input type="checkbox" class="oz-switch" role="switch" data-oz100-pin="${K(pin.id)}" aria-label="${K(pin.name)}" ${oz100HiddenPins.has(pin.id)?'':'checked'}></label>`).join('');
+   if(pinFilters.dataset.draw!==html){const focused=pinFilters.contains(document.activeElement)?document.activeElement?.dataset.oz100Pin:null;pinFilters.innerHTML=html;pinFilters.dataset.draw=html;if(focused)pinFilters.querySelector('[data-oz100-pin="'+CSS.escape(focused)+'"]')?.focus({preventScroll:true});}
+  }
+  pinFilters.onchange=event=>{const input=event.target.closest('input[data-oz100-pin]');if(!input||!pins.resolve(input.dataset.oz100Pin))return;input.checked?oz100HiddenPins.delete(input.dataset.oz100Pin):oz100HiddenPins.add(input.dataset.oz100Pin);d='';ee();};
+
   function I() {
     Q("explore").dir = b.dir = Q("explore-tabs").dir = ["he", "ar", "fa"].includes(u) ? "rtl" : "ltr";
   }
@@ -13031,29 +13694,31 @@ function z1(t, e, n) {
   let A = "";
   function Z(W) {
     const V = W?.axes ?? [],
-      se = JSON.stringify([V, h, $]);
+      se = JSON.stringify([V, h, $, Ih()]);
     if (se === A) return;
     A = se;
     const ke = ["all", "activities", "interests"],
-      ge = qe => qe[0].toUpperCase() + qe.slice(1);
-    Q("modeTabs").innerHTML = ke.map(qe => `<button type="button" data-kind="${qe}" aria-pressed="${qe === h}">${ge(qe)}</button>`).join("") + `<label class="nav-facet compact-kind${h === "all" ? "" : " restricted"}">
-      <span aria-hidden="true">${h === "all" ? "All types" : ge(h)}</span>
-      <select data-kind-select aria-label="Topic type">${ke.map(qe => `<option value="${qe}"${qe === h ? " selected" : ""}>${ge(qe)}</option>`).join("")}</select>
+      ge = qe => ozNavText(qe);
+    Q("modeTabs").innerHTML = ke.map(qe => `<button type="button" data-kind="${qe}" aria-pressed="${qe === h}">${K(ge(qe))}</button>`).join("") + `<label class="nav-facet compact-kind${h === "all" ? "" : " restricted"}">
+      <span aria-hidden="true">${K(h === "all" ? ozNavText("allTypes") : ge(h))}</span>
+      <select data-kind-select aria-label="${K(ozNavText("topicType"))}">${ke.map(qe => `<option value="${qe}"${qe === h ? " selected" : ""}>${K(ge(qe))}</option>`).join("")}</select>
     </label>`, Q("inlineFilters").hidden = !V.length, Q("inlineFilters").innerHTML = V.length ? w1(V, $) : "";
   }
   function M(topic = false) {
-    // Category and contextual filters keep one stable footer at every depth.
-    // Questions shares that row in Navigator and retains its Topic dock context.
-    const parent = Q(topic ? "navigator-dock" : "explore-tabs"),
+    // Questions is discovery content and belongs to the active Navigator context.
+    const parent = Q(topic ? "topic" : "explore"),
       questions = Q("navigator-questions"),
-      before = Q(topic ? "oz47-topic-gamebar" : "savedButton");
+      before = Q(topic ? "topic-people" : "nav-rows");
     questions.parentElement !== parent && parent.insertBefore(questions, before.parentElement===parent?before:null);
   }
   function J() {
+    if(Ye().screen==="enrol"&&!history.state?.ozSpotEnrolReturn&&t.selected){location.hash=$n(t.selected);return;}
     if (Ye().screen === "topic") {
       t.backFromTopic();
       return;
     }
+    if(Ye().liveAround){location.hash='#live/now';return;}
+    if(m||around099){setDiscovery099('browse');d='';ae(li);return;}
     if (o.query) {
       o.query = "", ie(), ee();
       return;
@@ -13091,7 +13756,8 @@ function z1(t, e, n) {
     }
     const V = t.selected;
     if (!V) return;
-    b.hidden = !1, b.dataset.context = "topic", k.hidden = !s, k.setAttribute("aria-pressed","false"), Q("oz61-sort").hidden = !0, Q("modeLine").hidden = !0, Q("explore-tabs").hidden = !0, Q("savedButton").hidden = Q("nav-catalog").hidden = Q("searchbar").hidden = !0, M(!0), Q("title").hidden = !1, Q("global-back").disabled = !1, Q("global-back").title = t.topicReturn.startsWith("#chats/private/") ? "Back to Private Chat" : "Back to Navigator", Q("title").textContent = V.label, Q("title").title = V.label, ne(W, V.label, !0);
+    syncDiscoveryButtons099(!s,false,false);oz100RenderFilters(false,false);
+    b.hidden = !1, b.dataset.context = "topic", Q("topic-save").hidden=Ye().screen==="enrol", k.hidden = !s, k.setAttribute("aria-pressed","false"), Q("oz61-sort").hidden = !0, Q("modeLine").hidden = !0, Q("explore-tabs").hidden = !0, Q("savedButton").hidden = Q("nav-catalog").hidden = Q("searchbar").hidden = !0, M(!0), Q("title").hidden = !1, Q("global-back").disabled = !1, Q("global-back").title = t.topicReturn.startsWith("#chats/private/") ? "Back to Private Chat" : "Back to Navigator", Q("title").textContent = V.label, Q("title").title = V.label, ne(W, V.label, !0);
     const se = () => {
       if (L !== W || t.selected !== V) return;
       const ke = t.context?.trail?.length ? t.context.trail : V.source === "semantic" ? s?.topicContext(W, t.context?.placement, fe).trail ?? [] : [];
@@ -13171,6 +13837,50 @@ function z1(t, e, n) {
       };
     await t.select("semantic", V.key, fe(ot), Ve);
   }
+  // Only canonical IDs from the installed source taxonomy are eligible.
+  // Do not infer IDs from rendered labels or from synthesized graph nodes.
+  let geoCatalog099, geoCanonical099=new Set(), geoCatalogGeneration099=0;
+  function acceptGeoCatalog099(graph){
+    if(!graph||geoCatalog099===graph.source)return;
+    geoCatalog099=graph.source;
+    geoCanonical099=new Set(graph.source.concepts.filter(concept=>du(concept)&&!concept.record?.retiredEditorial).map(concept=>concept.conceptId));
+    geoDiscovery099.prune();
+  }
+  async function loadGeoCatalog099(){
+    const generation=++geoCatalogGeneration099;
+    try{const graph=await nn();if(generation===geoCatalogGeneration099)acceptGeoCatalog099(graph);}
+    catch{ /* An uninstalled catalogue cannot authorize any outbound IDs. */ }
+  }
+  function localGeoTopics099(){
+    const owner=t.owner?.id;
+    if(!owner||!Ee.running||Ee.duplicate||!geoCanonical099.size)return [];
+    const now=Date.now(), result=new Set();
+    // observedTopics and people use the existing signed, live, permitted receive scopes.
+    // Merely joining, saving or opening a Topic is not sufficient.
+    for(const topic of Ee.observedTopics(owner,now)){
+      if(topic.source==='semantic'&&geoCanonical099.has(topic.key)&&Ee.people(owner,topic).some(event=>event.action==='upsert'&&event.until>now))result.add(topic.key);
+    }
+    // A visible Spot qualifies only if there is a current permitted remote participant.
+    // Never relay passive Spot definitions, private drafts or received discovery IDs.
+    const liveSpotIds=new Set();
+    for(const peer of Ft.memory.active(owner))for(const row of peer.contexts){
+      if(row.event?.kind==='spot-enrol'&&row.event.action==='upsert'&&!row.historical&&!row.left&&Ft.memory.current(row,now))liveSpotIds.add(row.event.key);
+    }
+    for(const spot of n.onlineSpots(undefined,owner,now))if(liveSpotIds.has(spot.id))for(const topic of spot.descriptor?.topics??[]){if(geoCanonical099.has(topic.id))result.add(topic.id);}
+    return [...result];
+  }
+  const geoDiscovery099=new GeoTopicDiscovery({transport:wt,paths:()=>pins.routes(),enabled:()=>Ee.running&&!Ee.duplicate,eligible:id=>geoCanonical099.has(id),localTopics:localGeoTopics099});
+  function syncDiscoveryButtons099(hidden,active,around){
+    const shortcut=!!Ye().liveAround;
+    hidden=hidden||shortcut;
+    if(aroundButton099.hidden!==hidden)aroundButton099.hidden=hidden;
+    allButton101.hidden=hidden;const allLabel=ozNavText('all').toLocaleUpperCase();if(allButton101.textContent!==allLabel)allButton101.textContent=allLabel;
+    allButton101.setAttribute('aria-pressed',String(!active&&!around&&Ye().screen==='explore'));
+    const label=geoTopicCopy(Ih())[0];
+    if(aroundButton099.textContent!==label)aroundButton099.textContent=label;
+    if(aroundButton099.getAttribute('aria-pressed')!==String(around))aroundButton099.setAttribute('aria-pressed',String(around));
+    if(k.getAttribute('aria-pressed')!==String(active))k.setAttribute('aria-pressed',String(active));
+  }
   const oz50Heat=new TopicHeat();
   let oz50HeatUniverse=[], oz50HeatOn=false, oz50HeatPaintKey='', oz50HeatResult, oz51Active=false;
   let enrolledTopics = new Set(), visitedTopics = new Set(), browseActivityKey = "", browseActivity = new Map();
@@ -13200,7 +13910,7 @@ function z1(t, e, n) {
   function drawSort(active) {
     const labels = spotText054(Ih());
     for (const button of sort.querySelectorAll("[data-nav-sort]")) {
-      button.textContent = labels[button.dataset.navSort];
+      button.textContent = button.dataset.navSort==='recency'?oz100DiscoveryCopy(Ih())[0]:labels[button.dataset.navSort];
       button.setAttribute("aria-pressed", String(button.dataset.navSort === (active ? oz51Sort : browseSort)));
     }
   }
@@ -13211,13 +13921,15 @@ function z1(t, e, n) {
       const key=row.querySelector('[data-oz50-topic-heat]')?.dataset.oz50TopicHeat;
       return activityBin(oz50HeatResult?.normalized.get(key));
     };
-    rows.sort((a,b)=>(oz51Sort==='activity'?bin(b)-bin(a):0)||collator.compare(a.dataset.oz51Label,b.dataset.oz51Label)||oz45StableCompare(a.dataset.oz51Row,b.dataset.oz51Row));
+    const last=row=>oz50HeatResult?.lastHeard.get(row.querySelector('[data-oz50-topic-heat]')?.dataset.oz50TopicHeat)??-Infinity;
+    for(const row of rows)row.hidden=oz100HideEmpty&&!Number.isFinite(last(row))&&bin(row)===0;
+    rows.sort((a,b)=>(oz51Sort==='activity'?bin(b)-bin(a):oz51Sort==='recency'?last(b)-last(a):0)||collator.compare(a.dataset.oz51Label,b.dataset.oz51Label)||oz45StableCompare(a.dataset.oz51Row,b.dataset.oz51Row));
     const focused=f.contains(document.activeElement)?document.activeElement:null;
     rows.forEach((row,i)=>{if(f.children[i]!==row){if(typeof f.moveBefore==='function')f.moveBefore(row,f.children[i]??null);else f.insertBefore(row,f.children[i]??null);}});
     if(focused?.isConnected&&document.activeElement!==focused)focused.focus({preventScroll:true});
   }
-  function oz51DrawRows(rows,compact,active){
-    const template=document.createElement('template');template.innerHTML=rows.map(row=>me(row,compact,active)).join('');
+  function oz51DrawRows(rows,compact,active,around=false){
+    const template=document.createElement('template');template.innerHTML=rows.map(row=>me(row,compact,active,around)).join('');
     const old=new Map([...f.children].filter(row=>row.hasAttribute('data-oz51-row')).map(row=>[row.dataset.oz51Row,row]));
     const focus=f.contains(document.activeElement)?document.activeElement:null;
     const focusRow=focus?.closest('[data-oz51-row]')?.dataset.oz51Row, focusKind=focus?.classList.contains('nav-q')?'.nav-q':focus?.classList.contains('tiny')?'.tiny':'.namebutton';
@@ -13225,7 +13937,7 @@ function z1(t, e, n) {
       const row=old.get(fresh.dataset.oz51Row);
       // The meter's live style is not part of the structural row signature.
       const markup=fresh.outerHTML;
-      if(row&&oz51RowMarkup.get(row)===markup)return row;
+      if(row&&oz51RowMarkup.get(row)===markup){if(!active&&!around||!oz100HideEmpty)row.hidden=false;return row;}
       oz51RowMarkup.set(fresh,markup);return fresh;
     });
     const keep=new Set(wanted);for(const row of [...f.children])if(!keep.has(row))row.remove();
@@ -13239,7 +13951,7 @@ function z1(t, e, n) {
     if(detail?.historical||!event||event.action!=='upsert'||!['participant','spot-enrol'].includes(event.kind))return;
     const topics=event.kind==='participant'?[fn(event)]:(n.descriptor(event.key)?.topics??[]).map(topic=>'semantic:'+topic.id);
     const now=Date.now();
-    for(const {owner} of detail.owners??[])for(const topic of topics)oz50Heat.record(owner,topic,event.token,event.at,now);
+    for(const {owner} of detail.owners??[])for(const topic of topics)oz50Heat.record(owner,topic,event.token,event.at,now);oz50HeatPaintKey="";
   });
   function updateTopicHeat(now) {
     const owner=t.owner.id, key=JSON.stringify([owner,Math.floor(now/10000),oz50HeatUniverse]);
@@ -13250,8 +13962,37 @@ function z1(t, e, n) {
     oz50HeatPaintKey=key;
     return true;
   }
+  function oz099PaintGeoHeat(now){
+    if(!c||!around099||o.id===ad||document.hidden)return;
+    const bars=[...f.querySelectorAll('[data-oz099-geo-heat]')];if(!bars.length)return;
+    const stats=oz100GeoStats(now), collator=oz51Collator();
+    const pinRoutes=oz100SelectedPins().map(pin=>[pin,new Set(pins.routes(undefined,[pin.id]))]);
+    for(const bar of bars){
+      const row=stats.get(bar.dataset.oz099GeoHeat), label=geoTopicReceiptLabel(Ih(),row?.count??0);
+      if(bar.getAttribute('aria-label')!==label)bar.setAttribute('aria-label',label);
+      if(bar.title!==label)bar.title=label;
+      const parent=bar.closest('[data-oz51-row]');if(parent)parent.hidden=oz100HideEmpty&&!(row?.count>0);
+      let tags=bar.parentElement.querySelector('.oz100-discovery-tags');if(!tags){tags=document.createElement('span');tags.className='oz100-discovery-tags';bar.before(tags);}
+      const heard=new Set(row?.paths??[]),names=pinRoutes.filter(([,paths])=>[...paths].some(path=>heard.has(path))).map(([pin])=>pin.name);
+      const signature=JSON.stringify(names);if(tags.dataset.draw!==signature){tags.replaceChildren(...names.map(name=>{const tag=document.createElement('bdi');tag.textContent=name;tag.title=name;return tag;}));tags.title=names.join(' · ');tags.tabIndex=names.length>1?0:-1;tags.dataset.draw=signature;}
+
+      Array.from(bar.children).forEach((cell,i)=>{
+        const value=row?.values[i]??0;
+        if(value>0){if(cell.dataset.signal!=='rx')cell.dataset.signal='rx';if(cell.style.getPropertyValue('--lamp')!==String(value))cell.style.setProperty('--lamp',String(value));}
+        else if(cell.dataset.signal){delete cell.dataset.signal;cell.style.removeProperty('--lamp');}
+      });
+    }
+    if(oz51Sort==='abc')return;
+    const rows=bars.map(bar=>bar.closest('[data-oz51-row]')).filter(Boolean);
+    const value=row=>stats.get(row.querySelector('[data-oz099-geo-heat]').dataset.oz099GeoHeat);
+    rows.sort((a,b)=>(oz51Sort==='activity'?(value(b)?.count??0)-(value(a)?.count??0):0)||(value(b)?.lastHeard??0)-(value(a)?.lastHeard??0)||collator.compare(a.dataset.oz51Label,b.dataset.oz51Label)||oz45StableCompare(a.dataset.oz51Row,b.dataset.oz51Row));
+    const focused=f.contains(document.activeElement)?document.activeElement:null;
+    rows.forEach((row,i)=>{if(f.children[i]!==row){if(typeof f.moveBefore==='function')f.moveBefore(row,f.children[i]??null);else f.insertBefore(row,f.children[i]??null);}});
+    if(focused?.isConnected&&document.activeElement!==focused)focused.focus({preventScroll:true});
+  }
   function oz50PaintHeat(force=false){
     const now=Date.now();oz50Heat.prune(now);
+    oz099PaintGeoHeat(now);
     if(!c||!oz50HeatOn||document.hidden||!t.owner)return;
     force = updateTopicHeat(now) || force;
     if(!force)return;
@@ -13260,9 +14001,10 @@ function z1(t, e, n) {
       Array.from(bar.children).forEach((cell,i)=>{const value=values[i]??0;if(value>0){cell.dataset.signal='rx';cell.style.setProperty('--lamp',String(value));}else{delete cell.dataset.signal;cell.style.removeProperty('--lamp');}});
     }
     oz51OrderRows();
+    if(oz51Active&&oz100HideEmpty){const rows=[...f.querySelectorAll('[data-oz51-row]')];if(rows.length)Q('nav-status').textContent=rows.every(row=>row.hidden)?ui067('noTopicsFilters'):'';}
   }
   // One shared timer paints heat and moves rows only on a change of activity bin.
-  setInterval(()=>oz50PaintHeat(),1000);
+  setInterval(()=>{oz50PaintHeat();if(c&&(m||around099)&&o.id!==ad&&oz103FilterRoles(t.owner?.id??'').size<fd.flat().length)ee();},1000);
   document.addEventListener('visibilitychange',()=>oz50PaintHeat(true));
   let re = new Set(), ye = new Set(), peerTopics = new Set(), peerBranches = new Set(), G = "";
   function activeBranches(direct) {
@@ -13285,23 +14027,25 @@ function z1(t, e, n) {
     G = signature; re = new Set(spotIds); ye = activeBranches(re);
     peerTopics = new Set(participantIds); peerBranches = activeBranches(peerTopics);
   }
-  function me(W, V, active = false) {
+  function me(W, V, active = false, around = false) {
     const se = W.concept,
       ke = s?.source.entrances.find(qe => qe.id === W.id),
       ge = !W.branch && se?.topicType === "A" && Object.entries($.values).some(([qe, Be]) => Be && !se.facets?.[qe]?.length);
     const key = topicKey(W);
     const membership = enrolledTopics.has(key) ? "member" : visitedTopics.has(key) ? "visit" : "";
     const questionKey=W.target?.key??se?.conceptId??W.id;
-    return E1(W, fe(W), ke?.icon, e.badge(questionKey), ge, V, e.hasQuestionnaire(questionKey, !W.branch), re.has(se?.conceptId ?? W.id) ? "direct" : ye.has(W.id) ? "indirect" : "", peerTopics.has(se?.conceptId ?? W.id) ? "direct" : peerBranches.has(W.id) ? "indirect" : "", active || membership ? key : "", membership);
+    return E1(W, fe(W), ke?.icon, e.badge(questionKey), ge, V, e.hasQuestionnaire(questionKey, !W.branch), re.has(se?.conceptId ?? W.id) ? "direct" : ye.has(W.id) ? "indirect" : "", peerTopics.has(se?.conceptId ?? W.id) ? "direct" : peerBranches.has(W.id) ? "indirect" : "", !around&&(active || membership) ? key : "", membership, around?W.target?.key??"":"");
   }
   function ee() {
     if (!c) return;
     const W = o.id === li,
       V = o.id === ad,
-      se = m && !V;
-    oz51Active=se;oz50HeatOn=!V;
+      aroundView099 = around099 && !V,
+      se = (m || around099) && !V;
+    syncDiscoveryButtons099(V||!s,se&&!aroundView099,aroundView099);oz100RenderFilters(se&&!!s,aroundView099&&!!s);
+    oz51Active=se&&!aroundView099;oz50HeatOn=!V;oz103DiscoveryWing(se&&!!s,aroundView099);
     sort.hidden = V || !s;
-    if (M(), Q("explore-tabs").hidden = V, Q("title").hidden = W && !se, b.hidden = !1, Q("modeLine").hidden = V || !s, Q("modeTabs").hidden = !s, k.hidden = V || !s, k.setAttribute("aria-pressed", String(se)), Q("global-back").disabled = se || W && !o.query, Q("savedButton").hidden = !W, Q("nav-catalog").hidden = !W && (V || !!s), Q("global-back").title = "Back", Q("searchbar").hidden = V || se || !W, Q("navigator-preparation").hidden = !!s || V, !s && !V) {
+    if (M(), Q("explore-tabs").hidden = V, Q("title").hidden = W && !se, b.hidden = !1, Q("modeLine").hidden = V || !s, Q("modeTabs").hidden = !s, k.hidden = V || !s || !!Ye().liveAround, k.setAttribute("aria-pressed", String(se&&!aroundView099)), Q("global-back").disabled = !se && W && !o.query, Q("savedButton").hidden = !W, Q("nav-catalog").hidden = !W && (V || !!s), Q("global-back").title = ui067("back"), Q("searchbar").hidden = V || se || !W, Q("navigator-preparation").hidden = !!s || V, !s && !V) {
       b.dataset.context = "browse", Q("title").textContent = "", R([]), ne(), Q("inlineFilters").hidden = !0, Q("nav-count").replaceChildren(), Q("nav-capability").replaceChildren(), f.replaceChildren(), P.clear(), w.value = o.query, Q("free-entry").hidden = !W || !o.query.trim(), Q("nav-status").textContent = "";
       return;
     }
@@ -13315,19 +14059,21 @@ function z1(t, e, n) {
     N(qe);
     const Be = t.owner?.id ?? "",
       allActive = knownActiveTopics(Be, n.onlineSpots()),
-      Ve = se ? allActive : void 0,
+      roleFilter103=oz103FilterRoles(Be),
+      candidates103 = aroundView099 ? oz101VisibleTopics([...oz100GeoStats().keys()].flatMap(id=>{const concept=s.concepts.get(id);return concept&&geoCanonical099.has(id)?[{source:'semantic',key:id,label:concept.reviewLabel}]:[];}),Be,oz101OnlyNew) : se ? oz101VisibleTopics(allActive,Be,oz101OnlyNew) : void 0,
+      Ve=candidates103?.filter(topic=>oz103RoleMatch(topic,roleFilter103,Be)),
       ot = Ee.records(Be);
     enrolledTopics = new Set(ot.filter(record => Ee.canUpdate(Be, record.topic)).map(record => fn(record.topic)));
     visitedTopics = new Set(Ee.visitingTopics(Be).map(fn));
     oz50HeatUniverse = [...new Set([...allActive.map(fn), ...enrolledTopics, ...visitedTopics])].sort();
     pe();
-    const be = JSON.stringify([l, G, o.id, o.query, se, Ve?.map(j => [j.source, j.key]), [Ee.available, Ee.error, ot.map(j => [j.topic.key, Ee.state(Be, j.topic)]), [...enrolledTopics].sort(), [...visitedTopics].sort()], oz51Sort, browseSort, h, $, u, t.owner?.id, t.interestsOwner, t.interests.map(j => [j.source, j.key, j.label]), e.revision]);
+    const be = JSON.stringify([l, G, o.id, o.query, se, aroundView099, aroundView099?geoDiscovery099.revision:null, oz100HideEmpty, oz101OnlyNew, aroundView099?oz100SelectedPins().map(pin=>[pin.id,pin.name]):null, Ve?.map(j => [j.source, j.key]), [Ee.available, Ee.error, ot.map(j => [j.topic.key, Ee.state(Be, j.topic)]), [...enrolledTopics].sort(), [...visitedTopics].sort()], oz51Sort, browseSort, h, $, u, Ih(), t.owner?.id, t.interestsOwner, t.interests.map(j => [j.source, j.key, j.label]), e.revision]);
     if (d === be) return;
     drawSort(se);
-    d = be, b.dataset.context = "browse", Q("savedButton").textContent = ui067("saved") + (t.interestsOwner === t.owner?.id && t.interests.length ? " · " + t.interests.length : ""), Q("title").textContent = V ? ui067("mySpace") : se ? ui067("activeTopics") : fe(ke), Q("title").title = Q("title").textContent, w.value = o.query, Z(qe);
+    d = be, b.dataset.context = "browse", Q("savedButton").textContent = ui067("saved") + (t.interestsOwner === t.owner?.id && t.interests.length ? " · " + t.interests.length : ""), Q("title").textContent = V ? ui067("mySpace") : aroundView099 ? geoTopicCopy(Ih())[0] : se ? ui067("activeTopics") : fe(ke), Q("title").title = Q("title").textContent, w.value = o.query, Z(qe);
     const ze = V ? [{
       id: ad,
-      title: "Saved"
+      title: ui067("saved")
     }] : ge.map(j => ({
       id: j.id,
       title: fe(j)
@@ -13344,7 +14090,7 @@ function z1(t, e, n) {
       id: j.source === "text" ? "saved/text/" + j.key : s?.forTopic(j.key) ?? j.key,
       title: j.label,
       concept: j.source === "semantic" ? s?.concepts.get(j.key) : void 0
-    })), p = "Saved topics", y = t.interestsOwner === t.owner?.id ? String(q.length) : "…") : Ve ? (q = Ve.flatMap(j => {
+    })), p = ozNavCountLabel("savedTopics"), y = t.interestsOwner === t.owner?.id ? new Intl.NumberFormat(Ih()).format(q.length) : "…") : Ve ? (q = Ve.flatMap(j => {
       if (j.source === "text") return h === "all" ? [{
         id: "active/text/" + j.key,
         title: j.label,
@@ -13363,10 +14109,10 @@ function z1(t, e, n) {
         target: j
       };
       return rd(de, h, qe ? $ : void 0) ? [Ne] : [];
-    }), p = ui067("activeTopics"), y = q.length + (q.length === 1 ? " topic" : " topics")) : W && o.query.trim() ? (q = s.search(o.query).filter(j => rd(j.concept, h)), p = "Search · " + o.query, y = q.length + " results") : W ? (q = ke.children, p = "EXPLORE", y = q.length + " entrances") : qe && !Ke ? (q = ke.children.map((j, de) => ({
+    }), p = aroundView099 ? geoTopicCopy(Ih())[0] : ui067("activeTopics"), y = ozNavCountText("topics", q.length)) : W && o.query.trim() ? (q = s.search(o.query).filter(j => rd(j.concept, h)), p = ozNavCountLabel("search") + " · " + o.query, y = ozNavCountText("results", q.length)) : W ? (q = ke.children, p = ozNavCountLabel("explore"), y = ozNavCountText("entrances", q.length)) : qe && !Ke ? (q = ke.children.map((j, de) => ({
       ...j,
       leaves: x(qe.groups[de].items)
-    })).filter(j => j.leaves), p = "Choose a path", y = q.length + (q.length === 1 ? " path" : " paths"), C = !0) : Ke && (q = ke.children.flatMap(j => {
+    })).filter(j => j.leaves), p = ozNavCountLabel("choosePath"), y = ozNavCountText("paths", q.length), C = !0) : Ke && (q = ke.children.flatMap(j => {
       if (!j.branch) return j.concept && U(j.concept.conceptId) ? [j] : [];
       const de = Ke.branches.find(Ne => Ke.id + "/" + Ne.id === j.id),
         Se = de ? x(de.members) : 0;
@@ -13374,14 +14120,17 @@ function z1(t, e, n) {
         ...j,
         leaves: Se
       }] : [];
-    }), p = ke.id === Ke.id ? q.filter(j => !j.branch).length + " direct topics" : q.length + " topics", C = !0), P = new Map(q.map(j => [j.id, j])), Q("nav-count").hidden = se, Q("nav-count").innerHTML = se ? "" : `<b>${K(p)}</b>` + (ke?.concept && ke.children.length ? `<button class="topic-choose" data-self>Select this ${ke.id === Ke?.id ? "category" : "topic"} ↗</button>` : `<span>${K(y)}</span>`);
+    }), p = ke.id === Ke.id ? ozNavCountText("direct", q.filter(j => !j.branch).length) : ozNavCountText("topics", q.length), C = !0), P = new Map(q.map(j => [j.id, j])), Q("nav-count").hidden = se, Q("nav-count").innerHTML = se ? "" : `<b>${K(p)}</b>` + (ke?.concept && ke.children.length ? `<button class="topic-choose" data-self>${K(ozNavText(ke.id === Ke?.id ? "selectCategory" : "selectTopic"))}</button>` : `<span>${K(y)}</span>`);
     const _ = ke?.concept?.conceptId ?? ke?.id;
-    const rows = se || V ? q : orderBrowse(q, JSON.stringify([Be, l, o.id, o.query]));
-    if (ne(!V && !se ? _ : void 0, ke ? fe(ke) : ""), Q("nav-capability").innerHTML = _ && !se ? e.badge(_) : "", oz51DrawRows(rows,C,!!Ve), oz50PaintHeat(true), V && t.owner) {
+    const geoStats099=aroundView099&&oz51Sort!=='abc'?oz100GeoStats():null;
+    const rows = aroundView099 ? [...q].sort((a,b)=>(geoStats099?(oz51Sort==='activity'?(geoStats099.get(b.target.key)?.count??0)-(geoStats099.get(a.target.key)?.count??0):0)||(geoStats099.get(b.target.key)?.lastHeard??0)-(geoStats099.get(a.target.key)?.lastHeard??0):0)||oz51Collator().compare(fe(a),fe(b))||oz45StableCompare(a.id,b.id)) : se || V ? q : orderBrowse(q, JSON.stringify([Be, l, o.id, o.query]));
+    if (ne(!V && !se ? _ : void 0, ke ? fe(ke) : ""), Q("nav-capability").innerHTML = _ && !se ? e.badge(_) : "", oz51DrawRows(rows,C,!!Ve&&!aroundView099,aroundView099), oz50PaintHeat(true), V && t.owner) {
       const j = t.privateTopics.drafts(t.owner);
-      Q("nav-capability").innerHTML = '<div class="headline-note"><b>MY SPACE · Local only</b><button class="topic-choose" data-export>Open Personas ↗</button></div>', f.insertAdjacentHTML("beforeend", (q.length ? "" : `<div class="no-records">${ui067Html(t.interestsOwner === t.owner?.id ? "noSavedTopics" : "loadingSaved")}</div>`) + `<div class="headline-note"><b>Firewall / ENROL drafts</b><span>${j.length}</span></div>` + (j.map(de => `<div class="topic-row"><button class="namebutton" data-draft-key="${K(de.target.key)}" data-source="${de.target.source}">${K(de.target.label)}</button><span class="itemmeta">Draft</span></div>`).join("") || '<div class="no-records">No drafts yet.</div>'));
+      Q("nav-capability").innerHTML = `<div class="headline-note"><b>${K(ozNavText("localOnly"))}</b><button class="topic-choose" data-export>${K(ozNavText("openPersonas"))}</button></div>`, f.insertAdjacentHTML("beforeend", (q.length ? "" : `<div class="no-records">${ui067Html(t.interestsOwner === t.owner?.id ? "noSavedTopics" : "loadingSaved")}</div>`) + `<div class="headline-note"><b>${K(ozNavText("draftsTitle"))}</b><span>${j.length}</span></div>` + (j.map(de => `<div class="topic-row"><button class="namebutton" data-draft-key="${K(de.target.key)}" data-source="${de.target.source}">${K(de.target.label)}</button><span class="itemmeta">${K(ozNavText("draft"))}</span></div>`).join("") || `<div class="no-records">${K(ozNavText("noDrafts"))}</div>`));
     }
-    Q("nav-status").textContent = q.length || V ? "" : Ve ? Ee.available ? Ve.length ? ui067("noConnectedTopicsMatch") : ot.length ? [...new Set(ot.map(j => Ee.state(Be, j.topic)))].join(" · ") : ui067("noConnectedTopics") : Ee.error || ui067("openingParticipation") : o.query.trim() ? ui067("noResultsQuery", {query: o.query.trim()}) : h !== "all" || Object.values($.values).some(j => j.length) ? ui067("noTopicsFilters") : ui067("noTopicsBranch"), Q("free-entry").hidden = !!Ve || !W || !o.query.trim();
+    Q("nav-status").textContent = q.length || V ? "" : aroundView099 ? (Ve.length||geoDiscovery099.topics().length||!oz100SelectedPins().length?ui067("noTopicsFilters"):geoTopicCopy(Ih())[1]) : Ve ? Ee.available ? Ve.length ? ui067("noConnectedTopicsMatch") : ot.length ? [...new Set(ot.map(j => Ee.state(Be, j.topic)))].join(" · ") : ui067("noConnectedTopics") : Ee.error || ui067("openingParticipation") : o.query.trim() ? ui067("noResultsQuery", {query: o.query.trim()}) : h !== "all" || Object.values($.values).some(j => j.length) ? ui067("noTopicsFilters") : ui067("noTopicsBranch"), Q("free-entry").hidden = !!Ve || !W || !o.query.trim();
+    if(se&&Ve?.length===0&&candidates103?.length&&roleFilter103.size<fd.flat().length)Q('nav-status').textContent=oz103Copy()[2];
+    if(se&&oz100HideEmpty&&f.querySelector('[data-oz51-row]')&&![...f.querySelectorAll('[data-oz51-row]')].some(row=>!row.hidden))Q('nav-status').textContent=ui067('noTopicsFilters');
   }
   async function ue() {
     const W = ++l;
@@ -13398,14 +14147,14 @@ function z1(t, e, n) {
         ke.set(Be.locale, new Map(Be.entries.filter(Ve => Ve.labelLocale === Be.locale).map(Ve => [Ve.entryId, Ve.label])));
       }
       if (W !== l) return;
-      s = V, u = V.source.locale ?? "en", I(), i = "", G = "", g.clear(), ke.forEach((ge, qe) => g.set(qe, ge)), d = "", ee(), te();
+      s = V, acceptGeoCatalog099(V), u = V.source.locale ?? "en", I(), i = "", G = "", g.clear(), ke.forEach((ge, qe) => g.set(qe, ge)), d = "", ee(), te();
     } catch (V) {
       if (W !== l) return;
       i = V.message, s && c ? Q("nav-status").textContent = i : ee();
     }
   }
   function Te() {
-    L && Ye().screen === "topic" ? F(L) : ee();
+    L && ["topic","enrol"].includes(Ye().screen) ? F(L) : ee();
   }
   b.onchange = W => {
     const V = W.target;
@@ -13430,7 +14179,7 @@ function z1(t, e, n) {
       }
       if (V.dataset.navSort) {
         const value = V.dataset.navSort;
-        if (oz51Active) {
+        if (oz51Active || around099) {
           oz51Sort = value;
           Fe.setItem("oz.navigator.active.sort", value);
         } else if (browseSort === value) {
@@ -13444,16 +14193,16 @@ function z1(t, e, n) {
         d = ""; ee();
         return;
       }
-      if (V === k) {
-        if(Ye().screen==="topic"){
-          m=true;Fe.setItem("oz.navigator.active","true");ae(li);return;
-        }
-        o.scroll = 0, ie(), m = !m, Fe.setItem("oz.navigator.active", String(m)), ee(), Gt();
-        return;
+      if (V === k || V === aroundButton099 || V === allButton101) {
+        const mode=V===k?'active':V===aroundButton099?'around':'browse';
+        setDiscovery099(mode);
+        if(['topic','enrol'].includes(Ye().screen)||o.id!==li){ae(li);return;}
+        o.scroll=0;ie();d='';ee();Gt();return;
       }
       pc(Q("device"), () => {
         if (V.dataset.kind) h = V.dataset.kind, Fe.setItem("oz.navigator.mode", h);else if (V.dataset.filter) V.dataset.filter === "unknown" ? $.unknown = !$.unknown : ($.values = {}, $.unknown = !0), Fe.setItem(v, JSON.stringify($));else if (V.dataset.branch) {
-          m && (m = !1, Fe.setItem("oz.navigator.active", "false")), ae(V.dataset.branch);
+          if(Ye().liveAround&&V.dataset.branch===li){location.hash="#live/now";return;}
+          (m||around099) && setDiscovery099("browse"), ae(V.dataset.branch);
           return;
         } else if (V.id === "savedButton") {
           location.hash = "#saved";
@@ -13471,7 +14220,7 @@ function z1(t, e, n) {
       });
     }
   }
-  b.onclick = B, Q("explore-tabs").onclick = B, Q("explore").onclick = W => {
+  b.onclick = event=>{if(!event.target.closest("#oz61-sort,#nav-active,#nav-around-topics,#nav-all-topics"))B(event);}, sort.onclick=B, k.onclick=B, aroundButton099.onclick=B, allButton101.onclick=B, Q("explore-tabs").onclick = B, Q("hud094-explore-actions").onclick=event=>{if(!Q("explore-tabs").contains(event.currentTarget))B(event);}, Q("explore").onclick = W => {
     const V = W.target.closest("button");
     if (!V || e.action(V)) return;
     if (V.hasAttribute("data-export") && t.owner) {
@@ -13512,6 +14261,7 @@ function z1(t, e, n) {
     }
   }, w.oninput = () => {
     o.query = w.value, o.scroll = 0, ie(), ee(), Gt();
+    if(o.query.trim())globalThis.OZGTM?.track("catalog_search",{action:"search"});
   }, w.onkeydown = W => {
     W.key === "Escape" && (w.value = "", w.dispatchEvent(new Event("input"))), W.key === "Enter" && (W.preventDefault(), f.querySelector("button")?.focus());
   }, Q("content").addEventListener("scroll", () => {
@@ -13520,17 +14270,24 @@ function z1(t, e, n) {
     passive: !0
   });
   for (const W of ["owner", "change", "activity"]) t.addEventListener(W, ee);
+  geoDiscovery099.addEventListener('change',()=>{if(c&&around099)ee();});
+  window.addEventListener('oz:topic-discovery-filter',()=>{if(c){d='';ee();}});
+  pins.addEventListener('change',()=>{geoDiscovery099.prune();if(c&&around099){d='';ee();}});
+  Xs.addEventListener('change',()=>void loadGeoCatalog099());
+  window.addEventListener('oz:language',()=>void loadGeoCatalog099());
+  void loadGeoCatalog099();geoDiscovery099.start();
   return e.addEventListener("change", () => {
     L && t.selected ? ne(L, t.selected.label, !0) : ee();
   }), n.addEventListener("change", ee), Ee.addEventListener("change", ee), Xs.addEventListener("change", () => void ue()), {
     back: J,
     topicContext: F,
     openSharedTopic: Ce,
-    route(W, V) {
+    route(W, V, liveAround=false) {
       W && (L = void 0);
+      if(W&&liveAround)setDiscovery099('around');
       const se = V ?? li,
         ke = c;
-      c = W, b.hidden = !W, W && (e.checkAvailability(), o.id !== se && (o = {
+      c = W, b.hidden = !W, !W&&(oz100RenderFilters(false,false),oz103DiscoveryWing(false,false)), W && (e.checkAvailability(), o.id !== se && (o = {
         ...(r.get(se) ?? Ki()),
         id: se
       }, d = ""), s ? (d = "", ee(), ke || te()) : (ke || ue(), ee()));
@@ -13541,7 +14298,9 @@ function z1(t, e, n) {
 function C1() {
   installPinManager({
     root: document.getElementById("area"), pins, area: Jt, subscriptions: Xa, geoip: geographicBootstrap076,
-    acquire: Sv, pause: ff
+    acquire: Sv, pause: ff,
+    getDefault:()=>Q('live-view-pin').value,
+    selectDefault:id=>{const select=Q('live-view-pin');select.value=id;select.dispatchEvent(new Event('change',{bubbles:true}));}
   });
 }
 
@@ -13571,6 +14330,12 @@ function su(t) {
   return !!(t && t.outcome !== "Mixed evidence" && t.outcome !== "Insufficient evidence" && t.left !== t.right);
 }
 
+const deepText = (key, values) => questionnaireText(Ih(), key, values);
+const deepHtml = (key, values) => jt(deepText(key, values));
+const deepDestination = destination => {
+  const keys = {QUESTIONNAIRES:'destQuestionnaires',CHAT:'destChat',NAVIGATOR:'destNavigator',TOPIC:'destTopic'};
+  return Object.hasOwn(keys,destination) ? deepText(keys[destination]) : destination;
+};
 function I1({
   root: t,
   context: e,
@@ -13664,7 +14429,7 @@ function I1({
     try {
       f = JSON.parse(ph(I) || "null");
     } catch {
-      qt("questionnaire progress"), $.textContent = "Saved questionnaire data could not be read.";
+      qt("questionnaire progress"), $.textContent = deepText("savedUnreadable");
       return;
     }
     if (f === null && (f = {
@@ -13672,7 +14437,7 @@ function I1({
       seeds: {},
       draft: null
     }), typeof f != "object" || Array.isArray(f) || !f.results || typeof f.results != "object" || !f.seeds || typeof f.seeds != "object") {
-      qt("questionnaire schema"), $.textContent = "Saved questionnaire data needs recovery.";
+      qt("questionnaire schema"), $.textContent = deepText("savedRecovery");
       return;
     }
     f.results = f.results && typeof f.results == "object" ? f.results : {}, f.seeds = f.seeds && typeof f.seeds == "object" ? f.seeds : {}, M() || (f.draft = null, J()), b = f.draft?.context === e ? "question" : "ready", ae();
@@ -13714,16 +14479,16 @@ function I1({
     if (!m?.active) return;
     m.paused ? m.resume() : m.pause();
     const re = $.querySelector('[data-d="pause"]');
-    re && (re.textContent = m.paused ? "▶ RESUME" : "Ⅱ PAUSE");
+    re && (re.textContent = m.paused ? deepText("resume") : deepText("pause"));
     const ye = $.querySelector("#d-time-status");
-    ye && (ye.textContent = m.paused ? "TIME HELD · PRIVATE SESSION" : "CHOOSE A, B, C OR D");
+    ye && (ye.textContent = m.paused ? deepText("timeHeld") : deepText("choose"));
   }
   function X() {
     const re = f?.draft;
     if (!re || b !== "question") return;
     if (ne(), re.answers[re.i] !== null) {
       const pe = $.querySelector("#d-clock");
-      pe && (pe.textContent = "LOCKED");
+      pe && (pe.textContent = deepText("locked"));
       return;
     }
     const ye = ++g,
@@ -13753,7 +14518,7 @@ function I1({
           if (ee && (ee.textContent = (pe / 1e3).toFixed(1) + "s", ee.className = "d-time" + (me < .1 ? " critical" : me < .2 ? " warning" : "")), ue && (ue.style.width = Math.max(0, me * 100) + "%", ue.className = "d-timer-fill" + (me < .1 ? " critical" : me < .2 ? " warning" : "")), !this.paused && pe > 0 && w && performance.now() - this.lastTick >= Rb(me) && (L("tick", me), this.lastTick = performance.now()), pe <= 0) {
             this.active = !1, this.close(), L("timeout");
             const Te = $.querySelector("#d-time-status");
-            Te && (Te.textContent = "TIME ENDED · NO ANSWER RECORDED");
+            Te && (Te.textContent = deepText("timeEnded"));
             const B = $.querySelector('[data-d="rearm"]');
             B && (B.hidden = !1);
           }
@@ -13765,25 +14530,25 @@ function I1({
     m = G, G.paint(), G.interval = setInterval(() => G.paint(), 80);
   }
   function ie() {
-    return (w ? "♪ ON" : "♪ OFF") + (w && !Pb() ? " · MUTED" : "");
+    return (w ? deepText("soundOn") : deepText("soundOff")) + (w && !Pb() ? deepText("soundMuted") : "");
   }
   function ce() {
     const re = $.querySelector('[data-d="sound"]');
-    re && (re.textContent = ie(), re.setAttribute("aria-pressed", String(w)), re.setAttribute("aria-label", w ? "Turn game sound off" : "Turn game sound on"));
+    re && (re.textContent = ie(), re.setAttribute("aria-pressed", String(w)), re.setAttribute("aria-label", w ? deepText("soundOffAria") : deepText("soundOnAria")));
   }
   window.addEventListener("oz:sound-change", ce);
   function te(re) {
-    return `<div class="d-top"><span>DEEP-02 <b>/</b> KONPIRA</span><button class="d-sound" data-d="sound" aria-label="${w ? "Turn game sound off" : "Turn game sound on"}" aria-pressed="${w}">${ie()}</button></div><div class="d-subject">${jt(re)}</div>`;
+    return `<div class="d-top"><span>DEEP-02 <b>/</b> KONPIRA</span><button class="d-sound" data-d="sound" aria-label="${w ? deepHtml("soundOffAria") : deepHtml("soundOnAria")}" aria-pressed="${w}">${jt(ie())}</button></div><div class="d-subject">${jt(re)}</div>`;
   }
   function ae() {
     if (h) return;
     if (ne(), !k) {
-      $.innerHTML = `<div class="deep02-ui"><div class="d-loading">Verifying ${jt(i || "questionnaire")}…</div></div>`;
+      $.innerHTML = `<div class="deep02-ui"><div class="d-loading">${deepHtml("verifying",{name:i || deepText("questionnaire")})}</div></div>`;
       return;
     }
     const re = N();
     if (!re) {
-      $.innerHTML = `<div class="deep02-ui">${te("Unknown context")}<p class="d-notice">No DEEP-02 content is bound to this Navigator topic.</p></div>`;
+      $.innerHTML = `<div class="deep02-ui">${te(deepText("unknownContext"))}<p class="d-notice">${deepHtml("noContent")}</p></div>`;
       return;
     }
     const ye = document.createElement("section");
@@ -13795,41 +14560,41 @@ function I1({
     if (b === "ready") {
       const pe = mo(k, e, f.seeds[e] || 0),
         me = f.draft?.context === e && M();
-      return `<div class="d-overline">THE RESERVOIR / ${jt(re.level)}</div><h2 class="d-headline">Ten choices. One revealing pattern.</h2>
-        <p class="d-intro">${r ? "Your answers stay private. Finishing a received invitation reports completion. Sharing the result is a separate choice." : "Your answers and result stay in this Persona."}</p>
-        ${pe.length !== 10 ? '<p class="d-notice">This topic has no eligible ten-question session in the current catalog.</p>' : ""}
-        <div class="d-actionrow">${me ? '<button class="d-primary" data-d="resume">RESUME QUESTIONS →</button>' : ""}
-        <button class="d-primary" data-d="begin" ${pe.length !== 10 ? "disabled" : ""}>${me ? "START OVER" : G ? "PLAY AGAIN" : "START 10 QUESTIONS"} →</button></div>
-        ${G ? `<div class="d-last"><span>LAST PRIVATE RESULT</span><strong>${jt(G.outcome)}</strong><button data-d="result">View result →</button></div>` : ""}
-        <p class="d-small">Pack ${jt(k.id)} · ${jt(k.version)} · local / offline</p>`;
+      return `<div class="d-overline">${deepHtml("reservoir",{level:re.level})}</div><h2 class="d-headline">${deepHtml("readyHeadline")}</h2>
+        <p class="d-intro">${r ? deepHtml("privacyShared") : deepHtml("privacyLocal")}</p>
+        ${pe.length !== 10 ? `<p class="d-notice">${deepHtml("noSession")}</p>` : ""}
+        <div class="d-actionrow">${me ? `<button class="d-primary" data-d="resume">${deepHtml("resumeQuestions")}</button>` : ""}
+        <button class="d-primary" data-d="begin" ${pe.length !== 10 ? "disabled" : ""}>${me ? deepHtml("startOver") : G ? deepHtml("playAgain") : deepHtml("startTen")} →</button></div>
+        ${G ? `<div class="d-last"><span>${deepHtml("lastResult")}</span><strong>${jt(G.outcome)}</strong><button data-d="result">${deepHtml("viewResult")}</button></div>` : ""}
+        <p class="d-small">${deepHtml("pack",{id:k.id,version:k.version})}</p>`;
     }
     if (b === "question") {
       const pe = f.draft,
         me = A(),
         ee = me[pe?.i];
-      if (!pe || !ee) return '<p class="d-notice">Session unavailable.</p>';
+      if (!pe || !ee) return `<p class="d-notice">${deepHtml("sessionUnavailable")}</p>`;
       const ue = ee.choices.map((B, W) => `<button class="d-option" data-d="answer" data-val="${"ABCD"[W]}" aria-pressed="${pe.answers[pe.i] === W}"><span class="d-letter">${"ABCD"[W]}</span><span class="d-opt-text">${jt(B.text)}</span></button>`).join(""),
         Te = pe.answers.map((B, W) => `<span class="d-seg ${B !== null ? "done" : ""} ${W === pe.i ? "now" : ""}"></span>`).join("");
-      return `<div class="d-qheader"><div><span>QUESTION ${String(pe.i + 1).padStart(2, "0")} / 10</span><small>${jt(re.spectra.dimension)}</small></div><button class="d-control" data-d="pause" ${pe.answers[pe.i] !== null ? "disabled" : ""}>Ⅱ PAUSE</button></div>
-        <div class="d-progress" aria-label="Question ${pe.i + 1} of 10">${Te}</div>
+      return `<div class="d-qheader"><div><span>${deepHtml("questionCount",{number:String(pe.i + 1).padStart(2,"0")})}</span><small>${jt(re.spectra.dimension)}</small></div><button class="d-control" data-d="pause" ${pe.answers[pe.i] !== null ? "disabled" : ""}>${deepHtml("pause")}</button></div>
+        <div class="d-progress" aria-label="${deepHtml("questionAria",{number:pe.i + 1})}">${Te}</div>
         <div class="d-question"><div class="d-question-top"><span>${jt(re.name)}</span><span id="d-clock" class="d-time">15.0s</span></div><div class="d-timer"><div id="d-clock-fill" class="d-timer-fill"></div></div>
-        <h2>${jt(ee.prompt)}</h2><div class="d-options">${ue}</div><div class="d-hint"><span id="d-time-status">${pe.answers[pe.i] !== null ? "✓ RESPONSE HELD" : "CHOOSE A, B, C OR D"}</span><span>A–D · P PAUSE</span></div></div>
-        <div class="d-nav"><button class="d-control" data-d="prev" ${pe.i === 0 ? "disabled" : ""}>← PREVIOUS</button><button class="d-control" data-d="rearm" hidden>↻ REARM TIMER</button><button class="d-primary" data-d="next" ${pe.answers[pe.i] === null ? "disabled" : ""}>${pe.i === 9 ? "REVIEW →" : "NEXT →"}</button></div>`;
+        <h2>${jt(ee.prompt)}</h2><div class="d-options">${ue}</div><div class="d-hint"><span id="d-time-status">${pe.answers[pe.i] !== null ? deepHtml("responseHeld") : deepHtml("choose")}</span><span>${deepHtml("keyboardHint")}</span></div></div>
+        <div class="d-nav"><button class="d-control" data-d="prev" ${pe.i === 0 ? "disabled" : ""}>${deepHtml("previous")}</button><button class="d-control" data-d="rearm" hidden>${deepHtml("rearm")}</button><button class="d-primary" data-d="next" ${pe.answers[pe.i] === null ? "disabled" : ""}>${pe.i === 9 ? deepHtml("review") : deepHtml("next")}</button></div>`;
     }
     if (b === "review") {
       const pe = f.draft,
         me = A();
-      return pe ? `<div class="d-overline">THE LAST LOOK / 10 QUESTIONS</div><h2 class="d-headline">Your choices, in your own words.</h2><p class="d-intro">Choose any row to change an answer. The private spectrum is calculated only when you finish.</p><div class="d-reviews">${me.map((ee, ue) => `<button data-d="edit" data-i="${ue}" class="d-review"><span>${String(ue + 1).padStart(2, "0")}</span><span class="d-review-copy"><strong>${jt(ee.prompt)}</strong><small>${jt(pe.answers[ue] === null ? "Unanswered" : ee.choices[pe.answers[ue]].text)}</small></span><b>${pe.answers[ue] === null ? "?" : "ABCD"[pe.answers[ue]]}</b></button>`).join("")}</div><div class="d-actionrow"><button class="d-control" data-d="edit" data-i="9">← EDIT</button><button class="d-primary" data-d="finish" ${pe.answers.every(Number.isInteger) ? "" : "disabled"}>SHOW PRIVATE RESULT →</button></div>` : '<p class="d-notice">No active session.</p>';
+      return pe ? `<div class="d-overline">${deepHtml("lastLook")}</div><h2 class="d-headline">${deepHtml("reviewHeadline")}</h2><p class="d-intro">${deepHtml("reviewIntro")}</p><div class="d-reviews">${me.map((ee, ue) => `<button data-d="edit" data-i="${ue}" class="d-review"><span>${String(ue + 1).padStart(2, "0")}</span><span class="d-review-copy"><strong>${jt(ee.prompt)}</strong><small>${jt(pe.answers[ue] === null ? deepText("unanswered") : ee.choices[pe.answers[ue]].text)}</small></span><b>${pe.answers[ue] === null ? "?" : "ABCD"[pe.answers[ue]]}</b></button>`).join("")}</div><div class="d-actionrow"><button class="d-control" data-d="edit" data-i="9">${deepHtml("edit")}</button><button class="d-primary" data-d="finish" ${pe.answers.every(Number.isInteger) ? "" : "disabled"}>${deepHtml("showResult")}</button></div>` : `<p class="d-notice">${deepHtml("noActive")}</p>`;
     }
     if (b === "result") {
-      if (!G) return '<p class="d-notice">No compatible private result yet.</p>';
+      if (!G) return `<p class="d-notice">${deepHtml("noResult")}</p>`;
       const pe = su(G);
-      return `<div class="d-resultflag">PRIVATE RESULT · NEVER AUTO-SHARED</div><div class="d-overline">${jt(re.spectra.dimension)}</div><h2 class="d-headline d-result">${jt(G.outcome)}</h2>
-        <div class="d-stats"><div><strong>${G.left}</strong><small>${jt(re.spectra.poles[0])}</small></div><div><strong>${G.right}</strong><small>${jt(re.spectra.poles[1])}</small></div><div><strong>${G.other}</strong><small>OTHER</small></div></div>
-        <p class="d-intro">${r ? "Your result is available in this conversation’s questionnaire screen." : pe ? "This result qualifies for a private Topic badge." : "This result does not qualify for a badge."} The full Catalyst evidence remains available in the receipt.</p>
-        <div class="d-actionrow"><button class="d-control" data-d="receipt">EVIDENCE RECEIPT</button><button class="d-primary" data-d="exit">RETURN TO ${jt(o)} →</button></div><button class="d-quiet" data-d="repeat">REPEAT QUESTIONS</button>`;
+      return `<div class="d-resultflag">${deepHtml("privateResult")}</div><div class="d-overline">${jt(re.spectra.dimension)}</div><h2 class="d-headline d-result">${jt(G.outcome)}</h2>
+        <div class="d-stats"><div><strong>${G.left}</strong><small>${jt(re.spectra.poles[0])}</small></div><div><strong>${G.right}</strong><small>${jt(re.spectra.poles[1])}</small></div><div><strong>${G.other}</strong><small>${deepHtml("other")}</small></div></div>
+        <p class="d-intro">${r ? deepHtml("resultShared") : pe ? deepHtml("qualifies") : deepHtml("notQualifies")} ${deepHtml("fullEvidence")}</p>
+        <div class="d-actionrow"><button class="d-control" data-d="receipt">${deepHtml("receipt")}</button><button class="d-primary" data-d="exit">${deepHtml("returnTo",{destination:deepDestination(o)})}</button></div><button class="d-quiet" data-d="repeat">${deepHtml("repeat")}</button>`;
     }
-    return b === "receipt" ? G ? `<div class="d-overline">VERIFIED PACKAGE / RAW EVIDENCE</div><h2 class="d-headline">Private receipt</h2><pre class="d-receipt">${jt(JSON.stringify(G, null, 2))}</pre><button class="d-primary" data-d="result">← RESULT</button>` : '<p class="d-notice">No compatible evidence.</p>' : '<p class="d-notice">Return to your topic to continue.</p>';
+    return b === "receipt" ? G ? `<div class="d-overline">${deepHtml("verified")}</div><h2 class="d-headline">${deepHtml("privateReceipt")}</h2><pre class="d-receipt">${jt(JSON.stringify(G, null, 2))}</pre><button class="d-primary" data-d="result">${deepHtml("result")}</button>` : `<p class="d-notice">${deepHtml("noEvidence")}</p>` : `<p class="d-notice">${deepHtml("returnTopic")}</p>`;
   }
   function we() {
     h = !0, ne(), $.removeEventListener("click", v), document.removeEventListener("keydown", P), window.removeEventListener("oz:sound-change", ce);
@@ -13849,7 +14614,7 @@ function I1({
   return d.then(re => {
     h || (k = re, E());
   }).catch(re => {
-    h || ($.innerHTML = `<div class="deep02-ui">${te("Catalog unavailable")}<p class="d-notice">${jt(re?.message || "Catalog failed integrity check")}</p></div>`);
+    h || ($.innerHTML = `<div class="deep02-ui">${te(deepText("catalogUnavailable"))}<p class="d-notice">${jt(re?.message || deepText("integrityFailed"))}</p></div>`);
   }), Ce;
 }
 
@@ -13896,7 +14661,7 @@ class P1 extends EventTarget {
     const i = gh(e, s);
     return this.available.has(i) ? `<button type="button" class="nav-question" data-questions="${K(e)}" data-context="${K(i)}" data-topic-label="${K(n)}">
           <svg class="question-symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 1-8 8H8l-4 3v-6a8 8 0 1 1 16-5Z"/><path d="M9.7 8.7a2.4 2.4 0 0 1 4.7.6c0 1.8-2.4 1.9-2.4 3.6m0 2.5v.1"/></svg>
-          <strong>Questions</strong><span class="question-context">${K(n)}</span>
+          <strong>${deepHtml("questions")}</strong><span class="question-context">${K(n)}</span>
           <svg class="question-next" viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg>
         </button>` : "";
   }
@@ -13904,9 +14669,9 @@ class P1 extends EventTarget {
     const n = this.workspace.owner;
     if (e.dataset.clearBadge && n) {
       try {
-        xv(n.id, e.dataset.clearBadge), ct("Badge cleared · private receipt retained");
+        xv(n.id, e.dataset.clearBadge), ct(ozChatNotice("badgeCleared"));
       } catch {
-        ct("Could not clear this badge.");
+        ct(ozChatNotice("badgeClearFailed"));
       }
       return !0;
     }
@@ -14001,7 +14766,7 @@ class P1 extends EventTarget {
             savedAt: new Date().toISOString()
           });
         } catch {
-          ct("Could not save the earned badge.");
+          ct(ozChatNotice("badgeSaveFailed"));
         }
       }
     });
@@ -14076,12 +14841,20 @@ let or,
   br;
 
 function refreshClientShell() {
-  const locale = Ih(), device = Q("device");
+  const locale = Ih(), device = Q("device"), direction = locale.toLowerCase().split(/[-_]/)[0] === "he" ? "rtl" : "ltr";
+  // The client shares a document with the website. Scope language and reading
+  // direction to its own root; HUD command geometry keeps its explicit LTR CSS.
+  const clientRoot = device.closest("#oz-client-root") ?? device;
+  clientRoot.lang = locale;
+  clientRoot.dir = direction;
   device.lang = locale;
+  device.dir = direction;
   localizeClientShell(clientExperienceText(locale).shell);
+  Q("oz51-pin-bar")?.setAttribute("aria-label", pinViewText(locale).pins);
 
   // Update mounted editors in place so language selection leaves their drafts and focus intact.
   const localized = key => key.startsWith("053.") ? ui053(key.slice(4)) : ui067(key);
+  for (const node of device.querySelectorAll("[data-oz93-copy]")) node.textContent=ux093(node.dataset.oz93Copy);
   for (const node of device.querySelectorAll("[data-oz-copy]")) node.textContent = localized(node.dataset.ozCopy);
   for (const node of device.querySelectorAll("[data-oz-aria-copy]")) node.setAttribute("aria-label", localized(node.dataset.ozAriaCopy));
   for (const node of device.querySelectorAll("[data-oz-placeholder-copy]")) node.placeholder = localized(node.dataset.ozPlaceholderCopy);
@@ -14236,7 +15009,7 @@ function Gr(t, e, n) {
         } : {})
       }, ""));
     };
-  Le.owner?.id === t ? a() : Le.switchPersona(s).then(a).catch(() => ct("Conversation workspace unavailable."));
+  Le.owner?.id === t ? a() : Le.switchPersona(s).then(a).catch(() => ct(ui067("openingWorkspaceFailed")));
 }
 
 const E0 = crypto.randomUUID();
@@ -14348,16 +15121,38 @@ const ol = Promise.resolve().then(async () => {
   iu = void 0, await nf(e ? new URL(e.url, location.origin) : Ga, e ? e.token : S0, e ? e.offer : window.ozInitialOffer), delete window.ozInitialOffer, dispatchEvent(new Event("oz:client-ready")), Zo("local", ui067("startupReady")), Q("workspace-opening").hidden = !0, Q("device").inert = !1, of(), qo();
 });
 
+import {extraEntryText} from "./client-extra-copy.js";
+function ozEntryMessage(key) {
+  const locale = String(Ih() || 'en').toLowerCase().split('-')[0];
+  return (extraEntryText[locale] || extraEntryText.en)[key];
+}
+import {ozChatNotices} from "./chat-notices.js";
+function ozChatNotice(key) {
+  const locale = String(Ih() || 'en').toLowerCase().split('-')[0];
+  return (ozChatNotices[locale] || ozChatNotices.en)[key];
+}
+import {chatPrivacy} from "./chat-privacy.js";
+function ozChatPrivacyText(key) {
+  const locale = String(Ih() || 'en').toLowerCase().split('-')[0];
+  return (chatPrivacy[locale] || chatPrivacy.en)[key];
+}
+function ozChatPrivacyHtml(key, values = {}, strong = '') {
+  return K(ozChatPrivacyText(key)).replace(/\{(\w+)\}/g, (token, name) => {
+    if (!Object.hasOwn(values, name)) return token;
+    const value = K(values[name]);
+    return name === strong ? '<strong>' + value + '</strong>' : value;
+  });
+}
 async function nf(t, e, n) {
   const s = location.href,
     i = Le.owner?.id;
   if (!i) return;
   const o = () => location.href === s && Le.owner?.id === i,
-    r = await Nv(i).catch(() => (ct("Saved items remain in the website basket."), !0));
+    r = await Nv(i).catch(() => (ct(ozEntryMessage("basketRemains")), !0));
   if (!o()) return;
   const a = t.hash ? null : t.searchParams.get("topic");
   if (a && !yh("semantic", a)) {
-    br = void 0, ct("This link does not identify an available catalog topic."), r && (location.hash = "#saved");
+    br = void 0, ct(ozEntryMessage("invalidTopic")), r && (location.hash = "#saved");
     return;
   }
   if (a) {
@@ -14366,7 +15161,7 @@ async function nf(t, e, n) {
     if (!o()) return;
     const d = l?.concepts.get(a);
     if (!d) {
-      ct(l ? "This topic is unavailable in the active catalog." : "Waiting for the requested catalog topic."), r && (location.hash = "#saved"), br = {
+      ct(ozEntryMessage(l ? "topicUnavailable" : "waitingTopic")), r && (location.hash = "#saved"), br = {
         url: t,
         activeURL: location.href
       };
@@ -14384,7 +15179,7 @@ async function nf(t, e, n) {
       const l = await mt.openExternal(i, c);
       o() && (history.replaceState(null, "", ozRuntime.appURL("#chats/introductions/received")), await z0.review(i, l));
     } catch (c) {
-      ct(c instanceof Error ? c.message : "Introduction unavailable");
+      ct(c instanceof Error ? c.message : ozEntryMessage("introUnavailable"));
     }
     return;
   }
@@ -14491,8 +15286,11 @@ Gi.onclick = () => {
 function of() {
   sf();
   const t = Le.owner?.id,
-    e = Dn && t ? mt.unreadConversations(t).length : 0;
-  Gi.hidden = !e, Gi.ariaLabel = ui067(e === 1 ? "unreadInOne" : "unreadInSeveral", {count: e}), Gi.title = Gi.ariaLabel, Gi.querySelector(".unread-count").textContent = e > 9 ? "9+" : String(e);
+    count = Dn && t ? mt.unreadSummary(t).total : 0;
+  Gi.hidden = count === 0;
+  Gi.ariaLabel = ui067('unreadMessageCount084', {count});
+  Gi.title = Gi.ariaLabel;
+  Gi.querySelector('.unread-count').textContent = String(count);
 }
 
 addEventListener("oz:private-change", t => {
@@ -14570,12 +15368,12 @@ async function ts() {
   for (const a of C0) Q(a).hidden = a !== n;
   Q("device").dataset.screen = n, syncHud068Route(e, Le.owner?.id), Ri.route(n === "questions");
   const s = I0(n),
-    i = P0.includes(s) ? "explore" : ["peers", "single-peer"].includes(s) ? "peers" : s === "chats" ? "chats" : s === "personas" ? "" : "live";
+    i = e.liveAround ? "live" : P0.includes(s) ? "explore" : ["peers", "single-peer"].includes(s) ? "peers" : s === "chats" ? "chats" : s === "personas" ? "" : "live";
   for (const a of ["live", "explore", "peers", "chats"]) {
     const c = Q(a + "Mode");
     c.classList.toggle("selected", a === i), ou(c, a === i);
   }
-  Q("live-tabs").hidden = n !== "live" && n !== "spots", Q("live-actions").hidden = n !== "live" && n !== "spots", ou(Q("live-now"), n === "live"), n === "live" && Q("live-tabs").querySelectorAll("[data-spot-mode]").forEach(a => a.setAttribute("aria-pressed", "false")), Q("explore-tabs").hidden = !0;
+  Q("live-tabs").hidden = !e.liveAround && n !== "live" && n !== "spots", Q("live-actions").hidden = !e.liveAround && n !== "live" && n !== "spots", ou(Q("live-now"), n === "live"), n === "live" && Q("live-tabs").querySelectorAll("[data-spot-mode]").forEach(a => a.setAttribute("aria-pressed", "false")), Q("explore-tabs").hidden = !0;
   Q("oz54-list-controls").hidden=!(n==="live"||n==="spots"&&Q("spots").dataset.view!=="radar");
   if(n!=="spots")Q("spot-radar-range").hidden=true;
   Q('spot-actions').hidden=Q('spot-gamebar').hidden=n!=='spot-detail';
@@ -14587,7 +15385,7 @@ async function ts() {
   const o = Q("global-back");
   o.disabled = ["live", "spots", "peers"].includes(n) || e.screen === "chats" && !e.conversation, o.title = o.ariaLabel = ui067("back");
   const r = La !== location.hash;
-  if (r && (La = location.hash, Gt()), sl.route(n === "catalog", e.screen === "catalog" ? e.tab : void 0), Bc.route(n === "explore", e.screen === "explore" ? e.placement : void 0), Bc.topicContext(n === "topic" ? Le.selected?.key : void 0), tf.route(n), Ft.route(n), e.screen !== "chats") ls?.hide();else {
+  if (r && (La = location.hash, Gt()), sl.route(n === "catalog", e.screen === "catalog" ? e.tab : void 0), Bc.route(n === "explore", e.screen === "explore" ? e.placement : void 0,!!e.liveAround), Bc.topicContext(n === "topic" || n === "enrol"&&!history.state?.ozSpotEnrolReturn ? Le.selected?.key : void 0), tf.route(n), Ft.route(n), e.screen !== "chats") ls?.hide();else {
     const a = !e.conversation && e.tab !== "spot";
     if (Q("intro-workspace").hidden = !a, Q("conversation-workspace").hidden = a, a) ls?.hide(), Le.owner && z0.renderInbox(Q("intro-workspace"), e.box ?? "received");else if (e.owner && e.owner !== Le.owner?.id) {
       ls?.hide();
@@ -14632,6 +15430,8 @@ async function ts() {
     l && (l.scrollTop = a);
   }
   if(r)Q("gamebar-context").scrollLeft=0;
+  of();
+  try{if(t===Ps&&!Q("device").inert)globalThis.OZGTM?.client(e,Ih());}catch{}
   r && requestAnimationFrame(() => {
     t === Ps && k0(Le);
   });
@@ -14713,8 +15513,11 @@ Q("content").addEventListener("scroll", () => {
   }));
 }, !0);
 
-addEventListener("pagehide", () => {
-  Ee.pause(), sl.route(!1), wt.stop(), Ri.closePlayer();
+addEventListener("pagehide", event => {
+  Ee.pause(), sl.route(!1), Ri.closePlayer();
+  // BFCache is suspension, not an explicit network shutdown. Keep the owner
+  // and its geographic leases; the normal pageshow path validates/reconnects.
+  if (!event.persisted) wt.stop();
 });
 
 addEventListener("pageshow", () => {
@@ -14741,9 +15544,72 @@ ol.then(() => wt.start()).catch(() => {});
 
 qo();
 
-installHud068({route: () => Ye(), owner: () => Le.owner?.id, refresh: () => {Ft.refreshHud();M1.refreshHudPin();}, locale: () => Ih()});
+function oz098Labels(){return {en:['EDIT','DONE','SAVING'],he:['עריכה','סיום','שומר'],ru:['ИЗМЕНИТЬ','ГОТОВО','СОХРАНЕНИЕ'],es:['EDITAR','LISTO','GUARDANDO'],pt:['EDITAR','CONCLUÍDO','SALVANDO'],hi:['संपादित करें','पूर्ण','सहेज रहा है'],ja:['編集','完了','保存中'],ko:['편집','완료','저장 중'],zh:['编辑','完成','保存中'],de:['BEARBEITEN','FERTIG','SPEICHERT'],fr:['MODIFIER','TERMINÉ','ENREGISTREMENT'],it:['MODIFICA','FATTO','SALVATAGGIO'],pl:['EDYTUJ','GOTOWE','ZAPISYWANIE'],uk:['РЕДАГУВАТИ','ГОТОВО','ЗБЕРЕЖЕННЯ'],nl:['BEWERKEN','GEREED','OPSLAAN'],el:['ΕΠΕΞΕΡΓΑΣΙΑ','ΤΕΛΟΣ','ΑΠΟΘΗΚΕΥΣΗ'],cs:['UPRAVIT','HOTOVO','UKLÁDÁNÍ'],sv:['REDIGERA','KLART','SPARAR']};}
+function oz098Text(key){const labels=oz098Labels();return (labels[Ih().split('-')[0]]??labels.en)[['edit','done','saving'].indexOf(key)];}
+let oz101DirectSaving=null,oz101DirectTimer;
+function oz101NetworkFeedback(){const owner=Le.owner?.id;if(!owner)return;oz101DirectSaving={owner,hash:location.hash,until:Date.now()+1000};clearTimeout(oz101DirectTimer);window.dispatchEvent(new Event('oz:participation-pending'));oz101DirectTimer=setTimeout(()=>{oz101DirectSaving=null;window.dispatchEvent(new Event('oz:participation-pending'));},1000);}
+function oz098Saving(){
+ const route=Ye(),owner=Le.owner?.id;if(!owner)return false;
+ if(oz101DirectSaving?.owner===owner&&oz101DirectSaving.hash===location.hash&&Date.now()<oz101DirectSaving.until)return true;
+ if(['spot-detail','spot-configure'].includes(route.screen)&&route.id)return !!Bn.pendingEdit(route.id,owner);
+ if(route.screen==='spot-draft')return !Q('spot-edit-pending')?.hidden;
+ if(['topic','enrol'].includes(route.screen)&&Le.selected&&!history.state?.ozSpotEnrolReturn){const grant=Ee.record(owner,Le.selected);return !!grant&&!!topicEdits053.local(grant);}
+ return false;
+}
+function oz094ContextPins(){
+ const route=Ye(),owner=Le.owner?.id;if(!owner)return null;
+ let rows=[],editable=false,single=false,fence='';
+ if(route.screen==='single-peer'&&route.owner===owner){const seen=Ft.memory.forPeer(owner,route.peer).filter(row=>Ft.memory.retained(row)&&xr(row.event,owner));rows=oz094ObservedPins(Ft.memory,seen);}
+ else if(['spot-detail','spot-configure'].includes(route.screen)){
+  const record=Bn.memory.get(route.id),link=Bn.relation(route.id,owner),descriptor=Bn.descriptor(route.id);
+  if(record&&Bn.viewable(record,owner))rows=spotOrigins(record,Bn.info(record).cell,pins.enabled(),undefined,record.definitionKnown?0:Date.now()-Es);
+  const pending=Bn.localEdit(route.id,owner)?.publication,ownId=pending?.pinId??link?.pinId,ownWorkspace=pending?.pinWorkspace??link?.pinWorkspace;
+  if(link?.author&&ownWorkspace===pins.workspaceId&&pins.get(ownId)&&!rows.some(pin=>pin.id===ownId))rows.push({...pins.get(ownId),active:!!pins.resolve(ownId)});
+  editable=!!(link?.author&&link.grant&&link.saved&&!link.deleted&&['participant','observer'].includes(link.state)&&descriptor);
+  if(editable){single=true;fence=link.author.token;rows=pins.list().map(pin=>({...pin,active:ownWorkspace===pins.workspaceId&&ownId===pin.id,disabled:!spotPinForReview({cell:descriptor.cell,pinId:pin.id,pinWorkspace:pins.workspaceId},link,descriptor.cell)}));}
+ }else if(route.screen==='topic'&&Le.selected){
+  const grant=Ee.record(owner,Le.selected);
+  if(grant?.intended&&!grant.requiresAuthorization){const snapshot=topicEditorSnapshot(grant),selected=Ee.pinSelection(snapshot,true);editable=Ee.canUpdate(owner,Le.selected);fence=grant.operation;
+   rows=editable?[...new Set([...selected,...pins.list().map(pin=>pin.id)])].map(id=>({id,name:pins.get(id)?.name??enrolPinText('missing'),active:selected.includes(id),disabled:!selected.includes(id)&&!pins.resolve(id)})):selected.map(id=>pins.get(id)).filter(Boolean).map(pin=>({...pin,active:!!pins.resolve(pin.id)}));}
+ }
+ return rows.length||editable?{label:pinViewText(Ih()).pins,rows:rows.map(pin=>({id:pin.id,name:pin.name,active:pin.active!==false,disabled:!!pin.disabled})),editable,single,scope:JSON.stringify([owner,location.hash,pins.workspaceId,fence])}:null;
+}
+function oz101ToggleContextPin(pinId,scope){
+ const model=oz094ContextPins(),route=Ye(),owner=Le.owner;
+ if(!owner||!model?.editable||model.scope!==scope)return false;
+ const item=model.rows.find(row=>row.id===pinId);if(!item||item.disabled||model.single&&item.active)return false;
+ if(route.screen==='topic'&&Le.selected){const topic=Le.selected,grant=oz097TopicCurrent(owner,topic);if(!grant)return false;
+  return oz097TopicChange(owner,topic,draft=>{
+   const selected=Ee.pinSelection(draft),enabled=pins.enabled().map(pin=>pin.id);
+   if(!selected.includes(pinId)&&!pins.resolve(pinId))throw Error(enrolPinText('unavailable'));
+   const next=selected.includes(pinId)?selected.filter(id=>id!==pinId):[...selected,pinId];
+   draft.pinWorkspace=pins.workspaceId;draft.pinMode=enabled.length>0&&enabled.every(id=>next.includes(id))?'all':'custom';draft.pinIds=draft.pinMode==='all'?enabled:next;
+  },grant.operation);
+ }
+ if(!['spot-detail','spot-configure'].includes(route.screen))return false;
+ const id=route.id,link=Bn.relation(id,owner.id),descriptor=Bn.descriptor(id),pending=Bn.localEdit(id,owner.id),source=pending?.publication??descriptor;
+ if(!link?.author||!descriptor||!source)return false;
+ const publication={persona:owner.id,mode:source.mode,pinId,pinWorkspace:pins.workspaceId,cell:descriptor.cell,title:source.title,description:source.description,topics:structuredClone(source.topics??[]),expression:source.expression};
+ if(!spotPinForReview(publication,link,descriptor.cell))return false;
+ try{return Bn.edit(id,owner.id,{creator:pending?.creator??link.grant,publication});}catch(error){ct(error.message);return false;}
+}
+let oz102PinWaitStart=0,oz102PinWaitTimer;
+function oz102PinHealth(){
+ const enabled=pins.enabled(),state=geographicBootstrap076.snapshot.state,locale=Ih();
+ const acquiring=['idle','locating','querying','awaiting-connection','rate-limited'].includes(state);
+ if(!enabled.length&&acquiring&&!oz102PinWaitStart){oz102PinWaitStart=Date.now();clearTimeout(oz102PinWaitTimer);oz102PinWaitTimer=setTimeout(()=>window.dispatchEvent(new Event('oz:pin-health')),30000);}
+ if(enabled.length||!acquiring){oz102PinWaitStart=0;clearTimeout(oz102PinWaitTimer);}
+ const pending=!enabled.length&&acquiring&&Date.now()-oz102PinWaitStart<30000;
+ const ready=new Set(Xa.status().filter(row=>row.brokers.some(b=>b.state==='subscribed')).map(row=>row.topic));
+ const rows=enabled.map(pin=>{const paths=pins.routes(undefined,[pin.id]);return {id:pin.id,name:pin.name,ready:paths.length>0&&paths.every(path=>ready.has(path))};});
+ return {label:pinViewText(locale).pins,add:pinHudCopy102('Add Pin'),acquiring:pinHudCopy102('Acquiring Pin'),waiting:pinViewText(locale).connecting,none:pinViewText(locale).none,ready:ui067('networkConnected'),pending,rows};
+}
+for(const source of [pins,Xa,geographicBootstrap076])source.addEventListener('change',()=>window.dispatchEvent(new Event('oz:pin-health')));
+wt.addEventListener('status',()=>window.dispatchEvent(new Event('oz:pin-health')));
+installHud068({route: () => Ye(), owner: () => Le.owner?.id, refresh: () => {Ft.refreshHud();M1.refreshHudPin();}, locale: () => Ih(),saving:oz098Saving,copy:oz098Text,contextPins:oz094ContextPins,toggleContextPin:oz101ToggleContextPin,pinHealth:oz102PinHealth,doneEditing:()=>{const r=Ye();if(r.screen==='spot-configure'&&r.id)location.hash=Ds(r.id);else if(r.screen==='enrol')tf.backEditor(r.screen);else if(r.screen==='spot-draft')M1.back(r.screen);}});
 
 ol.then(ts).catch(t => {
+  globalThis.OZGTM?.failure("client","startup");
   Q("workspace-opening").hidden = !0, qt("workspace startup"), history.replaceState(null, "", "#personas"), Q("device").inert = !1, Q("device").dataset.screen = "personas", Q("modebar").hidden = !0;
   for (const e of C0) Q(e).hidden = e !== "personas";
   for (const e of Q("personas").querySelectorAll("section,form")) e.querySelector("#persona-export-all") || (e.inert = !0);
@@ -14764,4 +15630,4 @@ if ("serviceWorker" in navigator) {
 
 /* OZ resource 077 */
 
-/* OZ resource 079 */
+/* OZ resource 103 */

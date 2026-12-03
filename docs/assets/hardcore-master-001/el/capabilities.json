@@ -1,0 +1,991 @@
+{
+  "id": "capabilities",
+  "route": "/el/capabilities/",
+  "label": "Ανοιχτοί ορίζοντες",
+  "propositions": [
+    {
+      "id": "build-together",
+      "label": "Συνδύασε δύο δεξιότητες",
+      "headline": [
+        "Ένα σκίτσο.",
+        "Κάποιος που μπορεί να το κάνει να τραγουδήσει."
+      ],
+      "skin": "glitching",
+      "description": "Ίσως το μόνο που λείπει από την ιδέα σου είναι μια διαφορετική δεξιότητα.",
+      "explore": {
+        "href": "/el/opportunities/build-something-together/",
+        "label": "Εξερεύνησε τι μπορείτε να φτιάξετε μαζί"
+      },
+      "scenarios": [
+        {
+          "id": "build-together-illustration",
+          "label": "Από το σκίτσο σε κάτι πραγματικό.",
+          "scope": "local",
+          "map": 0,
+          "context": "Δύο διαφορετικές δεξιότητες συναντιούνται γύρω από ένα πρωτότυπο",
+          "topic": {
+            "id": "oz:activity:hack-a-musical-instrument",
+            "label": "Τροποποιήστε ένα μουσικό όργανο",
+            "href": "/el/world-of-possibilities/technology/#scene-94d2353c5ea22c6f"
+          },
+          "identities": [
+            "collaborating"
+          ],
+          "nodes": [
+            {
+              "id": "left",
+              "kind": "person",
+              "label": "Κατασκευαστής μουσικών οργάνων",
+              "x": 18,
+              "y": 24
+            },
+            {
+              "id": "right",
+              "kind": "person",
+              "label": "Μηχανικός",
+              "x": 82,
+              "y": 23
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Τροποποίησε ένα μουσικό όργανο",
+              "x": 50,
+              "y": 48,
+              "href": "/el/world-of-possibilities/technology/#scene-94d2353c5ea22c6f"
+            },
+            {
+              "id": "result",
+              "kind": "opportunity",
+              "label": "Φτιάξε ένα πρωτότυπο",
+              "x": 50,
+              "y": 79
+            }
+          ],
+          "edges": [
+            {
+              "from": "left",
+              "to": "topic",
+              "label": "Ο δικός τους λόγος",
+              "state": "possible"
+            },
+            {
+              "from": "right",
+              "to": "topic",
+              "label": "Ο δικός τους λόγος",
+              "state": "possible"
+            },
+            {
+              "from": "topic",
+              "to": "result",
+              "label": "Μαζί",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "Δύο διαφορετικές δυνάμεις κάνουν κάτι πραγματικό.",
+            "detail": "Μια δεξιότητα που λείπει μπορεί να μετατρέψει ένα σκίτσο σε όργανο που φτιάχνετε μαζί.",
+            "href": "/el/world-of-possibilities/technology/#scene-94d2353c5ea22c6f"
+          },
+          "notes": [
+            "Οι παλιές τεχνικές σου γνώσεις μέσα στο αδύνατο νέο όργανο κάποιου άλλου."
+          ],
+          "stages": [
+            {
+              "id": "start",
+              "label": "Μια πλευρά της ιστορίας",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "Κατασκευαστής μουσικών οργάνων",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Τροποποίησε ένα μουσικό όργανο",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/el/world-of-possibilities/technology/#scene-94d2353c5ea22c6f"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "Ο δικός τους λόγος",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Ένας λόγος να επικοινωνήσεις.",
+                "detail": "Ο δημιουργός έχει μια ιδέα για ένα όργανο που δεν υπάρχει ακόμη."
+              }
+            },
+            {
+              "id": "reveal",
+              "label": "Ένας λόγος που ταιριάζει",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "Κατασκευαστής μουσικών οργάνων",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "right",
+                  "kind": "person",
+                  "label": "Μηχανικός",
+                  "x": 82,
+                  "y": 23
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Τροποποίησε ένα μουσικό όργανο",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/el/world-of-possibilities/technology/#scene-94d2353c5ea22c6f"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "Ο δικός τους λόγος",
+                  "state": "possible"
+                },
+                {
+                  "from": "right",
+                  "to": "topic",
+                  "label": "Ο δικός τους λόγος",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Ταιριάζει κι άλλος άνθρωπος.",
+                "detail": "Η μηχανική σου εμπειρία μπορεί να λύσει το σημείο που δεν μπορούν να φτιάξουν μόνοι τους."
+              }
+            },
+            {
+              "id": "opportunity",
+              "label": "Τι γίνεται δυνατό",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "Κατασκευαστής μουσικών οργάνων",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "right",
+                  "kind": "person",
+                  "label": "Μηχανικός",
+                  "x": 82,
+                  "y": 23
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Τροποποίησε ένα μουσικό όργανο",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/el/world-of-possibilities/technology/#scene-94d2353c5ea22c6f"
+                },
+                {
+                  "id": "result",
+                  "kind": "opportunity",
+                  "label": "Φτιάξε ένα πρωτότυπο",
+                  "x": 50,
+                  "y": 79
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "Ο δικός τους λόγος",
+                  "state": "possible"
+                },
+                {
+                  "from": "right",
+                  "to": "topic",
+                  "label": "Ο δικός τους λόγος",
+                  "state": "possible"
+                },
+                {
+                  "from": "topic",
+                  "to": "result",
+                  "label": "Μαζί",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "Δύο διαφορετικές δυνάμεις κάνουν κάτι πραγματικό.",
+                "detail": "Μια δεξιότητα που λείπει μπορεί να μετατρέψει ένα σκίτσο σε όργανο που φτιάχνετε μαζί.",
+                "href": "/el/world-of-possibilities/technology/#scene-94d2353c5ea22c6f"
+              }
+            }
+          ],
+          "source": {
+            "route": "/capabilities/",
+            "dom": "template[data-fold-template='0']",
+            "legacyQuestion": "What could you build with another mind?",
+            "legacyTitle": "From a sketch to something real.",
+            "legacyExplanation": "Perhaps the only thing missing from your idea is a different skill.",
+            "legacyExplore": "/opportunities/build-something-together/",
+            "legacyScenario": {
+              "id": "oz:activity:hack-a-musical-instrument",
+              "href": "/world-of-possibilities/technology/#scene-94d2353c5ea22c6f",
+              "label": "Your old engineering skills, inside somebody's impossible new instrument.",
+              "anchor": "scene-94d2353c5ea22c6f"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "offer-skills",
+      "label": "Κάνε την εμπειρία σου χρήσιμη",
+      "headline": [
+        "Κάτι που ξέρεις.",
+        "Κάτι που χρειάζεται κάποιος."
+      ],
+      "skin": "offering",
+      "description": "Δεν χρειάζεσαι έναν εντυπωσιακό τίτλο για να προσφέρεις κάτι χρήσιμο.",
+      "explore": {
+        "href": "/el/opportunities/offer-your-skills/",
+        "label": "Δες πώς να προσφέρεις τις δεξιότητές σου"
+      },
+      "scenarios": [
+        {
+          "id": "offer-skills-illustration",
+          "label": "Άσε όσα ξέρεις να ταξιδέψουν μακρύτερα.",
+          "scope": "reach",
+          "map": 1,
+          "context": "Δύο διαφορετικά είδη καθημερινής εμπειρίας",
+          "topic": {
+            "id": "oz:activity:find-a-cofounder",
+            "label": "Βρείτε συνιδρυτή",
+            "href": "/el/opportunities/find-a-cofounder/#scene-160c39bfbf27a8a0"
+          },
+          "identities": [
+            "offering"
+          ],
+          "nodes": [
+            {
+              "id": "left",
+              "kind": "person",
+              "label": "Αρτοποιός",
+              "x": 18,
+              "y": 24
+            },
+            {
+              "id": "right",
+              "kind": "person",
+              "label": "Προγραμματιστής",
+              "x": 82,
+              "y": 23
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Μια απρόσμενη επιχειρηματική ιδέα",
+              "x": 50,
+              "y": 48,
+              "href": "/el/opportunities/find-a-cofounder/#scene-160c39bfbf27a8a0"
+            },
+            {
+              "id": "result",
+              "kind": "opportunity",
+              "label": "Βρες συνιδρυτή",
+              "x": 50,
+              "y": 79
+            }
+          ],
+          "edges": [
+            {
+              "from": "left",
+              "to": "topic",
+              "label": "Ο δικός τους λόγος",
+              "state": "possible"
+            },
+            {
+              "from": "right",
+              "to": "topic",
+              "label": "Ο δικός τους λόγος",
+              "state": "possible"
+            },
+            {
+              "from": "topic",
+              "to": "result",
+              "label": "Μαζί",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "Συνηθισμένες δεξιότητες βρίσκουν νέες χρήσεις.",
+            "detail": "Οι εμπειρίες τους συμπληρώνονται και δίνουν λόγο να εξερευνήσουν μια επιχείρηση μαζί.",
+            "href": "/el/opportunities/find-a-cofounder/#scene-160c39bfbf27a8a0"
+          },
+          "notes": [
+            "Ένας αρτοποιός και ένας προγραμματιστής με την ίδια απίθανη επιχειρηματική ιδέα."
+          ],
+          "stages": [
+            {
+              "id": "start",
+              "label": "Μια πλευρά της ιστορίας",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "Αρτοποιός",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Μια απρόσμενη επιχειρηματική ιδέα",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/el/opportunities/find-a-cofounder/#scene-160c39bfbf27a8a0"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "Ο δικός τους λόγος",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Ένας λόγος να επικοινωνήσεις.",
+                "detail": "Ένας αρτοποιός ξέρει την τέχνη του και βλέπει μια ιδέα που αξίζει δοκιμή."
+              }
+            },
+            {
+              "id": "reveal",
+              "label": "Ένας λόγος που ταιριάζει",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "Αρτοποιός",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "right",
+                  "kind": "person",
+                  "label": "Προγραμματιστής",
+                  "x": 82,
+                  "y": 23
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Μια απρόσμενη επιχειρηματική ιδέα",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/el/opportunities/find-a-cofounder/#scene-160c39bfbf27a8a0"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "Ο δικός τους λόγος",
+                  "state": "possible"
+                },
+                {
+                  "from": "right",
+                  "to": "topic",
+                  "label": "Ο δικός τους λόγος",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Ταιριάζει κι άλλος άνθρωπος.",
+                "detail": "Ένας προγραμματιστής φέρνει διαφορετική δεξιότητα και βλέπει την ίδια δυνατότητα."
+              }
+            },
+            {
+              "id": "opportunity",
+              "label": "Τι γίνεται δυνατό",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "Αρτοποιός",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "right",
+                  "kind": "person",
+                  "label": "Προγραμματιστής",
+                  "x": 82,
+                  "y": 23
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Μια απρόσμενη επιχειρηματική ιδέα",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/el/opportunities/find-a-cofounder/#scene-160c39bfbf27a8a0"
+                },
+                {
+                  "id": "result",
+                  "kind": "opportunity",
+                  "label": "Βρες συνιδρυτή",
+                  "x": 50,
+                  "y": 79
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "Ο δικός τους λόγος",
+                  "state": "possible"
+                },
+                {
+                  "from": "right",
+                  "to": "topic",
+                  "label": "Ο δικός τους λόγος",
+                  "state": "possible"
+                },
+                {
+                  "from": "topic",
+                  "to": "result",
+                  "label": "Μαζί",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "Συνηθισμένες δεξιότητες βρίσκουν νέες χρήσεις.",
+                "detail": "Οι εμπειρίες τους συμπληρώνονται και δίνουν λόγο να εξερευνήσουν μια επιχείρηση μαζί.",
+                "href": "/el/opportunities/find-a-cofounder/#scene-160c39bfbf27a8a0"
+              }
+            }
+          ],
+          "source": {
+            "route": "/capabilities/",
+            "dom": "template[data-fold-template='1']",
+            "legacyQuestion": "Could your knowledge open a door?",
+            "legacyTitle": "Let what you know travel further.",
+            "legacyExplanation": "You do not need an impressive title to offer something useful.",
+            "legacyExplore": "/opportunities/offer-your-skills/",
+            "legacyScenario": {
+              "id": "oz:activity:find-a-cofounder",
+              "href": "/opportunities/find-a-cofounder/#scene-160c39bfbf27a8a0",
+              "label": "A baker and a programmer with the same unlikely business idea.",
+              "anchor": "scene-160c39bfbf27a8a0"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "outside-your-circle",
+      "label": "Συνάντησε μια διαφορετική οπτική",
+      "headline": [
+        "Ο συνηθισμένος σου κύκλος",
+        "δεν τα ξέρει όλα."
+      ],
+      "skin": "nosy",
+      "description": "Μια νέα γνωριμία μπορεί να φέρει έναν νέο τρόπο σκέψης, όχι απλώς μια ακόμη επαφή.",
+      "explore": {
+        "href": "/el/interests/",
+        "label": "Ακολούθησε ένα κοινό ενδιαφέρον"
+      },
+      "scenarios": [
+        {
+          "id": "outside-your-circle-illustration",
+          "label": "Βγες από τον γνώριμο κόσμο σου για να γνωρίσεις κάποιον.",
+          "scope": "virtual",
+          "map": 3,
+          "context": "Μια συζήτηση ανάμεσα σε δύο κόσμους",
+          "topic": {
+            "id": "oz:activity:debate-a-scientific-mystery",
+            "label": "Συζητήστε ένα επιστημονικό μυστήριο",
+            "href": "/el/opportunities/explore-unusual-ideas/hear-me-out/#scene-d8a27a6178cda52e"
+          },
+          "identities": [
+            "nosy"
+          ],
+          "nodes": [
+            {
+              "id": "left",
+              "kind": "person",
+              "label": "Ένα περίεργο άτομο",
+              "x": 18,
+              "y": 24
+            },
+            {
+              "id": "right",
+              "kind": "person",
+              "label": "Θαλάσσιος βιολόγος",
+              "x": 82,
+              "y": 23
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Ένα επιστημονικό μυστήριο",
+              "x": 50,
+              "y": 48,
+              "href": "/el/opportunities/explore-unusual-ideas/hear-me-out/#scene-d8a27a6178cda52e"
+            },
+            {
+              "id": "result",
+              "kind": "opportunity",
+              "label": "Μίλησε για εξωγήινη ζωή",
+              "x": 50,
+              "y": 79
+            }
+          ],
+          "edges": [
+            {
+              "from": "left",
+              "to": "topic",
+              "label": "Ο δικός τους λόγος",
+              "state": "possible"
+            },
+            {
+              "from": "right",
+              "to": "topic",
+              "label": "Ο δικός τους λόγος",
+              "state": "possible"
+            },
+            {
+              "from": "topic",
+              "to": "result",
+              "label": "Μαζί",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "Κάποιος σε κάνει να το ξανασκεφτείς.",
+            "detail": "Μια κοινή ερώτηση φέρνει διαφορετικούς τρόπους σκέψης στην ίδια συζήτηση.",
+            "href": "/el/opportunities/explore-unusual-ideas/hear-me-out/#scene-d8a27a6178cda52e"
+          },
+          "notes": [
+            "Ένας θαλάσσιος βιολόγος πρόθυμος να συζητήσει μαζί σου για εξωγήινη ζωή."
+          ],
+          "stages": [
+            {
+              "id": "start",
+              "label": "Μια πλευρά της ιστορίας",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "Ένα περίεργο άτομο",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Ένα επιστημονικό μυστήριο",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/el/opportunities/explore-unusual-ideas/hear-me-out/#scene-d8a27a6178cda52e"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "Ο δικός τους λόγος",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Ένας λόγος να επικοινωνήσεις.",
+                "detail": "Έχεις μια ερώτηση που ο συνηθισμένος σου κύκλος δεν φτάνει ποτέ να συζητήσει."
+              }
+            },
+            {
+              "id": "reveal",
+              "label": "Ένας λόγος που ταιριάζει",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "Ένα περίεργο άτομο",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "right",
+                  "kind": "person",
+                  "label": "Θαλάσσιος βιολόγος",
+                  "x": 82,
+                  "y": 23
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Ένα επιστημονικό μυστήριο",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/el/opportunities/explore-unusual-ideas/hear-me-out/#scene-d8a27a6178cda52e"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "Ο δικός τους λόγος",
+                  "state": "possible"
+                },
+                {
+                  "from": "right",
+                  "to": "topic",
+                  "label": "Ο δικός τους λόγος",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Ταιριάζει κι άλλος άνθρωπος.",
+                "detail": "Κάποιος που μελετά τη ζωή στον ωκεανό θέλει κι εκείνος να ακούσει την ερώτηση."
+              }
+            },
+            {
+              "id": "opportunity",
+              "label": "Τι γίνεται δυνατό",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "Ένα περίεργο άτομο",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "right",
+                  "kind": "person",
+                  "label": "Θαλάσσιος βιολόγος",
+                  "x": 82,
+                  "y": 23
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Ένα επιστημονικό μυστήριο",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/el/opportunities/explore-unusual-ideas/hear-me-out/#scene-d8a27a6178cda52e"
+                },
+                {
+                  "id": "result",
+                  "kind": "opportunity",
+                  "label": "Μίλησε για εξωγήινη ζωή",
+                  "x": 50,
+                  "y": 79
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "Ο δικός τους λόγος",
+                  "state": "possible"
+                },
+                {
+                  "from": "right",
+                  "to": "topic",
+                  "label": "Ο δικός τους λόγος",
+                  "state": "possible"
+                },
+                {
+                  "from": "topic",
+                  "to": "result",
+                  "label": "Μαζί",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "Κάποιος σε κάνει να το ξανασκεφτείς.",
+                "detail": "Μια κοινή ερώτηση φέρνει διαφορετικούς τρόπους σκέψης στην ίδια συζήτηση.",
+                "href": "/el/opportunities/explore-unusual-ideas/hear-me-out/#scene-d8a27a6178cda52e"
+              }
+            }
+          ],
+          "source": {
+            "route": "/capabilities/",
+            "dom": "template[data-fold-template='2']",
+            "legacyQuestion": "Who might take you somewhere new?",
+            "legacyTitle": "Meet outside your familiar world.",
+            "legacyExplanation": "A new connection can bring a new way of thinking, not just another contact.",
+            "legacyExplore": "/interests/",
+            "legacyScenario": {
+              "id": "oz:activity:debate-a-scientific-mystery",
+              "href": "/opportunities/explore-unusual-ideas/hear-me-out/#scene-d8a27a6178cda52e",
+              "label": "A marine biologist willing to argue about alien life with you.",
+              "anchor": "scene-d8a27a6178cda52e"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "missing-piece",
+      "label": "Συμπλήρωσε ό,τι λείπει από την άλλη πλευρά",
+      "headline": [
+        "Κάποιος χρειάζεται",
+        "τι ήρθες να προσφέρεις."
+      ],
+      "skin": "connecting",
+      "description": "Διάλεξε κατάλληλο ρόλο όταν δηλώσεις συμμετοχή. Άσε μια σύνδεση να αρχίσει από έναν πραγματικό λόγο.",
+      "explore": {
+        "href": "/el/opportunities/",
+        "label": "Ανακάλυψε ευκαιρίες"
+      },
+      "scenarios": [
+        {
+          "id": "missing-piece-illustration",
+          "label": "Μια ανάγκη από τη μία. Μια προσφορά από την άλλη.",
+          "scope": "local",
+          "map": 2,
+          "context": "Ένα δωμάτιο, ένας ερμηνευτής και άνθρωποι που θέλουν να ακούσουν",
+          "topic": {
+            "id": "oz:activity:play-a-tiny-living-room-concert",
+            "label": "Δώστε μια μικρή συναυλία στο σαλόνι",
+            "href": "/el/world-of-possibilities/arts-culture/#scene-92950f5cdcdfdb66"
+          },
+          "identities": [
+            "connecting"
+          ],
+          "nodes": [
+            {
+              "id": "left",
+              "kind": "person",
+              "label": "Κάποιος που θέλει τραγούδια",
+              "x": 18,
+              "y": 24
+            },
+            {
+              "id": "right",
+              "kind": "person",
+              "label": "Κάποιος που έχει τραγούδια να μοιραστεί",
+              "x": 82,
+              "y": 23
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Μια συναυλία στο σαλόνι",
+              "x": 50,
+              "y": 48,
+              "href": "/el/world-of-possibilities/arts-culture/#scene-92950f5cdcdfdb66"
+            },
+            {
+              "id": "result",
+              "kind": "opportunity",
+              "label": "Ένα δωμάτιο γεμάτο ακροατές",
+              "x": 50,
+              "y": 79
+            }
+          ],
+          "edges": [
+            {
+              "from": "left",
+              "to": "topic",
+              "label": "Ο δικός τους λόγος",
+              "state": "possible"
+            },
+            {
+              "from": "right",
+              "to": "topic",
+              "label": "Ο δικός τους λόγος",
+              "state": "possible"
+            },
+            {
+              "from": "topic",
+              "to": "result",
+              "label": "Μαζί",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "Μπορεί να γίνει μια μικρή συναυλία.",
+            "detail": "Μπορείς να διαλέξεις έναν κατάλληλο ρόλο και να κάνετε την ευκαιρία πραγματικότητα μαζί.",
+            "href": "/el/world-of-possibilities/arts-culture/#scene-92950f5cdcdfdb66"
+          },
+          "notes": [
+            "Ένα σαλόνι γεμάτο ανθρώπους που ήρθαν να ακούσουν τα τραγούδια σου."
+          ],
+          "stages": [
+            {
+              "id": "start",
+              "label": "Μια πλευρά της ιστορίας",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "Κάποιος που θέλει τραγούδια",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Μια συναυλία στο σαλόνι",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/el/world-of-possibilities/arts-culture/#scene-92950f5cdcdfdb66"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "Ο δικός τους λόγος",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Ένας λόγος να επικοινωνήσεις.",
+                "detail": "Διάλεξε τον ρόλο συμμετοχής που ταιριάζει με αυτό που ψάχνεις."
+              }
+            },
+            {
+              "id": "reveal",
+              "label": "Ένας λόγος που ταιριάζει",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "Κάποιος που θέλει τραγούδια",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "right",
+                  "kind": "person",
+                  "label": "Κάποιος που έχει τραγούδια να μοιραστεί",
+                  "x": 82,
+                  "y": 23
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Μια συναυλία στο σαλόνι",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/el/world-of-possibilities/arts-culture/#scene-92950f5cdcdfdb66"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "Ο δικός τους λόγος",
+                  "state": "possible"
+                },
+                {
+                  "from": "right",
+                  "to": "topic",
+                  "label": "Ο δικός τους λόγος",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Ταιριάζει κι άλλος άνθρωπος.",
+                "detail": "Κάποιος άλλος δηλώνει συμμετοχή με μια προσφορά που ταιριάζει σε αυτή την ανάγκη."
+              }
+            },
+            {
+              "id": "opportunity",
+              "label": "Τι γίνεται δυνατό",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "Κάποιος που θέλει τραγούδια",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "right",
+                  "kind": "person",
+                  "label": "Κάποιος που έχει τραγούδια να μοιραστεί",
+                  "x": 82,
+                  "y": 23
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Μια συναυλία στο σαλόνι",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/el/world-of-possibilities/arts-culture/#scene-92950f5cdcdfdb66"
+                },
+                {
+                  "id": "result",
+                  "kind": "opportunity",
+                  "label": "Ένα δωμάτιο γεμάτο ακροατές",
+                  "x": 50,
+                  "y": 79
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "Ο δικός τους λόγος",
+                  "state": "possible"
+                },
+                {
+                  "from": "right",
+                  "to": "topic",
+                  "label": "Ο δικός τους λόγος",
+                  "state": "possible"
+                },
+                {
+                  "from": "topic",
+                  "to": "result",
+                  "label": "Μαζί",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "Μπορεί να γίνει μια μικρή συναυλία.",
+                "detail": "Μπορείς να διαλέξεις έναν κατάλληλο ρόλο και να κάνετε την ευκαιρία πραγματικότητα μαζί.",
+                "href": "/el/world-of-possibilities/arts-culture/#scene-92950f5cdcdfdb66"
+              }
+            }
+          ],
+          "source": {
+            "route": "/capabilities/",
+            "dom": "template[data-fold-template='3']",
+            "legacyQuestion": "What if you are the missing piece?",
+            "legacyTitle": "A need on one side. An offer on the other.",
+            "legacyExplanation": "Choose the appropriate role when you enrol. Let a connection begin with a real reason.",
+            "legacyExplore": "/opportunities/",
+            "legacyScenario": {
+              "id": "oz:activity:play-a-tiny-living-room-concert",
+              "href": "/world-of-possibilities/arts-culture/#scene-92950f5cdcdfdb66",
+              "label": "A living room full of people who came to hear your songs.",
+              "anchor": "scene-92950f5cdcdfdb66"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "timing": {
+    "scenarioMs": 2000,
+    "propositionMs": 6000
+  }
+}

@@ -1,4 +1,5 @@
 import {clientShellCopy} from "./client-static-copy.js";
+import {extraCopy} from "./client-extra-copy.js";
 
 const copy = {
   en: {
@@ -152,6 +153,7 @@ const interfaceCopy = {
   back: ["Back", "חזרה", "Назад", "Volver", "Voltar", "वापस", "戻る", "뒤로", "返回"],
   mute: ["Mute notification sounds", "השתקת צלילי התראות", "Выключить звуки уведомлений", "Silenciar los avisos", "Silenciar sons de notificações", "सूचनाओं की आवाज़ बंद करें", "通知音をミュート", "알림 소리 끄기", "关闭通知声音"],
   unmute: ["Unmute notification sounds", "הפעלת צלילי התראות", "Включить звуки уведомлений", "Activar el sonido de los avisos", "Ativar sons de notificações", "सूचनाओं की आवाज़ चालू करें", "通知音のミュートを解除", "알림 소리 켜기", "开启通知声音"],
+  unreadMessageCount084: ["Unread messages: {count}", "הודעות שלא נקראו: {count}", "Непрочитанные сообщения: {count}", "Mensajes sin leer: {count}", "Mensagens não lidas: {count}", "अपठित संदेश: {count}", "未読メッセージ: {count}", "읽지 않은 메시지: {count}", "未读消息：{count}"],
   unreadInOne: ["Unread messages in {count} conversation", "הודעות שלא נקראו בשיחה אחת", "Непрочитанные сообщения в одной беседе", "Mensajes sin leer en {count} conversación", "Mensagens não lidas em {count} conversa", "{count} बातचीत में अपठित संदेश", "{count}件のチャットに未読メッセージがあります", "대화 {count}개에 읽지 않은 메시지가 있습니다", "有 {count} 个对话含未读消息"],
   unreadInSeveral: ["Unread messages in {count} conversations", "הודעות שלא נקראו ב־{count} שיחות", "Беседы с непрочитанными сообщениями: {count}", "Mensajes sin leer en {count} conversaciones", "Mensagens não lidas em {count} conversas", "{count} बातचीत में अपठित संदेश", "{count}件のチャットに未読メッセージがあります", "대화 {count}개에 읽지 않은 메시지가 있습니다", "有 {count} 个对话含未读消息"],
   openIn: ["Open in {name}", "פתיחה בפרסונה {name}", "Открыть в персоне {name}", "Abrir con {name}", "Abrir com {name}", "{name} में खोलें", "{name}で開く", "{name}(으)로 열기", "用 {name} 打开"],
@@ -240,7 +242,7 @@ const interfaceCopy = {
 
 function languageOf(locale) {
   const language = String(locale ?? '').toLowerCase().split('-')[0];
-  return Object.hasOwn(copy, language) ? language : 'en';
+  return Object.hasOwn(copy, language) || Object.hasOwn(extraCopy, language) ? language : 'en';
 }
 
 for (const [language, experience] of Object.entries(copy)) {
@@ -248,13 +250,27 @@ for (const [language, experience] of Object.entries(copy)) {
 }
 
 export function clientExperienceText(locale) {
-  return copy[languageOf(locale)];
+  const language = languageOf(locale);
+  if (copy[language]) return copy[language];
+  const extra = extraCopy[language];
+  const experience = {};
+  for (const [key, fallback] of Object.entries(copy.en)) {
+    if (key === 'shell') continue;
+    const translated = extra.experience[key];
+    experience[key] = Array.isArray(fallback)
+      ? fallback.map((value, index) => translated?.[index] ?? value)
+      : translated ?? fallback;
+  }
+  experience.shell = { ...clientShellCopy.en, ...extra.shell, language,
+    __englishFallback: Object.keys(clientShellCopy.en).filter(key => key !== 'language' && !Object.hasOwn(extra.shell, key)) };
+  return experience;
 }
 
 export function clientInterfaceText(locale, key, values = {}) {
   const variants = interfaceCopy[key];
-  const message = variants?.[interfaceLocales.indexOf(languageOf(locale))] ?? variants?.[0] ?? '';
+  const language = languageOf(locale);
+  const message = extraCopy[language]?.interface[key] ?? variants?.[interfaceLocales.indexOf(language)] ?? variants?.[0] ?? '';
   return message.replace(/\{(\w+)\}/g, (token, name) => Object.hasOwn(values, name) ? String(values[name]) : token);
 }
 
-/* OZ resource 067 */
+/* OZ resource 091 */

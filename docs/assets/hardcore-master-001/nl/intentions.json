@@ -1,0 +1,653 @@
+{
+  "id": "intentions",
+  "route": "/nl/intentions/",
+  "label": "Intenties",
+  "propositions": [
+    {
+      "id": "different-response",
+      "label": "Dezelfde ontdekking",
+      "headline": [
+        "Eén oude kaart.",
+        "Wat nu?"
+      ],
+      "description": "Eén ontdekking kan twee kanten op gaan.",
+      "skin": "nosy",
+      "explore": {
+        "href": "/nl/intentions/#editorial-content",
+        "label": "Verken wat een intentie verandert"
+      },
+      "scenarios": [
+        {
+          "id": "rabbit-hole",
+          "label": "🧭Konijnenhol",
+          "scope": "concept",
+          "map": 0,
+          "context": "Je vindt een oude kaart.",
+          "identities": [
+            "rabbit-hole"
+          ],
+          "nodes": [
+            {
+              "id": "moment",
+              "kind": "topic",
+              "label": "Oude kaart",
+              "x": 24,
+              "y": 52,
+              "detail": "Je vindt een oude kaart."
+            },
+            {
+              "id": "choice",
+              "kind": "persona",
+              "label": "Jouw antwoord",
+              "x": 64,
+              "y": 29,
+              "detail": "Volg de markeringen",
+              "href": "/nl/intentions/rabbit-hole/",
+              "identity": "rabbit-hole"
+            },
+            {
+              "id": "direction",
+              "kind": "possibility",
+              "label": "Volg de markeringen",
+              "x": 74,
+              "y": 74,
+              "detail": "Volg het spoor zelf."
+            }
+          ],
+          "edges": [
+            {
+              "from": "moment",
+              "to": "choice",
+              "state": "possible"
+            },
+            {
+              "from": "choice",
+              "to": "direction",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Wat betekenen die markeringen? Laten we het uitzoeken.",
+            "detail": "Volg het spoor zelf.",
+            "href": "/nl/intentions/rabbit-hole/"
+          },
+          "source": {
+            "html": "/intentions/index.html [data-oz33-micro=\"intention\"]",
+            "option": "0",
+            "identity": "rabbit-hole",
+            "identityHref": "/intentions/rabbit-hole/"
+          }
+        },
+        {
+          "id": "ally-up",
+          "label": "🕯️Bondgenoten",
+          "scope": "concept",
+          "map": 1,
+          "context": "Je vindt een oude kaart.",
+          "identities": [
+            "ally-up"
+          ],
+          "nodes": [
+            {
+              "id": "moment",
+              "kind": "topic",
+              "label": "Oude kaart",
+              "x": 24,
+              "y": 52,
+              "detail": "Je vindt een oude kaart."
+            },
+            {
+              "id": "choice",
+              "kind": "persona",
+              "label": "Jouw antwoord",
+              "x": 64,
+              "y": 29,
+              "detail": "Vind gezelschap",
+              "href": "/nl/intentions/ally-up/",
+              "identity": "ally-up"
+            },
+            {
+              "id": "direction",
+              "kind": "possibility",
+              "label": "Vind gezelschap",
+              "x": 74,
+              "y": 74,
+              "detail": "Maak van het zoeken iets dat je samen doet."
+            }
+          ],
+          "edges": [
+            {
+              "from": "moment",
+              "to": "choice",
+              "state": "possible"
+            },
+            {
+              "from": "choice",
+              "to": "direction",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Wie wil dit samen met mij verkennen?",
+            "detail": "Maak van het zoeken iets dat je samen doet.",
+            "href": "/nl/intentions/ally-up/"
+          },
+          "source": {
+            "html": "/intentions/index.html [data-oz33-micro=\"intention\"]",
+            "option": "1",
+            "identity": "ally-up",
+            "identityHref": "/intentions/ally-up/"
+          }
+        }
+      ]
+    },
+    {
+      "id": "choose-direction",
+      "label": "Kies een richting",
+      "headline": [
+        "Een gedeelde interesse.",
+        "Jij kiest je volgende zet."
+      ],
+      "description": "Vind een richting die bij je past, van een dans leren tot samen met iemand iets maken.",
+      "skin": "networking",
+      "explore": {
+        "href": "/nl/intentions/#editorial-content",
+        "label": "Bekijk alle uitgewerkte mogelijkheden"
+      },
+      "scenarios": [
+        {
+          "id": "spark-1",
+          "label": "Een medeoprichter vinden",
+          "scope": "concept",
+          "map": 0,
+          "context": "Ik wil het bouwen",
+          "identities": [
+            "ally-up"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "Jij",
+              "x": 19,
+              "y": 32,
+              "detail": "Ik wil het bouwen",
+              "identity": "ally-up"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Een medeoprichter vinden",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Afind-a-cofounder"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "Een mogelijke medeoprichter",
+              "x": 81,
+              "y": 32,
+              "detail": "Ze kunnen helpen de schets tot leven te brengen"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Jouw wilde schets, hun technische brein en een gesprek tot diep in de nacht.",
+            "href": "/app/?topic=oz%3Aactivity%3Afind-a-cofounder"
+          },
+          "source": {
+            "html": "/intentions/index.html#spark-1",
+            "topicId": "oz:activity:find-a-cofounder",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Afind-a-cofounder"
+          },
+          "topic": "oz:activity:find-a-cofounder"
+        },
+        {
+          "id": "spark-2",
+          "label": "Een dans leren",
+          "scope": "local",
+          "map": 1,
+          "context": "Ik wil leren",
+          "identities": [
+            "dissect"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "Jij",
+              "x": 19,
+              "y": 32,
+              "detail": "Ik wil leren",
+              "identity": "dissect"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Een dans leren",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Alearn-a-dance"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "Een dansdocent",
+              "x": 81,
+              "y": 32,
+              "detail": "Ze kunnen de eerste stappen rustig zetten"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Laat iemand je voeten een nieuwe taal leren.",
+            "href": "/app/?topic=oz%3Aactivity%3Alearn-a-dance"
+          },
+          "source": {
+            "html": "/intentions/index.html#spark-2",
+            "topicId": "oz:activity:learn-a-dance",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Alearn-a-dance"
+          },
+          "topic": "oz:activity:learn-a-dance"
+        },
+        {
+          "id": "spark-3",
+          "label": "Prik door mijn bluf heen",
+          "scope": "local",
+          "map": 2,
+          "context": "Maak er een spel van",
+          "identities": [
+            "provoke"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "Jij",
+              "x": 19,
+              "y": 32,
+              "detail": "Maak er een spel van",
+              "identity": "provoke"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Prik door mijn bluf heen",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Acall-my-bluff"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "Een pokertegenstander",
+              "x": 81,
+              "y": 32,
+              "detail": "Ze houden van overtuigend bluffen"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Een waardige tegenstander voor je meest onschuldige pokergezicht.",
+            "href": "/app/?topic=oz%3Aactivity%3Acall-my-bluff"
+          },
+          "source": {
+            "html": "/intentions/index.html#spark-3",
+            "topicId": "oz:activity:call-my-bluff",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Acall-my-bluff"
+          },
+          "topic": "oz:activity:call-my-bluff"
+        },
+        {
+          "id": "spark-4",
+          "label": "Een korte film maken",
+          "scope": "concept",
+          "map": 3,
+          "context": "Ik wil het voor elkaar krijgen",
+          "identities": [
+            "main-character"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "Jij",
+              "x": 19,
+              "y": 32,
+              "detail": "Ik wil het voor elkaar krijgen",
+              "identity": "main-character"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Een korte film maken",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Amake-a-short-film"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "Een acteur",
+              "x": 81,
+              "y": 32,
+              "detail": "Ze willen het deel proberen dat nog niet vastligt"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Een acteur die dapper genoeg is voor de film die jij nog niet durft te schrijven.",
+            "href": "/app/?topic=oz%3Aactivity%3Amake-a-short-film"
+          },
+          "source": {
+            "html": "/intentions/index.html#spark-4",
+            "topicId": "oz:activity:make-a-short-film",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Amake-a-short-film"
+          },
+          "topic": "oz:activity:make-a-short-film"
+        }
+      ]
+    },
+    {
+      "id": "what-you-ask-for",
+      "label": "Maak het duidelijk",
+      "headline": [
+        "Zeg wat je wilt",
+        "vanuit dat moment."
+      ],
+      "description": "Als jij laat zien welke richting je uit wilt, kan de ander kiezen hoe die mee wil doen.",
+      "skin": "exploring",
+      "explore": {
+        "href": "/nl/intentions/#editorial-content",
+        "label": "Bekijk alle uitgewerkte mogelijkheden"
+      },
+      "scenarios": [
+        {
+          "id": "spark-5",
+          "label": "Een gesprek vertalen",
+          "scope": "concept",
+          "map": 0,
+          "context": "Help hen het te begrijpen",
+          "identities": [
+            "guard-dog"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "Jij",
+              "x": 19,
+              "y": 32,
+              "detail": "Help hen het te begrijpen",
+              "identity": "guard-dog"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Een gesprek vertalen",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Atranslate-a-conversation"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "Twee mensen in gesprek",
+              "x": 81,
+              "y": 32,
+              "detail": "Ze kunnen een vertaler gebruiken."
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Help twee mensen elkaar eindelijk te begrijpen.",
+            "href": "/app/?topic=oz%3Aactivity%3Atranslate-a-conversation"
+          },
+          "source": {
+            "html": "/intentions/index.html#spark-5",
+            "topicId": "oz:activity:translate-a-conversation",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Atranslate-a-conversation"
+          },
+          "topic": "oz:activity:translate-a-conversation"
+        },
+        {
+          "id": "spark-6",
+          "label": "Een geheim delen",
+          "scope": "concept",
+          "map": 1,
+          "context": "Ik wil het zeggen",
+          "identities": [
+            "spill"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "Jij",
+              "x": 19,
+              "y": 32,
+              "detail": "Ik wil het zeggen",
+              "identity": "spill"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Een geheim delen",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Ashare-a-secret"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "Iemand bij wie je je verhaal kwijt kunt",
+              "x": 81,
+              "y": 32,
+              "detail": "Ze laten ruimte voor het verhaal"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Een gesprek dat je met niemand kunt voeren die jou al kent.",
+            "href": "/app/?topic=oz%3Aactivity%3Ashare-a-secret"
+          },
+          "source": {
+            "html": "/intentions/index.html#spark-6",
+            "topicId": "oz:activity:share-a-secret",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Ashare-a-secret"
+          },
+          "topic": "oz:activity:share-a-secret"
+        },
+        {
+          "id": "spark-7",
+          "label": "Een gereedschap lenen",
+          "scope": "local",
+          "map": 2,
+          "context": "Ontdek hoe het past",
+          "identities": [
+            "dissect"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "Jij",
+              "x": 19,
+              "y": 32,
+              "detail": "Ontdek hoe het past",
+              "identity": "dissect"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Een gereedschap lenen",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Aborrow-a-tool"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "Iemand met gereedschap",
+              "x": 81,
+              "y": 32,
+              "detail": "Ze kennen het gereedschap en de handigheidjes"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Het juiste gereedschap, en iemand die de handigheidjes kent.",
+            "href": "/app/?topic=oz%3Aactivity%3Aborrow-a-tool"
+          },
+          "source": {
+            "html": "/intentions/index.html#spark-7",
+            "topicId": "oz:activity:borrow-a-tool",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Aborrow-a-tool"
+          },
+          "topic": "oz:activity:borrow-a-tool"
+        },
+        {
+          "id": "spark-8",
+          "label": "Stel een onmogelijke vraag",
+          "scope": "local",
+          "map": 3,
+          "context": "Volg de vraag",
+          "identities": [
+            "rabbit-hole"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "Jij",
+              "x": 19,
+              "y": 32,
+              "detail": "Volg de vraag",
+              "identity": "rabbit-hole"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Stel een onmogelijke vraag",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Aask-an-impossible-question"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "Fijn gezelschap voor het avondeten",
+              "x": 81,
+              "y": 32,
+              "detail": "Ze houden van een idee dat nog openligt"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Iemand die tijdens het eten wil stilstaan bij een vraag zonder antwoord.",
+            "href": "/app/?topic=oz%3Aactivity%3Aask-an-impossible-question"
+          },
+          "source": {
+            "html": "/intentions/index.html#spark-8",
+            "topicId": "oz:activity:ask-an-impossible-question",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Aask-an-impossible-question"
+          },
+          "topic": "oz:activity:ask-an-impossible-question"
+        }
+      ]
+    }
+  ],
+  "timing": {
+    "scenarioMs": 2000,
+    "propositionMs": 6000
+  }
+}

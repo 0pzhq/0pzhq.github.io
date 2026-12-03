@@ -1,0 +1,653 @@
+{
+  "id": "intentions",
+  "route": "/cs/intentions/",
+  "label": "Záměry",
+  "propositions": [
+    {
+      "id": "different-response",
+      "label": "Stejný objev",
+      "headline": [
+        "Jedna stará mapa.",
+        "Kam dál?"
+      ],
+      "description": "Jeden objev se může vydat dvěma směry.",
+      "skin": "nosy",
+      "explore": {
+        "href": "/cs/intentions/#editorial-content",
+        "label": "Prozkoumej, co mění záměr"
+      },
+      "scenarios": [
+        {
+          "id": "rabbit-hole",
+          "label": "🧭Králičí nora",
+          "scope": "concept",
+          "map": 0,
+          "context": "Najdeš starou mapu.",
+          "identities": [
+            "rabbit-hole"
+          ],
+          "nodes": [
+            {
+              "id": "moment",
+              "kind": "topic",
+              "label": "Stará mapa",
+              "x": 24,
+              "y": 52,
+              "detail": "Najdeš starou mapu."
+            },
+            {
+              "id": "choice",
+              "kind": "persona",
+              "label": "Tvoje odpověď",
+              "x": 64,
+              "y": 29,
+              "detail": "Sleduj značky",
+              "href": "/cs/intentions/rabbit-hole/",
+              "identity": "rabbit-hole"
+            },
+            {
+              "id": "direction",
+              "kind": "possibility",
+              "label": "Sleduj značky",
+              "x": 74,
+              "y": 74,
+              "detail": "Prozkoumej samotnou stopu."
+            }
+          ],
+          "edges": [
+            {
+              "from": "moment",
+              "to": "choice",
+              "state": "possible"
+            },
+            {
+              "from": "choice",
+              "to": "direction",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Co jsou ty značky? Zjistěme to.",
+            "detail": "Prozkoumej samotnou stopu.",
+            "href": "/cs/intentions/rabbit-hole/"
+          },
+          "source": {
+            "html": "/intentions/index.html [data-oz33-micro=\"intention\"]",
+            "option": "0",
+            "identity": "rabbit-hole",
+            "identityHref": "/intentions/rabbit-hole/"
+          }
+        },
+        {
+          "id": "ally-up",
+          "label": "🕯️Spojit síly",
+          "scope": "concept",
+          "map": 1,
+          "context": "Najdeš starou mapu.",
+          "identities": [
+            "ally-up"
+          ],
+          "nodes": [
+            {
+              "id": "moment",
+              "kind": "topic",
+              "label": "Stará mapa",
+              "x": 24,
+              "y": 52,
+              "detail": "Najdeš starou mapu."
+            },
+            {
+              "id": "choice",
+              "kind": "persona",
+              "label": "Tvoje odpověď",
+              "x": 64,
+              "y": 29,
+              "detail": "Najít společnost",
+              "href": "/cs/intentions/ally-up/",
+              "identity": "ally-up"
+            },
+            {
+              "id": "direction",
+              "kind": "possibility",
+              "label": "Najít společnost",
+              "x": 74,
+              "y": 74,
+              "detail": "Udělejte z hledání něco, co děláte spolu."
+            }
+          ],
+          "edges": [
+            {
+              "from": "moment",
+              "to": "choice",
+              "state": "possible"
+            },
+            {
+              "from": "choice",
+              "to": "direction",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Kdo to chce prozkoumat se mnou?",
+            "detail": "Udělejte z hledání něco, co děláte spolu.",
+            "href": "/cs/intentions/ally-up/"
+          },
+          "source": {
+            "html": "/intentions/index.html [data-oz33-micro=\"intention\"]",
+            "option": "1",
+            "identity": "ally-up",
+            "identityHref": "/intentions/ally-up/"
+          }
+        }
+      ]
+    },
+    {
+      "id": "choose-direction",
+      "label": "Vyber směr",
+      "headline": [
+        "Společný zájem.",
+        "Tah, který si vybereš."
+      ],
+      "description": "Vyber si, kterým směrem se vydat, od učení tance po společné tvoření.",
+      "skin": "networking",
+      "explore": {
+        "href": "/cs/intentions/#editorial-content",
+        "label": "Prohlédni si všechny připravené možnosti"
+      },
+      "scenarios": [
+        {
+          "id": "spark-1",
+          "label": "Najít spoluzakladatele",
+          "scope": "concept",
+          "map": 0,
+          "context": "Chci to postavit",
+          "identities": [
+            "ally-up"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "Ty",
+              "x": 19,
+              "y": 32,
+              "detail": "Chci to postavit",
+              "identity": "ally-up"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Najít spoluzakladatele",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Afind-a-cofounder"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "Možný spoluzakladatel",
+              "x": 81,
+              "y": 32,
+              "detail": "Může pomoct oživit náčrt"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Tvoje divoká skica. Jejich technická hlava. Jeden dlouhý noční rozhovor.",
+            "href": "/app/?topic=oz%3Aactivity%3Afind-a-cofounder"
+          },
+          "source": {
+            "html": "/intentions/index.html#spark-1",
+            "topicId": "oz:activity:find-a-cofounder",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Afind-a-cofounder"
+          },
+          "topic": "oz:activity:find-a-cofounder"
+        },
+        {
+          "id": "spark-2",
+          "label": "Naučit se tanec",
+          "scope": "local",
+          "map": 1,
+          "context": "Chci se učit",
+          "identities": [
+            "dissect"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "Ty",
+              "x": 19,
+              "y": 32,
+              "detail": "Chci se učit",
+              "identity": "dissect"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Naučit se tanec",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Alearn-a-dance"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "Učitel tance",
+              "x": 81,
+              "y": 32,
+              "detail": "První kroky může dělat pomalu"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Nech někoho naučit tvé nohy nový jazyk.",
+            "href": "/app/?topic=oz%3Aactivity%3Alearn-a-dance"
+          },
+          "source": {
+            "html": "/intentions/index.html#spark-2",
+            "topicId": "oz:activity:learn-a-dance",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Alearn-a-dance"
+          },
+          "topic": "oz:activity:learn-a-dance"
+        },
+        {
+          "id": "spark-3",
+          "label": "Odhal můj blaf",
+          "scope": "local",
+          "map": 2,
+          "context": "Udělej z toho hru",
+          "identities": [
+            "provoke"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "Ty",
+              "x": 19,
+              "y": 32,
+              "detail": "Udělej z toho hru",
+              "identity": "provoke"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Odhal můj blaf",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Acall-my-bluff"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "Soupeř v pokeru",
+              "x": 81,
+              "y": 32,
+              "detail": "Baví ho přesvědčivý blaf"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Důstojný soupeř pro tvou nejnevinnější pokerovou tvář.",
+            "href": "/app/?topic=oz%3Aactivity%3Acall-my-bluff"
+          },
+          "source": {
+            "html": "/intentions/index.html#spark-3",
+            "topicId": "oz:activity:call-my-bluff",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Acall-my-bluff"
+          },
+          "topic": "oz:activity:call-my-bluff"
+        },
+        {
+          "id": "spark-4",
+          "label": "Natočit krátký film",
+          "scope": "concept",
+          "map": 3,
+          "context": "Chci to uskutečnit",
+          "identities": [
+            "main-character"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "Ty",
+              "x": 19,
+              "y": 32,
+              "detail": "Chci to uskutečnit",
+              "identity": "main-character"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Natočit krátký film",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Amake-a-short-film"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "Herec",
+              "x": 81,
+              "y": 32,
+              "detail": "Chce zkusit část, která ještě není napsaná"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Herec, který si troufne na film, který ses ještě neodvážil napsat.",
+            "href": "/app/?topic=oz%3Aactivity%3Amake-a-short-film"
+          },
+          "source": {
+            "html": "/intentions/index.html#spark-4",
+            "topicId": "oz:activity:make-a-short-film",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Amake-a-short-film"
+          },
+          "topic": "oz:activity:make-a-short-film"
+        }
+      ]
+    },
+    {
+      "id": "what-you-ask-for",
+      "label": "Řekni to jasně",
+      "headline": [
+        "Řekni, co chceš",
+        "z dané chvíle."
+      ],
+      "description": "Když dáš najevo, jakým směrem se chceš vydat, druhá osoba se může rozhodnout, jak se zapojí.",
+      "skin": "exploring",
+      "explore": {
+        "href": "/cs/intentions/#editorial-content",
+        "label": "Prohlédni si všechny připravené možnosti"
+      },
+      "scenarios": [
+        {
+          "id": "spark-5",
+          "label": "Přeložit rozhovor",
+          "scope": "concept",
+          "map": 0,
+          "context": "Pomoz to pochopit",
+          "identities": [
+            "guard-dog"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "Ty",
+              "x": 19,
+              "y": 32,
+              "detail": "Pomoz to pochopit",
+              "identity": "guard-dog"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Přeložit rozhovor",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Atranslate-a-conversation"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "Dva lidé v rozhovoru",
+              "x": 81,
+              "y": 32,
+              "detail": "Překladatel by se hodil"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Pomoz dvěma lidem, aby si konečně porozuměli.",
+            "href": "/app/?topic=oz%3Aactivity%3Atranslate-a-conversation"
+          },
+          "source": {
+            "html": "/intentions/index.html#spark-5",
+            "topicId": "oz:activity:translate-a-conversation",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Atranslate-a-conversation"
+          },
+          "topic": "oz:activity:translate-a-conversation"
+        },
+        {
+          "id": "spark-6",
+          "label": "Svěřit tajemství",
+          "scope": "concept",
+          "map": 1,
+          "context": "Chci to říct",
+          "identities": [
+            "spill"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "Ty",
+              "x": 19,
+              "y": 32,
+              "detail": "Chci to říct",
+              "identity": "spill"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Svěřit tajemství",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Ashare-a-secret"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "Posluchač, kterému důvěřuješ",
+              "x": 81,
+              "y": 32,
+              "detail": "Dokáže nechat prostor příběhu"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Rozhovor, jaký bys nevedl s nikým, kdo tě už zná.",
+            "href": "/app/?topic=oz%3Aactivity%3Ashare-a-secret"
+          },
+          "source": {
+            "html": "/intentions/index.html#spark-6",
+            "topicId": "oz:activity:share-a-secret",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Ashare-a-secret"
+          },
+          "topic": "oz:activity:share-a-secret"
+        },
+        {
+          "id": "spark-7",
+          "label": "Půjčit si nástroj",
+          "scope": "local",
+          "map": 2,
+          "context": "Zjisti, jak to do sebe zapadá",
+          "identities": [
+            "dissect"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "Ty",
+              "x": 19,
+              "y": 32,
+              "detail": "Zjisti, jak to do sebe zapadá",
+              "identity": "dissect"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Půjčit si nástroj",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Aborrow-a-tool"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "Někdo s nářadím",
+              "x": 81,
+              "y": 32,
+              "detail": "Zná nástroj i jeho fígle"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Správný nástroj a někdo, kdo zná jeho fígle.",
+            "href": "/app/?topic=oz%3Aactivity%3Aborrow-a-tool"
+          },
+          "source": {
+            "html": "/intentions/index.html#spark-7",
+            "topicId": "oz:activity:borrow-a-tool",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Aborrow-a-tool"
+          },
+          "topic": "oz:activity:borrow-a-tool"
+        },
+        {
+          "id": "spark-8",
+          "label": "Položit nemožnou otázku",
+          "scope": "local",
+          "map": 3,
+          "context": "Sleduj otázku",
+          "identities": [
+            "rabbit-hole"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "Ty",
+              "x": 19,
+              "y": 32,
+              "detail": "Sleduj otázku",
+              "identity": "rabbit-hole"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Položit nemožnou otázku",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Aask-an-impossible-question"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "Příjemná společnost k večeři",
+              "x": 81,
+              "y": 32,
+              "detail": "Líbí se mu otevřený nápad"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Někdo, kdo s tebou u večeře probere otázku bez odpovědi.",
+            "href": "/app/?topic=oz%3Aactivity%3Aask-an-impossible-question"
+          },
+          "source": {
+            "html": "/intentions/index.html#spark-8",
+            "topicId": "oz:activity:ask-an-impossible-question",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Aask-an-impossible-question"
+          },
+          "topic": "oz:activity:ask-an-impossible-question"
+        }
+      ]
+    }
+  ],
+  "timing": {
+    "scenarioMs": 2000,
+    "propositionMs": 6000
+  }
+}

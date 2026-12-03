@@ -1,0 +1,2827 @@
+{
+  "id": "open-horizons",
+  "route": "/nl/open-horizons/",
+  "label": "Open horizonten",
+  "propositions": [
+    {
+      "id": "horizons-01",
+      "label": "Bouw een vogelhuisje",
+      "headline": [
+        "Bouw iets.",
+        "Leer onderweg."
+      ],
+      "description": "Een vogelhuisje begint met twee makers. De houtbewerkingskennis van één maker kan voor iemand aan de andere kant van de stad nuttig zijn.",
+      "skin": "offering",
+      "explore": {
+        "href": "/nl/open-horizons/#editorial-content",
+        "label": "Verken gedeelde vaardigheden"
+      },
+      "scenarios": [
+        {
+          "id": "horizons-01.encounter.01",
+          "label": "Vogelhuisje",
+          "scope": "local",
+          "map": 0,
+          "context": "Mijn buurt · Op locatie",
+          "topic": {
+            "id": "demo.topic.birdhouse",
+            "label": "Vogelhuisje"
+          },
+          "identities": [
+            "collaborating"
+          ],
+          "nodes": [
+            {
+              "id": "persona-u1",
+              "kind": "participant",
+              "label": "Jij",
+              "x": 19,
+              "y": 22,
+              "detail": "SAMENWERKEN",
+              "identity": "collaborating",
+              "href": "/nl/roles/collaborating/"
+            },
+            {
+              "id": "persona-a",
+              "kind": "participant",
+              "label": "Rafi · maker",
+              "x": 81,
+              "y": 22,
+              "detail": "SAMENWERKEN",
+              "identity": "collaborating",
+              "href": "/nl/roles/collaborating/"
+            },
+            {
+              "id": "pin-local",
+              "kind": "place",
+              "label": "Mijn buurt",
+              "x": 50,
+              "y": 57,
+              "detail": "Gekozen pin"
+            },
+            {
+              "id": "encounter-topic",
+              "kind": "topic",
+              "label": "Vogelhuisje",
+              "x": 50,
+              "y": 82,
+              "detail": "In persoon"
+            }
+          ],
+          "edges": [
+            {
+              "from": "persona-u1",
+              "to": "pin-local",
+              "state": "possible"
+            },
+            {
+              "from": "persona-a",
+              "to": "pin-local",
+              "state": "possible"
+            },
+            {
+              "from": "persona-u1",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "persona-a",
+              "to": "encounter-topic",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "Maak het vogelhuisje.",
+            "detail": "Jij en Rafi willen het samen bouwen in jullie buurt."
+          },
+          "source": {
+            "catalog": "OZ-FOLD-CATALOG-001",
+            "section": "open-horizons",
+            "scenario": "horizons-01",
+            "encounter": "horizons-01.encounter.01",
+            "wires": [
+              "wire0",
+              "wire1"
+            ],
+            "items": [
+              "horizons-01.tx.01-01",
+              "horizons-01.tx.02-01"
+            ],
+            "active": [
+              {
+                "txId": "horizons-01.tx.01-01",
+                "wire": "wire0",
+                "persona": "u1",
+                "human": "horizons-01.human.you",
+                "pin": "local",
+                "domain": "demo.metro",
+                "topic": "demo.topic.birdhouse",
+                "role": "collaborating",
+                "part": "DO",
+                "mode": "LOCAL"
+              },
+              {
+                "txId": "horizons-01.tx.02-01",
+                "wire": "wire1",
+                "persona": "a",
+                "human": "horizons-01.human.a",
+                "pin": "local",
+                "domain": "demo.metro",
+                "topic": "demo.topic.birdhouse",
+                "role": "collaborating",
+                "part": "DO",
+                "mode": "LOCAL"
+              }
+            ]
+          },
+          "notes": []
+        },
+        {
+          "id": "horizons-01.encounter.02",
+          "label": "Houtbewerking",
+          "scope": "local",
+          "map": 0,
+          "context": "Westelijke wijk · Op locatie",
+          "topic": {
+            "id": "demo.topic.woodwork",
+            "label": "Houtbewerking",
+            "catalogId": "oz:od:90031000000000000",
+            "catalogLabel": "Houtbewerking",
+            "href": "/app/?topic=oz%3Aod%3A90031000000000000"
+          },
+          "identities": [
+            "expertise",
+            "learning"
+          ],
+          "nodes": [
+            {
+              "id": "persona-a",
+              "kind": "participant",
+              "label": "Rafi · maker",
+              "x": 19,
+              "y": 22,
+              "detail": "EXPERTISE",
+              "identity": "expertise",
+              "href": "/nl/roles/expertise/"
+            },
+            {
+              "id": "persona-b",
+              "kind": "participant",
+              "label": "Leerling houtbewerking",
+              "x": 81,
+              "y": 22,
+              "detail": "LEREN",
+              "identity": "learning",
+              "href": "/nl/roles/learning/"
+            },
+            {
+              "id": "pin-west",
+              "kind": "place",
+              "label": "Westelijke wijk",
+              "x": 50,
+              "y": 57,
+              "detail": "Gekozen pin"
+            },
+            {
+              "id": "encounter-topic",
+              "kind": "topic",
+              "label": "Houtbewerking",
+              "x": 50,
+              "y": 82,
+              "detail": "In persoon",
+              "href": "/app/?topic=oz%3Aod%3A90031000000000000"
+            }
+          ],
+          "edges": [
+            {
+              "from": "persona-a",
+              "to": "pin-west",
+              "state": "possible"
+            },
+            {
+              "from": "persona-b",
+              "to": "pin-west",
+              "state": "possible"
+            },
+            {
+              "from": "persona-a",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "persona-b",
+              "to": "encounter-topic",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "Houtbewerking reikt verder.",
+            "detail": "Rafi biedt kennis aan iemand die wil leren in de westelijke wijk."
+          },
+          "source": {
+            "catalog": "OZ-FOLD-CATALOG-001",
+            "section": "open-horizons",
+            "scenario": "horizons-01",
+            "encounter": "horizons-01.encounter.02",
+            "wires": [
+              "wire2",
+              "wire3"
+            ],
+            "items": [
+              "horizons-01.tx.03-01",
+              "horizons-01.tx.04-01"
+            ],
+            "active": [
+              {
+                "txId": "horizons-01.tx.03-01",
+                "wire": "wire2",
+                "persona": "a",
+                "human": "horizons-01.human.a",
+                "pin": "west",
+                "domain": "demo.metro",
+                "topic": "demo.topic.woodwork",
+                "role": "expertise",
+                "part": "EXPLORE",
+                "mode": "LOCAL"
+              },
+              {
+                "txId": "horizons-01.tx.04-01",
+                "wire": "wire3",
+                "persona": "b",
+                "human": "horizons-01.human.b",
+                "pin": "west",
+                "domain": "demo.metro",
+                "topic": "demo.topic.woodwork",
+                "role": "learning",
+                "part": "EXPLORE",
+                "mode": "LOCAL"
+              }
+            ]
+          },
+          "notes": [
+            "Rafi’s mogelijkheid met houtbewerking staat los van jouw vogelhuisproject."
+          ]
+        }
+      ],
+      "source": {
+        "catalog": "OZ-FOLD-CATALOG-001",
+        "section": "open-horizons",
+        "scenario": "horizons-01",
+        "configuration": {
+          "seed": 1102,
+          "personas": [
+            {
+              "id": "u1",
+              "color": "#e4d59e",
+              "side": "left",
+              "face": null,
+              "variant": 0,
+              "owner": "you",
+              "index": 1,
+              "labelKey": "horizons-01.persona.u1.name"
+            },
+            {
+              "id": "a",
+              "color": "#b7cda7",
+              "side": "right",
+              "face": 2,
+              "variant": 1,
+              "owner": "a",
+              "index": 1,
+              "labelKey": "horizons-01.persona.a.name"
+            },
+            {
+              "id": "b",
+              "color": "#c9b9f0",
+              "side": "right",
+              "face": 4,
+              "variant": 2,
+              "owner": "b",
+              "index": 2,
+              "labelKey": "horizons-01.persona.b.name"
+            }
+          ],
+          "pins": [
+            {
+              "id": "local",
+              "land": "park",
+              "icon": "",
+              "r": 0.2,
+              "labelKey": "horizons-01.pin.local.label"
+            },
+            {
+              "id": "west",
+              "land": "school",
+              "icon": "",
+              "r": 0.2,
+              "labelKey": "horizons-01.pin.west.label"
+            }
+          ],
+          "order": [
+            "local",
+            "west"
+          ],
+          "links": [
+            {
+              "id": "wire0",
+              "person": "u1",
+              "pin": "local",
+              "side": "left",
+              "items": [
+                {
+                  "what": "BIRDHOUSE",
+                  "role": "creating",
+                  "sym": "work",
+                  "color": "#94baff",
+                  "mode": "LOCAL",
+                  "refinement": "COLLABORATING",
+                  "txId": "horizons-01.tx.01-01",
+                  "topicId": "demo.topic.birdhouse",
+                  "interest": "DO",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "horizons-01.human.you"
+            },
+            {
+              "id": "wire1",
+              "person": "a",
+              "pin": "local",
+              "side": "right",
+              "items": [
+                {
+                  "what": "BIRDHOUSE",
+                  "role": "creating",
+                  "sym": "work",
+                  "color": "#94baff",
+                  "mode": "LOCAL",
+                  "refinement": "COLLABORATING",
+                  "txId": "horizons-01.tx.02-01",
+                  "topicId": "demo.topic.birdhouse",
+                  "interest": "DO",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "horizons-01.human.a"
+            },
+            {
+              "id": "wire2",
+              "person": "a",
+              "pin": "west",
+              "side": "right",
+              "items": [
+                {
+                  "what": "WOODWORK",
+                  "role": "offering",
+                  "sym": "learn",
+                  "color": "#8cd4e9",
+                  "mode": "LOCAL",
+                  "refinement": "EXPERTISE",
+                  "txId": "horizons-01.tx.03-01",
+                  "topicId": "demo.topic.woodwork",
+                  "interest": "EXPLORE",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "horizons-01.human.a"
+            },
+            {
+              "id": "wire3",
+              "person": "b",
+              "pin": "west",
+              "side": "right",
+              "items": [
+                {
+                  "what": "WOODWORK",
+                  "role": "exploring",
+                  "sym": "learn",
+                  "color": "#8cd4e9",
+                  "mode": "LOCAL",
+                  "refinement": "LEARNING",
+                  "txId": "horizons-01.tx.04-01",
+                  "topicId": "demo.topic.woodwork",
+                  "interest": "EXPLORE",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "horizons-01.human.b"
+            }
+          ],
+          "extended": "gallery",
+          "catalogId": "horizons-01",
+          "editorial": {
+            "title_key": "horizons-01.title",
+            "caption_key": "horizons-01.caption",
+            "secondary_caption_key": "horizons-01.secondary-caption",
+            "story_key": "horizons-01.story",
+            "realization_key": "horizons-01.realization",
+            "selection_reason_key": "horizons-01.selection-reason",
+            "accessible_summary_key": "horizons-01.accessible-summary"
+          },
+          "encounterOrder": [
+            {
+              "id": "horizons-01.encounter.01",
+              "items": [
+                "horizons-01.tx.01-01",
+                "horizons-01.tx.02-01"
+              ],
+              "wires": [
+                "wire0",
+                "wire1"
+              ]
+            },
+            {
+              "id": "horizons-01.encounter.02",
+              "items": [
+                "horizons-01.tx.03-01",
+                "horizons-01.tx.04-01"
+              ],
+              "wires": [
+                "wire2",
+                "wire3"
+              ]
+            }
+          ]
+        },
+        "editorial": {
+          "title": "Build a birdhouse",
+          "caption": "Your idea. Someone else’s know-how.",
+          "secondary_caption": "Illustrative possibilities · not live participants.",
+          "story": "You want to build a birdhouse with Rafi. Rafi also offers woodworking guidance to a learner in the west district. The second relationship is Rafi’s own participation.",
+          "realization": "A shared project can sit inside a wider world of complementary skills.",
+          "selection_reason": "A tangible object makes collaboration obvious; the third person adds a distinct learning opportunity.",
+          "accessible_summary": "You want to build a birdhouse with Rafi. Rafi also offers woodworking guidance to a learner in the west district. The second relationship is Rafi’s own participation. This is a fictional illustration, not live network activity."
+        },
+        "humanLabels": {
+          "you": "You",
+          "a": "Rafi",
+          "b": "Woodwork learner"
+        },
+        "personaLabels": {
+          "u1": "You",
+          "a": "Rafi · maker",
+          "b": "Woodwork learner"
+        },
+        "placeLabels": {
+          "local": "My neighbourhood",
+          "west": "West district"
+        },
+        "branches": [],
+        "participation": [
+          {
+            "txId": "horizons-01.tx.01-01",
+            "wire": "wire0",
+            "persona": "u1",
+            "human": "horizons-01.human.you",
+            "pin": "local",
+            "domain": "demo.metro",
+            "topic": "demo.topic.birdhouse",
+            "role": "collaborating",
+            "part": "DO",
+            "mode": "LOCAL"
+          },
+          {
+            "txId": "horizons-01.tx.02-01",
+            "wire": "wire1",
+            "persona": "a",
+            "human": "horizons-01.human.a",
+            "pin": "local",
+            "domain": "demo.metro",
+            "topic": "demo.topic.birdhouse",
+            "role": "collaborating",
+            "part": "DO",
+            "mode": "LOCAL"
+          },
+          {
+            "txId": "horizons-01.tx.03-01",
+            "wire": "wire2",
+            "persona": "a",
+            "human": "horizons-01.human.a",
+            "pin": "west",
+            "domain": "demo.metro",
+            "topic": "demo.topic.woodwork",
+            "role": "expertise",
+            "part": "EXPLORE",
+            "mode": "LOCAL"
+          },
+          {
+            "txId": "horizons-01.tx.04-01",
+            "wire": "wire3",
+            "persona": "b",
+            "human": "horizons-01.human.b",
+            "pin": "west",
+            "domain": "demo.metro",
+            "topic": "demo.topic.woodwork",
+            "role": "learning",
+            "part": "EXPLORE",
+            "mode": "LOCAL"
+          }
+        ],
+        "interaction": {
+          "scenarioTabs": "Proposition selector, same source catalog IDs",
+          "encounterTimeline": "Ordered scenario chooser with matched participants and timed stages",
+          "pinAndPersonaFocus": "Selectable graph nodes and their relevant connections",
+          "pause": "Page content play and pause control while tickers continue"
+        }
+      }
+    },
+    {
+      "id": "horizons-02",
+      "label": "Kennis reist",
+      "headline": [
+        "Wat je weet",
+        "kan verder komen."
+      ],
+      "description": "Bied dicht bij huis fietshulp aan en geef online computeradvies op een heel andere plek.",
+      "skin": "exploring",
+      "explore": {
+        "href": "/nl/local-virtual/",
+        "label": "Verken deelname in de buurt en online"
+      },
+      "scenarios": [
+        {
+          "id": "horizons-02.encounter.01",
+          "label": "Fietsreparatie",
+          "scope": "local",
+          "map": 0,
+          "context": "Mijn buurt · Op locatie",
+          "topic": {
+            "id": "demo.topic.bike-repair",
+            "label": "Fietsreparatie"
+          },
+          "identities": [
+            "offer-help",
+            "seek-help"
+          ],
+          "nodes": [
+            {
+              "id": "persona-u1",
+              "kind": "participant",
+              "label": "Jij · knutselaar",
+              "x": 19,
+              "y": 22,
+              "detail": "HULP AANBIEDEN",
+              "identity": "offer-help",
+              "href": "/nl/roles/offer-help/"
+            },
+            {
+              "id": "persona-a",
+              "kind": "participant",
+              "label": "Fietseigenaar",
+              "x": 81,
+              "y": 22,
+              "detail": "HULP ZOEKEN",
+              "identity": "seek-help",
+              "href": "/nl/roles/seek-help/"
+            },
+            {
+              "id": "pin-local",
+              "kind": "place",
+              "label": "Mijn buurt",
+              "x": 39,
+              "y": 53,
+              "detail": "Gekozen pin"
+            },
+            {
+              "id": "pin-lisbon",
+              "kind": "place",
+              "label": "Lissabon, Portugal",
+              "x": 68,
+              "y": 53,
+              "detail": "Gekozen pin"
+            },
+            {
+              "id": "encounter-topic",
+              "kind": "topic",
+              "label": "Fietsreparatie",
+              "x": 50,
+              "y": 82,
+              "detail": "In persoon"
+            },
+            {
+              "id": "persona-b",
+              "kind": "participant",
+              "label": "Computerleerling",
+              "x": 78,
+              "y": 74,
+              "detail": "Aparte deelname"
+            }
+          ],
+          "edges": [
+            {
+              "from": "persona-u1",
+              "to": "pin-local",
+              "state": "possible"
+            },
+            {
+              "from": "persona-a",
+              "to": "pin-local",
+              "state": "possible"
+            },
+            {
+              "from": "persona-u1",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "persona-a",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "persona-b",
+              "to": "pin-lisbon",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Help in de buurt.",
+            "detail": "Iemand in de buurt wil praktische hulp bij het repareren van een fiets."
+          },
+          "source": {
+            "catalog": "OZ-FOLD-CATALOG-001",
+            "section": "open-horizons",
+            "scenario": "horizons-02",
+            "encounter": "horizons-02.encounter.01",
+            "wires": [
+              "wire0",
+              "wire1"
+            ],
+            "items": [
+              "horizons-02.tx.01-01",
+              "horizons-02.tx.02-01"
+            ],
+            "active": [
+              {
+                "txId": "horizons-02.tx.01-01",
+                "wire": "wire0",
+                "persona": "u1",
+                "human": "horizons-02.human.you",
+                "pin": "local",
+                "domain": "demo.neighbourhood",
+                "topic": "demo.topic.bike-repair",
+                "role": "offer-help",
+                "part": "DO",
+                "mode": "LOCAL"
+              },
+              {
+                "txId": "horizons-02.tx.02-01",
+                "wire": "wire1",
+                "persona": "a",
+                "human": "horizons-02.human.a",
+                "pin": "local",
+                "domain": "demo.neighbourhood",
+                "topic": "demo.topic.bike-repair",
+                "role": "seek-help",
+                "part": "DO",
+                "mode": "LOCAL"
+              }
+            ]
+          },
+          "notes": [],
+          "durationMs": 3600,
+          "stages": [
+            {
+              "id": "participation",
+              "label": "Deelname",
+              "durationMs": 1200,
+              "edges": [
+                {
+                  "from": "persona-u1",
+                  "to": "pin-local",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-a",
+                  "to": "pin-local",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-b",
+                  "to": "pin-lisbon",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Verschillende redenen om mee te doen.",
+                "detail": "Iedereen brengt een eigen onderwerp, rol, gebied en keuze voor deelname mee."
+              }
+            },
+            {
+              "id": "possibility",
+              "label": "Mogelijkheid",
+              "durationMs": 2400,
+              "edges": [
+                {
+                  "from": "persona-u1",
+                  "to": "pin-local",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-a",
+                  "to": "pin-local",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-u1",
+                  "to": "encounter-topic",
+                  "state": "match"
+                },
+                {
+                  "from": "persona-a",
+                  "to": "encounter-topic",
+                  "state": "match"
+                },
+                {
+                  "from": "persona-b",
+                  "to": "pin-lisbon",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Help in de buurt.",
+                "detail": "Iemand in de buurt wil praktische hulp bij het repareren van een fiets."
+              }
+            }
+          ]
+        },
+        {
+          "id": "horizons-02.encounter.02",
+          "label": "Computers",
+          "scope": "virtual",
+          "map": 2,
+          "context": "Lissabon, Portugal · Online",
+          "topic": {
+            "id": "demo.topic.computers",
+            "label": "Computers"
+          },
+          "identities": [
+            "expertise",
+            "learning"
+          ],
+          "nodes": [
+            {
+              "id": "persona-u1",
+              "kind": "participant",
+              "label": "Jij · knutselaar",
+              "x": 19,
+              "y": 22,
+              "detail": "EXPERTISE",
+              "identity": "expertise",
+              "href": "/nl/roles/expertise/"
+            },
+            {
+              "id": "persona-b",
+              "kind": "participant",
+              "label": "Computerleerling",
+              "x": 81,
+              "y": 22,
+              "detail": "LEREN",
+              "identity": "learning",
+              "href": "/nl/roles/learning/"
+            },
+            {
+              "id": "pin-lisbon",
+              "kind": "place",
+              "label": "Lissabon, Portugal",
+              "x": 39,
+              "y": 53,
+              "detail": "Gekozen pin"
+            },
+            {
+              "id": "pin-local",
+              "kind": "place",
+              "label": "Mijn buurt",
+              "x": 68,
+              "y": 53,
+              "detail": "Gekozen pin"
+            },
+            {
+              "id": "encounter-topic",
+              "kind": "topic",
+              "label": "Computers",
+              "x": 50,
+              "y": 82,
+              "detail": "Online"
+            },
+            {
+              "id": "persona-a",
+              "kind": "participant",
+              "label": "Fietseigenaar",
+              "x": 78,
+              "y": 74,
+              "detail": "Aparte deelname"
+            }
+          ],
+          "edges": [
+            {
+              "from": "persona-u1",
+              "to": "pin-lisbon",
+              "state": "possible"
+            },
+            {
+              "from": "persona-b",
+              "to": "pin-lisbon",
+              "state": "possible"
+            },
+            {
+              "from": "persona-u1",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "persona-b",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "persona-a",
+              "to": "pin-local",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Leg het uit in Lissabon.",
+            "detail": "Iemand in de Lissabon-context zoekt online computerhulp. Jij kunt die bieden."
+          },
+          "source": {
+            "catalog": "OZ-FOLD-CATALOG-001",
+            "section": "open-horizons",
+            "scenario": "horizons-02",
+            "encounter": "horizons-02.encounter.02",
+            "wires": [
+              "wire2",
+              "wire3"
+            ],
+            "items": [
+              "horizons-02.tx.03-01",
+              "horizons-02.tx.04-01"
+            ],
+            "active": [
+              {
+                "txId": "horizons-02.tx.03-01",
+                "wire": "wire2",
+                "persona": "u1",
+                "human": "horizons-02.human.you",
+                "pin": "lisbon",
+                "domain": "pt.lisbon",
+                "topic": "demo.topic.computers",
+                "role": "expertise",
+                "part": "EXPLORE",
+                "mode": "VIRTUAL"
+              },
+              {
+                "txId": "horizons-02.tx.04-01",
+                "wire": "wire3",
+                "persona": "b",
+                "human": "horizons-02.human.b",
+                "pin": "lisbon",
+                "domain": "pt.lisbon",
+                "topic": "demo.topic.computers",
+                "role": "learning",
+                "part": "EXPLORE",
+                "mode": "VIRTUAL"
+              }
+            ]
+          },
+          "notes": [],
+          "durationMs": 3600,
+          "stages": [
+            {
+              "id": "participation",
+              "label": "Deelname",
+              "durationMs": 1200,
+              "edges": [
+                {
+                  "from": "persona-u1",
+                  "to": "pin-lisbon",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-b",
+                  "to": "pin-lisbon",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-a",
+                  "to": "pin-local",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Verschillende redenen om mee te doen.",
+                "detail": "Iedereen brengt een eigen onderwerp, rol, gebied en keuze voor deelname mee."
+              }
+            },
+            {
+              "id": "possibility",
+              "label": "Mogelijkheid",
+              "durationMs": 2400,
+              "edges": [
+                {
+                  "from": "persona-u1",
+                  "to": "pin-lisbon",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-b",
+                  "to": "pin-lisbon",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-u1",
+                  "to": "encounter-topic",
+                  "state": "match"
+                },
+                {
+                  "from": "persona-b",
+                  "to": "encounter-topic",
+                  "state": "match"
+                },
+                {
+                  "from": "persona-a",
+                  "to": "pin-local",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Leg het uit in Lissabon.",
+                "detail": "Iemand in de Lissabon-context zoekt online computerhulp. Jij kunt die bieden."
+              }
+            }
+          ]
+        }
+      ],
+      "source": {
+        "catalog": "OZ-FOLD-CATALOG-001",
+        "section": "open-horizons",
+        "scenario": "horizons-02",
+        "configuration": {
+          "seed": 1119,
+          "personas": [
+            {
+              "id": "u1",
+              "color": "#e4d59e",
+              "side": "left",
+              "face": 2,
+              "variant": 1,
+              "owner": "you",
+              "index": 1,
+              "labelKey": "horizons-02.persona.u1.name"
+            },
+            {
+              "id": "a",
+              "color": "#b7cda7",
+              "side": "right",
+              "face": 1,
+              "variant": 2,
+              "owner": "a",
+              "index": 1,
+              "labelKey": "horizons-02.persona.a.name"
+            },
+            {
+              "id": "b",
+              "color": "#c9b9f0",
+              "side": "right",
+              "face": 5,
+              "variant": 2,
+              "owner": "b",
+              "index": 2,
+              "labelKey": "horizons-02.persona.b.name"
+            }
+          ],
+          "pins": [
+            {
+              "id": "local",
+              "land": "park",
+              "icon": "",
+              "r": 0.2,
+              "labelKey": "horizons-02.pin.local.label"
+            },
+            {
+              "id": "lisbon",
+              "land": "cafe",
+              "icon": "",
+              "r": 0.2,
+              "labelKey": "horizons-02.pin.lisbon.label"
+            }
+          ],
+          "order": [
+            "local",
+            "lisbon"
+          ],
+          "links": [
+            {
+              "id": "wire0",
+              "person": "u1",
+              "pin": "local",
+              "side": "left",
+              "items": [
+                {
+                  "what": "BIKE REPAIR",
+                  "role": "offering",
+                  "sym": "learn",
+                  "color": "#8cd4e9",
+                  "mode": "LOCAL",
+                  "refinement": "OFFER HELP",
+                  "txId": "horizons-02.tx.01-01",
+                  "topicId": "demo.topic.bike-repair",
+                  "interest": "DO",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.neighbourhood",
+              "human": "horizons-02.human.you"
+            },
+            {
+              "id": "wire1",
+              "person": "a",
+              "pin": "local",
+              "side": "right",
+              "items": [
+                {
+                  "what": "BIKE REPAIR",
+                  "role": "looking-for",
+                  "sym": "learn",
+                  "color": "#8cd4e9",
+                  "mode": "LOCAL",
+                  "refinement": "SEEK HELP",
+                  "txId": "horizons-02.tx.02-01",
+                  "topicId": "demo.topic.bike-repair",
+                  "interest": "DO",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.neighbourhood",
+              "human": "horizons-02.human.a"
+            },
+            {
+              "id": "wire2",
+              "person": "u1",
+              "pin": "lisbon",
+              "side": "left",
+              "items": [
+                {
+                  "what": "COMPUTERS",
+                  "role": "offering",
+                  "sym": "learn",
+                  "color": "#8cd4e9",
+                  "mode": "VIRTUAL",
+                  "refinement": "EXPERTISE",
+                  "txId": "horizons-02.tx.03-01",
+                  "topicId": "demo.topic.computers",
+                  "interest": "EXPLORE",
+                  "participation": "VIRTUAL"
+                }
+              ],
+              "domain": "pt.lisbon",
+              "human": "horizons-02.human.you"
+            },
+            {
+              "id": "wire3",
+              "person": "b",
+              "pin": "lisbon",
+              "side": "right",
+              "items": [
+                {
+                  "what": "COMPUTERS",
+                  "role": "exploring",
+                  "sym": "learn",
+                  "color": "#8cd4e9",
+                  "mode": "VIRTUAL",
+                  "refinement": "LEARNING",
+                  "txId": "horizons-02.tx.04-01",
+                  "topicId": "demo.topic.computers",
+                  "interest": "EXPLORE",
+                  "participation": "VIRTUAL"
+                }
+              ],
+              "domain": "pt.lisbon",
+              "human": "horizons-02.human.b"
+            }
+          ],
+          "extended": "gallery",
+          "separateMaps": true,
+          "catalogId": "horizons-02",
+          "editorial": {
+            "title_key": "horizons-02.title",
+            "caption_key": "horizons-02.caption",
+            "secondary_caption_key": "horizons-02.secondary-caption",
+            "story_key": "horizons-02.story",
+            "realization_key": "horizons-02.realization",
+            "selection_reason_key": "horizons-02.selection-reason",
+            "accessible_summary_key": "horizons-02.accessible-summary"
+          },
+          "encounterOrder": [
+            {
+              "id": "horizons-02.encounter.01",
+              "items": [
+                "horizons-02.tx.01-01",
+                "horizons-02.tx.02-01"
+              ],
+              "wires": [
+                "wire0",
+                "wire1"
+              ]
+            },
+            {
+              "id": "horizons-02.encounter.02",
+              "items": [
+                "horizons-02.tx.03-01",
+                "horizons-02.tx.04-01"
+              ],
+              "wires": [
+                "wire2",
+                "wire3"
+              ]
+            }
+          ]
+        },
+        "editorial": {
+          "title": "Knowledge travels",
+          "caption": "Something you know can help in another place.",
+          "secondary_caption": "Illustrative possibilities · not live participants.",
+          "story": "You enjoy repairing bikes and explaining computers. A neighbour wants practical bicycle help; someone participating in Lisbon wants computer guidance online.",
+          "realization": "One person’s knowledge can matter in more than one geographic world.",
+          "selection_reason": "Two concrete skills keep the local and virtual enrolments distinct and avoid inventing per-Pin mode overrides.",
+          "accessible_summary": "You enjoy repairing bikes and explaining computers. A neighbour wants practical bicycle help; someone participating in Lisbon wants computer guidance online. This is a fictional illustration, not live network activity."
+        },
+        "humanLabels": {
+          "you": "You",
+          "a": "Bike owner",
+          "b": "Computer learner"
+        },
+        "personaLabels": {
+          "u1": "You · tinkerer",
+          "a": "Bike owner",
+          "b": "Computer learner"
+        },
+        "placeLabels": {
+          "local": "My neighbourhood",
+          "lisbon": "Lisbon, Portugal"
+        },
+        "branches": [],
+        "participation": [
+          {
+            "txId": "horizons-02.tx.01-01",
+            "wire": "wire0",
+            "persona": "u1",
+            "human": "horizons-02.human.you",
+            "pin": "local",
+            "domain": "demo.neighbourhood",
+            "topic": "demo.topic.bike-repair",
+            "role": "offer-help",
+            "part": "DO",
+            "mode": "LOCAL"
+          },
+          {
+            "txId": "horizons-02.tx.02-01",
+            "wire": "wire1",
+            "persona": "a",
+            "human": "horizons-02.human.a",
+            "pin": "local",
+            "domain": "demo.neighbourhood",
+            "topic": "demo.topic.bike-repair",
+            "role": "seek-help",
+            "part": "DO",
+            "mode": "LOCAL"
+          },
+          {
+            "txId": "horizons-02.tx.03-01",
+            "wire": "wire2",
+            "persona": "u1",
+            "human": "horizons-02.human.you",
+            "pin": "lisbon",
+            "domain": "pt.lisbon",
+            "topic": "demo.topic.computers",
+            "role": "expertise",
+            "part": "EXPLORE",
+            "mode": "VIRTUAL"
+          },
+          {
+            "txId": "horizons-02.tx.04-01",
+            "wire": "wire3",
+            "persona": "b",
+            "human": "horizons-02.human.b",
+            "pin": "lisbon",
+            "domain": "pt.lisbon",
+            "topic": "demo.topic.computers",
+            "role": "learning",
+            "part": "EXPLORE",
+            "mode": "VIRTUAL"
+          }
+        ],
+        "interaction": {
+          "scenarioTabs": "Proposition selector, same source catalog IDs",
+          "encounterTimeline": "Ordered scenario chooser with matched participants and timed stages",
+          "pinAndPersonaFocus": "Selectable graph nodes and their relevant connections",
+          "pause": "Page content play and pause control while tickers continue"
+        }
+      }
+    },
+    {
+      "id": "horizons-03",
+      "label": "Begin een band",
+      "headline": [
+        "Er ontstaat een band",
+        "met een duet."
+      ],
+      "description": "Een gitarist ontmoet een zanger. Beiden hebben eigen verbindingen met de bredere wereld van mensen die muziek maken.",
+      "skin": "networking",
+      "explore": {
+        "href": "/nl/open-horizons/#editorial-content",
+        "label": "Volg de muzikale verbindingen"
+      },
+      "scenarios": [
+        {
+          "id": "horizons-03.encounter.01",
+          "label": "Begin een band",
+          "scope": "local",
+          "map": 0,
+          "context": "Mijn buurt · Op locatie",
+          "topic": {
+            "id": "demo.topic.band",
+            "label": "Begin een band",
+            "catalogId": "oz:activity:start-a-band",
+            "catalogLabel": "Een band beginnen",
+            "href": "/app/?topic=oz%3Aactivity%3Astart-a-band"
+          },
+          "identities": [
+            "collaborating"
+          ],
+          "nodes": [
+            {
+              "id": "persona-u1",
+              "kind": "participant",
+              "label": "Jij · gitarist",
+              "x": 19,
+              "y": 22,
+              "detail": "SAMENWERKEN",
+              "identity": "collaborating",
+              "href": "/nl/roles/collaborating/"
+            },
+            {
+              "id": "persona-a",
+              "kind": "participant",
+              "label": "Zanger",
+              "x": 81,
+              "y": 22,
+              "detail": "SAMENWERKEN",
+              "identity": "collaborating",
+              "href": "/nl/roles/collaborating/"
+            },
+            {
+              "id": "pin-z0",
+              "kind": "place",
+              "label": "Mijn buurt",
+              "x": 39,
+              "y": 53,
+              "detail": "Gekozen pin"
+            },
+            {
+              "id": "pin-z1",
+              "kind": "place",
+              "label": "Stadscentrum",
+              "x": 68,
+              "y": 53,
+              "detail": "Gekozen pin"
+            },
+            {
+              "id": "encounter-topic",
+              "kind": "topic",
+              "label": "Begin een band",
+              "x": 50,
+              "y": 82,
+              "detail": "In persoon",
+              "href": "/app/?topic=oz%3Aactivity%3Astart-a-band"
+            },
+            {
+              "id": "persona-b",
+              "kind": "participant",
+              "label": "Drummer",
+              "x": 78,
+              "y": 74,
+              "detail": "Aparte deelname"
+            }
+          ],
+          "edges": [
+            {
+              "from": "persona-u1",
+              "to": "pin-z0",
+              "state": "possible"
+            },
+            {
+              "from": "persona-a",
+              "to": "pin-z0",
+              "state": "possible"
+            },
+            {
+              "from": "persona-u1",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "persona-a",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "persona-b",
+              "to": "pin-z1",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Gitaar en zang.",
+            "detail": "Jij en de zanger kunnen in de buurt een band beginnen."
+          },
+          "source": {
+            "catalog": "OZ-FOLD-CATALOG-001",
+            "section": "open-horizons",
+            "scenario": "horizons-03",
+            "encounter": "horizons-03.encounter.01",
+            "wires": [
+              "wire0",
+              "wire1"
+            ],
+            "items": [
+              "horizons-03.tx.01-01",
+              "horizons-03.tx.02-01"
+            ],
+            "active": [
+              {
+                "txId": "horizons-03.tx.01-01",
+                "wire": "wire0",
+                "persona": "u1",
+                "human": "horizons-03.human.you",
+                "pin": "z0",
+                "domain": "demo.metro",
+                "topic": "demo.topic.band",
+                "role": "collaborating",
+                "part": "DO",
+                "mode": "LOCAL"
+              },
+              {
+                "txId": "horizons-03.tx.02-01",
+                "wire": "wire1",
+                "persona": "a",
+                "human": "horizons-03.human.a",
+                "pin": "z0",
+                "domain": "demo.metro",
+                "topic": "demo.topic.band",
+                "role": "collaborating",
+                "part": "DO",
+                "mode": "LOCAL"
+              }
+            ]
+          },
+          "notes": [],
+          "durationMs": 4100,
+          "stages": [
+            {
+              "id": "participation",
+              "label": "Een grotere muziekwereld",
+              "durationMs": 1700,
+              "edges": [
+                {
+                  "from": "persona-u1",
+                  "to": "persona-a",
+                  "state": "possible",
+                  "label": "Buurt"
+                },
+                {
+                  "from": "persona-a",
+                  "to": "persona-b",
+                  "state": "possible",
+                  "label": "Stadscentrum"
+                },
+                {
+                  "from": "persona-b",
+                  "to": "persona-c",
+                  "state": "possible",
+                  "label": "Noordelijke wijk"
+                }
+              ],
+              "outcome": {
+                "title": "Drie onafhankelijke verbindingen.",
+                "detail": "Eén gedeeld project kan naast andere samenwerkingen en een uitnodiging om te leren bestaan."
+              },
+              "nodes": [
+                {
+                  "id": "persona-u1",
+                  "kind": "participant",
+                  "label": "Jij · gitarist",
+                  "x": 18,
+                  "y": 25
+                },
+                {
+                  "id": "persona-a",
+                  "kind": "participant",
+                  "label": "Zanger",
+                  "x": 49,
+                  "y": 25
+                },
+                {
+                  "id": "persona-b",
+                  "kind": "participant",
+                  "label": "Drummer",
+                  "x": 80,
+                  "y": 25
+                },
+                {
+                  "id": "persona-c",
+                  "kind": "participant",
+                  "label": "Leerling drummen",
+                  "x": 80,
+                  "y": 76
+                }
+              ]
+            },
+            {
+              "id": "possibility",
+              "label": "Mogelijkheid",
+              "durationMs": 2400,
+              "edges": [
+                {
+                  "from": "persona-u1",
+                  "to": "pin-z0",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-a",
+                  "to": "pin-z0",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-u1",
+                  "to": "encounter-topic",
+                  "state": "match"
+                },
+                {
+                  "from": "persona-a",
+                  "to": "encounter-topic",
+                  "state": "match"
+                },
+                {
+                  "from": "persona-b",
+                  "to": "pin-z1",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Gitaar en zang.",
+                "detail": "Jij en de zanger kunnen in de buurt een band beginnen."
+              }
+            }
+          ]
+        },
+        {
+          "id": "horizons-03.encounter.02",
+          "label": "Begin een band",
+          "scope": "local",
+          "map": 1,
+          "context": "Stadscentrum · Op locatie",
+          "topic": {
+            "id": "demo.topic.band",
+            "label": "Begin een band",
+            "catalogId": "oz:activity:start-a-band",
+            "catalogLabel": "Een band beginnen",
+            "href": "/app/?topic=oz%3Aactivity%3Astart-a-band"
+          },
+          "identities": [
+            "collaborating"
+          ],
+          "nodes": [
+            {
+              "id": "persona-a",
+              "kind": "participant",
+              "label": "Zanger",
+              "x": 19,
+              "y": 22,
+              "detail": "SAMENWERKEN",
+              "identity": "collaborating",
+              "href": "/nl/roles/collaborating/"
+            },
+            {
+              "id": "persona-b",
+              "kind": "participant",
+              "label": "Drummer",
+              "x": 81,
+              "y": 22,
+              "detail": "SAMENWERKEN",
+              "identity": "collaborating",
+              "href": "/nl/roles/collaborating/"
+            },
+            {
+              "id": "pin-z1",
+              "kind": "place",
+              "label": "Stadscentrum",
+              "x": 39,
+              "y": 53,
+              "detail": "Gekozen pin"
+            },
+            {
+              "id": "pin-z0",
+              "kind": "place",
+              "label": "Mijn buurt",
+              "x": 68,
+              "y": 53,
+              "detail": "Gekozen pin"
+            },
+            {
+              "id": "encounter-topic",
+              "kind": "topic",
+              "label": "Begin een band",
+              "x": 50,
+              "y": 82,
+              "detail": "In persoon",
+              "href": "/app/?topic=oz%3Aactivity%3Astart-a-band"
+            },
+            {
+              "id": "persona-u1",
+              "kind": "participant",
+              "label": "Jij · gitarist",
+              "x": 78,
+              "y": 74,
+              "detail": "Aparte deelname"
+            }
+          ],
+          "edges": [
+            {
+              "from": "persona-a",
+              "to": "pin-z1",
+              "state": "possible"
+            },
+            {
+              "from": "persona-b",
+              "to": "pin-z1",
+              "state": "possible"
+            },
+            {
+              "from": "persona-a",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "persona-b",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "persona-u1",
+              "to": "pin-z0",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Zang en drums.",
+            "detail": "De zanger wil ook samenwerken met een drummer in het stadscentrum."
+          },
+          "source": {
+            "catalog": "OZ-FOLD-CATALOG-001",
+            "section": "open-horizons",
+            "scenario": "horizons-03",
+            "encounter": "horizons-03.encounter.02",
+            "wires": [
+              "wire2",
+              "wire3"
+            ],
+            "items": [
+              "horizons-03.tx.03-01",
+              "horizons-03.tx.04-01"
+            ],
+            "active": [
+              {
+                "txId": "horizons-03.tx.03-01",
+                "wire": "wire2",
+                "persona": "a",
+                "human": "horizons-03.human.a",
+                "pin": "z1",
+                "domain": "demo.metro",
+                "topic": "demo.topic.band",
+                "role": "collaborating",
+                "part": "DO",
+                "mode": "LOCAL"
+              },
+              {
+                "txId": "horizons-03.tx.04-01",
+                "wire": "wire3",
+                "persona": "b",
+                "human": "horizons-03.human.b",
+                "pin": "z1",
+                "domain": "demo.metro",
+                "topic": "demo.topic.band",
+                "role": "collaborating",
+                "part": "DO",
+                "mode": "LOCAL"
+              }
+            ]
+          },
+          "notes": [],
+          "durationMs": 4100,
+          "stages": [
+            {
+              "id": "participation",
+              "label": "Een grotere muziekwereld",
+              "durationMs": 1700,
+              "edges": [
+                {
+                  "from": "persona-u1",
+                  "to": "persona-a",
+                  "state": "possible",
+                  "label": "Buurt"
+                },
+                {
+                  "from": "persona-a",
+                  "to": "persona-b",
+                  "state": "possible",
+                  "label": "Stadscentrum"
+                },
+                {
+                  "from": "persona-b",
+                  "to": "persona-c",
+                  "state": "possible",
+                  "label": "Noordelijke wijk"
+                }
+              ],
+              "outcome": {
+                "title": "Drie onafhankelijke verbindingen.",
+                "detail": "Eén gedeeld project kan naast andere samenwerkingen en een uitnodiging om te leren bestaan."
+              },
+              "nodes": [
+                {
+                  "id": "persona-u1",
+                  "kind": "participant",
+                  "label": "Jij · gitarist",
+                  "x": 18,
+                  "y": 25
+                },
+                {
+                  "id": "persona-a",
+                  "kind": "participant",
+                  "label": "Zanger",
+                  "x": 49,
+                  "y": 25
+                },
+                {
+                  "id": "persona-b",
+                  "kind": "participant",
+                  "label": "Drummer",
+                  "x": 80,
+                  "y": 25
+                },
+                {
+                  "id": "persona-c",
+                  "kind": "participant",
+                  "label": "Leerling drummen",
+                  "x": 80,
+                  "y": 76
+                }
+              ]
+            },
+            {
+              "id": "possibility",
+              "label": "Mogelijkheid",
+              "durationMs": 2400,
+              "edges": [
+                {
+                  "from": "persona-a",
+                  "to": "pin-z1",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-b",
+                  "to": "pin-z1",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-a",
+                  "to": "encounter-topic",
+                  "state": "match"
+                },
+                {
+                  "from": "persona-b",
+                  "to": "encounter-topic",
+                  "state": "match"
+                },
+                {
+                  "from": "persona-u1",
+                  "to": "pin-z0",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Zang en drums.",
+                "detail": "De zanger wil ook samenwerken met een drummer in het stadscentrum."
+              }
+            }
+          ]
+        },
+        {
+          "id": "horizons-03.encounter.03",
+          "label": "Drums",
+          "scope": "local",
+          "map": 2,
+          "context": "Noordelijke wijk · Op locatie",
+          "topic": {
+            "id": "demo.topic.drums",
+            "label": "Drums",
+            "catalogId": "oz:od:40070501000000000",
+            "catalogLabel": "Drums en percussie",
+            "href": "/app/?topic=oz%3Aod%3A40070501000000000"
+          },
+          "identities": [
+            "expertise",
+            "learning"
+          ],
+          "nodes": [
+            {
+              "id": "persona-b",
+              "kind": "participant",
+              "label": "Drummer",
+              "x": 19,
+              "y": 22,
+              "detail": "EXPERTISE",
+              "identity": "expertise",
+              "href": "/nl/roles/expertise/"
+            },
+            {
+              "id": "persona-c",
+              "kind": "participant",
+              "label": "Leerling drummen",
+              "x": 81,
+              "y": 22,
+              "detail": "LEREN",
+              "identity": "learning",
+              "href": "/nl/roles/learning/"
+            },
+            {
+              "id": "pin-z2",
+              "kind": "place",
+              "label": "Noordelijke wijk",
+              "x": 39,
+              "y": 53,
+              "detail": "Gekozen pin"
+            },
+            {
+              "id": "pin-z0",
+              "kind": "place",
+              "label": "Mijn buurt",
+              "x": 68,
+              "y": 53,
+              "detail": "Gekozen pin"
+            },
+            {
+              "id": "encounter-topic",
+              "kind": "topic",
+              "label": "Drums",
+              "x": 50,
+              "y": 82,
+              "detail": "In persoon",
+              "href": "/app/?topic=oz%3Aod%3A40070501000000000"
+            },
+            {
+              "id": "persona-u1",
+              "kind": "participant",
+              "label": "Jij · gitarist",
+              "x": 78,
+              "y": 74,
+              "detail": "Aparte deelname"
+            }
+          ],
+          "edges": [
+            {
+              "from": "persona-b",
+              "to": "pin-z2",
+              "state": "possible"
+            },
+            {
+              "from": "persona-c",
+              "to": "pin-z2",
+              "state": "possible"
+            },
+            {
+              "from": "persona-b",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "persona-c",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "persona-u1",
+              "to": "pin-z0",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "De drummer kan lesgeven.",
+            "detail": "De drummer biedt daarnaast begeleiding aan iemand die wil leren in de noordelijke wijk."
+          },
+          "source": {
+            "catalog": "OZ-FOLD-CATALOG-001",
+            "section": "open-horizons",
+            "scenario": "horizons-03",
+            "encounter": "horizons-03.encounter.03",
+            "wires": [
+              "wire4",
+              "wire5"
+            ],
+            "items": [
+              "horizons-03.tx.05-01",
+              "horizons-03.tx.06-01"
+            ],
+            "active": [
+              {
+                "txId": "horizons-03.tx.05-01",
+                "wire": "wire4",
+                "persona": "b",
+                "human": "horizons-03.human.b",
+                "pin": "z2",
+                "domain": "demo.metro",
+                "topic": "demo.topic.drums",
+                "role": "expertise",
+                "part": "EXPLORE",
+                "mode": "LOCAL"
+              },
+              {
+                "txId": "horizons-03.tx.06-01",
+                "wire": "wire5",
+                "persona": "c",
+                "human": "horizons-03.human.c",
+                "pin": "z2",
+                "domain": "demo.metro",
+                "topic": "demo.topic.drums",
+                "role": "learning",
+                "part": "EXPLORE",
+                "mode": "LOCAL"
+              }
+            ]
+          },
+          "notes": [
+            "Elke gedeelde activiteit is een eigen mogelijkheid. Contact en voorstellen blijven een keuze."
+          ],
+          "durationMs": 4100,
+          "stages": [
+            {
+              "id": "participation",
+              "label": "Een grotere muziekwereld",
+              "durationMs": 1700,
+              "edges": [
+                {
+                  "from": "persona-u1",
+                  "to": "persona-a",
+                  "state": "possible",
+                  "label": "Buurt"
+                },
+                {
+                  "from": "persona-a",
+                  "to": "persona-b",
+                  "state": "possible",
+                  "label": "Stadscentrum"
+                },
+                {
+                  "from": "persona-b",
+                  "to": "persona-c",
+                  "state": "possible",
+                  "label": "Noordelijke wijk"
+                }
+              ],
+              "outcome": {
+                "title": "Drie onafhankelijke verbindingen.",
+                "detail": "Eén gedeeld project kan naast andere samenwerkingen en een uitnodiging om te leren bestaan."
+              },
+              "nodes": [
+                {
+                  "id": "persona-u1",
+                  "kind": "participant",
+                  "label": "Jij · gitarist",
+                  "x": 18,
+                  "y": 25
+                },
+                {
+                  "id": "persona-a",
+                  "kind": "participant",
+                  "label": "Zanger",
+                  "x": 49,
+                  "y": 25
+                },
+                {
+                  "id": "persona-b",
+                  "kind": "participant",
+                  "label": "Drummer",
+                  "x": 80,
+                  "y": 25
+                },
+                {
+                  "id": "persona-c",
+                  "kind": "participant",
+                  "label": "Leerling drummen",
+                  "x": 80,
+                  "y": 76
+                }
+              ]
+            },
+            {
+              "id": "possibility",
+              "label": "Mogelijkheid",
+              "durationMs": 2400,
+              "edges": [
+                {
+                  "from": "persona-b",
+                  "to": "pin-z2",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-c",
+                  "to": "pin-z2",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-b",
+                  "to": "encounter-topic",
+                  "state": "match"
+                },
+                {
+                  "from": "persona-c",
+                  "to": "encounter-topic",
+                  "state": "match"
+                },
+                {
+                  "from": "persona-u1",
+                  "to": "pin-z0",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "De drummer kan lesgeven.",
+                "detail": "De drummer biedt daarnaast begeleiding aan iemand die wil leren in de noordelijke wijk."
+              }
+            }
+          ]
+        }
+      ],
+      "source": {
+        "catalog": "OZ-FOLD-CATALOG-001",
+        "section": "open-horizons",
+        "scenario": "horizons-03",
+        "configuration": {
+          "seed": 1136,
+          "personas": [
+            {
+              "id": "u1",
+              "color": "#e4d59e",
+              "side": "left",
+              "face": null,
+              "variant": 0,
+              "owner": "you",
+              "index": 1,
+              "labelKey": "horizons-03.persona.u1.name"
+            },
+            {
+              "id": "a",
+              "color": "#b7cda7",
+              "side": "right",
+              "face": 4,
+              "variant": 3,
+              "owner": "a",
+              "index": 1,
+              "labelKey": "horizons-03.persona.a.name"
+            },
+            {
+              "id": "b",
+              "color": "#c9b9f0",
+              "side": "right",
+              "face": 3,
+              "variant": 2,
+              "owner": "b",
+              "index": 2,
+              "labelKey": "horizons-03.persona.b.name"
+            },
+            {
+              "id": "c",
+              "color": "#a0c5d9",
+              "side": "right",
+              "face": 0,
+              "variant": 1,
+              "owner": "c",
+              "index": 3,
+              "labelKey": "horizons-03.persona.c.name"
+            }
+          ],
+          "pins": [
+            {
+              "id": "z0",
+              "land": "park",
+              "icon": "",
+              "r": 0.18,
+              "labelKey": "horizons-03.pin.z0.label"
+            },
+            {
+              "id": "z1",
+              "land": "cafe",
+              "icon": "",
+              "r": 0.18,
+              "labelKey": "horizons-03.pin.z1.label"
+            },
+            {
+              "id": "z2",
+              "land": "school",
+              "icon": "",
+              "r": 0.18,
+              "labelKey": "horizons-03.pin.z2.label"
+            }
+          ],
+          "order": [
+            "z0",
+            "z1",
+            "z2"
+          ],
+          "links": [
+            {
+              "id": "wire0",
+              "person": "u1",
+              "pin": "z0",
+              "side": "left",
+              "items": [
+                {
+                  "what": "BAND",
+                  "role": "creating",
+                  "sym": "work",
+                  "color": "#94baff",
+                  "mode": "LOCAL",
+                  "refinement": "COLLABORATING",
+                  "txId": "horizons-03.tx.01-01",
+                  "topicId": "demo.topic.band",
+                  "interest": "DO",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "horizons-03.human.you"
+            },
+            {
+              "id": "wire1",
+              "person": "a",
+              "pin": "z0",
+              "side": "right",
+              "items": [
+                {
+                  "what": "BAND",
+                  "role": "creating",
+                  "sym": "work",
+                  "color": "#94baff",
+                  "mode": "LOCAL",
+                  "refinement": "COLLABORATING",
+                  "txId": "horizons-03.tx.02-01",
+                  "topicId": "demo.topic.band",
+                  "interest": "DO",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "horizons-03.human.a"
+            },
+            {
+              "id": "wire2",
+              "person": "a",
+              "pin": "z1",
+              "side": "right",
+              "items": [
+                {
+                  "what": "BAND",
+                  "role": "creating",
+                  "sym": "work",
+                  "color": "#94baff",
+                  "mode": "LOCAL",
+                  "refinement": "COLLABORATING",
+                  "txId": "horizons-03.tx.03-01",
+                  "topicId": "demo.topic.band",
+                  "interest": "DO",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "horizons-03.human.a"
+            },
+            {
+              "id": "wire3",
+              "person": "b",
+              "pin": "z1",
+              "side": "right",
+              "items": [
+                {
+                  "what": "BAND",
+                  "role": "creating",
+                  "sym": "work",
+                  "color": "#94baff",
+                  "mode": "LOCAL",
+                  "refinement": "COLLABORATING",
+                  "txId": "horizons-03.tx.04-01",
+                  "topicId": "demo.topic.band",
+                  "interest": "DO",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "horizons-03.human.b"
+            },
+            {
+              "id": "wire4",
+              "person": "b",
+              "pin": "z2",
+              "side": "right",
+              "items": [
+                {
+                  "what": "DRUMS",
+                  "role": "offering",
+                  "sym": "work",
+                  "color": "#94baff",
+                  "mode": "LOCAL",
+                  "refinement": "EXPERTISE",
+                  "txId": "horizons-03.tx.05-01",
+                  "topicId": "demo.topic.drums",
+                  "interest": "EXPLORE",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "horizons-03.human.b"
+            },
+            {
+              "id": "wire5",
+              "person": "c",
+              "pin": "z2",
+              "side": "right",
+              "items": [
+                {
+                  "what": "DRUMS",
+                  "role": "exploring",
+                  "sym": "work",
+                  "color": "#94baff",
+                  "mode": "LOCAL",
+                  "refinement": "LEARNING",
+                  "txId": "horizons-03.tx.06-01",
+                  "topicId": "demo.topic.drums",
+                  "interest": "EXPLORE",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "horizons-03.human.c"
+            }
+          ],
+          "extended": "topology",
+          "topology": true,
+          "topologyLayout": "chain",
+          "catalogId": "horizons-03",
+          "editorial": {
+            "title_key": "horizons-03.title",
+            "caption_key": "horizons-03.caption",
+            "secondary_caption_key": "horizons-03.secondary-caption",
+            "story_key": "horizons-03.story",
+            "realization_key": "horizons-03.realization",
+            "selection_reason_key": "horizons-03.selection-reason",
+            "accessible_summary_key": "horizons-03.accessible-summary"
+          },
+          "encounterOrder": [
+            {
+              "id": "horizons-03.encounter.01",
+              "items": [
+                "horizons-03.tx.01-01",
+                "horizons-03.tx.02-01"
+              ],
+              "wires": [
+                "wire0",
+                "wire1"
+              ]
+            },
+            {
+              "id": "horizons-03.encounter.02",
+              "items": [
+                "horizons-03.tx.03-01",
+                "horizons-03.tx.04-01"
+              ],
+              "wires": [
+                "wire2",
+                "wire3"
+              ]
+            },
+            {
+              "id": "horizons-03.encounter.03",
+              "items": [
+                "horizons-03.tx.05-01",
+                "horizons-03.tx.06-01"
+              ],
+              "wires": [
+                "wire4",
+                "wire5"
+              ]
+            }
+          ]
+        },
+        "editorial": {
+          "title": "Start a band",
+          "caption": "A guitarist. A singer. A wider music world.",
+          "secondary_caption": "Illustrative possibilities · not live participants.",
+          "story": "You play guitar and want to make a band with a singer. The singer also collaborates with a drummer in the city centre. The drummer separately offers drum guidance to a learner in the north district.",
+          "realization": "Different individual relationships can compose into a wider network of possibilities.",
+          "selection_reason": "Four people have four clear contributions; no edge means automatic introductions, membership or contact access.",
+          "accessible_summary": "You play guitar and want to make a band with a singer. The singer also collaborates with a drummer in the city centre. The drummer separately offers drum guidance to a learner in the north district. This is a fictional illustration, not live network activity."
+        },
+        "humanLabels": {
+          "you": "You",
+          "a": "Singer",
+          "b": "Drummer",
+          "c": "Drum learner"
+        },
+        "personaLabels": {
+          "u1": "You · guitarist",
+          "a": "Singer",
+          "b": "Drummer",
+          "c": "Drum learner"
+        },
+        "placeLabels": {
+          "z0": "My neighbourhood",
+          "z1": "City centre",
+          "z2": "North district"
+        },
+        "branches": [],
+        "participation": [
+          {
+            "txId": "horizons-03.tx.01-01",
+            "wire": "wire0",
+            "persona": "u1",
+            "human": "horizons-03.human.you",
+            "pin": "z0",
+            "domain": "demo.metro",
+            "topic": "demo.topic.band",
+            "role": "collaborating",
+            "part": "DO",
+            "mode": "LOCAL"
+          },
+          {
+            "txId": "horizons-03.tx.02-01",
+            "wire": "wire1",
+            "persona": "a",
+            "human": "horizons-03.human.a",
+            "pin": "z0",
+            "domain": "demo.metro",
+            "topic": "demo.topic.band",
+            "role": "collaborating",
+            "part": "DO",
+            "mode": "LOCAL"
+          },
+          {
+            "txId": "horizons-03.tx.03-01",
+            "wire": "wire2",
+            "persona": "a",
+            "human": "horizons-03.human.a",
+            "pin": "z1",
+            "domain": "demo.metro",
+            "topic": "demo.topic.band",
+            "role": "collaborating",
+            "part": "DO",
+            "mode": "LOCAL"
+          },
+          {
+            "txId": "horizons-03.tx.04-01",
+            "wire": "wire3",
+            "persona": "b",
+            "human": "horizons-03.human.b",
+            "pin": "z1",
+            "domain": "demo.metro",
+            "topic": "demo.topic.band",
+            "role": "collaborating",
+            "part": "DO",
+            "mode": "LOCAL"
+          },
+          {
+            "txId": "horizons-03.tx.05-01",
+            "wire": "wire4",
+            "persona": "b",
+            "human": "horizons-03.human.b",
+            "pin": "z2",
+            "domain": "demo.metro",
+            "topic": "demo.topic.drums",
+            "role": "expertise",
+            "part": "EXPLORE",
+            "mode": "LOCAL"
+          },
+          {
+            "txId": "horizons-03.tx.06-01",
+            "wire": "wire5",
+            "persona": "c",
+            "human": "horizons-03.human.c",
+            "pin": "z2",
+            "domain": "demo.metro",
+            "topic": "demo.topic.drums",
+            "role": "learning",
+            "part": "EXPLORE",
+            "mode": "LOCAL"
+          }
+        ],
+        "interaction": {
+          "scenarioTabs": "Proposition selector, same source catalog IDs",
+          "encounterTimeline": "Ordered scenario chooser with matched participants and timed stages",
+          "pinAndPersonaFocus": "Selectable graph nodes and their relevant connections",
+          "pause": "Page content play and pause control while tickers continue"
+        }
+      }
+    },
+    {
+      "id": "horizons-04",
+      "label": "Geef iets, leer iets",
+      "headline": [
+        "Jouw Engels.",
+        "Hun Italiaans."
+      ],
+      "description": "Wat jij al weet, wil iemand anders misschien oefenen. Dezelfde persoon kan leren en uitleggen.",
+      "skin": "connecting",
+      "explore": {
+        "href": "/nl/open-horizons/#editorial-content",
+        "label": "Verken een uitwisseling"
+      },
+      "scenarios": [
+        {
+          "id": "horizons-04.encounter.01",
+          "label": "Engels",
+          "scope": "virtual",
+          "map": 1,
+          "context": "Mijn stad · Online",
+          "topic": {
+            "id": "demo.topic.english",
+            "label": "Engels",
+            "catalogId": "oz:od:50060605000000000",
+            "catalogLabel": "Engels",
+            "href": "/app/?topic=oz%3Aod%3A50060605000000000"
+          },
+          "identities": [
+            "expertise",
+            "learning"
+          ],
+          "nodes": [
+            {
+              "id": "persona-u1",
+              "kind": "participant",
+              "label": "Jij",
+              "x": 19,
+              "y": 22,
+              "detail": "EXPERTISE",
+              "identity": "expertise",
+              "href": "/nl/roles/expertise/"
+            },
+            {
+              "id": "persona-a",
+              "kind": "participant",
+              "label": "Luca",
+              "x": 81,
+              "y": 22,
+              "detail": "LEREN",
+              "identity": "learning",
+              "href": "/nl/roles/learning/"
+            },
+            {
+              "id": "pin-city",
+              "kind": "place",
+              "label": "Mijn stad",
+              "x": 50,
+              "y": 57,
+              "detail": "Gekozen pin"
+            },
+            {
+              "id": "encounter-topic",
+              "kind": "topic",
+              "label": "Engels",
+              "x": 50,
+              "y": 82,
+              "detail": "Online",
+              "href": "/app/?topic=oz%3Aod%3A50060605000000000"
+            }
+          ],
+          "edges": [
+            {
+              "from": "persona-u1",
+              "to": "pin-city",
+              "state": "possible"
+            },
+            {
+              "from": "persona-a",
+              "to": "pin-city",
+              "state": "possible"
+            },
+            {
+              "from": "persona-u1",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "persona-a",
+              "to": "encounter-topic",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "Jij biedt Engels aan.",
+            "detail": "Luca wil online Engels met je oefenen."
+          },
+          "source": {
+            "catalog": "OZ-FOLD-CATALOG-001",
+            "section": "open-horizons",
+            "scenario": "horizons-04",
+            "encounter": "horizons-04.encounter.01",
+            "wires": [
+              "wire0",
+              "wire1"
+            ],
+            "items": [
+              "horizons-04.tx.01-01",
+              "horizons-04.tx.02-01"
+            ],
+            "active": [
+              {
+                "txId": "horizons-04.tx.01-01",
+                "wire": "wire0",
+                "persona": "u1",
+                "human": "horizons-04.human.you",
+                "pin": "city",
+                "domain": "demo.metro",
+                "topic": "demo.topic.english",
+                "role": "expertise",
+                "part": "EXPLORE",
+                "mode": "VIRTUAL"
+              },
+              {
+                "txId": "horizons-04.tx.02-01",
+                "wire": "wire1",
+                "persona": "a",
+                "human": "horizons-04.human.a",
+                "pin": "city",
+                "domain": "demo.metro",
+                "topic": "demo.topic.english",
+                "role": "learning",
+                "part": "EXPLORE",
+                "mode": "VIRTUAL"
+              }
+            ]
+          },
+          "notes": []
+        },
+        {
+          "id": "horizons-04.encounter.02",
+          "label": "Italiaans",
+          "scope": "virtual",
+          "map": 1,
+          "context": "Mijn stad · Online",
+          "topic": {
+            "id": "demo.topic.italian",
+            "label": "Italiaans",
+            "catalogId": "oz:od:50060609000000000",
+            "catalogLabel": "Italiaans",
+            "href": "/app/?topic=oz%3Aod%3A50060609000000000"
+          },
+          "identities": [
+            "learning",
+            "expertise"
+          ],
+          "nodes": [
+            {
+              "id": "persona-u1",
+              "kind": "participant",
+              "label": "Jij",
+              "x": 19,
+              "y": 22,
+              "detail": "LEREN",
+              "identity": "learning",
+              "href": "/nl/roles/learning/"
+            },
+            {
+              "id": "persona-a",
+              "kind": "participant",
+              "label": "Luca",
+              "x": 81,
+              "y": 22,
+              "detail": "EXPERTISE",
+              "identity": "expertise",
+              "href": "/nl/roles/expertise/"
+            },
+            {
+              "id": "pin-city",
+              "kind": "place",
+              "label": "Mijn stad",
+              "x": 50,
+              "y": 57,
+              "detail": "Gekozen pin"
+            },
+            {
+              "id": "encounter-topic",
+              "kind": "topic",
+              "label": "Italiaans",
+              "x": 50,
+              "y": 82,
+              "detail": "Online",
+              "href": "/app/?topic=oz%3Aod%3A50060609000000000"
+            }
+          ],
+          "edges": [
+            {
+              "from": "persona-u1",
+              "to": "pin-city",
+              "state": "possible"
+            },
+            {
+              "from": "persona-a",
+              "to": "pin-city",
+              "state": "possible"
+            },
+            {
+              "from": "persona-u1",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "persona-a",
+              "to": "encounter-topic",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "Luca biedt Italiaans aan.",
+            "detail": "Jij wilt Italiaans leren en Luca kan het je laten zien."
+          },
+          "source": {
+            "catalog": "OZ-FOLD-CATALOG-001",
+            "section": "open-horizons",
+            "scenario": "horizons-04",
+            "encounter": "horizons-04.encounter.02",
+            "wires": [
+              "wire0",
+              "wire1"
+            ],
+            "items": [
+              "horizons-04.tx.01-02",
+              "horizons-04.tx.02-02"
+            ],
+            "active": [
+              {
+                "txId": "horizons-04.tx.01-02",
+                "wire": "wire0",
+                "persona": "u1",
+                "human": "horizons-04.human.you",
+                "pin": "city",
+                "domain": "demo.metro",
+                "topic": "demo.topic.italian",
+                "role": "learning",
+                "part": "EXPLORE",
+                "mode": "VIRTUAL"
+              },
+              {
+                "txId": "horizons-04.tx.02-02",
+                "wire": "wire1",
+                "persona": "a",
+                "human": "horizons-04.human.a",
+                "pin": "city",
+                "domain": "demo.metro",
+                "topic": "demo.topic.italian",
+                "role": "expertise",
+                "part": "EXPLORE",
+                "mode": "VIRTUAL"
+              }
+            ]
+          },
+          "notes": []
+        }
+      ],
+      "source": {
+        "catalog": "OZ-FOLD-CATALOG-001",
+        "section": "open-horizons",
+        "scenario": "horizons-04",
+        "configuration": {
+          "seed": 1153,
+          "personas": [
+            {
+              "id": "u1",
+              "color": "#e4d59e",
+              "side": "left",
+              "face": null,
+              "variant": 0,
+              "owner": "you",
+              "index": 1,
+              "labelKey": "horizons-04.persona.u1.name"
+            },
+            {
+              "id": "a",
+              "color": "#b7cda7",
+              "side": "right",
+              "face": 3,
+              "variant": 3,
+              "owner": "a",
+              "index": 1,
+              "labelKey": "horizons-04.persona.a.name"
+            }
+          ],
+          "pins": [
+            {
+              "id": "city",
+              "land": "cafe",
+              "icon": "",
+              "r": 0.3,
+              "labelKey": "horizons-04.pin.city.label"
+            }
+          ],
+          "order": [
+            "city"
+          ],
+          "links": [
+            {
+              "id": "wire0",
+              "person": "u1",
+              "pin": "city",
+              "side": "left",
+              "items": [
+                {
+                  "what": "ENGLISH",
+                  "role": "offering",
+                  "sym": "learn",
+                  "color": "#8cd4e9",
+                  "mode": "VIRTUAL",
+                  "refinement": "EXPERTISE",
+                  "txId": "horizons-04.tx.01-01",
+                  "topicId": "demo.topic.english",
+                  "interest": "EXPLORE",
+                  "participation": "VIRTUAL"
+                },
+                {
+                  "what": "ITALIAN",
+                  "role": "exploring",
+                  "sym": "learn",
+                  "color": "#8cd4e9",
+                  "mode": "VIRTUAL",
+                  "refinement": "LEARNING",
+                  "txId": "horizons-04.tx.01-02",
+                  "topicId": "demo.topic.italian",
+                  "interest": "EXPLORE",
+                  "participation": "VIRTUAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "horizons-04.human.you"
+            },
+            {
+              "id": "wire1",
+              "person": "a",
+              "pin": "city",
+              "side": "right",
+              "items": [
+                {
+                  "what": "ENGLISH",
+                  "role": "exploring",
+                  "sym": "learn",
+                  "color": "#8cd4e9",
+                  "mode": "VIRTUAL",
+                  "refinement": "LEARNING",
+                  "txId": "horizons-04.tx.02-01",
+                  "topicId": "demo.topic.english",
+                  "interest": "EXPLORE",
+                  "participation": "VIRTUAL"
+                },
+                {
+                  "what": "ITALIAN",
+                  "role": "offering",
+                  "sym": "learn",
+                  "color": "#8cd4e9",
+                  "mode": "VIRTUAL",
+                  "refinement": "EXPERTISE",
+                  "txId": "horizons-04.tx.02-02",
+                  "topicId": "demo.topic.italian",
+                  "interest": "EXPLORE",
+                  "participation": "VIRTUAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "horizons-04.human.a"
+            }
+          ],
+          "extended": "gallery",
+          "catalogId": "horizons-04",
+          "editorial": {
+            "title_key": "horizons-04.title",
+            "caption_key": "horizons-04.caption",
+            "secondary_caption_key": "horizons-04.secondary-caption",
+            "story_key": "horizons-04.story",
+            "realization_key": "horizons-04.realization",
+            "selection_reason_key": "horizons-04.selection-reason",
+            "accessible_summary_key": "horizons-04.accessible-summary"
+          },
+          "encounterOrder": [
+            {
+              "id": "horizons-04.encounter.01",
+              "items": [
+                "horizons-04.tx.01-01",
+                "horizons-04.tx.02-01"
+              ],
+              "wires": [
+                "wire0",
+                "wire1"
+              ]
+            },
+            {
+              "id": "horizons-04.encounter.02",
+              "items": [
+                "horizons-04.tx.01-02",
+                "horizons-04.tx.02-02"
+              ],
+              "wires": [
+                "wire0",
+                "wire1"
+              ]
+            }
+          ]
+        },
+        "editorial": {
+          "title": "Give one, learn one",
+          "caption": "Your English. Their Italian.",
+          "secondary_caption": "Illustrative possibilities · not live participants.",
+          "story": "You can help with English and want to learn Italian. Luca wants English practice and offers Italian expertise. Either contribution can be the reason for an encounter.",
+          "realization": "What you already know may be the counterpart someone else needs.",
+          "selection_reason": "The two directions of a language exchange are familiar enough to understand at once.",
+          "accessible_summary": "You can help with English and want to learn Italian. Luca wants English practice and offers Italian expertise. Either contribution can be the reason for an encounter. This is a fictional illustration, not live network activity."
+        },
+        "humanLabels": {
+          "you": "You",
+          "a": "Luca"
+        },
+        "personaLabels": {
+          "u1": "You",
+          "a": "Luca"
+        },
+        "placeLabels": {
+          "city": "My city"
+        },
+        "branches": [],
+        "participation": [
+          {
+            "txId": "horizons-04.tx.01-01",
+            "wire": "wire0",
+            "persona": "u1",
+            "human": "horizons-04.human.you",
+            "pin": "city",
+            "domain": "demo.metro",
+            "topic": "demo.topic.english",
+            "role": "expertise",
+            "part": "EXPLORE",
+            "mode": "VIRTUAL"
+          },
+          {
+            "txId": "horizons-04.tx.01-02",
+            "wire": "wire0",
+            "persona": "u1",
+            "human": "horizons-04.human.you",
+            "pin": "city",
+            "domain": "demo.metro",
+            "topic": "demo.topic.italian",
+            "role": "learning",
+            "part": "EXPLORE",
+            "mode": "VIRTUAL"
+          },
+          {
+            "txId": "horizons-04.tx.02-01",
+            "wire": "wire1",
+            "persona": "a",
+            "human": "horizons-04.human.a",
+            "pin": "city",
+            "domain": "demo.metro",
+            "topic": "demo.topic.english",
+            "role": "learning",
+            "part": "EXPLORE",
+            "mode": "VIRTUAL"
+          },
+          {
+            "txId": "horizons-04.tx.02-02",
+            "wire": "wire1",
+            "persona": "a",
+            "human": "horizons-04.human.a",
+            "pin": "city",
+            "domain": "demo.metro",
+            "topic": "demo.topic.italian",
+            "role": "expertise",
+            "part": "EXPLORE",
+            "mode": "VIRTUAL"
+          }
+        ],
+        "interaction": {
+          "scenarioTabs": "Proposition selector, same source catalog IDs",
+          "encounterTimeline": "Ordered scenario chooser with matched participants and timed stages",
+          "pinAndPersonaFocus": "Selectable graph nodes and their relevant connections",
+          "pause": "Page content play and pause control while tickers continue"
+        }
+      }
+    }
+  ]
+}

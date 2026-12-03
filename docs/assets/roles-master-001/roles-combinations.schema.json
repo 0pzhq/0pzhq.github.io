@@ -1,0 +1,3132 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://0pz.me/assets/roles-master-001/roles-combinations.schema.json",
+  "title": "Opportunity Zone Roles combinations 1.0.0",
+  "description": "Self-contained schema for the 54 within-person and 54 between-person authored scenarios. It encodes coverage and ownership, not automatic matching.",
+  "$ref": "#/$defs/combinations",
+  "$defs": {
+    "text": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S",
+      "description": "Complete nonblank editorial text. No script, case, alphabet or English wording is prescribed."
+    },
+    "roleId": {
+      "type": "string",
+      "enum": [
+        "looking-for",
+        "seek-help",
+        "answers",
+        "offering",
+        "offer-help",
+        "expertise",
+        "expressing",
+        "opinions",
+        "experiences",
+        "exploring",
+        "learning",
+        "debating",
+        "connecting",
+        "companionship",
+        "networking",
+        "creating",
+        "collaborating",
+        "organizing"
+      ]
+    },
+    "localHref": {
+      "type": "string",
+      "format": "uri-reference",
+      "pattern": "^/(?!/)[^\\s]*$"
+    },
+    "topicId": {
+      "type": "string",
+      "pattern": "^(?:oz|act|l2):[a-z0-9][a-z0-9:._/-]{0,190}$",
+      "description": "Canonical topic syntax. Verify existence and sourceLabel against the selected authoritative catalog as a semantic gate."
+    },
+    "roleSet": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/roleId"
+      },
+      "minItems": 1,
+      "maxItems": 18,
+      "uniqueItems": true
+    },
+    "multiRoleSet": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/roleId"
+      },
+      "minItems": 2,
+      "maxItems": 18,
+      "uniqueItems": true
+    },
+    "withinScenario": {
+      "type": "object",
+      "properties": {
+        "roles": {
+          "$ref": "#/$defs/multiRoleSet"
+        },
+        "title": {
+          "$ref": "#/$defs/text"
+        },
+        "body": {
+          "$ref": "#/$defs/text"
+        },
+        "topic": {
+          "$ref": "#/$defs/topicId"
+        },
+        "sourceRole": {
+          "$ref": "#/$defs/roleId"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^within-(?:looking-for|seek-help|answers|offering|offer-help|expertise|expressing|opinions|experiences|exploring|learning|debating|connecting|companionship|networking|creating|collaborating|organizing)-0[1-3]$"
+        },
+        "href": {
+          "$ref": "#/$defs/localHref"
+        }
+      },
+      "required": [
+        "roles",
+        "title",
+        "body",
+        "topic",
+        "sourceRole",
+        "id",
+        "href"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "sourceRole": {
+                "const": "looking-for"
+              }
+            },
+            "required": [
+              "sourceRole"
+            ]
+          },
+          "then": {
+            "properties": {
+              "id": {
+                "pattern": "^within-looking-for-0[1-3]$"
+              },
+              "roles": {
+                "contains": {
+                  "const": "looking-for"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "sourceRole": {
+                "const": "seek-help"
+              }
+            },
+            "required": [
+              "sourceRole"
+            ]
+          },
+          "then": {
+            "properties": {
+              "id": {
+                "pattern": "^within-seek-help-0[1-3]$"
+              },
+              "roles": {
+                "contains": {
+                  "const": "seek-help"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "sourceRole": {
+                "const": "answers"
+              }
+            },
+            "required": [
+              "sourceRole"
+            ]
+          },
+          "then": {
+            "properties": {
+              "id": {
+                "pattern": "^within-answers-0[1-3]$"
+              },
+              "roles": {
+                "contains": {
+                  "const": "answers"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "sourceRole": {
+                "const": "offering"
+              }
+            },
+            "required": [
+              "sourceRole"
+            ]
+          },
+          "then": {
+            "properties": {
+              "id": {
+                "pattern": "^within-offering-0[1-3]$"
+              },
+              "roles": {
+                "contains": {
+                  "const": "offering"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "sourceRole": {
+                "const": "offer-help"
+              }
+            },
+            "required": [
+              "sourceRole"
+            ]
+          },
+          "then": {
+            "properties": {
+              "id": {
+                "pattern": "^within-offer-help-0[1-3]$"
+              },
+              "roles": {
+                "contains": {
+                  "const": "offer-help"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "sourceRole": {
+                "const": "expertise"
+              }
+            },
+            "required": [
+              "sourceRole"
+            ]
+          },
+          "then": {
+            "properties": {
+              "id": {
+                "pattern": "^within-expertise-0[1-3]$"
+              },
+              "roles": {
+                "contains": {
+                  "const": "expertise"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "sourceRole": {
+                "const": "expressing"
+              }
+            },
+            "required": [
+              "sourceRole"
+            ]
+          },
+          "then": {
+            "properties": {
+              "id": {
+                "pattern": "^within-expressing-0[1-3]$"
+              },
+              "roles": {
+                "contains": {
+                  "const": "expressing"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "sourceRole": {
+                "const": "opinions"
+              }
+            },
+            "required": [
+              "sourceRole"
+            ]
+          },
+          "then": {
+            "properties": {
+              "id": {
+                "pattern": "^within-opinions-0[1-3]$"
+              },
+              "roles": {
+                "contains": {
+                  "const": "opinions"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "sourceRole": {
+                "const": "experiences"
+              }
+            },
+            "required": [
+              "sourceRole"
+            ]
+          },
+          "then": {
+            "properties": {
+              "id": {
+                "pattern": "^within-experiences-0[1-3]$"
+              },
+              "roles": {
+                "contains": {
+                  "const": "experiences"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "sourceRole": {
+                "const": "exploring"
+              }
+            },
+            "required": [
+              "sourceRole"
+            ]
+          },
+          "then": {
+            "properties": {
+              "id": {
+                "pattern": "^within-exploring-0[1-3]$"
+              },
+              "roles": {
+                "contains": {
+                  "const": "exploring"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "sourceRole": {
+                "const": "learning"
+              }
+            },
+            "required": [
+              "sourceRole"
+            ]
+          },
+          "then": {
+            "properties": {
+              "id": {
+                "pattern": "^within-learning-0[1-3]$"
+              },
+              "roles": {
+                "contains": {
+                  "const": "learning"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "sourceRole": {
+                "const": "debating"
+              }
+            },
+            "required": [
+              "sourceRole"
+            ]
+          },
+          "then": {
+            "properties": {
+              "id": {
+                "pattern": "^within-debating-0[1-3]$"
+              },
+              "roles": {
+                "contains": {
+                  "const": "debating"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "sourceRole": {
+                "const": "connecting"
+              }
+            },
+            "required": [
+              "sourceRole"
+            ]
+          },
+          "then": {
+            "properties": {
+              "id": {
+                "pattern": "^within-connecting-0[1-3]$"
+              },
+              "roles": {
+                "contains": {
+                  "const": "connecting"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "sourceRole": {
+                "const": "companionship"
+              }
+            },
+            "required": [
+              "sourceRole"
+            ]
+          },
+          "then": {
+            "properties": {
+              "id": {
+                "pattern": "^within-companionship-0[1-3]$"
+              },
+              "roles": {
+                "contains": {
+                  "const": "companionship"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "sourceRole": {
+                "const": "networking"
+              }
+            },
+            "required": [
+              "sourceRole"
+            ]
+          },
+          "then": {
+            "properties": {
+              "id": {
+                "pattern": "^within-networking-0[1-3]$"
+              },
+              "roles": {
+                "contains": {
+                  "const": "networking"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "sourceRole": {
+                "const": "creating"
+              }
+            },
+            "required": [
+              "sourceRole"
+            ]
+          },
+          "then": {
+            "properties": {
+              "id": {
+                "pattern": "^within-creating-0[1-3]$"
+              },
+              "roles": {
+                "contains": {
+                  "const": "creating"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "sourceRole": {
+                "const": "collaborating"
+              }
+            },
+            "required": [
+              "sourceRole"
+            ]
+          },
+          "then": {
+            "properties": {
+              "id": {
+                "pattern": "^within-collaborating-0[1-3]$"
+              },
+              "roles": {
+                "contains": {
+                  "const": "collaborating"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "sourceRole": {
+                "const": "organizing"
+              }
+            },
+            "required": [
+              "sourceRole"
+            ]
+          },
+          "then": {
+            "properties": {
+              "id": {
+                "pattern": "^within-organizing-0[1-3]$"
+              },
+              "roles": {
+                "contains": {
+                  "const": "organizing"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "betweenScenario": {
+      "type": "object",
+      "properties": {
+        "from": {
+          "$ref": "#/$defs/roleSet"
+        },
+        "to": {
+          "$ref": "#/$defs/roleSet"
+        },
+        "title": {
+          "$ref": "#/$defs/text"
+        },
+        "body": {
+          "$ref": "#/$defs/text"
+        },
+        "topic": {
+          "$ref": "#/$defs/topicId"
+        },
+        "sourceRole": {
+          "$ref": "#/$defs/roleId"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^between-(?:looking-for|seek-help|answers|offering|offer-help|expertise|expressing|opinions|experiences|exploring|learning|debating|connecting|companionship|networking|creating|collaborating|organizing)-0[1-3]$"
+        },
+        "href": {
+          "$ref": "#/$defs/localHref"
+        }
+      },
+      "required": [
+        "from",
+        "to",
+        "title",
+        "body",
+        "topic",
+        "sourceRole",
+        "id",
+        "href"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "sourceRole": {
+                "const": "looking-for"
+              }
+            },
+            "required": [
+              "sourceRole"
+            ]
+          },
+          "then": {
+            "properties": {
+              "id": {
+                "pattern": "^between-looking-for-0[1-3]$"
+              },
+              "from": {
+                "contains": {
+                  "const": "looking-for"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "sourceRole": {
+                "const": "seek-help"
+              }
+            },
+            "required": [
+              "sourceRole"
+            ]
+          },
+          "then": {
+            "properties": {
+              "id": {
+                "pattern": "^between-seek-help-0[1-3]$"
+              },
+              "from": {
+                "contains": {
+                  "const": "seek-help"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "sourceRole": {
+                "const": "answers"
+              }
+            },
+            "required": [
+              "sourceRole"
+            ]
+          },
+          "then": {
+            "properties": {
+              "id": {
+                "pattern": "^between-answers-0[1-3]$"
+              },
+              "from": {
+                "contains": {
+                  "const": "answers"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "sourceRole": {
+                "const": "offering"
+              }
+            },
+            "required": [
+              "sourceRole"
+            ]
+          },
+          "then": {
+            "properties": {
+              "id": {
+                "pattern": "^between-offering-0[1-3]$"
+              },
+              "from": {
+                "contains": {
+                  "const": "offering"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "sourceRole": {
+                "const": "offer-help"
+              }
+            },
+            "required": [
+              "sourceRole"
+            ]
+          },
+          "then": {
+            "properties": {
+              "id": {
+                "pattern": "^between-offer-help-0[1-3]$"
+              },
+              "from": {
+                "contains": {
+                  "const": "offer-help"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "sourceRole": {
+                "const": "expertise"
+              }
+            },
+            "required": [
+              "sourceRole"
+            ]
+          },
+          "then": {
+            "properties": {
+              "id": {
+                "pattern": "^between-expertise-0[1-3]$"
+              },
+              "from": {
+                "contains": {
+                  "const": "expertise"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "sourceRole": {
+                "const": "expressing"
+              }
+            },
+            "required": [
+              "sourceRole"
+            ]
+          },
+          "then": {
+            "properties": {
+              "id": {
+                "pattern": "^between-expressing-0[1-3]$"
+              },
+              "from": {
+                "contains": {
+                  "const": "expressing"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "sourceRole": {
+                "const": "opinions"
+              }
+            },
+            "required": [
+              "sourceRole"
+            ]
+          },
+          "then": {
+            "properties": {
+              "id": {
+                "pattern": "^between-opinions-0[1-3]$"
+              },
+              "from": {
+                "contains": {
+                  "const": "opinions"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "sourceRole": {
+                "const": "experiences"
+              }
+            },
+            "required": [
+              "sourceRole"
+            ]
+          },
+          "then": {
+            "properties": {
+              "id": {
+                "pattern": "^between-experiences-0[1-3]$"
+              },
+              "from": {
+                "contains": {
+                  "const": "experiences"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "sourceRole": {
+                "const": "exploring"
+              }
+            },
+            "required": [
+              "sourceRole"
+            ]
+          },
+          "then": {
+            "properties": {
+              "id": {
+                "pattern": "^between-exploring-0[1-3]$"
+              },
+              "from": {
+                "contains": {
+                  "const": "exploring"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "sourceRole": {
+                "const": "learning"
+              }
+            },
+            "required": [
+              "sourceRole"
+            ]
+          },
+          "then": {
+            "properties": {
+              "id": {
+                "pattern": "^between-learning-0[1-3]$"
+              },
+              "from": {
+                "contains": {
+                  "const": "learning"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "sourceRole": {
+                "const": "debating"
+              }
+            },
+            "required": [
+              "sourceRole"
+            ]
+          },
+          "then": {
+            "properties": {
+              "id": {
+                "pattern": "^between-debating-0[1-3]$"
+              },
+              "from": {
+                "contains": {
+                  "const": "debating"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "sourceRole": {
+                "const": "connecting"
+              }
+            },
+            "required": [
+              "sourceRole"
+            ]
+          },
+          "then": {
+            "properties": {
+              "id": {
+                "pattern": "^between-connecting-0[1-3]$"
+              },
+              "from": {
+                "contains": {
+                  "const": "connecting"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "sourceRole": {
+                "const": "companionship"
+              }
+            },
+            "required": [
+              "sourceRole"
+            ]
+          },
+          "then": {
+            "properties": {
+              "id": {
+                "pattern": "^between-companionship-0[1-3]$"
+              },
+              "from": {
+                "contains": {
+                  "const": "companionship"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "sourceRole": {
+                "const": "networking"
+              }
+            },
+            "required": [
+              "sourceRole"
+            ]
+          },
+          "then": {
+            "properties": {
+              "id": {
+                "pattern": "^between-networking-0[1-3]$"
+              },
+              "from": {
+                "contains": {
+                  "const": "networking"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "sourceRole": {
+                "const": "creating"
+              }
+            },
+            "required": [
+              "sourceRole"
+            ]
+          },
+          "then": {
+            "properties": {
+              "id": {
+                "pattern": "^between-creating-0[1-3]$"
+              },
+              "from": {
+                "contains": {
+                  "const": "creating"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "sourceRole": {
+                "const": "collaborating"
+              }
+            },
+            "required": [
+              "sourceRole"
+            ]
+          },
+          "then": {
+            "properties": {
+              "id": {
+                "pattern": "^between-collaborating-0[1-3]$"
+              },
+              "from": {
+                "contains": {
+                  "const": "collaborating"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "sourceRole": {
+                "const": "organizing"
+              }
+            },
+            "required": [
+              "sourceRole"
+            ]
+          },
+          "then": {
+            "properties": {
+              "id": {
+                "pattern": "^between-organizing-0[1-3]$"
+              },
+              "from": {
+                "contains": {
+                  "const": "organizing"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "combinationPolicy": {
+      "type": "object",
+      "properties": {
+        "meaning": {
+          "$ref": "#/$defs/text"
+        },
+        "clientSelection": {
+          "$ref": "#/$defs/text"
+        },
+        "clientFiltering": {
+          "$ref": "#/$defs/text"
+        },
+        "automaticComplementaryMatching": {
+          "const": false
+        },
+        "coverage": {
+          "$ref": "#/$defs/text"
+        }
+      },
+      "required": [
+        "meaning",
+        "clientSelection",
+        "clientFiltering",
+        "automaticComplementaryMatching",
+        "coverage"
+      ],
+      "additionalProperties": false
+    },
+    "combinations": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "oz.roles.combinations/1"
+        },
+        "policy": {
+          "$ref": "#/$defs/combinationPolicy"
+        },
+        "within": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/withinScenario"
+          },
+          "minItems": 54,
+          "maxItems": 54,
+          "uniqueItems": true,
+          "allOf": [
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "within-looking-for-01"
+                  },
+                  "sourceRole": {
+                    "const": "looking-for"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "within-looking-for-02"
+                  },
+                  "sourceRole": {
+                    "const": "looking-for"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "within-looking-for-03"
+                  },
+                  "sourceRole": {
+                    "const": "looking-for"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "within-seek-help-01"
+                  },
+                  "sourceRole": {
+                    "const": "seek-help"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "within-seek-help-02"
+                  },
+                  "sourceRole": {
+                    "const": "seek-help"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "within-seek-help-03"
+                  },
+                  "sourceRole": {
+                    "const": "seek-help"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "within-answers-01"
+                  },
+                  "sourceRole": {
+                    "const": "answers"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "within-answers-02"
+                  },
+                  "sourceRole": {
+                    "const": "answers"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "within-answers-03"
+                  },
+                  "sourceRole": {
+                    "const": "answers"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "within-offering-01"
+                  },
+                  "sourceRole": {
+                    "const": "offering"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "within-offering-02"
+                  },
+                  "sourceRole": {
+                    "const": "offering"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "within-offering-03"
+                  },
+                  "sourceRole": {
+                    "const": "offering"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "within-offer-help-01"
+                  },
+                  "sourceRole": {
+                    "const": "offer-help"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "within-offer-help-02"
+                  },
+                  "sourceRole": {
+                    "const": "offer-help"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "within-offer-help-03"
+                  },
+                  "sourceRole": {
+                    "const": "offer-help"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "within-expertise-01"
+                  },
+                  "sourceRole": {
+                    "const": "expertise"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "within-expertise-02"
+                  },
+                  "sourceRole": {
+                    "const": "expertise"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "within-expertise-03"
+                  },
+                  "sourceRole": {
+                    "const": "expertise"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "within-expressing-01"
+                  },
+                  "sourceRole": {
+                    "const": "expressing"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "within-expressing-02"
+                  },
+                  "sourceRole": {
+                    "const": "expressing"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "within-expressing-03"
+                  },
+                  "sourceRole": {
+                    "const": "expressing"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "within-opinions-01"
+                  },
+                  "sourceRole": {
+                    "const": "opinions"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "within-opinions-02"
+                  },
+                  "sourceRole": {
+                    "const": "opinions"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "within-opinions-03"
+                  },
+                  "sourceRole": {
+                    "const": "opinions"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "within-experiences-01"
+                  },
+                  "sourceRole": {
+                    "const": "experiences"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "within-experiences-02"
+                  },
+                  "sourceRole": {
+                    "const": "experiences"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "within-experiences-03"
+                  },
+                  "sourceRole": {
+                    "const": "experiences"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "within-exploring-01"
+                  },
+                  "sourceRole": {
+                    "const": "exploring"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "within-exploring-02"
+                  },
+                  "sourceRole": {
+                    "const": "exploring"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "within-exploring-03"
+                  },
+                  "sourceRole": {
+                    "const": "exploring"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "within-learning-01"
+                  },
+                  "sourceRole": {
+                    "const": "learning"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "within-learning-02"
+                  },
+                  "sourceRole": {
+                    "const": "learning"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "within-learning-03"
+                  },
+                  "sourceRole": {
+                    "const": "learning"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "within-debating-01"
+                  },
+                  "sourceRole": {
+                    "const": "debating"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "within-debating-02"
+                  },
+                  "sourceRole": {
+                    "const": "debating"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "within-debating-03"
+                  },
+                  "sourceRole": {
+                    "const": "debating"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "within-connecting-01"
+                  },
+                  "sourceRole": {
+                    "const": "connecting"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "within-connecting-02"
+                  },
+                  "sourceRole": {
+                    "const": "connecting"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "within-connecting-03"
+                  },
+                  "sourceRole": {
+                    "const": "connecting"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "within-companionship-01"
+                  },
+                  "sourceRole": {
+                    "const": "companionship"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "within-companionship-02"
+                  },
+                  "sourceRole": {
+                    "const": "companionship"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "within-companionship-03"
+                  },
+                  "sourceRole": {
+                    "const": "companionship"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "within-networking-01"
+                  },
+                  "sourceRole": {
+                    "const": "networking"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "within-networking-02"
+                  },
+                  "sourceRole": {
+                    "const": "networking"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "within-networking-03"
+                  },
+                  "sourceRole": {
+                    "const": "networking"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "within-creating-01"
+                  },
+                  "sourceRole": {
+                    "const": "creating"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "within-creating-02"
+                  },
+                  "sourceRole": {
+                    "const": "creating"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "within-creating-03"
+                  },
+                  "sourceRole": {
+                    "const": "creating"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "within-collaborating-01"
+                  },
+                  "sourceRole": {
+                    "const": "collaborating"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "within-collaborating-02"
+                  },
+                  "sourceRole": {
+                    "const": "collaborating"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "within-collaborating-03"
+                  },
+                  "sourceRole": {
+                    "const": "collaborating"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "within-organizing-01"
+                  },
+                  "sourceRole": {
+                    "const": "organizing"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "within-organizing-02"
+                  },
+                  "sourceRole": {
+                    "const": "organizing"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "within-organizing-03"
+                  },
+                  "sourceRole": {
+                    "const": "organizing"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            }
+          ]
+        },
+        "between": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/betweenScenario"
+          },
+          "minItems": 54,
+          "maxItems": 54,
+          "uniqueItems": true,
+          "allOf": [
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "between-looking-for-01"
+                  },
+                  "sourceRole": {
+                    "const": "looking-for"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "between-looking-for-02"
+                  },
+                  "sourceRole": {
+                    "const": "looking-for"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "between-looking-for-03"
+                  },
+                  "sourceRole": {
+                    "const": "looking-for"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "between-seek-help-01"
+                  },
+                  "sourceRole": {
+                    "const": "seek-help"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "between-seek-help-02"
+                  },
+                  "sourceRole": {
+                    "const": "seek-help"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "between-seek-help-03"
+                  },
+                  "sourceRole": {
+                    "const": "seek-help"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "between-answers-01"
+                  },
+                  "sourceRole": {
+                    "const": "answers"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "between-answers-02"
+                  },
+                  "sourceRole": {
+                    "const": "answers"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "between-answers-03"
+                  },
+                  "sourceRole": {
+                    "const": "answers"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "between-offering-01"
+                  },
+                  "sourceRole": {
+                    "const": "offering"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "between-offering-02"
+                  },
+                  "sourceRole": {
+                    "const": "offering"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "between-offering-03"
+                  },
+                  "sourceRole": {
+                    "const": "offering"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "between-offer-help-01"
+                  },
+                  "sourceRole": {
+                    "const": "offer-help"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "between-offer-help-02"
+                  },
+                  "sourceRole": {
+                    "const": "offer-help"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "between-offer-help-03"
+                  },
+                  "sourceRole": {
+                    "const": "offer-help"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "between-expertise-01"
+                  },
+                  "sourceRole": {
+                    "const": "expertise"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "between-expertise-02"
+                  },
+                  "sourceRole": {
+                    "const": "expertise"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "between-expertise-03"
+                  },
+                  "sourceRole": {
+                    "const": "expertise"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "between-expressing-01"
+                  },
+                  "sourceRole": {
+                    "const": "expressing"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "between-expressing-02"
+                  },
+                  "sourceRole": {
+                    "const": "expressing"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "between-expressing-03"
+                  },
+                  "sourceRole": {
+                    "const": "expressing"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "between-opinions-01"
+                  },
+                  "sourceRole": {
+                    "const": "opinions"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "between-opinions-02"
+                  },
+                  "sourceRole": {
+                    "const": "opinions"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "between-opinions-03"
+                  },
+                  "sourceRole": {
+                    "const": "opinions"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "between-experiences-01"
+                  },
+                  "sourceRole": {
+                    "const": "experiences"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "between-experiences-02"
+                  },
+                  "sourceRole": {
+                    "const": "experiences"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "between-experiences-03"
+                  },
+                  "sourceRole": {
+                    "const": "experiences"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "between-exploring-01"
+                  },
+                  "sourceRole": {
+                    "const": "exploring"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "between-exploring-02"
+                  },
+                  "sourceRole": {
+                    "const": "exploring"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "between-exploring-03"
+                  },
+                  "sourceRole": {
+                    "const": "exploring"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "between-learning-01"
+                  },
+                  "sourceRole": {
+                    "const": "learning"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "between-learning-02"
+                  },
+                  "sourceRole": {
+                    "const": "learning"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "between-learning-03"
+                  },
+                  "sourceRole": {
+                    "const": "learning"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "between-debating-01"
+                  },
+                  "sourceRole": {
+                    "const": "debating"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "between-debating-02"
+                  },
+                  "sourceRole": {
+                    "const": "debating"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "between-debating-03"
+                  },
+                  "sourceRole": {
+                    "const": "debating"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "between-connecting-01"
+                  },
+                  "sourceRole": {
+                    "const": "connecting"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "between-connecting-02"
+                  },
+                  "sourceRole": {
+                    "const": "connecting"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "between-connecting-03"
+                  },
+                  "sourceRole": {
+                    "const": "connecting"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "between-companionship-01"
+                  },
+                  "sourceRole": {
+                    "const": "companionship"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "between-companionship-02"
+                  },
+                  "sourceRole": {
+                    "const": "companionship"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "between-companionship-03"
+                  },
+                  "sourceRole": {
+                    "const": "companionship"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "between-networking-01"
+                  },
+                  "sourceRole": {
+                    "const": "networking"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "between-networking-02"
+                  },
+                  "sourceRole": {
+                    "const": "networking"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "between-networking-03"
+                  },
+                  "sourceRole": {
+                    "const": "networking"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "between-creating-01"
+                  },
+                  "sourceRole": {
+                    "const": "creating"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "between-creating-02"
+                  },
+                  "sourceRole": {
+                    "const": "creating"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "between-creating-03"
+                  },
+                  "sourceRole": {
+                    "const": "creating"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "between-collaborating-01"
+                  },
+                  "sourceRole": {
+                    "const": "collaborating"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "between-collaborating-02"
+                  },
+                  "sourceRole": {
+                    "const": "collaborating"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "between-collaborating-03"
+                  },
+                  "sourceRole": {
+                    "const": "collaborating"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "between-organizing-01"
+                  },
+                  "sourceRole": {
+                    "const": "organizing"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "between-organizing-02"
+                  },
+                  "sourceRole": {
+                    "const": "organizing"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "between-organizing-03"
+                  },
+                  "sourceRole": {
+                    "const": "organizing"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sourceRole"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            }
+          ]
+        }
+      },
+      "required": [
+        "schema",
+        "policy",
+        "within",
+        "between"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

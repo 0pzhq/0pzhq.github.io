@@ -1,0 +1,991 @@
+{
+  "id": "capabilities",
+  "route": "/he/capabilities/",
+  "label": "אופקים פתוחים",
+  "propositions": [
+    {
+      "id": "build-together",
+      "label": "לשלב שני כישורים",
+      "headline": [
+        "סקיצה.",
+        "מישהו שיכול לגרום לזה לשיר."
+      ],
+      "skin": "glitching",
+      "description": "אולי כל מה שחסר לרעיון שלכם הוא יכולת אחרת.",
+      "explore": {
+        "href": "/he/opportunities/build-something-together/",
+        "label": "לגלות מה אפשר לבנות ביחד"
+      },
+      "scenarios": [
+        {
+          "id": "build-together-illustration",
+          "label": "מסקיצה למשהו ממשי.",
+          "scope": "local",
+          "map": 0,
+          "context": "שני כישורים שונים נפגשים סביב אבטיפוס",
+          "topic": {
+            "id": "oz:activity:hack-a-musical-instrument",
+            "label": "לשנות ולשדרג כלי נגינה באופן יצירתי",
+            "href": "/he/world-of-possibilities/technology/#scene-94d2353c5ea22c6f"
+          },
+          "identities": [
+            "collaborating"
+          ],
+          "nodes": [
+            {
+              "id": "left",
+              "kind": "person",
+              "label": "בונה כלי נגינה",
+              "x": 18,
+              "y": 24
+            },
+            {
+              "id": "right",
+              "kind": "person",
+              "label": "מהנדס",
+              "x": 82,
+              "y": 23
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "לעשות שינוי יצירתי בכלי נגינה",
+              "x": 50,
+              "y": 48,
+              "href": "/he/world-of-possibilities/technology/#scene-94d2353c5ea22c6f"
+            },
+            {
+              "id": "result",
+              "kind": "opportunity",
+              "label": "לבנות אבטיפוס",
+              "x": 50,
+              "y": 79
+            }
+          ],
+          "edges": [
+            {
+              "from": "left",
+              "to": "topic",
+              "label": "הסיבה שלהם",
+              "state": "possible"
+            },
+            {
+              "from": "right",
+              "to": "topic",
+              "label": "הסיבה שלהם",
+              "state": "possible"
+            },
+            {
+              "from": "topic",
+              "to": "result",
+              "label": "ביחד",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "שתי נקודות חוזק הופכות משהו לממשי.",
+            "detail": "כישור שחסר לכם יכול להפוך סקיצה לכלי נגינה שתיצרו ביחד.",
+            "href": "/he/world-of-possibilities/technology/#scene-94d2353c5ea22c6f"
+          },
+          "notes": [
+            "כישורי ההנדסה הישנים שלכם בתוך כלי הנגינה הבלתי אפשרי של מישהו אחר."
+          ],
+          "stages": [
+            {
+              "id": "start",
+              "label": "צד אחד של הסיפור",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "בונה כלי נגינה",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "לעשות שינוי יצירתי בכלי נגינה",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/he/world-of-possibilities/technology/#scene-94d2353c5ea22c6f"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "הסיבה שלהם",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "סיבה לפנות למישהו.",
+                "detail": "ליוצר יש רעיון לכלי נגינה שעדיין לא קיים."
+              }
+            },
+            {
+              "id": "reveal",
+              "label": "סיבה שמתאימה לשניכם",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "בונה כלי נגינה",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "right",
+                  "kind": "person",
+                  "label": "מהנדס",
+                  "x": 82,
+                  "y": 23
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "לעשות שינוי יצירתי בכלי נגינה",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/he/world-of-possibilities/technology/#scene-94d2353c5ea22c6f"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "הסיבה שלהם",
+                  "state": "possible"
+                },
+                {
+                  "from": "right",
+                  "to": "topic",
+                  "label": "הסיבה שלהם",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "אדם נוסף מתאים.",
+                "detail": "הניסיון ההנדסי שלכם יכול לפתור את החלק שהם לא מצליחים לבנות לבד."
+              }
+            },
+            {
+              "id": "opportunity",
+              "label": "מה מתאפשר",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "בונה כלי נגינה",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "right",
+                  "kind": "person",
+                  "label": "מהנדס",
+                  "x": 82,
+                  "y": 23
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "לעשות שינוי יצירתי בכלי נגינה",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/he/world-of-possibilities/technology/#scene-94d2353c5ea22c6f"
+                },
+                {
+                  "id": "result",
+                  "kind": "opportunity",
+                  "label": "לבנות אבטיפוס",
+                  "x": 50,
+                  "y": 79
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "הסיבה שלהם",
+                  "state": "possible"
+                },
+                {
+                  "from": "right",
+                  "to": "topic",
+                  "label": "הסיבה שלהם",
+                  "state": "possible"
+                },
+                {
+                  "from": "topic",
+                  "to": "result",
+                  "label": "ביחד",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "שתי נקודות חוזק הופכות משהו לממשי.",
+                "detail": "כישור שחסר לכם יכול להפוך סקיצה לכלי נגינה שתיצרו ביחד.",
+                "href": "/he/world-of-possibilities/technology/#scene-94d2353c5ea22c6f"
+              }
+            }
+          ],
+          "source": {
+            "route": "/capabilities/",
+            "dom": "template[data-fold-template='0']",
+            "legacyQuestion": "What could you build with another mind?",
+            "legacyTitle": "From a sketch to something real.",
+            "legacyExplanation": "Perhaps the only thing missing from your idea is a different skill.",
+            "legacyExplore": "/opportunities/build-something-together/",
+            "legacyScenario": {
+              "id": "oz:activity:hack-a-musical-instrument",
+              "href": "/world-of-possibilities/technology/#scene-94d2353c5ea22c6f",
+              "label": "Your old engineering skills, inside somebody's impossible new instrument.",
+              "anchor": "scene-94d2353c5ea22c6f"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "offer-skills",
+      "label": "להפוך את הידע שלכם לשימושי",
+      "headline": [
+        "משהו שאתם יודעים.",
+        "משהו שמישהו צריך."
+      ],
+      "skin": "offering",
+      "description": "לא צריך תואר מרשים כדי להציע משהו שימושי.",
+      "explore": {
+        "href": "/he/opportunities/offer-your-skills/",
+        "label": "לגלות דרכים להציע כישורים"
+      },
+      "scenarios": [
+        {
+          "id": "offer-skills-illustration",
+          "label": "לתת לידע שלכם להגיע רחוק יותר.",
+          "scope": "reach",
+          "map": 1,
+          "context": "שני סוגים שונים של ידע שימושי מהיום־יום",
+          "topic": {
+            "id": "oz:activity:find-a-cofounder",
+            "label": "למצוא מייסד שותף",
+            "href": "/he/opportunities/find-a-cofounder/#scene-160c39bfbf27a8a0"
+          },
+          "identities": [
+            "offering"
+          ],
+          "nodes": [
+            {
+              "id": "left",
+              "kind": "person",
+              "label": "אופה",
+              "x": 18,
+              "y": 24
+            },
+            {
+              "id": "right",
+              "kind": "person",
+              "label": "מתכנתת",
+              "x": 82,
+              "y": 23
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "רעיון עסקי מפתיע",
+              "x": 50,
+              "y": 48,
+              "href": "/he/opportunities/find-a-cofounder/#scene-160c39bfbf27a8a0"
+            },
+            {
+              "id": "result",
+              "kind": "opportunity",
+              "label": "למצוא שותף מייסד",
+              "x": 50,
+              "y": 79
+            }
+          ],
+          "edges": [
+            {
+              "from": "left",
+              "to": "topic",
+              "label": "הסיבה שלהם",
+              "state": "possible"
+            },
+            {
+              "from": "right",
+              "to": "topic",
+              "label": "הסיבה שלהם",
+              "state": "possible"
+            },
+            {
+              "from": "topic",
+              "to": "result",
+              "label": "ביחד",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "כישורים רגילים מוצאים שימוש חדש.",
+            "detail": "הניסיון המשלים שלהם הוא הסיבה לבדוק רעיון עסקי ביחד.",
+            "href": "/he/opportunities/find-a-cofounder/#scene-160c39bfbf27a8a0"
+          },
+          "notes": [
+            "אופה ומתכנת עם אותו רעיון עסקי בלתי צפוי."
+          ],
+          "stages": [
+            {
+              "id": "start",
+              "label": "צד אחד של הסיפור",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "אופה",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "רעיון עסקי מפתיע",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/he/opportunities/find-a-cofounder/#scene-160c39bfbf27a8a0"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "הסיבה שלהם",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "סיבה לפנות למישהו.",
+                "detail": "אופה מכיר את המקצוע ורואה רעיון ששווה לנסות."
+              }
+            },
+            {
+              "id": "reveal",
+              "label": "סיבה שמתאימה לשניכם",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "אופה",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "right",
+                  "kind": "person",
+                  "label": "מתכנתת",
+                  "x": 82,
+                  "y": 23
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "רעיון עסקי מפתיע",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/he/opportunities/find-a-cofounder/#scene-160c39bfbf27a8a0"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "הסיבה שלהם",
+                  "state": "possible"
+                },
+                {
+                  "from": "right",
+                  "to": "topic",
+                  "label": "הסיבה שלהם",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "אדם נוסף מתאים.",
+                "detail": "מתכנת מביא כישור אחר ומבחין באותה אפשרות."
+              }
+            },
+            {
+              "id": "opportunity",
+              "label": "מה מתאפשר",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "אופה",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "right",
+                  "kind": "person",
+                  "label": "מתכנתת",
+                  "x": 82,
+                  "y": 23
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "רעיון עסקי מפתיע",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/he/opportunities/find-a-cofounder/#scene-160c39bfbf27a8a0"
+                },
+                {
+                  "id": "result",
+                  "kind": "opportunity",
+                  "label": "למצוא שותף מייסד",
+                  "x": 50,
+                  "y": 79
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "הסיבה שלהם",
+                  "state": "possible"
+                },
+                {
+                  "from": "right",
+                  "to": "topic",
+                  "label": "הסיבה שלהם",
+                  "state": "possible"
+                },
+                {
+                  "from": "topic",
+                  "to": "result",
+                  "label": "ביחד",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "כישורים רגילים מוצאים שימוש חדש.",
+                "detail": "הניסיון המשלים שלהם הוא הסיבה לבדוק רעיון עסקי ביחד.",
+                "href": "/he/opportunities/find-a-cofounder/#scene-160c39bfbf27a8a0"
+              }
+            }
+          ],
+          "source": {
+            "route": "/capabilities/",
+            "dom": "template[data-fold-template='1']",
+            "legacyQuestion": "Could your knowledge open a door?",
+            "legacyTitle": "Let what you know travel further.",
+            "legacyExplanation": "You do not need an impressive title to offer something useful.",
+            "legacyExplore": "/opportunities/offer-your-skills/",
+            "legacyScenario": {
+              "id": "oz:activity:find-a-cofounder",
+              "href": "/opportunities/find-a-cofounder/#scene-160c39bfbf27a8a0",
+              "label": "A baker and a programmer with the same unlikely business idea.",
+              "anchor": "scene-160c39bfbf27a8a0"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "outside-your-circle",
+      "label": "לפגוש נקודת מבט אחרת",
+      "headline": [
+        "המעגל הרגיל שלכם",
+        "לא יודע הכול."
+      ],
+      "skin": "nosy",
+      "description": "קשר חדש יכול להביא דרך חשיבה חדשה, לא רק עוד איש קשר.",
+      "explore": {
+        "href": "/he/interests/",
+        "label": "ללכת בעקבות עניין משותף"
+      },
+      "scenarios": [
+        {
+          "id": "outside-your-circle-illustration",
+          "label": "להיפגש מחוץ לעולם המוכר.",
+          "scope": "virtual",
+          "map": 3,
+          "context": "שיחה בין שני עולמות",
+          "topic": {
+            "id": "oz:activity:debate-a-scientific-mystery",
+            "label": "לדון בתעלומה מדעית",
+            "href": "/he/opportunities/explore-unusual-ideas/hear-me-out/#scene-d8a27a6178cda52e"
+          },
+          "identities": [
+            "nosy"
+          ],
+          "nodes": [
+            {
+              "id": "left",
+              "kind": "person",
+              "label": "אדם סקרן",
+              "x": 18,
+              "y": 24
+            },
+            {
+              "id": "right",
+              "kind": "person",
+              "label": "ביולוג ימי",
+              "x": 82,
+              "y": 23
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "תעלומה מדעית",
+              "x": 50,
+              "y": 48,
+              "href": "/he/opportunities/explore-unusual-ideas/hear-me-out/#scene-d8a27a6178cda52e"
+            },
+            {
+              "id": "result",
+              "kind": "opportunity",
+              "label": "לדבר על חיים מחוץ לכדור הארץ",
+              "x": 50,
+              "y": 79
+            }
+          ],
+          "edges": [
+            {
+              "from": "left",
+              "to": "topic",
+              "label": "הסיבה שלהם",
+              "state": "possible"
+            },
+            {
+              "from": "right",
+              "to": "topic",
+              "label": "הסיבה שלהם",
+              "state": "possible"
+            },
+            {
+              "from": "topic",
+              "to": "result",
+              "label": "ביחד",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "מישהו גורם לכם לחשוב שוב.",
+            "detail": "שאלה משותפת מביאה לאותה שיחה דרכי חשיבה שונות מאוד.",
+            "href": "/he/opportunities/explore-unusual-ideas/hear-me-out/#scene-d8a27a6178cda52e"
+          },
+          "notes": [
+            "ביולוג ימי שמוכן להתווכח איתכם על חיים מחוץ לכדור הארץ."
+          ],
+          "stages": [
+            {
+              "id": "start",
+              "label": "צד אחד של הסיפור",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "אדם סקרן",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "תעלומה מדעית",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/he/opportunities/explore-unusual-ideas/hear-me-out/#scene-d8a27a6178cda52e"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "הסיבה שלהם",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "סיבה לפנות למישהו.",
+                "detail": "יש לכם שאלה שבמעגל החברים הרגיל אף פעם לא מגיעים לדבר עליה."
+              }
+            },
+            {
+              "id": "reveal",
+              "label": "סיבה שמתאימה לשניכם",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "אדם סקרן",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "right",
+                  "kind": "person",
+                  "label": "ביולוג ימי",
+                  "x": 82,
+                  "y": 23
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "תעלומה מדעית",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/he/opportunities/explore-unusual-ideas/hear-me-out/#scene-d8a27a6178cda52e"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "הסיבה שלהם",
+                  "state": "possible"
+                },
+                {
+                  "from": "right",
+                  "to": "topic",
+                  "label": "הסיבה שלהם",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "אדם נוסף מתאים.",
+                "detail": "גם מישהו שחוקר את החיים באוקיינוס רוצה לשמוע את השאלה הזאת."
+              }
+            },
+            {
+              "id": "opportunity",
+              "label": "מה מתאפשר",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "אדם סקרן",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "right",
+                  "kind": "person",
+                  "label": "ביולוג ימי",
+                  "x": 82,
+                  "y": 23
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "תעלומה מדעית",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/he/opportunities/explore-unusual-ideas/hear-me-out/#scene-d8a27a6178cda52e"
+                },
+                {
+                  "id": "result",
+                  "kind": "opportunity",
+                  "label": "לדבר על חיים מחוץ לכדור הארץ",
+                  "x": 50,
+                  "y": 79
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "הסיבה שלהם",
+                  "state": "possible"
+                },
+                {
+                  "from": "right",
+                  "to": "topic",
+                  "label": "הסיבה שלהם",
+                  "state": "possible"
+                },
+                {
+                  "from": "topic",
+                  "to": "result",
+                  "label": "ביחד",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "מישהו גורם לכם לחשוב שוב.",
+                "detail": "שאלה משותפת מביאה לאותה שיחה דרכי חשיבה שונות מאוד.",
+                "href": "/he/opportunities/explore-unusual-ideas/hear-me-out/#scene-d8a27a6178cda52e"
+              }
+            }
+          ],
+          "source": {
+            "route": "/capabilities/",
+            "dom": "template[data-fold-template='2']",
+            "legacyQuestion": "Who might take you somewhere new?",
+            "legacyTitle": "Meet outside your familiar world.",
+            "legacyExplanation": "A new connection can bring a new way of thinking, not just another contact.",
+            "legacyExplore": "/interests/",
+            "legacyScenario": {
+              "id": "oz:activity:debate-a-scientific-mystery",
+              "href": "/opportunities/explore-unusual-ideas/hear-me-out/#scene-d8a27a6178cda52e",
+              "label": "A marine biologist willing to argue about alien life with you.",
+              "anchor": "scene-d8a27a6178cda52e"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "missing-piece",
+      "label": "להשלים את הצד השני",
+      "headline": [
+        "מישהו צריך",
+        "מה באתם להציע."
+      ],
+      "skin": "connecting",
+      "description": "בחרו את התפקיד המתאים בזמן ההרשמה. תנו לקשר להתחיל מסיבה אמיתית.",
+      "explore": {
+        "href": "/he/opportunities/",
+        "label": "לגלות הזדמנויות"
+      },
+      "scenarios": [
+        {
+          "id": "missing-piece-illustration",
+          "label": "צורך בצד אחד. הצעה בצד השני.",
+          "scope": "local",
+          "map": 2,
+          "context": "חדר, אמן במה ואנשים שרוצים להקשיב",
+          "topic": {
+            "id": "oz:activity:play-a-tiny-living-room-concert",
+            "label": "לקיים הופעה קטנה בסלון",
+            "href": "/he/world-of-possibilities/arts-culture/#scene-92950f5cdcdfdb66"
+          },
+          "identities": [
+            "connecting"
+          ],
+          "nodes": [
+            {
+              "id": "left",
+              "kind": "person",
+              "label": "מישהו שרוצה שירים",
+              "x": 18,
+              "y": 24
+            },
+            {
+              "id": "right",
+              "kind": "person",
+              "label": "מישהו עם שירים לשתף",
+              "x": 82,
+              "y": 23
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "קונצרט בסלון",
+              "x": 50,
+              "y": 48,
+              "href": "/he/world-of-possibilities/arts-culture/#scene-92950f5cdcdfdb66"
+            },
+            {
+              "id": "result",
+              "kind": "opportunity",
+              "label": "חדר מלא במאזינים",
+              "x": 50,
+              "y": 79
+            }
+          ],
+          "edges": [
+            {
+              "from": "left",
+              "to": "topic",
+              "label": "הסיבה שלהם",
+              "state": "possible"
+            },
+            {
+              "from": "right",
+              "to": "topic",
+              "label": "הסיבה שלהם",
+              "state": "possible"
+            },
+            {
+              "from": "topic",
+              "to": "result",
+              "label": "ביחד",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "קונצרט קטן יכול לקרות.",
+            "detail": "אפשר לבחור תפקיד מתאים ולהפוך את ההזדמנות לממשית ביחד.",
+            "href": "/he/world-of-possibilities/arts-culture/#scene-92950f5cdcdfdb66"
+          },
+          "notes": [
+            "סלון מלא באנשים שבאו לשמוע את השירים שלכם."
+          ],
+          "stages": [
+            {
+              "id": "start",
+              "label": "צד אחד של הסיפור",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "מישהו שרוצה שירים",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "קונצרט בסלון",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/he/world-of-possibilities/arts-culture/#scene-92950f5cdcdfdb66"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "הסיבה שלהם",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "סיבה לפנות למישהו.",
+                "detail": "לבחור תפקיד בהשתתפות שמתאים למה שאתם מחפשים."
+              }
+            },
+            {
+              "id": "reveal",
+              "label": "סיבה שמתאימה לשניכם",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "מישהו שרוצה שירים",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "right",
+                  "kind": "person",
+                  "label": "מישהו עם שירים לשתף",
+                  "x": 82,
+                  "y": 23
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "קונצרט בסלון",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/he/world-of-possibilities/arts-culture/#scene-92950f5cdcdfdb66"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "הסיבה שלהם",
+                  "state": "possible"
+                },
+                {
+                  "from": "right",
+                  "to": "topic",
+                  "label": "הסיבה שלהם",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "אדם נוסף מתאים.",
+                "detail": "מישהו אחר נרשם עם הצעה שמתאימה לצורך הזה."
+              }
+            },
+            {
+              "id": "opportunity",
+              "label": "מה מתאפשר",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "מישהו שרוצה שירים",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "right",
+                  "kind": "person",
+                  "label": "מישהו עם שירים לשתף",
+                  "x": 82,
+                  "y": 23
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "קונצרט בסלון",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/he/world-of-possibilities/arts-culture/#scene-92950f5cdcdfdb66"
+                },
+                {
+                  "id": "result",
+                  "kind": "opportunity",
+                  "label": "חדר מלא במאזינים",
+                  "x": 50,
+                  "y": 79
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "הסיבה שלהם",
+                  "state": "possible"
+                },
+                {
+                  "from": "right",
+                  "to": "topic",
+                  "label": "הסיבה שלהם",
+                  "state": "possible"
+                },
+                {
+                  "from": "topic",
+                  "to": "result",
+                  "label": "ביחד",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "קונצרט קטן יכול לקרות.",
+                "detail": "אפשר לבחור תפקיד מתאים ולהפוך את ההזדמנות לממשית ביחד.",
+                "href": "/he/world-of-possibilities/arts-culture/#scene-92950f5cdcdfdb66"
+              }
+            }
+          ],
+          "source": {
+            "route": "/capabilities/",
+            "dom": "template[data-fold-template='3']",
+            "legacyQuestion": "What if you are the missing piece?",
+            "legacyTitle": "A need on one side. An offer on the other.",
+            "legacyExplanation": "Choose the appropriate role when you enrol. Let a connection begin with a real reason.",
+            "legacyExplore": "/opportunities/",
+            "legacyScenario": {
+              "id": "oz:activity:play-a-tiny-living-room-concert",
+              "href": "/world-of-possibilities/arts-culture/#scene-92950f5cdcdfdb66",
+              "label": "A living room full of people who came to hear your songs.",
+              "anchor": "scene-92950f5cdcdfdb66"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "timing": {
+    "scenarioMs": 2000,
+    "propositionMs": 6000
+  }
+}

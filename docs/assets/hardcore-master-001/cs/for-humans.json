@@ -1,0 +1,1088 @@
+{
+  "id": "for-humans",
+  "route": "/cs/for-humans/",
+  "label": "Pro lidi",
+  "propositions": [
+    {
+      "id": "look-around",
+      "label": "Nejprve se rozhlédni",
+      "headline": [
+        "Podívej se, kdo tam je.",
+        "Rozhodni se později."
+      ],
+      "skin": "nosy",
+      "description": "Otevři aplikaci v prohlížeči a prozkoumávej. Není třeba zakládat nový účet.",
+      "explore": {
+        "href": "/cs/for-humans/just-enter/",
+        "label": "Zkus prozkoumat OZ"
+      },
+      "scenarios": [
+        {
+          "id": "look-around-illustration",
+          "label": "Podívej se, co tu je, než se rozhodneš zapojit.",
+          "scope": "concept",
+          "map": 0,
+          "context": "Objevuj v prohlížeči, než se zapojíš",
+          "topic": {
+            "id": "oz:activity:make-me-laugh",
+            "label": "Rozesměj mě",
+            "href": "/cs/world-of-possibilities/people-relationships/meet-for-coffee/#scene-3977b2a326677cd4"
+          },
+          "identities": [],
+          "nodes": [
+            {
+              "id": "visitor",
+              "kind": "person",
+              "label": "Ty při procházení",
+              "x": 18,
+              "y": 34
+            },
+            {
+              "id": "browser",
+              "kind": "step",
+              "label": "OZ v prohlížeči",
+              "x": 50,
+              "y": 23
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Rozesměj mě",
+              "x": 75,
+              "y": 43,
+              "href": "/cs/world-of-possibilities/people-relationships/meet-for-coffee/#scene-3977b2a326677cd4"
+            },
+            {
+              "id": "connection",
+              "kind": "opportunity",
+              "label": "Smích u kávy",
+              "x": 56,
+              "y": 76
+            }
+          ],
+          "edges": [
+            {
+              "from": "visitor",
+              "to": "browser",
+              "label": "Otevřít",
+              "state": "possible"
+            },
+            {
+              "from": "browser",
+              "to": "topic",
+              "label": "Objevuj",
+              "state": "possible"
+            },
+            {
+              "from": "topic",
+              "to": "connection",
+              "label": "Důvod se potkat",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "Káva a smích.",
+            "detail": "Můžeš se nejdřív porozhlédnout a pak se rozhodnout, zda se zapojíš.",
+            "href": "/cs/world-of-possibilities/people-relationships/meet-for-coffee/#scene-3977b2a326677cd4"
+          },
+          "notes": [
+            "Někdo, kdo se začne smát dřív, než dokončíš příšerný vtip."
+          ],
+          "stages": [
+            {
+              "id": "open",
+              "label": "Otevřít OZ",
+              "nodes": [
+                {
+                  "id": "visitor",
+                  "kind": "person",
+                  "label": "Ty při procházení",
+                  "x": 18,
+                  "y": 34
+                },
+                {
+                  "id": "browser",
+                  "kind": "step",
+                  "label": "OZ v prohlížeči",
+                  "x": 50,
+                  "y": 23
+                }
+              ],
+              "edges": [
+                {
+                  "from": "visitor",
+                  "to": "browser",
+                  "label": "Otevřít",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Rozhlédni se.",
+                "detail": "Začni v prohlížeči bez zakládání nového účtu."
+              }
+            },
+            {
+              "id": "notice",
+              "label": "Všimni si činnosti",
+              "nodes": [
+                {
+                  "id": "visitor",
+                  "kind": "person",
+                  "label": "Ty při procházení",
+                  "x": 18,
+                  "y": 34
+                },
+                {
+                  "id": "browser",
+                  "kind": "step",
+                  "label": "OZ v prohlížeči",
+                  "x": 50,
+                  "y": 23
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Rozesměj mě",
+                  "x": 75,
+                  "y": 43,
+                  "href": "/cs/world-of-possibilities/people-relationships/meet-for-coffee/#scene-3977b2a326677cd4"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "visitor",
+                  "to": "browser",
+                  "label": "Otevřít",
+                  "state": "possible"
+                },
+                {
+                  "from": "browser",
+                  "to": "topic",
+                  "label": "Objevuj",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Zjisti, co k tobě sedí.",
+                "detail": "I obyčejný zájem ti dá místo, odkud začít."
+              }
+            },
+            {
+              "id": "decide",
+              "label": "Rozhodni se, jestli se přidáš",
+              "nodes": [
+                {
+                  "id": "visitor",
+                  "kind": "person",
+                  "label": "Ty při procházení",
+                  "x": 18,
+                  "y": 34
+                },
+                {
+                  "id": "browser",
+                  "kind": "step",
+                  "label": "OZ v prohlížeči",
+                  "x": 50,
+                  "y": 23
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Rozesměj mě",
+                  "x": 75,
+                  "y": 43,
+                  "href": "/cs/world-of-possibilities/people-relationships/meet-for-coffee/#scene-3977b2a326677cd4"
+                },
+                {
+                  "id": "connection",
+                  "kind": "opportunity",
+                  "label": "Smích u kávy",
+                  "x": 56,
+                  "y": 76
+                }
+              ],
+              "edges": [
+                {
+                  "from": "visitor",
+                  "to": "browser",
+                  "label": "Otevřít",
+                  "state": "possible"
+                },
+                {
+                  "from": "browser",
+                  "to": "topic",
+                  "label": "Objevuj",
+                  "state": "possible"
+                },
+                {
+                  "from": "topic",
+                  "to": "connection",
+                  "label": "Důvod se potkat",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "Káva a smích.",
+                "detail": "Můžeš se nejdřív porozhlédnout a pak se rozhodnout, zda se zapojíš.",
+                "href": "/cs/world-of-possibilities/people-relationships/meet-for-coffee/#scene-3977b2a326677cd4"
+              }
+            }
+          ],
+          "source": {
+            "route": "/for-humans/",
+            "dom": "template[data-fold-template='0']",
+            "legacyQuestion": "Want to just look around?",
+            "legacyTitle": "See what is there before making a commitment.",
+            "legacyExplanation": "Open the application in your browser and explore. No new account to open.",
+            "legacyExplore": "/for-humans/just-enter/",
+            "legacyScenario": {
+              "id": "oz:activity:make-me-laugh",
+              "href": "/world-of-possibilities/people-relationships/meet-for-coffee/#scene-3977b2a326677cd4",
+              "label": "Someone whose laugh starts before you finish the terrible joke.",
+              "anchor": "scene-3977b2a326677cd4"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "many-sides",
+      "label": "Udělej prostor pro různé stránky",
+      "headline": [
+        "Různé stránky tebe.",
+        "Jiná společnost."
+      ],
+      "skin": "connecting",
+      "description": "Používej různé Persony pro různé zájmy a spojení.",
+      "explore": {
+        "href": "/cs/for-humans/your-own-worlds/",
+        "label": "Prozkoumej Persony"
+      },
+      "scenarios": [
+        {
+          "id": "many-sides-illustration",
+          "label": "Nech žít víc než jednu stránku svého života.",
+          "scope": "concept",
+          "map": 1,
+          "context": "Vyber Personu, která se ukáže u filmu",
+          "topic": {
+            "id": "oz:activity:watch-a-terrible-movie",
+            "label": "Podívat se na příšerný film",
+            "href": "/cs/opportunities/find-your-people/#scene-12a65ca982669fbe"
+          },
+          "identities": [
+            "connecting"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "person",
+              "label": "Jeden člověk",
+              "x": 50,
+              "y": 14
+            },
+            {
+              "id": "active",
+              "kind": "persona",
+              "label": "Filmová Persona",
+              "x": 22,
+              "y": 48
+            },
+            {
+              "id": "other",
+              "kind": "persona",
+              "label": "Jiná stránka tebe",
+              "x": 79,
+              "y": 47
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Hrozný film",
+              "x": 24,
+              "y": 80,
+              "href": "/cs/opportunities/find-your-people/#scene-12a65ca982669fbe"
+            },
+            {
+              "id": "peer",
+              "kind": "person",
+              "label": "Jeden člověk, s nímž se můžeš spojit",
+              "x": 76,
+              "y": 81
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "active",
+              "label": "Tvoje volba",
+              "state": "match"
+            },
+            {
+              "from": "you",
+              "to": "other",
+              "label": "Oddělený kontext",
+              "state": "possible"
+            },
+            {
+              "from": "active",
+              "to": "topic",
+              "label": "Co sdílíš",
+              "state": "match"
+            },
+            {
+              "from": "topic",
+              "to": "peer",
+              "label": "Společný důvod",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "Společnost k filmu.",
+            "detail": "Někdo další se chce podívat na film, který tvoji přátelé už vidět nechtějí.",
+            "href": "/cs/opportunities/find-your-people/#scene-12a65ca982669fbe"
+          },
+          "notes": [
+            "Společník na film, který tvoji přátelé odmítají znovu vidět."
+          ],
+          "stages": [
+            {
+              "id": "choose",
+              "label": "Vyber Personu",
+              "nodes": [
+                {
+                  "id": "you",
+                  "kind": "person",
+                  "label": "Jeden člověk",
+                  "x": 50,
+                  "y": 14
+                },
+                {
+                  "id": "active",
+                  "kind": "persona",
+                  "label": "Filmová Persona",
+                  "x": 22,
+                  "y": 48
+                },
+                {
+                  "id": "other",
+                  "kind": "persona",
+                  "label": "Jiná stránka tebe",
+                  "x": 79,
+                  "y": 47
+                }
+              ],
+              "edges": [
+                {
+                  "from": "you",
+                  "to": "active",
+                  "label": "Tvoje volba",
+                  "state": "match"
+                },
+                {
+                  "from": "you",
+                  "to": "other",
+                  "label": "Oddělený kontext",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Jeden člověk, oddělené kontexty.",
+                "detail": "Zvol Personu, která se hodí k setkání."
+              }
+            },
+            {
+              "id": "share",
+              "label": "Vyber, co sdílet",
+              "nodes": [
+                {
+                  "id": "you",
+                  "kind": "person",
+                  "label": "Jeden člověk",
+                  "x": 50,
+                  "y": 14
+                },
+                {
+                  "id": "active",
+                  "kind": "persona",
+                  "label": "Filmová Persona",
+                  "x": 22,
+                  "y": 48
+                },
+                {
+                  "id": "other",
+                  "kind": "persona",
+                  "label": "Jiná stránka tebe",
+                  "x": 79,
+                  "y": 47
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Hrozný film",
+                  "x": 24,
+                  "y": 80,
+                  "href": "/cs/opportunities/find-your-people/#scene-12a65ca982669fbe"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "you",
+                  "to": "active",
+                  "label": "Tvoje volba",
+                  "state": "match"
+                },
+                {
+                  "from": "you",
+                  "to": "other",
+                  "label": "Oddělený kontext",
+                  "state": "possible"
+                },
+                {
+                  "from": "active",
+                  "to": "topic",
+                  "label": "Co sdílíš",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "Drž se toho podstatného.",
+                "detail": "Sdílej souvislosti, které k tomuto setkání patří."
+              }
+            },
+            {
+              "id": "meet",
+              "label": "Důvod se potkat",
+              "nodes": [
+                {
+                  "id": "you",
+                  "kind": "person",
+                  "label": "Jeden člověk",
+                  "x": 50,
+                  "y": 14
+                },
+                {
+                  "id": "active",
+                  "kind": "persona",
+                  "label": "Filmová Persona",
+                  "x": 22,
+                  "y": 48
+                },
+                {
+                  "id": "other",
+                  "kind": "persona",
+                  "label": "Jiná stránka tebe",
+                  "x": 79,
+                  "y": 47
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Hrozný film",
+                  "x": 24,
+                  "y": 80,
+                  "href": "/cs/opportunities/find-your-people/#scene-12a65ca982669fbe"
+                },
+                {
+                  "id": "peer",
+                  "kind": "person",
+                  "label": "Jeden člověk, s nímž se můžeš spojit",
+                  "x": 76,
+                  "y": 81
+                }
+              ],
+              "edges": [
+                {
+                  "from": "you",
+                  "to": "active",
+                  "label": "Tvoje volba",
+                  "state": "match"
+                },
+                {
+                  "from": "you",
+                  "to": "other",
+                  "label": "Oddělený kontext",
+                  "state": "possible"
+                },
+                {
+                  "from": "active",
+                  "to": "topic",
+                  "label": "Co sdílíš",
+                  "state": "match"
+                },
+                {
+                  "from": "topic",
+                  "to": "peer",
+                  "label": "Společný důvod",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "Společnost k filmu.",
+                "detail": "Někdo další se chce podívat na film, který tvoji přátelé už vidět nechtějí.",
+                "href": "/cs/opportunities/find-your-people/#scene-12a65ca982669fbe"
+              }
+            }
+          ],
+          "source": {
+            "route": "/for-humans/",
+            "dom": "template[data-fold-template='1']",
+            "legacyQuestion": "Who do you want to be?",
+            "legacyTitle": "Keep more than one side of your life active.",
+            "legacyExplanation": "Use different Personas for different interests and connections.",
+            "legacyExplore": "/for-humans/your-own-worlds/",
+            "legacyScenario": {
+              "id": "oz:activity:watch-a-terrible-movie",
+              "href": "/opportunities/find-your-people/#scene-12a65ca982669fbe",
+              "label": "A companion for the film your friends refuse to watch again.",
+              "anchor": "scene-12a65ca982669fbe"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "something-to-do",
+      "label": "Najdi něco, co dělat",
+      "headline": [
+        "Volný večer.",
+        "Lepší společnost."
+      ],
+      "skin": "exploring",
+      "description": "Najdi otázku, činnost nebo někoho, kdo si chce hrát.",
+      "explore": {
+        "href": "/cs/for-humans/something-to-do/",
+        "label": "Najdi něco, co dělat"
+      },
+      "scenarios": [
+        {
+          "id": "something-to-do-illustration",
+          "label": "Lepší způsob, jak strávit volný večer.",
+          "scope": "local",
+          "map": 0,
+          "context": "Večer s důvodem sejít se",
+          "topic": {
+            "id": "oz:activity:brew-coffee-together",
+            "label": "Společně připravit kávu",
+            "href": "/cs/world-of-possibilities/food-drink/#scene-51f2acd9b964abd3"
+          },
+          "identities": [],
+          "nodes": [
+            {
+              "id": "left",
+              "kind": "person",
+              "label": "Ty s volným večerem",
+              "x": 18,
+              "y": 24
+            },
+            {
+              "id": "right",
+              "kind": "person",
+              "label": "Milovník kávy",
+              "x": 82,
+              "y": 23
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Připravte kávu spolu",
+              "x": 50,
+              "y": 48,
+              "href": "/cs/world-of-possibilities/food-drink/#scene-51f2acd9b964abd3"
+            },
+            {
+              "id": "result",
+              "kind": "opportunity",
+              "label": "Porovnat kávu",
+              "x": 50,
+              "y": 79
+            }
+          ],
+          "edges": [
+            {
+              "from": "left",
+              "to": "topic",
+              "label": "Jejich důvod",
+              "state": "possible"
+            },
+            {
+              "from": "right",
+              "to": "topic",
+              "label": "Jejich důvod",
+              "state": "possible"
+            },
+            {
+              "from": "topic",
+              "to": "result",
+              "label": "Společně",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "Tady začíná lepší večer.",
+            "detail": "Vyber činnost, která by vás skutečně bavila společně.",
+            "href": "/cs/world-of-possibilities/food-drink/#scene-51f2acd9b964abd3"
+          },
+          "notes": [
+            "Milovník kávy, který ti dá ochutnat rozdíl."
+          ],
+          "stages": [
+            {
+              "id": "start",
+              "label": "Jedna stránka příběhu",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "Ty s volným večerem",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Připravte kávu spolu",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/cs/world-of-possibilities/food-drink/#scene-51f2acd9b964abd3"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "Jejich důvod",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Důvod se ozvat.",
+                "detail": "Hledej činnost, otázku nebo pozvánku ke hře."
+              }
+            },
+            {
+              "id": "reveal",
+              "label": "Důvody, které ladí",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "Ty s volným večerem",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "right",
+                  "kind": "person",
+                  "label": "Milovník kávy",
+                  "x": 82,
+                  "y": 23
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Připravte kávu spolu",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/cs/world-of-possibilities/food-drink/#scene-51f2acd9b964abd3"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "Jejich důvod",
+                  "state": "possible"
+                },
+                {
+                  "from": "right",
+                  "to": "topic",
+                  "label": "Jejich důvod",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Hodí se i další člověk.",
+                "detail": "Nadšenec ti může ukázat, proč každá příprava kávy chutná trochu jinak."
+              }
+            },
+            {
+              "id": "opportunity",
+              "label": "Co se otevírá",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "Ty s volným večerem",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "right",
+                  "kind": "person",
+                  "label": "Milovník kávy",
+                  "x": 82,
+                  "y": 23
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Připravte kávu spolu",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/cs/world-of-possibilities/food-drink/#scene-51f2acd9b964abd3"
+                },
+                {
+                  "id": "result",
+                  "kind": "opportunity",
+                  "label": "Porovnat kávu",
+                  "x": 50,
+                  "y": 79
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "Jejich důvod",
+                  "state": "possible"
+                },
+                {
+                  "from": "right",
+                  "to": "topic",
+                  "label": "Jejich důvod",
+                  "state": "possible"
+                },
+                {
+                  "from": "topic",
+                  "to": "result",
+                  "label": "Společně",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "Tady začíná lepší večer.",
+                "detail": "Vyber činnost, která by vás skutečně bavila společně.",
+                "href": "/cs/world-of-possibilities/food-drink/#scene-51f2acd9b964abd3"
+              }
+            }
+          ],
+          "source": {
+            "route": "/for-humans/",
+            "dom": "template[data-fold-template='2']",
+            "legacyQuestion": "Ready to meet?",
+            "legacyTitle": "A better way to spend a spare evening.",
+            "legacyExplanation": "Find a question, an activity or somebody who wants to play.",
+            "legacyExplore": "/for-humans/something-to-do/",
+            "legacyScenario": {
+              "id": "oz:activity:brew-coffee-together",
+              "href": "/world-of-possibilities/food-drink/#scene-51f2acd9b964abd3",
+              "label": "A coffee obsessive who lets you taste the difference.",
+              "anchor": "scene-51f2acd9b964abd3"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "your-choice",
+      "label": "Sdílej po svém",
+      "headline": [
+        "Ukaž svou stránku",
+        "která se sem hodí."
+      ],
+      "skin": "soft",
+      "description": "Rozhodni, která Persona a které údaje jsou pro setkání důležité.",
+      "explore": {
+        "href": "/cs/for-humans/your-choice/",
+        "label": "Prozkoumej, co sdílíš"
+      },
+      "scenarios": [
+        {
+          "id": "your-choice-illustration",
+          "label": "Začni, aniž bys všem musel říkat všechno.",
+          "scope": "concept",
+          "map": 0,
+          "context": "Vyber, co je pro tohle setkání důležité",
+          "topic": {
+            "id": "oz:activity:share-an-awkward-silence",
+            "label": "Sdílet trapné ticho",
+            "href": "/cs/opportunities/feel-good-together/quiet-company/#scene-223a5cb5f33c4cdd"
+          },
+          "identities": [
+            "soft"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "person",
+              "label": "Jeden člověk",
+              "x": 50,
+              "y": 14
+            },
+            {
+              "id": "active",
+              "kind": "persona",
+              "label": "Persona pro klidnou společnost",
+              "x": 22,
+              "y": 48
+            },
+            {
+              "id": "other",
+              "kind": "persona",
+              "label": "Jiná stránka tebe",
+              "x": 79,
+              "y": 47
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Tichá společnost",
+              "x": 24,
+              "y": 80,
+              "href": "/cs/opportunities/feel-good-together/quiet-company/#scene-223a5cb5f33c4cdd"
+            },
+            {
+              "id": "peer",
+              "kind": "person",
+              "label": "Jeden člověk, s nímž se můžeš spojit",
+              "x": 76,
+              "y": 81
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "active",
+              "label": "Tvoje volba",
+              "state": "match"
+            },
+            {
+              "from": "you",
+              "to": "other",
+              "label": "Oddělený kontext",
+              "state": "possible"
+            },
+            {
+              "from": "active",
+              "to": "topic",
+              "label": "Co sdílíš",
+              "state": "match"
+            },
+            {
+              "from": "topic",
+              "to": "peer",
+              "label": "Společný důvod",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "Příjemné ticho.",
+            "detail": "Potkej někoho, kdo se nebude snažit hned přerušit ticho.",
+            "href": "/cs/opportunities/feel-good-together/quiet-company/#scene-223a5cb5f33c4cdd"
+          },
+          "notes": [
+            "Člověk, který nespěchá zaplnit ticho."
+          ],
+          "stages": [
+            {
+              "id": "choose",
+              "label": "Vyber Personu",
+              "nodes": [
+                {
+                  "id": "you",
+                  "kind": "person",
+                  "label": "Jeden člověk",
+                  "x": 50,
+                  "y": 14
+                },
+                {
+                  "id": "active",
+                  "kind": "persona",
+                  "label": "Persona pro klidnou společnost",
+                  "x": 22,
+                  "y": 48
+                },
+                {
+                  "id": "other",
+                  "kind": "persona",
+                  "label": "Jiná stránka tebe",
+                  "x": 79,
+                  "y": 47
+                }
+              ],
+              "edges": [
+                {
+                  "from": "you",
+                  "to": "active",
+                  "label": "Tvoje volba",
+                  "state": "match"
+                },
+                {
+                  "from": "you",
+                  "to": "other",
+                  "label": "Oddělený kontext",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Jeden člověk, oddělené kontexty.",
+                "detail": "Zvol Personu, která se hodí k setkání."
+              }
+            },
+            {
+              "id": "share",
+              "label": "Vyber, co sdílet",
+              "nodes": [
+                {
+                  "id": "you",
+                  "kind": "person",
+                  "label": "Jeden člověk",
+                  "x": 50,
+                  "y": 14
+                },
+                {
+                  "id": "active",
+                  "kind": "persona",
+                  "label": "Persona pro klidnou společnost",
+                  "x": 22,
+                  "y": 48
+                },
+                {
+                  "id": "other",
+                  "kind": "persona",
+                  "label": "Jiná stránka tebe",
+                  "x": 79,
+                  "y": 47
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Tichá společnost",
+                  "x": 24,
+                  "y": 80,
+                  "href": "/cs/opportunities/feel-good-together/quiet-company/#scene-223a5cb5f33c4cdd"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "you",
+                  "to": "active",
+                  "label": "Tvoje volba",
+                  "state": "match"
+                },
+                {
+                  "from": "you",
+                  "to": "other",
+                  "label": "Oddělený kontext",
+                  "state": "possible"
+                },
+                {
+                  "from": "active",
+                  "to": "topic",
+                  "label": "Co sdílíš",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "Drž se toho podstatného.",
+                "detail": "Sdílej souvislosti, které k tomuto setkání patří."
+              }
+            },
+            {
+              "id": "meet",
+              "label": "Důvod se potkat",
+              "nodes": [
+                {
+                  "id": "you",
+                  "kind": "person",
+                  "label": "Jeden člověk",
+                  "x": 50,
+                  "y": 14
+                },
+                {
+                  "id": "active",
+                  "kind": "persona",
+                  "label": "Persona pro klidnou společnost",
+                  "x": 22,
+                  "y": 48
+                },
+                {
+                  "id": "other",
+                  "kind": "persona",
+                  "label": "Jiná stránka tebe",
+                  "x": 79,
+                  "y": 47
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Tichá společnost",
+                  "x": 24,
+                  "y": 80,
+                  "href": "/cs/opportunities/feel-good-together/quiet-company/#scene-223a5cb5f33c4cdd"
+                },
+                {
+                  "id": "peer",
+                  "kind": "person",
+                  "label": "Jeden člověk, s nímž se můžeš spojit",
+                  "x": 76,
+                  "y": 81
+                }
+              ],
+              "edges": [
+                {
+                  "from": "you",
+                  "to": "active",
+                  "label": "Tvoje volba",
+                  "state": "match"
+                },
+                {
+                  "from": "you",
+                  "to": "other",
+                  "label": "Oddělený kontext",
+                  "state": "possible"
+                },
+                {
+                  "from": "active",
+                  "to": "topic",
+                  "label": "Co sdílíš",
+                  "state": "match"
+                },
+                {
+                  "from": "topic",
+                  "to": "peer",
+                  "label": "Společný důvod",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "Příjemné ticho.",
+                "detail": "Potkej někoho, kdo se nebude snažit hned přerušit ticho.",
+                "href": "/cs/opportunities/feel-good-together/quiet-company/#scene-223a5cb5f33c4cdd"
+              }
+            }
+          ],
+          "source": {
+            "route": "/for-humans/",
+            "dom": "template[data-fold-template='3']",
+            "legacyQuestion": "Can you begin today?",
+            "legacyTitle": "Start without telling the world everything.",
+            "legacyExplanation": "Decide which Persona and which details are relevant to the encounter.",
+            "legacyExplore": "/for-humans/your-choice/",
+            "legacyScenario": {
+              "id": "oz:activity:share-an-awkward-silence",
+              "href": "/opportunities/feel-good-together/quiet-company/#scene-223a5cb5f33c4cdd",
+              "label": "A person who doesn't rush to fill the quiet.",
+              "anchor": "scene-223a5cb5f33c4cdd"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "timing": {
+    "scenarioMs": 2000,
+    "propositionMs": 6000
+  }
+}

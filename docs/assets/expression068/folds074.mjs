@@ -1,4 +1,8 @@
+import {createLanes,initialSnapshot,registerSnapshot,webVisible,randomInt} from "../home-master-001/creative088.mjs";
 import {paintRide} from '../expression067/ride.mjs';
+import {stageFor} from '../../oz-031/oz-pnb-stage.mjs';
+import {composeDetail} from '../discovery106/detail.mjs';
+import {measureVariants} from '../discovery106/spatial.mjs';
 
 function shuffled(values) {
   const deck = [...values];
@@ -86,10 +90,11 @@ function conveyor(nav) {
 }
 
 /** Native host adapter. The same DOM/resources work without any OZ globals. */
-export default function mount({document:scope, signal} = {}) {
+export default async function mount({document:scope, signal} = {}) {
   const cover = scope?.querySelector('.ex-scene');
   if (!cover || cover.dataset.exReady) return;
   cover.dataset.exReady = 'true';
+  const root=cover.closest('.ex-viewport-page');
   const doc = cover.ownerDocument, view = doc.defaultView;
   const fields = JSON.parse(cover.querySelector('.ex-data').textContent);
   const ticker = cover.querySelector('.ex-ticker');
@@ -97,16 +102,27 @@ export default function mount({document:scope, signal} = {}) {
   const refresh = cover.querySelector('.ex-refresh');
   const canvas = cover.querySelector('.ex-ride'), ctx = canvas?.getContext('2d');
   const media = view.matchMedia('(prefers-reduced-motion: reduce)');
-  const rail = conveyor(ticker), timers = new Set();
+  const timers=new Set();
+  let saveSnapshot=()=>{},suspended=false;
+  const restoration=initialSnapshot(root);
+  const code=({"il-he":"he","global-ru":"ru","jp-ja":"ja","global-zh-hans":"zh","kr-ko":"ko","global-es":"es","br-pt":"pt","in-hi":"hi"})[fields.edition]||fields.edition;
+  const path='/assets/home-master-001/'+code+'.json';
+  const response=await fetch(globalThis.ozShipping?.url('web',path)||path,{signal,credentials:'same-origin'});
+  if(!response.ok)throw Error('Creative catalog unavailable');
+  const master=await response.json();if(signal?.aborted||!cover.isConnected)return;
+  const lanes=createLanes(cover,master,{signal,active:()=>fields.id,enabled:()=>!suspended});
+  cover.querySelector('.ex-refresh')?.after(button);button.classList.add('oz088-detail-pause');ticker.hidden=true;
+  const rail={mode(){},advance(){},fill(){}};
   let paused=false, hover=false, touched=false, pointer=false, inView=true;
-  let previous=0, lastDraw=0, runTime=0, raf=0, resizeFrame=0, width=0, height=0, lastMeasure="", takes=0;
+  let previous=0, lastDraw=0, runTime=0, raf=0, resizeFrame=0, width=0, height=0, lastMeasure="", openingKey="", takes=0;
   const encounter = cover.nextElementSibling;
-  const groups = [cover, encounter].filter(Boolean);
+  const composition=composeDetail(cover,encounter,{signal});
+  const groups = composition?[cover]:[cover, encounter].filter(Boolean);
   const visibleGroups = new Set([cover]);
-  const interval = () => 3000 + Math.random() * 4000;
+  const interval=key=>['slogans','interpretations','thoughts','echo'].includes(key)?1000:2000;
   const lists = groups.flatMap(group => [...group.querySelectorAll('[data-ex-text]')].map(node => {
     const key = node.dataset.exText;
-    return {key, period:interval(), elapsed:0, hover:false, node, group,
+    return {key, period:interval(key), elapsed:0, hover:false, node, group,
       source:key==='echo'?'thoughts':key, deck:[]};
   }));
   function listen(target,type,listener,options={}) {
@@ -119,64 +135,95 @@ export default function mount({document:scope, signal} = {}) {
   const fixedText = new Set([...cover.querySelectorAll('.ex-name,.ex-origin,.ex-headline,.ex-definition')].map(n=>n.textContent.trim()));
   function next(entry) {
     if(!entry.deck.length)entry.deck=shuffled(fields[entry.source]);
-    const visible = new Set([...fixedText, ...lists.flatMap(e=>[e.node.textContent.trim(), e.pendingValue])]);
+    const visible = new Set([...fixedText,cover.querySelector('.oz106-demo-echo')?.textContent.trim(), ...lists.flatMap(e=>[e.node.textContent.trim(), e.pendingValue])]);
     let i=entry.deck.findIndex(t=>!visible.has(t));
     if(i<0){entry.deck=shuffled(fields[entry.source]);i=entry.deck.findIndex(t=>!visible.has(t));}
     return entry.deck.splice(Math.max(0,i),1)[0] || entry.node.textContent;
   }
   function replace(entry,manual=false) {
     const value=next(entry);
-    const generation=(entry.generation||0)+1;entry.generation=generation;
-    entry.pendingValue=value;
-    entry.elapsed=0;
-    entry.period=interval();
-    if(media.matches || paused || manual){entry.node.textContent=value;entry.pendingValue=null;entry.node.classList.remove('ex-changing');return;}
-    entry.node.classList.add('ex-changing');
-    later(()=>{if(entry.generation!==generation)return;entry.node.textContent=value;entry.pendingValue=null;entry.node.classList.remove('ex-changing');},200);
+    entry.elapsed=0;entry.period=interval(entry.key);
+    entry.node.textContent=value;entry.pendingValue=null;entry.node.classList.remove('ex-changing');saveSnapshot();
   }
+
   function measureCopy() {
     // Reserve the actual tallest variant at this width. Reading never jumps on rotation.
-    for(const entry of lists){
-      if(!entry.node || !entry.node.clientWidth)continue;
-      const probe=entry.node.cloneNode(false);
-      probe.removeAttribute('data-ex-text');
-      probe.setAttribute('aria-hidden','true');
-      probe.style.cssText='position:absolute!important;visibility:hidden!important;pointer-events:none!important;min-height:0!important;height:auto!important;max-height:none!important;inset:0 auto auto 0!important;width:'+entry.node.clientWidth+'px!important;margin:0!important;transform:none!important;';
-      entry.node.parentElement.append(probe);
-      let max=0;
-      for(const value of fields[entry.source]){probe.textContent=value;max=Math.max(max,probe.offsetHeight);}
-      probe.remove();
-      entry.node.style.minHeight=Math.ceil(max)+'px';
-    }
+    for(const entry of lists)measureVariants(entry.node,fields[entry.source],{reserve:true});
   }
   function paint(seconds) {
     if(!ctx || !width || !height)return;
     ctx.clearRect(0,0,width,height);
     paintRide(ctx,fields.recipe,width,height,seconds,.9);
   }
-  function fitOpening() {
+  function fitOpening(protect=false) {
     const page=cover.closest('.ex-viewport-page');
     if(!page)return;
-    const header=page.querySelector('header.oz-mast'),crumb=header?.querySelector('.ex-breadcrumb');
+    // The host retains the mast outside the route canvas. Resolve the live mast
+    // on each fit; a staged route's temporary header is never layout authority.
+    const header=doc.querySelector('body > [data-oz-pnb]') || page.querySelector('header.oz-mast');
+    const crumb=header?.querySelector('.ex-breadcrumb');
     const identity=cover.querySelector('.ex-identity'),slot=cover.querySelector('.ex-identity-slot');
     if(!identity||!slot||!header||!slot.clientWidth)return;
     const style=view.getComputedStyle(cover),color=style.getPropertyValue('--ex-ink').trim(),paper=style.getPropertyValue('--ex-paper').trim();
     if(color){page.style.setProperty('--ex-breadcrumb-ink',color);page.style.setProperty('--ex-cont-ink',color);}
     if(paper){page.style.setProperty('--ex-header-shadow',paper);page.style.setProperty('--ex-cont-paper',paper);}
-    const sceneTop=cover.getBoundingClientRect().top;
+    const sceneTop=cover.getBoundingClientRect().top+view.scrollY;
     const safe=Math.ceil(Math.max(header.getBoundingClientRect().bottom,crumb?.getBoundingClientRect().bottom||0)-sceneTop+16);
     page.style.setProperty('--ex-header-safe',Math.max(66,safe)+'px');
-    const mobile=view.innerWidth<=700;
+    const mobile=view.innerWidth<=760;
+    const viewportKey=view.innerWidth+'x'+view.innerHeight;
+    if(viewportKey!==openingKey){openingKey=viewportKey;slot.style.removeProperty('--oz106-art-min');}
     identity.style.setProperty('--ex-fit-scale','1');
     identity.style.setProperty('--ex-fit-x','0px');identity.style.setProperty('--ex-fit-y','0px');
     const bounds=slot.getBoundingClientRect();
     // Title, emoji and both caption lines share a single rotation. Fit their actual
     // painted rectangles, including the reserved longest slogan, into their slot.
-    const rects=[...identity.querySelectorAll('.ex-name,.ex-name > span,.ex-scene-emoji,.ex-origin,.ex-slogan')].map(n=>n.getBoundingClientRect());
-    const left=Math.min(...rects.map(r=>r.left))-bounds.left,right=Math.max(...rects.map(r=>r.right))-bounds.left;
-    const top=Math.min(...rects.map(r=>r.top))-bounds.top,bottom=Math.max(...rects.map(r=>r.bottom))-bounds.top;
-    const w=Math.max(1,right-left),h=Math.max(1,bottom-top),pad=mobile?7:12;
-    const scale=Math.min(1,Math.max(1,bounds.width-2*pad)/w,mobile?1:Math.max(1,bounds.height-2*pad)/h);
+    const pad=mobile?7:12,name=identity.querySelector('.ex-name');
+    const geometry=()=>{
+      const rects=[...identity.querySelectorAll('.ex-name,.ex-name > span,.ex-scene-emoji,.ex-origin,.ex-slogan')].map(n=>n.getBoundingClientRect());
+      const left=Math.min(...rects.map(r=>r.left))-bounds.left,right=Math.max(...rects.map(r=>r.right))-bounds.left;
+      const top=Math.min(...rects.map(r=>r.top))-bounds.top,bottom=Math.max(...rects.map(r=>r.bottom))-bounds.top;
+      const w=Math.max(1,right-left),h=Math.max(1,bottom-top);
+      return {left,top,w,h,scale:Math.min(1,Math.max(1,bounds.width-2*pad)/w,mobile?1:Math.max(1,bounds.height-2*pad)/h)};
+    };
+    // Long, multi-line lettering yields space before its captions do. Preserve
+    // each creative face and angle while keeping the supporting copy readable.
+    name.style.removeProperty('font-size');
+    let box=geometry(),captionSize=Infinity;
+    if(composition){
+      captionSize=Math.min(...[...identity.querySelectorAll('.ex-origin,.ex-slogan')].map(n=>parseFloat(view.getComputedStyle(n).fontSize)));
+      const protectedScale=Math.min(1,Math.max(.88,15/captionSize));
+      if(box.scale<protectedScale){
+        let high=parseFloat(view.getComputedStyle(name).fontSize),low=Math.min(26,high);
+        name.style.setProperty('font-size',low+'px','important');
+        let smallest=geometry();
+        // After protecting the title's territory, a single enlarged translated
+        // phrase may still squeeze its captions. Its painted font sets the floor.
+        if(smallest.scale*captionSize<14&&slot.style.getPropertyValue('--oz106-art-min')){
+          const sole=name.children.length===1?name.firstElementChild:null;
+          const multiplier=sole?parseFloat(view.getComputedStyle(sole).fontSize)/low:1;
+          low=Math.min(26/Math.max(1,multiplier),high);
+          name.style.setProperty('font-size',low+'px','important');
+          smallest=geometry();
+        }
+        const achievable=Math.min(protectedScale,smallest.scale);
+        for(let i=0;i<8;i++){
+          const size=(low+high)/2;
+          name.style.setProperty('font-size',size+'px','important');
+          if(geometry().scale>=achievable-.00001)low=size;else high=size;
+        }
+        name.style.setProperty('font-size',low.toFixed(2)+'px','important');
+        box=geometry();
+      }
+    }
+    const {left,top,h,scale}=box;
+    // When a long translation would crush the complete lockup, protect its
+    // territory and let the existing density fitter give supporting text room.
+    // This fallback stays stable until the viewport changes.
+    if(protect&&composition&&!mobile&&view.innerHeight>560&&captionSize*scale<14&&
+       !slot.style.getPropertyValue('--oz106-art-min')){
+      slot.style.setProperty('--oz106-art-min','270px');lastMeasure='';queueResize();
+    }
     const used=h*scale;
     if(mobile){const height=Math.ceil(used+2*pad);if(slot.style.getPropertyValue('--ex-identity-height')!==height+'px')slot.style.setProperty('--ex-identity-height',height+'px');}
     const dx=pad-left*scale;
@@ -185,7 +232,9 @@ export default function mount({document:scope, signal} = {}) {
     identity.style.setProperty('--ex-fit-x',dx.toFixed(2)+'px');identity.style.setProperty('--ex-fit-y',dy.toFixed(2)+'px');
   }
   function resize() {
-    if(!cover.isConnected)return;
+    // Shadow staging is for readiness only. Its inherited styles and header are
+    // not the visible viewport; do not carry its measurements into the canvas.
+    if(!cover.isConnected || stageFor(cover) || cover.closest('[hidden]'))return;
     const box=canvas.getBoundingClientRect();
     width=Math.round(box.width);height=Math.round(box.height);
     const scale=Math.min(view.devicePixelRatio||1,1.5);
@@ -198,19 +247,20 @@ export default function mount({document:scope, signal} = {}) {
       paint(runTime/1000);
     }
     rail.fill();
-    const measureKey=cover.clientWidth+'x'+view.innerHeight;
-    if(measureKey!==lastMeasure){lastMeasure=measureKey;measureCopy();}
     fitOpening();
+    const measureKey=cover.clientWidth+'x'+view.innerHeight+'x'+root.style.getPropertyValue('--ex-header-safe');
+    if(measureKey!==lastMeasure){lastMeasure=measureKey;composition?.fit(fields,lists,true);measureCopy();}
+    fitOpening(true);
   }
   function rotate(delta) {
     if(pointer || !view.getSelection()?.isCollapsed)return;
     for(const entry of lists){
-      if(entry.hover || !visibleGroups.has(entry.group) || entry.node.closest("details:not([open])"))continue;
+      if(!visibleGroups.has(entry.group) || entry.node.closest("details:not([open])"))continue;
       entry.elapsed+=delta;
       if(entry.elapsed>=entry.period)replace(entry);
     }
   }
-  function moving(){return cover.isConnected && !doc.hidden && inView && !media.matches && !paused && !signal?.aborted;}
+  function moving(){return !suspended && webVisible(cover) && inView && !media.matches && !paused && !signal?.aborted;}
   function schedule(){if(!raf && moving())raf=view.requestAnimationFrame(tick);}
   function tick(time){
     raf=0;
@@ -232,7 +282,7 @@ export default function mount({document:scope, signal} = {}) {
     if(raf)view.cancelAnimationFrame(raf);
     raf=0;previous=0;
     rail.mode(!media.matches);
-    button.hidden=media.matches;
+    button.hidden=false;
     cover.toggleAttribute('data-ex-paused',paused||media.matches||doc.hidden||!inView);
     if(!moving()){
       timers.forEach(id=>view.clearTimeout(id));timers.clear();
@@ -246,13 +296,13 @@ export default function mount({document:scope, signal} = {}) {
     button.setAttribute('aria-pressed',String(paused));
     button.setAttribute('aria-label',paused?fields.controls.resume:fields.controls.pause);
     button.firstElementChild.textContent=paused?'▷':'Ⅱ';
-    restart();
+    restart();saveSnapshot();
   });
   refresh.hidden=false;
   // The website supplies its native micro-demo adapter. Other hosts get the
   // same local behavior here, without importing any website or client state.
   if(!view.OZTraining){
-    for(const demo of cover.querySelectorAll('.ex-demo')){
+    for(const demo of root.querySelectorAll('.ex-demo')){
       const choices=[...demo.querySelectorAll('[data-oz33-option]')];
       const output=demo.querySelector('[data-oz33-explanation]');
       const choose=selected=>{choices.forEach(choice=>choice.setAttribute('aria-pressed',String(choice===selected)));output.textContent=selected.dataset.explanation;};
@@ -282,11 +332,6 @@ export default function mount({document:scope, signal} = {}) {
     listen(entry.node,'pointerenter',e=>{if(e.pointerType!=='touch')entry.hover=true;});
     listen(entry.node,'pointerleave',()=>{entry.hover=false;});
   }
-  const frame=ticker.querySelector('.ex-ticker-window');
-  listen(frame,'focusin',e=>{if(!media.matches && e.target.matches(':focus-visible') && ticker.hasAttribute('data-animated'))rail.mode(false);});
-  listen(frame,'focusout',e=>{
-    if(!media.matches && !frame.contains(e.relatedTarget))queueMicrotask(()=>{if(!signal?.aborted && !frame.contains(doc.activeElement))rail.mode(true);});
-  });
   listen(doc,'visibilitychange',restart);listen(media,'change',restart);
   const visibility=new IntersectionObserver(entries=>{
     for(const entry of entries){
@@ -304,14 +349,44 @@ export default function mount({document:scope, signal} = {}) {
   // Defer sizing writes beyond the ResizeObserver delivery cycle. In particular,
   // late typeface metrics can change the intrinsic height of the title's own slot.
   const size=new ResizeObserver(queueResize);
-  size.observe(canvas);size.observe(frame);size.observe(cover.querySelector('.ex-identity-slot'));
+  size.observe(canvas);size.observe(cover.querySelector('.ex-identity-slot'));
+  let measuredHeader=null;
+  function committedGeometry() {
+    if(stageFor(cover) || signal?.aborted || !cover.isConnected)return;
+    const header=doc.querySelector('body > [data-oz-pnb]') || root.querySelector('header.oz-mast');
+    if(header!==measuredHeader){
+      if(measuredHeader)size.unobserve(measuredHeader);
+      measuredHeader=header;if(header)size.observe(header);
+    }
+    lastMeasure='';queueResize();
+  }
+  function bindLaneFrame(frame) {
+    if(signal?.aborted)return;
+    listen(frame,'focusin',e=>{if(!media.matches && e.target.matches(':focus-visible') && ticker.hasAttribute('data-animated'))rail.mode(false);});
+    listen(frame,'focusout',e=>{
+      if(!media.matches && !frame.contains(e.relatedTarget))queueMicrotask(()=>{if(!signal?.aborted && !frame.contains(doc.activeElement))rail.mode(true);});
+    });
+    size.observe(frame);
+  }
+  if(lanes.onRoot)lanes.onRoot(bindLaneFrame);else bindLaneFrame(lanes.root);
   listen(view,'resize',queueResize);
+  // Emitted by direct, ticker and history navigation after the visible canvas
+  // and persistent mast have been committed. The frame follows scroll restore.
+  listen(view,'oz:website-position',committedGeometry);
   if(view.visualViewport)listen(view.visualViewport,'resize',queueResize);
   doc.fonts?.ready.then(()=>{if(!signal?.aborted && cover.isConnected){lastMeasure="";queueResize();}});
   signal?.addEventListener('abort',()=>{
     view.cancelAnimationFrame(raf);view.cancelAnimationFrame(resizeFrame);timers.forEach(id=>view.clearTimeout(id));
     visibility.disconnect();size.disconnect();delete cover.dataset.exReady;
   },{once:true});
-  restart();resize();
+  function snapshot(){return {kind:'detail',id:fields.id,paused,texts:lists.map(e=>e.node.textContent)};}
+  function syncPause(){button.setAttribute('aria-pressed',String(paused));button.setAttribute('aria-label',paused?fields.controls.resume:fields.controls.pause);button.firstElementChild.textContent=paused?'▷':'Ⅱ';}
+  function restore(state){if(state?.kind!=='detail'||state.id!==fields.id||state.texts?.length!==lists.length)return false;paused=Boolean(state.paused);for(let i=0;i<lists.length;i++){const e=lists[i];if(fields[e.source].includes(state.texts[i]))e.node.textContent=state.texts[i];e.elapsed=0;e.deck=shuffled(fields[e.source]);}syncPause();restart();return true;}
+  function fresh(){paused=false;for(const e of lists){e.deck=[];replace(e,true);e.elapsed=randomInt(Math.max(1,e.period/3));}lanes.reset();syncPause();restart();}
+  function surface(isWeb){suspended=!isWeb;restart();}
+  saveSnapshot=registerSnapshot(root,signal,snapshot,restore,fresh,surface);
+  if(!restore(restoration))fresh();
+  cover.dataset.oz088Ready='true';restart();committedGeometry();resize();saveSnapshot();
 }
-/* OZ resource 074 */
+
+/* OZ resource 106 */

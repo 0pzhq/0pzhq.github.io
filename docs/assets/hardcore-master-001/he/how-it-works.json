@@ -1,0 +1,1188 @@
+{
+  "id": "how-it-works",
+  "route": "/he/how-it-works/",
+  "label": "איך זה עובד",
+  "propositions": [
+    {
+      "id": "reason",
+      "label": "למצוא סיבה",
+      "headline": [
+        "להתחיל ממשהו",
+        "שאתם רוצים לעשות."
+      ],
+      "description": "נושא הוא נקודת התחלה משותפת. בחרו פעילות, שאלה או משהו ששווה להציע.",
+      "skin": "exploring",
+      "explore": {
+        "href": "/he/how-it-works/choose-a-topic/",
+        "label": "לראות איך בוחרים נושא"
+      },
+      "scenarios": [
+        {
+          "id": "reason-example",
+          "label": "למצוא סיבה להיפגש.",
+          "scope": "concept",
+          "map": 0,
+          "context": "איפה מתחילים?",
+          "identities": [
+            "exploring"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "אתם",
+              "x": 18,
+              "y": 29
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "שחמט",
+              "x": 51,
+              "y": 79,
+              "href": "/app/?topic=oz%3Aactivity%3Aplay-chess"
+            },
+            {
+              "id": "move",
+              "kind": "action",
+              "label": "לבחור נושא",
+              "x": 50,
+              "y": 39,
+              "href": "/he/how-it-works/choose-a-topic/"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "שחקן שחמט נוסף",
+              "x": 81,
+              "y": 29
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "move",
+              "state": "possible"
+            },
+            {
+              "from": "move",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "משחק ראשון עם מישהו שרוצה משחק שני.",
+            "detail": "בחרו משהו שאתם אוהבים, צריכים, רוצים להציע או רוצים לעשות.",
+            "href": "/he/world-of-possibilities/games-hobbies/#scene-8933bccc2ac739d1"
+          },
+          "source": {
+            "html": "/how-it-works/index.html #home-hardcore",
+            "point": "0",
+            "question": "Where do you start?",
+            "heading": "Find a reason to meet.",
+            "subtitle": "A new possibility.",
+            "panelText": "Choose something you like, need, want to offer or want to do.",
+            "explore": "/how-it-works/choose-a-topic/",
+            "originalTopicId": "oz:activity:play-chess",
+            "originalPossibility": "A first game with someone who wants a second.",
+            "originalPossibilityHref": "/world-of-possibilities/games-hobbies/#scene-8933bccc2ac739d1"
+          },
+          "topic": "oz:activity:play-chess",
+          "stages": [
+            {
+              "id": "name-a-reason",
+              "label": "לבחור משהו שאתם אוהבים",
+              "nodes": [
+                {
+                  "id": "you",
+                  "kind": "participant",
+                  "label": "אתם",
+                  "x": 18,
+                  "y": 29
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "שחמט",
+                  "x": 51,
+                  "y": 79,
+                  "href": "/app/?topic=oz%3Aactivity%3Aplay-chess"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "you",
+                  "to": "topic",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "נושא נותן לרעיון שם.",
+                "href": "/app/?topic=oz%3Aactivity%3Aplay-chess"
+              },
+              "durationMs": 2200
+            },
+            {
+              "id": "find-the-topic",
+              "label": "למצוא את הנושא המתאים",
+              "nodes": [
+                {
+                  "id": "you",
+                  "kind": "participant",
+                  "label": "אתם",
+                  "x": 18,
+                  "y": 29
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "שחמט",
+                  "x": 51,
+                  "y": 79,
+                  "href": "/app/?topic=oz%3Aactivity%3Aplay-chess"
+                },
+                {
+                  "id": "move",
+                  "kind": "action",
+                  "label": "לבחור נושא",
+                  "x": 50,
+                  "y": 39,
+                  "href": "/he/how-it-works/choose-a-topic/"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "you",
+                  "to": "move",
+                  "state": "possible"
+                },
+                {
+                  "from": "move",
+                  "to": "topic",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "לפתוח שחמט כשמתחשק לכם משחק.",
+                "href": "/app/?topic=oz%3Aactivity%3Aplay-chess"
+              },
+              "durationMs": 2200
+            },
+            {
+              "id": "someone-wants-a-game",
+              "label": "מפגש אפשרי",
+              "nodes": [
+                {
+                  "id": "you",
+                  "kind": "participant",
+                  "label": "אתם",
+                  "x": 18,
+                  "y": 29
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "שחמט",
+                  "x": 51,
+                  "y": 79,
+                  "href": "/app/?topic=oz%3Aactivity%3Aplay-chess"
+                },
+                {
+                  "id": "move",
+                  "kind": "action",
+                  "label": "לבחור נושא",
+                  "x": 50,
+                  "y": 39,
+                  "href": "/he/how-it-works/choose-a-topic/"
+                },
+                {
+                  "id": "other",
+                  "kind": "participant",
+                  "label": "שחקן שחמט נוסף",
+                  "x": 81,
+                  "y": 29
+                }
+              ],
+              "edges": [
+                {
+                  "from": "you",
+                  "to": "move",
+                  "state": "possible"
+                },
+                {
+                  "from": "move",
+                  "to": "topic",
+                  "state": "possible"
+                },
+                {
+                  "from": "other",
+                  "to": "topic",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "משחק ראשון עם מישהו שרוצה משחק שני.",
+                "detail": "בחרו משהו שאתם אוהבים, צריכים, רוצים להציע או רוצים לעשות.",
+                "href": "/he/world-of-possibilities/games-hobbies/#scene-8933bccc2ac739d1"
+              },
+              "durationMs": 2200
+            }
+          ]
+        },
+        {
+          "id": "spark-5",
+          "label": "למצוא שותף לטניס",
+          "scope": "concept",
+          "map": 1,
+          "context": "עוד סיבה להיפגש",
+          "identities": [
+            "exploring"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "אתם",
+              "x": 19,
+              "y": 32,
+              "detail": "עוד סיבה להיפגש",
+              "identity": "exploring"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "למצוא שותף לטניס",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Afind-a-tennis-partner"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "שותף אפשרי",
+              "x": 81,
+              "y": 32,
+              "detail": "הם מחפשים את אותה פעילות."
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "מחבט פנוי הופך למפגש קבוע ביום ראשון.",
+            "href": "/app/?topic=oz%3Aactivity%3Afind-a-tennis-partner"
+          },
+          "source": {
+            "html": "/how-it-works/index.html#spark-5",
+            "topicId": "oz:activity:find-a-tennis-partner",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Afind-a-tennis-partner"
+          },
+          "topic": "oz:activity:find-a-tennis-partner"
+        }
+      ]
+    },
+    {
+      "id": "share",
+      "label": "להראות מה שמתאים",
+      "headline": [
+        "לתת למישהו לראות",
+        "לשם מה הגעתם."
+      ],
+      "description": "בחרו את הפרסונה ואת חלקי העניין, מצב הרוח או הכוונה שמתאימים לנושא הזה.",
+      "skin": "connecting",
+      "explore": {
+        "href": "/he/how-it-works/express-your-intention/",
+        "label": "לראות איך מבטאים כוונה"
+      },
+      "scenarios": [
+        {
+          "id": "share-example",
+          "label": "לספר לאחרים לשם מה הגעתם.",
+          "scope": "concept",
+          "map": 1,
+          "context": "מה תוכלו לשתף?",
+          "identities": [
+            "connecting"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "אתם",
+              "x": 18,
+              "y": 29
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "למצוא מייסד שותף",
+              "x": 51,
+              "y": 79,
+              "href": "/app/?topic=oz%3Aactivity%3Afind-a-cofounder"
+            },
+            {
+              "id": "move",
+              "kind": "action",
+              "label": "לבחור מה לבטא",
+              "x": 50,
+              "y": 39,
+              "href": "/he/how-it-works/express-your-intention/"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "שותף אפשרי לעשייה",
+              "x": 81,
+              "y": 29
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "move",
+              "state": "possible"
+            },
+            {
+              "from": "move",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "האדם שמבקש לראות את אב־הטיפוס שלכם.",
+            "detail": "הציגו את תחומי העניין, מצב הרוח או הכוונות הרלוונטיים שבחרתם לשתף.",
+            "href": "/he/opportunities/find-a-cofounder/#scene-048e27764636f34e"
+          },
+          "source": {
+            "html": "/how-it-works/index.html #home-hardcore",
+            "point": "1",
+            "question": "What can you share?",
+            "heading": "Let others know what you are there for.",
+            "subtitle": "A reason to meet.",
+            "panelText": "Show the relevant interests, mood or intentions you choose to share.",
+            "explore": "/how-it-works/express-your-intention/",
+            "originalTopicId": "oz:activity:find-a-cofounder",
+            "originalPossibility": "The person who asks to see your prototype.",
+            "originalPossibilityHref": "/opportunities/find-a-cofounder/#scene-048e27764636f34e",
+            "demo": "enrol",
+            "options": [
+              "OFF",
+              "ENROLLED"
+            ]
+          },
+          "topic": "oz:activity:find-a-cofounder",
+          "stages": [
+            {
+              "id": "participation-0",
+              "label": "כבוי",
+              "nodes": [
+                {
+                  "id": "you",
+                  "kind": "participant",
+                  "label": "אתם",
+                  "x": 18,
+                  "y": 29
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "למצוא מייסד שותף",
+                  "x": 51,
+                  "y": 79,
+                  "href": "/app/?topic=oz%3Aactivity%3Afind-a-cofounder"
+                },
+                {
+                  "id": "move",
+                  "kind": "action",
+                  "label": "לבחור מה לבטא",
+                  "x": 50,
+                  "y": 39,
+                  "href": "/he/how-it-works/express-your-intention/"
+                },
+                {
+                  "id": "other",
+                  "kind": "participant",
+                  "label": "שותף אפשרי לעשייה",
+                  "x": 81,
+                  "y": 29
+                }
+              ],
+              "edges": [
+                {
+                  "from": "you",
+                  "to": "move",
+                  "state": "possible"
+                },
+                {
+                  "from": "move",
+                  "to": "topic",
+                  "state": "possible"
+                },
+                {
+                  "from": "other",
+                  "to": "topic",
+                  "state": "blocked"
+                }
+              ],
+              "outcome": {
+                "title": "ההשתתפות נשארת כבויה.",
+                "detail": "לדוגמה: כשההשתתפות כבויה, אחרים לא יכולים לגלות זאת דרך הנושא הזה.",
+                "href": "/app/?topic=oz%3Aactivity%3Afind-a-cofounder"
+              },
+              "durationMs": 2200
+            },
+            {
+              "id": "participation-1",
+              "label": "הצטרפת",
+              "nodes": [
+                {
+                  "id": "you",
+                  "kind": "participant",
+                  "label": "אתם",
+                  "x": 18,
+                  "y": 29
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "למצוא מייסד שותף",
+                  "x": 51,
+                  "y": 79,
+                  "href": "/app/?topic=oz%3Aactivity%3Afind-a-cofounder"
+                },
+                {
+                  "id": "move",
+                  "kind": "action",
+                  "label": "לבחור מה לבטא",
+                  "x": 50,
+                  "y": 39,
+                  "href": "/he/how-it-works/express-your-intention/"
+                },
+                {
+                  "id": "other",
+                  "kind": "participant",
+                  "label": "שותף אפשרי לעשייה",
+                  "x": 81,
+                  "y": 29
+                }
+              ],
+              "edges": [
+                {
+                  "from": "you",
+                  "to": "move",
+                  "state": "possible"
+                },
+                {
+                  "from": "move",
+                  "to": "topic",
+                  "state": "possible"
+                },
+                {
+                  "from": "other",
+                  "to": "topic",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "אחרים יכולים לגלות את הביטוי הזה.",
+                "detail": "לדוגמה: השתתפות פעילה יכולה לחשוף את הביטוי שבחרתם לאנשים בנושא הזה.",
+                "href": "/app/?topic=oz%3Aactivity%3Afind-a-cofounder"
+              },
+              "durationMs": 2200
+            }
+          ]
+        },
+        {
+          "id": "spark-6",
+          "label": "ליצור קטע מוזיקלי יחד",
+          "scope": "concept",
+          "map": 2,
+          "context": "עוד סיבה להיפגש",
+          "identities": [
+            "connecting"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "אתם",
+              "x": 19,
+              "y": 32,
+              "detail": "עוד סיבה להיפגש",
+              "identity": "connecting"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "ליצור קטע מוזיקלי יחד",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Amake-a-track-together"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "שותף אפשרי",
+              "x": 81,
+              "y": 32,
+              "detail": "הם מחפשים את אותה פעילות."
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "שלחו את הפזמון הלא גמור למישהו ששומע בו קו בס.",
+            "href": "/app/?topic=oz%3Aactivity%3Amake-a-track-together"
+          },
+          "source": {
+            "html": "/how-it-works/index.html#spark-6",
+            "topicId": "oz:activity:make-a-track-together",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Amake-a-track-together"
+          },
+          "topic": "oz:activity:make-a-track-together"
+        }
+      ]
+    },
+    {
+      "id": "spot",
+      "label": "ליצור ספוט",
+      "headline": [
+        "לתת למישהו מקום",
+        "כדי למצוא את הרעיון."
+      ],
+      "description": "ספוט הוא הזמנה שאחרים יכולים לגלות. הוציאו לעולם משהו שאתם רוצים לעשות ותנו למישהו להחליט אם הוא מעוניין.",
+      "skin": "offering",
+      "explore": {
+        "href": "/he/how-it-works/create-a-spot/",
+        "label": "לראות איך יוצרים ספוט"
+      },
+      "scenarios": [
+        {
+          "id": "spot-example",
+          "label": "לתת למישהו סיבה למצוא אתכם.",
+          "scope": "concept",
+          "map": 2,
+          "context": "איך נפגשים?",
+          "identities": [
+            "organizing"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "אתם",
+              "x": 18,
+              "y": 29
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "ללמוד קסם",
+              "x": 51,
+              "y": 79,
+              "href": "/app/?topic=oz%3Aactivity%3Alearn-a-magic-trick"
+            },
+            {
+              "id": "move",
+              "kind": "action",
+              "label": "ליצור ספוט",
+              "x": 50,
+              "y": 39,
+              "href": "/he/how-it-works/create-a-spot/"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "מורה סבלני",
+              "x": 81,
+              "y": 29
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "move",
+              "state": "possible"
+            },
+            {
+              "from": "move",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "טריק אחד, מורה סבלני אחד, וחבר אחד נדהם.",
+            "detail": "הוציאו רעיון או פעילות אל העולם כספוט.",
+            "href": "/he/world-of-possibilities/a-world-of-play/#scene-d396acf614854a94"
+          },
+          "source": {
+            "html": "/how-it-works/index.html #home-hardcore",
+            "point": "2",
+            "question": "How do you meet?",
+            "heading": "Create a reason for someone to find you.",
+            "subtitle": "A different perspective.",
+            "panelText": "Put an idea or activity into the world as a Spot.",
+            "explore": "/how-it-works/create-a-spot/",
+            "originalTopicId": "oz:activity:learn-a-magic-trick",
+            "originalPossibility": "One trick, one patient teacher, one astonished friend later.",
+            "originalPossibilityHref": "/world-of-possibilities/a-world-of-play/#scene-d396acf614854a94"
+          },
+          "topic": "oz:activity:learn-a-magic-trick",
+          "stages": [
+            {
+              "id": "think-of-a-spot",
+              "label": "לבחור פעילות",
+              "nodes": [
+                {
+                  "id": "you",
+                  "kind": "participant",
+                  "label": "אתם",
+                  "x": 18,
+                  "y": 29
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "ללמוד קסם",
+                  "x": 51,
+                  "y": 79,
+                  "href": "/app/?topic=oz%3Aactivity%3Alearn-a-magic-trick"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "you",
+                  "to": "topic",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "להתחיל מטריק אחד שאתם רוצים ללמוד.",
+                "href": "/app/?topic=oz%3Aactivity%3Alearn-a-magic-trick"
+              },
+              "durationMs": 2200
+            },
+            {
+              "id": "place-the-invitation",
+              "label": "לאפשר לאחרים לגלות את הספוט",
+              "nodes": [
+                {
+                  "id": "you",
+                  "kind": "participant",
+                  "label": "אתם",
+                  "x": 18,
+                  "y": 29
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "ללמוד קסם",
+                  "x": 51,
+                  "y": 79,
+                  "href": "/app/?topic=oz%3Aactivity%3Alearn-a-magic-trick"
+                },
+                {
+                  "id": "move",
+                  "kind": "action",
+                  "label": "ליצור ספוט",
+                  "x": 50,
+                  "y": 39,
+                  "href": "/he/how-it-works/create-a-spot/"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "you",
+                  "to": "move",
+                  "state": "possible"
+                },
+                {
+                  "from": "move",
+                  "to": "topic",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "ליצור הזמנה לפעילות הזאת.",
+                "href": "/he/how-it-works/create-a-spot/"
+              },
+              "durationMs": 2200
+            },
+            {
+              "id": "spot-discovered",
+              "label": "מישהו מגלה את זה",
+              "nodes": [
+                {
+                  "id": "you",
+                  "kind": "participant",
+                  "label": "אתם",
+                  "x": 18,
+                  "y": 29
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "ללמוד קסם",
+                  "x": 51,
+                  "y": 79,
+                  "href": "/app/?topic=oz%3Aactivity%3Alearn-a-magic-trick"
+                },
+                {
+                  "id": "move",
+                  "kind": "action",
+                  "label": "ליצור ספוט",
+                  "x": 50,
+                  "y": 39,
+                  "href": "/he/how-it-works/create-a-spot/"
+                },
+                {
+                  "id": "other",
+                  "kind": "participant",
+                  "label": "מורה סבלני",
+                  "x": 81,
+                  "y": 29
+                }
+              ],
+              "edges": [
+                {
+                  "from": "you",
+                  "to": "move",
+                  "state": "possible"
+                },
+                {
+                  "from": "move",
+                  "to": "topic",
+                  "state": "possible"
+                },
+                {
+                  "from": "other",
+                  "to": "topic",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "טריק אחד, מורה סבלני אחד, וחבר אחד נדהם.",
+                "detail": "הוציאו רעיון או פעילות אל העולם כספוט.",
+                "href": "/he/world-of-possibilities/a-world-of-play/#scene-d396acf614854a94"
+              },
+              "durationMs": 2200
+            }
+          ]
+        },
+        {
+          "id": "spark-7",
+          "label": "להיפגש לקפה",
+          "scope": "concept",
+          "map": 3,
+          "context": "עוד סיבה להיפגש",
+          "identities": [
+            "organizing"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "אתם",
+              "x": 19,
+              "y": 32,
+              "detail": "עוד סיבה להיפגש",
+              "identity": "organizing"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "להיפגש לקפה",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Ameet-for-coffee"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "שותף אפשרי",
+              "x": 81,
+              "y": 32,
+              "detail": "הם מחפשים את אותה פעילות."
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "שיחה שזקוקה לכוס שנייה.",
+            "href": "/app/?topic=oz%3Aactivity%3Ameet-for-coffee"
+          },
+          "source": {
+            "html": "/how-it-works/index.html#spark-7",
+            "topicId": "oz:activity:meet-for-coffee",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Ameet-for-coffee"
+          },
+          "topic": "oz:activity:meet-for-coffee"
+        }
+      ]
+    },
+    {
+      "id": "connection",
+      "label": "להמשיך שיחה",
+      "headline": [
+        "מפגש מוצלח",
+        "יכול להמשיך."
+      ],
+      "description": "אם מצאתם מישהו שתרצו לפגוש, השתמשו בהיכרות. תוכלו להמשיך את השיחה כששניכם מוכנים.",
+      "skin": "soft",
+      "explore": {
+        "href": "/he/how-it-works/meet-and-continue/",
+        "label": "לראות איך נפגשים וממשיכים"
+      },
+      "scenarios": [
+        {
+          "id": "connection-example",
+          "label": "לתת למפגש טוב המשך.",
+          "scope": "concept",
+          "map": 3,
+          "context": "מה קורה אחר כך?",
+          "identities": [
+            "get-close"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "אתם",
+              "x": 18,
+              "y": 29
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "ליצור מגזין עצמאי קטן",
+              "x": 51,
+              "y": 79,
+              "href": "/app/?topic=oz%3Aactivity%3Amake-a-zine"
+            },
+            {
+              "id": "move",
+              "kind": "action",
+              "label": "להכיר בין אנשים",
+              "x": 50,
+              "y": 39,
+              "href": "/he/how-it-works/meet-and-continue/"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "מישהו עם אותה אובססיה",
+              "x": 81,
+              "y": 29
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "move",
+              "state": "possible"
+            },
+            {
+              "from": "move",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "מישהו שאומר שלאובססיה המוזרה שלכם מגיע גיליון ראשון.",
+            "detail": "כשאתם פוגשים מישהו מעניין, הציגו את עצמכם. שמרו על הקשר והמשיכו את השיחה כששניכם מוכנים.",
+            "href": "/he/world-of-possibilities/a-world-of-creation/#scene-391ba9125b7ada5c"
+          },
+          "source": {
+            "html": "/how-it-works/index.html #home-hardcore",
+            "point": "3",
+            "question": "What happens next?",
+            "heading": "Give a good encounter a future.",
+            "subtitle": "A place to begin.",
+            "panelText": "When you meet somebody interesting, make an introduction. Keep the connection and continue the conversation when both of you are ready.",
+            "explore": "/how-it-works/meet-and-continue/",
+            "originalTopicId": "oz:activity:make-a-zine",
+            "originalPossibility": "Someone who says your strange obsession deserves a first issue.",
+            "originalPossibilityHref": "/world-of-possibilities/a-world-of-creation/#scene-391ba9125b7ada5c"
+          },
+          "topic": "oz:activity:make-a-zine",
+          "stages": [
+            {
+              "id": "see-the-possibility",
+              "label": "לגלות מישהו",
+              "nodes": [
+                {
+                  "id": "you",
+                  "kind": "participant",
+                  "label": "אתם",
+                  "x": 18,
+                  "y": 29
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "ליצור מגזין עצמאי קטן",
+                  "x": 51,
+                  "y": 79,
+                  "href": "/app/?topic=oz%3Aactivity%3Amake-a-zine"
+                },
+                {
+                  "id": "other",
+                  "kind": "participant",
+                  "label": "מישהו עם אותה אובססיה",
+                  "x": 81,
+                  "y": 29
+                }
+              ],
+              "edges": [
+                {
+                  "from": "you",
+                  "to": "topic",
+                  "state": "possible"
+                },
+                {
+                  "from": "other",
+                  "to": "topic",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "לשניכם יש סיבה לשוחח.",
+                "href": "/app/?topic=oz%3Aactivity%3Amake-a-zine"
+              },
+              "durationMs": 2200
+            },
+            {
+              "id": "approach",
+              "label": "להכיר בין אנשים",
+              "nodes": [
+                {
+                  "id": "you",
+                  "kind": "participant",
+                  "label": "אתם",
+                  "x": 18,
+                  "y": 29
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "ליצור מגזין עצמאי קטן",
+                  "x": 51,
+                  "y": 79,
+                  "href": "/app/?topic=oz%3Aactivity%3Amake-a-zine"
+                },
+                {
+                  "id": "move",
+                  "kind": "action",
+                  "label": "להכיר בין אנשים",
+                  "x": 50,
+                  "y": 39,
+                  "href": "/he/how-it-works/meet-and-continue/"
+                },
+                {
+                  "id": "other",
+                  "kind": "participant",
+                  "label": "מישהו עם אותה אובססיה",
+                  "x": 81,
+                  "y": 29
+                }
+              ],
+              "edges": [
+                {
+                  "from": "you",
+                  "to": "move",
+                  "state": "possible"
+                },
+                {
+                  "from": "move",
+                  "to": "other",
+                  "state": "possible"
+                },
+                {
+                  "from": "other",
+                  "to": "topic",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "לפנות למישהו שמעניין אתכם.",
+                "href": "/he/how-it-works/meet-and-continue/"
+              },
+              "durationMs": 2200
+            },
+            {
+              "id": "continue",
+              "label": "שניהם בוחרים להמשיך",
+              "nodes": [
+                {
+                  "id": "you",
+                  "kind": "participant",
+                  "label": "אתם",
+                  "x": 18,
+                  "y": 29
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "ליצור מגזין עצמאי קטן",
+                  "x": 51,
+                  "y": 79,
+                  "href": "/app/?topic=oz%3Aactivity%3Amake-a-zine"
+                },
+                {
+                  "id": "move",
+                  "kind": "action",
+                  "label": "להכיר בין אנשים",
+                  "x": 50,
+                  "y": 39,
+                  "href": "/he/how-it-works/meet-and-continue/"
+                },
+                {
+                  "id": "other",
+                  "kind": "participant",
+                  "label": "מישהו עם אותה אובססיה",
+                  "x": 81,
+                  "y": 29
+                }
+              ],
+              "edges": [
+                {
+                  "from": "you",
+                  "to": "move",
+                  "state": "match"
+                },
+                {
+                  "from": "move",
+                  "to": "other",
+                  "state": "match"
+                },
+                {
+                  "from": "other",
+                  "to": "topic",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "מישהו שאומר שלאובססיה המוזרה שלכם מגיע גיליון ראשון.",
+                "detail": "כשאתם פוגשים מישהו מעניין, הציגו את עצמכם. שמרו על הקשר והמשיכו את השיחה כששניכם מוכנים.",
+                "href": "/he/world-of-possibilities/a-world-of-creation/#scene-391ba9125b7ada5c"
+              },
+              "durationMs": 2200
+            }
+          ]
+        },
+        {
+          "id": "spark-8",
+          "label": "להקים גינה קהילתית",
+          "scope": "concept",
+          "map": 0,
+          "context": "עוד סיבה להיפגש",
+          "identities": [
+            "get-close"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "אתם",
+              "x": 19,
+              "y": 32,
+              "detail": "עוד סיבה להיפגש",
+              "identity": "get-close"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "להקים גינה קהילתית",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Aplant-a-community-garden"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "שותף אפשרי",
+              "x": 81,
+              "y": 32,
+              "detail": "הם מחפשים את אותה פעילות."
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "חלקת אדמה משותפת, וקיץ אחד לגלות מה יצמח.",
+            "href": "/app/?topic=oz%3Aactivity%3Aplant-a-community-garden"
+          },
+          "source": {
+            "html": "/how-it-works/index.html#spark-8",
+            "topicId": "oz:activity:plant-a-community-garden",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Aplant-a-community-garden"
+          },
+          "topic": "oz:activity:plant-a-community-garden"
+        }
+      ]
+    }
+  ],
+  "timing": {
+    "scenarioMs": 2000,
+    "propositionMs": 6000
+  }
+}

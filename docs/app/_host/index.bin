@@ -1,6 +1,10 @@
 <!doctype html>
 <html lang="en" data-theme="dark">
   <head>
+<link rel="describedby" href="./llms.txt" type="text/plain">
+<link rel="describedby" href="https://github.com/0pzhq/oz-agent">
+<script id="oz-gtm-bootstrap" src="./assets/oz-analytics-087.js"></script>
+
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content" />
     <meta name="color-scheme" content="dark" />
@@ -19,12 +23,17 @@
     <link rel="stylesheet" data-oz-client-style href="./assets/ui-061.css">
       <link rel="stylesheet" data-oz-client-style href="./assets/client-fonts.css">
     <link rel="stylesheet" data-oz-client-style href="./assets/hud-068.css">
+    <link rel="stylesheet" data-oz-client-style href="./assets/client-polish-092.css">
+    <link rel="stylesheet" data-oz-client-style href="./assets/intro-polish-092.css">
+    <link rel="stylesheet" data-oz-client-style href="./assets/hud-ux-093.css">
+    <link rel="stylesheet" data-oz-client-style href="./assets/hud-094.css">
+    <link rel="stylesheet" data-oz-client-style href="./assets/hud-095.css">
   <script type="module" src="./_host/boot.mjs"></script>
   </head>
   <body>
     <div class="page">
       <div class="ambient-field" id="ambient-field" aria-hidden="true"><div class="ambient-grid"><div class="ambient-accent"></div></div></div>
-      <div class="device" id="device" inert>
+      <div class="device" id="device" data-oz-hud inert>
         <button id="memory-restore-result" type="button" class="oz-memory-warning" aria-label="Restore result. Dismiss" hidden></button>
         <output id="memory-warning" class="oz-memory-warning" role="alert" hidden></output>
         <header class="chrome" id="chrome">
@@ -43,7 +52,7 @@
               <span id="app-version" class="app-version" aria-label="Running version">OZ-CLIENT</span>
               <strong id="client-copy" role="status" hidden>[--COPY--]</strong>
             </div>
-            <button type="button" id="oz-hud-toggle" aria-pressed="false" title="Experimental fullscreen HUD" aria-label="Experimental fullscreen HUD">HUD</button>
+
           </div>
           <button
             aria-label="Switch local persona"
@@ -97,7 +106,8 @@
               <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m13 2-7 11h6l-1 9 7-12h-6z"/></svg>
               <span data-live-label="now" dir="auto">NOW</span>
             </button>
-            <div class="oz-live-destinations">
+            <button type="button" id="live-around-topics" data-go="#live/around" aria-pressed="false">AROUND YOU</button>
+<div class="oz-live-destinations">
               <button type="button" data-spot-mode="member"><span data-live-label="member" dir="auto">JOINED SPOTS</span></button>
               <button type="button" data-spot-mode="online"><span data-live-label="online" dir="auto">VISIBLE SPOTS</span></button>
               <button type="button" data-spot-mode="radar"><span data-live-label="radar" dir="auto">RADAR</span></button>
@@ -148,11 +158,14 @@
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12s3.6-6.3 9.5-6.3 9.5 6.3 9.5 6.3-3.6 6.3-9.5 6.3S2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.7"/></svg>
               </span>
 <div id="oz61-sort" role="group" aria-label="Sort topics" hidden><button type="button" data-nav-sort="activity" aria-pressed="false">ACTIVITY</button><button type="button" data-nav-sort="abc" aria-pressed="false">ABC</button></div>
+<button type="button" id="nav-all-topics" hidden aria-pressed="false">ALL</button>
 <button id="nav-active" type="button" aria-pressed="false"
               title="Show this Persona’s connected topics" hidden>ACTIVE</button>
+<button id="nav-around-topics" type="button" aria-pressed="false" hidden>AROUND YOU</button>
 </div>
 <nav id="breadcrumbs" aria-label="Navigator ancestors" hidden><div id="crumb-trail"></div></nav></div>
         </div>
+        <aside id="hud094-context-pins" hidden aria-live="off"></aside>
         <div id="app-update" class="app-update" hidden>
           <span id="app-update-label">An OZ update is ready.</span> <button type="button" id="app-update-reload">Reload</button>
         </div>
@@ -394,7 +407,7 @@
           <section id="spot-review" hidden aria-hidden="true"></section>
           <section id="spot-detail" class="topic-detail oz54-spot-detail" hidden>
             <div class="oz-spot-header">
-              <div class="oz54-spot-title"><h2 id="spot-name" dir="auto"></h2><span id="spot-pending" hidden role="status" aria-label="Publication pending"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 4h13l3 3v13H4zM8 4v6h8V4M8 20v-7h8v7"/></svg></span><span id="spot-visitors" hidden role="status" aria-live="polite"></span><span id="spot-members" hidden role="status" aria-live="polite"></span><button id="spot-update" type="button" hidden>EDIT</button><button id="spot-withdraw" type="button" aria-label="Leave Spot" title="Leave Spot" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7M14 10v7"/></svg></button><details id="spot-more" hidden><summary aria-label="More Spot actions">⋯</summary><button id="spot-delete" type="button" hidden>DELETE SPOT</button></details><span id="spot-eye" class="v9-topic-eye" role="img" aria-label="VISIT" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12s3.6-6.3 9.5-6.3 9.5 6.3 9.5 6.3-3.6 6.3-9.5 6.3S2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.7"/></svg></span></div>
+              <div class="oz54-spot-title"><h2 id="spot-name" dir="auto"></h2><span id="spot-pending" hidden role="status" aria-label="Publication pending"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 4h13l3 3v13H4zM8 4v6h8V4M8 20v-7h8v7"/></svg></span><span id="spot-visitors" hidden role="status" aria-live="polite"></span><span id="spot-members" hidden role="status" aria-live="polite"></span><button id="spot-update" type="button" hidden>EDIT</button><details id="spot-more" hidden><summary aria-label="More Spot actions">⋯</summary><button id="spot-delete" type="button" hidden>DELETE SPOT</button></details><span id="spot-eye" class="v9-topic-eye" role="img" aria-label="VISIT" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12s3.6-6.3 9.5-6.3 9.5 6.3 9.5 6.3-3.6 6.3-9.5 6.3S2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.7"/></svg></span><div id="oz082-spot-primary"><button id="spot-enrol" type="button" class="detail-enrol" aria-controls="enrol" hidden>JOIN SPOT</button><button id="spot-withdraw" type="button" aria-label="Leave Spot" title="Leave Spot" hidden>LEAVE SPOT</button></div></div>
               <div id="spot-last-seen" hidden></div>
               
               <button id="spot-retry" type="button" hidden>Retry</button>
@@ -465,10 +478,10 @@
               aria-label="Contextual activity filters"
             ></div>
           </div></div><div id="navigator-questions"></div>
-          <button type="button" class="context-action" id="savedButton">Saved</button>
-          <button type="button" id="nav-catalog">Catalog</button>
+          <div id="hud094-explore-actions"><button type="button" class="context-action" id="savedButton">Saved</button>
+          <button type="button" id="nav-catalog">Catalog</button></div>
         </nav>
-          <div id="spot-gamebar" role="group" aria-label="Spot controls" hidden><div id="spot-actions" role="group" aria-label="Spot sharing" hidden><button id="spot-share" type="button" aria-haspopup="dialog">SHARE</button></div><div class="oz061-gamebar-content"><div id="spot-expression-gamebar" class="oz47-topic-hud"></div><span id="spot-information" dir="auto"></span></div><div class="oz-segment" id="spot-membership" aria-label="Your Spot mode"><button type="button" data-spot-state="observer">HIDE</button><button type="button" data-spot-state="participant">SEEN</button></div><span id="spot-join-scope" role="status"></span><button id="spot-enrol" type="button" class="detail-enrol" aria-controls="enrol" hidden>JOIN</button><button id="spot-configure-action" type="button" hidden>⚙ EDIT</button></div>
+          <div id="spot-gamebar" role="group" aria-label="Spot controls" hidden><div id="spot-actions" role="group" aria-label="Spot sharing" hidden><button id="spot-share" type="button" aria-haspopup="dialog">SHARE</button></div><div class="oz061-gamebar-content"><div id="spot-expression-gamebar" class="oz47-topic-hud"></div><span id="spot-information" dir="auto"></span></div><div class="oz-segment" id="spot-membership" aria-label="Your Spot mode"><button type="button" data-spot-state="observer">HIDE</button><button type="button" data-spot-state="participant">SEEN</button></div><span id="spot-join-scope" role="status"></span><button id="spot-configure-action" type="button" hidden>⚙ EDIT</button></div>
           </div>
         </div>
         <div id="chat-transmitter" role="toolbar" aria-label="Conversation game bar" hidden></div>
@@ -494,4 +507,4 @@
   </body>
 </html>
 
-<!-- OZ resource 079 -->
+<!-- OZ resource 103 -->

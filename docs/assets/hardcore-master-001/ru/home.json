@@ -1,0 +1,5224 @@
+{
+  "id": "home",
+  "route": "/ru/",
+  "label": "Главная",
+  "propositions": [
+    {
+      "id": "home-01",
+      "label": "Мои возможности",
+      "headline": [
+        "Есть повод",
+        "встретиться."
+      ],
+      "description": "У вас с Сэмом уже есть общее дело. Завтра небольшая услуга может стать ещё одним поводом встретиться.",
+      "skin": "connecting",
+      "explore": {
+        "href": "/ru/opportunities/",
+        "label": "Посмотреть возможности"
+      },
+      "scenarios": [
+        {
+          "id": "home-01.encounter.01",
+          "label": "Выгул собаки",
+          "scope": "local",
+          "map": 0,
+          "context": "Мой район · лично",
+          "topic": {
+            "id": "demo.topic.dog-walk",
+            "label": "Выгул собаки",
+            "catalogId": "oz:activity:walk-the-dogs",
+            "catalogLabel": "Выгулить собак",
+            "href": "/app/?topic=oz%3Aactivity%3Awalk-the-dogs"
+          },
+          "identities": [
+            "companionship"
+          ],
+          "nodes": [
+            {
+              "id": "persona-u1",
+              "kind": "participant",
+              "label": "Вы",
+              "x": 19,
+              "y": 22,
+              "detail": "Составить компанию",
+              "identity": "companionship",
+              "href": "/ru/roles/companionship/"
+            },
+            {
+              "id": "persona-v1",
+              "kind": "participant",
+              "label": "Сэм",
+              "x": 81,
+              "y": 22,
+              "detail": "Составить компанию",
+              "identity": "companionship",
+              "href": "/ru/roles/companionship/"
+            },
+            {
+              "id": "pin-neighbourhood",
+              "kind": "place",
+              "label": "Мой квартал",
+              "x": 50,
+              "y": 57,
+              "detail": "Выбранная отметка на карте"
+            },
+            {
+              "id": "encounter-topic",
+              "kind": "topic",
+              "label": "Выгул собаки",
+              "x": 50,
+              "y": 82,
+              "detail": "Лично",
+              "href": "/app/?topic=oz%3Aactivity%3Awalk-the-dogs"
+            }
+          ],
+          "edges": [
+            {
+              "from": "persona-u1",
+              "to": "pin-neighbourhood",
+              "state": "possible"
+            },
+            {
+              "from": "persona-v1",
+              "to": "pin-neighbourhood",
+              "state": "possible"
+            },
+            {
+              "from": "persona-u1",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "persona-v1",
+              "to": "encounter-topic",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "Прогуляйтесь вместе.",
+            "detail": "Вы с Сэмом оба ищете компанию для прогулки по району."
+          },
+          "source": {
+            "catalog": "OZ-FOLD-CATALOG-001",
+            "section": "home",
+            "scenario": "home-01",
+            "encounter": "home-01.encounter.01",
+            "wires": [
+              "wire0",
+              "wire1"
+            ],
+            "items": [
+              "home-01.tx.01-01",
+              "home-01.tx.02-01"
+            ],
+            "active": [
+              {
+                "txId": "home-01.tx.01-01",
+                "wire": "wire0",
+                "persona": "u1",
+                "human": "home-01.human.you",
+                "pin": "neighbourhood",
+                "domain": "demo.metro",
+                "topic": "demo.topic.dog-walk",
+                "role": "companionship",
+                "part": "DO",
+                "mode": "LOCAL"
+              },
+              {
+                "txId": "home-01.tx.02-01",
+                "wire": "wire1",
+                "persona": "v1",
+                "human": "home-01.human.v1",
+                "pin": "neighbourhood",
+                "domain": "demo.metro",
+                "topic": "demo.topic.dog-walk",
+                "role": "companionship",
+                "part": "DO",
+                "mode": "LOCAL"
+              }
+            ]
+          },
+          "notes": []
+        },
+        {
+          "id": "home-01.encounter.02",
+          "label": "Велоремонт",
+          "scope": "local",
+          "map": 0,
+          "context": "Мой район · лично",
+          "topic": {
+            "id": "demo.topic.bike-repair",
+            "label": "Велоремонт"
+          },
+          "identities": [
+            "offer-help",
+            "seek-help"
+          ],
+          "nodes": [
+            {
+              "id": "persona-u1",
+              "kind": "participant",
+              "label": "Вы",
+              "x": 19,
+              "y": 22,
+              "detail": "Помочь делом",
+              "identity": "offer-help",
+              "href": "/ru/roles/offer-help/"
+            },
+            {
+              "id": "persona-v1",
+              "kind": "participant",
+              "label": "Сэм",
+              "x": 81,
+              "y": 22,
+              "detail": "Попросить помощи",
+              "identity": "seek-help",
+              "href": "/ru/roles/seek-help/"
+            },
+            {
+              "id": "pin-neighbourhood",
+              "kind": "place",
+              "label": "Мой квартал",
+              "x": 50,
+              "y": 57,
+              "detail": "Выбранная отметка на карте"
+            },
+            {
+              "id": "encounter-topic",
+              "kind": "topic",
+              "label": "Велоремонт",
+              "x": 50,
+              "y": 82,
+              "detail": "Лично"
+            }
+          ],
+          "edges": [
+            {
+              "from": "persona-u1",
+              "to": "pin-neighbourhood",
+              "state": "possible"
+            },
+            {
+              "from": "persona-v1",
+              "to": "pin-neighbourhood",
+              "state": "possible"
+            },
+            {
+              "from": "persona-u1",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "persona-v1",
+              "to": "encounter-topic",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "Помогите с велосипедом.",
+            "detail": "Сэму нужна помощь с велосипедом. На этот раз её предлагаете вы."
+          },
+          "source": {
+            "catalog": "OZ-FOLD-CATALOG-001",
+            "section": "home",
+            "scenario": "home-01",
+            "encounter": "home-01.encounter.02",
+            "wires": [
+              "wire0",
+              "wire1"
+            ],
+            "items": [
+              "home-01.tx.01-02",
+              "home-01.tx.02-02"
+            ],
+            "active": [
+              {
+                "txId": "home-01.tx.01-02",
+                "wire": "wire0",
+                "persona": "u1",
+                "human": "home-01.human.you",
+                "pin": "neighbourhood",
+                "domain": "demo.metro",
+                "topic": "demo.topic.bike-repair",
+                "role": "offer-help",
+                "part": "DO",
+                "mode": "LOCAL"
+              },
+              {
+                "txId": "home-01.tx.02-02",
+                "wire": "wire1",
+                "persona": "v1",
+                "human": "home-01.human.v1",
+                "pin": "neighbourhood",
+                "domain": "demo.metro",
+                "topic": "demo.topic.bike-repair",
+                "role": "seek-help",
+                "part": "DO",
+                "mode": "LOCAL"
+              }
+            ]
+          },
+          "notes": []
+        }
+      ],
+      "source": {
+        "catalog": "OZ-FOLD-CATALOG-001",
+        "section": "home",
+        "scenario": "home-01",
+        "configuration": {
+          "seed": 1000,
+          "personas": [
+            {
+              "id": "u1",
+              "color": "#e4d59e",
+              "side": "left",
+              "face": null,
+              "variant": 0,
+              "owner": "you",
+              "index": 1,
+              "labelKey": "home-01.persona.u1.name"
+            },
+            {
+              "id": "v1",
+              "color": "#b7cda7",
+              "side": "right",
+              "face": 1,
+              "variant": 2,
+              "owner": "v1",
+              "index": 1,
+              "labelKey": "home-01.persona.v1.name"
+            }
+          ],
+          "pins": [
+            {
+              "id": "neighbourhood",
+              "land": "park",
+              "icon": "",
+              "r": 0.3,
+              "labelKey": "home-01.pin.neighbourhood.label"
+            }
+          ],
+          "order": [
+            "neighbourhood"
+          ],
+          "links": [
+            {
+              "id": "wire0",
+              "person": "u1",
+              "pin": "neighbourhood",
+              "side": "left",
+              "items": [
+                {
+                  "what": "DOG WALK",
+                  "role": "connecting",
+                  "sym": "friends",
+                  "color": "#e3c481",
+                  "mode": "LOCAL",
+                  "refinement": "COMPANIONSHIP",
+                  "txId": "home-01.tx.01-01",
+                  "topicId": "demo.topic.dog-walk",
+                  "interest": "DO",
+                  "participation": "LOCAL"
+                },
+                {
+                  "what": "BIKE REPAIR",
+                  "role": "offering",
+                  "sym": "learn",
+                  "color": "#8cd4e9",
+                  "mode": "LOCAL",
+                  "refinement": "OFFER HELP",
+                  "txId": "home-01.tx.01-02",
+                  "topicId": "demo.topic.bike-repair",
+                  "interest": "DO",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "home-01.human.you"
+            },
+            {
+              "id": "wire1",
+              "person": "v1",
+              "pin": "neighbourhood",
+              "side": "right",
+              "items": [
+                {
+                  "what": "DOG WALK",
+                  "role": "connecting",
+                  "sym": "friends",
+                  "color": "#e3c481",
+                  "mode": "LOCAL",
+                  "refinement": "COMPANIONSHIP",
+                  "txId": "home-01.tx.02-01",
+                  "topicId": "demo.topic.dog-walk",
+                  "interest": "DO",
+                  "participation": "LOCAL"
+                },
+                {
+                  "what": "BIKE REPAIR",
+                  "role": "looking-for",
+                  "sym": "learn",
+                  "color": "#8cd4e9",
+                  "mode": "LOCAL",
+                  "refinement": "SEEK HELP",
+                  "txId": "home-01.tx.02-02",
+                  "topicId": "demo.topic.bike-repair",
+                  "interest": "DO",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "home-01.human.v1"
+            }
+          ],
+          "catalogId": "home-01",
+          "editorial": {
+            "title_key": "home-01.title",
+            "caption_key": "home-01.caption",
+            "secondary_caption_key": "home-01.secondary-caption",
+            "story_key": "home-01.story",
+            "realization_key": "home-01.realization",
+            "selection_reason_key": "home-01.selection-reason",
+            "accessible_summary_key": "home-01.accessible-summary"
+          },
+          "encounterOrder": [
+            {
+              "id": "home-01.encounter.01",
+              "items": [
+                "home-01.tx.01-01",
+                "home-01.tx.02-01"
+              ],
+              "wires": [
+                "wire0",
+                "wire1"
+              ]
+            },
+            {
+              "id": "home-01.encounter.02",
+              "items": [
+                "home-01.tx.01-02",
+                "home-01.tx.02-02"
+              ],
+              "wires": [
+                "wire0",
+                "wire1"
+              ]
+            }
+          ]
+        },
+        "editorial": {
+          "title": "My possibilities",
+          "caption": "A walk is a reason to meet.",
+          "secondary_caption": "Illustrative possibilities · not live participants.",
+          "story": "You and Sam each use one Persona in the same neighbourhood. Both want company for a dog walk. On another turn, Sam needs help with a bicycle and you offer it.",
+          "realization": "A particular intention can make another person relevant.",
+          "selection_reason": "Two people, one area and two ordinary reasons to meet introduce the whole visual grammar without a busy map.",
+          "accessible_summary": "You and Sam each use one Persona in the same neighbourhood. Both want company for a dog walk. On another turn, Sam needs help with a bicycle and you offer it. This is a fictional illustration, not live network activity."
+        },
+        "humanLabels": {
+          "you": "You",
+          "v1": "Sam"
+        },
+        "personaLabels": {
+          "u1": "You",
+          "v1": "Sam"
+        },
+        "placeLabels": {
+          "neighbourhood": "My neighbourhood"
+        },
+        "branches": [],
+        "participation": [
+          {
+            "txId": "home-01.tx.01-01",
+            "wire": "wire0",
+            "persona": "u1",
+            "human": "home-01.human.you",
+            "pin": "neighbourhood",
+            "domain": "demo.metro",
+            "topic": "demo.topic.dog-walk",
+            "role": "companionship",
+            "part": "DO",
+            "mode": "LOCAL"
+          },
+          {
+            "txId": "home-01.tx.01-02",
+            "wire": "wire0",
+            "persona": "u1",
+            "human": "home-01.human.you",
+            "pin": "neighbourhood",
+            "domain": "demo.metro",
+            "topic": "demo.topic.bike-repair",
+            "role": "offer-help",
+            "part": "DO",
+            "mode": "LOCAL"
+          },
+          {
+            "txId": "home-01.tx.02-01",
+            "wire": "wire1",
+            "persona": "v1",
+            "human": "home-01.human.v1",
+            "pin": "neighbourhood",
+            "domain": "demo.metro",
+            "topic": "demo.topic.dog-walk",
+            "role": "companionship",
+            "part": "DO",
+            "mode": "LOCAL"
+          },
+          {
+            "txId": "home-01.tx.02-02",
+            "wire": "wire1",
+            "persona": "v1",
+            "human": "home-01.human.v1",
+            "pin": "neighbourhood",
+            "domain": "demo.metro",
+            "topic": "demo.topic.bike-repair",
+            "role": "seek-help",
+            "part": "DO",
+            "mode": "LOCAL"
+          }
+        ],
+        "interaction": {
+          "scenarioTabs": "Proposition selector, same source catalog IDs",
+          "encounterTimeline": "Ordered scenario chooser with matched participants and timed stages",
+          "pinAndPersonaFocus": "Selectable graph nodes and their relevant connections",
+          "pause": "Page content play and pause control while tickers continue"
+        }
+      }
+    },
+    {
+      "id": "home-02",
+      "label": "Мои занятия, мои места",
+      "headline": [
+        "Одна жизнь.",
+        "Много мест."
+      ],
+      "description": "Прогуляйтесь с собакой у дома, сыграйте в шахматы в центре или попрактикуйте итальянский на другом конце города. Выберите район для каждого интереса.",
+      "skin": "exploring",
+      "explore": {
+        "href": "/ru/geo/",
+        "label": "Посмотреть выбранные районы"
+      },
+      "scenarios": [
+        {
+          "id": "home-02.encounter.01",
+          "label": "Выгул собаки",
+          "scope": "local",
+          "map": 0,
+          "context": "Мой район · лично",
+          "topic": {
+            "id": "demo.topic.dog-walk",
+            "label": "Выгул собаки",
+            "catalogId": "oz:activity:walk-the-dogs",
+            "catalogLabel": "Выгулить собак",
+            "href": "/app/?topic=oz%3Aactivity%3Awalk-the-dogs"
+          },
+          "identities": [
+            "companionship"
+          ],
+          "nodes": [
+            {
+              "id": "persona-u1",
+              "kind": "participant",
+              "label": "Вы",
+              "x": 19,
+              "y": 22,
+              "detail": "Составить компанию",
+              "identity": "companionship",
+              "href": "/ru/roles/companionship/"
+            },
+            {
+              "id": "persona-v1",
+              "kind": "participant",
+              "label": "Нур",
+              "x": 81,
+              "y": 22,
+              "detail": "Составить компанию",
+              "identity": "companionship",
+              "href": "/ru/roles/companionship/"
+            },
+            {
+              "id": "pin-neighbourhood",
+              "kind": "place",
+              "label": "Мой квартал",
+              "x": 50,
+              "y": 57,
+              "detail": "Выбранная отметка на карте"
+            },
+            {
+              "id": "encounter-topic",
+              "kind": "topic",
+              "label": "Выгул собаки",
+              "x": 50,
+              "y": 82,
+              "detail": "Лично",
+              "href": "/app/?topic=oz%3Aactivity%3Awalk-the-dogs"
+            }
+          ],
+          "edges": [
+            {
+              "from": "persona-u1",
+              "to": "pin-neighbourhood",
+              "state": "possible"
+            },
+            {
+              "from": "persona-v1",
+              "to": "pin-neighbourhood",
+              "state": "possible"
+            },
+            {
+              "from": "persona-u1",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "persona-v1",
+              "to": "encounter-topic",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "Встретьтесь рядом с домом.",
+            "detail": "Вы с Нур выбираете свой район для прогулки с собакой."
+          },
+          "source": {
+            "catalog": "OZ-FOLD-CATALOG-001",
+            "section": "home",
+            "scenario": "home-02",
+            "encounter": "home-02.encounter.01",
+            "wires": [
+              "wire0",
+              "wire1"
+            ],
+            "items": [
+              "home-02.tx.01-01",
+              "home-02.tx.02-01"
+            ],
+            "active": [
+              {
+                "txId": "home-02.tx.01-01",
+                "wire": "wire0",
+                "persona": "u1",
+                "human": "home-02.human.you",
+                "pin": "neighbourhood",
+                "domain": "demo.metro",
+                "topic": "demo.topic.dog-walk",
+                "role": "companionship",
+                "part": "DO",
+                "mode": "LOCAL"
+              },
+              {
+                "txId": "home-02.tx.02-01",
+                "wire": "wire1",
+                "persona": "v1",
+                "human": "home-02.human.v1",
+                "pin": "neighbourhood",
+                "domain": "demo.metro",
+                "topic": "demo.topic.dog-walk",
+                "role": "companionship",
+                "part": "DO",
+                "mode": "LOCAL"
+              }
+            ]
+          },
+          "notes": []
+        },
+        {
+          "id": "home-02.encounter.02",
+          "label": "Шахматы",
+          "scope": "local",
+          "map": 1,
+          "context": "Центр города · лично",
+          "topic": {
+            "id": "demo.topic.chess",
+            "label": "Шахматы",
+            "catalogId": "oz:activity:play-chess",
+            "catalogLabel": "Сыграть в шахматы",
+            "href": "/app/?topic=oz%3Aactivity%3Aplay-chess"
+          },
+          "identities": [
+            "companionship"
+          ],
+          "nodes": [
+            {
+              "id": "persona-u1",
+              "kind": "participant",
+              "label": "Вы",
+              "x": 19,
+              "y": 22,
+              "detail": "Составить компанию",
+              "identity": "companionship",
+              "href": "/ru/roles/companionship/"
+            },
+            {
+              "id": "persona-v1",
+              "kind": "participant",
+              "label": "Нур",
+              "x": 81,
+              "y": 22,
+              "detail": "Составить компанию",
+              "identity": "companionship",
+              "href": "/ru/roles/companionship/"
+            },
+            {
+              "id": "pin-centre",
+              "kind": "place",
+              "label": "Центр города",
+              "x": 50,
+              "y": 57,
+              "detail": "Выбранная отметка на карте"
+            },
+            {
+              "id": "encounter-topic",
+              "kind": "topic",
+              "label": "Шахматы",
+              "x": 50,
+              "y": 82,
+              "detail": "Лично",
+              "href": "/app/?topic=oz%3Aactivity%3Aplay-chess"
+            }
+          ],
+          "edges": [
+            {
+              "from": "persona-u1",
+              "to": "pin-centre",
+              "state": "possible"
+            },
+            {
+              "from": "persona-v1",
+              "to": "pin-centre",
+              "state": "possible"
+            },
+            {
+              "from": "persona-u1",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "persona-v1",
+              "to": "encounter-topic",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "Сыграйте в шахматы в центре.",
+            "detail": "Вы оба выбираете центр города для очной партии."
+          },
+          "source": {
+            "catalog": "OZ-FOLD-CATALOG-001",
+            "section": "home",
+            "scenario": "home-02",
+            "encounter": "home-02.encounter.02",
+            "wires": [
+              "wire2",
+              "wire3"
+            ],
+            "items": [
+              "home-02.tx.03-01",
+              "home-02.tx.04-01"
+            ],
+            "active": [
+              {
+                "txId": "home-02.tx.03-01",
+                "wire": "wire2",
+                "persona": "u1",
+                "human": "home-02.human.you",
+                "pin": "centre",
+                "domain": "demo.metro",
+                "topic": "demo.topic.chess",
+                "role": "companionship",
+                "part": "DO",
+                "mode": "LOCAL"
+              },
+              {
+                "txId": "home-02.tx.04-01",
+                "wire": "wire3",
+                "persona": "v1",
+                "human": "home-02.human.v1",
+                "pin": "centre",
+                "domain": "demo.metro",
+                "topic": "demo.topic.chess",
+                "role": "companionship",
+                "part": "DO",
+                "mode": "LOCAL"
+              }
+            ]
+          },
+          "notes": []
+        },
+        {
+          "id": "home-02.encounter.03",
+          "label": "Итальянский",
+          "scope": "local",
+          "map": 0,
+          "context": "Западный район · лично",
+          "topic": {
+            "id": "demo.topic.italian",
+            "label": "Итальянский",
+            "catalogId": "oz:od:50060609000000000",
+            "catalogLabel": "Итальянский язык",
+            "href": "/app/?topic=oz%3Aod%3A50060609000000000"
+          },
+          "identities": [
+            "learning",
+            "expertise"
+          ],
+          "nodes": [
+            {
+              "id": "persona-u1",
+              "kind": "participant",
+              "label": "Вы",
+              "x": 19,
+              "y": 22,
+              "detail": "Учиться",
+              "identity": "learning",
+              "href": "/ru/roles/learning/"
+            },
+            {
+              "id": "persona-v1",
+              "kind": "participant",
+              "label": "Нур",
+              "x": 81,
+              "y": 22,
+              "detail": "Поделиться опытом в деле",
+              "identity": "expertise",
+              "href": "/ru/roles/expertise/"
+            },
+            {
+              "id": "pin-west",
+              "kind": "place",
+              "label": "Западный район",
+              "x": 50,
+              "y": 57,
+              "detail": "Выбранная отметка на карте"
+            },
+            {
+              "id": "encounter-topic",
+              "kind": "topic",
+              "label": "Итальянский",
+              "x": 50,
+              "y": 82,
+              "detail": "Лично",
+              "href": "/app/?topic=oz%3Aod%3A50060609000000000"
+            }
+          ],
+          "edges": [
+            {
+              "from": "persona-u1",
+              "to": "pin-west",
+              "state": "possible"
+            },
+            {
+              "from": "persona-v1",
+              "to": "pin-west",
+              "state": "possible"
+            },
+            {
+              "from": "persona-u1",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "persona-v1",
+              "to": "encounter-topic",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "Попрактикуйте итальянский на западе города.",
+            "detail": "Вы хотите выучить итальянский. Нур может помочь в западном районе."
+          },
+          "source": {
+            "catalog": "OZ-FOLD-CATALOG-001",
+            "section": "home",
+            "scenario": "home-02",
+            "encounter": "home-02.encounter.03",
+            "wires": [
+              "wire4",
+              "wire5"
+            ],
+            "items": [
+              "home-02.tx.05-01",
+              "home-02.tx.06-01"
+            ],
+            "active": [
+              {
+                "txId": "home-02.tx.05-01",
+                "wire": "wire4",
+                "persona": "u1",
+                "human": "home-02.human.you",
+                "pin": "west",
+                "domain": "demo.metro",
+                "topic": "demo.topic.italian",
+                "role": "learning",
+                "part": "EXPLORE",
+                "mode": "LOCAL"
+              },
+              {
+                "txId": "home-02.tx.06-01",
+                "wire": "wire5",
+                "persona": "v1",
+                "human": "home-02.human.v1",
+                "pin": "west",
+                "domain": "demo.metro",
+                "topic": "demo.topic.italian",
+                "role": "expertise",
+                "part": "EXPLORE",
+                "mode": "LOCAL"
+              }
+            ]
+          },
+          "notes": []
+        }
+      ],
+      "source": {
+        "catalog": "OZ-FOLD-CATALOG-001",
+        "section": "home",
+        "scenario": "home-02",
+        "configuration": {
+          "seed": 1017,
+          "personas": [
+            {
+              "id": "u1",
+              "color": "#e4d59e",
+              "side": "left",
+              "face": null,
+              "variant": 0,
+              "owner": "you",
+              "index": 1,
+              "labelKey": "home-02.persona.u1.name"
+            },
+            {
+              "id": "v1",
+              "color": "#b7cda7",
+              "side": "right",
+              "face": 5,
+              "variant": 2,
+              "owner": "v1",
+              "index": 1,
+              "labelKey": "home-02.persona.v1.name"
+            }
+          ],
+          "pins": [
+            {
+              "id": "neighbourhood",
+              "land": "park",
+              "icon": "",
+              "r": 0.2,
+              "labelKey": "home-02.pin.neighbourhood.label"
+            },
+            {
+              "id": "centre",
+              "land": "cafe",
+              "icon": "",
+              "r": 0.19,
+              "labelKey": "home-02.pin.centre.label"
+            },
+            {
+              "id": "west",
+              "land": "school",
+              "icon": "",
+              "r": 0.2,
+              "labelKey": "home-02.pin.west.label"
+            }
+          ],
+          "order": [
+            "neighbourhood",
+            "centre",
+            "west"
+          ],
+          "links": [
+            {
+              "id": "wire0",
+              "person": "u1",
+              "pin": "neighbourhood",
+              "side": "left",
+              "items": [
+                {
+                  "what": "DOG WALK",
+                  "role": "connecting",
+                  "sym": "friends",
+                  "color": "#e3c481",
+                  "mode": "LOCAL",
+                  "refinement": "COMPANIONSHIP",
+                  "txId": "home-02.tx.01-01",
+                  "topicId": "demo.topic.dog-walk",
+                  "interest": "DO",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "home-02.human.you"
+            },
+            {
+              "id": "wire1",
+              "person": "v1",
+              "pin": "neighbourhood",
+              "side": "right",
+              "items": [
+                {
+                  "what": "DOG WALK",
+                  "role": "connecting",
+                  "sym": "friends",
+                  "color": "#e3c481",
+                  "mode": "LOCAL",
+                  "refinement": "COMPANIONSHIP",
+                  "txId": "home-02.tx.02-01",
+                  "topicId": "demo.topic.dog-walk",
+                  "interest": "DO",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "home-02.human.v1"
+            },
+            {
+              "id": "wire2",
+              "person": "u1",
+              "pin": "centre",
+              "side": "left",
+              "items": [
+                {
+                  "what": "CHESS",
+                  "role": "connecting",
+                  "sym": "games",
+                  "color": "#e4ca85",
+                  "mode": "LOCAL",
+                  "refinement": "COMPANIONSHIP",
+                  "txId": "home-02.tx.03-01",
+                  "topicId": "demo.topic.chess",
+                  "interest": "DO",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "home-02.human.you"
+            },
+            {
+              "id": "wire3",
+              "person": "v1",
+              "pin": "centre",
+              "side": "right",
+              "items": [
+                {
+                  "what": "CHESS",
+                  "role": "connecting",
+                  "sym": "games",
+                  "color": "#e4ca85",
+                  "mode": "LOCAL",
+                  "refinement": "COMPANIONSHIP",
+                  "txId": "home-02.tx.04-01",
+                  "topicId": "demo.topic.chess",
+                  "interest": "DO",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "home-02.human.v1"
+            },
+            {
+              "id": "wire4",
+              "person": "u1",
+              "pin": "west",
+              "side": "left",
+              "items": [
+                {
+                  "what": "ITALIAN",
+                  "role": "exploring",
+                  "sym": "learn",
+                  "color": "#8cd4e9",
+                  "mode": "LOCAL",
+                  "refinement": "LEARNING",
+                  "txId": "home-02.tx.05-01",
+                  "topicId": "demo.topic.italian",
+                  "interest": "EXPLORE",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "home-02.human.you"
+            },
+            {
+              "id": "wire5",
+              "person": "v1",
+              "pin": "west",
+              "side": "right",
+              "items": [
+                {
+                  "what": "ITALIAN",
+                  "role": "offering",
+                  "sym": "learn",
+                  "color": "#8cd4e9",
+                  "mode": "LOCAL",
+                  "refinement": "EXPERTISE",
+                  "txId": "home-02.tx.06-01",
+                  "topicId": "demo.topic.italian",
+                  "interest": "EXPLORE",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "home-02.human.v1"
+            }
+          ],
+          "river": true,
+          "rural": true,
+          "catalogId": "home-02",
+          "editorial": {
+            "title_key": "home-02.title",
+            "caption_key": "home-02.caption",
+            "secondary_caption_key": "home-02.secondary-caption",
+            "story_key": "home-02.story",
+            "realization_key": "home-02.realization",
+            "selection_reason_key": "home-02.selection-reason",
+            "accessible_summary_key": "home-02.accessible-summary"
+          },
+          "encounterOrder": [
+            {
+              "id": "home-02.encounter.01",
+              "items": [
+                "home-02.tx.01-01",
+                "home-02.tx.02-01"
+              ],
+              "wires": [
+                "wire0",
+                "wire1"
+              ]
+            },
+            {
+              "id": "home-02.encounter.02",
+              "items": [
+                "home-02.tx.03-01",
+                "home-02.tx.04-01"
+              ],
+              "wires": [
+                "wire2",
+                "wire3"
+              ]
+            },
+            {
+              "id": "home-02.encounter.03",
+              "items": [
+                "home-02.tx.05-01",
+                "home-02.tx.06-01"
+              ],
+              "wires": [
+                "wire4",
+                "wire5"
+              ]
+            }
+          ]
+        },
+        "editorial": {
+          "title": "My life, my places",
+          "caption": "My interests do not all live in one place.",
+          "secondary_caption": "Illustrative possibilities · not live participants.",
+          "story": "One Persona chooses a neighbourhood for dog walking, the city centre for chess and the west district for Italian. Noor independently has a compatible intention in each area.",
+          "realization": "One Persona can participate in several chosen geographic areas.",
+          "selection_reason": "The same two illustrated people keep ownership simple while three familiar activities explain why each area matters.",
+          "accessible_summary": "One Persona chooses a neighbourhood for dog walking, the city centre for chess and the west district for Italian. Noor independently has a compatible intention in each area. This is a fictional illustration, not live network activity."
+        },
+        "humanLabels": {
+          "you": "You",
+          "v1": "Noor"
+        },
+        "personaLabels": {
+          "u1": "You",
+          "v1": "Noor"
+        },
+        "placeLabels": {
+          "neighbourhood": "My neighbourhood",
+          "centre": "City centre",
+          "west": "West district"
+        },
+        "branches": [],
+        "participation": [
+          {
+            "txId": "home-02.tx.01-01",
+            "wire": "wire0",
+            "persona": "u1",
+            "human": "home-02.human.you",
+            "pin": "neighbourhood",
+            "domain": "demo.metro",
+            "topic": "demo.topic.dog-walk",
+            "role": "companionship",
+            "part": "DO",
+            "mode": "LOCAL"
+          },
+          {
+            "txId": "home-02.tx.02-01",
+            "wire": "wire1",
+            "persona": "v1",
+            "human": "home-02.human.v1",
+            "pin": "neighbourhood",
+            "domain": "demo.metro",
+            "topic": "demo.topic.dog-walk",
+            "role": "companionship",
+            "part": "DO",
+            "mode": "LOCAL"
+          },
+          {
+            "txId": "home-02.tx.03-01",
+            "wire": "wire2",
+            "persona": "u1",
+            "human": "home-02.human.you",
+            "pin": "centre",
+            "domain": "demo.metro",
+            "topic": "demo.topic.chess",
+            "role": "companionship",
+            "part": "DO",
+            "mode": "LOCAL"
+          },
+          {
+            "txId": "home-02.tx.04-01",
+            "wire": "wire3",
+            "persona": "v1",
+            "human": "home-02.human.v1",
+            "pin": "centre",
+            "domain": "demo.metro",
+            "topic": "demo.topic.chess",
+            "role": "companionship",
+            "part": "DO",
+            "mode": "LOCAL"
+          },
+          {
+            "txId": "home-02.tx.05-01",
+            "wire": "wire4",
+            "persona": "u1",
+            "human": "home-02.human.you",
+            "pin": "west",
+            "domain": "demo.metro",
+            "topic": "demo.topic.italian",
+            "role": "learning",
+            "part": "EXPLORE",
+            "mode": "LOCAL"
+          },
+          {
+            "txId": "home-02.tx.06-01",
+            "wire": "wire5",
+            "persona": "v1",
+            "human": "home-02.human.v1",
+            "pin": "west",
+            "domain": "demo.metro",
+            "topic": "demo.topic.italian",
+            "role": "expertise",
+            "part": "EXPLORE",
+            "mode": "LOCAL"
+          }
+        ],
+        "interaction": {
+          "scenarioTabs": "Proposition selector, same source catalog IDs",
+          "encounterTimeline": "Ordered scenario chooser with matched participants and timed stages",
+          "pinAndPersonaFocus": "Selectable graph nodes and their relevant connections",
+          "pause": "Page content play and pause control while tickers continue"
+        }
+      }
+    },
+    {
+      "id": "home-03",
+      "label": "Разные стороны меня",
+      "headline": [
+        "Один человек.",
+        "Много граней."
+      ],
+      "description": "Выберите разные персоны для работы, семейной жизни и разговоров о стихах.",
+      "skin": "soft",
+      "explore": {
+        "href": "/ru/personas/",
+        "label": "Познакомиться с персонами"
+      },
+      "scenarios": [
+        {
+          "id": "home-03.encounter.01",
+          "label": "Код",
+          "scope": "virtual",
+          "map": 1,
+          "context": "Мой город · онлайн",
+          "topic": {
+            "id": "demo.topic.programming",
+            "label": "Код",
+            "catalogId": "oz:od:20070000000000000",
+            "catalogLabel": "Программирование",
+            "href": "/app/?topic=oz%3Aod%3A20070000000000000"
+          },
+          "identities": [
+            "expertise",
+            "learning"
+          ],
+          "nodes": [
+            {
+              "id": "persona-u1",
+              "kind": "persona",
+              "label": "Программистка",
+              "x": 19,
+              "y": 45,
+              "detail": "Поделиться опытом в деле",
+              "identity": "expertise",
+              "href": "/ru/roles/expertise/"
+            },
+            {
+              "id": "persona-v1",
+              "kind": "persona",
+              "label": "Ученик-программист",
+              "x": 81,
+              "y": 45,
+              "detail": "Учиться",
+              "identity": "learning",
+              "href": "/ru/roles/learning/"
+            },
+            {
+              "id": "pin-city",
+              "kind": "place",
+              "label": "Мой город",
+              "x": 50,
+              "y": 47,
+              "detail": "Выбранная отметка на карте"
+            },
+            {
+              "id": "encounter-topic",
+              "kind": "topic",
+              "label": "Код",
+              "x": 50,
+              "y": 82,
+              "detail": "Онлайн",
+              "href": "/app/?topic=oz%3Aod%3A20070000000000000"
+            },
+            {
+              "id": "owner",
+              "kind": "human",
+              "label": "Вы",
+              "x": 19,
+              "y": 14,
+              "detail": "Один человек"
+            }
+          ],
+          "edges": [
+            {
+              "from": "persona-u1",
+              "to": "pin-city",
+              "state": "possible"
+            },
+            {
+              "from": "persona-v1",
+              "to": "pin-city",
+              "state": "possible"
+            },
+            {
+              "from": "persona-u1",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "persona-v1",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "owner",
+              "to": "persona-u1",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Поделитесь тем, что знаете.",
+            "detail": "Ваша персона программиста предлагает помочь новичку освоить код на расстоянии."
+          },
+          "source": {
+            "catalog": "OZ-FOLD-CATALOG-001",
+            "section": "home",
+            "scenario": "home-03",
+            "encounter": "home-03.encounter.01",
+            "wires": [
+              "wire0",
+              "wire1"
+            ],
+            "items": [
+              "home-03.tx.01-01",
+              "home-03.tx.02-01"
+            ],
+            "active": [
+              {
+                "txId": "home-03.tx.01-01",
+                "wire": "wire0",
+                "persona": "u1",
+                "human": "home-03.human.you",
+                "pin": "city",
+                "domain": "demo.metro",
+                "topic": "demo.topic.programming",
+                "role": "expertise",
+                "part": "EXPLORE",
+                "mode": "VIRTUAL"
+              },
+              {
+                "txId": "home-03.tx.02-01",
+                "wire": "wire1",
+                "persona": "v1",
+                "human": "home-03.human.v1",
+                "pin": "city",
+                "domain": "demo.metro",
+                "topic": "demo.topic.programming",
+                "role": "learning",
+                "part": "EXPLORE",
+                "mode": "VIRTUAL"
+              }
+            ]
+          },
+          "notes": [],
+          "durationMs": 4000,
+          "stages": [
+            {
+              "id": "participation",
+              "label": "Выбор персоны",
+              "durationMs": 1600,
+              "edges": [
+                {
+                  "from": "owner",
+                  "to": "persona-u1",
+                  "state": "possible"
+                },
+                {
+                  "from": "owner",
+                  "to": "persona-u2",
+                  "state": "possible"
+                },
+                {
+                  "from": "owner",
+                  "to": "persona-u3",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Один человек. Разные персоны.",
+                "detail": "У каждой персоны свой выбор участия. Переключите сцену, чтобы увидеть другую связь."
+              },
+              "nodes": [
+                {
+                  "id": "owner",
+                  "kind": "human",
+                  "label": "Вы",
+                  "x": 50,
+                  "y": 20,
+                  "detail": "Один человек"
+                },
+                {
+                  "id": "persona-u1",
+                  "kind": "persona",
+                  "label": "Программистка",
+                  "x": 20,
+                  "y": 56,
+                  "detail": "Отдельная персона"
+                },
+                {
+                  "id": "persona-u2",
+                  "kind": "persona",
+                  "label": "Родитель",
+                  "x": 79,
+                  "y": 56,
+                  "detail": "Отдельная персона"
+                },
+                {
+                  "id": "persona-u3",
+                  "kind": "persona",
+                  "label": "Ваша поэтическая персона",
+                  "x": 50,
+                  "y": 78,
+                  "detail": "Отдельная персона"
+                }
+              ]
+            },
+            {
+              "id": "possibility",
+              "label": "Возможность",
+              "durationMs": 2400,
+              "edges": [
+                {
+                  "from": "persona-u1",
+                  "to": "pin-city",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-v1",
+                  "to": "pin-city",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-u1",
+                  "to": "encounter-topic",
+                  "state": "match"
+                },
+                {
+                  "from": "persona-v1",
+                  "to": "encounter-topic",
+                  "state": "match"
+                },
+                {
+                  "from": "owner",
+                  "to": "persona-u1",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Поделитесь тем, что знаете.",
+                "detail": "Ваша персона программиста предлагает помочь новичку освоить код на расстоянии."
+              }
+            }
+          ]
+        },
+        {
+          "id": "home-03.encounter.02",
+          "label": "Родители гуляют",
+          "scope": "local",
+          "map": 1,
+          "context": "Мой город · лично",
+          "topic": {
+            "id": "demo.topic.parent-walks",
+            "label": "Родители гуляют"
+          },
+          "identities": [
+            "companionship"
+          ],
+          "nodes": [
+            {
+              "id": "persona-u2",
+              "kind": "persona",
+              "label": "Родитель",
+              "x": 19,
+              "y": 45,
+              "detail": "Составить компанию",
+              "identity": "companionship",
+              "href": "/ru/roles/companionship/"
+            },
+            {
+              "id": "persona-v2",
+              "kind": "persona",
+              "label": "Другой родитель",
+              "x": 81,
+              "y": 45,
+              "detail": "Составить компанию",
+              "identity": "companionship",
+              "href": "/ru/roles/companionship/"
+            },
+            {
+              "id": "pin-city",
+              "kind": "place",
+              "label": "Мой город",
+              "x": 50,
+              "y": 47,
+              "detail": "Выбранная отметка на карте"
+            },
+            {
+              "id": "encounter-topic",
+              "kind": "topic",
+              "label": "Родители гуляют",
+              "x": 50,
+              "y": 82,
+              "detail": "Лично"
+            },
+            {
+              "id": "owner",
+              "kind": "human",
+              "label": "Вы",
+              "x": 19,
+              "y": 14,
+              "detail": "Один человек"
+            }
+          ],
+          "edges": [
+            {
+              "from": "persona-u2",
+              "to": "pin-city",
+              "state": "possible"
+            },
+            {
+              "from": "persona-v2",
+              "to": "pin-city",
+              "state": "possible"
+            },
+            {
+              "from": "persona-u2",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "persona-v2",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "owner",
+              "to": "persona-u2",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Прогуляйтесь с другими родителями.",
+            "detail": "Ваша персона родителя встречает человека, который тоже хочет прогуляться."
+          },
+          "source": {
+            "catalog": "OZ-FOLD-CATALOG-001",
+            "section": "home",
+            "scenario": "home-03",
+            "encounter": "home-03.encounter.02",
+            "wires": [
+              "wire2",
+              "wire3"
+            ],
+            "items": [
+              "home-03.tx.03-01",
+              "home-03.tx.04-01"
+            ],
+            "active": [
+              {
+                "txId": "home-03.tx.03-01",
+                "wire": "wire2",
+                "persona": "u2",
+                "human": "home-03.human.you",
+                "pin": "city",
+                "domain": "demo.metro",
+                "topic": "demo.topic.parent-walks",
+                "role": "companionship",
+                "part": "DO",
+                "mode": "LOCAL"
+              },
+              {
+                "txId": "home-03.tx.04-01",
+                "wire": "wire3",
+                "persona": "v2",
+                "human": "home-03.human.v2",
+                "pin": "city",
+                "domain": "demo.metro",
+                "topic": "demo.topic.parent-walks",
+                "role": "companionship",
+                "part": "DO",
+                "mode": "LOCAL"
+              }
+            ]
+          },
+          "notes": [],
+          "durationMs": 4000,
+          "stages": [
+            {
+              "id": "participation",
+              "label": "Выбор персоны",
+              "durationMs": 1600,
+              "edges": [
+                {
+                  "from": "owner",
+                  "to": "persona-u1",
+                  "state": "possible"
+                },
+                {
+                  "from": "owner",
+                  "to": "persona-u2",
+                  "state": "possible"
+                },
+                {
+                  "from": "owner",
+                  "to": "persona-u3",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Один человек. Разные персоны.",
+                "detail": "У каждой персоны свой выбор участия. Переключите сцену, чтобы увидеть другую связь."
+              },
+              "nodes": [
+                {
+                  "id": "owner",
+                  "kind": "human",
+                  "label": "Вы",
+                  "x": 50,
+                  "y": 20,
+                  "detail": "Один человек"
+                },
+                {
+                  "id": "persona-u1",
+                  "kind": "persona",
+                  "label": "Программистка",
+                  "x": 20,
+                  "y": 56,
+                  "detail": "Отдельная персона"
+                },
+                {
+                  "id": "persona-u2",
+                  "kind": "persona",
+                  "label": "Родитель",
+                  "x": 79,
+                  "y": 56,
+                  "detail": "Отдельная персона"
+                },
+                {
+                  "id": "persona-u3",
+                  "kind": "persona",
+                  "label": "Ваша поэтическая персона",
+                  "x": 50,
+                  "y": 78,
+                  "detail": "Отдельная персона"
+                }
+              ]
+            },
+            {
+              "id": "possibility",
+              "label": "Возможность",
+              "durationMs": 2400,
+              "edges": [
+                {
+                  "from": "persona-u2",
+                  "to": "pin-city",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-v2",
+                  "to": "pin-city",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-u2",
+                  "to": "encounter-topic",
+                  "state": "match"
+                },
+                {
+                  "from": "persona-v2",
+                  "to": "encounter-topic",
+                  "state": "match"
+                },
+                {
+                  "from": "owner",
+                  "to": "persona-u2",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Прогуляйтесь с другими родителями.",
+                "detail": "Ваша персона родителя встречает человека, который тоже хочет прогуляться."
+              }
+            }
+          ]
+        },
+        {
+          "id": "home-03.encounter.03",
+          "label": "Поэзия",
+          "scope": "local",
+          "map": 1,
+          "context": "Мой город · лично",
+          "topic": {
+            "id": "demo.topic.poetry",
+            "label": "Поэзия",
+            "catalogId": "oz:od:50070700000000000",
+            "catalogLabel": "Поэзия",
+            "href": "/app/?topic=oz%3Aod%3A50070700000000000"
+          },
+          "identities": [
+            "opinions"
+          ],
+          "nodes": [
+            {
+              "id": "persona-u3",
+              "kind": "persona",
+              "label": "Ваша поэтическая персона",
+              "x": 19,
+              "y": 45,
+              "detail": "Высказать мнение",
+              "identity": "opinions",
+              "href": "/ru/roles/opinions/"
+            },
+            {
+              "id": "persona-v3",
+              "kind": "persona",
+              "label": "Читательница стихов",
+              "x": 81,
+              "y": 45,
+              "detail": "Высказать мнение",
+              "identity": "opinions",
+              "href": "/ru/roles/opinions/"
+            },
+            {
+              "id": "pin-city",
+              "kind": "place",
+              "label": "Мой город",
+              "x": 50,
+              "y": 47,
+              "detail": "Выбранная отметка на карте"
+            },
+            {
+              "id": "encounter-topic",
+              "kind": "topic",
+              "label": "Поэзия",
+              "x": 50,
+              "y": 82,
+              "detail": "Лично",
+              "href": "/app/?topic=oz%3Aod%3A50070700000000000"
+            },
+            {
+              "id": "owner",
+              "kind": "human",
+              "label": "Вы",
+              "x": 19,
+              "y": 14,
+              "detail": "Один человек"
+            }
+          ],
+          "edges": [
+            {
+              "from": "persona-u3",
+              "to": "pin-city",
+              "state": "possible"
+            },
+            {
+              "from": "persona-v3",
+              "to": "pin-city",
+              "state": "possible"
+            },
+            {
+              "from": "persona-u3",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "persona-v3",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "owner",
+              "to": "persona-u3",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Обсудите стихотворение.",
+            "detail": "Ваша поэтическая персона встречает читателя, готового поделиться своим прочтением."
+          },
+          "source": {
+            "catalog": "OZ-FOLD-CATALOG-001",
+            "section": "home",
+            "scenario": "home-03",
+            "encounter": "home-03.encounter.03",
+            "wires": [
+              "wire4",
+              "wire5"
+            ],
+            "items": [
+              "home-03.tx.05-01",
+              "home-03.tx.06-01"
+            ],
+            "active": [
+              {
+                "txId": "home-03.tx.05-01",
+                "wire": "wire4",
+                "persona": "u3",
+                "human": "home-03.human.you",
+                "pin": "city",
+                "domain": "demo.metro",
+                "topic": "demo.topic.poetry",
+                "role": "opinions",
+                "part": "EXPLORE",
+                "mode": "LOCAL"
+              },
+              {
+                "txId": "home-03.tx.06-01",
+                "wire": "wire5",
+                "persona": "v3",
+                "human": "home-03.human.v3",
+                "pin": "city",
+                "domain": "demo.metro",
+                "topic": "demo.topic.poetry",
+                "role": "opinions",
+                "part": "EXPLORE",
+                "mode": "LOCAL"
+              }
+            ]
+          },
+          "notes": [],
+          "durationMs": 4000,
+          "stages": [
+            {
+              "id": "participation",
+              "label": "Выбор персоны",
+              "durationMs": 1600,
+              "edges": [
+                {
+                  "from": "owner",
+                  "to": "persona-u1",
+                  "state": "possible"
+                },
+                {
+                  "from": "owner",
+                  "to": "persona-u2",
+                  "state": "possible"
+                },
+                {
+                  "from": "owner",
+                  "to": "persona-u3",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Один человек. Разные персоны.",
+                "detail": "У каждой персоны свой выбор участия. Переключите сцену, чтобы увидеть другую связь."
+              },
+              "nodes": [
+                {
+                  "id": "owner",
+                  "kind": "human",
+                  "label": "Вы",
+                  "x": 50,
+                  "y": 20,
+                  "detail": "Один человек"
+                },
+                {
+                  "id": "persona-u1",
+                  "kind": "persona",
+                  "label": "Программистка",
+                  "x": 20,
+                  "y": 56,
+                  "detail": "Отдельная персона"
+                },
+                {
+                  "id": "persona-u2",
+                  "kind": "persona",
+                  "label": "Родитель",
+                  "x": 79,
+                  "y": 56,
+                  "detail": "Отдельная персона"
+                },
+                {
+                  "id": "persona-u3",
+                  "kind": "persona",
+                  "label": "Ваша поэтическая персона",
+                  "x": 50,
+                  "y": 78,
+                  "detail": "Отдельная персона"
+                }
+              ]
+            },
+            {
+              "id": "possibility",
+              "label": "Возможность",
+              "durationMs": 2400,
+              "edges": [
+                {
+                  "from": "persona-u3",
+                  "to": "pin-city",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-v3",
+                  "to": "pin-city",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-u3",
+                  "to": "encounter-topic",
+                  "state": "match"
+                },
+                {
+                  "from": "persona-v3",
+                  "to": "encounter-topic",
+                  "state": "match"
+                },
+                {
+                  "from": "owner",
+                  "to": "persona-u3",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Обсудите стихотворение.",
+                "detail": "Ваша поэтическая персона встречает читателя, готового поделиться своим прочтением."
+              }
+            }
+          ]
+        }
+      ],
+      "source": {
+        "catalog": "OZ-FOLD-CATALOG-001",
+        "section": "home",
+        "scenario": "home-03",
+        "configuration": {
+          "seed": 1034,
+          "personas": [
+            {
+              "id": "u1",
+              "color": "#a6dc87",
+              "side": "left",
+              "face": 2,
+              "variant": 1,
+              "owner": "you",
+              "index": 1,
+              "labelKey": "home-03.persona.u1.name"
+            },
+            {
+              "id": "u2",
+              "color": "#c9b9f0",
+              "side": "left",
+              "face": 2,
+              "variant": 2,
+              "owner": "you",
+              "index": 2,
+              "labelKey": "home-03.persona.u2.name"
+            },
+            {
+              "id": "u3",
+              "color": "#e3c481",
+              "side": "left",
+              "face": 2,
+              "variant": 3,
+              "owner": "you",
+              "index": 3,
+              "labelKey": "home-03.persona.u3.name"
+            },
+            {
+              "id": "v1",
+              "color": "#a0c5d9",
+              "side": "right",
+              "face": 0,
+              "variant": 2,
+              "owner": "v1",
+              "index": 1,
+              "labelKey": "home-03.persona.v1.name"
+            },
+            {
+              "id": "v2",
+              "color": "#b7cda7",
+              "side": "right",
+              "face": 4,
+              "variant": 2,
+              "owner": "v2",
+              "index": 2,
+              "labelKey": "home-03.persona.v2.name"
+            },
+            {
+              "id": "v3",
+              "color": "#c9b9f0",
+              "side": "right",
+              "face": 5,
+              "variant": 2,
+              "owner": "v3",
+              "index": 3,
+              "labelKey": "home-03.persona.v3.name"
+            }
+          ],
+          "pins": [
+            {
+              "id": "city",
+              "land": "school",
+              "icon": "",
+              "r": 0.3,
+              "labelKey": "home-03.pin.city.label"
+            }
+          ],
+          "order": [
+            "city"
+          ],
+          "links": [
+            {
+              "id": "wire0",
+              "person": "u1",
+              "pin": "city",
+              "side": "left",
+              "items": [
+                {
+                  "what": "PROGRAMMING",
+                  "role": "offering",
+                  "sym": "learn",
+                  "color": "#8cd4e9",
+                  "mode": "VIRTUAL",
+                  "refinement": "EXPERTISE",
+                  "txId": "home-03.tx.01-01",
+                  "topicId": "demo.topic.programming",
+                  "interest": "EXPLORE",
+                  "participation": "VIRTUAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "home-03.human.you"
+            },
+            {
+              "id": "wire1",
+              "person": "v1",
+              "pin": "city",
+              "side": "right",
+              "items": [
+                {
+                  "what": "PROGRAMMING",
+                  "role": "exploring",
+                  "sym": "learn",
+                  "color": "#8cd4e9",
+                  "mode": "VIRTUAL",
+                  "refinement": "LEARNING",
+                  "txId": "home-03.tx.02-01",
+                  "topicId": "demo.topic.programming",
+                  "interest": "EXPLORE",
+                  "participation": "VIRTUAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "home-03.human.v1"
+            },
+            {
+              "id": "wire2",
+              "person": "u2",
+              "pin": "city",
+              "side": "left",
+              "items": [
+                {
+                  "what": "PARENT WALKS",
+                  "role": "connecting",
+                  "sym": "family",
+                  "color": "#c9b9f0",
+                  "mode": "LOCAL",
+                  "refinement": "COMPANIONSHIP",
+                  "txId": "home-03.tx.03-01",
+                  "topicId": "demo.topic.parent-walks",
+                  "interest": "DO",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "home-03.human.you"
+            },
+            {
+              "id": "wire3",
+              "person": "v2",
+              "pin": "city",
+              "side": "right",
+              "items": [
+                {
+                  "what": "PARENT WALKS",
+                  "role": "connecting",
+                  "sym": "family",
+                  "color": "#c9b9f0",
+                  "mode": "LOCAL",
+                  "refinement": "COMPANIONSHIP",
+                  "txId": "home-03.tx.04-01",
+                  "topicId": "demo.topic.parent-walks",
+                  "interest": "DO",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "home-03.human.v2"
+            },
+            {
+              "id": "wire4",
+              "person": "u3",
+              "pin": "city",
+              "side": "left",
+              "items": [
+                {
+                  "what": "POETRY",
+                  "role": "expressing",
+                  "sym": "learn",
+                  "color": "#8cd4e9",
+                  "mode": "LOCAL",
+                  "refinement": "OPINIONS",
+                  "txId": "home-03.tx.05-01",
+                  "topicId": "demo.topic.poetry",
+                  "interest": "EXPLORE",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "home-03.human.you"
+            },
+            {
+              "id": "wire5",
+              "person": "v3",
+              "pin": "city",
+              "side": "right",
+              "items": [
+                {
+                  "what": "POETRY",
+                  "role": "expressing",
+                  "sym": "learn",
+                  "color": "#8cd4e9",
+                  "mode": "LOCAL",
+                  "refinement": "OPINIONS",
+                  "txId": "home-03.tx.06-01",
+                  "topicId": "demo.topic.poetry",
+                  "interest": "EXPLORE",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "home-03.human.v3"
+            }
+          ],
+          "ownerView": true,
+          "catalogId": "home-03",
+          "editorial": {
+            "title_key": "home-03.title",
+            "caption_key": "home-03.caption",
+            "secondary_caption_key": "home-03.secondary-caption",
+            "story_key": "home-03.story",
+            "realization_key": "home-03.realization",
+            "selection_reason_key": "home-03.selection-reason",
+            "accessible_summary_key": "home-03.accessible-summary"
+          },
+          "encounterOrder": [
+            {
+              "id": "home-03.encounter.01",
+              "items": [
+                "home-03.tx.01-01",
+                "home-03.tx.02-01"
+              ],
+              "wires": [
+                "wire0",
+                "wire1"
+              ]
+            },
+            {
+              "id": "home-03.encounter.02",
+              "items": [
+                "home-03.tx.03-01",
+                "home-03.tx.04-01"
+              ],
+              "wires": [
+                "wire2",
+                "wire3"
+              ]
+            },
+            {
+              "id": "home-03.encounter.03",
+              "items": [
+                "home-03.tx.05-01",
+                "home-03.tx.06-01"
+              ],
+              "wires": [
+                "wire4",
+                "wire5"
+              ]
+            }
+          ]
+        },
+        "editorial": {
+          "title": "Different sides of me",
+          "caption": "One human. Different ways to take part.",
+          "secondary_caption": "Your private view · separate Personas.",
+          "story": "Your programmer, parent and poetry Personas participate separately in one city. A learner, another parent and a poetry reader each meet the relevant Persona.",
+          "realization": "The same human can use distinct Personas for different parts of life.",
+          "selection_reason": "The repeated face and playful accessories show the owner perspective; unrelated peers are not grouped as one human.",
+          "accessible_summary": "Your programmer, parent and poetry Personas participate separately in one city. A learner, another parent and a poetry reader each meet the relevant Persona. This is a fictional illustration, not live network activity."
+        },
+        "humanLabels": {
+          "you": "You",
+          "v1": "Code learner",
+          "v2": "Parent peer",
+          "v3": "Poetry reader"
+        },
+        "personaLabels": {
+          "u1": "Programmer",
+          "u2": "Parent",
+          "u3": "Your poetry self",
+          "v1": "Code learner",
+          "v2": "Parent peer",
+          "v3": "Poetry reader"
+        },
+        "placeLabels": {
+          "city": "My city"
+        },
+        "branches": [],
+        "participation": [
+          {
+            "txId": "home-03.tx.01-01",
+            "wire": "wire0",
+            "persona": "u1",
+            "human": "home-03.human.you",
+            "pin": "city",
+            "domain": "demo.metro",
+            "topic": "demo.topic.programming",
+            "role": "expertise",
+            "part": "EXPLORE",
+            "mode": "VIRTUAL"
+          },
+          {
+            "txId": "home-03.tx.02-01",
+            "wire": "wire1",
+            "persona": "v1",
+            "human": "home-03.human.v1",
+            "pin": "city",
+            "domain": "demo.metro",
+            "topic": "demo.topic.programming",
+            "role": "learning",
+            "part": "EXPLORE",
+            "mode": "VIRTUAL"
+          },
+          {
+            "txId": "home-03.tx.03-01",
+            "wire": "wire2",
+            "persona": "u2",
+            "human": "home-03.human.you",
+            "pin": "city",
+            "domain": "demo.metro",
+            "topic": "demo.topic.parent-walks",
+            "role": "companionship",
+            "part": "DO",
+            "mode": "LOCAL"
+          },
+          {
+            "txId": "home-03.tx.04-01",
+            "wire": "wire3",
+            "persona": "v2",
+            "human": "home-03.human.v2",
+            "pin": "city",
+            "domain": "demo.metro",
+            "topic": "demo.topic.parent-walks",
+            "role": "companionship",
+            "part": "DO",
+            "mode": "LOCAL"
+          },
+          {
+            "txId": "home-03.tx.05-01",
+            "wire": "wire4",
+            "persona": "u3",
+            "human": "home-03.human.you",
+            "pin": "city",
+            "domain": "demo.metro",
+            "topic": "demo.topic.poetry",
+            "role": "opinions",
+            "part": "EXPLORE",
+            "mode": "LOCAL"
+          },
+          {
+            "txId": "home-03.tx.06-01",
+            "wire": "wire5",
+            "persona": "v3",
+            "human": "home-03.human.v3",
+            "pin": "city",
+            "domain": "demo.metro",
+            "topic": "demo.topic.poetry",
+            "role": "opinions",
+            "part": "EXPLORE",
+            "mode": "LOCAL"
+          }
+        ],
+        "interaction": {
+          "scenarioTabs": "Proposition selector, same source catalog IDs",
+          "encounterTimeline": "Ordered scenario chooser with matched participants and timed stages",
+          "pinAndPersonaFocus": "Selectable graph nodes and their relevant connections",
+          "pause": "Page content play and pause control while tickers continue"
+        }
+      }
+    },
+    {
+      "id": "home-04",
+      "label": "Мои разные миры",
+      "headline": [
+        "Разные стороны жизни",
+        "находят свои места."
+      ],
+      "description": "У бизнес-идеи, семейной прогулки и урока игры на гитаре свои места в вашей жизни и в городе.",
+      "skin": "networking",
+      "explore": {
+        "href": "/ru/personas/",
+        "label": "Посмотреть отдельные контексты"
+      },
+      "scenarios": [
+        {
+          "id": "home-04.encounter.01",
+          "label": "Своё дело",
+          "scope": "local",
+          "map": 1,
+          "context": "Деловой район · лично",
+          "topic": {
+            "id": "demo.topic.startup",
+            "label": "Своё дело",
+            "catalogId": "oz:activity:launch-a-small-business",
+            "catalogLabel": "Открыть небольшой бизнес",
+            "href": "/app/?topic=oz%3Aactivity%3Alaunch-a-small-business"
+          },
+          "identities": [
+            "collaborating"
+          ],
+          "nodes": [
+            {
+              "id": "persona-u1",
+              "kind": "persona",
+              "label": "Деловая персона",
+              "x": 19,
+              "y": 45,
+              "detail": "Работать вместе",
+              "identity": "collaborating",
+              "href": "/ru/roles/collaborating/"
+            },
+            {
+              "id": "persona-v1",
+              "kind": "persona",
+              "label": "Партнёр по проекту",
+              "x": 81,
+              "y": 45,
+              "detail": "Работать вместе",
+              "identity": "collaborating",
+              "href": "/ru/roles/collaborating/"
+            },
+            {
+              "id": "pin-business",
+              "kind": "place",
+              "label": "Деловой район",
+              "x": 50,
+              "y": 47,
+              "detail": "Выбранная отметка на карте"
+            },
+            {
+              "id": "encounter-topic",
+              "kind": "topic",
+              "label": "Своё дело",
+              "x": 50,
+              "y": 82,
+              "detail": "Лично",
+              "href": "/app/?topic=oz%3Aactivity%3Alaunch-a-small-business"
+            },
+            {
+              "id": "owner",
+              "kind": "human",
+              "label": "Вы",
+              "x": 19,
+              "y": 14,
+              "detail": "Один человек"
+            }
+          ],
+          "edges": [
+            {
+              "from": "persona-u1",
+              "to": "pin-business",
+              "state": "possible"
+            },
+            {
+              "from": "persona-v1",
+              "to": "pin-business",
+              "state": "possible"
+            },
+            {
+              "from": "persona-u1",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "persona-v1",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "owner",
+              "to": "persona-u1",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Найдите партнёра.",
+            "detail": "Ваша деловая персона и партнёр выбирают деловой район."
+          },
+          "source": {
+            "catalog": "OZ-FOLD-CATALOG-001",
+            "section": "home",
+            "scenario": "home-04",
+            "encounter": "home-04.encounter.01",
+            "wires": [
+              "wire0",
+              "wire1"
+            ],
+            "items": [
+              "home-04.tx.01-01",
+              "home-04.tx.02-01"
+            ],
+            "active": [
+              {
+                "txId": "home-04.tx.01-01",
+                "wire": "wire0",
+                "persona": "u1",
+                "human": "home-04.human.you",
+                "pin": "business",
+                "domain": "demo.metro",
+                "topic": "demo.topic.startup",
+                "role": "collaborating",
+                "part": "DO",
+                "mode": "LOCAL"
+              },
+              {
+                "txId": "home-04.tx.02-01",
+                "wire": "wire1",
+                "persona": "v1",
+                "human": "home-04.human.v1",
+                "pin": "business",
+                "domain": "demo.metro",
+                "topic": "demo.topic.startup",
+                "role": "collaborating",
+                "part": "DO",
+                "mode": "LOCAL"
+              }
+            ]
+          },
+          "notes": [],
+          "durationMs": 4000,
+          "stages": [
+            {
+              "id": "participation",
+              "label": "Выбор персоны",
+              "durationMs": 1600,
+              "edges": [
+                {
+                  "from": "owner",
+                  "to": "persona-u1",
+                  "state": "possible"
+                },
+                {
+                  "from": "owner",
+                  "to": "persona-u2",
+                  "state": "possible"
+                },
+                {
+                  "from": "owner",
+                  "to": "persona-u3",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Один человек. Разные персоны.",
+                "detail": "У каждой персоны свой выбор участия. Переключите сцену, чтобы увидеть другую связь."
+              },
+              "nodes": [
+                {
+                  "id": "owner",
+                  "kind": "human",
+                  "label": "Вы",
+                  "x": 50,
+                  "y": 20,
+                  "detail": "Один человек"
+                },
+                {
+                  "id": "persona-u1",
+                  "kind": "persona",
+                  "label": "Деловая персона",
+                  "x": 20,
+                  "y": 56,
+                  "detail": "Отдельная персона"
+                },
+                {
+                  "id": "persona-u2",
+                  "kind": "persona",
+                  "label": "Родитель",
+                  "x": 79,
+                  "y": 56,
+                  "detail": "Отдельная персона"
+                },
+                {
+                  "id": "persona-u3",
+                  "kind": "persona",
+                  "label": "Учится играть на гитаре",
+                  "x": 50,
+                  "y": 78,
+                  "detail": "Отдельная персона"
+                }
+              ]
+            },
+            {
+              "id": "possibility",
+              "label": "Возможность",
+              "durationMs": 2400,
+              "edges": [
+                {
+                  "from": "persona-u1",
+                  "to": "pin-business",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-v1",
+                  "to": "pin-business",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-u1",
+                  "to": "encounter-topic",
+                  "state": "match"
+                },
+                {
+                  "from": "persona-v1",
+                  "to": "encounter-topic",
+                  "state": "match"
+                },
+                {
+                  "from": "owner",
+                  "to": "persona-u1",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Найдите партнёра.",
+                "detail": "Ваша деловая персона и партнёр выбирают деловой район."
+              }
+            }
+          ]
+        },
+        {
+          "id": "home-04.encounter.02",
+          "label": "Родители гуляют",
+          "scope": "local",
+          "map": 0,
+          "context": "Мой район · лично",
+          "topic": {
+            "id": "demo.topic.parent-walks",
+            "label": "Родители гуляют"
+          },
+          "identities": [
+            "companionship"
+          ],
+          "nodes": [
+            {
+              "id": "persona-u2",
+              "kind": "persona",
+              "label": "Родитель",
+              "x": 19,
+              "y": 45,
+              "detail": "Составить компанию",
+              "identity": "companionship",
+              "href": "/ru/roles/companionship/"
+            },
+            {
+              "id": "persona-v2",
+              "kind": "persona",
+              "label": "Другой родитель",
+              "x": 81,
+              "y": 45,
+              "detail": "Составить компанию",
+              "identity": "companionship",
+              "href": "/ru/roles/companionship/"
+            },
+            {
+              "id": "pin-neighbourhood",
+              "kind": "place",
+              "label": "Мой квартал",
+              "x": 50,
+              "y": 47,
+              "detail": "Выбранная отметка на карте"
+            },
+            {
+              "id": "encounter-topic",
+              "kind": "topic",
+              "label": "Родители гуляют",
+              "x": 50,
+              "y": 82,
+              "detail": "Лично"
+            },
+            {
+              "id": "owner",
+              "kind": "human",
+              "label": "Вы",
+              "x": 19,
+              "y": 14,
+              "detail": "Один человек"
+            }
+          ],
+          "edges": [
+            {
+              "from": "persona-u2",
+              "to": "pin-neighbourhood",
+              "state": "possible"
+            },
+            {
+              "from": "persona-v2",
+              "to": "pin-neighbourhood",
+              "state": "possible"
+            },
+            {
+              "from": "persona-u2",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "persona-v2",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "owner",
+              "to": "persona-u2",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Договоритесь о встрече рядом.",
+            "detail": "Ваша персона родителя выбирает прогулку по району с другим родителем."
+          },
+          "source": {
+            "catalog": "OZ-FOLD-CATALOG-001",
+            "section": "home",
+            "scenario": "home-04",
+            "encounter": "home-04.encounter.02",
+            "wires": [
+              "wire2",
+              "wire3"
+            ],
+            "items": [
+              "home-04.tx.03-01",
+              "home-04.tx.04-01"
+            ],
+            "active": [
+              {
+                "txId": "home-04.tx.03-01",
+                "wire": "wire2",
+                "persona": "u2",
+                "human": "home-04.human.you",
+                "pin": "neighbourhood",
+                "domain": "demo.metro",
+                "topic": "demo.topic.parent-walks",
+                "role": "companionship",
+                "part": "DO",
+                "mode": "LOCAL"
+              },
+              {
+                "txId": "home-04.tx.04-01",
+                "wire": "wire3",
+                "persona": "v2",
+                "human": "home-04.human.v2",
+                "pin": "neighbourhood",
+                "domain": "demo.metro",
+                "topic": "demo.topic.parent-walks",
+                "role": "companionship",
+                "part": "DO",
+                "mode": "LOCAL"
+              }
+            ]
+          },
+          "notes": [],
+          "durationMs": 4000,
+          "stages": [
+            {
+              "id": "participation",
+              "label": "Выбор персоны",
+              "durationMs": 1600,
+              "edges": [
+                {
+                  "from": "owner",
+                  "to": "persona-u1",
+                  "state": "possible"
+                },
+                {
+                  "from": "owner",
+                  "to": "persona-u2",
+                  "state": "possible"
+                },
+                {
+                  "from": "owner",
+                  "to": "persona-u3",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Один человек. Разные персоны.",
+                "detail": "У каждой персоны свой выбор участия. Переключите сцену, чтобы увидеть другую связь."
+              },
+              "nodes": [
+                {
+                  "id": "owner",
+                  "kind": "human",
+                  "label": "Вы",
+                  "x": 50,
+                  "y": 20,
+                  "detail": "Один человек"
+                },
+                {
+                  "id": "persona-u1",
+                  "kind": "persona",
+                  "label": "Деловая персона",
+                  "x": 20,
+                  "y": 56,
+                  "detail": "Отдельная персона"
+                },
+                {
+                  "id": "persona-u2",
+                  "kind": "persona",
+                  "label": "Родитель",
+                  "x": 79,
+                  "y": 56,
+                  "detail": "Отдельная персона"
+                },
+                {
+                  "id": "persona-u3",
+                  "kind": "persona",
+                  "label": "Учится играть на гитаре",
+                  "x": 50,
+                  "y": 78,
+                  "detail": "Отдельная персона"
+                }
+              ]
+            },
+            {
+              "id": "possibility",
+              "label": "Возможность",
+              "durationMs": 2400,
+              "edges": [
+                {
+                  "from": "persona-u2",
+                  "to": "pin-neighbourhood",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-v2",
+                  "to": "pin-neighbourhood",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-u2",
+                  "to": "encounter-topic",
+                  "state": "match"
+                },
+                {
+                  "from": "persona-v2",
+                  "to": "encounter-topic",
+                  "state": "match"
+                },
+                {
+                  "from": "owner",
+                  "to": "persona-u2",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Договоритесь о встрече рядом.",
+                "detail": "Ваша персона родителя выбирает прогулку по району с другим родителем."
+              }
+            }
+          ]
+        },
+        {
+          "id": "home-04.encounter.03",
+          "label": "Гитара",
+          "scope": "local",
+          "map": 1,
+          "context": "Восточный район · лично",
+          "topic": {
+            "id": "demo.topic.guitar",
+            "label": "Гитара",
+            "catalogId": "oz:od:40070506007000000",
+            "catalogLabel": "Гитара",
+            "href": "/app/?topic=oz%3Aod%3A40070506007000000"
+          },
+          "identities": [
+            "learning",
+            "expertise"
+          ],
+          "nodes": [
+            {
+              "id": "persona-u3",
+              "kind": "persona",
+              "label": "Учится играть на гитаре",
+              "x": 19,
+              "y": 45,
+              "detail": "Учиться",
+              "identity": "learning",
+              "href": "/ru/roles/learning/"
+            },
+            {
+              "id": "persona-v3",
+              "kind": "persona",
+              "label": "Гитаристка",
+              "x": 81,
+              "y": 45,
+              "detail": "Поделиться опытом в деле",
+              "identity": "expertise",
+              "href": "/ru/roles/expertise/"
+            },
+            {
+              "id": "pin-east",
+              "kind": "place",
+              "label": "Восточный район",
+              "x": 50,
+              "y": 47,
+              "detail": "Выбранная отметка на карте"
+            },
+            {
+              "id": "encounter-topic",
+              "kind": "topic",
+              "label": "Гитара",
+              "x": 50,
+              "y": 82,
+              "detail": "Лично",
+              "href": "/app/?topic=oz%3Aod%3A40070506007000000"
+            },
+            {
+              "id": "owner",
+              "kind": "human",
+              "label": "Вы",
+              "x": 19,
+              "y": 14,
+              "detail": "Один человек"
+            }
+          ],
+          "edges": [
+            {
+              "from": "persona-u3",
+              "to": "pin-east",
+              "state": "possible"
+            },
+            {
+              "from": "persona-v3",
+              "to": "pin-east",
+              "state": "possible"
+            },
+            {
+              "from": "persona-u3",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "persona-v3",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "owner",
+              "to": "persona-u3",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Разучите аккорд.",
+            "detail": "Ваша персона гитариста находит в восточном районе того, кто может объяснить этот аккорд."
+          },
+          "source": {
+            "catalog": "OZ-FOLD-CATALOG-001",
+            "section": "home",
+            "scenario": "home-04",
+            "encounter": "home-04.encounter.03",
+            "wires": [
+              "wire4",
+              "wire5"
+            ],
+            "items": [
+              "home-04.tx.05-01",
+              "home-04.tx.06-01"
+            ],
+            "active": [
+              {
+                "txId": "home-04.tx.05-01",
+                "wire": "wire4",
+                "persona": "u3",
+                "human": "home-04.human.you",
+                "pin": "east",
+                "domain": "demo.metro",
+                "topic": "demo.topic.guitar",
+                "role": "learning",
+                "part": "EXPLORE",
+                "mode": "LOCAL"
+              },
+              {
+                "txId": "home-04.tx.06-01",
+                "wire": "wire5",
+                "persona": "v3",
+                "human": "home-04.human.v3",
+                "pin": "east",
+                "domain": "demo.metro",
+                "topic": "demo.topic.guitar",
+                "role": "expertise",
+                "part": "EXPLORE",
+                "mode": "LOCAL"
+              }
+            ]
+          },
+          "notes": [],
+          "durationMs": 4000,
+          "stages": [
+            {
+              "id": "participation",
+              "label": "Выбор персоны",
+              "durationMs": 1600,
+              "edges": [
+                {
+                  "from": "owner",
+                  "to": "persona-u1",
+                  "state": "possible"
+                },
+                {
+                  "from": "owner",
+                  "to": "persona-u2",
+                  "state": "possible"
+                },
+                {
+                  "from": "owner",
+                  "to": "persona-u3",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Один человек. Разные персоны.",
+                "detail": "У каждой персоны свой выбор участия. Переключите сцену, чтобы увидеть другую связь."
+              },
+              "nodes": [
+                {
+                  "id": "owner",
+                  "kind": "human",
+                  "label": "Вы",
+                  "x": 50,
+                  "y": 20,
+                  "detail": "Один человек"
+                },
+                {
+                  "id": "persona-u1",
+                  "kind": "persona",
+                  "label": "Деловая персона",
+                  "x": 20,
+                  "y": 56,
+                  "detail": "Отдельная персона"
+                },
+                {
+                  "id": "persona-u2",
+                  "kind": "persona",
+                  "label": "Родитель",
+                  "x": 79,
+                  "y": 56,
+                  "detail": "Отдельная персона"
+                },
+                {
+                  "id": "persona-u3",
+                  "kind": "persona",
+                  "label": "Учится играть на гитаре",
+                  "x": 50,
+                  "y": 78,
+                  "detail": "Отдельная персона"
+                }
+              ]
+            },
+            {
+              "id": "possibility",
+              "label": "Возможность",
+              "durationMs": 2400,
+              "edges": [
+                {
+                  "from": "persona-u3",
+                  "to": "pin-east",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-v3",
+                  "to": "pin-east",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-u3",
+                  "to": "encounter-topic",
+                  "state": "match"
+                },
+                {
+                  "from": "persona-v3",
+                  "to": "encounter-topic",
+                  "state": "match"
+                },
+                {
+                  "from": "owner",
+                  "to": "persona-u3",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Разучите аккорд.",
+                "detail": "Ваша персона гитариста находит в восточном районе того, кто может объяснить этот аккорд."
+              }
+            }
+          ]
+        }
+      ],
+      "source": {
+        "catalog": "OZ-FOLD-CATALOG-001",
+        "section": "home",
+        "scenario": "home-04",
+        "configuration": {
+          "seed": 1051,
+          "personas": [
+            {
+              "id": "u1",
+              "color": "#a6dc87",
+              "side": "left",
+              "face": 2,
+              "variant": 1,
+              "owner": "you",
+              "index": 1,
+              "labelKey": "home-04.persona.u1.name"
+            },
+            {
+              "id": "u2",
+              "color": "#c9b9f0",
+              "side": "left",
+              "face": 2,
+              "variant": 2,
+              "owner": "you",
+              "index": 2,
+              "labelKey": "home-04.persona.u2.name"
+            },
+            {
+              "id": "u3",
+              "color": "#e3c481",
+              "side": "left",
+              "face": 2,
+              "variant": 3,
+              "owner": "you",
+              "index": 3,
+              "labelKey": "home-04.persona.u3.name"
+            },
+            {
+              "id": "v1",
+              "color": "#a0c5d9",
+              "side": "right",
+              "face": 0,
+              "variant": 2,
+              "owner": "v1",
+              "index": 1,
+              "labelKey": "home-04.persona.v1.name"
+            },
+            {
+              "id": "v2",
+              "color": "#b7cda7",
+              "side": "right",
+              "face": 4,
+              "variant": 2,
+              "owner": "v2",
+              "index": 2,
+              "labelKey": "home-04.persona.v2.name"
+            },
+            {
+              "id": "v3",
+              "color": "#c9b9f0",
+              "side": "right",
+              "face": 3,
+              "variant": 2,
+              "owner": "v3",
+              "index": 3,
+              "labelKey": "home-04.persona.v3.name"
+            }
+          ],
+          "pins": [
+            {
+              "id": "business",
+              "land": "business",
+              "icon": "",
+              "r": 0.19,
+              "labelKey": "home-04.pin.business.label"
+            },
+            {
+              "id": "neighbourhood",
+              "land": "park",
+              "icon": "",
+              "r": 0.2,
+              "labelKey": "home-04.pin.neighbourhood.label"
+            },
+            {
+              "id": "east",
+              "land": "cafe",
+              "icon": "",
+              "r": 0.19,
+              "labelKey": "home-04.pin.east.label"
+            }
+          ],
+          "order": [
+            "business",
+            "neighbourhood",
+            "east"
+          ],
+          "links": [
+            {
+              "id": "wire0",
+              "person": "u1",
+              "pin": "business",
+              "side": "left",
+              "items": [
+                {
+                  "what": "STARTUP",
+                  "role": "creating",
+                  "sym": "work",
+                  "color": "#94baff",
+                  "mode": "LOCAL",
+                  "refinement": "COLLABORATING",
+                  "txId": "home-04.tx.01-01",
+                  "topicId": "demo.topic.startup",
+                  "interest": "DO",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "home-04.human.you"
+            },
+            {
+              "id": "wire1",
+              "person": "v1",
+              "pin": "business",
+              "side": "right",
+              "items": [
+                {
+                  "what": "STARTUP",
+                  "role": "creating",
+                  "sym": "work",
+                  "color": "#94baff",
+                  "mode": "LOCAL",
+                  "refinement": "COLLABORATING",
+                  "txId": "home-04.tx.02-01",
+                  "topicId": "demo.topic.startup",
+                  "interest": "DO",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "home-04.human.v1"
+            },
+            {
+              "id": "wire2",
+              "person": "u2",
+              "pin": "neighbourhood",
+              "side": "left",
+              "items": [
+                {
+                  "what": "PARENT WALKS",
+                  "role": "connecting",
+                  "sym": "family",
+                  "color": "#c9b9f0",
+                  "mode": "LOCAL",
+                  "refinement": "COMPANIONSHIP",
+                  "txId": "home-04.tx.03-01",
+                  "topicId": "demo.topic.parent-walks",
+                  "interest": "DO",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "home-04.human.you"
+            },
+            {
+              "id": "wire3",
+              "person": "v2",
+              "pin": "neighbourhood",
+              "side": "right",
+              "items": [
+                {
+                  "what": "PARENT WALKS",
+                  "role": "connecting",
+                  "sym": "family",
+                  "color": "#c9b9f0",
+                  "mode": "LOCAL",
+                  "refinement": "COMPANIONSHIP",
+                  "txId": "home-04.tx.04-01",
+                  "topicId": "demo.topic.parent-walks",
+                  "interest": "DO",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "home-04.human.v2"
+            },
+            {
+              "id": "wire4",
+              "person": "u3",
+              "pin": "east",
+              "side": "left",
+              "items": [
+                {
+                  "what": "GUITAR",
+                  "role": "exploring",
+                  "sym": "learn",
+                  "color": "#8cd4e9",
+                  "mode": "LOCAL",
+                  "refinement": "LEARNING",
+                  "txId": "home-04.tx.05-01",
+                  "topicId": "demo.topic.guitar",
+                  "interest": "EXPLORE",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "home-04.human.you"
+            },
+            {
+              "id": "wire5",
+              "person": "v3",
+              "pin": "east",
+              "side": "right",
+              "items": [
+                {
+                  "what": "GUITAR",
+                  "role": "offering",
+                  "sym": "learn",
+                  "color": "#8cd4e9",
+                  "mode": "LOCAL",
+                  "refinement": "EXPERTISE",
+                  "txId": "home-04.tx.06-01",
+                  "topicId": "demo.topic.guitar",
+                  "interest": "EXPLORE",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "home-04.human.v3"
+            }
+          ],
+          "ownerView": true,
+          "river": true,
+          "catalogId": "home-04",
+          "editorial": {
+            "title_key": "home-04.title",
+            "caption_key": "home-04.caption",
+            "secondary_caption_key": "home-04.secondary-caption",
+            "story_key": "home-04.story",
+            "realization_key": "home-04.realization",
+            "selection_reason_key": "home-04.selection-reason",
+            "accessible_summary_key": "home-04.accessible-summary"
+          },
+          "encounterOrder": [
+            {
+              "id": "home-04.encounter.01",
+              "items": [
+                "home-04.tx.01-01",
+                "home-04.tx.02-01"
+              ],
+              "wires": [
+                "wire0",
+                "wire1"
+              ]
+            },
+            {
+              "id": "home-04.encounter.02",
+              "items": [
+                "home-04.tx.03-01",
+                "home-04.tx.04-01"
+              ],
+              "wires": [
+                "wire2",
+                "wire3"
+              ]
+            },
+            {
+              "id": "home-04.encounter.03",
+              "items": [
+                "home-04.tx.05-01",
+                "home-04.tx.06-01"
+              ],
+              "wires": [
+                "wire4",
+                "wire5"
+              ]
+            }
+          ]
+        },
+        "editorial": {
+          "title": "My different worlds",
+          "caption": "Each side of me can choose its own places.",
+          "secondary_caption": "Your private view · separate Personas.",
+          "story": "Your business Persona looks for a collaborator in the business district. Your parent Persona wants a neighbourhood walk. Your music Persona wants guitar guidance in the east district.",
+          "realization": "Different Personas can have different interests, peers and geographic scopes.",
+          "selection_reason": "The three parallel contexts extend the preceding tab by changing geography while keeping the ownership cue familiar.",
+          "accessible_summary": "Your business Persona looks for a collaborator in the business district. Your parent Persona wants a neighbourhood walk. Your music Persona wants guitar guidance in the east district. This is a fictional illustration, not live network activity."
+        },
+        "humanLabels": {
+          "you": "You",
+          "v1": "Collaborator",
+          "v2": "Parent peer",
+          "v3": "Guitar player"
+        },
+        "personaLabels": {
+          "u1": "Business self",
+          "u2": "Parent",
+          "u3": "Guitar learner",
+          "v1": "Collaborator",
+          "v2": "Parent peer",
+          "v3": "Guitar player"
+        },
+        "placeLabels": {
+          "business": "Business district",
+          "neighbourhood": "My neighbourhood",
+          "east": "East district"
+        },
+        "branches": [],
+        "participation": [
+          {
+            "txId": "home-04.tx.01-01",
+            "wire": "wire0",
+            "persona": "u1",
+            "human": "home-04.human.you",
+            "pin": "business",
+            "domain": "demo.metro",
+            "topic": "demo.topic.startup",
+            "role": "collaborating",
+            "part": "DO",
+            "mode": "LOCAL"
+          },
+          {
+            "txId": "home-04.tx.02-01",
+            "wire": "wire1",
+            "persona": "v1",
+            "human": "home-04.human.v1",
+            "pin": "business",
+            "domain": "demo.metro",
+            "topic": "demo.topic.startup",
+            "role": "collaborating",
+            "part": "DO",
+            "mode": "LOCAL"
+          },
+          {
+            "txId": "home-04.tx.03-01",
+            "wire": "wire2",
+            "persona": "u2",
+            "human": "home-04.human.you",
+            "pin": "neighbourhood",
+            "domain": "demo.metro",
+            "topic": "demo.topic.parent-walks",
+            "role": "companionship",
+            "part": "DO",
+            "mode": "LOCAL"
+          },
+          {
+            "txId": "home-04.tx.04-01",
+            "wire": "wire3",
+            "persona": "v2",
+            "human": "home-04.human.v2",
+            "pin": "neighbourhood",
+            "domain": "demo.metro",
+            "topic": "demo.topic.parent-walks",
+            "role": "companionship",
+            "part": "DO",
+            "mode": "LOCAL"
+          },
+          {
+            "txId": "home-04.tx.05-01",
+            "wire": "wire4",
+            "persona": "u3",
+            "human": "home-04.human.you",
+            "pin": "east",
+            "domain": "demo.metro",
+            "topic": "demo.topic.guitar",
+            "role": "learning",
+            "part": "EXPLORE",
+            "mode": "LOCAL"
+          },
+          {
+            "txId": "home-04.tx.06-01",
+            "wire": "wire5",
+            "persona": "v3",
+            "human": "home-04.human.v3",
+            "pin": "east",
+            "domain": "demo.metro",
+            "topic": "demo.topic.guitar",
+            "role": "expertise",
+            "part": "EXPLORE",
+            "mode": "LOCAL"
+          }
+        ],
+        "interaction": {
+          "scenarioTabs": "Proposition selector, same source catalog IDs",
+          "encounterTimeline": "Ordered scenario chooser with matched participants and timed stages",
+          "pinAndPersonaFocus": "Selectable graph nodes and their relevant connections",
+          "pause": "Page content play and pause control while tickers continue"
+        }
+      }
+    },
+    {
+      "id": "home-05",
+      "label": "Общие миры",
+      "headline": [
+        "Разные миры",
+        "пересекаются."
+      ],
+      "description": "Люди, которые хотят гулять с собакой, могут заниматься творчеством на другом конце города. У каждой связи свой повод.",
+      "skin": "off-leash",
+      "explore": {
+        "href": "/ru/open-horizons/",
+        "label": "Посмотреть общие миры"
+      },
+      "scenarios": [
+        {
+          "id": "home-05.encounter.01",
+          "label": "Выгул собаки",
+          "scope": "local",
+          "map": 0,
+          "context": "Мой район · лично",
+          "topic": {
+            "id": "demo.topic.dog-walk",
+            "label": "Выгул собаки",
+            "catalogId": "oz:activity:walk-the-dogs",
+            "catalogLabel": "Выгулить собак",
+            "href": "/app/?topic=oz%3Aactivity%3Awalk-the-dogs"
+          },
+          "identities": [
+            "companionship"
+          ],
+          "nodes": [
+            {
+              "id": "persona-u1",
+              "kind": "participant",
+              "label": "Вы",
+              "x": 19,
+              "y": 22,
+              "detail": "Составить компанию",
+              "identity": "companionship",
+              "href": "/ru/roles/companionship/"
+            },
+            {
+              "id": "persona-a",
+              "kind": "participant",
+              "label": "Леа",
+              "x": 81,
+              "y": 22,
+              "detail": "Составить компанию",
+              "identity": "companionship",
+              "href": "/ru/roles/companionship/"
+            },
+            {
+              "id": "pin-quarter",
+              "kind": "place",
+              "label": "Мой квартал",
+              "x": 39,
+              "y": 53,
+              "detail": "Выбранная отметка на карте"
+            },
+            {
+              "id": "pin-city",
+              "kind": "place",
+              "label": "Центр города",
+              "x": 68,
+              "y": 53,
+              "detail": "Выбранная отметка на карте"
+            },
+            {
+              "id": "encounter-topic",
+              "kind": "topic",
+              "label": "Выгул собаки",
+              "x": 50,
+              "y": 82,
+              "detail": "Лично",
+              "href": "/app/?topic=oz%3Aactivity%3Awalk-the-dogs"
+            },
+            {
+              "id": "persona-b",
+              "kind": "participant",
+              "label": "Алекс",
+              "x": 78,
+              "y": 74,
+              "detail": "Раздельное участие"
+            }
+          ],
+          "edges": [
+            {
+              "from": "persona-u1",
+              "to": "pin-quarter",
+              "state": "possible"
+            },
+            {
+              "from": "persona-a",
+              "to": "pin-quarter",
+              "state": "possible"
+            },
+            {
+              "from": "persona-u1",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "persona-a",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "persona-b",
+              "to": "pin-city",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Прогуляйтесь с Леей.",
+            "detail": "Вы с Леей выбираете прогулку с собакой по району."
+          },
+          "source": {
+            "catalog": "OZ-FOLD-CATALOG-001",
+            "section": "home",
+            "scenario": "home-05",
+            "encounter": "home-05.encounter.01",
+            "wires": [
+              "wire0",
+              "wire1"
+            ],
+            "items": [
+              "home-05.tx.01-01",
+              "home-05.tx.02-01"
+            ],
+            "active": [
+              {
+                "txId": "home-05.tx.01-01",
+                "wire": "wire0",
+                "persona": "u1",
+                "human": "home-05.human.you",
+                "pin": "quarter",
+                "domain": "demo.metro",
+                "topic": "demo.topic.dog-walk",
+                "role": "companionship",
+                "part": "DO",
+                "mode": "LOCAL"
+              },
+              {
+                "txId": "home-05.tx.02-01",
+                "wire": "wire1",
+                "persona": "a",
+                "human": "home-05.human.a",
+                "pin": "quarter",
+                "domain": "demo.metro",
+                "topic": "demo.topic.dog-walk",
+                "role": "companionship",
+                "part": "DO",
+                "mode": "LOCAL"
+              }
+            ]
+          },
+          "notes": [],
+          "durationMs": 4100,
+          "stages": [
+            {
+              "id": "participation",
+              "label": "Общие миры",
+              "durationMs": 1700,
+              "edges": [
+                {
+                  "from": "persona-u1",
+                  "to": "pin-quarter",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-a",
+                  "to": "pin-quarter",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-a",
+                  "to": "pin-city",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-b",
+                  "to": "pin-city",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-c",
+                  "to": "pin-quarter",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-c",
+                  "to": "pin-city",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Два мира пересекаются.",
+                "detail": "Лея и Мо гуляют и поют вместе. Алекс присоединяется к музыкальному занятию отдельно."
+              },
+              "nodes": [
+                {
+                  "id": "persona-u1",
+                  "kind": "participant",
+                  "label": "Вы",
+                  "x": 18,
+                  "y": 20
+                },
+                {
+                  "id": "persona-a",
+                  "kind": "participant",
+                  "label": "Леа",
+                  "x": 52,
+                  "y": 20
+                },
+                {
+                  "id": "persona-b",
+                  "kind": "participant",
+                  "label": "Алекс",
+                  "x": 81,
+                  "y": 20
+                },
+                {
+                  "id": "persona-c",
+                  "kind": "participant",
+                  "label": "Мо",
+                  "x": 18,
+                  "y": 74
+                },
+                {
+                  "id": "pin-quarter",
+                  "kind": "place",
+                  "label": "Мой квартал",
+                  "x": 48,
+                  "y": 70,
+                  "detail": "Прогулка с собакой"
+                },
+                {
+                  "id": "pin-city",
+                  "kind": "place",
+                  "label": "Центр города",
+                  "x": 81,
+                  "y": 70,
+                  "detail": "Пение"
+                }
+              ]
+            },
+            {
+              "id": "possibility",
+              "label": "Возможность",
+              "durationMs": 2400,
+              "edges": [
+                {
+                  "from": "persona-u1",
+                  "to": "pin-quarter",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-a",
+                  "to": "pin-quarter",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-u1",
+                  "to": "encounter-topic",
+                  "state": "match"
+                },
+                {
+                  "from": "persona-a",
+                  "to": "encounter-topic",
+                  "state": "match"
+                },
+                {
+                  "from": "persona-b",
+                  "to": "pin-city",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Прогуляйтесь с Леей.",
+                "detail": "Вы с Леей выбираете прогулку с собакой по району."
+              }
+            }
+          ]
+        },
+        {
+          "id": "home-05.encounter.02",
+          "label": "Пение",
+          "scope": "local",
+          "map": 1,
+          "context": "Центр города · лично",
+          "topic": {
+            "id": "demo.topic.singing",
+            "label": "Пение"
+          },
+          "identities": [
+            "companionship"
+          ],
+          "nodes": [
+            {
+              "id": "persona-a",
+              "kind": "participant",
+              "label": "Леа",
+              "x": 19,
+              "y": 22,
+              "detail": "Составить компанию",
+              "identity": "companionship",
+              "href": "/ru/roles/companionship/"
+            },
+            {
+              "id": "persona-b",
+              "kind": "participant",
+              "label": "Алекс",
+              "x": 81,
+              "y": 22,
+              "detail": "Составить компанию",
+              "identity": "companionship",
+              "href": "/ru/roles/companionship/"
+            },
+            {
+              "id": "pin-city",
+              "kind": "place",
+              "label": "Центр города",
+              "x": 39,
+              "y": 53,
+              "detail": "Выбранная отметка на карте"
+            },
+            {
+              "id": "pin-quarter",
+              "kind": "place",
+              "label": "Мой квартал",
+              "x": 68,
+              "y": 53,
+              "detail": "Выбранная отметка на карте"
+            },
+            {
+              "id": "encounter-topic",
+              "kind": "topic",
+              "label": "Пение",
+              "x": 50,
+              "y": 82,
+              "detail": "Лично"
+            },
+            {
+              "id": "persona-u1",
+              "kind": "participant",
+              "label": "Вы",
+              "x": 78,
+              "y": 74,
+              "detail": "Раздельное участие"
+            }
+          ],
+          "edges": [
+            {
+              "from": "persona-a",
+              "to": "pin-city",
+              "state": "possible"
+            },
+            {
+              "from": "persona-b",
+              "to": "pin-city",
+              "state": "possible"
+            },
+            {
+              "from": "persona-a",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "persona-b",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "persona-u1",
+              "to": "pin-quarter",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Спойте в городе.",
+            "detail": "Лея и Алекс хотят петь в центре города. Мо тоже участвует в этом музыкальном занятии."
+          },
+          "source": {
+            "catalog": "OZ-FOLD-CATALOG-001",
+            "section": "home",
+            "scenario": "home-05",
+            "encounter": "home-05.encounter.02",
+            "wires": [
+              "wire2",
+              "wire3"
+            ],
+            "items": [
+              "home-05.tx.03-01",
+              "home-05.tx.04-01"
+            ],
+            "active": [
+              {
+                "txId": "home-05.tx.03-01",
+                "wire": "wire2",
+                "persona": "a",
+                "human": "home-05.human.a",
+                "pin": "city",
+                "domain": "demo.metro",
+                "topic": "demo.topic.singing",
+                "role": "companionship",
+                "part": "DO",
+                "mode": "LOCAL"
+              },
+              {
+                "txId": "home-05.tx.04-01",
+                "wire": "wire3",
+                "persona": "b",
+                "human": "home-05.human.b",
+                "pin": "city",
+                "domain": "demo.metro",
+                "topic": "demo.topic.singing",
+                "role": "companionship",
+                "part": "DO",
+                "mode": "LOCAL"
+              }
+            ]
+          },
+          "notes": [],
+          "durationMs": 4100,
+          "stages": [
+            {
+              "id": "participation",
+              "label": "Общие миры",
+              "durationMs": 1700,
+              "edges": [
+                {
+                  "from": "persona-u1",
+                  "to": "pin-quarter",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-a",
+                  "to": "pin-quarter",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-a",
+                  "to": "pin-city",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-b",
+                  "to": "pin-city",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-c",
+                  "to": "pin-quarter",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-c",
+                  "to": "pin-city",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Два мира пересекаются.",
+                "detail": "Лея и Мо гуляют и поют вместе. Алекс присоединяется к музыкальному занятию отдельно."
+              },
+              "nodes": [
+                {
+                  "id": "persona-u1",
+                  "kind": "participant",
+                  "label": "Вы",
+                  "x": 18,
+                  "y": 20
+                },
+                {
+                  "id": "persona-a",
+                  "kind": "participant",
+                  "label": "Леа",
+                  "x": 52,
+                  "y": 20
+                },
+                {
+                  "id": "persona-b",
+                  "kind": "participant",
+                  "label": "Алекс",
+                  "x": 81,
+                  "y": 20
+                },
+                {
+                  "id": "persona-c",
+                  "kind": "participant",
+                  "label": "Мо",
+                  "x": 18,
+                  "y": 74
+                },
+                {
+                  "id": "pin-quarter",
+                  "kind": "place",
+                  "label": "Мой квартал",
+                  "x": 48,
+                  "y": 70,
+                  "detail": "Прогулка с собакой"
+                },
+                {
+                  "id": "pin-city",
+                  "kind": "place",
+                  "label": "Центр города",
+                  "x": 81,
+                  "y": 70,
+                  "detail": "Пение"
+                }
+              ]
+            },
+            {
+              "id": "possibility",
+              "label": "Возможность",
+              "durationMs": 2400,
+              "edges": [
+                {
+                  "from": "persona-a",
+                  "to": "pin-city",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-b",
+                  "to": "pin-city",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-a",
+                  "to": "encounter-topic",
+                  "state": "match"
+                },
+                {
+                  "from": "persona-b",
+                  "to": "encounter-topic",
+                  "state": "match"
+                },
+                {
+                  "from": "persona-u1",
+                  "to": "pin-quarter",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Спойте в городе.",
+                "detail": "Лея и Алекс хотят петь в центре города. Мо тоже участвует в этом музыкальном занятии."
+              }
+            }
+          ]
+        },
+        {
+          "id": "home-05.encounter.03",
+          "label": "Выгул собаки",
+          "scope": "local",
+          "map": 0,
+          "context": "Мой район · лично",
+          "topic": {
+            "id": "demo.topic.dog-walk",
+            "label": "Выгул собаки",
+            "catalogId": "oz:activity:walk-the-dogs",
+            "catalogLabel": "Выгулить собак",
+            "href": "/app/?topic=oz%3Aactivity%3Awalk-the-dogs"
+          },
+          "identities": [
+            "companionship"
+          ],
+          "nodes": [
+            {
+              "id": "persona-u1",
+              "kind": "participant",
+              "label": "Вы",
+              "x": 19,
+              "y": 22,
+              "detail": "Составить компанию",
+              "identity": "companionship",
+              "href": "/ru/roles/companionship/"
+            },
+            {
+              "id": "persona-c",
+              "kind": "participant",
+              "label": "Мо",
+              "x": 81,
+              "y": 22,
+              "detail": "Составить компанию",
+              "identity": "companionship",
+              "href": "/ru/roles/companionship/"
+            },
+            {
+              "id": "pin-quarter",
+              "kind": "place",
+              "label": "Мой квартал",
+              "x": 39,
+              "y": 53,
+              "detail": "Выбранная отметка на карте"
+            },
+            {
+              "id": "pin-city",
+              "kind": "place",
+              "label": "Центр города",
+              "x": 68,
+              "y": 53,
+              "detail": "Выбранная отметка на карте"
+            },
+            {
+              "id": "encounter-topic",
+              "kind": "topic",
+              "label": "Выгул собаки",
+              "x": 50,
+              "y": 82,
+              "detail": "Лично",
+              "href": "/app/?topic=oz%3Aactivity%3Awalk-the-dogs"
+            },
+            {
+              "id": "persona-a",
+              "kind": "participant",
+              "label": "Леа",
+              "x": 78,
+              "y": 74,
+              "detail": "Раздельное участие"
+            }
+          ],
+          "edges": [
+            {
+              "from": "persona-u1",
+              "to": "pin-quarter",
+              "state": "possible"
+            },
+            {
+              "from": "persona-c",
+              "to": "pin-quarter",
+              "state": "possible"
+            },
+            {
+              "from": "persona-u1",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "persona-c",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "persona-a",
+              "to": "pin-quarter",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Или прогуляйтесь с Мо.",
+            "detail": "Мо предлагает ещё одну возможность рядом. Каждая пара сама решает, участвовать ли."
+          },
+          "source": {
+            "catalog": "OZ-FOLD-CATALOG-001",
+            "section": "home",
+            "scenario": "home-05",
+            "encounter": "home-05.encounter.03",
+            "wires": [
+              "wire0",
+              "wire4"
+            ],
+            "items": [
+              "home-05.tx.01-01",
+              "home-05.tx.05-01"
+            ],
+            "active": [
+              {
+                "txId": "home-05.tx.01-01",
+                "wire": "wire0",
+                "persona": "u1",
+                "human": "home-05.human.you",
+                "pin": "quarter",
+                "domain": "demo.metro",
+                "topic": "demo.topic.dog-walk",
+                "role": "companionship",
+                "part": "DO",
+                "mode": "LOCAL"
+              },
+              {
+                "txId": "home-05.tx.05-01",
+                "wire": "wire4",
+                "persona": "c",
+                "human": "home-05.human.c",
+                "pin": "quarter",
+                "domain": "demo.metro",
+                "topic": "demo.topic.dog-walk",
+                "role": "companionship",
+                "part": "DO",
+                "mode": "LOCAL"
+              }
+            ]
+          },
+          "notes": [],
+          "durationMs": 4100,
+          "stages": [
+            {
+              "id": "participation",
+              "label": "Общие миры",
+              "durationMs": 1700,
+              "edges": [
+                {
+                  "from": "persona-u1",
+                  "to": "pin-quarter",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-a",
+                  "to": "pin-quarter",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-a",
+                  "to": "pin-city",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-b",
+                  "to": "pin-city",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-c",
+                  "to": "pin-quarter",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-c",
+                  "to": "pin-city",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Два мира пересекаются.",
+                "detail": "Лея и Мо гуляют и поют вместе. Алекс присоединяется к музыкальному занятию отдельно."
+              },
+              "nodes": [
+                {
+                  "id": "persona-u1",
+                  "kind": "participant",
+                  "label": "Вы",
+                  "x": 18,
+                  "y": 20
+                },
+                {
+                  "id": "persona-a",
+                  "kind": "participant",
+                  "label": "Леа",
+                  "x": 52,
+                  "y": 20
+                },
+                {
+                  "id": "persona-b",
+                  "kind": "participant",
+                  "label": "Алекс",
+                  "x": 81,
+                  "y": 20
+                },
+                {
+                  "id": "persona-c",
+                  "kind": "participant",
+                  "label": "Мо",
+                  "x": 18,
+                  "y": 74
+                },
+                {
+                  "id": "pin-quarter",
+                  "kind": "place",
+                  "label": "Мой квартал",
+                  "x": 48,
+                  "y": 70,
+                  "detail": "Прогулка с собакой"
+                },
+                {
+                  "id": "pin-city",
+                  "kind": "place",
+                  "label": "Центр города",
+                  "x": 81,
+                  "y": 70,
+                  "detail": "Пение"
+                }
+              ]
+            },
+            {
+              "id": "possibility",
+              "label": "Возможность",
+              "durationMs": 2400,
+              "edges": [
+                {
+                  "from": "persona-u1",
+                  "to": "pin-quarter",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-c",
+                  "to": "pin-quarter",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-u1",
+                  "to": "encounter-topic",
+                  "state": "match"
+                },
+                {
+                  "from": "persona-c",
+                  "to": "encounter-topic",
+                  "state": "match"
+                },
+                {
+                  "from": "persona-a",
+                  "to": "pin-quarter",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Или прогуляйтесь с Мо.",
+                "detail": "Мо предлагает ещё одну возможность рядом. Каждая пара сама решает, участвовать ли."
+              }
+            }
+          ]
+        }
+      ],
+      "source": {
+        "catalog": "OZ-FOLD-CATALOG-001",
+        "section": "home",
+        "scenario": "home-05",
+        "configuration": {
+          "seed": 1068,
+          "personas": [
+            {
+              "id": "u1",
+              "color": "#e4d59e",
+              "side": "left",
+              "face": null,
+              "variant": 0,
+              "owner": "you",
+              "index": 1,
+              "labelKey": "home-05.persona.u1.name"
+            },
+            {
+              "id": "a",
+              "color": "#b7cda7",
+              "side": "right",
+              "face": 1,
+              "variant": 2,
+              "owner": "a",
+              "index": 1,
+              "labelKey": "home-05.persona.a.name"
+            },
+            {
+              "id": "b",
+              "color": "#c9b9f0",
+              "side": "right",
+              "face": 3,
+              "variant": 3,
+              "owner": "b",
+              "index": 2,
+              "labelKey": "home-05.persona.b.name"
+            },
+            {
+              "id": "c",
+              "color": "#a0c5d9",
+              "side": "right",
+              "face": 5,
+              "variant": 1,
+              "owner": "c",
+              "index": 3,
+              "labelKey": "home-05.persona.c.name"
+            }
+          ],
+          "pins": [
+            {
+              "id": "quarter",
+              "land": "park",
+              "icon": "",
+              "r": 0.19,
+              "labelKey": "home-05.pin.quarter.label"
+            },
+            {
+              "id": "city",
+              "land": "cafe",
+              "icon": "",
+              "r": 0.19,
+              "labelKey": "home-05.pin.city.label"
+            }
+          ],
+          "order": [
+            "quarter",
+            "city"
+          ],
+          "links": [
+            {
+              "id": "wire0",
+              "person": "u1",
+              "pin": "quarter",
+              "side": "left",
+              "items": [
+                {
+                  "what": "DOG WALK",
+                  "role": "connecting",
+                  "sym": "friends",
+                  "color": "#e3c481",
+                  "mode": "LOCAL",
+                  "refinement": "COMPANIONSHIP",
+                  "txId": "home-05.tx.01-01",
+                  "topicId": "demo.topic.dog-walk",
+                  "interest": "DO",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "home-05.human.you"
+            },
+            {
+              "id": "wire1",
+              "person": "a",
+              "pin": "quarter",
+              "side": "right",
+              "items": [
+                {
+                  "what": "DOG WALK",
+                  "role": "connecting",
+                  "sym": "friends",
+                  "color": "#e3c481",
+                  "mode": "LOCAL",
+                  "refinement": "COMPANIONSHIP",
+                  "txId": "home-05.tx.02-01",
+                  "topicId": "demo.topic.dog-walk",
+                  "interest": "DO",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "home-05.human.a"
+            },
+            {
+              "id": "wire2",
+              "person": "a",
+              "pin": "city",
+              "side": "right",
+              "items": [
+                {
+                  "what": "SINGING",
+                  "role": "connecting",
+                  "sym": "friends",
+                  "color": "#e3c481",
+                  "mode": "LOCAL",
+                  "refinement": "COMPANIONSHIP",
+                  "txId": "home-05.tx.03-01",
+                  "topicId": "demo.topic.singing",
+                  "interest": "DO",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "home-05.human.a"
+            },
+            {
+              "id": "wire3",
+              "person": "b",
+              "pin": "city",
+              "side": "right",
+              "items": [
+                {
+                  "what": "SINGING",
+                  "role": "connecting",
+                  "sym": "friends",
+                  "color": "#e3c481",
+                  "mode": "LOCAL",
+                  "refinement": "COMPANIONSHIP",
+                  "txId": "home-05.tx.04-01",
+                  "topicId": "demo.topic.singing",
+                  "interest": "DO",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "home-05.human.b"
+            },
+            {
+              "id": "wire4",
+              "person": "c",
+              "pin": "quarter",
+              "side": "right",
+              "items": [
+                {
+                  "what": "DOG WALK",
+                  "role": "connecting",
+                  "sym": "friends",
+                  "color": "#e3c481",
+                  "mode": "LOCAL",
+                  "refinement": "COMPANIONSHIP",
+                  "txId": "home-05.tx.05-01",
+                  "topicId": "demo.topic.dog-walk",
+                  "interest": "DO",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "home-05.human.c"
+            },
+            {
+              "id": "wire5",
+              "person": "c",
+              "pin": "city",
+              "side": "right",
+              "items": [
+                {
+                  "what": "SINGING",
+                  "role": "connecting",
+                  "sym": "friends",
+                  "color": "#e3c481",
+                  "mode": "LOCAL",
+                  "refinement": "COMPANIONSHIP",
+                  "txId": "home-05.tx.06-01",
+                  "topicId": "demo.topic.singing",
+                  "interest": "DO",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "home-05.human.c"
+            }
+          ],
+          "extended": "network",
+          "river": true,
+          "catalogId": "home-05",
+          "editorial": {
+            "title_key": "home-05.title",
+            "caption_key": "home-05.caption",
+            "secondary_caption_key": "home-05.secondary-caption",
+            "story_key": "home-05.story",
+            "realization_key": "home-05.realization",
+            "selection_reason_key": "home-05.selection-reason",
+            "accessible_summary_key": "home-05.accessible-summary"
+          },
+          "encounterOrder": [
+            {
+              "id": "home-05.encounter.01",
+              "items": [
+                "home-05.tx.01-01",
+                "home-05.tx.02-01"
+              ],
+              "wires": [
+                "wire0",
+                "wire1"
+              ]
+            },
+            {
+              "id": "home-05.encounter.02",
+              "items": [
+                "home-05.tx.03-01",
+                "home-05.tx.04-01"
+              ],
+              "wires": [
+                "wire2",
+                "wire3"
+              ]
+            },
+            {
+              "id": "home-05.encounter.03",
+              "items": [
+                "home-05.tx.01-01",
+                "home-05.tx.05-01"
+              ],
+              "wires": [
+                "wire0",
+                "wire4"
+              ]
+            }
+          ]
+        },
+        "editorial": {
+          "title": "Shared worlds",
+          "caption": "A person can belong in more than one world.",
+          "secondary_caption": "Illustrative possibilities · not live participants.",
+          "story": "You want a dog-walking companion. Lea and Mo do too. Lea and Mo also want to sing with Alex in the city centre. Their music participation is independent of their walks.",
+          "realization": "One shared participant can connect the picture without forwarding a message or introducing anyone automatically.",
+          "selection_reason": "Two areas and two interests make the first network readable: each extra wire has an ordinary reason to exist.",
+          "accessible_summary": "You want a dog-walking companion. Lea and Mo do too. Lea and Mo also want to sing with Alex in the city centre. Their music participation is independent of their walks. This is a fictional illustration, not live network activity."
+        },
+        "humanLabels": {
+          "you": "You",
+          "a": "Lea",
+          "b": "Alex",
+          "c": "Mo"
+        },
+        "personaLabels": {
+          "u1": "You",
+          "a": "Lea",
+          "b": "Alex",
+          "c": "Mo"
+        },
+        "placeLabels": {
+          "quarter": "My neighbourhood",
+          "city": "City centre"
+        },
+        "branches": [],
+        "participation": [
+          {
+            "txId": "home-05.tx.01-01",
+            "wire": "wire0",
+            "persona": "u1",
+            "human": "home-05.human.you",
+            "pin": "quarter",
+            "domain": "demo.metro",
+            "topic": "demo.topic.dog-walk",
+            "role": "companionship",
+            "part": "DO",
+            "mode": "LOCAL"
+          },
+          {
+            "txId": "home-05.tx.02-01",
+            "wire": "wire1",
+            "persona": "a",
+            "human": "home-05.human.a",
+            "pin": "quarter",
+            "domain": "demo.metro",
+            "topic": "demo.topic.dog-walk",
+            "role": "companionship",
+            "part": "DO",
+            "mode": "LOCAL"
+          },
+          {
+            "txId": "home-05.tx.03-01",
+            "wire": "wire2",
+            "persona": "a",
+            "human": "home-05.human.a",
+            "pin": "city",
+            "domain": "demo.metro",
+            "topic": "demo.topic.singing",
+            "role": "companionship",
+            "part": "DO",
+            "mode": "LOCAL"
+          },
+          {
+            "txId": "home-05.tx.04-01",
+            "wire": "wire3",
+            "persona": "b",
+            "human": "home-05.human.b",
+            "pin": "city",
+            "domain": "demo.metro",
+            "topic": "demo.topic.singing",
+            "role": "companionship",
+            "part": "DO",
+            "mode": "LOCAL"
+          },
+          {
+            "txId": "home-05.tx.05-01",
+            "wire": "wire4",
+            "persona": "c",
+            "human": "home-05.human.c",
+            "pin": "quarter",
+            "domain": "demo.metro",
+            "topic": "demo.topic.dog-walk",
+            "role": "companionship",
+            "part": "DO",
+            "mode": "LOCAL"
+          },
+          {
+            "txId": "home-05.tx.06-01",
+            "wire": "wire5",
+            "persona": "c",
+            "human": "home-05.human.c",
+            "pin": "city",
+            "domain": "demo.metro",
+            "topic": "demo.topic.singing",
+            "role": "companionship",
+            "part": "DO",
+            "mode": "LOCAL"
+          }
+        ],
+        "interaction": {
+          "scenarioTabs": "Proposition selector, same source catalog IDs",
+          "encounterTimeline": "Ordered scenario chooser with matched participants and timed stages",
+          "pinAndPersonaFocus": "Selectable graph nodes and their relevant connections",
+          "pause": "Page content play and pause control while tickers continue"
+        }
+      }
+    },
+    {
+      "id": "home-06",
+      "label": "Узнавать или делать",
+      "headline": [
+        "Отправьтесь на прогулку.",
+        "Потом углубитесь в интерес."
+      ],
+      "description": "Займитесь чем-нибудь рядом или найдите единомышленников по любимому делу подальше.",
+      "skin": "nosy",
+      "explore": {
+        "href": "/ru/local-virtual/",
+        "label": "Посмотреть варианты участия"
+      },
+      "scenarios": [
+        {
+          "id": "home-06.encounter.01",
+          "label": "Выгулять собаку",
+          "scope": "local",
+          "map": 0,
+          "context": "Мой район · лично",
+          "topic": {
+            "id": "demo.topic.walk-my-dog",
+            "label": "Выгулять собаку",
+            "catalogId": "oz:activity:walk-the-dogs",
+            "catalogLabel": "Выгулить собак",
+            "href": "/app/?topic=oz%3Aactivity%3Awalk-the-dogs"
+          },
+          "identities": [
+            "companionship"
+          ],
+          "nodes": [
+            {
+              "id": "persona-u1",
+              "kind": "participant",
+              "label": "Вы",
+              "x": 19,
+              "y": 22,
+              "detail": "Составить компанию",
+              "identity": "companionship",
+              "href": "/ru/roles/companionship/"
+            },
+            {
+              "id": "persona-walker",
+              "kind": "participant",
+              "label": "Гуляет с собакой",
+              "x": 81,
+              "y": 22,
+              "detail": "Составить компанию",
+              "identity": "companionship",
+              "href": "/ru/roles/companionship/"
+            },
+            {
+              "id": "pin-neighbourhood",
+              "kind": "place",
+              "label": "Мой квартал",
+              "x": 50,
+              "y": 57,
+              "detail": "Выбранная отметка на карте"
+            },
+            {
+              "id": "encounter-topic",
+              "kind": "topic",
+              "label": "Выгулять собаку",
+              "x": 50,
+              "y": 82,
+              "detail": "Лично",
+              "href": "/app/?topic=oz%3Aactivity%3Awalk-the-dogs"
+            }
+          ],
+          "edges": [
+            {
+              "from": "persona-u1",
+              "to": "pin-neighbourhood",
+              "state": "possible"
+            },
+            {
+              "from": "persona-walker",
+              "to": "pin-neighbourhood",
+              "state": "possible"
+            },
+            {
+              "from": "persona-u1",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "persona-walker",
+              "to": "encounter-topic",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "Прогуляйтесь с собакой здесь.",
+            "detail": "Кто-то рядом тоже хочет в следующий раз погулять с собакой вместе."
+          },
+          "source": {
+            "catalog": "OZ-FOLD-CATALOG-001",
+            "section": "home",
+            "scenario": "home-06",
+            "encounter": "home-06.encounter.01",
+            "wires": [
+              "wire0",
+              "wire1"
+            ],
+            "items": [
+              "home-06.tx.01-01",
+              "home-06.tx.02-01"
+            ],
+            "active": [
+              {
+                "txId": "home-06.tx.01-01",
+                "wire": "wire0",
+                "persona": "u1",
+                "human": "home-06.human.you",
+                "pin": "neighbourhood",
+                "domain": "demo.neighbourhood",
+                "topic": "demo.topic.walk-my-dog",
+                "role": "companionship",
+                "part": "DO",
+                "mode": "LOCAL"
+              },
+              {
+                "txId": "home-06.tx.02-01",
+                "wire": "wire1",
+                "persona": "walker",
+                "human": "home-06.human.walker",
+                "pin": "neighbourhood",
+                "domain": "demo.neighbourhood",
+                "topic": "demo.topic.walk-my-dog",
+                "role": "companionship",
+                "part": "DO",
+                "mode": "LOCAL"
+              }
+            ]
+          },
+          "notes": [],
+          "durationMs": 3600,
+          "stages": [
+            {
+              "id": "participation",
+              "label": "Участие",
+              "durationMs": 1200,
+              "edges": [
+                {
+                  "from": "persona-u1",
+                  "to": "pin-neighbourhood",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-walker",
+                  "to": "pin-neighbourhood",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Разные поводы участвовать.",
+                "detail": "Каждый выбирает свои тему, роль, район и способ участия."
+              }
+            },
+            {
+              "id": "possibility",
+              "label": "Возможность",
+              "durationMs": 2400,
+              "edges": [
+                {
+                  "from": "persona-u1",
+                  "to": "pin-neighbourhood",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-walker",
+                  "to": "pin-neighbourhood",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-u1",
+                  "to": "encounter-topic",
+                  "state": "match"
+                },
+                {
+                  "from": "persona-walker",
+                  "to": "encounter-topic",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "Прогуляйтесь с собакой здесь.",
+                "detail": "Кто-то рядом тоже хочет в следующий раз погулять с собакой вместе."
+              }
+            }
+          ]
+        },
+        {
+          "id": "home-06.encounter.02",
+          "label": "Джаз",
+          "scope": "virtual",
+          "map": 2,
+          "context": "Рю-де-Ломбар, Париж · онлайн",
+          "topic": {
+            "id": "demo.topic.jazz-music",
+            "label": "Джаз"
+          },
+          "identities": [
+            "learning",
+            "expertise"
+          ],
+          "nodes": [
+            {
+              "id": "persona-u1",
+              "kind": "participant",
+              "label": "Вы",
+              "x": 19,
+              "y": 22,
+              "detail": "Учиться",
+              "identity": "learning",
+              "href": "/ru/roles/learning/"
+            },
+            {
+              "id": "persona-jazzman",
+              "kind": "participant",
+              "label": "Джазовая музыкантка",
+              "x": 81,
+              "y": 22,
+              "detail": "Поделиться опытом в деле",
+              "identity": "expertise",
+              "href": "/ru/roles/expertise/"
+            },
+            {
+              "id": "pin-paris",
+              "kind": "place",
+              "label": "Рю-де-Ломбар, Париж",
+              "x": 50,
+              "y": 57,
+              "detail": "Выбранная отметка на карте"
+            },
+            {
+              "id": "encounter-topic",
+              "kind": "topic",
+              "label": "Джаз",
+              "x": 50,
+              "y": 82,
+              "detail": "Онлайн"
+            }
+          ],
+          "edges": [
+            {
+              "from": "persona-u1",
+              "to": "pin-paris",
+              "state": "possible"
+            },
+            {
+              "from": "persona-jazzman",
+              "to": "pin-paris",
+              "state": "possible"
+            },
+            {
+              "from": "persona-u1",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "persona-jazzman",
+              "to": "encounter-topic",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "Откройте для себя джаз.",
+            "detail": "Онлайн-разговор с музыкантом может начаться в выбранном вами джазовом квартале Парижа."
+          },
+          "source": {
+            "catalog": "OZ-FOLD-CATALOG-001",
+            "section": "home",
+            "scenario": "home-06",
+            "encounter": "home-06.encounter.02",
+            "wires": [
+              "wire2",
+              "wire3"
+            ],
+            "items": [
+              "home-06.tx.03-01",
+              "home-06.tx.04-01"
+            ],
+            "active": [
+              {
+                "txId": "home-06.tx.03-01",
+                "wire": "wire2",
+                "persona": "u1",
+                "human": "home-06.human.you",
+                "pin": "paris",
+                "domain": "fr.paris.lombards",
+                "topic": "demo.topic.jazz-music",
+                "role": "learning",
+                "part": "EXPLORE",
+                "mode": "VIRTUAL"
+              },
+              {
+                "txId": "home-06.tx.04-01",
+                "wire": "wire3",
+                "persona": "jazzman",
+                "human": "home-06.human.jazzman",
+                "pin": "paris",
+                "domain": "fr.paris.lombards",
+                "topic": "demo.topic.jazz-music",
+                "role": "expertise",
+                "part": "EXPLORE",
+                "mode": "VIRTUAL"
+              }
+            ]
+          },
+          "notes": [],
+          "durationMs": 3600,
+          "stages": [
+            {
+              "id": "participation",
+              "label": "Участие",
+              "durationMs": 1200,
+              "edges": [
+                {
+                  "from": "persona-u1",
+                  "to": "pin-paris",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-jazzman",
+                  "to": "pin-paris",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Разные поводы участвовать.",
+                "detail": "Каждый выбирает свои тему, роль, район и способ участия."
+              }
+            },
+            {
+              "id": "possibility",
+              "label": "Возможность",
+              "durationMs": 2400,
+              "edges": [
+                {
+                  "from": "persona-u1",
+                  "to": "pin-paris",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-jazzman",
+                  "to": "pin-paris",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-u1",
+                  "to": "encounter-topic",
+                  "state": "match"
+                },
+                {
+                  "from": "persona-jazzman",
+                  "to": "encounter-topic",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "Откройте для себя джаз.",
+                "detail": "Онлайн-разговор с музыкантом может начаться в выбранном вами джазовом квартале Парижа."
+              }
+            }
+          ]
+        }
+      ],
+      "source": {
+        "catalog": "OZ-FOLD-CATALOG-001",
+        "section": "home",
+        "scenario": "home-06",
+        "configuration": {
+          "seed": 1085,
+          "personas": [
+            {
+              "id": "u1",
+              "color": "#e4d59e",
+              "side": "left",
+              "face": null,
+              "variant": 0,
+              "owner": "you",
+              "index": 1,
+              "labelKey": "home-06.persona.u1.name"
+            },
+            {
+              "id": "walker",
+              "color": "#b7cda7",
+              "side": "right",
+              "face": 1,
+              "variant": 2,
+              "owner": "walker",
+              "index": 1,
+              "labelKey": "home-06.persona.walker.name"
+            },
+            {
+              "id": "jazzman",
+              "color": "#c9b9f0",
+              "side": "right",
+              "face": 3,
+              "variant": 4,
+              "owner": "jazzman",
+              "index": 2,
+              "labelKey": "home-06.persona.jazzman.name"
+            }
+          ],
+          "pins": [
+            {
+              "id": "neighbourhood",
+              "land": "dog-vignette",
+              "icon": "",
+              "r": 0.2,
+              "labelKey": "home-06.pin.neighbourhood.label"
+            },
+            {
+              "id": "paris",
+              "land": "jazz-vignette",
+              "icon": "",
+              "r": 0.2,
+              "labelKey": "home-06.pin.paris.label"
+            }
+          ],
+          "order": [
+            "neighbourhood",
+            "paris"
+          ],
+          "links": [
+            {
+              "id": "wire0",
+              "person": "u1",
+              "pin": "neighbourhood",
+              "side": "left",
+              "items": [
+                {
+                  "what": "WALK MY DOG",
+                  "role": "connecting",
+                  "sym": "friends",
+                  "color": "#e3c481",
+                  "mode": "DO",
+                  "refinement": "COMPANIONSHIP",
+                  "txId": "home-06.tx.01-01",
+                  "topicId": "demo.topic.walk-my-dog",
+                  "interest": "DO",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.neighbourhood",
+              "human": "home-06.human.you"
+            },
+            {
+              "id": "wire1",
+              "person": "walker",
+              "pin": "neighbourhood",
+              "side": "right",
+              "items": [
+                {
+                  "what": "WALK MY DOG",
+                  "role": "connecting",
+                  "sym": "friends",
+                  "color": "#e3c481",
+                  "mode": "DO",
+                  "refinement": "COMPANIONSHIP",
+                  "txId": "home-06.tx.02-01",
+                  "topicId": "demo.topic.walk-my-dog",
+                  "interest": "DO",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.neighbourhood",
+              "human": "home-06.human.walker"
+            },
+            {
+              "id": "wire2",
+              "person": "u1",
+              "pin": "paris",
+              "side": "left",
+              "items": [
+                {
+                  "what": "JAZZ MUSIC",
+                  "role": "exploring",
+                  "sym": "learn",
+                  "color": "#8cd4e9",
+                  "mode": "EXPLORE",
+                  "refinement": "LEARNING",
+                  "txId": "home-06.tx.03-01",
+                  "topicId": "demo.topic.jazz-music",
+                  "interest": "EXPLORE",
+                  "participation": "VIRTUAL"
+                }
+              ],
+              "domain": "fr.paris.lombards",
+              "human": "home-06.human.you"
+            },
+            {
+              "id": "wire3",
+              "person": "jazzman",
+              "pin": "paris",
+              "side": "right",
+              "items": [
+                {
+                  "what": "JAZZ MUSIC",
+                  "role": "offering",
+                  "sym": "learn",
+                  "color": "#8cd4e9",
+                  "mode": "EXPLORE",
+                  "refinement": "EXPERTISE",
+                  "txId": "home-06.tx.04-01",
+                  "topicId": "demo.topic.jazz-music",
+                  "interest": "EXPLORE",
+                  "participation": "VIRTUAL"
+                }
+              ],
+              "domain": "fr.paris.lombards",
+              "human": "home-06.human.jazzman"
+            }
+          ],
+          "extended": "modes",
+          "rural": true,
+          "catalogId": "home-06",
+          "editorial": {
+            "title_key": "home-06.title",
+            "caption_key": "home-06.caption",
+            "secondary_caption_key": "home-06.secondary-caption",
+            "story_key": "home-06.story",
+            "realization_key": "home-06.realization",
+            "selection_reason_key": "home-06.selection-reason",
+            "accessible_summary_key": "home-06.accessible-summary"
+          },
+          "encounterOrder": [
+            {
+              "id": "home-06.encounter.01",
+              "items": [
+                "home-06.tx.01-01",
+                "home-06.tx.02-01"
+              ],
+              "wires": [
+                "wire0",
+                "wire1"
+              ]
+            },
+            {
+              "id": "home-06.encounter.02",
+              "items": [
+                "home-06.tx.03-01",
+                "home-06.tx.04-01"
+              ],
+              "wires": [
+                "wire2",
+                "wire3"
+              ]
+            }
+          ]
+        },
+        "editorial": {
+          "title": "Explore or do",
+          "caption": "Walk my dog. Explore jazz in Paris.",
+          "secondary_caption": "Illustrative possibilities · not live participants.",
+          "story": "You want to walk your dog in your neighbourhood and explore jazz in Rue des Lombards, Paris. A dog walker and a fictional jazz musician participate in those separate areas.",
+          "realization": "Doing an activity and exploring an interest are distinct intentions; both can belong to one human.",
+          "selection_reason": "Preserves the founder-approved subjects, two areas, two peers and miniature place illustrations exactly.",
+          "accessible_summary": "You want to walk your dog in your neighbourhood and explore jazz in Rue des Lombards, Paris. A dog walker and a fictional jazz musician participate in those separate areas. This is a fictional illustration, not live network activity."
+        },
+        "humanLabels": {
+          "you": "You",
+          "walker": "Dog walker",
+          "jazzman": "Jazz musician"
+        },
+        "personaLabels": {
+          "u1": "You",
+          "walker": "Dog walker",
+          "jazzman": "Jazz musician"
+        },
+        "placeLabels": {
+          "neighbourhood": "My neighbourhood",
+          "paris": "Rue des Lombards, Paris"
+        },
+        "branches": [],
+        "participation": [
+          {
+            "txId": "home-06.tx.01-01",
+            "wire": "wire0",
+            "persona": "u1",
+            "human": "home-06.human.you",
+            "pin": "neighbourhood",
+            "domain": "demo.neighbourhood",
+            "topic": "demo.topic.walk-my-dog",
+            "role": "companionship",
+            "part": "DO",
+            "mode": "LOCAL"
+          },
+          {
+            "txId": "home-06.tx.02-01",
+            "wire": "wire1",
+            "persona": "walker",
+            "human": "home-06.human.walker",
+            "pin": "neighbourhood",
+            "domain": "demo.neighbourhood",
+            "topic": "demo.topic.walk-my-dog",
+            "role": "companionship",
+            "part": "DO",
+            "mode": "LOCAL"
+          },
+          {
+            "txId": "home-06.tx.03-01",
+            "wire": "wire2",
+            "persona": "u1",
+            "human": "home-06.human.you",
+            "pin": "paris",
+            "domain": "fr.paris.lombards",
+            "topic": "demo.topic.jazz-music",
+            "role": "learning",
+            "part": "EXPLORE",
+            "mode": "VIRTUAL"
+          },
+          {
+            "txId": "home-06.tx.04-01",
+            "wire": "wire3",
+            "persona": "jazzman",
+            "human": "home-06.human.jazzman",
+            "pin": "paris",
+            "domain": "fr.paris.lombards",
+            "topic": "demo.topic.jazz-music",
+            "role": "expertise",
+            "part": "EXPLORE",
+            "mode": "VIRTUAL"
+          }
+        ],
+        "interaction": {
+          "scenarioTabs": "Proposition selector, same source catalog IDs",
+          "encounterTimeline": "Ordered scenario chooser with matched participants and timed stages",
+          "pinAndPersonaFocus": "Selectable graph nodes and their relevant connections",
+          "pause": "Page content play and pause control while tickers continue"
+        }
+      }
+    }
+  ]
+}

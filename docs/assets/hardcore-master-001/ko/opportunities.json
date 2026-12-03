@@ -1,0 +1,5224 @@
+{
+  "id": "opportunities",
+  "route": "/ko/opportunities/",
+  "label": "기회",
+  "propositions": [
+    {
+      "id": "home-01",
+      "label": "내게 열린 가능성",
+      "headline": [
+        "도움을 찾아요.",
+        "내 손을 빌려줘요."
+      ],
+      "description": "둘 다 원하는 것이 있거나 한 사람이 다른 사람에게 내어줄 것이 있을 때 잘 맞을 수 있어요.",
+      "skin": "offering",
+      "explore": {
+        "href": "/ko/opportunities/#editorial-content",
+        "label": "서로 보완하는 역할 보기"
+      },
+      "scenarios": [
+        {
+          "id": "home-01.encounter.01",
+          "label": "반려견 산책",
+          "scope": "local",
+          "map": 0,
+          "context": "내 동네 · 대면",
+          "topic": {
+            "id": "demo.topic.dog-walk",
+            "label": "반려견 산책",
+            "catalogId": "oz:activity:walk-the-dogs",
+            "catalogLabel": "반려견 산책시키기",
+            "href": "/app/?topic=oz%3Aactivity%3Awalk-the-dogs"
+          },
+          "identities": [
+            "companionship"
+          ],
+          "nodes": [
+            {
+              "id": "persona-u1",
+              "kind": "participant",
+              "label": "나",
+              "x": 19,
+              "y": 22,
+              "detail": "함께하기",
+              "identity": "companionship",
+              "href": "/ko/roles/companionship/"
+            },
+            {
+              "id": "persona-v1",
+              "kind": "participant",
+              "label": "샘",
+              "x": 81,
+              "y": 22,
+              "detail": "함께하기",
+              "identity": "companionship",
+              "href": "/ko/roles/companionship/"
+            },
+            {
+              "id": "pin-neighbourhood",
+              "kind": "place",
+              "label": "우리 동네",
+              "x": 50,
+              "y": 57,
+              "detail": "선택한 핀"
+            },
+            {
+              "id": "encounter-topic",
+              "kind": "topic",
+              "label": "반려견 산책",
+              "x": 50,
+              "y": 82,
+              "detail": "대면",
+              "href": "/app/?topic=oz%3Aactivity%3Awalk-the-dogs"
+            }
+          ],
+          "edges": [
+            {
+              "from": "persona-u1",
+              "to": "pin-neighbourhood",
+              "state": "possible"
+            },
+            {
+              "from": "persona-v1",
+              "to": "pin-neighbourhood",
+              "state": "possible"
+            },
+            {
+              "from": "persona-u1",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "persona-v1",
+              "to": "encounter-topic",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "두 사람, 한 번의 산책.",
+            "detail": "나와 샘은 둘 다 동네에서 함께할 사람을 원해요."
+          },
+          "source": {
+            "catalog": "OZ-FOLD-CATALOG-001",
+            "section": "home",
+            "scenario": "home-01",
+            "encounter": "home-01.encounter.01",
+            "wires": [
+              "wire0",
+              "wire1"
+            ],
+            "items": [
+              "home-01.tx.01-01",
+              "home-01.tx.02-01"
+            ],
+            "active": [
+              {
+                "txId": "home-01.tx.01-01",
+                "wire": "wire0",
+                "persona": "u1",
+                "human": "home-01.human.you",
+                "pin": "neighbourhood",
+                "domain": "demo.metro",
+                "topic": "demo.topic.dog-walk",
+                "role": "companionship",
+                "part": "DO",
+                "mode": "LOCAL"
+              },
+              {
+                "txId": "home-01.tx.02-01",
+                "wire": "wire1",
+                "persona": "v1",
+                "human": "home-01.human.v1",
+                "pin": "neighbourhood",
+                "domain": "demo.metro",
+                "topic": "demo.topic.dog-walk",
+                "role": "companionship",
+                "part": "DO",
+                "mode": "LOCAL"
+              }
+            ]
+          },
+          "notes": []
+        },
+        {
+          "id": "home-01.encounter.02",
+          "label": "자전거 수리",
+          "scope": "local",
+          "map": 0,
+          "context": "내 동네 · 대면",
+          "topic": {
+            "id": "demo.topic.bike-repair",
+            "label": "자전거 수리"
+          },
+          "identities": [
+            "offer-help",
+            "seek-help"
+          ],
+          "nodes": [
+            {
+              "id": "persona-u1",
+              "kind": "participant",
+              "label": "나",
+              "x": 19,
+              "y": 22,
+              "detail": "도움 건네기",
+              "identity": "offer-help",
+              "href": "/ko/roles/offer-help/"
+            },
+            {
+              "id": "persona-v1",
+              "kind": "participant",
+              "label": "샘",
+              "x": 81,
+              "y": 22,
+              "detail": "도움 청하기",
+              "identity": "seek-help",
+              "href": "/ko/roles/seek-help/"
+            },
+            {
+              "id": "pin-neighbourhood",
+              "kind": "place",
+              "label": "우리 동네",
+              "x": 50,
+              "y": 57,
+              "detail": "선택한 핀"
+            },
+            {
+              "id": "encounter-topic",
+              "kind": "topic",
+              "label": "자전거 수리",
+              "x": 50,
+              "y": 82,
+              "detail": "대면"
+            }
+          ],
+          "edges": [
+            {
+              "from": "persona-u1",
+              "to": "pin-neighbourhood",
+              "state": "possible"
+            },
+            {
+              "from": "persona-v1",
+              "to": "pin-neighbourhood",
+              "state": "possible"
+            },
+            {
+              "from": "persona-u1",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "persona-v1",
+              "to": "encounter-topic",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "목적이 있는 부탁.",
+            "detail": "샘은 자전거 수리에 도움이 필요해요. 나는 수리를 할 줄 알고 같은 지역을 골랐어요."
+          },
+          "source": {
+            "catalog": "OZ-FOLD-CATALOG-001",
+            "section": "home",
+            "scenario": "home-01",
+            "encounter": "home-01.encounter.02",
+            "wires": [
+              "wire0",
+              "wire1"
+            ],
+            "items": [
+              "home-01.tx.01-02",
+              "home-01.tx.02-02"
+            ],
+            "active": [
+              {
+                "txId": "home-01.tx.01-02",
+                "wire": "wire0",
+                "persona": "u1",
+                "human": "home-01.human.you",
+                "pin": "neighbourhood",
+                "domain": "demo.metro",
+                "topic": "demo.topic.bike-repair",
+                "role": "offer-help",
+                "part": "DO",
+                "mode": "LOCAL"
+              },
+              {
+                "txId": "home-01.tx.02-02",
+                "wire": "wire1",
+                "persona": "v1",
+                "human": "home-01.human.v1",
+                "pin": "neighbourhood",
+                "domain": "demo.metro",
+                "topic": "demo.topic.bike-repair",
+                "role": "seek-help",
+                "part": "DO",
+                "mode": "LOCAL"
+              }
+            ]
+          },
+          "notes": []
+        }
+      ],
+      "source": {
+        "catalog": "OZ-FOLD-CATALOG-001",
+        "section": "home",
+        "scenario": "home-01",
+        "configuration": {
+          "seed": 1000,
+          "personas": [
+            {
+              "id": "u1",
+              "color": "#e4d59e",
+              "side": "left",
+              "face": null,
+              "variant": 0,
+              "owner": "you",
+              "index": 1,
+              "labelKey": "home-01.persona.u1.name"
+            },
+            {
+              "id": "v1",
+              "color": "#b7cda7",
+              "side": "right",
+              "face": 1,
+              "variant": 2,
+              "owner": "v1",
+              "index": 1,
+              "labelKey": "home-01.persona.v1.name"
+            }
+          ],
+          "pins": [
+            {
+              "id": "neighbourhood",
+              "land": "park",
+              "icon": "",
+              "r": 0.3,
+              "labelKey": "home-01.pin.neighbourhood.label"
+            }
+          ],
+          "order": [
+            "neighbourhood"
+          ],
+          "links": [
+            {
+              "id": "wire0",
+              "person": "u1",
+              "pin": "neighbourhood",
+              "side": "left",
+              "items": [
+                {
+                  "what": "DOG WALK",
+                  "role": "connecting",
+                  "sym": "friends",
+                  "color": "#e3c481",
+                  "mode": "LOCAL",
+                  "refinement": "COMPANIONSHIP",
+                  "txId": "home-01.tx.01-01",
+                  "topicId": "demo.topic.dog-walk",
+                  "interest": "DO",
+                  "participation": "LOCAL"
+                },
+                {
+                  "what": "BIKE REPAIR",
+                  "role": "offering",
+                  "sym": "learn",
+                  "color": "#8cd4e9",
+                  "mode": "LOCAL",
+                  "refinement": "OFFER HELP",
+                  "txId": "home-01.tx.01-02",
+                  "topicId": "demo.topic.bike-repair",
+                  "interest": "DO",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "home-01.human.you"
+            },
+            {
+              "id": "wire1",
+              "person": "v1",
+              "pin": "neighbourhood",
+              "side": "right",
+              "items": [
+                {
+                  "what": "DOG WALK",
+                  "role": "connecting",
+                  "sym": "friends",
+                  "color": "#e3c481",
+                  "mode": "LOCAL",
+                  "refinement": "COMPANIONSHIP",
+                  "txId": "home-01.tx.02-01",
+                  "topicId": "demo.topic.dog-walk",
+                  "interest": "DO",
+                  "participation": "LOCAL"
+                },
+                {
+                  "what": "BIKE REPAIR",
+                  "role": "looking-for",
+                  "sym": "learn",
+                  "color": "#8cd4e9",
+                  "mode": "LOCAL",
+                  "refinement": "SEEK HELP",
+                  "txId": "home-01.tx.02-02",
+                  "topicId": "demo.topic.bike-repair",
+                  "interest": "DO",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "home-01.human.v1"
+            }
+          ],
+          "catalogId": "home-01",
+          "editorial": {
+            "title_key": "home-01.title",
+            "caption_key": "home-01.caption",
+            "secondary_caption_key": "home-01.secondary-caption",
+            "story_key": "home-01.story",
+            "realization_key": "home-01.realization",
+            "selection_reason_key": "home-01.selection-reason",
+            "accessible_summary_key": "home-01.accessible-summary"
+          },
+          "encounterOrder": [
+            {
+              "id": "home-01.encounter.01",
+              "items": [
+                "home-01.tx.01-01",
+                "home-01.tx.02-01"
+              ],
+              "wires": [
+                "wire0",
+                "wire1"
+              ]
+            },
+            {
+              "id": "home-01.encounter.02",
+              "items": [
+                "home-01.tx.01-02",
+                "home-01.tx.02-02"
+              ],
+              "wires": [
+                "wire0",
+                "wire1"
+              ]
+            }
+          ]
+        },
+        "editorial": {
+          "title": "My possibilities",
+          "caption": "A walk is a reason to meet.",
+          "secondary_caption": "Illustrative possibilities · not live participants.",
+          "story": "You and Sam each use one Persona in the same neighbourhood. Both want company for a dog walk. On another turn, Sam needs help with a bicycle and you offer it.",
+          "realization": "A particular intention can make another person relevant.",
+          "selection_reason": "Two people, one area and two ordinary reasons to meet introduce the whole visual grammar without a busy map.",
+          "accessible_summary": "You and Sam each use one Persona in the same neighbourhood. Both want company for a dog walk. On another turn, Sam needs help with a bicycle and you offer it. This is a fictional illustration, not live network activity."
+        },
+        "humanLabels": {
+          "you": "You",
+          "v1": "Sam"
+        },
+        "personaLabels": {
+          "u1": "You",
+          "v1": "Sam"
+        },
+        "placeLabels": {
+          "neighbourhood": "My neighbourhood"
+        },
+        "branches": [],
+        "participation": [
+          {
+            "txId": "home-01.tx.01-01",
+            "wire": "wire0",
+            "persona": "u1",
+            "human": "home-01.human.you",
+            "pin": "neighbourhood",
+            "domain": "demo.metro",
+            "topic": "demo.topic.dog-walk",
+            "role": "companionship",
+            "part": "DO",
+            "mode": "LOCAL"
+          },
+          {
+            "txId": "home-01.tx.01-02",
+            "wire": "wire0",
+            "persona": "u1",
+            "human": "home-01.human.you",
+            "pin": "neighbourhood",
+            "domain": "demo.metro",
+            "topic": "demo.topic.bike-repair",
+            "role": "offer-help",
+            "part": "DO",
+            "mode": "LOCAL"
+          },
+          {
+            "txId": "home-01.tx.02-01",
+            "wire": "wire1",
+            "persona": "v1",
+            "human": "home-01.human.v1",
+            "pin": "neighbourhood",
+            "domain": "demo.metro",
+            "topic": "demo.topic.dog-walk",
+            "role": "companionship",
+            "part": "DO",
+            "mode": "LOCAL"
+          },
+          {
+            "txId": "home-01.tx.02-02",
+            "wire": "wire1",
+            "persona": "v1",
+            "human": "home-01.human.v1",
+            "pin": "neighbourhood",
+            "domain": "demo.metro",
+            "topic": "demo.topic.bike-repair",
+            "role": "seek-help",
+            "part": "DO",
+            "mode": "LOCAL"
+          }
+        ],
+        "interaction": {
+          "scenarioTabs": "Proposition selector, same source catalog IDs",
+          "encounterTimeline": "Ordered scenario chooser with matched participants and timed stages",
+          "pinAndPersonaFocus": "Selectable graph nodes and their relevant connections",
+          "pause": "Page content play and pause control while tickers continue"
+        }
+      }
+    },
+    {
+      "id": "home-02",
+      "label": "내 생활, 나의 장소",
+      "headline": [
+        "아이디어에",
+        "자리를 마련해요."
+      ],
+      "description": "누군가와 하려는 일에 따라 동네, 도심, 서쪽 구역 중에서 골라요.",
+      "skin": "exploring",
+      "explore": {
+        "href": "/ko/geo/",
+        "label": "지역 설정이 어떻게 작동하는지 보기"
+      },
+      "scenarios": [
+        {
+          "id": "home-02.encounter.01",
+          "label": "반려견 산책",
+          "scope": "local",
+          "map": 0,
+          "context": "내 동네 · 대면",
+          "topic": {
+            "id": "demo.topic.dog-walk",
+            "label": "반려견 산책",
+            "catalogId": "oz:activity:walk-the-dogs",
+            "catalogLabel": "반려견 산책시키기",
+            "href": "/app/?topic=oz%3Aactivity%3Awalk-the-dogs"
+          },
+          "identities": [
+            "companionship"
+          ],
+          "nodes": [
+            {
+              "id": "persona-u1",
+              "kind": "participant",
+              "label": "나",
+              "x": 19,
+              "y": 22,
+              "detail": "함께하기",
+              "identity": "companionship",
+              "href": "/ko/roles/companionship/"
+            },
+            {
+              "id": "persona-v1",
+              "kind": "participant",
+              "label": "누르",
+              "x": 81,
+              "y": 22,
+              "detail": "함께하기",
+              "identity": "companionship",
+              "href": "/ko/roles/companionship/"
+            },
+            {
+              "id": "pin-neighbourhood",
+              "kind": "place",
+              "label": "우리 동네",
+              "x": 50,
+              "y": 57,
+              "detail": "선택한 핀"
+            },
+            {
+              "id": "encounter-topic",
+              "kind": "topic",
+              "label": "반려견 산책",
+              "x": 50,
+              "y": 82,
+              "detail": "대면",
+              "href": "/app/?topic=oz%3Aactivity%3Awalk-the-dogs"
+            }
+          ],
+          "edges": [
+            {
+              "from": "persona-u1",
+              "to": "pin-neighbourhood",
+              "state": "possible"
+            },
+            {
+              "from": "persona-v1",
+              "to": "pin-neighbourhood",
+              "state": "possible"
+            },
+            {
+              "from": "persona-u1",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "persona-v1",
+              "to": "encounter-topic",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "밖에 나갈 이유.",
+            "detail": "나와 누르는 같은 동네에서 산책하기로 해요."
+          },
+          "source": {
+            "catalog": "OZ-FOLD-CATALOG-001",
+            "section": "home",
+            "scenario": "home-02",
+            "encounter": "home-02.encounter.01",
+            "wires": [
+              "wire0",
+              "wire1"
+            ],
+            "items": [
+              "home-02.tx.01-01",
+              "home-02.tx.02-01"
+            ],
+            "active": [
+              {
+                "txId": "home-02.tx.01-01",
+                "wire": "wire0",
+                "persona": "u1",
+                "human": "home-02.human.you",
+                "pin": "neighbourhood",
+                "domain": "demo.metro",
+                "topic": "demo.topic.dog-walk",
+                "role": "companionship",
+                "part": "DO",
+                "mode": "LOCAL"
+              },
+              {
+                "txId": "home-02.tx.02-01",
+                "wire": "wire1",
+                "persona": "v1",
+                "human": "home-02.human.v1",
+                "pin": "neighbourhood",
+                "domain": "demo.metro",
+                "topic": "demo.topic.dog-walk",
+                "role": "companionship",
+                "part": "DO",
+                "mode": "LOCAL"
+              }
+            ]
+          },
+          "notes": []
+        },
+        {
+          "id": "home-02.encounter.02",
+          "label": "체스",
+          "scope": "local",
+          "map": 1,
+          "context": "도심 · 대면",
+          "topic": {
+            "id": "demo.topic.chess",
+            "label": "체스",
+            "catalogId": "oz:activity:play-chess",
+            "catalogLabel": "체스 두기",
+            "href": "/app/?topic=oz%3Aactivity%3Aplay-chess"
+          },
+          "identities": [
+            "companionship"
+          ],
+          "nodes": [
+            {
+              "id": "persona-u1",
+              "kind": "participant",
+              "label": "나",
+              "x": 19,
+              "y": 22,
+              "detail": "함께하기",
+              "identity": "companionship",
+              "href": "/ko/roles/companionship/"
+            },
+            {
+              "id": "persona-v1",
+              "kind": "participant",
+              "label": "누르",
+              "x": 81,
+              "y": 22,
+              "detail": "함께하기",
+              "identity": "companionship",
+              "href": "/ko/roles/companionship/"
+            },
+            {
+              "id": "pin-centre",
+              "kind": "place",
+              "label": "도심",
+              "x": 50,
+              "y": 57,
+              "detail": "선택한 핀"
+            },
+            {
+              "id": "encounter-topic",
+              "kind": "topic",
+              "label": "체스",
+              "x": 50,
+              "y": 82,
+              "detail": "대면",
+              "href": "/app/?topic=oz%3Aactivity%3Aplay-chess"
+            }
+          ],
+          "edges": [
+            {
+              "from": "persona-u1",
+              "to": "pin-centre",
+              "state": "possible"
+            },
+            {
+              "from": "persona-v1",
+              "to": "pin-centre",
+              "state": "possible"
+            },
+            {
+              "from": "persona-u1",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "persona-v1",
+              "to": "encounter-topic",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "도심에서 체스 한 판.",
+            "detail": "나와 누르는 둘 다 원하는 곳에서 체스를 둘 수 있어요."
+          },
+          "source": {
+            "catalog": "OZ-FOLD-CATALOG-001",
+            "section": "home",
+            "scenario": "home-02",
+            "encounter": "home-02.encounter.02",
+            "wires": [
+              "wire2",
+              "wire3"
+            ],
+            "items": [
+              "home-02.tx.03-01",
+              "home-02.tx.04-01"
+            ],
+            "active": [
+              {
+                "txId": "home-02.tx.03-01",
+                "wire": "wire2",
+                "persona": "u1",
+                "human": "home-02.human.you",
+                "pin": "centre",
+                "domain": "demo.metro",
+                "topic": "demo.topic.chess",
+                "role": "companionship",
+                "part": "DO",
+                "mode": "LOCAL"
+              },
+              {
+                "txId": "home-02.tx.04-01",
+                "wire": "wire3",
+                "persona": "v1",
+                "human": "home-02.human.v1",
+                "pin": "centre",
+                "domain": "demo.metro",
+                "topic": "demo.topic.chess",
+                "role": "companionship",
+                "part": "DO",
+                "mode": "LOCAL"
+              }
+            ]
+          },
+          "notes": []
+        },
+        {
+          "id": "home-02.encounter.03",
+          "label": "이탈리아어",
+          "scope": "local",
+          "map": 0,
+          "context": "서쪽 구역 · 대면",
+          "topic": {
+            "id": "demo.topic.italian",
+            "label": "이탈리아어",
+            "catalogId": "oz:od:50060609000000000",
+            "catalogLabel": "이탈리아어",
+            "href": "/app/?topic=oz%3Aod%3A50060609000000000"
+          },
+          "identities": [
+            "learning",
+            "expertise"
+          ],
+          "nodes": [
+            {
+              "id": "persona-u1",
+              "kind": "participant",
+              "label": "나",
+              "x": 19,
+              "y": 22,
+              "detail": "배우기",
+              "identity": "learning",
+              "href": "/ko/roles/learning/"
+            },
+            {
+              "id": "persona-v1",
+              "kind": "participant",
+              "label": "누르",
+              "x": 81,
+              "y": 22,
+              "detail": "노하우 나누기",
+              "identity": "expertise",
+              "href": "/ko/roles/expertise/"
+            },
+            {
+              "id": "pin-west",
+              "kind": "place",
+              "label": "서쪽 지구",
+              "x": 50,
+              "y": 57,
+              "detail": "선택한 핀"
+            },
+            {
+              "id": "encounter-topic",
+              "kind": "topic",
+              "label": "이탈리아어",
+              "x": 50,
+              "y": 82,
+              "detail": "대면",
+              "href": "/app/?topic=oz%3Aod%3A50060609000000000"
+            }
+          ],
+          "edges": [
+            {
+              "from": "persona-u1",
+              "to": "pin-west",
+              "state": "possible"
+            },
+            {
+              "from": "persona-v1",
+              "to": "pin-west",
+              "state": "possible"
+            },
+            {
+              "from": "persona-u1",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "persona-v1",
+              "to": "encounter-topic",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "연습할 이유.",
+            "detail": "이탈리아어를 배우고 싶은 서쪽 구역에서 누르가 지식을 나눠요."
+          },
+          "source": {
+            "catalog": "OZ-FOLD-CATALOG-001",
+            "section": "home",
+            "scenario": "home-02",
+            "encounter": "home-02.encounter.03",
+            "wires": [
+              "wire4",
+              "wire5"
+            ],
+            "items": [
+              "home-02.tx.05-01",
+              "home-02.tx.06-01"
+            ],
+            "active": [
+              {
+                "txId": "home-02.tx.05-01",
+                "wire": "wire4",
+                "persona": "u1",
+                "human": "home-02.human.you",
+                "pin": "west",
+                "domain": "demo.metro",
+                "topic": "demo.topic.italian",
+                "role": "learning",
+                "part": "EXPLORE",
+                "mode": "LOCAL"
+              },
+              {
+                "txId": "home-02.tx.06-01",
+                "wire": "wire5",
+                "persona": "v1",
+                "human": "home-02.human.v1",
+                "pin": "west",
+                "domain": "demo.metro",
+                "topic": "demo.topic.italian",
+                "role": "expertise",
+                "part": "EXPLORE",
+                "mode": "LOCAL"
+              }
+            ]
+          },
+          "notes": []
+        }
+      ],
+      "source": {
+        "catalog": "OZ-FOLD-CATALOG-001",
+        "section": "home",
+        "scenario": "home-02",
+        "configuration": {
+          "seed": 1017,
+          "personas": [
+            {
+              "id": "u1",
+              "color": "#e4d59e",
+              "side": "left",
+              "face": null,
+              "variant": 0,
+              "owner": "you",
+              "index": 1,
+              "labelKey": "home-02.persona.u1.name"
+            },
+            {
+              "id": "v1",
+              "color": "#b7cda7",
+              "side": "right",
+              "face": 5,
+              "variant": 2,
+              "owner": "v1",
+              "index": 1,
+              "labelKey": "home-02.persona.v1.name"
+            }
+          ],
+          "pins": [
+            {
+              "id": "neighbourhood",
+              "land": "park",
+              "icon": "",
+              "r": 0.2,
+              "labelKey": "home-02.pin.neighbourhood.label"
+            },
+            {
+              "id": "centre",
+              "land": "cafe",
+              "icon": "",
+              "r": 0.19,
+              "labelKey": "home-02.pin.centre.label"
+            },
+            {
+              "id": "west",
+              "land": "school",
+              "icon": "",
+              "r": 0.2,
+              "labelKey": "home-02.pin.west.label"
+            }
+          ],
+          "order": [
+            "neighbourhood",
+            "centre",
+            "west"
+          ],
+          "links": [
+            {
+              "id": "wire0",
+              "person": "u1",
+              "pin": "neighbourhood",
+              "side": "left",
+              "items": [
+                {
+                  "what": "DOG WALK",
+                  "role": "connecting",
+                  "sym": "friends",
+                  "color": "#e3c481",
+                  "mode": "LOCAL",
+                  "refinement": "COMPANIONSHIP",
+                  "txId": "home-02.tx.01-01",
+                  "topicId": "demo.topic.dog-walk",
+                  "interest": "DO",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "home-02.human.you"
+            },
+            {
+              "id": "wire1",
+              "person": "v1",
+              "pin": "neighbourhood",
+              "side": "right",
+              "items": [
+                {
+                  "what": "DOG WALK",
+                  "role": "connecting",
+                  "sym": "friends",
+                  "color": "#e3c481",
+                  "mode": "LOCAL",
+                  "refinement": "COMPANIONSHIP",
+                  "txId": "home-02.tx.02-01",
+                  "topicId": "demo.topic.dog-walk",
+                  "interest": "DO",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "home-02.human.v1"
+            },
+            {
+              "id": "wire2",
+              "person": "u1",
+              "pin": "centre",
+              "side": "left",
+              "items": [
+                {
+                  "what": "CHESS",
+                  "role": "connecting",
+                  "sym": "games",
+                  "color": "#e4ca85",
+                  "mode": "LOCAL",
+                  "refinement": "COMPANIONSHIP",
+                  "txId": "home-02.tx.03-01",
+                  "topicId": "demo.topic.chess",
+                  "interest": "DO",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "home-02.human.you"
+            },
+            {
+              "id": "wire3",
+              "person": "v1",
+              "pin": "centre",
+              "side": "right",
+              "items": [
+                {
+                  "what": "CHESS",
+                  "role": "connecting",
+                  "sym": "games",
+                  "color": "#e4ca85",
+                  "mode": "LOCAL",
+                  "refinement": "COMPANIONSHIP",
+                  "txId": "home-02.tx.04-01",
+                  "topicId": "demo.topic.chess",
+                  "interest": "DO",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "home-02.human.v1"
+            },
+            {
+              "id": "wire4",
+              "person": "u1",
+              "pin": "west",
+              "side": "left",
+              "items": [
+                {
+                  "what": "ITALIAN",
+                  "role": "exploring",
+                  "sym": "learn",
+                  "color": "#8cd4e9",
+                  "mode": "LOCAL",
+                  "refinement": "LEARNING",
+                  "txId": "home-02.tx.05-01",
+                  "topicId": "demo.topic.italian",
+                  "interest": "EXPLORE",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "home-02.human.you"
+            },
+            {
+              "id": "wire5",
+              "person": "v1",
+              "pin": "west",
+              "side": "right",
+              "items": [
+                {
+                  "what": "ITALIAN",
+                  "role": "offering",
+                  "sym": "learn",
+                  "color": "#8cd4e9",
+                  "mode": "LOCAL",
+                  "refinement": "EXPERTISE",
+                  "txId": "home-02.tx.06-01",
+                  "topicId": "demo.topic.italian",
+                  "interest": "EXPLORE",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "home-02.human.v1"
+            }
+          ],
+          "river": true,
+          "rural": true,
+          "catalogId": "home-02",
+          "editorial": {
+            "title_key": "home-02.title",
+            "caption_key": "home-02.caption",
+            "secondary_caption_key": "home-02.secondary-caption",
+            "story_key": "home-02.story",
+            "realization_key": "home-02.realization",
+            "selection_reason_key": "home-02.selection-reason",
+            "accessible_summary_key": "home-02.accessible-summary"
+          },
+          "encounterOrder": [
+            {
+              "id": "home-02.encounter.01",
+              "items": [
+                "home-02.tx.01-01",
+                "home-02.tx.02-01"
+              ],
+              "wires": [
+                "wire0",
+                "wire1"
+              ]
+            },
+            {
+              "id": "home-02.encounter.02",
+              "items": [
+                "home-02.tx.03-01",
+                "home-02.tx.04-01"
+              ],
+              "wires": [
+                "wire2",
+                "wire3"
+              ]
+            },
+            {
+              "id": "home-02.encounter.03",
+              "items": [
+                "home-02.tx.05-01",
+                "home-02.tx.06-01"
+              ],
+              "wires": [
+                "wire4",
+                "wire5"
+              ]
+            }
+          ]
+        },
+        "editorial": {
+          "title": "My life, my places",
+          "caption": "My interests do not all live in one place.",
+          "secondary_caption": "Illustrative possibilities · not live participants.",
+          "story": "One Persona chooses a neighbourhood for dog walking, the city centre for chess and the west district for Italian. Noor independently has a compatible intention in each area.",
+          "realization": "One Persona can participate in several chosen geographic areas.",
+          "selection_reason": "The same two illustrated people keep ownership simple while three familiar activities explain why each area matters.",
+          "accessible_summary": "One Persona chooses a neighbourhood for dog walking, the city centre for chess and the west district for Italian. Noor independently has a compatible intention in each area. This is a fictional illustration, not live network activity."
+        },
+        "humanLabels": {
+          "you": "You",
+          "v1": "Noor"
+        },
+        "personaLabels": {
+          "u1": "You",
+          "v1": "Noor"
+        },
+        "placeLabels": {
+          "neighbourhood": "My neighbourhood",
+          "centre": "City centre",
+          "west": "West district"
+        },
+        "branches": [],
+        "participation": [
+          {
+            "txId": "home-02.tx.01-01",
+            "wire": "wire0",
+            "persona": "u1",
+            "human": "home-02.human.you",
+            "pin": "neighbourhood",
+            "domain": "demo.metro",
+            "topic": "demo.topic.dog-walk",
+            "role": "companionship",
+            "part": "DO",
+            "mode": "LOCAL"
+          },
+          {
+            "txId": "home-02.tx.02-01",
+            "wire": "wire1",
+            "persona": "v1",
+            "human": "home-02.human.v1",
+            "pin": "neighbourhood",
+            "domain": "demo.metro",
+            "topic": "demo.topic.dog-walk",
+            "role": "companionship",
+            "part": "DO",
+            "mode": "LOCAL"
+          },
+          {
+            "txId": "home-02.tx.03-01",
+            "wire": "wire2",
+            "persona": "u1",
+            "human": "home-02.human.you",
+            "pin": "centre",
+            "domain": "demo.metro",
+            "topic": "demo.topic.chess",
+            "role": "companionship",
+            "part": "DO",
+            "mode": "LOCAL"
+          },
+          {
+            "txId": "home-02.tx.04-01",
+            "wire": "wire3",
+            "persona": "v1",
+            "human": "home-02.human.v1",
+            "pin": "centre",
+            "domain": "demo.metro",
+            "topic": "demo.topic.chess",
+            "role": "companionship",
+            "part": "DO",
+            "mode": "LOCAL"
+          },
+          {
+            "txId": "home-02.tx.05-01",
+            "wire": "wire4",
+            "persona": "u1",
+            "human": "home-02.human.you",
+            "pin": "west",
+            "domain": "demo.metro",
+            "topic": "demo.topic.italian",
+            "role": "learning",
+            "part": "EXPLORE",
+            "mode": "LOCAL"
+          },
+          {
+            "txId": "home-02.tx.06-01",
+            "wire": "wire5",
+            "persona": "v1",
+            "human": "home-02.human.v1",
+            "pin": "west",
+            "domain": "demo.metro",
+            "topic": "demo.topic.italian",
+            "role": "expertise",
+            "part": "EXPLORE",
+            "mode": "LOCAL"
+          }
+        ],
+        "interaction": {
+          "scenarioTabs": "Proposition selector, same source catalog IDs",
+          "encounterTimeline": "Ordered scenario chooser with matched participants and timed stages",
+          "pinAndPersonaFocus": "Selectable graph nodes and their relevant connections",
+          "pause": "Page content play and pause control while tickers continue"
+        }
+      }
+    },
+    {
+      "id": "home-03",
+      "label": "나의 여러 모습",
+      "headline": [
+        "그 사람의 한 면을 만나요",
+        "어울리는."
+      ],
+      "description": "코드에 호기심이 있는 사람, 함께할 사람을 찾는 부모, 시를 읽는 사람은 각각 다른 페르소나와 연결돼요.",
+      "skin": "soft",
+      "explore": {
+        "href": "/ko/personas/",
+        "label": "페르소나를 따라가기"
+      },
+      "scenarios": [
+        {
+          "id": "home-03.encounter.01",
+          "label": "코딩",
+          "scope": "virtual",
+          "map": 1,
+          "context": "내 도시 · 온라인",
+          "topic": {
+            "id": "demo.topic.programming",
+            "label": "코딩",
+            "catalogId": "oz:od:20070000000000000",
+            "catalogLabel": "프로그래밍",
+            "href": "/app/?topic=oz%3Aod%3A20070000000000000"
+          },
+          "identities": [
+            "expertise",
+            "learning"
+          ],
+          "nodes": [
+            {
+              "id": "persona-u1",
+              "kind": "persona",
+              "label": "프로그래머",
+              "x": 19,
+              "y": 45,
+              "detail": "노하우 나누기",
+              "identity": "expertise",
+              "href": "/ko/roles/expertise/"
+            },
+            {
+              "id": "persona-v1",
+              "kind": "persona",
+              "label": "코딩 입문자",
+              "x": 81,
+              "y": 45,
+              "detail": "배우기",
+              "identity": "learning",
+              "href": "/ko/roles/learning/"
+            },
+            {
+              "id": "pin-city",
+              "kind": "place",
+              "label": "내 도시",
+              "x": 50,
+              "y": 47,
+              "detail": "선택한 핀"
+            },
+            {
+              "id": "encounter-topic",
+              "kind": "topic",
+              "label": "코딩",
+              "x": 50,
+              "y": 82,
+              "detail": "온라인",
+              "href": "/app/?topic=oz%3Aod%3A20070000000000000"
+            },
+            {
+              "id": "owner",
+              "kind": "human",
+              "label": "나",
+              "x": 19,
+              "y": 14,
+              "detail": "한 사람"
+            }
+          ],
+          "edges": [
+            {
+              "from": "persona-u1",
+              "to": "pin-city",
+              "state": "possible"
+            },
+            {
+              "from": "persona-v1",
+              "to": "pin-city",
+              "state": "possible"
+            },
+            {
+              "from": "persona-u1",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "persona-v1",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "owner",
+              "to": "persona-u1",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "배우려는 사람이 멘토를 만나요.",
+            "detail": "프로그래머 페르소나는 온라인으로 전문 지식을 나누기로 해요."
+          },
+          "source": {
+            "catalog": "OZ-FOLD-CATALOG-001",
+            "section": "home",
+            "scenario": "home-03",
+            "encounter": "home-03.encounter.01",
+            "wires": [
+              "wire0",
+              "wire1"
+            ],
+            "items": [
+              "home-03.tx.01-01",
+              "home-03.tx.02-01"
+            ],
+            "active": [
+              {
+                "txId": "home-03.tx.01-01",
+                "wire": "wire0",
+                "persona": "u1",
+                "human": "home-03.human.you",
+                "pin": "city",
+                "domain": "demo.metro",
+                "topic": "demo.topic.programming",
+                "role": "expertise",
+                "part": "EXPLORE",
+                "mode": "VIRTUAL"
+              },
+              {
+                "txId": "home-03.tx.02-01",
+                "wire": "wire1",
+                "persona": "v1",
+                "human": "home-03.human.v1",
+                "pin": "city",
+                "domain": "demo.metro",
+                "topic": "demo.topic.programming",
+                "role": "learning",
+                "part": "EXPLORE",
+                "mode": "VIRTUAL"
+              }
+            ]
+          },
+          "notes": [],
+          "durationMs": 4000,
+          "stages": [
+            {
+              "id": "participation",
+              "label": "페르소나별 선택",
+              "durationMs": 1600,
+              "edges": [
+                {
+                  "from": "owner",
+                  "to": "persona-u1",
+                  "state": "possible"
+                },
+                {
+                  "from": "owner",
+                  "to": "persona-u2",
+                  "state": "possible"
+                },
+                {
+                  "from": "owner",
+                  "to": "persona-u3",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "한 사람, 서로 다른 페르소나.",
+                "detail": "참여 방식은 페르소나마다 정해요. 장면을 바꾸면 다른 연결을 볼 수 있어요."
+              },
+              "nodes": [
+                {
+                  "id": "owner",
+                  "kind": "human",
+                  "label": "나",
+                  "x": 50,
+                  "y": 20,
+                  "detail": "한 사람"
+                },
+                {
+                  "id": "persona-u1",
+                  "kind": "persona",
+                  "label": "프로그래머",
+                  "x": 20,
+                  "y": 56,
+                  "detail": "다른 페르소나"
+                },
+                {
+                  "id": "persona-u2",
+                  "kind": "persona",
+                  "label": "부모",
+                  "x": 79,
+                  "y": 56,
+                  "detail": "다른 페르소나"
+                },
+                {
+                  "id": "persona-u3",
+                  "kind": "persona",
+                  "label": "시를 즐기는 나",
+                  "x": 50,
+                  "y": 78,
+                  "detail": "다른 페르소나"
+                }
+              ]
+            },
+            {
+              "id": "possibility",
+              "label": "기회",
+              "durationMs": 2400,
+              "edges": [
+                {
+                  "from": "persona-u1",
+                  "to": "pin-city",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-v1",
+                  "to": "pin-city",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-u1",
+                  "to": "encounter-topic",
+                  "state": "match"
+                },
+                {
+                  "from": "persona-v1",
+                  "to": "encounter-topic",
+                  "state": "match"
+                },
+                {
+                  "from": "owner",
+                  "to": "persona-u1",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "배우려는 사람이 멘토를 만나요.",
+                "detail": "프로그래머 페르소나는 온라인으로 전문 지식을 나누기로 해요."
+              }
+            }
+          ]
+        },
+        {
+          "id": "home-03.encounter.02",
+          "label": "부모 산책 모임",
+          "scope": "local",
+          "map": 1,
+          "context": "내 도시 · 대면",
+          "topic": {
+            "id": "demo.topic.parent-walks",
+            "label": "부모 산책 모임"
+          },
+          "identities": [
+            "companionship"
+          ],
+          "nodes": [
+            {
+              "id": "persona-u2",
+              "kind": "persona",
+              "label": "부모",
+              "x": 19,
+              "y": 45,
+              "detail": "함께하기",
+              "identity": "companionship",
+              "href": "/ko/roles/companionship/"
+            },
+            {
+              "id": "persona-v2",
+              "kind": "persona",
+              "label": "다른 부모",
+              "x": 81,
+              "y": 45,
+              "detail": "함께하기",
+              "identity": "companionship",
+              "href": "/ko/roles/companionship/"
+            },
+            {
+              "id": "pin-city",
+              "kind": "place",
+              "label": "내 도시",
+              "x": 50,
+              "y": 47,
+              "detail": "선택한 핀"
+            },
+            {
+              "id": "encounter-topic",
+              "kind": "topic",
+              "label": "부모 산책 모임",
+              "x": 50,
+              "y": 82,
+              "detail": "대면"
+            },
+            {
+              "id": "owner",
+              "kind": "human",
+              "label": "나",
+              "x": 19,
+              "y": 14,
+              "detail": "한 사람"
+            }
+          ],
+          "edges": [
+            {
+              "from": "persona-u2",
+              "to": "pin-city",
+              "state": "possible"
+            },
+            {
+              "from": "persona-v2",
+              "to": "pin-city",
+              "state": "possible"
+            },
+            {
+              "from": "persona-u2",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "persona-v2",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "owner",
+              "to": "persona-u2",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "부모끼리 함께할 사람을 찾아요.",
+            "detail": "동네 산책에 대해서는 부모 페르소나가 따로 선택해요."
+          },
+          "source": {
+            "catalog": "OZ-FOLD-CATALOG-001",
+            "section": "home",
+            "scenario": "home-03",
+            "encounter": "home-03.encounter.02",
+            "wires": [
+              "wire2",
+              "wire3"
+            ],
+            "items": [
+              "home-03.tx.03-01",
+              "home-03.tx.04-01"
+            ],
+            "active": [
+              {
+                "txId": "home-03.tx.03-01",
+                "wire": "wire2",
+                "persona": "u2",
+                "human": "home-03.human.you",
+                "pin": "city",
+                "domain": "demo.metro",
+                "topic": "demo.topic.parent-walks",
+                "role": "companionship",
+                "part": "DO",
+                "mode": "LOCAL"
+              },
+              {
+                "txId": "home-03.tx.04-01",
+                "wire": "wire3",
+                "persona": "v2",
+                "human": "home-03.human.v2",
+                "pin": "city",
+                "domain": "demo.metro",
+                "topic": "demo.topic.parent-walks",
+                "role": "companionship",
+                "part": "DO",
+                "mode": "LOCAL"
+              }
+            ]
+          },
+          "notes": [],
+          "durationMs": 4000,
+          "stages": [
+            {
+              "id": "participation",
+              "label": "페르소나별 선택",
+              "durationMs": 1600,
+              "edges": [
+                {
+                  "from": "owner",
+                  "to": "persona-u1",
+                  "state": "possible"
+                },
+                {
+                  "from": "owner",
+                  "to": "persona-u2",
+                  "state": "possible"
+                },
+                {
+                  "from": "owner",
+                  "to": "persona-u3",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "한 사람, 서로 다른 페르소나.",
+                "detail": "참여 방식은 페르소나마다 정해요. 장면을 바꾸면 다른 연결을 볼 수 있어요."
+              },
+              "nodes": [
+                {
+                  "id": "owner",
+                  "kind": "human",
+                  "label": "나",
+                  "x": 50,
+                  "y": 20,
+                  "detail": "한 사람"
+                },
+                {
+                  "id": "persona-u1",
+                  "kind": "persona",
+                  "label": "프로그래머",
+                  "x": 20,
+                  "y": 56,
+                  "detail": "다른 페르소나"
+                },
+                {
+                  "id": "persona-u2",
+                  "kind": "persona",
+                  "label": "부모",
+                  "x": 79,
+                  "y": 56,
+                  "detail": "다른 페르소나"
+                },
+                {
+                  "id": "persona-u3",
+                  "kind": "persona",
+                  "label": "시를 즐기는 나",
+                  "x": 50,
+                  "y": 78,
+                  "detail": "다른 페르소나"
+                }
+              ]
+            },
+            {
+              "id": "possibility",
+              "label": "기회",
+              "durationMs": 2400,
+              "edges": [
+                {
+                  "from": "persona-u2",
+                  "to": "pin-city",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-v2",
+                  "to": "pin-city",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-u2",
+                  "to": "encounter-topic",
+                  "state": "match"
+                },
+                {
+                  "from": "persona-v2",
+                  "to": "encounter-topic",
+                  "state": "match"
+                },
+                {
+                  "from": "owner",
+                  "to": "persona-u2",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "부모끼리 함께할 사람을 찾아요.",
+                "detail": "동네 산책에 대해서는 부모 페르소나가 따로 선택해요."
+              }
+            }
+          ]
+        },
+        {
+          "id": "home-03.encounter.03",
+          "label": "시",
+          "scope": "local",
+          "map": 1,
+          "context": "내 도시 · 대면",
+          "topic": {
+            "id": "demo.topic.poetry",
+            "label": "시",
+            "catalogId": "oz:od:50070700000000000",
+            "catalogLabel": "시",
+            "href": "/app/?topic=oz%3Aod%3A50070700000000000"
+          },
+          "identities": [
+            "opinions"
+          ],
+          "nodes": [
+            {
+              "id": "persona-u3",
+              "kind": "persona",
+              "label": "시를 즐기는 나",
+              "x": 19,
+              "y": 45,
+              "detail": "의견 나누기",
+              "identity": "opinions",
+              "href": "/ko/roles/opinions/"
+            },
+            {
+              "id": "persona-v3",
+              "kind": "persona",
+              "label": "시를 읽는 사람",
+              "x": 81,
+              "y": 45,
+              "detail": "의견 나누기",
+              "identity": "opinions",
+              "href": "/ko/roles/opinions/"
+            },
+            {
+              "id": "pin-city",
+              "kind": "place",
+              "label": "내 도시",
+              "x": 50,
+              "y": 47,
+              "detail": "선택한 핀"
+            },
+            {
+              "id": "encounter-topic",
+              "kind": "topic",
+              "label": "시",
+              "x": 50,
+              "y": 82,
+              "detail": "대면",
+              "href": "/app/?topic=oz%3Aod%3A50070700000000000"
+            },
+            {
+              "id": "owner",
+              "kind": "human",
+              "label": "나",
+              "x": 19,
+              "y": 14,
+              "detail": "한 사람"
+            }
+          ],
+          "edges": [
+            {
+              "from": "persona-u3",
+              "to": "pin-city",
+              "state": "possible"
+            },
+            {
+              "from": "persona-v3",
+              "to": "pin-city",
+              "state": "possible"
+            },
+            {
+              "from": "persona-u3",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "persona-v3",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "owner",
+              "to": "persona-u3",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "독자들이 생각을 나눠요.",
+            "detail": "시 페르소나와 독자는 둘 다 자기 의견을 전하고 싶어요."
+          },
+          "source": {
+            "catalog": "OZ-FOLD-CATALOG-001",
+            "section": "home",
+            "scenario": "home-03",
+            "encounter": "home-03.encounter.03",
+            "wires": [
+              "wire4",
+              "wire5"
+            ],
+            "items": [
+              "home-03.tx.05-01",
+              "home-03.tx.06-01"
+            ],
+            "active": [
+              {
+                "txId": "home-03.tx.05-01",
+                "wire": "wire4",
+                "persona": "u3",
+                "human": "home-03.human.you",
+                "pin": "city",
+                "domain": "demo.metro",
+                "topic": "demo.topic.poetry",
+                "role": "opinions",
+                "part": "EXPLORE",
+                "mode": "LOCAL"
+              },
+              {
+                "txId": "home-03.tx.06-01",
+                "wire": "wire5",
+                "persona": "v3",
+                "human": "home-03.human.v3",
+                "pin": "city",
+                "domain": "demo.metro",
+                "topic": "demo.topic.poetry",
+                "role": "opinions",
+                "part": "EXPLORE",
+                "mode": "LOCAL"
+              }
+            ]
+          },
+          "notes": [],
+          "durationMs": 4000,
+          "stages": [
+            {
+              "id": "participation",
+              "label": "페르소나별 선택",
+              "durationMs": 1600,
+              "edges": [
+                {
+                  "from": "owner",
+                  "to": "persona-u1",
+                  "state": "possible"
+                },
+                {
+                  "from": "owner",
+                  "to": "persona-u2",
+                  "state": "possible"
+                },
+                {
+                  "from": "owner",
+                  "to": "persona-u3",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "한 사람, 서로 다른 페르소나.",
+                "detail": "참여 방식은 페르소나마다 정해요. 장면을 바꾸면 다른 연결을 볼 수 있어요."
+              },
+              "nodes": [
+                {
+                  "id": "owner",
+                  "kind": "human",
+                  "label": "나",
+                  "x": 50,
+                  "y": 20,
+                  "detail": "한 사람"
+                },
+                {
+                  "id": "persona-u1",
+                  "kind": "persona",
+                  "label": "프로그래머",
+                  "x": 20,
+                  "y": 56,
+                  "detail": "다른 페르소나"
+                },
+                {
+                  "id": "persona-u2",
+                  "kind": "persona",
+                  "label": "부모",
+                  "x": 79,
+                  "y": 56,
+                  "detail": "다른 페르소나"
+                },
+                {
+                  "id": "persona-u3",
+                  "kind": "persona",
+                  "label": "시를 즐기는 나",
+                  "x": 50,
+                  "y": 78,
+                  "detail": "다른 페르소나"
+                }
+              ]
+            },
+            {
+              "id": "possibility",
+              "label": "기회",
+              "durationMs": 2400,
+              "edges": [
+                {
+                  "from": "persona-u3",
+                  "to": "pin-city",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-v3",
+                  "to": "pin-city",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-u3",
+                  "to": "encounter-topic",
+                  "state": "match"
+                },
+                {
+                  "from": "persona-v3",
+                  "to": "encounter-topic",
+                  "state": "match"
+                },
+                {
+                  "from": "owner",
+                  "to": "persona-u3",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "독자들이 생각을 나눠요.",
+                "detail": "시 페르소나와 독자는 둘 다 자기 의견을 전하고 싶어요."
+              }
+            }
+          ]
+        }
+      ],
+      "source": {
+        "catalog": "OZ-FOLD-CATALOG-001",
+        "section": "home",
+        "scenario": "home-03",
+        "configuration": {
+          "seed": 1034,
+          "personas": [
+            {
+              "id": "u1",
+              "color": "#a6dc87",
+              "side": "left",
+              "face": 2,
+              "variant": 1,
+              "owner": "you",
+              "index": 1,
+              "labelKey": "home-03.persona.u1.name"
+            },
+            {
+              "id": "u2",
+              "color": "#c9b9f0",
+              "side": "left",
+              "face": 2,
+              "variant": 2,
+              "owner": "you",
+              "index": 2,
+              "labelKey": "home-03.persona.u2.name"
+            },
+            {
+              "id": "u3",
+              "color": "#e3c481",
+              "side": "left",
+              "face": 2,
+              "variant": 3,
+              "owner": "you",
+              "index": 3,
+              "labelKey": "home-03.persona.u3.name"
+            },
+            {
+              "id": "v1",
+              "color": "#a0c5d9",
+              "side": "right",
+              "face": 0,
+              "variant": 2,
+              "owner": "v1",
+              "index": 1,
+              "labelKey": "home-03.persona.v1.name"
+            },
+            {
+              "id": "v2",
+              "color": "#b7cda7",
+              "side": "right",
+              "face": 4,
+              "variant": 2,
+              "owner": "v2",
+              "index": 2,
+              "labelKey": "home-03.persona.v2.name"
+            },
+            {
+              "id": "v3",
+              "color": "#c9b9f0",
+              "side": "right",
+              "face": 5,
+              "variant": 2,
+              "owner": "v3",
+              "index": 3,
+              "labelKey": "home-03.persona.v3.name"
+            }
+          ],
+          "pins": [
+            {
+              "id": "city",
+              "land": "school",
+              "icon": "",
+              "r": 0.3,
+              "labelKey": "home-03.pin.city.label"
+            }
+          ],
+          "order": [
+            "city"
+          ],
+          "links": [
+            {
+              "id": "wire0",
+              "person": "u1",
+              "pin": "city",
+              "side": "left",
+              "items": [
+                {
+                  "what": "PROGRAMMING",
+                  "role": "offering",
+                  "sym": "learn",
+                  "color": "#8cd4e9",
+                  "mode": "VIRTUAL",
+                  "refinement": "EXPERTISE",
+                  "txId": "home-03.tx.01-01",
+                  "topicId": "demo.topic.programming",
+                  "interest": "EXPLORE",
+                  "participation": "VIRTUAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "home-03.human.you"
+            },
+            {
+              "id": "wire1",
+              "person": "v1",
+              "pin": "city",
+              "side": "right",
+              "items": [
+                {
+                  "what": "PROGRAMMING",
+                  "role": "exploring",
+                  "sym": "learn",
+                  "color": "#8cd4e9",
+                  "mode": "VIRTUAL",
+                  "refinement": "LEARNING",
+                  "txId": "home-03.tx.02-01",
+                  "topicId": "demo.topic.programming",
+                  "interest": "EXPLORE",
+                  "participation": "VIRTUAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "home-03.human.v1"
+            },
+            {
+              "id": "wire2",
+              "person": "u2",
+              "pin": "city",
+              "side": "left",
+              "items": [
+                {
+                  "what": "PARENT WALKS",
+                  "role": "connecting",
+                  "sym": "family",
+                  "color": "#c9b9f0",
+                  "mode": "LOCAL",
+                  "refinement": "COMPANIONSHIP",
+                  "txId": "home-03.tx.03-01",
+                  "topicId": "demo.topic.parent-walks",
+                  "interest": "DO",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "home-03.human.you"
+            },
+            {
+              "id": "wire3",
+              "person": "v2",
+              "pin": "city",
+              "side": "right",
+              "items": [
+                {
+                  "what": "PARENT WALKS",
+                  "role": "connecting",
+                  "sym": "family",
+                  "color": "#c9b9f0",
+                  "mode": "LOCAL",
+                  "refinement": "COMPANIONSHIP",
+                  "txId": "home-03.tx.04-01",
+                  "topicId": "demo.topic.parent-walks",
+                  "interest": "DO",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "home-03.human.v2"
+            },
+            {
+              "id": "wire4",
+              "person": "u3",
+              "pin": "city",
+              "side": "left",
+              "items": [
+                {
+                  "what": "POETRY",
+                  "role": "expressing",
+                  "sym": "learn",
+                  "color": "#8cd4e9",
+                  "mode": "LOCAL",
+                  "refinement": "OPINIONS",
+                  "txId": "home-03.tx.05-01",
+                  "topicId": "demo.topic.poetry",
+                  "interest": "EXPLORE",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "home-03.human.you"
+            },
+            {
+              "id": "wire5",
+              "person": "v3",
+              "pin": "city",
+              "side": "right",
+              "items": [
+                {
+                  "what": "POETRY",
+                  "role": "expressing",
+                  "sym": "learn",
+                  "color": "#8cd4e9",
+                  "mode": "LOCAL",
+                  "refinement": "OPINIONS",
+                  "txId": "home-03.tx.06-01",
+                  "topicId": "demo.topic.poetry",
+                  "interest": "EXPLORE",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "home-03.human.v3"
+            }
+          ],
+          "ownerView": true,
+          "catalogId": "home-03",
+          "editorial": {
+            "title_key": "home-03.title",
+            "caption_key": "home-03.caption",
+            "secondary_caption_key": "home-03.secondary-caption",
+            "story_key": "home-03.story",
+            "realization_key": "home-03.realization",
+            "selection_reason_key": "home-03.selection-reason",
+            "accessible_summary_key": "home-03.accessible-summary"
+          },
+          "encounterOrder": [
+            {
+              "id": "home-03.encounter.01",
+              "items": [
+                "home-03.tx.01-01",
+                "home-03.tx.02-01"
+              ],
+              "wires": [
+                "wire0",
+                "wire1"
+              ]
+            },
+            {
+              "id": "home-03.encounter.02",
+              "items": [
+                "home-03.tx.03-01",
+                "home-03.tx.04-01"
+              ],
+              "wires": [
+                "wire2",
+                "wire3"
+              ]
+            },
+            {
+              "id": "home-03.encounter.03",
+              "items": [
+                "home-03.tx.05-01",
+                "home-03.tx.06-01"
+              ],
+              "wires": [
+                "wire4",
+                "wire5"
+              ]
+            }
+          ]
+        },
+        "editorial": {
+          "title": "Different sides of me",
+          "caption": "One human. Different ways to take part.",
+          "secondary_caption": "Your private view · separate Personas.",
+          "story": "Your programmer, parent and poetry Personas participate separately in one city. A learner, another parent and a poetry reader each meet the relevant Persona.",
+          "realization": "The same human can use distinct Personas for different parts of life.",
+          "selection_reason": "The repeated face and playful accessories show the owner perspective; unrelated peers are not grouped as one human.",
+          "accessible_summary": "Your programmer, parent and poetry Personas participate separately in one city. A learner, another parent and a poetry reader each meet the relevant Persona. This is a fictional illustration, not live network activity."
+        },
+        "humanLabels": {
+          "you": "You",
+          "v1": "Code learner",
+          "v2": "Parent peer",
+          "v3": "Poetry reader"
+        },
+        "personaLabels": {
+          "u1": "Programmer",
+          "u2": "Parent",
+          "u3": "Your poetry self",
+          "v1": "Code learner",
+          "v2": "Parent peer",
+          "v3": "Poetry reader"
+        },
+        "placeLabels": {
+          "city": "My city"
+        },
+        "branches": [],
+        "participation": [
+          {
+            "txId": "home-03.tx.01-01",
+            "wire": "wire0",
+            "persona": "u1",
+            "human": "home-03.human.you",
+            "pin": "city",
+            "domain": "demo.metro",
+            "topic": "demo.topic.programming",
+            "role": "expertise",
+            "part": "EXPLORE",
+            "mode": "VIRTUAL"
+          },
+          {
+            "txId": "home-03.tx.02-01",
+            "wire": "wire1",
+            "persona": "v1",
+            "human": "home-03.human.v1",
+            "pin": "city",
+            "domain": "demo.metro",
+            "topic": "demo.topic.programming",
+            "role": "learning",
+            "part": "EXPLORE",
+            "mode": "VIRTUAL"
+          },
+          {
+            "txId": "home-03.tx.03-01",
+            "wire": "wire2",
+            "persona": "u2",
+            "human": "home-03.human.you",
+            "pin": "city",
+            "domain": "demo.metro",
+            "topic": "demo.topic.parent-walks",
+            "role": "companionship",
+            "part": "DO",
+            "mode": "LOCAL"
+          },
+          {
+            "txId": "home-03.tx.04-01",
+            "wire": "wire3",
+            "persona": "v2",
+            "human": "home-03.human.v2",
+            "pin": "city",
+            "domain": "demo.metro",
+            "topic": "demo.topic.parent-walks",
+            "role": "companionship",
+            "part": "DO",
+            "mode": "LOCAL"
+          },
+          {
+            "txId": "home-03.tx.05-01",
+            "wire": "wire4",
+            "persona": "u3",
+            "human": "home-03.human.you",
+            "pin": "city",
+            "domain": "demo.metro",
+            "topic": "demo.topic.poetry",
+            "role": "opinions",
+            "part": "EXPLORE",
+            "mode": "LOCAL"
+          },
+          {
+            "txId": "home-03.tx.06-01",
+            "wire": "wire5",
+            "persona": "v3",
+            "human": "home-03.human.v3",
+            "pin": "city",
+            "domain": "demo.metro",
+            "topic": "demo.topic.poetry",
+            "role": "opinions",
+            "part": "EXPLORE",
+            "mode": "LOCAL"
+          }
+        ],
+        "interaction": {
+          "scenarioTabs": "Proposition selector, same source catalog IDs",
+          "encounterTimeline": "Ordered scenario chooser with matched participants and timed stages",
+          "pinAndPersonaFocus": "Selectable graph nodes and their relevant connections",
+          "pause": "Page content play and pause control while tickers continue"
+        }
+      }
+    },
+    {
+      "id": "home-04",
+      "label": "나의 서로 다른 세계",
+      "headline": [
+        "알맞은 사람",
+        "계획마다."
+      ],
+      "description": "계획마다 맥락을 정해요. 프로젝트, 가족 산책, 기타 연습은 서로 다른 사람과 이어질 수 있어요.",
+      "skin": "networking",
+      "explore": {
+        "href": "/ko/personas/",
+        "label": "나의 여러 관점 둘러보기"
+      },
+      "scenarios": [
+        {
+          "id": "home-04.encounter.01",
+          "label": "창업",
+          "scope": "local",
+          "map": 1,
+          "context": "업무 지구 · 대면",
+          "topic": {
+            "id": "demo.topic.startup",
+            "label": "창업",
+            "catalogId": "oz:activity:launch-a-small-business",
+            "catalogLabel": "소규모 사업 시작하기",
+            "href": "/app/?topic=oz%3Aactivity%3Alaunch-a-small-business"
+          },
+          "identities": [
+            "collaborating"
+          ],
+          "nodes": [
+            {
+              "id": "persona-u1",
+              "kind": "persona",
+              "label": "일할 때의 나",
+              "x": 19,
+              "y": 45,
+              "detail": "협업하기",
+              "identity": "collaborating",
+              "href": "/ko/roles/collaborating/"
+            },
+            {
+              "id": "persona-v1",
+              "kind": "persona",
+              "label": "협업 파트너",
+              "x": 81,
+              "y": 45,
+              "detail": "협업하기",
+              "identity": "collaborating",
+              "href": "/ko/roles/collaborating/"
+            },
+            {
+              "id": "pin-business",
+              "kind": "place",
+              "label": "업무 지구",
+              "x": 50,
+              "y": 47,
+              "detail": "선택한 핀"
+            },
+            {
+              "id": "encounter-topic",
+              "kind": "topic",
+              "label": "창업",
+              "x": 50,
+              "y": 82,
+              "detail": "대면",
+              "href": "/app/?topic=oz%3Aactivity%3Alaunch-a-small-business"
+            },
+            {
+              "id": "owner",
+              "kind": "human",
+              "label": "나",
+              "x": 19,
+              "y": 14,
+              "detail": "한 사람"
+            }
+          ],
+          "edges": [
+            {
+              "from": "persona-u1",
+              "to": "pin-business",
+              "state": "possible"
+            },
+            {
+              "from": "persona-v1",
+              "to": "pin-business",
+              "state": "possible"
+            },
+            {
+              "from": "persona-u1",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "persona-v1",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "owner",
+              "to": "persona-u1",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "사업을 시작해요.",
+            "detail": "협력자와 내 사업 페르소나는 둘 다 업무 지구를 골라요."
+          },
+          "source": {
+            "catalog": "OZ-FOLD-CATALOG-001",
+            "section": "home",
+            "scenario": "home-04",
+            "encounter": "home-04.encounter.01",
+            "wires": [
+              "wire0",
+              "wire1"
+            ],
+            "items": [
+              "home-04.tx.01-01",
+              "home-04.tx.02-01"
+            ],
+            "active": [
+              {
+                "txId": "home-04.tx.01-01",
+                "wire": "wire0",
+                "persona": "u1",
+                "human": "home-04.human.you",
+                "pin": "business",
+                "domain": "demo.metro",
+                "topic": "demo.topic.startup",
+                "role": "collaborating",
+                "part": "DO",
+                "mode": "LOCAL"
+              },
+              {
+                "txId": "home-04.tx.02-01",
+                "wire": "wire1",
+                "persona": "v1",
+                "human": "home-04.human.v1",
+                "pin": "business",
+                "domain": "demo.metro",
+                "topic": "demo.topic.startup",
+                "role": "collaborating",
+                "part": "DO",
+                "mode": "LOCAL"
+              }
+            ]
+          },
+          "notes": [],
+          "durationMs": 4000,
+          "stages": [
+            {
+              "id": "participation",
+              "label": "페르소나별 선택",
+              "durationMs": 1600,
+              "edges": [
+                {
+                  "from": "owner",
+                  "to": "persona-u1",
+                  "state": "possible"
+                },
+                {
+                  "from": "owner",
+                  "to": "persona-u2",
+                  "state": "possible"
+                },
+                {
+                  "from": "owner",
+                  "to": "persona-u3",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "한 사람, 서로 다른 페르소나.",
+                "detail": "참여 방식은 페르소나마다 정해요. 장면을 바꾸면 다른 연결을 볼 수 있어요."
+              },
+              "nodes": [
+                {
+                  "id": "owner",
+                  "kind": "human",
+                  "label": "나",
+                  "x": 50,
+                  "y": 20,
+                  "detail": "한 사람"
+                },
+                {
+                  "id": "persona-u1",
+                  "kind": "persona",
+                  "label": "일할 때의 나",
+                  "x": 20,
+                  "y": 56,
+                  "detail": "다른 페르소나"
+                },
+                {
+                  "id": "persona-u2",
+                  "kind": "persona",
+                  "label": "부모",
+                  "x": 79,
+                  "y": 56,
+                  "detail": "다른 페르소나"
+                },
+                {
+                  "id": "persona-u3",
+                  "kind": "persona",
+                  "label": "기타 입문자",
+                  "x": 50,
+                  "y": 78,
+                  "detail": "다른 페르소나"
+                }
+              ]
+            },
+            {
+              "id": "possibility",
+              "label": "기회",
+              "durationMs": 2400,
+              "edges": [
+                {
+                  "from": "persona-u1",
+                  "to": "pin-business",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-v1",
+                  "to": "pin-business",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-u1",
+                  "to": "encounter-topic",
+                  "state": "match"
+                },
+                {
+                  "from": "persona-v1",
+                  "to": "encounter-topic",
+                  "state": "match"
+                },
+                {
+                  "from": "owner",
+                  "to": "persona-u1",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "사업을 시작해요.",
+                "detail": "협력자와 내 사업 페르소나는 둘 다 업무 지구를 골라요."
+              }
+            }
+          ]
+        },
+        {
+          "id": "home-04.encounter.02",
+          "label": "부모 산책 모임",
+          "scope": "local",
+          "map": 0,
+          "context": "내 동네 · 대면",
+          "topic": {
+            "id": "demo.topic.parent-walks",
+            "label": "부모 산책 모임"
+          },
+          "identities": [
+            "companionship"
+          ],
+          "nodes": [
+            {
+              "id": "persona-u2",
+              "kind": "persona",
+              "label": "부모",
+              "x": 19,
+              "y": 45,
+              "detail": "함께하기",
+              "identity": "companionship",
+              "href": "/ko/roles/companionship/"
+            },
+            {
+              "id": "persona-v2",
+              "kind": "persona",
+              "label": "다른 부모",
+              "x": 81,
+              "y": 45,
+              "detail": "함께하기",
+              "identity": "companionship",
+              "href": "/ko/roles/companionship/"
+            },
+            {
+              "id": "pin-neighbourhood",
+              "kind": "place",
+              "label": "우리 동네",
+              "x": 50,
+              "y": 47,
+              "detail": "선택한 핀"
+            },
+            {
+              "id": "encounter-topic",
+              "kind": "topic",
+              "label": "부모 산책 모임",
+              "x": 50,
+              "y": 82,
+              "detail": "대면"
+            },
+            {
+              "id": "owner",
+              "kind": "human",
+              "label": "나",
+              "x": 19,
+              "y": 14,
+              "detail": "한 사람"
+            }
+          ],
+          "edges": [
+            {
+              "from": "persona-u2",
+              "to": "pin-neighbourhood",
+              "state": "possible"
+            },
+            {
+              "from": "persona-v2",
+              "to": "pin-neighbourhood",
+              "state": "possible"
+            },
+            {
+              "from": "persona-u2",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "persona-v2",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "owner",
+              "to": "persona-u2",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "동네에서만 걸어요.",
+            "detail": "대신 부모 페르소나는 동네를 골라요."
+          },
+          "source": {
+            "catalog": "OZ-FOLD-CATALOG-001",
+            "section": "home",
+            "scenario": "home-04",
+            "encounter": "home-04.encounter.02",
+            "wires": [
+              "wire2",
+              "wire3"
+            ],
+            "items": [
+              "home-04.tx.03-01",
+              "home-04.tx.04-01"
+            ],
+            "active": [
+              {
+                "txId": "home-04.tx.03-01",
+                "wire": "wire2",
+                "persona": "u2",
+                "human": "home-04.human.you",
+                "pin": "neighbourhood",
+                "domain": "demo.metro",
+                "topic": "demo.topic.parent-walks",
+                "role": "companionship",
+                "part": "DO",
+                "mode": "LOCAL"
+              },
+              {
+                "txId": "home-04.tx.04-01",
+                "wire": "wire3",
+                "persona": "v2",
+                "human": "home-04.human.v2",
+                "pin": "neighbourhood",
+                "domain": "demo.metro",
+                "topic": "demo.topic.parent-walks",
+                "role": "companionship",
+                "part": "DO",
+                "mode": "LOCAL"
+              }
+            ]
+          },
+          "notes": [],
+          "durationMs": 4000,
+          "stages": [
+            {
+              "id": "participation",
+              "label": "페르소나별 선택",
+              "durationMs": 1600,
+              "edges": [
+                {
+                  "from": "owner",
+                  "to": "persona-u1",
+                  "state": "possible"
+                },
+                {
+                  "from": "owner",
+                  "to": "persona-u2",
+                  "state": "possible"
+                },
+                {
+                  "from": "owner",
+                  "to": "persona-u3",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "한 사람, 서로 다른 페르소나.",
+                "detail": "참여 방식은 페르소나마다 정해요. 장면을 바꾸면 다른 연결을 볼 수 있어요."
+              },
+              "nodes": [
+                {
+                  "id": "owner",
+                  "kind": "human",
+                  "label": "나",
+                  "x": 50,
+                  "y": 20,
+                  "detail": "한 사람"
+                },
+                {
+                  "id": "persona-u1",
+                  "kind": "persona",
+                  "label": "일할 때의 나",
+                  "x": 20,
+                  "y": 56,
+                  "detail": "다른 페르소나"
+                },
+                {
+                  "id": "persona-u2",
+                  "kind": "persona",
+                  "label": "부모",
+                  "x": 79,
+                  "y": 56,
+                  "detail": "다른 페르소나"
+                },
+                {
+                  "id": "persona-u3",
+                  "kind": "persona",
+                  "label": "기타 입문자",
+                  "x": 50,
+                  "y": 78,
+                  "detail": "다른 페르소나"
+                }
+              ]
+            },
+            {
+              "id": "possibility",
+              "label": "기회",
+              "durationMs": 2400,
+              "edges": [
+                {
+                  "from": "persona-u2",
+                  "to": "pin-neighbourhood",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-v2",
+                  "to": "pin-neighbourhood",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-u2",
+                  "to": "encounter-topic",
+                  "state": "match"
+                },
+                {
+                  "from": "persona-v2",
+                  "to": "encounter-topic",
+                  "state": "match"
+                },
+                {
+                  "from": "owner",
+                  "to": "persona-u2",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "동네에서만 걸어요.",
+                "detail": "대신 부모 페르소나는 동네를 골라요."
+              }
+            }
+          ]
+        },
+        {
+          "id": "home-04.encounter.03",
+          "label": "기타",
+          "scope": "local",
+          "map": 1,
+          "context": "동쪽 구역 · 대면",
+          "topic": {
+            "id": "demo.topic.guitar",
+            "label": "기타",
+            "catalogId": "oz:od:40070506007000000",
+            "catalogLabel": "기타",
+            "href": "/app/?topic=oz%3Aod%3A40070506007000000"
+          },
+          "identities": [
+            "learning",
+            "expertise"
+          ],
+          "nodes": [
+            {
+              "id": "persona-u3",
+              "kind": "persona",
+              "label": "기타 입문자",
+              "x": 19,
+              "y": 45,
+              "detail": "배우기",
+              "identity": "learning",
+              "href": "/ko/roles/learning/"
+            },
+            {
+              "id": "persona-v3",
+              "kind": "persona",
+              "label": "기타 연주자",
+              "x": 81,
+              "y": 45,
+              "detail": "노하우 나누기",
+              "identity": "expertise",
+              "href": "/ko/roles/expertise/"
+            },
+            {
+              "id": "pin-east",
+              "kind": "place",
+              "label": "동쪽 지구",
+              "x": 50,
+              "y": 47,
+              "detail": "선택한 핀"
+            },
+            {
+              "id": "encounter-topic",
+              "kind": "topic",
+              "label": "기타",
+              "x": 50,
+              "y": 82,
+              "detail": "대면",
+              "href": "/app/?topic=oz%3Aod%3A40070506007000000"
+            },
+            {
+              "id": "owner",
+              "kind": "human",
+              "label": "나",
+              "x": 19,
+              "y": 14,
+              "detail": "한 사람"
+            }
+          ],
+          "edges": [
+            {
+              "from": "persona-u3",
+              "to": "pin-east",
+              "state": "possible"
+            },
+            {
+              "from": "persona-v3",
+              "to": "pin-east",
+              "state": "possible"
+            },
+            {
+              "from": "persona-u3",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "persona-v3",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "owner",
+              "to": "persona-u3",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "기타를 알려 줄 사람을 찾아요.",
+            "detail": "기타 페르소나는 기타 치는 사람이 노하우를 나누는 곳에서 배우고 싶어 해요."
+          },
+          "source": {
+            "catalog": "OZ-FOLD-CATALOG-001",
+            "section": "home",
+            "scenario": "home-04",
+            "encounter": "home-04.encounter.03",
+            "wires": [
+              "wire4",
+              "wire5"
+            ],
+            "items": [
+              "home-04.tx.05-01",
+              "home-04.tx.06-01"
+            ],
+            "active": [
+              {
+                "txId": "home-04.tx.05-01",
+                "wire": "wire4",
+                "persona": "u3",
+                "human": "home-04.human.you",
+                "pin": "east",
+                "domain": "demo.metro",
+                "topic": "demo.topic.guitar",
+                "role": "learning",
+                "part": "EXPLORE",
+                "mode": "LOCAL"
+              },
+              {
+                "txId": "home-04.tx.06-01",
+                "wire": "wire5",
+                "persona": "v3",
+                "human": "home-04.human.v3",
+                "pin": "east",
+                "domain": "demo.metro",
+                "topic": "demo.topic.guitar",
+                "role": "expertise",
+                "part": "EXPLORE",
+                "mode": "LOCAL"
+              }
+            ]
+          },
+          "notes": [],
+          "durationMs": 4000,
+          "stages": [
+            {
+              "id": "participation",
+              "label": "페르소나별 선택",
+              "durationMs": 1600,
+              "edges": [
+                {
+                  "from": "owner",
+                  "to": "persona-u1",
+                  "state": "possible"
+                },
+                {
+                  "from": "owner",
+                  "to": "persona-u2",
+                  "state": "possible"
+                },
+                {
+                  "from": "owner",
+                  "to": "persona-u3",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "한 사람, 서로 다른 페르소나.",
+                "detail": "참여 방식은 페르소나마다 정해요. 장면을 바꾸면 다른 연결을 볼 수 있어요."
+              },
+              "nodes": [
+                {
+                  "id": "owner",
+                  "kind": "human",
+                  "label": "나",
+                  "x": 50,
+                  "y": 20,
+                  "detail": "한 사람"
+                },
+                {
+                  "id": "persona-u1",
+                  "kind": "persona",
+                  "label": "일할 때의 나",
+                  "x": 20,
+                  "y": 56,
+                  "detail": "다른 페르소나"
+                },
+                {
+                  "id": "persona-u2",
+                  "kind": "persona",
+                  "label": "부모",
+                  "x": 79,
+                  "y": 56,
+                  "detail": "다른 페르소나"
+                },
+                {
+                  "id": "persona-u3",
+                  "kind": "persona",
+                  "label": "기타 입문자",
+                  "x": 50,
+                  "y": 78,
+                  "detail": "다른 페르소나"
+                }
+              ]
+            },
+            {
+              "id": "possibility",
+              "label": "기회",
+              "durationMs": 2400,
+              "edges": [
+                {
+                  "from": "persona-u3",
+                  "to": "pin-east",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-v3",
+                  "to": "pin-east",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-u3",
+                  "to": "encounter-topic",
+                  "state": "match"
+                },
+                {
+                  "from": "persona-v3",
+                  "to": "encounter-topic",
+                  "state": "match"
+                },
+                {
+                  "from": "owner",
+                  "to": "persona-u3",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "기타를 알려 줄 사람을 찾아요.",
+                "detail": "기타 페르소나는 기타 치는 사람이 노하우를 나누는 곳에서 배우고 싶어 해요."
+              }
+            }
+          ]
+        }
+      ],
+      "source": {
+        "catalog": "OZ-FOLD-CATALOG-001",
+        "section": "home",
+        "scenario": "home-04",
+        "configuration": {
+          "seed": 1051,
+          "personas": [
+            {
+              "id": "u1",
+              "color": "#a6dc87",
+              "side": "left",
+              "face": 2,
+              "variant": 1,
+              "owner": "you",
+              "index": 1,
+              "labelKey": "home-04.persona.u1.name"
+            },
+            {
+              "id": "u2",
+              "color": "#c9b9f0",
+              "side": "left",
+              "face": 2,
+              "variant": 2,
+              "owner": "you",
+              "index": 2,
+              "labelKey": "home-04.persona.u2.name"
+            },
+            {
+              "id": "u3",
+              "color": "#e3c481",
+              "side": "left",
+              "face": 2,
+              "variant": 3,
+              "owner": "you",
+              "index": 3,
+              "labelKey": "home-04.persona.u3.name"
+            },
+            {
+              "id": "v1",
+              "color": "#a0c5d9",
+              "side": "right",
+              "face": 0,
+              "variant": 2,
+              "owner": "v1",
+              "index": 1,
+              "labelKey": "home-04.persona.v1.name"
+            },
+            {
+              "id": "v2",
+              "color": "#b7cda7",
+              "side": "right",
+              "face": 4,
+              "variant": 2,
+              "owner": "v2",
+              "index": 2,
+              "labelKey": "home-04.persona.v2.name"
+            },
+            {
+              "id": "v3",
+              "color": "#c9b9f0",
+              "side": "right",
+              "face": 3,
+              "variant": 2,
+              "owner": "v3",
+              "index": 3,
+              "labelKey": "home-04.persona.v3.name"
+            }
+          ],
+          "pins": [
+            {
+              "id": "business",
+              "land": "business",
+              "icon": "",
+              "r": 0.19,
+              "labelKey": "home-04.pin.business.label"
+            },
+            {
+              "id": "neighbourhood",
+              "land": "park",
+              "icon": "",
+              "r": 0.2,
+              "labelKey": "home-04.pin.neighbourhood.label"
+            },
+            {
+              "id": "east",
+              "land": "cafe",
+              "icon": "",
+              "r": 0.19,
+              "labelKey": "home-04.pin.east.label"
+            }
+          ],
+          "order": [
+            "business",
+            "neighbourhood",
+            "east"
+          ],
+          "links": [
+            {
+              "id": "wire0",
+              "person": "u1",
+              "pin": "business",
+              "side": "left",
+              "items": [
+                {
+                  "what": "STARTUP",
+                  "role": "creating",
+                  "sym": "work",
+                  "color": "#94baff",
+                  "mode": "LOCAL",
+                  "refinement": "COLLABORATING",
+                  "txId": "home-04.tx.01-01",
+                  "topicId": "demo.topic.startup",
+                  "interest": "DO",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "home-04.human.you"
+            },
+            {
+              "id": "wire1",
+              "person": "v1",
+              "pin": "business",
+              "side": "right",
+              "items": [
+                {
+                  "what": "STARTUP",
+                  "role": "creating",
+                  "sym": "work",
+                  "color": "#94baff",
+                  "mode": "LOCAL",
+                  "refinement": "COLLABORATING",
+                  "txId": "home-04.tx.02-01",
+                  "topicId": "demo.topic.startup",
+                  "interest": "DO",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "home-04.human.v1"
+            },
+            {
+              "id": "wire2",
+              "person": "u2",
+              "pin": "neighbourhood",
+              "side": "left",
+              "items": [
+                {
+                  "what": "PARENT WALKS",
+                  "role": "connecting",
+                  "sym": "family",
+                  "color": "#c9b9f0",
+                  "mode": "LOCAL",
+                  "refinement": "COMPANIONSHIP",
+                  "txId": "home-04.tx.03-01",
+                  "topicId": "demo.topic.parent-walks",
+                  "interest": "DO",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "home-04.human.you"
+            },
+            {
+              "id": "wire3",
+              "person": "v2",
+              "pin": "neighbourhood",
+              "side": "right",
+              "items": [
+                {
+                  "what": "PARENT WALKS",
+                  "role": "connecting",
+                  "sym": "family",
+                  "color": "#c9b9f0",
+                  "mode": "LOCAL",
+                  "refinement": "COMPANIONSHIP",
+                  "txId": "home-04.tx.04-01",
+                  "topicId": "demo.topic.parent-walks",
+                  "interest": "DO",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "home-04.human.v2"
+            },
+            {
+              "id": "wire4",
+              "person": "u3",
+              "pin": "east",
+              "side": "left",
+              "items": [
+                {
+                  "what": "GUITAR",
+                  "role": "exploring",
+                  "sym": "learn",
+                  "color": "#8cd4e9",
+                  "mode": "LOCAL",
+                  "refinement": "LEARNING",
+                  "txId": "home-04.tx.05-01",
+                  "topicId": "demo.topic.guitar",
+                  "interest": "EXPLORE",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "home-04.human.you"
+            },
+            {
+              "id": "wire5",
+              "person": "v3",
+              "pin": "east",
+              "side": "right",
+              "items": [
+                {
+                  "what": "GUITAR",
+                  "role": "offering",
+                  "sym": "learn",
+                  "color": "#8cd4e9",
+                  "mode": "LOCAL",
+                  "refinement": "EXPERTISE",
+                  "txId": "home-04.tx.06-01",
+                  "topicId": "demo.topic.guitar",
+                  "interest": "EXPLORE",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "home-04.human.v3"
+            }
+          ],
+          "ownerView": true,
+          "river": true,
+          "catalogId": "home-04",
+          "editorial": {
+            "title_key": "home-04.title",
+            "caption_key": "home-04.caption",
+            "secondary_caption_key": "home-04.secondary-caption",
+            "story_key": "home-04.story",
+            "realization_key": "home-04.realization",
+            "selection_reason_key": "home-04.selection-reason",
+            "accessible_summary_key": "home-04.accessible-summary"
+          },
+          "encounterOrder": [
+            {
+              "id": "home-04.encounter.01",
+              "items": [
+                "home-04.tx.01-01",
+                "home-04.tx.02-01"
+              ],
+              "wires": [
+                "wire0",
+                "wire1"
+              ]
+            },
+            {
+              "id": "home-04.encounter.02",
+              "items": [
+                "home-04.tx.03-01",
+                "home-04.tx.04-01"
+              ],
+              "wires": [
+                "wire2",
+                "wire3"
+              ]
+            },
+            {
+              "id": "home-04.encounter.03",
+              "items": [
+                "home-04.tx.05-01",
+                "home-04.tx.06-01"
+              ],
+              "wires": [
+                "wire4",
+                "wire5"
+              ]
+            }
+          ]
+        },
+        "editorial": {
+          "title": "My different worlds",
+          "caption": "Each side of me can choose its own places.",
+          "secondary_caption": "Your private view · separate Personas.",
+          "story": "Your business Persona looks for a collaborator in the business district. Your parent Persona wants a neighbourhood walk. Your music Persona wants guitar guidance in the east district.",
+          "realization": "Different Personas can have different interests, peers and geographic scopes.",
+          "selection_reason": "The three parallel contexts extend the preceding tab by changing geography while keeping the ownership cue familiar.",
+          "accessible_summary": "Your business Persona looks for a collaborator in the business district. Your parent Persona wants a neighbourhood walk. Your music Persona wants guitar guidance in the east district. This is a fictional illustration, not live network activity."
+        },
+        "humanLabels": {
+          "you": "You",
+          "v1": "Collaborator",
+          "v2": "Parent peer",
+          "v3": "Guitar player"
+        },
+        "personaLabels": {
+          "u1": "Business self",
+          "u2": "Parent",
+          "u3": "Guitar learner",
+          "v1": "Collaborator",
+          "v2": "Parent peer",
+          "v3": "Guitar player"
+        },
+        "placeLabels": {
+          "business": "Business district",
+          "neighbourhood": "My neighbourhood",
+          "east": "East district"
+        },
+        "branches": [],
+        "participation": [
+          {
+            "txId": "home-04.tx.01-01",
+            "wire": "wire0",
+            "persona": "u1",
+            "human": "home-04.human.you",
+            "pin": "business",
+            "domain": "demo.metro",
+            "topic": "demo.topic.startup",
+            "role": "collaborating",
+            "part": "DO",
+            "mode": "LOCAL"
+          },
+          {
+            "txId": "home-04.tx.02-01",
+            "wire": "wire1",
+            "persona": "v1",
+            "human": "home-04.human.v1",
+            "pin": "business",
+            "domain": "demo.metro",
+            "topic": "demo.topic.startup",
+            "role": "collaborating",
+            "part": "DO",
+            "mode": "LOCAL"
+          },
+          {
+            "txId": "home-04.tx.03-01",
+            "wire": "wire2",
+            "persona": "u2",
+            "human": "home-04.human.you",
+            "pin": "neighbourhood",
+            "domain": "demo.metro",
+            "topic": "demo.topic.parent-walks",
+            "role": "companionship",
+            "part": "DO",
+            "mode": "LOCAL"
+          },
+          {
+            "txId": "home-04.tx.04-01",
+            "wire": "wire3",
+            "persona": "v2",
+            "human": "home-04.human.v2",
+            "pin": "neighbourhood",
+            "domain": "demo.metro",
+            "topic": "demo.topic.parent-walks",
+            "role": "companionship",
+            "part": "DO",
+            "mode": "LOCAL"
+          },
+          {
+            "txId": "home-04.tx.05-01",
+            "wire": "wire4",
+            "persona": "u3",
+            "human": "home-04.human.you",
+            "pin": "east",
+            "domain": "demo.metro",
+            "topic": "demo.topic.guitar",
+            "role": "learning",
+            "part": "EXPLORE",
+            "mode": "LOCAL"
+          },
+          {
+            "txId": "home-04.tx.06-01",
+            "wire": "wire5",
+            "persona": "v3",
+            "human": "home-04.human.v3",
+            "pin": "east",
+            "domain": "demo.metro",
+            "topic": "demo.topic.guitar",
+            "role": "expertise",
+            "part": "EXPLORE",
+            "mode": "LOCAL"
+          }
+        ],
+        "interaction": {
+          "scenarioTabs": "Proposition selector, same source catalog IDs",
+          "encounterTimeline": "Ordered scenario chooser with matched participants and timed stages",
+          "pinAndPersonaFocus": "Selectable graph nodes and their relevant connections",
+          "pause": "Page content play and pause control while tickers continue"
+        }
+      }
+    },
+    {
+      "id": "home-05",
+      "label": "겹치는 세계",
+      "headline": [
+        "겹치는 사람들.",
+        "각자의 선택."
+      ],
+      "description": "이웃이 같은 길을 걷고 도심에서 노래할 수 있어요. 연결 하나가 보여도 다른 선택은 각자의 몫이에요.",
+      "skin": "connecting",
+      "explore": {
+        "href": "/ko/open-horizons/",
+        "label": "관련 기회를 따라가기"
+      },
+      "scenarios": [
+        {
+          "id": "home-05.encounter.01",
+          "label": "반려견 산책",
+          "scope": "local",
+          "map": 0,
+          "context": "내 동네 · 대면",
+          "topic": {
+            "id": "demo.topic.dog-walk",
+            "label": "반려견 산책",
+            "catalogId": "oz:activity:walk-the-dogs",
+            "catalogLabel": "반려견 산책시키기",
+            "href": "/app/?topic=oz%3Aactivity%3Awalk-the-dogs"
+          },
+          "identities": [
+            "companionship"
+          ],
+          "nodes": [
+            {
+              "id": "persona-u1",
+              "kind": "participant",
+              "label": "나",
+              "x": 19,
+              "y": 22,
+              "detail": "함께하기",
+              "identity": "companionship",
+              "href": "/ko/roles/companionship/"
+            },
+            {
+              "id": "persona-a",
+              "kind": "participant",
+              "label": "레아",
+              "x": 81,
+              "y": 22,
+              "detail": "함께하기",
+              "identity": "companionship",
+              "href": "/ko/roles/companionship/"
+            },
+            {
+              "id": "pin-quarter",
+              "kind": "place",
+              "label": "우리 동네",
+              "x": 39,
+              "y": 53,
+              "detail": "선택한 핀"
+            },
+            {
+              "id": "pin-city",
+              "kind": "place",
+              "label": "도심",
+              "x": 68,
+              "y": 53,
+              "detail": "선택한 핀"
+            },
+            {
+              "id": "encounter-topic",
+              "kind": "topic",
+              "label": "반려견 산책",
+              "x": 50,
+              "y": 82,
+              "detail": "대면",
+              "href": "/app/?topic=oz%3Aactivity%3Awalk-the-dogs"
+            },
+            {
+              "id": "persona-b",
+              "kind": "participant",
+              "label": "알렉스",
+              "x": 78,
+              "y": 74,
+              "detail": "참여할 맥락을 구분하기"
+            }
+          ],
+          "edges": [
+            {
+              "from": "persona-u1",
+              "to": "pin-quarter",
+              "state": "possible"
+            },
+            {
+              "from": "persona-a",
+              "to": "pin-quarter",
+              "state": "possible"
+            },
+            {
+              "from": "persona-u1",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "persona-a",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "persona-b",
+              "to": "pin-city",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "레아도 그 길을 걸어요.",
+            "detail": "레아도 별도로 동네에서 반려견을 산책시키고 싶어요."
+          },
+          "source": {
+            "catalog": "OZ-FOLD-CATALOG-001",
+            "section": "home",
+            "scenario": "home-05",
+            "encounter": "home-05.encounter.01",
+            "wires": [
+              "wire0",
+              "wire1"
+            ],
+            "items": [
+              "home-05.tx.01-01",
+              "home-05.tx.02-01"
+            ],
+            "active": [
+              {
+                "txId": "home-05.tx.01-01",
+                "wire": "wire0",
+                "persona": "u1",
+                "human": "home-05.human.you",
+                "pin": "quarter",
+                "domain": "demo.metro",
+                "topic": "demo.topic.dog-walk",
+                "role": "companionship",
+                "part": "DO",
+                "mode": "LOCAL"
+              },
+              {
+                "txId": "home-05.tx.02-01",
+                "wire": "wire1",
+                "persona": "a",
+                "human": "home-05.human.a",
+                "pin": "quarter",
+                "domain": "demo.metro",
+                "topic": "demo.topic.dog-walk",
+                "role": "companionship",
+                "part": "DO",
+                "mode": "LOCAL"
+              }
+            ]
+          },
+          "notes": [],
+          "durationMs": 4100,
+          "stages": [
+            {
+              "id": "participation",
+              "label": "겹치는 세계",
+              "durationMs": 1700,
+              "edges": [
+                {
+                  "from": "persona-u1",
+                  "to": "pin-quarter",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-a",
+                  "to": "pin-quarter",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-a",
+                  "to": "pin-city",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-b",
+                  "to": "pin-city",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-c",
+                  "to": "pin-quarter",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-c",
+                  "to": "pin-city",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "두 세계가 교차해요.",
+                "detail": "레아와 모는 산책도 노래도 같이 원해요. 알렉스는 별도로 음악 맥락에 참여해요."
+              },
+              "nodes": [
+                {
+                  "id": "persona-u1",
+                  "kind": "participant",
+                  "label": "나",
+                  "x": 18,
+                  "y": 20
+                },
+                {
+                  "id": "persona-a",
+                  "kind": "participant",
+                  "label": "레아",
+                  "x": 52,
+                  "y": 20
+                },
+                {
+                  "id": "persona-b",
+                  "kind": "participant",
+                  "label": "알렉스",
+                  "x": 81,
+                  "y": 20
+                },
+                {
+                  "id": "persona-c",
+                  "kind": "participant",
+                  "label": "모",
+                  "x": 18,
+                  "y": 74
+                },
+                {
+                  "id": "pin-quarter",
+                  "kind": "place",
+                  "label": "우리 동네",
+                  "x": 48,
+                  "y": 70,
+                  "detail": "반려견 산책"
+                },
+                {
+                  "id": "pin-city",
+                  "kind": "place",
+                  "label": "도심",
+                  "x": 81,
+                  "y": 70,
+                  "detail": "노래"
+                }
+              ]
+            },
+            {
+              "id": "possibility",
+              "label": "기회",
+              "durationMs": 2400,
+              "edges": [
+                {
+                  "from": "persona-u1",
+                  "to": "pin-quarter",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-a",
+                  "to": "pin-quarter",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-u1",
+                  "to": "encounter-topic",
+                  "state": "match"
+                },
+                {
+                  "from": "persona-a",
+                  "to": "encounter-topic",
+                  "state": "match"
+                },
+                {
+                  "from": "persona-b",
+                  "to": "pin-city",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "레아도 그 길을 걸어요.",
+                "detail": "레아도 별도로 동네에서 반려견을 산책시키고 싶어요."
+              }
+            }
+          ]
+        },
+        {
+          "id": "home-05.encounter.02",
+          "label": "노래",
+          "scope": "local",
+          "map": 1,
+          "context": "도심 · 대면",
+          "topic": {
+            "id": "demo.topic.singing",
+            "label": "노래"
+          },
+          "identities": [
+            "companionship"
+          ],
+          "nodes": [
+            {
+              "id": "persona-a",
+              "kind": "participant",
+              "label": "레아",
+              "x": 19,
+              "y": 22,
+              "detail": "함께하기",
+              "identity": "companionship",
+              "href": "/ko/roles/companionship/"
+            },
+            {
+              "id": "persona-b",
+              "kind": "participant",
+              "label": "알렉스",
+              "x": 81,
+              "y": 22,
+              "detail": "함께하기",
+              "identity": "companionship",
+              "href": "/ko/roles/companionship/"
+            },
+            {
+              "id": "pin-city",
+              "kind": "place",
+              "label": "도심",
+              "x": 39,
+              "y": 53,
+              "detail": "선택한 핀"
+            },
+            {
+              "id": "pin-quarter",
+              "kind": "place",
+              "label": "우리 동네",
+              "x": 68,
+              "y": 53,
+              "detail": "선택한 핀"
+            },
+            {
+              "id": "encounter-topic",
+              "kind": "topic",
+              "label": "노래",
+              "x": 50,
+              "y": 82,
+              "detail": "대면"
+            },
+            {
+              "id": "persona-u1",
+              "kind": "participant",
+              "label": "나",
+              "x": 78,
+              "y": 74,
+              "detail": "참여할 맥락을 구분하기"
+            }
+          ],
+          "edges": [
+            {
+              "from": "persona-a",
+              "to": "pin-city",
+              "state": "possible"
+            },
+            {
+              "from": "persona-b",
+              "to": "pin-city",
+              "state": "possible"
+            },
+            {
+              "from": "persona-a",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "persona-b",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "persona-u1",
+              "to": "pin-quarter",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "레아도 노래해요.",
+            "detail": "도심에서는 레아, 알렉스, 모가 다른 활동에 참여해요."
+          },
+          "source": {
+            "catalog": "OZ-FOLD-CATALOG-001",
+            "section": "home",
+            "scenario": "home-05",
+            "encounter": "home-05.encounter.02",
+            "wires": [
+              "wire2",
+              "wire3"
+            ],
+            "items": [
+              "home-05.tx.03-01",
+              "home-05.tx.04-01"
+            ],
+            "active": [
+              {
+                "txId": "home-05.tx.03-01",
+                "wire": "wire2",
+                "persona": "a",
+                "human": "home-05.human.a",
+                "pin": "city",
+                "domain": "demo.metro",
+                "topic": "demo.topic.singing",
+                "role": "companionship",
+                "part": "DO",
+                "mode": "LOCAL"
+              },
+              {
+                "txId": "home-05.tx.04-01",
+                "wire": "wire3",
+                "persona": "b",
+                "human": "home-05.human.b",
+                "pin": "city",
+                "domain": "demo.metro",
+                "topic": "demo.topic.singing",
+                "role": "companionship",
+                "part": "DO",
+                "mode": "LOCAL"
+              }
+            ]
+          },
+          "notes": [],
+          "durationMs": 4100,
+          "stages": [
+            {
+              "id": "participation",
+              "label": "겹치는 세계",
+              "durationMs": 1700,
+              "edges": [
+                {
+                  "from": "persona-u1",
+                  "to": "pin-quarter",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-a",
+                  "to": "pin-quarter",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-a",
+                  "to": "pin-city",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-b",
+                  "to": "pin-city",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-c",
+                  "to": "pin-quarter",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-c",
+                  "to": "pin-city",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "두 세계가 교차해요.",
+                "detail": "레아와 모는 산책도 노래도 같이 원해요. 알렉스는 별도로 음악 맥락에 참여해요."
+              },
+              "nodes": [
+                {
+                  "id": "persona-u1",
+                  "kind": "participant",
+                  "label": "나",
+                  "x": 18,
+                  "y": 20
+                },
+                {
+                  "id": "persona-a",
+                  "kind": "participant",
+                  "label": "레아",
+                  "x": 52,
+                  "y": 20
+                },
+                {
+                  "id": "persona-b",
+                  "kind": "participant",
+                  "label": "알렉스",
+                  "x": 81,
+                  "y": 20
+                },
+                {
+                  "id": "persona-c",
+                  "kind": "participant",
+                  "label": "모",
+                  "x": 18,
+                  "y": 74
+                },
+                {
+                  "id": "pin-quarter",
+                  "kind": "place",
+                  "label": "우리 동네",
+                  "x": 48,
+                  "y": 70,
+                  "detail": "반려견 산책"
+                },
+                {
+                  "id": "pin-city",
+                  "kind": "place",
+                  "label": "도심",
+                  "x": 81,
+                  "y": 70,
+                  "detail": "노래"
+                }
+              ]
+            },
+            {
+              "id": "possibility",
+              "label": "기회",
+              "durationMs": 2400,
+              "edges": [
+                {
+                  "from": "persona-a",
+                  "to": "pin-city",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-b",
+                  "to": "pin-city",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-a",
+                  "to": "encounter-topic",
+                  "state": "match"
+                },
+                {
+                  "from": "persona-b",
+                  "to": "encounter-topic",
+                  "state": "match"
+                },
+                {
+                  "from": "persona-u1",
+                  "to": "pin-quarter",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "레아도 노래해요.",
+                "detail": "도심에서는 레아, 알렉스, 모가 다른 활동에 참여해요."
+              }
+            }
+          ]
+        },
+        {
+          "id": "home-05.encounter.03",
+          "label": "반려견 산책",
+          "scope": "local",
+          "map": 0,
+          "context": "내 동네 · 대면",
+          "topic": {
+            "id": "demo.topic.dog-walk",
+            "label": "반려견 산책",
+            "catalogId": "oz:activity:walk-the-dogs",
+            "catalogLabel": "반려견 산책시키기",
+            "href": "/app/?topic=oz%3Aactivity%3Awalk-the-dogs"
+          },
+          "identities": [
+            "companionship"
+          ],
+          "nodes": [
+            {
+              "id": "persona-u1",
+              "kind": "participant",
+              "label": "나",
+              "x": 19,
+              "y": 22,
+              "detail": "함께하기",
+              "identity": "companionship",
+              "href": "/ko/roles/companionship/"
+            },
+            {
+              "id": "persona-c",
+              "kind": "participant",
+              "label": "모",
+              "x": 81,
+              "y": 22,
+              "detail": "함께하기",
+              "identity": "companionship",
+              "href": "/ko/roles/companionship/"
+            },
+            {
+              "id": "pin-quarter",
+              "kind": "place",
+              "label": "우리 동네",
+              "x": 39,
+              "y": 53,
+              "detail": "선택한 핀"
+            },
+            {
+              "id": "pin-city",
+              "kind": "place",
+              "label": "도심",
+              "x": 68,
+              "y": 53,
+              "detail": "선택한 핀"
+            },
+            {
+              "id": "encounter-topic",
+              "kind": "topic",
+              "label": "반려견 산책",
+              "x": 50,
+              "y": 82,
+              "detail": "대면",
+              "href": "/app/?topic=oz%3Aactivity%3Awalk-the-dogs"
+            },
+            {
+              "id": "persona-a",
+              "kind": "participant",
+              "label": "레아",
+              "x": 78,
+              "y": 74,
+              "detail": "참여할 맥락을 구분하기"
+            }
+          ],
+          "edges": [
+            {
+              "from": "persona-u1",
+              "to": "pin-quarter",
+              "state": "possible"
+            },
+            {
+              "from": "persona-c",
+              "to": "pin-quarter",
+              "state": "possible"
+            },
+            {
+              "from": "persona-u1",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "persona-c",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "persona-a",
+              "to": "pin-quarter",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "모도 산책에 함께할 수 있어요.",
+            "detail": "모와 산책할 가능성은 두 사람이 모두 걷기를 선택했기 때문에 생겨요."
+          },
+          "source": {
+            "catalog": "OZ-FOLD-CATALOG-001",
+            "section": "home",
+            "scenario": "home-05",
+            "encounter": "home-05.encounter.03",
+            "wires": [
+              "wire0",
+              "wire4"
+            ],
+            "items": [
+              "home-05.tx.01-01",
+              "home-05.tx.05-01"
+            ],
+            "active": [
+              {
+                "txId": "home-05.tx.01-01",
+                "wire": "wire0",
+                "persona": "u1",
+                "human": "home-05.human.you",
+                "pin": "quarter",
+                "domain": "demo.metro",
+                "topic": "demo.topic.dog-walk",
+                "role": "companionship",
+                "part": "DO",
+                "mode": "LOCAL"
+              },
+              {
+                "txId": "home-05.tx.05-01",
+                "wire": "wire4",
+                "persona": "c",
+                "human": "home-05.human.c",
+                "pin": "quarter",
+                "domain": "demo.metro",
+                "topic": "demo.topic.dog-walk",
+                "role": "companionship",
+                "part": "DO",
+                "mode": "LOCAL"
+              }
+            ]
+          },
+          "notes": [],
+          "durationMs": 4100,
+          "stages": [
+            {
+              "id": "participation",
+              "label": "겹치는 세계",
+              "durationMs": 1700,
+              "edges": [
+                {
+                  "from": "persona-u1",
+                  "to": "pin-quarter",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-a",
+                  "to": "pin-quarter",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-a",
+                  "to": "pin-city",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-b",
+                  "to": "pin-city",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-c",
+                  "to": "pin-quarter",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-c",
+                  "to": "pin-city",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "두 세계가 교차해요.",
+                "detail": "레아와 모는 산책도 노래도 같이 원해요. 알렉스는 별도로 음악 맥락에 참여해요."
+              },
+              "nodes": [
+                {
+                  "id": "persona-u1",
+                  "kind": "participant",
+                  "label": "나",
+                  "x": 18,
+                  "y": 20
+                },
+                {
+                  "id": "persona-a",
+                  "kind": "participant",
+                  "label": "레아",
+                  "x": 52,
+                  "y": 20
+                },
+                {
+                  "id": "persona-b",
+                  "kind": "participant",
+                  "label": "알렉스",
+                  "x": 81,
+                  "y": 20
+                },
+                {
+                  "id": "persona-c",
+                  "kind": "participant",
+                  "label": "모",
+                  "x": 18,
+                  "y": 74
+                },
+                {
+                  "id": "pin-quarter",
+                  "kind": "place",
+                  "label": "우리 동네",
+                  "x": 48,
+                  "y": 70,
+                  "detail": "반려견 산책"
+                },
+                {
+                  "id": "pin-city",
+                  "kind": "place",
+                  "label": "도심",
+                  "x": 81,
+                  "y": 70,
+                  "detail": "노래"
+                }
+              ]
+            },
+            {
+              "id": "possibility",
+              "label": "기회",
+              "durationMs": 2400,
+              "edges": [
+                {
+                  "from": "persona-u1",
+                  "to": "pin-quarter",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-c",
+                  "to": "pin-quarter",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-u1",
+                  "to": "encounter-topic",
+                  "state": "match"
+                },
+                {
+                  "from": "persona-c",
+                  "to": "encounter-topic",
+                  "state": "match"
+                },
+                {
+                  "from": "persona-a",
+                  "to": "pin-quarter",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "모도 산책에 함께할 수 있어요.",
+                "detail": "모와 산책할 가능성은 두 사람이 모두 걷기를 선택했기 때문에 생겨요."
+              }
+            }
+          ]
+        }
+      ],
+      "source": {
+        "catalog": "OZ-FOLD-CATALOG-001",
+        "section": "home",
+        "scenario": "home-05",
+        "configuration": {
+          "seed": 1068,
+          "personas": [
+            {
+              "id": "u1",
+              "color": "#e4d59e",
+              "side": "left",
+              "face": null,
+              "variant": 0,
+              "owner": "you",
+              "index": 1,
+              "labelKey": "home-05.persona.u1.name"
+            },
+            {
+              "id": "a",
+              "color": "#b7cda7",
+              "side": "right",
+              "face": 1,
+              "variant": 2,
+              "owner": "a",
+              "index": 1,
+              "labelKey": "home-05.persona.a.name"
+            },
+            {
+              "id": "b",
+              "color": "#c9b9f0",
+              "side": "right",
+              "face": 3,
+              "variant": 3,
+              "owner": "b",
+              "index": 2,
+              "labelKey": "home-05.persona.b.name"
+            },
+            {
+              "id": "c",
+              "color": "#a0c5d9",
+              "side": "right",
+              "face": 5,
+              "variant": 1,
+              "owner": "c",
+              "index": 3,
+              "labelKey": "home-05.persona.c.name"
+            }
+          ],
+          "pins": [
+            {
+              "id": "quarter",
+              "land": "park",
+              "icon": "",
+              "r": 0.19,
+              "labelKey": "home-05.pin.quarter.label"
+            },
+            {
+              "id": "city",
+              "land": "cafe",
+              "icon": "",
+              "r": 0.19,
+              "labelKey": "home-05.pin.city.label"
+            }
+          ],
+          "order": [
+            "quarter",
+            "city"
+          ],
+          "links": [
+            {
+              "id": "wire0",
+              "person": "u1",
+              "pin": "quarter",
+              "side": "left",
+              "items": [
+                {
+                  "what": "DOG WALK",
+                  "role": "connecting",
+                  "sym": "friends",
+                  "color": "#e3c481",
+                  "mode": "LOCAL",
+                  "refinement": "COMPANIONSHIP",
+                  "txId": "home-05.tx.01-01",
+                  "topicId": "demo.topic.dog-walk",
+                  "interest": "DO",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "home-05.human.you"
+            },
+            {
+              "id": "wire1",
+              "person": "a",
+              "pin": "quarter",
+              "side": "right",
+              "items": [
+                {
+                  "what": "DOG WALK",
+                  "role": "connecting",
+                  "sym": "friends",
+                  "color": "#e3c481",
+                  "mode": "LOCAL",
+                  "refinement": "COMPANIONSHIP",
+                  "txId": "home-05.tx.02-01",
+                  "topicId": "demo.topic.dog-walk",
+                  "interest": "DO",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "home-05.human.a"
+            },
+            {
+              "id": "wire2",
+              "person": "a",
+              "pin": "city",
+              "side": "right",
+              "items": [
+                {
+                  "what": "SINGING",
+                  "role": "connecting",
+                  "sym": "friends",
+                  "color": "#e3c481",
+                  "mode": "LOCAL",
+                  "refinement": "COMPANIONSHIP",
+                  "txId": "home-05.tx.03-01",
+                  "topicId": "demo.topic.singing",
+                  "interest": "DO",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "home-05.human.a"
+            },
+            {
+              "id": "wire3",
+              "person": "b",
+              "pin": "city",
+              "side": "right",
+              "items": [
+                {
+                  "what": "SINGING",
+                  "role": "connecting",
+                  "sym": "friends",
+                  "color": "#e3c481",
+                  "mode": "LOCAL",
+                  "refinement": "COMPANIONSHIP",
+                  "txId": "home-05.tx.04-01",
+                  "topicId": "demo.topic.singing",
+                  "interest": "DO",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "home-05.human.b"
+            },
+            {
+              "id": "wire4",
+              "person": "c",
+              "pin": "quarter",
+              "side": "right",
+              "items": [
+                {
+                  "what": "DOG WALK",
+                  "role": "connecting",
+                  "sym": "friends",
+                  "color": "#e3c481",
+                  "mode": "LOCAL",
+                  "refinement": "COMPANIONSHIP",
+                  "txId": "home-05.tx.05-01",
+                  "topicId": "demo.topic.dog-walk",
+                  "interest": "DO",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "home-05.human.c"
+            },
+            {
+              "id": "wire5",
+              "person": "c",
+              "pin": "city",
+              "side": "right",
+              "items": [
+                {
+                  "what": "SINGING",
+                  "role": "connecting",
+                  "sym": "friends",
+                  "color": "#e3c481",
+                  "mode": "LOCAL",
+                  "refinement": "COMPANIONSHIP",
+                  "txId": "home-05.tx.06-01",
+                  "topicId": "demo.topic.singing",
+                  "interest": "DO",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "home-05.human.c"
+            }
+          ],
+          "extended": "network",
+          "river": true,
+          "catalogId": "home-05",
+          "editorial": {
+            "title_key": "home-05.title",
+            "caption_key": "home-05.caption",
+            "secondary_caption_key": "home-05.secondary-caption",
+            "story_key": "home-05.story",
+            "realization_key": "home-05.realization",
+            "selection_reason_key": "home-05.selection-reason",
+            "accessible_summary_key": "home-05.accessible-summary"
+          },
+          "encounterOrder": [
+            {
+              "id": "home-05.encounter.01",
+              "items": [
+                "home-05.tx.01-01",
+                "home-05.tx.02-01"
+              ],
+              "wires": [
+                "wire0",
+                "wire1"
+              ]
+            },
+            {
+              "id": "home-05.encounter.02",
+              "items": [
+                "home-05.tx.03-01",
+                "home-05.tx.04-01"
+              ],
+              "wires": [
+                "wire2",
+                "wire3"
+              ]
+            },
+            {
+              "id": "home-05.encounter.03",
+              "items": [
+                "home-05.tx.01-01",
+                "home-05.tx.05-01"
+              ],
+              "wires": [
+                "wire0",
+                "wire4"
+              ]
+            }
+          ]
+        },
+        "editorial": {
+          "title": "Shared worlds",
+          "caption": "A person can belong in more than one world.",
+          "secondary_caption": "Illustrative possibilities · not live participants.",
+          "story": "You want a dog-walking companion. Lea and Mo do too. Lea and Mo also want to sing with Alex in the city centre. Their music participation is independent of their walks.",
+          "realization": "One shared participant can connect the picture without forwarding a message or introducing anyone automatically.",
+          "selection_reason": "Two areas and two interests make the first network readable: each extra wire has an ordinary reason to exist.",
+          "accessible_summary": "You want a dog-walking companion. Lea and Mo do too. Lea and Mo also want to sing with Alex in the city centre. Their music participation is independent of their walks. This is a fictional illustration, not live network activity."
+        },
+        "humanLabels": {
+          "you": "You",
+          "a": "Lea",
+          "b": "Alex",
+          "c": "Mo"
+        },
+        "personaLabels": {
+          "u1": "You",
+          "a": "Lea",
+          "b": "Alex",
+          "c": "Mo"
+        },
+        "placeLabels": {
+          "quarter": "My neighbourhood",
+          "city": "City centre"
+        },
+        "branches": [],
+        "participation": [
+          {
+            "txId": "home-05.tx.01-01",
+            "wire": "wire0",
+            "persona": "u1",
+            "human": "home-05.human.you",
+            "pin": "quarter",
+            "domain": "demo.metro",
+            "topic": "demo.topic.dog-walk",
+            "role": "companionship",
+            "part": "DO",
+            "mode": "LOCAL"
+          },
+          {
+            "txId": "home-05.tx.02-01",
+            "wire": "wire1",
+            "persona": "a",
+            "human": "home-05.human.a",
+            "pin": "quarter",
+            "domain": "demo.metro",
+            "topic": "demo.topic.dog-walk",
+            "role": "companionship",
+            "part": "DO",
+            "mode": "LOCAL"
+          },
+          {
+            "txId": "home-05.tx.03-01",
+            "wire": "wire2",
+            "persona": "a",
+            "human": "home-05.human.a",
+            "pin": "city",
+            "domain": "demo.metro",
+            "topic": "demo.topic.singing",
+            "role": "companionship",
+            "part": "DO",
+            "mode": "LOCAL"
+          },
+          {
+            "txId": "home-05.tx.04-01",
+            "wire": "wire3",
+            "persona": "b",
+            "human": "home-05.human.b",
+            "pin": "city",
+            "domain": "demo.metro",
+            "topic": "demo.topic.singing",
+            "role": "companionship",
+            "part": "DO",
+            "mode": "LOCAL"
+          },
+          {
+            "txId": "home-05.tx.05-01",
+            "wire": "wire4",
+            "persona": "c",
+            "human": "home-05.human.c",
+            "pin": "quarter",
+            "domain": "demo.metro",
+            "topic": "demo.topic.dog-walk",
+            "role": "companionship",
+            "part": "DO",
+            "mode": "LOCAL"
+          },
+          {
+            "txId": "home-05.tx.06-01",
+            "wire": "wire5",
+            "persona": "c",
+            "human": "home-05.human.c",
+            "pin": "city",
+            "domain": "demo.metro",
+            "topic": "demo.topic.singing",
+            "role": "companionship",
+            "part": "DO",
+            "mode": "LOCAL"
+          }
+        ],
+        "interaction": {
+          "scenarioTabs": "Proposition selector, same source catalog IDs",
+          "encounterTimeline": "Ordered scenario chooser with matched participants and timed stages",
+          "pinAndPersonaFocus": "Selectable graph nodes and their relevant connections",
+          "pause": "Page content play and pause control while tickers continue"
+        }
+      }
+    },
+    {
+      "id": "home-06",
+      "label": "알아보기와 직접 하기",
+      "headline": [
+        "가까이에서 움직여요.",
+        "더 먼 곳을 탐색해요."
+      ],
+      "description": "지금 해 볼지 더 알아볼지 결정해요. 선택마다 다른 기회가 열려요.",
+      "skin": "nosy",
+      "explore": {
+        "href": "/ko/local-virtual/",
+        "label": "참여하는 법 보기"
+      },
+      "scenarios": [
+        {
+          "id": "home-06.encounter.01",
+          "label": "내 반려견 산책",
+          "scope": "local",
+          "map": 0,
+          "context": "내 동네 · 대면",
+          "topic": {
+            "id": "demo.topic.walk-my-dog",
+            "label": "내 반려견 산책",
+            "catalogId": "oz:activity:walk-the-dogs",
+            "catalogLabel": "반려견 산책시키기",
+            "href": "/app/?topic=oz%3Aactivity%3Awalk-the-dogs"
+          },
+          "identities": [
+            "companionship"
+          ],
+          "nodes": [
+            {
+              "id": "persona-u1",
+              "kind": "participant",
+              "label": "나",
+              "x": 19,
+              "y": 22,
+              "detail": "함께하기",
+              "identity": "companionship",
+              "href": "/ko/roles/companionship/"
+            },
+            {
+              "id": "persona-walker",
+              "kind": "participant",
+              "label": "개와 산책하는 사람",
+              "x": 81,
+              "y": 22,
+              "detail": "함께하기",
+              "identity": "companionship",
+              "href": "/ko/roles/companionship/"
+            },
+            {
+              "id": "pin-neighbourhood",
+              "kind": "place",
+              "label": "우리 동네",
+              "x": 50,
+              "y": 57,
+              "detail": "선택한 핀"
+            },
+            {
+              "id": "encounter-topic",
+              "kind": "topic",
+              "label": "내 반려견 산책",
+              "x": 50,
+              "y": 82,
+              "detail": "대면",
+              "href": "/app/?topic=oz%3Aactivity%3Awalk-the-dogs"
+            }
+          ],
+          "edges": [
+            {
+              "from": "persona-u1",
+              "to": "pin-neighbourhood",
+              "state": "possible"
+            },
+            {
+              "from": "persona-walker",
+              "to": "pin-neighbourhood",
+              "state": "possible"
+            },
+            {
+              "from": "persona-u1",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "persona-walker",
+              "to": "encounter-topic",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "직접 만나 같이 걸어요.",
+            "detail": "나와 또 다른 반려견 산책자가 모두 동네를 골라요."
+          },
+          "source": {
+            "catalog": "OZ-FOLD-CATALOG-001",
+            "section": "home",
+            "scenario": "home-06",
+            "encounter": "home-06.encounter.01",
+            "wires": [
+              "wire0",
+              "wire1"
+            ],
+            "items": [
+              "home-06.tx.01-01",
+              "home-06.tx.02-01"
+            ],
+            "active": [
+              {
+                "txId": "home-06.tx.01-01",
+                "wire": "wire0",
+                "persona": "u1",
+                "human": "home-06.human.you",
+                "pin": "neighbourhood",
+                "domain": "demo.neighbourhood",
+                "topic": "demo.topic.walk-my-dog",
+                "role": "companionship",
+                "part": "DO",
+                "mode": "LOCAL"
+              },
+              {
+                "txId": "home-06.tx.02-01",
+                "wire": "wire1",
+                "persona": "walker",
+                "human": "home-06.human.walker",
+                "pin": "neighbourhood",
+                "domain": "demo.neighbourhood",
+                "topic": "demo.topic.walk-my-dog",
+                "role": "companionship",
+                "part": "DO",
+                "mode": "LOCAL"
+              }
+            ]
+          },
+          "notes": [],
+          "durationMs": 3600,
+          "stages": [
+            {
+              "id": "participation",
+              "label": "참여",
+              "durationMs": 1200,
+              "edges": [
+                {
+                  "from": "persona-u1",
+                  "to": "pin-neighbourhood",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-walker",
+                  "to": "pin-neighbourhood",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "참여 이유는 저마다 달라요.",
+                "detail": "각자 자신의 주제, 역할, 지역, 참여 방식을 가져와요."
+              }
+            },
+            {
+              "id": "possibility",
+              "label": "기회",
+              "durationMs": 2400,
+              "edges": [
+                {
+                  "from": "persona-u1",
+                  "to": "pin-neighbourhood",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-walker",
+                  "to": "pin-neighbourhood",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-u1",
+                  "to": "encounter-topic",
+                  "state": "match"
+                },
+                {
+                  "from": "persona-walker",
+                  "to": "encounter-topic",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "직접 만나 같이 걸어요.",
+                "detail": "나와 또 다른 반려견 산책자가 모두 동네를 골라요."
+              }
+            }
+          ]
+        },
+        {
+          "id": "home-06.encounter.02",
+          "label": "재즈 음악",
+          "scope": "virtual",
+          "map": 2,
+          "context": "파리 롱바르 거리 · 온라인",
+          "topic": {
+            "id": "demo.topic.jazz-music",
+            "label": "재즈 음악"
+          },
+          "identities": [
+            "learning",
+            "expertise"
+          ],
+          "nodes": [
+            {
+              "id": "persona-u1",
+              "kind": "participant",
+              "label": "나",
+              "x": 19,
+              "y": 22,
+              "detail": "배우기",
+              "identity": "learning",
+              "href": "/ko/roles/learning/"
+            },
+            {
+              "id": "persona-jazzman",
+              "kind": "participant",
+              "label": "재즈 연주자",
+              "x": 81,
+              "y": 22,
+              "detail": "노하우 나누기",
+              "identity": "expertise",
+              "href": "/ko/roles/expertise/"
+            },
+            {
+              "id": "pin-paris",
+              "kind": "place",
+              "label": "파리 롱바르가",
+              "x": 50,
+              "y": 57,
+              "detail": "선택한 핀"
+            },
+            {
+              "id": "encounter-topic",
+              "kind": "topic",
+              "label": "재즈 음악",
+              "x": 50,
+              "y": 82,
+              "detail": "온라인"
+            }
+          ],
+          "edges": [
+            {
+              "from": "persona-u1",
+              "to": "pin-paris",
+              "state": "possible"
+            },
+            {
+              "from": "persona-jazzman",
+              "to": "pin-paris",
+              "state": "possible"
+            },
+            {
+              "from": "persona-u1",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "persona-jazzman",
+              "to": "encounter-topic",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "재즈 무대를 둘러봐요.",
+            "detail": "선택한 파리 재즈 맥락에서 아는 것을 온라인으로 나눠 주려는 사람이 있어요."
+          },
+          "source": {
+            "catalog": "OZ-FOLD-CATALOG-001",
+            "section": "home",
+            "scenario": "home-06",
+            "encounter": "home-06.encounter.02",
+            "wires": [
+              "wire2",
+              "wire3"
+            ],
+            "items": [
+              "home-06.tx.03-01",
+              "home-06.tx.04-01"
+            ],
+            "active": [
+              {
+                "txId": "home-06.tx.03-01",
+                "wire": "wire2",
+                "persona": "u1",
+                "human": "home-06.human.you",
+                "pin": "paris",
+                "domain": "fr.paris.lombards",
+                "topic": "demo.topic.jazz-music",
+                "role": "learning",
+                "part": "EXPLORE",
+                "mode": "VIRTUAL"
+              },
+              {
+                "txId": "home-06.tx.04-01",
+                "wire": "wire3",
+                "persona": "jazzman",
+                "human": "home-06.human.jazzman",
+                "pin": "paris",
+                "domain": "fr.paris.lombards",
+                "topic": "demo.topic.jazz-music",
+                "role": "expertise",
+                "part": "EXPLORE",
+                "mode": "VIRTUAL"
+              }
+            ]
+          },
+          "notes": [],
+          "durationMs": 3600,
+          "stages": [
+            {
+              "id": "participation",
+              "label": "참여",
+              "durationMs": 1200,
+              "edges": [
+                {
+                  "from": "persona-u1",
+                  "to": "pin-paris",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-jazzman",
+                  "to": "pin-paris",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "참여 이유는 저마다 달라요.",
+                "detail": "각자 자신의 주제, 역할, 지역, 참여 방식을 가져와요."
+              }
+            },
+            {
+              "id": "possibility",
+              "label": "기회",
+              "durationMs": 2400,
+              "edges": [
+                {
+                  "from": "persona-u1",
+                  "to": "pin-paris",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-jazzman",
+                  "to": "pin-paris",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-u1",
+                  "to": "encounter-topic",
+                  "state": "match"
+                },
+                {
+                  "from": "persona-jazzman",
+                  "to": "encounter-topic",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "재즈 무대를 둘러봐요.",
+                "detail": "선택한 파리 재즈 맥락에서 아는 것을 온라인으로 나눠 주려는 사람이 있어요."
+              }
+            }
+          ]
+        }
+      ],
+      "source": {
+        "catalog": "OZ-FOLD-CATALOG-001",
+        "section": "home",
+        "scenario": "home-06",
+        "configuration": {
+          "seed": 1085,
+          "personas": [
+            {
+              "id": "u1",
+              "color": "#e4d59e",
+              "side": "left",
+              "face": null,
+              "variant": 0,
+              "owner": "you",
+              "index": 1,
+              "labelKey": "home-06.persona.u1.name"
+            },
+            {
+              "id": "walker",
+              "color": "#b7cda7",
+              "side": "right",
+              "face": 1,
+              "variant": 2,
+              "owner": "walker",
+              "index": 1,
+              "labelKey": "home-06.persona.walker.name"
+            },
+            {
+              "id": "jazzman",
+              "color": "#c9b9f0",
+              "side": "right",
+              "face": 3,
+              "variant": 4,
+              "owner": "jazzman",
+              "index": 2,
+              "labelKey": "home-06.persona.jazzman.name"
+            }
+          ],
+          "pins": [
+            {
+              "id": "neighbourhood",
+              "land": "dog-vignette",
+              "icon": "",
+              "r": 0.2,
+              "labelKey": "home-06.pin.neighbourhood.label"
+            },
+            {
+              "id": "paris",
+              "land": "jazz-vignette",
+              "icon": "",
+              "r": 0.2,
+              "labelKey": "home-06.pin.paris.label"
+            }
+          ],
+          "order": [
+            "neighbourhood",
+            "paris"
+          ],
+          "links": [
+            {
+              "id": "wire0",
+              "person": "u1",
+              "pin": "neighbourhood",
+              "side": "left",
+              "items": [
+                {
+                  "what": "WALK MY DOG",
+                  "role": "connecting",
+                  "sym": "friends",
+                  "color": "#e3c481",
+                  "mode": "DO",
+                  "refinement": "COMPANIONSHIP",
+                  "txId": "home-06.tx.01-01",
+                  "topicId": "demo.topic.walk-my-dog",
+                  "interest": "DO",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.neighbourhood",
+              "human": "home-06.human.you"
+            },
+            {
+              "id": "wire1",
+              "person": "walker",
+              "pin": "neighbourhood",
+              "side": "right",
+              "items": [
+                {
+                  "what": "WALK MY DOG",
+                  "role": "connecting",
+                  "sym": "friends",
+                  "color": "#e3c481",
+                  "mode": "DO",
+                  "refinement": "COMPANIONSHIP",
+                  "txId": "home-06.tx.02-01",
+                  "topicId": "demo.topic.walk-my-dog",
+                  "interest": "DO",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.neighbourhood",
+              "human": "home-06.human.walker"
+            },
+            {
+              "id": "wire2",
+              "person": "u1",
+              "pin": "paris",
+              "side": "left",
+              "items": [
+                {
+                  "what": "JAZZ MUSIC",
+                  "role": "exploring",
+                  "sym": "learn",
+                  "color": "#8cd4e9",
+                  "mode": "EXPLORE",
+                  "refinement": "LEARNING",
+                  "txId": "home-06.tx.03-01",
+                  "topicId": "demo.topic.jazz-music",
+                  "interest": "EXPLORE",
+                  "participation": "VIRTUAL"
+                }
+              ],
+              "domain": "fr.paris.lombards",
+              "human": "home-06.human.you"
+            },
+            {
+              "id": "wire3",
+              "person": "jazzman",
+              "pin": "paris",
+              "side": "right",
+              "items": [
+                {
+                  "what": "JAZZ MUSIC",
+                  "role": "offering",
+                  "sym": "learn",
+                  "color": "#8cd4e9",
+                  "mode": "EXPLORE",
+                  "refinement": "EXPERTISE",
+                  "txId": "home-06.tx.04-01",
+                  "topicId": "demo.topic.jazz-music",
+                  "interest": "EXPLORE",
+                  "participation": "VIRTUAL"
+                }
+              ],
+              "domain": "fr.paris.lombards",
+              "human": "home-06.human.jazzman"
+            }
+          ],
+          "extended": "modes",
+          "rural": true,
+          "catalogId": "home-06",
+          "editorial": {
+            "title_key": "home-06.title",
+            "caption_key": "home-06.caption",
+            "secondary_caption_key": "home-06.secondary-caption",
+            "story_key": "home-06.story",
+            "realization_key": "home-06.realization",
+            "selection_reason_key": "home-06.selection-reason",
+            "accessible_summary_key": "home-06.accessible-summary"
+          },
+          "encounterOrder": [
+            {
+              "id": "home-06.encounter.01",
+              "items": [
+                "home-06.tx.01-01",
+                "home-06.tx.02-01"
+              ],
+              "wires": [
+                "wire0",
+                "wire1"
+              ]
+            },
+            {
+              "id": "home-06.encounter.02",
+              "items": [
+                "home-06.tx.03-01",
+                "home-06.tx.04-01"
+              ],
+              "wires": [
+                "wire2",
+                "wire3"
+              ]
+            }
+          ]
+        },
+        "editorial": {
+          "title": "Explore or do",
+          "caption": "Walk my dog. Explore jazz in Paris.",
+          "secondary_caption": "Illustrative possibilities · not live participants.",
+          "story": "You want to walk your dog in your neighbourhood and explore jazz in Rue des Lombards, Paris. A dog walker and a fictional jazz musician participate in those separate areas.",
+          "realization": "Doing an activity and exploring an interest are distinct intentions; both can belong to one human.",
+          "selection_reason": "Preserves the founder-approved subjects, two areas, two peers and miniature place illustrations exactly.",
+          "accessible_summary": "You want to walk your dog in your neighbourhood and explore jazz in Rue des Lombards, Paris. A dog walker and a fictional jazz musician participate in those separate areas. This is a fictional illustration, not live network activity."
+        },
+        "humanLabels": {
+          "you": "You",
+          "walker": "Dog walker",
+          "jazzman": "Jazz musician"
+        },
+        "personaLabels": {
+          "u1": "You",
+          "walker": "Dog walker",
+          "jazzman": "Jazz musician"
+        },
+        "placeLabels": {
+          "neighbourhood": "My neighbourhood",
+          "paris": "Rue des Lombards, Paris"
+        },
+        "branches": [],
+        "participation": [
+          {
+            "txId": "home-06.tx.01-01",
+            "wire": "wire0",
+            "persona": "u1",
+            "human": "home-06.human.you",
+            "pin": "neighbourhood",
+            "domain": "demo.neighbourhood",
+            "topic": "demo.topic.walk-my-dog",
+            "role": "companionship",
+            "part": "DO",
+            "mode": "LOCAL"
+          },
+          {
+            "txId": "home-06.tx.02-01",
+            "wire": "wire1",
+            "persona": "walker",
+            "human": "home-06.human.walker",
+            "pin": "neighbourhood",
+            "domain": "demo.neighbourhood",
+            "topic": "demo.topic.walk-my-dog",
+            "role": "companionship",
+            "part": "DO",
+            "mode": "LOCAL"
+          },
+          {
+            "txId": "home-06.tx.03-01",
+            "wire": "wire2",
+            "persona": "u1",
+            "human": "home-06.human.you",
+            "pin": "paris",
+            "domain": "fr.paris.lombards",
+            "topic": "demo.topic.jazz-music",
+            "role": "learning",
+            "part": "EXPLORE",
+            "mode": "VIRTUAL"
+          },
+          {
+            "txId": "home-06.tx.04-01",
+            "wire": "wire3",
+            "persona": "jazzman",
+            "human": "home-06.human.jazzman",
+            "pin": "paris",
+            "domain": "fr.paris.lombards",
+            "topic": "demo.topic.jazz-music",
+            "role": "expertise",
+            "part": "EXPLORE",
+            "mode": "VIRTUAL"
+          }
+        ],
+        "interaction": {
+          "scenarioTabs": "Proposition selector, same source catalog IDs",
+          "encounterTimeline": "Ordered scenario chooser with matched participants and timed stages",
+          "pinAndPersonaFocus": "Selectable graph nodes and their relevant connections",
+          "pause": "Page content play and pause control while tickers continue"
+        }
+      }
+    }
+  ]
+}

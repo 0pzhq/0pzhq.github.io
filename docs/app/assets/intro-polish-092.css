@@ -1,0 +1,439 @@
+/* OZ-CLIENT-092 — the existing INTRO flow, expressed in the client HUD language.
+   Controls remain native. Selection, disclosure and submission are owned by app.js. */
+#client-controls .oz-intro-dialog {
+  --oz51-selected-bg: #283c31;
+  --oz51-selected-ink: var(--oz92-sage, #9cc5ad);
+  --oz51-selected-border: #729c8180;
+  box-sizing: border-box;
+  inline-size: min(580px, calc(100vw - 28px));
+  max-inline-size: min(580px, calc(100vw - 28px));
+  max-block-size: min(860px, calc(100dvh - 40px));
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--oz92-line, #3b473e);
+  border-radius: 12px;
+  background: var(--oz92-surface, #191d1a);
+  color: var(--oz92-ink, #ece9dc);
+  box-shadow: 0 24px 88px #0009, 0 0 0 1px #0004;
+  font: 400 13px/1.5 var(--oz40-font, system-ui, sans-serif);
+  text-align: start;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #56665a transparent;
+  color-scheme: dark;
+}
+#client-controls .oz-intro-dialog::backdrop {
+  background: #050a08b8;
+  backdrop-filter: blur(5px);
+}
+#client-controls .oz-intro-dialog .oz-intro-head {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 17px 20px 14px;
+  border-block-end: 1px solid var(--oz92-line, #3b473e);
+  background: var(--oz92-surface, #191d1a);
+}
+#client-controls .oz-intro-head > div {min-inline-size: 0;}
+#client-controls .oz-intro-head h2 {
+  margin: 0;
+  color: var(--oz92-ink, #ece9dc);
+  font: 700 16px/1.35 var(--oz40-font, system-ui, sans-serif);
+  letter-spacing: .045em;
+  overflow-wrap: anywhere;
+}
+#client-controls .oz-intro-head small {
+  display: block;
+  margin-block-start: 4px;
+  color: var(--oz92-muted, #aeb9b0);
+  font-size: 11px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+#client-controls .oz-intro-head > button {
+  display: grid;
+  place-items: center;
+  flex: 0 0 36px;
+  inline-size: 36px;
+  min-block-size: 36px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--oz92-muted, #aeb9b0);
+  font-size: 24px;
+  line-height: 1;
+}
+#client-controls .oz-intro-dialog .oz-intro-body {padding: 6px 20px 18px;}
+#client-controls .oz-intro-dialog .oz-intro-section {
+  margin: 0;
+  padding: 17px 0;
+  border: 0;
+  border-block-end: 1px solid #a4b7a51c;
+  min-inline-size: 0;
+}
+#client-controls .oz-intro-dialog .oz-intro-section:last-child {border-block-end: 0; padding-block-end: 0;}
+#client-controls .oz-intro-section h3 {
+  margin: 0 0 10px;
+  color: var(--oz92-muted, #aeb9b0);
+  font-size: 12px;
+  font-weight: 650;
+  line-height: 1.4;
+  letter-spacing: .015em;
+}
+#client-controls .oz-intro-dialog[data-intro-view="sender"] .oz-intro-body > .oz-intro-section:first-child > h3 {
+  margin-block-end: 4px;
+  color: var(--oz92-ink, #ece9dc);
+  font-size: 19px;
+  font-weight: 650;
+  letter-spacing: -.015em;
+  overflow-wrap: anywhere;
+}
+#client-controls .oz-intro-dialog .oz-intro-note {
+  margin: 5px 0;
+  color: var(--oz92-muted, #aeb9b0);
+  font-size: 12px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+#client-controls .oz-intro-presentation,
+#client-controls .oz-intro-fields {
+  min-inline-size: 0;
+  margin: 18px 0 0;
+  padding: 0;
+  border: 0;
+}
+#client-controls .oz-intro-presentation > legend,
+#client-controls .oz-intro-fields > legend {
+  float: none;
+  inline-size: auto;
+  margin: 0 0 8px;
+  padding: 0;
+  color: var(--oz92-muted, #aeb9b0);
+  font-size: 12px;
+  font-weight: 550;
+}
+#client-controls .oz-intro-fields {margin-block: 0 10px;}
+#client-controls .oz-intro-dialog .oz-intro-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px;
+  padding: 4px;
+  border: 1px solid var(--oz92-line, #3b473e);
+  border-radius: 8px;
+  background: var(--oz92-inset, #141815);
+}
+#client-controls .oz-intro-dialog .oz-intro-pair button {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  min-block-size: 39px;
+  padding: 8px 10px;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--oz92-muted, #aeb9b0);
+  font: 600 13px/1.35 var(--oz40-font, system-ui, sans-serif);
+  white-space: normal;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+#client-controls .oz-intro-dialog .oz-intro-pair button[aria-pressed="true"] {
+  background: var(--oz51-selected-bg) !important;
+  border-color: var(--oz51-selected-border) !important;
+  color: var(--oz51-selected-ink) !important;
+  box-shadow: none !important;
+}
+#client-controls .oz-intro-dialog .oz-intro-family {
+  display: grid !important;
+  grid-template-columns: minmax(74px, .28fr) minmax(0, 1fr) 34px;
+  align-items: center !important;
+  gap: 10px;
+  padding: 8px 0;
+  min-block-size: 46px;
+}
+#client-controls .oz-intro-family > .oz-intro-family-label {
+  color: var(--oz92-muted, #aeb9b0);
+  font-size: 12px;
+  font-weight: 500;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+#client-controls .oz-intro-family-label small {
+  display: block;
+  color: var(--oz92-quiet, #8e9b91);
+  font: 500 10px/1.4 var(--oz061-mono, ui-monospace, monospace);
+  font-variant-numeric: tabular-nums;
+}
+#client-controls .oz-intro-dialog .oz46-chips {
+  flex-wrap: wrap;
+  gap: 5px;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  overflow: visible;
+  white-space: normal;
+}
+#client-controls .oz-intro-dialog :is(.oz-tile, .oz51-role-text) {
+  box-sizing: border-box;
+  min-inline-size: 0 !important;
+  max-inline-size: 100%;
+  min-block-size: 34px !important;
+  margin: 0;
+  padding: 6px 9px !important;
+  border: 1px solid #a4b7a52c !important;
+  border-radius: 6px !important;
+  background: var(--oz92-inset, #141815) !important;
+  color: var(--oz92-muted, #aeb9b0) !important;
+  font: 500 12px/1.4 var(--oz40-font, system-ui, sans-serif) !important;
+  white-space: normal;
+  text-align: start !important;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+#client-controls .oz-intro-dialog .oz-tile-name {white-space: normal !important; overflow-wrap: anywhere;}
+#client-controls .oz-intro-dialog .oz51-role-text + .oz51-role-text::before {display: none;}
+#client-controls .oz-intro-dialog :is(.oz-tile, .oz51-role-text):is([aria-pressed="true"], :has(input:checked)) {
+  background: var(--oz51-selected-bg) !important;
+  color: var(--oz51-selected-ink) !important;
+  border-color: var(--oz51-selected-border) !important;
+  box-shadow: none !important;
+}
+#client-controls .oz-intro-dialog label.oz-tile {
+  position: relative;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 8px !important;
+}
+#client-controls .oz-intro-dialog label.oz-tile > input.oz-tile-input {
+  appearance: auto;
+  position: static !important;
+  inset: auto !important;
+  flex: 0 0 15px;
+  inline-size: 15px !important;
+  block-size: 15px !important;
+  width: 15px !important;
+  height: 15px !important;
+  min-block-size: 15px !important;
+  margin: 0 !important;
+  opacity: 1;
+  accent-color: var(--oz92-sage, #9cc5ad);
+  cursor: pointer;
+}
+#client-controls .oz-intro-dialog .oz-icon-tile {
+  inline-size: 35px !important;
+  min-inline-size: 35px !important;
+  justify-content: center !important;
+  padding: 5px !important;
+}
+#client-controls .oz-intro-dialog .oz46-more {
+  inline-size: 34px;
+  min-block-size: 34px;
+  padding: 0;
+  border: 1px solid var(--oz92-line, #3b473e);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--oz92-amber, #e4bb80);
+  font: 500 21px/1 system-ui, sans-serif;
+  cursor: pointer;
+}
+#client-controls .oz-intro-dialog .oz-intro-choices {padding: 0; border-block-end: 1px solid #a4b7a51c;}
+#client-controls .oz-intro-choices summary {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-block-size: 42px;
+  padding: 7px 0;
+  color: var(--oz92-ink, #ece9dc);
+  list-style: none;
+  font-size: 12px;
+  font-weight: 550;
+  cursor: pointer;
+}
+#client-controls .oz-intro-choices summary::-webkit-details-marker {display: none;}
+#client-controls .oz-intro-choices summary::after {
+  content: "";
+  inline-size: 6px;
+  block-size: 6px;
+  border-inline-end: 1.5px solid var(--oz92-muted, #aeb9b0);
+  border-block-end: 1.5px solid var(--oz92-muted, #aeb9b0);
+  margin-inline: 3px;
+  transform: rotate(45deg);
+  flex: none;
+}
+#client-controls .oz-intro-choices[open] summary::after {transform: rotate(225deg);}
+#client-controls .oz-intro-count {
+  margin-inline-start: auto;
+  min-inline-size: 22px;
+  padding: 1px 5px;
+  border: 1px solid #a4b7a52c;
+  border-radius: 4px;
+  color: var(--oz92-sage, #9cc5ad);
+  font: 500 10px/1.6 var(--oz061-mono, ui-monospace, monospace);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+#client-controls .oz-intro-choices .oz-tiles {padding-block-end: 11px; gap: 6px;}
+#client-controls .oz-intro-choices .oz-field-summary {margin-block: 0 8px;}
+#client-controls .oz-intro-dialog .oz-intro-select {
+  appearance: auto;
+  box-sizing: border-box;
+  inline-size: 100%;
+  max-inline-size: 100%;
+  min-block-size: 42px;
+  padding: 9px 11px;
+  border: 1px solid var(--oz92-line, #3b473e);
+  border-radius: 6px;
+  background: var(--oz92-inset, #141815);
+  color: var(--oz92-ink, #ece9dc);
+  font: 400 12px/1.5 var(--oz40-font, system-ui, sans-serif);
+}
+#client-controls .oz-intro-dialog .oz-intro-card {
+  padding: 16px;
+  border: 1px solid var(--oz92-line, #3b473e);
+  border-inline-start: 3px solid var(--oz92-sage, #9cc5ad);
+  border-radius: 8px;
+  background: var(--oz92-inset, #141815);
+}
+#client-controls .oz-intro-card .oz-intro-identity {gap: 11px; margin-block-end: 10px;}
+#client-controls .oz-intro-card .oz-intro-identity strong {font-size: 17px; font-weight: 650; overflow-wrap: anywhere;}
+#client-controls .oz-intro-card .oz-person-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  inline-size: 34px;
+  block-size: 34px;
+  border: 1px solid #9cc5ad40;
+  border-radius: 8px;
+  background: #9cc5ad12;
+  color: var(--oz92-sage, #9cc5ad);
+}
+#client-controls .oz-intro-card dl > div {gap: 10px; padding-block: 7px; border-block-start: 1px solid #a4b7a51c;}
+#client-controls .oz-intro-card dt {color: var(--oz92-muted, #aeb9b0); font-size: 11px;}
+#client-controls .oz-intro-card dd {min-inline-size: 0; color: var(--oz92-ink, #ece9dc); font-size: 12px;}
+#client-controls .oz-intro-dialog .oz-intro-link {
+  min-block-size: 34px;
+  margin: 7px 5px 0 0;
+  padding: 6px 9px;
+  border: 1px solid #a4b7a52c;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--oz92-sage, #9cc5ad);
+  font: 500 12px/1.4 var(--oz40-font, system-ui, sans-serif);
+}
+#client-controls .oz-intro-dialog .oz-intro-consent {
+  margin-block: 16px 0;
+  padding: 11px 13px;
+  border-inline-start: 2px solid var(--oz92-amber, #e4bb80);
+  border-radius: 0 4px 4px 0;
+  background: #e4bb800a;
+  color: var(--oz92-ink, #ece9dc);
+  font-size: 12px;
+  line-height: 1.6;
+}
+#client-controls .oz-intro-external .oz-intro-consent {margin-block: 10px 17px;}
+#client-controls .oz-intro-dialog .oz-intro-message {
+  margin: 0 20px 14px;
+  padding: 10px 12px;
+  border: 1px solid #e4bb8040;
+  border-radius: 6px;
+  background: #e4bb800a;
+  color: var(--oz92-amber, #e4bb80);
+  font-size: 12px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+#client-controls .oz-intro-dialog .oz-intro-message:empty {display: none;}
+#client-controls .oz-intro-dialog .oz-intro-error {
+  margin-block: 12px 0;
+  padding: 10px 12px;
+  border-inline-start: 2px solid var(--oz92-danger, #edaaa0);
+  background: #edaaa00a;
+  color: var(--oz92-danger, #edaaa0);
+}
+#client-controls .oz-intro-dialog .oz-intro-buttons {
+  position: sticky;
+  inset-block-end: 0;
+  z-index: 2;
+  display: flex;
+  align-items: stretch;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 13px 20px max(14px, env(safe-area-inset-bottom, 0px));
+  border-block-start: 1px solid var(--oz92-line, #3b473e);
+  background: var(--oz92-surface, #191d1a);
+}
+#client-controls .oz-intro-buttons button {
+  min-inline-size: 0;
+  min-block-size: 41px;
+  padding: 9px 13px;
+  border: 1px solid var(--oz92-line, #3b473e);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--oz92-muted, #aeb9b0);
+  font: 600 12px/1.4 var(--oz40-font, system-ui, sans-serif);
+  white-space: normal;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+#client-controls .oz-intro-buttons button[data-primary] {
+  flex: 1 1 160px;
+  background: var(--oz92-amber, #e4bb80);
+  border-color: var(--oz92-amber, #e4bb80);
+  color: #211c13;
+  font-weight: 700;
+  box-shadow: none;
+}
+#client-controls .oz-intro-buttons button:is([data-action="decline"], [data-action="cancel-request"]) {color: var(--oz92-danger, #edaaa0);}
+#client-controls .oz-intro-dialog :is(button, input, select, summary, a):focus-visible {
+  outline: 2px solid var(--oz92-amber, #e4bb80);
+  outline-offset: 3px;
+}
+#client-controls .oz-intro-dialog label.oz-tile:focus-within {outline: 2px solid var(--oz92-amber, #e4bb80); outline-offset: 2px;}
+#client-controls .oz-intro-dialog :is(button, input):disabled {opacity: .45; cursor: not-allowed;}
+@media (hover: hover) {
+  #client-controls .oz-intro-dialog :is(.oz-intro-head > button, .oz-intro-link, .oz46-more):hover:not(:disabled),
+  #client-controls .oz-intro-buttons button:hover:not(:disabled):not([data-primary]),
+  #client-controls .oz-intro-pair button:hover:not(:disabled):not([aria-pressed="true"]) {background: var(--oz92-raised, #242b25); color: var(--oz92-ink, #ece9dc);}
+  #client-controls .oz-intro-buttons button[data-primary]:hover:not(:disabled) {background: #efd0a2; border-color: #efd0a2;}
+}
+@media (max-width: 600px) {
+  #client-controls .oz-intro-dialog {
+    inline-size: calc(100vw - 16px);
+    max-inline-size: calc(100vw - 16px);
+    max-block-size: calc(100dvh - 16px);
+    margin: auto auto max(8px, env(safe-area-inset-bottom, 0px));
+    border-radius: 12px;
+  }
+  #client-controls .oz-intro-dialog .oz-intro-head {padding: 14px 15px 12px;}
+  #client-controls .oz-intro-dialog .oz-intro-body {padding-inline: 15px;}
+  #client-controls .oz-intro-dialog .oz-intro-message {margin-inline: 15px;}
+  #client-controls .oz-intro-dialog .oz-intro-buttons {padding-inline: 15px;}
+}
+@media (max-width: 380px) {
+  #client-controls .oz-intro-dialog .oz-intro-family {grid-template-columns: minmax(60px, .24fr) minmax(0, 1fr) 32px; gap: 7px;}
+  #client-controls .oz-intro-dialog .oz-intro-head h2 {font-size: 14px;}
+  #client-controls .oz-intro-dialog .oz-intro-card {padding: 12px;}
+  #client-controls .oz-intro-card dl > div {grid-template-columns: minmax(65px, 34%) minmax(0, 1fr);}
+}
+@media (pointer: coarse) {
+  #client-controls .oz-intro-dialog :is(.oz-intro-pair button, .oz-intro-buttons button, .oz-intro-choices summary, .oz-intro-link) {min-block-size: 44px;}
+  #client-controls .oz-intro-dialog :is(.oz46-more, .oz-icon-tile) {min-block-size: 40px !important;}
+}
+@media (prefers-reduced-motion: reduce) {
+  #client-controls .oz-intro-dialog,
+  #client-controls .oz-intro-dialog * {animation: none !important; transition: none !important; scroll-behavior: auto !important;}
+}
+@media (forced-colors: active) {
+  #client-controls .oz-intro-dialog,
+  #client-controls .oz-intro-dialog :is(button, select, .oz-tile, .oz-intro-card) {border-color: CanvasText !important;}
+  #client-controls .oz-intro-dialog :is([aria-pressed="true"], label:has(input:checked)) {outline: 2px solid Highlight; outline-offset: -3px;}
+}
+
+/* OZ resource 092 */

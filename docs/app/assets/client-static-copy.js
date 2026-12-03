@@ -1,3 +1,4 @@
+import {extraShellText} from "./client-extra-copy.js";
 const languages = ["en", "he", "ru", "es", "pt", "hi", "ja", "ko", "zh"];
 
 const labels = {
@@ -133,7 +134,7 @@ const textLabels = {
   activity: "[data-nav-sort='activity'], [data-spot-sort='activity']",
   owner: "[data-spot-sort='owner']",
   active: "#nav-active",
-  happeningNow: "#live-now-controls > b",
+  happeningNow: "#hud095-live-title, #live-now-controls > b",
   resumeDraft: "#spot-resume",
   liveActivity: "#live-activity-section > h2",
   myActiveSpots: "#live-activity-section + section > h2",
@@ -254,7 +255,7 @@ export function localizeClientShell(copy) {
       const textNode = Array.from(element.childNodes).find(node => node.nodeType === Node.TEXT_NODE && node.nodeValue.trim());
       if (!textNode) continue;
       textNode.nodeValue = textNode.nodeValue.replace(/\S(?:[\s\S]*\S)?/, () => copy[key]);
-      if (element.childElementCount === 0) element.lang = copy.language;
+      if (element.childElementCount === 0) element.lang = copy.__englishFallback?.includes(key) ? 'en' : copy.language;
     }
   }
   for (const label of document.querySelectorAll("#modebar > button > span, #oz-website-link > span")) label.dir = "auto";
@@ -263,6 +264,48 @@ export function localizeClientShell(copy) {
       for (const element of document.querySelectorAll(selector)) element.setAttribute(attribute, copy[key]);
     }
   }
+  // Only these authored static nodes are eligible; never scan or translate user text.
+  const locale = String(copy.language || 'en').toLowerCase().split('-')[0];
+  const extra = extraShellText[locale] || extraShellText.en;
+  const bindings = {
+    qualify: document.querySelector('#oz50-topic-qualify'),
+    tuneParticipation: document.querySelector('#topic-tune'),
+    publishSixth: document.querySelector('#spot-fine-label'),
+    sloganStart: document.querySelector('#startup-slogan > strong'),
+    sloganEnd: document.querySelector('#startup-slogan > strong > span'),
+    workspaceOpens: document.querySelector('#startup-detail'),
+    preparing: document.querySelector('#workspace-opening > strong'),
+    localEnvironment: document.querySelector('#startup-local')?.previousElementSibling,
+    languageCatalog: document.querySelector('#startup-catalog')?.previousElementSibling,
+    location: document.querySelector('#startup-location')?.previousElementSibling,
+    ozNetwork: document.querySelector('#startup-network')?.previousElementSibling,
+    disclosureNote: document.querySelector('#persona-profile > p.oz-personas-note:nth-of-type(2)'),
+    savedPrivacy: document.querySelector('#persona-private-count')?.closest('.oz-personas-card')?.querySelector(':scope > p.oz-personas-note'),
+    badgePrivacy: document.querySelector('#persona-badges')?.closest('.oz-personas-card')?.querySelector(':scope > p.oz-personas-note'),
+    connectionDiagnostics: document.querySelector('#personas details.oz-personas-technical > summary'),
+    openDiagnostics: document.querySelector('#personas details.oz-personas-technical > button[data-go="#network"]'),
+    networkConnection: document.querySelector('#network > summary')
+  };
+  for (const [key, element] of Object.entries(bindings)) {
+    if (!element) continue;
+    const textNode = Array.from(element.childNodes).find(node => node.nodeType === Node.TEXT_NODE && node.nodeValue.trim());
+    if (!textNode) continue;
+    textNode.nodeValue = textNode.nodeValue.replace(/\S(?:[\s\S]*\S)?/, () => extra[key]);
+    element.dir = 'auto';
+    if (!element.childElementCount) element.lang = locale;
+  }
+  // The original options derive their values from text. Pin their original
+  // protocol values before changing labels, preserving the selected option.
+  const scope = document.querySelector('#spot-scope');
+  const choices = scope?.options;
+  if (choices?.length === 2 && choices[0].value === 'PUBLIC' && choices[1].value === 'TOPIC') {
+    for (const [index, value, label] of [[0, 'PUBLIC', extra.scopePublic], [1, 'TOPIC', extra.scopeTopic]]) {
+      const option = choices[index];
+      option.value = value;
+      option.textContent = label;
+      option.lang = locale;
+    }
+  }
 }
 
-/* OZ resource 067 */
+/* OZ resource 095 */

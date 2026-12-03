@@ -1,0 +1,1088 @@
+{
+  "id": "for-humans",
+  "route": "/el/for-humans/",
+  "label": "Για ανθρώπους",
+  "propositions": [
+    {
+      "id": "look-around",
+      "label": "Κοίτα γύρω πρώτα",
+      "headline": [
+        "Δες ποιοι είναι εκεί.",
+        "Αποφάσισε αργότερα."
+      ],
+      "skin": "nosy",
+      "description": "Άνοιξε την εφαρμογή στον περιηγητή σου και εξερεύνησε. Δεν χρειάζεται να ανοίξεις νέο λογαριασμό.",
+      "explore": {
+        "href": "/el/for-humans/just-enter/",
+        "label": "Δοκίμασε να εξερευνήσεις το OZ"
+      },
+      "scenarios": [
+        {
+          "id": "look-around-illustration",
+          "label": "Δες τι υπάρχει πριν δεσμευτείς.",
+          "scope": "concept",
+          "map": 0,
+          "context": "Περιήγηση πριν από τη συμμετοχή",
+          "topic": {
+            "id": "oz:activity:make-me-laugh",
+            "label": "Κάνε με να γελάσω",
+            "href": "/el/world-of-possibilities/people-relationships/meet-for-coffee/#scene-3977b2a326677cd4"
+          },
+          "identities": [],
+          "nodes": [
+            {
+              "id": "visitor",
+              "kind": "person",
+              "label": "Εσύ, που περιηγείσαι",
+              "x": 18,
+              "y": 34
+            },
+            {
+              "id": "browser",
+              "kind": "step",
+              "label": "Το OZ στον περιηγητή σου",
+              "x": 50,
+              "y": 23
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Κάνε με να γελάσω",
+              "x": 75,
+              "y": 43,
+              "href": "/el/world-of-possibilities/people-relationships/meet-for-coffee/#scene-3977b2a326677cd4"
+            },
+            {
+              "id": "connection",
+              "kind": "opportunity",
+              "label": "Γέλιο με έναν καφέ",
+              "x": 56,
+              "y": 76
+            }
+          ],
+          "edges": [
+            {
+              "from": "visitor",
+              "to": "browser",
+              "label": "Άνοιγμα",
+              "state": "possible"
+            },
+            {
+              "from": "browser",
+              "to": "topic",
+              "label": "Δες τι υπάρχει",
+              "state": "possible"
+            },
+            {
+              "from": "topic",
+              "to": "connection",
+              "label": "Ένας λόγος να συναντηθείτε",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "Ένας καφές και γέλιο.",
+            "detail": "Μπορείς να κοιτάξεις πρώτα γύρω και να διαλέξεις αν θα συμμετάσχεις.",
+            "href": "/el/world-of-possibilities/people-relationships/meet-for-coffee/#scene-3977b2a326677cd4"
+          },
+          "notes": [
+            "Κάποιος που γελά πριν τελειώσεις το απαίσιο αστείο."
+          ],
+          "stages": [
+            {
+              "id": "open",
+              "label": "Άνοιξε το OZ",
+              "nodes": [
+                {
+                  "id": "visitor",
+                  "kind": "person",
+                  "label": "Εσύ, που περιηγείσαι",
+                  "x": 18,
+                  "y": 34
+                },
+                {
+                  "id": "browser",
+                  "kind": "step",
+                  "label": "Το OZ στον περιηγητή σου",
+                  "x": 50,
+                  "y": 23
+                }
+              ],
+              "edges": [
+                {
+                  "from": "visitor",
+                  "to": "browser",
+                  "label": "Άνοιγμα",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Ρίξε μια ματιά.",
+                "detail": "Ξεκίνα στον περιηγητή, χωρίς να ανοίξεις καινούργιο λογαριασμό."
+              }
+            },
+            {
+              "id": "notice",
+              "label": "Παρατήρησε μια δραστηριότητα",
+              "nodes": [
+                {
+                  "id": "visitor",
+                  "kind": "person",
+                  "label": "Εσύ, που περιηγείσαι",
+                  "x": 18,
+                  "y": 34
+                },
+                {
+                  "id": "browser",
+                  "kind": "step",
+                  "label": "Το OZ στον περιηγητή σου",
+                  "x": 50,
+                  "y": 23
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Κάνε με να γελάσω",
+                  "x": 75,
+                  "y": 43,
+                  "href": "/el/world-of-possibilities/people-relationships/meet-for-coffee/#scene-3977b2a326677cd4"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "visitor",
+                  "to": "browser",
+                  "label": "Άνοιγμα",
+                  "state": "possible"
+                },
+                {
+                  "from": "browser",
+                  "to": "topic",
+                  "label": "Δες τι υπάρχει",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Δες τι σου ταιριάζει.",
+                "detail": "Ένα συνηθισμένο ενδιαφέρον σου δίνει ένα σημείο εκκίνησης."
+              }
+            },
+            {
+              "id": "decide",
+              "label": "Αποφάσισε αν θέλεις να μπεις",
+              "nodes": [
+                {
+                  "id": "visitor",
+                  "kind": "person",
+                  "label": "Εσύ, που περιηγείσαι",
+                  "x": 18,
+                  "y": 34
+                },
+                {
+                  "id": "browser",
+                  "kind": "step",
+                  "label": "Το OZ στον περιηγητή σου",
+                  "x": 50,
+                  "y": 23
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Κάνε με να γελάσω",
+                  "x": 75,
+                  "y": 43,
+                  "href": "/el/world-of-possibilities/people-relationships/meet-for-coffee/#scene-3977b2a326677cd4"
+                },
+                {
+                  "id": "connection",
+                  "kind": "opportunity",
+                  "label": "Γέλιο με έναν καφέ",
+                  "x": 56,
+                  "y": 76
+                }
+              ],
+              "edges": [
+                {
+                  "from": "visitor",
+                  "to": "browser",
+                  "label": "Άνοιγμα",
+                  "state": "possible"
+                },
+                {
+                  "from": "browser",
+                  "to": "topic",
+                  "label": "Δες τι υπάρχει",
+                  "state": "possible"
+                },
+                {
+                  "from": "topic",
+                  "to": "connection",
+                  "label": "Ένας λόγος να συναντηθείτε",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "Ένας καφές και γέλιο.",
+                "detail": "Μπορείς να κοιτάξεις πρώτα γύρω και να διαλέξεις αν θα συμμετάσχεις.",
+                "href": "/el/world-of-possibilities/people-relationships/meet-for-coffee/#scene-3977b2a326677cd4"
+              }
+            }
+          ],
+          "source": {
+            "route": "/for-humans/",
+            "dom": "template[data-fold-template='0']",
+            "legacyQuestion": "Want to just look around?",
+            "legacyTitle": "See what is there before making a commitment.",
+            "legacyExplanation": "Open the application in your browser and explore. No new account to open.",
+            "legacyExplore": "/for-humans/just-enter/",
+            "legacyScenario": {
+              "id": "oz:activity:make-me-laugh",
+              "href": "/world-of-possibilities/people-relationships/meet-for-coffee/#scene-3977b2a326677cd4",
+              "label": "Someone whose laugh starts before you finish the terrible joke.",
+              "anchor": "scene-3977b2a326677cd4"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "many-sides",
+      "label": "Κάνε χώρο για διαφορετικές πλευρές",
+      "headline": [
+        "Διαφορετικές πλευρές σου.",
+        "Διαφορετική παρέα."
+      ],
+      "skin": "connecting",
+      "description": "Χρησιμοποίησε διαφορετικές Περσόνες για διαφορετικά ενδιαφέροντα και επαφές.",
+      "explore": {
+        "href": "/el/for-humans/your-own-worlds/",
+        "label": "Εξερεύνησε τις περσόνες"
+      },
+      "scenarios": [
+        {
+          "id": "many-sides-illustration",
+          "label": "Κράτησε ενεργές περισσότερες από μία πλευρές της ζωής σου.",
+          "scope": "concept",
+          "map": 1,
+          "context": "Διάλεξε με ποια περσόνα θα εμφανιστείς για την ταινία",
+          "topic": {
+            "id": "oz:activity:watch-a-terrible-movie",
+            "label": "Δείτε μια απαίσια ταινία",
+            "href": "/el/opportunities/find-your-people/#scene-12a65ca982669fbe"
+          },
+          "identities": [
+            "connecting"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "person",
+              "label": "Ένας άνθρωπος",
+              "x": 50,
+              "y": 14
+            },
+            {
+              "id": "active",
+              "kind": "persona",
+              "label": "Περσόνα του σινεμά",
+              "x": 22,
+              "y": 48
+            },
+            {
+              "id": "other",
+              "kind": "persona",
+              "label": "Μια άλλη πλευρά σου",
+              "x": 79,
+              "y": 47
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Μια απαίσια ταινία",
+              "x": 24,
+              "y": 80,
+              "href": "/el/opportunities/find-your-people/#scene-12a65ca982669fbe"
+            },
+            {
+              "id": "peer",
+              "kind": "person",
+              "label": "Ένας πιθανός ομότιμος",
+              "x": 76,
+              "y": 81
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "active",
+              "label": "Δική σου επιλογή",
+              "state": "match"
+            },
+            {
+              "from": "you",
+              "to": "other",
+              "label": "Ξεχωριστό πλαίσιο",
+              "state": "possible"
+            },
+            {
+              "from": "active",
+              "to": "topic",
+              "label": "Όσα μοιράζεσαι",
+              "state": "match"
+            },
+            {
+              "from": "topic",
+              "to": "peer",
+              "label": "Κοινός λόγος",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "Παρέα για την ταινία.",
+            "detail": "Κάποιος άλλος θέλει να δει την ταινία που οι φίλοι σου αρνούνται να ξαναδούν.",
+            "href": "/el/opportunities/find-your-people/#scene-12a65ca982669fbe"
+          },
+          "notes": [
+            "Ένας σύντροφος για την ταινία που οι φίλοι σου αρνούνται να ξαναδούν."
+          ],
+          "stages": [
+            {
+              "id": "choose",
+              "label": "Διάλεξε μια περσόνα",
+              "nodes": [
+                {
+                  "id": "you",
+                  "kind": "person",
+                  "label": "Ένας άνθρωπος",
+                  "x": 50,
+                  "y": 14
+                },
+                {
+                  "id": "active",
+                  "kind": "persona",
+                  "label": "Περσόνα του σινεμά",
+                  "x": 22,
+                  "y": 48
+                },
+                {
+                  "id": "other",
+                  "kind": "persona",
+                  "label": "Μια άλλη πλευρά σου",
+                  "x": 79,
+                  "y": 47
+                }
+              ],
+              "edges": [
+                {
+                  "from": "you",
+                  "to": "active",
+                  "label": "Δική σου επιλογή",
+                  "state": "match"
+                },
+                {
+                  "from": "you",
+                  "to": "other",
+                  "label": "Ξεχωριστό πλαίσιο",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Ένας άνθρωπος, ξεχωριστά πλαίσια.",
+                "detail": "Διάλεξε την περσόνα που ταιριάζει σε αυτή τη συνάντηση."
+              }
+            },
+            {
+              "id": "share",
+              "label": "Διάλεξε τι θα μοιραστείς",
+              "nodes": [
+                {
+                  "id": "you",
+                  "kind": "person",
+                  "label": "Ένας άνθρωπος",
+                  "x": 50,
+                  "y": 14
+                },
+                {
+                  "id": "active",
+                  "kind": "persona",
+                  "label": "Περσόνα του σινεμά",
+                  "x": 22,
+                  "y": 48
+                },
+                {
+                  "id": "other",
+                  "kind": "persona",
+                  "label": "Μια άλλη πλευρά σου",
+                  "x": 79,
+                  "y": 47
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Μια απαίσια ταινία",
+                  "x": 24,
+                  "y": 80,
+                  "href": "/el/opportunities/find-your-people/#scene-12a65ca982669fbe"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "you",
+                  "to": "active",
+                  "label": "Δική σου επιλογή",
+                  "state": "match"
+                },
+                {
+                  "from": "you",
+                  "to": "other",
+                  "label": "Ξεχωριστό πλαίσιο",
+                  "state": "possible"
+                },
+                {
+                  "from": "active",
+                  "to": "topic",
+                  "label": "Όσα μοιράζεσαι",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "Μείνε στο σχετικό.",
+                "detail": "Μοιράσου το πλαίσιο που ταιριάζει σε αυτή τη συνάντηση."
+              }
+            },
+            {
+              "id": "meet",
+              "label": "Ένας λόγος να συναντηθείτε",
+              "nodes": [
+                {
+                  "id": "you",
+                  "kind": "person",
+                  "label": "Ένας άνθρωπος",
+                  "x": 50,
+                  "y": 14
+                },
+                {
+                  "id": "active",
+                  "kind": "persona",
+                  "label": "Περσόνα του σινεμά",
+                  "x": 22,
+                  "y": 48
+                },
+                {
+                  "id": "other",
+                  "kind": "persona",
+                  "label": "Μια άλλη πλευρά σου",
+                  "x": 79,
+                  "y": 47
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Μια απαίσια ταινία",
+                  "x": 24,
+                  "y": 80,
+                  "href": "/el/opportunities/find-your-people/#scene-12a65ca982669fbe"
+                },
+                {
+                  "id": "peer",
+                  "kind": "person",
+                  "label": "Ένας πιθανός ομότιμος",
+                  "x": 76,
+                  "y": 81
+                }
+              ],
+              "edges": [
+                {
+                  "from": "you",
+                  "to": "active",
+                  "label": "Δική σου επιλογή",
+                  "state": "match"
+                },
+                {
+                  "from": "you",
+                  "to": "other",
+                  "label": "Ξεχωριστό πλαίσιο",
+                  "state": "possible"
+                },
+                {
+                  "from": "active",
+                  "to": "topic",
+                  "label": "Όσα μοιράζεσαι",
+                  "state": "match"
+                },
+                {
+                  "from": "topic",
+                  "to": "peer",
+                  "label": "Κοινός λόγος",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "Παρέα για την ταινία.",
+                "detail": "Κάποιος άλλος θέλει να δει την ταινία που οι φίλοι σου αρνούνται να ξαναδούν.",
+                "href": "/el/opportunities/find-your-people/#scene-12a65ca982669fbe"
+              }
+            }
+          ],
+          "source": {
+            "route": "/for-humans/",
+            "dom": "template[data-fold-template='1']",
+            "legacyQuestion": "Who do you want to be?",
+            "legacyTitle": "Keep more than one side of your life active.",
+            "legacyExplanation": "Use different Personas for different interests and connections.",
+            "legacyExplore": "/for-humans/your-own-worlds/",
+            "legacyScenario": {
+              "id": "oz:activity:watch-a-terrible-movie",
+              "href": "/opportunities/find-your-people/#scene-12a65ca982669fbe",
+              "label": "A companion for the film your friends refuse to watch again.",
+              "anchor": "scene-12a65ca982669fbe"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "something-to-do",
+      "label": "Βρες κάτι να κάνεις",
+      "headline": [
+        "Ένα ελεύθερο βράδυ.",
+        "Καλύτερη παρέα."
+      ],
+      "skin": "exploring",
+      "description": "Βρες μια ερώτηση, μια δραστηριότητα ή κάποιον που θέλει να παίξει.",
+      "explore": {
+        "href": "/el/for-humans/something-to-do/",
+        "label": "Βρες κάτι να κάνεις"
+      },
+      "scenarios": [
+        {
+          "id": "something-to-do-illustration",
+          "label": "Καλύτερος τρόπος να περάσει ένα ελεύθερο βράδυ.",
+          "scope": "local",
+          "map": 0,
+          "context": "Ένα βράδυ με έναν λόγο να βρεθείτε",
+          "topic": {
+            "id": "oz:activity:brew-coffee-together",
+            "label": "Φτιάξτε καφέ μαζί",
+            "href": "/el/world-of-possibilities/food-drink/#scene-51f2acd9b964abd3"
+          },
+          "identities": [],
+          "nodes": [
+            {
+              "id": "left",
+              "kind": "person",
+              "label": "Εσύ, ελεύθερος απόψε",
+              "x": 18,
+              "y": 24
+            },
+            {
+              "id": "right",
+              "kind": "person",
+              "label": "Λάτρης του καφέ",
+              "x": 82,
+              "y": 23
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Φτιάξτε καφέ μαζί",
+              "x": 50,
+              "y": 48,
+              "href": "/el/world-of-possibilities/food-drink/#scene-51f2acd9b964abd3"
+            },
+            {
+              "id": "result",
+              "kind": "opportunity",
+              "label": "Σύγκρινε τρόπους παρασκευής",
+              "x": 50,
+              "y": 79
+            }
+          ],
+          "edges": [
+            {
+              "from": "left",
+              "to": "topic",
+              "label": "Ο δικός τους λόγος",
+              "state": "possible"
+            },
+            {
+              "from": "right",
+              "to": "topic",
+              "label": "Ο δικός τους λόγος",
+              "state": "possible"
+            },
+            {
+              "from": "topic",
+              "to": "result",
+              "label": "Μαζί",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "Ένα καλύτερο βράδυ αρχίζει εδώ.",
+            "detail": "Διάλεξε μια δραστηριότητα που θα χαιρόσασταν πραγματικά να κάνετε μαζί.",
+            "href": "/el/world-of-possibilities/food-drink/#scene-51f2acd9b964abd3"
+          },
+          "notes": [
+            "Ένας λάτρης του καφέ που σε αφήνει να γευτείς τη διαφορά."
+          ],
+          "stages": [
+            {
+              "id": "start",
+              "label": "Μια πλευρά της ιστορίας",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "Εσύ, ελεύθερος απόψε",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Φτιάξτε καφέ μαζί",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/el/world-of-possibilities/food-drink/#scene-51f2acd9b964abd3"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "Ο δικός τους λόγος",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Ένας λόγος να επικοινωνήσεις.",
+                "detail": "Ψάξε για δραστηριότητα, ερώτηση ή πρόσκληση για παιχνίδι."
+              }
+            },
+            {
+              "id": "reveal",
+              "label": "Ένας λόγος που ταιριάζει",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "Εσύ, ελεύθερος απόψε",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "right",
+                  "kind": "person",
+                  "label": "Λάτρης του καφέ",
+                  "x": 82,
+                  "y": 23
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Φτιάξτε καφέ μαζί",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/el/world-of-possibilities/food-drink/#scene-51f2acd9b964abd3"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "Ο δικός τους λόγος",
+                  "state": "possible"
+                },
+                {
+                  "from": "right",
+                  "to": "topic",
+                  "label": "Ο δικός τους λόγος",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Ταιριάζει κι άλλος άνθρωπος.",
+                "detail": "Ένας λάτρης του καφέ μπορεί να δείξει γιατί μια παρασκευή έχει άλλη γεύση."
+              }
+            },
+            {
+              "id": "opportunity",
+              "label": "Τι γίνεται δυνατό",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "Εσύ, ελεύθερος απόψε",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "right",
+                  "kind": "person",
+                  "label": "Λάτρης του καφέ",
+                  "x": 82,
+                  "y": 23
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Φτιάξτε καφέ μαζί",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/el/world-of-possibilities/food-drink/#scene-51f2acd9b964abd3"
+                },
+                {
+                  "id": "result",
+                  "kind": "opportunity",
+                  "label": "Σύγκρινε τρόπους παρασκευής",
+                  "x": 50,
+                  "y": 79
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "Ο δικός τους λόγος",
+                  "state": "possible"
+                },
+                {
+                  "from": "right",
+                  "to": "topic",
+                  "label": "Ο δικός τους λόγος",
+                  "state": "possible"
+                },
+                {
+                  "from": "topic",
+                  "to": "result",
+                  "label": "Μαζί",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "Ένα καλύτερο βράδυ αρχίζει εδώ.",
+                "detail": "Διάλεξε μια δραστηριότητα που θα χαιρόσασταν πραγματικά να κάνετε μαζί.",
+                "href": "/el/world-of-possibilities/food-drink/#scene-51f2acd9b964abd3"
+              }
+            }
+          ],
+          "source": {
+            "route": "/for-humans/",
+            "dom": "template[data-fold-template='2']",
+            "legacyQuestion": "Ready to meet?",
+            "legacyTitle": "A better way to spend a spare evening.",
+            "legacyExplanation": "Find a question, an activity or somebody who wants to play.",
+            "legacyExplore": "/for-humans/something-to-do/",
+            "legacyScenario": {
+              "id": "oz:activity:brew-coffee-together",
+              "href": "/world-of-possibilities/food-drink/#scene-51f2acd9b964abd3",
+              "label": "A coffee obsessive who lets you taste the difference.",
+              "anchor": "scene-51f2acd9b964abd3"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "your-choice",
+      "label": "Μοιράσου με τους δικούς σου όρους",
+      "headline": [
+        "Άσε την κατάλληλη πλευρά",
+        "σου φαίνονται."
+      ],
+      "skin": "soft",
+      "description": "Αποφάσισε ποια Περσόνα και ποιες λεπτομέρειες είναι σχετικές με τη συνάντηση.",
+      "explore": {
+        "href": "/el/for-humans/your-choice/",
+        "label": "Δες τι μοιράζεσαι"
+      },
+      "scenarios": [
+        {
+          "id": "your-choice-illustration",
+          "label": "Ξεκίνα χωρίς να τα πεις όλα σε όλο τον κόσμο.",
+          "scope": "concept",
+          "map": 0,
+          "context": "Διάλεξε τι έχει σημασία γι’ αυτή τη συνάντηση",
+          "topic": {
+            "id": "oz:activity:share-an-awkward-silence",
+            "label": "Μοιραστείτε μια αμήχανη σιωπή",
+            "href": "/el/opportunities/feel-good-together/quiet-company/#scene-223a5cb5f33c4cdd"
+          },
+          "identities": [
+            "soft"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "person",
+              "label": "Ένας άνθρωπος",
+              "x": 50,
+              "y": 14
+            },
+            {
+              "id": "active",
+              "kind": "persona",
+              "label": "Περσόνα για ήσυχη παρέα",
+              "x": 22,
+              "y": 48
+            },
+            {
+              "id": "other",
+              "kind": "persona",
+              "label": "Μια άλλη πλευρά σου",
+              "x": 79,
+              "y": 47
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Ήσυχη παρέα",
+              "x": 24,
+              "y": 80,
+              "href": "/el/opportunities/feel-good-together/quiet-company/#scene-223a5cb5f33c4cdd"
+            },
+            {
+              "id": "peer",
+              "kind": "person",
+              "label": "Ένας πιθανός ομότιμος",
+              "x": 76,
+              "y": 81
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "active",
+              "label": "Δική σου επιλογή",
+              "state": "match"
+            },
+            {
+              "from": "you",
+              "to": "other",
+              "label": "Ξεχωριστό πλαίσιο",
+              "state": "possible"
+            },
+            {
+              "from": "active",
+              "to": "topic",
+              "label": "Όσα μοιράζεσαι",
+              "state": "match"
+            },
+            {
+              "from": "topic",
+              "to": "peer",
+              "label": "Κοινός λόγος",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "Μια άνετη σιωπή.",
+            "detail": "Γνώρισε κάποιον που δεν θα βιαστεί να σπάσει τη σιωπή.",
+            "href": "/el/opportunities/feel-good-together/quiet-company/#scene-223a5cb5f33c4cdd"
+          },
+          "notes": [
+            "Ένας άνθρωπος που δεν βιάζεται να γεμίσει τη σιωπή."
+          ],
+          "stages": [
+            {
+              "id": "choose",
+              "label": "Διάλεξε μια περσόνα",
+              "nodes": [
+                {
+                  "id": "you",
+                  "kind": "person",
+                  "label": "Ένας άνθρωπος",
+                  "x": 50,
+                  "y": 14
+                },
+                {
+                  "id": "active",
+                  "kind": "persona",
+                  "label": "Περσόνα για ήσυχη παρέα",
+                  "x": 22,
+                  "y": 48
+                },
+                {
+                  "id": "other",
+                  "kind": "persona",
+                  "label": "Μια άλλη πλευρά σου",
+                  "x": 79,
+                  "y": 47
+                }
+              ],
+              "edges": [
+                {
+                  "from": "you",
+                  "to": "active",
+                  "label": "Δική σου επιλογή",
+                  "state": "match"
+                },
+                {
+                  "from": "you",
+                  "to": "other",
+                  "label": "Ξεχωριστό πλαίσιο",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Ένας άνθρωπος, ξεχωριστά πλαίσια.",
+                "detail": "Διάλεξε την περσόνα που ταιριάζει σε αυτή τη συνάντηση."
+              }
+            },
+            {
+              "id": "share",
+              "label": "Διάλεξε τι θα μοιραστείς",
+              "nodes": [
+                {
+                  "id": "you",
+                  "kind": "person",
+                  "label": "Ένας άνθρωπος",
+                  "x": 50,
+                  "y": 14
+                },
+                {
+                  "id": "active",
+                  "kind": "persona",
+                  "label": "Περσόνα για ήσυχη παρέα",
+                  "x": 22,
+                  "y": 48
+                },
+                {
+                  "id": "other",
+                  "kind": "persona",
+                  "label": "Μια άλλη πλευρά σου",
+                  "x": 79,
+                  "y": 47
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Ήσυχη παρέα",
+                  "x": 24,
+                  "y": 80,
+                  "href": "/el/opportunities/feel-good-together/quiet-company/#scene-223a5cb5f33c4cdd"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "you",
+                  "to": "active",
+                  "label": "Δική σου επιλογή",
+                  "state": "match"
+                },
+                {
+                  "from": "you",
+                  "to": "other",
+                  "label": "Ξεχωριστό πλαίσιο",
+                  "state": "possible"
+                },
+                {
+                  "from": "active",
+                  "to": "topic",
+                  "label": "Όσα μοιράζεσαι",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "Μείνε στο σχετικό.",
+                "detail": "Μοιράσου το πλαίσιο που ταιριάζει σε αυτή τη συνάντηση."
+              }
+            },
+            {
+              "id": "meet",
+              "label": "Ένας λόγος να συναντηθείτε",
+              "nodes": [
+                {
+                  "id": "you",
+                  "kind": "person",
+                  "label": "Ένας άνθρωπος",
+                  "x": 50,
+                  "y": 14
+                },
+                {
+                  "id": "active",
+                  "kind": "persona",
+                  "label": "Περσόνα για ήσυχη παρέα",
+                  "x": 22,
+                  "y": 48
+                },
+                {
+                  "id": "other",
+                  "kind": "persona",
+                  "label": "Μια άλλη πλευρά σου",
+                  "x": 79,
+                  "y": 47
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Ήσυχη παρέα",
+                  "x": 24,
+                  "y": 80,
+                  "href": "/el/opportunities/feel-good-together/quiet-company/#scene-223a5cb5f33c4cdd"
+                },
+                {
+                  "id": "peer",
+                  "kind": "person",
+                  "label": "Ένας πιθανός ομότιμος",
+                  "x": 76,
+                  "y": 81
+                }
+              ],
+              "edges": [
+                {
+                  "from": "you",
+                  "to": "active",
+                  "label": "Δική σου επιλογή",
+                  "state": "match"
+                },
+                {
+                  "from": "you",
+                  "to": "other",
+                  "label": "Ξεχωριστό πλαίσιο",
+                  "state": "possible"
+                },
+                {
+                  "from": "active",
+                  "to": "topic",
+                  "label": "Όσα μοιράζεσαι",
+                  "state": "match"
+                },
+                {
+                  "from": "topic",
+                  "to": "peer",
+                  "label": "Κοινός λόγος",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "Μια άνετη σιωπή.",
+                "detail": "Γνώρισε κάποιον που δεν θα βιαστεί να σπάσει τη σιωπή.",
+                "href": "/el/opportunities/feel-good-together/quiet-company/#scene-223a5cb5f33c4cdd"
+              }
+            }
+          ],
+          "source": {
+            "route": "/for-humans/",
+            "dom": "template[data-fold-template='3']",
+            "legacyQuestion": "Can you begin today?",
+            "legacyTitle": "Start without telling the world everything.",
+            "legacyExplanation": "Decide which Persona and which details are relevant to the encounter.",
+            "legacyExplore": "/for-humans/your-choice/",
+            "legacyScenario": {
+              "id": "oz:activity:share-an-awkward-silence",
+              "href": "/opportunities/feel-good-together/quiet-company/#scene-223a5cb5f33c4cdd",
+              "label": "A person who doesn't rush to fill the quiet.",
+              "anchor": "scene-223a5cb5f33c4cdd"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "timing": {
+    "scenarioMs": 2000,
+    "propositionMs": 6000
+  }
+}

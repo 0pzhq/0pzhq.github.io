@@ -257,7 +257,7 @@ export class NetworkMemoryController052 extends EventTarget {
 // completion, cancellation and deadlines release all pending controller state.
 export class DemandController052 {
   constructor(name,purpose,{limit=64,deadlineMs=12000}={}){this.name=name;this.limit=limit;this.deadlineMs=deadlineMs;this.pending=new Map();this.totals={activated:0,coalesced:0,completed:0,failed:0,cancelled:0};controllers052.register(name,purpose,()=>({state:this.pending.size?'active':'idle',active:this.pending.size,...this.totals}));}
-  run(key,work,{signal,deadlineMs=this.deadlineMs}={}){
+  run(key,work,{signal,deadlineMs=this.deadlineMs,settleWorkOnAbort=false}={}){
     if(signal?.aborted)return Promise.reject(Error('Workflow cancelled'));
     const prior=this.pending.get(key);if(prior){this.totals.coalesced++;return this.claim(prior,signal);}
     if(this.pending.size>=this.limit)return Promise.reject(Error('Workflow capacity reached'));
@@ -265,7 +265,7 @@ export class DemandController052 {
     row.promise=new Promise((resolve,reject)=>{
       const finish=(error,value)=>{if(row.settled)return;row.settled=true;clearTimeout(timer);abort.signal.removeEventListener('abort',stopped);error?reject(error):resolve(value);};
       const timer=setTimeout(()=>abort.abort(Error('Workflow deadline')),deadlineMs);
-      const stopped=()=>finish(abort.signal.reason??Error('Workflow cancelled'));
+      const stopped=()=>{if(!settleWorkOnAbort)finish(abort.signal.reason??Error('Workflow cancelled'));};
       abort.signal.addEventListener('abort',stopped,{once:true});
       Promise.resolve().then(()=>{abort.signal.throwIfAborted();return work(abort.signal);}).then(value=>finish(null,value),error=>finish(error));
     }).then(value=>{this.totals.completed++;return value;},error=>{abort.signal.aborted?this.totals.cancelled++:this.totals.failed++;throw error;}).finally(()=>{if(this.pending.get(key)===row)this.pending.delete(key);});
@@ -288,4 +288,4 @@ export class DemandController052 {
 export const introController052=new DemandController052('introduction','Demand-owned scoped addressing, encryption, private custody and Introduction lifecycle',{deadlineMs:30000});
 export const reachabilityController052=new DemandController052('peer-reachability','Authorized shared LAST HEARD plus active interaction demand',{deadlineMs:6500});
 
-/* OZ resource 060 */
+/* OZ resource 094 */

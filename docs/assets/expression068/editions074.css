@@ -1,3 +1,5 @@
+@import url('../discovery106/detail.css');
+@import url('../discovery106/gallery.css');
 /* The approved galleries and art directions are shared. Size text against the
    edition being read, keep multi-line controls usable and preserve reading order. */
 .ex-gallery-page .ex-tile-word,
@@ -63,4 +65,38 @@ html[dir=rtl] .ex-viewport-page .ex-origin {margin-inline-start:5%;margin-inline
   .ex-viewport-page .ex-scene[data-name-length=wide] .ex-name {font-size:clamp(35px,12vw,72px)!important}
   .ex-viewport-page .ex-scene[data-name-length=medium] .ex-name {font-size:clamp(41px,16vw,90px)!important}
 }
-/* OZ resource 074 */
+/* WEB-088 detail pages: expressive name stays anchored; page-only freeze. */
+html #oz-web-root .ex-viewport-page a{text-decoration:none!important}
+.ex-viewport-page a:hover{filter:brightness(1.18)}
+.ex-viewport-page .ex-starter summary,.ex-viewport-page .ex-refresh{text-decoration:none!important;border-bottom:none!important}
+.ex-viewport-page .ex-scene .ex-name{font-size:clamp(36px,min(6.7vw,17dvh),132px)!important}
+.ex-viewport-page .ex-scene[data-name-length=wide] .ex-name{font-size:clamp(31px,min(4.8vw,11dvh),83px)!important}
+.ex-viewport-page .ex-scene[data-name-length=medium] .ex-name{font-size:clamp(34px,min(5.8vw,14dvh),105px)!important}
+.ex-viewport-page .ex-scene[data-expression] .ex-origin{font-size:clamp(16px,2.4cqw,24px)}
+.ex-viewport-page .ex-scene .ex-headline{font-size:clamp(21px,1.8vw,31px)}
+.ex-viewport-page .ex-layout{grid-template-rows:minmax(0,1fr) auto}
+.ex-viewport-page .ex-scene>.oz088-lanes{grid-column:1/-1;grid-row:2;flex:none;align-self:end;width:100%;order:2}
+.ex-viewport-page .ex-scene .ex-ticker[hidden]{display:none!important}
+.ex-viewport-page .oz088-detail-pause{position:absolute;z-index:10;inset:auto 50% 130px auto;transform:translateX(50%);min-width:34px;min-height:34px;border:1px solid currentColor;background:var(--ex-paper);color:var(--ex-ink);border-radius:4px}
+@media(max-width:700px){.ex-viewport-page .ex-scene .ex-name{font-size:clamp(38px,17vw,86px)!important}.ex-viewport-page .ex-scene[data-name-length=wide] .ex-name{font-size:clamp(31px,11.5vw,64px)!important}.ex-viewport-page .ex-scene[data-name-length=medium] .ex-name{font-size:clamp(35px,14vw,75px)!important}.ex-viewport-page .oz088-detail-pause{bottom:139px}.ex-viewport-page .ex-layout{padding-bottom:46px}}
+/* WEB-088: four compact independent moving lanes; no 1990s link rules. */
+.oz088-lanes{position:relative;z-index:4;display:flex;flex-direction:column;inline-size:100%;max-inline-size:100%;min-width:0;background:#151d25;color:#f1eee7;isolation:isolate;box-sizing:border-box}
+.oz088-lane{display:flex;align-items:center;min-width:0;height:32px;gap:6px;border-top:1px solid #ffffff16;padding-inline:8px;box-sizing:border-box;overflow:hidden}
+.oz088-lane[data-lane=editorial]{height:25px;background:#111920}
+.oz088-lane-label{font:700 11px/1.15 system-ui,sans-serif;flex:0 0 clamp(58px,6.6vw,122px);color:#c3cdd2!important;text-decoration:none!important;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.oz088-lane-window{flex:1;min-width:0;height:100%;overflow:hidden;display:flex;align-items:center;position:relative;mask-image:linear-gradient(90deg,transparent,#000 8px,#000 calc(100% - 8px),transparent)}
+.oz088-lane-window:focus-within{mask-image:none}
+.oz088-lane-track{display:flex;flex:none;align-items:center;gap:8px;inline-size:max-content;will-change:transform;box-sizing:border-box}
+.oz088-lanes .oz088-chip{flex:none;display:inline-block;padding:3px 9px;white-space:nowrap;line-height:1.12;box-sizing:border-box;background:var(--ex-c-bg);color:var(--ex-c-fg)!important;font:var(--ex-c-slant,normal) var(--ex-c-weight,700) clamp(14px,1.08vw,20px)/1.12 var(--ex-c-type,system-ui);transform:rotate(clamp(-2deg,var(--ex-c-angle,0deg),2deg));border:1px solid transparent;text-decoration:none!important;max-width:none}
+.oz088-chip-emoji{font:400 .85em/1 'Segoe UI Emoji','Apple Color Emoji','Noto Color Emoji',sans-serif}
+.oz088-lanes .oz088-chip[aria-current=true]{border-color:currentColor;box-shadow:0 0 0 1px #fff5}
+.oz088-lanes .oz088-invitation{display:flex;flex:none;gap:7px;align-items:center;white-space:nowrap;font:500 11px/1.2 system-ui,sans-serif;color:#eae8e1!important;padding-inline:10px;border-inline-start:1px solid #ffffff30;text-decoration:none!important}
+.oz088-invitation b{color:#ffdf62;font-size:10px}
+.oz088-lanes a:hover{filter:brightness(1.28);text-decoration:none!important}
+.oz088-lanes a:focus-visible{outline:2px solid #ffdf62!important;outline-offset:-2px}
+@media(max-width:720px){.oz088-lane{height:34px;padding-inline:5px;gap:4px}.oz088-lane-label{flex-basis:64px;font-size:10px}.oz088-lanes .oz088-chip{font-size:15px;padding:5px 8px}.oz088-lane[data-lane=editorial]{height:27px}}
+@media(prefers-reduced-motion:reduce){.oz088-lane-window{overflow-x:auto;scrollbar-width:none;mask-image:none}.oz088-lane-track{transform:none!important;will-change:auto}}
+.ex-viewport-page .oz088-detail-pause{position:relative;inset:auto;transform:none;margin-inline-start:10px;vertical-align:middle}
+.ex-gallery-page a{text-decoration:none!important}.ex-gallery-page a:hover{filter:brightness(1.18)}
+
+/* OZ resource 106 */

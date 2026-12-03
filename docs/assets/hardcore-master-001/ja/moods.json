@@ -1,0 +1,653 @@
+{
+  "id": "moods",
+  "route": "/ja/moods/",
+  "label": "気分",
+  "propositions": [
+    {
+      "id": "different-response",
+      "label": "同じ瞬間",
+      "headline": [
+        "静まり返ったチャット。",
+        "感じ方はふたつ。"
+      ],
+      "description": "同じ瞬間でも、感じ方はふたつある。",
+      "skin": "nosy",
+      "explore": {
+        "href": "/ja/moods/#editorial-content",
+        "label": "気分による違いを見る"
+      },
+      "scenarios": [
+        {
+          "id": "nosy",
+          "label": "🔍知りたがり",
+          "scope": "concept",
+          "map": 0,
+          "context": "グループチャットが静まる。",
+          "identities": [
+            "nosy"
+          ],
+          "nodes": [
+            {
+              "id": "moment",
+              "kind": "topic",
+              "label": "静かなグループチャット",
+              "x": 24,
+              "y": 52,
+              "detail": "グループチャットが静まる。"
+            },
+            {
+              "id": "choice",
+              "kind": "persona",
+              "label": "あなたの反応",
+              "x": 64,
+              "y": 29,
+              "detail": "何があったか聞く",
+              "href": "/ja/moods/nosy/",
+              "identity": "nosy"
+            },
+            {
+              "id": "direction",
+              "kind": "possibility",
+              "label": "何があったか聞く",
+              "x": 74,
+              "y": 74,
+              "detail": "まずは好奇心から。"
+            }
+          ],
+          "edges": [
+            {
+              "from": "moment",
+              "to": "choice",
+              "state": "possible"
+            },
+            {
+              "from": "choice",
+              "to": "direction",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "待って、何か見逃した？ 教えて。",
+            "detail": "まずは好奇心から。",
+            "href": "/ja/moods/nosy/"
+          },
+          "source": {
+            "html": "/moods/index.html [data-oz33-micro=\"mood\"]",
+            "option": "0",
+            "identity": "nosy",
+            "identityHref": "/moods/nosy/"
+          }
+        },
+        {
+          "id": "locked-in",
+          "label": "🎯集中モード",
+          "scope": "concept",
+          "map": 1,
+          "context": "グループチャットが静まる。",
+          "identities": [
+            "locked-in"
+          ],
+          "nodes": [
+            {
+              "id": "moment",
+              "kind": "topic",
+              "label": "静かなグループチャット",
+              "x": 24,
+              "y": 52,
+              "detail": "グループチャットが静まる。"
+            },
+            {
+              "id": "choice",
+              "kind": "persona",
+              "label": "あなたの反応",
+              "x": 64,
+              "y": 29,
+              "detail": "集中を保つ",
+              "href": "/ja/moods/locked-in/",
+              "identity": "locked-in"
+            },
+            {
+              "id": "direction",
+              "kind": "possibility",
+              "label": "集中を保つ",
+              "x": 74,
+              "y": 74,
+              "detail": "静けさも、心地よい休憩になる。"
+            }
+          ],
+          "edges": [
+            {
+              "from": "moment",
+              "to": "choice",
+              "state": "possible"
+            },
+            {
+              "from": "choice",
+              "to": "direction",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "最高。もう気が散らない。",
+            "detail": "静けさも、心地よい休憩になる。",
+            "href": "/ja/moods/locked-in/"
+          },
+          "source": {
+            "html": "/moods/index.html [data-oz33-micro=\"mood\"]",
+            "option": "1",
+            "identity": "locked-in",
+            "identityHref": "/moods/locked-in/"
+          }
+        }
+      ]
+    },
+    {
+      "id": "room-for-feeling",
+      "label": "どう感じるか",
+      "headline": [
+        "今日の気分を",
+        "そのまま持ち込む。"
+      ],
+      "description": "その日の気分に合わせて、一緒に遊んだり、作ったり、座ったり。",
+      "skin": "soft",
+      "explore": {
+        "href": "/ja/moods/#editorial-content",
+        "label": "用意された例をすべて見る"
+      },
+      "scenarios": [
+        {
+          "id": "spark-1",
+          "label": "一緒に曲を作る",
+          "scope": "concept",
+          "map": 0,
+          "context": "つらい一日",
+          "identities": [
+            "in-my-feels"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "あなた",
+              "x": 19,
+              "y": 32,
+              "detail": "つらい一日",
+              "identity": "in-my-feels"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "一緒に曲を作る",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Amake-a-track-together"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "ドラマー",
+              "x": 81,
+              "y": 32,
+              "detail": "その気分を音楽にのせる"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "つらい一日の中にある曲を聞き取ってくれるドラマー。",
+            "href": "/app/?topic=oz%3Aactivity%3Amake-a-track-together"
+          },
+          "source": {
+            "html": "/moods/index.html#spark-1",
+            "topicId": "oz:activity:make-a-track-together",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Amake-a-track-together"
+          },
+          "topic": "oz:activity:make-a-track-together"
+        },
+        {
+          "id": "spark-2",
+          "label": "星空の下で一晩過ごす",
+          "scope": "local",
+          "map": 1,
+          "context": "部屋が息苦しく感じる",
+          "identities": [
+            "itchy"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "あなた",
+              "x": 19,
+              "y": 32,
+              "detail": "部屋が息苦しく感じる",
+              "identity": "itchy"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "星空の下で一晩過ごす",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Aspend-a-night-under-the-stars"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "別の夜更かし仲間",
+              "x": 81,
+              "y": 32,
+              "detail": "相手も気分転換をしたい"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "部屋が息苦しくなったら、一緒に街を出られる人。",
+            "href": "/app/?topic=oz%3Aactivity%3Aspend-a-night-under-the-stars"
+          },
+          "source": {
+            "html": "/moods/index.html#spark-2",
+            "topicId": "oz:activity:spend-a-night-under-the-stars",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Aspend-a-night-under-the-stars"
+          },
+          "topic": "oz:activity:spend-a-night-under-the-stars"
+        },
+        {
+          "id": "spark-3",
+          "label": "陶芸を体験する",
+          "scope": "local",
+          "map": 2,
+          "context": "散らかしてもいい場所",
+          "identities": [
+            "soft"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "あなた",
+              "x": 19,
+              "y": 32,
+              "detail": "散らかしてもいい場所",
+              "identity": "soft"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "陶芸を体験する",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Atry-pottery"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "粘土を持っている仲間",
+              "x": 81,
+              "y": 32,
+              "detail": "ゆっくりしたペースを歓迎する"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "粘土と仲間。思いきりいびつなものを作っていい。",
+            "href": "/app/?topic=oz%3Aactivity%3Atry-pottery"
+          },
+          "source": {
+            "html": "/moods/index.html#spark-3",
+            "topicId": "oz:activity:try-pottery",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Atry-pottery"
+          },
+          "topic": "oz:activity:try-pottery"
+        },
+        {
+          "id": "spark-4",
+          "label": "OZで「その場で集まってバスケットボールをする」を開く",
+          "scope": "local",
+          "map": 3,
+          "context": "あり余るエネルギー",
+          "identities": [
+            "heated"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "あなた",
+              "x": 19,
+              "y": 32,
+              "detail": "あり余るエネルギー",
+              "identity": "heated"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "OZで「その場で集まってバスケットボールをする」を開く",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Aplay-pickup-basketball"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "別のプレイヤー",
+              "x": 81,
+              "y": 32,
+              "detail": "コート全面を使いたい相手"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "あり余るエネルギーを使い切るコート。",
+            "href": "/app/?topic=oz%3Aactivity%3Aplay-pickup-basketball"
+          },
+          "source": {
+            "html": "/moods/index.html#spark-4",
+            "topicId": "oz:activity:play-pickup-basketball",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Aplay-pickup-basketball"
+          },
+          "topic": "oz:activity:play-pickup-basketball"
+        }
+      ]
+    },
+    {
+      "id": "the-energy-you-bring",
+      "label": "違う気分",
+      "headline": [
+        "気分を変える。",
+        "出会いが変わる。"
+      ],
+      "description": "話題があれば、そこにいる理由ができる。気分は、どんな出会いになりそうかを相手に伝える。",
+      "skin": "yolo",
+      "explore": {
+        "href": "/ja/moods/#editorial-content",
+        "label": "用意された例をすべて見る"
+      },
+      "scenarios": [
+        {
+          "id": "spark-5",
+          "label": "気まずい沈黙を分かち合う",
+          "scope": "local",
+          "map": 0,
+          "context": "静けさを楽しむ",
+          "identities": [
+            "soft"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "あなた",
+              "x": 19,
+              "y": 32,
+              "detail": "静けさを楽しむ",
+              "identity": "soft"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "気まずい沈黙を分かち合う",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Ashare-an-awkward-silence"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "ベンチで隣に座る人",
+              "x": 81,
+              "y": 32,
+              "detail": "沈黙を無理に埋めない"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "沈黙を急いで埋めようとしない、ベンチの隣人。",
+            "href": "/app/?topic=oz%3Aactivity%3Ashare-an-awkward-silence"
+          },
+          "source": {
+            "html": "/moods/index.html#spark-5",
+            "topicId": "oz:activity:share-an-awkward-silence",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Ashare-an-awkward-silence"
+          },
+          "topic": "oz:activity:share-an-awkward-silence"
+        },
+        {
+          "id": "spark-6",
+          "label": "映画の企画を聞かせてもらう",
+          "scope": "concept",
+          "map": 1,
+          "context": "物語には聞き手がいる",
+          "identities": [
+            "delulu"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "あなた",
+              "x": 19,
+              "y": 32,
+              "detail": "物語には聞き手がいる",
+              "identity": "delulu"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "映画の企画を聞かせてもらう",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Apitch-me-a-movie"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "映画好き",
+              "x": 81,
+              "y": 32,
+              "detail": "初めての企画を聞く余裕がある"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "バスの中で思いついた映画に、耳を傾けてくれる人。",
+            "href": "/app/?topic=oz%3Aactivity%3Apitch-me-a-movie"
+          },
+          "source": {
+            "html": "/moods/index.html#spark-6",
+            "topicId": "oz:activity:pitch-me-a-movie",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Apitch-me-a-movie"
+          },
+          "topic": "oz:activity:pitch-me-a-movie"
+        },
+        {
+          "id": "spark-7",
+          "label": "古い家具を修復する",
+          "scope": "local",
+          "map": 2,
+          "context": "没頭できる作業",
+          "identities": [
+            "locked-in"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "あなた",
+              "x": 19,
+              "y": 32,
+              "detail": "没頭できる作業",
+              "identity": "locked-in"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "古い家具を修復する",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Arestore-old-furniture"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "家具を直す人",
+              "x": 81,
+              "y": 32,
+              "detail": "午後いっぱいしっかり作業するのが好き"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "ふたりに壊れた椅子がひとつ。充実した午後。",
+            "href": "/app/?topic=oz%3Aactivity%3Arestore-old-furniture"
+          },
+          "source": {
+            "html": "/moods/index.html#spark-7",
+            "topicId": "oz:activity:restore-old-furniture",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Arestore-old-furniture"
+          },
+          "topic": "oz:activity:restore-old-furniture"
+        },
+        {
+          "id": "spark-8",
+          "label": "笑わせて",
+          "scope": "concept",
+          "map": 3,
+          "context": "うまい切り返しがある",
+          "identities": [
+            "gremlin"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "あなた",
+              "x": 19,
+              "y": 32,
+              "detail": "うまい切り返しがある",
+              "identity": "gremlin"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "笑わせて",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Amake-me-laugh"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "笑いのツボが同じ人",
+              "x": 81,
+              "y": 32,
+              "detail": "会話のリズムに乗ってくれる"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "笑い声を聞くと、つい切り返したくなる相手。",
+            "href": "/app/?topic=oz%3Aactivity%3Amake-me-laugh"
+          },
+          "source": {
+            "html": "/moods/index.html#spark-8",
+            "topicId": "oz:activity:make-me-laugh",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Amake-me-laugh"
+          },
+          "topic": "oz:activity:make-me-laugh"
+        }
+      ]
+    }
+  ],
+  "timing": {
+    "scenarioMs": 2000,
+    "propositionMs": 6000
+  }
+}

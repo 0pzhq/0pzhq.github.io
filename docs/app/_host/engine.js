@@ -68,7 +68,7 @@ async function snapshot(name,version) {
   return snapshots.get(tag);
 }
 // Read exact HTML bytes through the binary endpoint, outside HTML edge transforms.
-function rawPath(path) { return path === "/app/index.html" ? sourceURL("/app/_host/index.bin") : path.endsWith(".html") ? "/_oz/raw"+path+".bin" : sourceURL(path); }
+function rawPath(path) { return path === "/app/index.html" ? sourceURL("/app/_host/index.bin") : path.endsWith("/index.html") ? sourceURL(path.slice(0, -"index.html".length)) : sourceURL(path); }
 async function obtain(name,manifest,path,staging=false) {
   const details=manifest.files[path];
   if (!details) throw Error("Unknown resource "+path);
@@ -357,4 +357,4 @@ self.addEventListener("fetch",event=>{
   event.respondWith(guarded(()=>deliver(event,url)).catch(error=>new Response(error.message,{status:503,headers:{"Cache-Control":"no-store","Content-Type":"text/plain"}})));
 });
 
-/* OZ resource 077 */
+/* OZ resource 103 */

@@ -1,0 +1,1038 @@
+{
+  "id": "about",
+  "route": "/uk/about/",
+  "label": "Про нас",
+  "propositions": [
+    {
+      "id": "the-idea",
+      "label": "Почати зі спільного приводу",
+      "headline": [
+        "Чого бракує?",
+        "Того, хто теж цього хоче."
+      ],
+      "skin": "connecting",
+      "description": "Іноді проєкту, захопленню чи тихому вечору бракує лише людини, яка хоче того самого.",
+      "explore": {
+        "href": "/uk/about/the-idea/",
+        "label": "Розглянути ідею"
+      },
+      "scenarios": [
+        {
+          "id": "the-idea-illustration",
+          "label": "Люди зустрічаються довкола спільних можливостей.",
+          "scope": "local",
+          "map": 0,
+          "context": "Прогулянка районом",
+          "topic": {
+            "id": "oz:activity:meet-someone-new",
+            "label": "Познайомитися з кимось новим",
+            "href": "/uk/world-of-possibilities/people-relationships/walk-and-talk/#scene-e4c1ec8e3fa0f350"
+          },
+          "identities": [
+            "connecting"
+          ],
+          "nodes": [
+            {
+              "id": "left",
+              "kind": "person",
+              "label": "Ви",
+              "x": 18,
+              "y": 24
+            },
+            {
+              "id": "right",
+              "kind": "person",
+              "label": "Хтось новий",
+              "x": 82,
+              "y": 23
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Гуляти й розмовляти",
+              "x": 50,
+              "y": 48,
+              "href": "/uk/world-of-possibilities/people-relationships/walk-and-talk/#scene-e4c1ec8e3fa0f350"
+            },
+            {
+              "id": "result",
+              "kind": "opportunity",
+              "label": "Затриматися ще трохи",
+              "x": 50,
+              "y": 79
+            }
+          ],
+          "edges": [
+            {
+              "from": "left",
+              "to": "topic",
+              "label": "Привід іншої людини",
+              "state": "possible"
+            },
+            {
+              "from": "right",
+              "to": "topic",
+              "label": "Привід іншої людини",
+              "state": "possible"
+            },
+            {
+              "from": "topic",
+              "to": "result",
+              "label": "Разом",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "Прогулянка триває ще годину.",
+            "detail": "Ви обоє хотіли прогулятися. Розмова дає привід затриматися.",
+            "href": "/uk/world-of-possibilities/people-relationships/walk-and-talk/#scene-e4c1ec8e3fa0f350"
+          },
+          "notes": [
+            "Незнайомець, заради якого ви залишитеся ще на годину."
+          ],
+          "stages": [
+            {
+              "id": "start",
+              "label": "Один бік історії",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "Ви",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Гуляти й розмовляти",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/uk/world-of-possibilities/people-relationships/walk-and-talk/#scene-e4c1ec8e3fa0f350"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "Привід іншої людини",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Привід звернутися до когось.",
+                "detail": "Проєкт, захоплення чи тихий вечір можуть початися з того, що ви хочете зробити."
+              }
+            },
+            {
+              "id": "reveal",
+              "label": "Спільний привід",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "Ви",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "right",
+                  "kind": "person",
+                  "label": "Хтось новий",
+                  "x": 82,
+                  "y": 23
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Гуляти й розмовляти",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/uk/world-of-possibilities/people-relationships/walk-and-talk/#scene-e4c1ec8e3fa0f350"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "Привід іншої людини",
+                  "state": "possible"
+                },
+                {
+                  "from": "right",
+                  "to": "topic",
+                  "label": "Привід іншої людини",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Знаходиться потрібна людина.",
+                "detail": "З іншою людиною той самий привід може перетворитися на справу."
+              }
+            },
+            {
+              "id": "opportunity",
+              "label": "Що стає можливим",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "Ви",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "right",
+                  "kind": "person",
+                  "label": "Хтось новий",
+                  "x": 82,
+                  "y": 23
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Гуляти й розмовляти",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/uk/world-of-possibilities/people-relationships/walk-and-talk/#scene-e4c1ec8e3fa0f350"
+                },
+                {
+                  "id": "result",
+                  "kind": "opportunity",
+                  "label": "Затриматися ще трохи",
+                  "x": 50,
+                  "y": 79
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "Привід іншої людини",
+                  "state": "possible"
+                },
+                {
+                  "from": "right",
+                  "to": "topic",
+                  "label": "Привід іншої людини",
+                  "state": "possible"
+                },
+                {
+                  "from": "topic",
+                  "to": "result",
+                  "label": "Разом",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "Прогулянка триває ще годину.",
+                "detail": "Ви обоє хотіли прогулятися. Розмова дає привід затриматися.",
+                "href": "/uk/world-of-possibilities/people-relationships/walk-and-talk/#scene-e4c1ec8e3fa0f350"
+              }
+            }
+          ],
+          "source": {
+            "route": "/about/",
+            "dom": "template[data-fold-template='0']",
+            "legacyQuestion": "What if the right person is out there?",
+            "legacyTitle": "People meet around possibilities.",
+            "legacyExplanation": "Sometimes the missing ingredient in a project, a hobby or a quiet evening is someone who wants the same thing.",
+            "legacyExplore": "/about/the-idea/",
+            "legacyScenario": {
+              "id": "oz:activity:meet-someone-new",
+              "href": "/world-of-possibilities/people-relationships/walk-and-talk/#scene-e4c1ec8e3fa0f350",
+              "label": "The stranger who becomes the reason you stay another hour.",
+              "anchor": "scene-e4c1ec8e3fa0f350"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "your-own-identity",
+      "label": "Покажіть відповідну грань себе",
+      "headline": [
+        "Одна людина.",
+        "Більше ніж один контекст."
+      ],
+      "skin": "glitching",
+      "description": "Ви можете брати участь у різних контекстах, не показуючи всі сторони свого життя одразу.",
+      "explore": {
+        "href": "/uk/about/your-own-identity/",
+        "label": "Розглянути власні грані"
+      },
+      "scenarios": [
+        {
+          "id": "your-own-identity-illustration",
+          "label": "Людина не зводиться до одного профілю.",
+          "scope": "concept",
+          "map": 1,
+          "context": "Людина, якій є що запропонувати цьому району",
+          "topic": {
+            "id": "oz:activity:solve-a-neighborhood-problem",
+            "label": "Вирішити проблему в районі",
+            "href": "/uk/world-of-possibilities/community-causes/#scene-d16434509bdf06bd"
+          },
+          "identities": [
+            "glitching"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "person",
+              "label": "Одна людина",
+              "x": 50,
+              "y": 14
+            },
+            {
+              "id": "active",
+              "kind": "persona",
+              "label": "Персона для сусідських справ",
+              "x": 22,
+              "y": 48
+            },
+            {
+              "id": "other",
+              "kind": "persona",
+              "label": "Інша ваша грань",
+              "x": 79,
+              "y": 47
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Місцева проблема",
+              "x": 24,
+              "y": 80,
+              "href": "/uk/world-of-possibilities/community-causes/#scene-d16434509bdf06bd"
+            },
+            {
+              "id": "peer",
+              "kind": "person",
+              "label": "Можливий учасник",
+              "x": 76,
+              "y": 81
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "active",
+              "label": "Ваш вибір",
+              "state": "match"
+            },
+            {
+              "from": "you",
+              "to": "other",
+              "label": "Окремий контекст",
+              "state": "possible"
+            },
+            {
+              "from": "active",
+              "to": "topic",
+              "label": "Чим ви ділитеся",
+              "state": "match"
+            },
+            {
+              "from": "topic",
+              "to": "peer",
+              "label": "Спільний привід",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "Сусід, який теж це помітив.",
+            "detail": "Зв’яжіться з тим, хто також хоче розв’язати цю проблему.",
+            "href": "/uk/world-of-possibilities/community-causes/#scene-d16434509bdf06bd"
+          },
+          "notes": [
+            "Сусід, який теж давно сподівається, що хтось це полагодить."
+          ],
+          "stages": [
+            {
+              "id": "choose",
+              "label": "Виберіть персону",
+              "nodes": [
+                {
+                  "id": "you",
+                  "kind": "person",
+                  "label": "Одна людина",
+                  "x": 50,
+                  "y": 14
+                },
+                {
+                  "id": "active",
+                  "kind": "persona",
+                  "label": "Персона для сусідських справ",
+                  "x": 22,
+                  "y": 48
+                },
+                {
+                  "id": "other",
+                  "kind": "persona",
+                  "label": "Інша ваша грань",
+                  "x": 79,
+                  "y": 47
+                }
+              ],
+              "edges": [
+                {
+                  "from": "you",
+                  "to": "active",
+                  "label": "Ваш вибір",
+                  "state": "match"
+                },
+                {
+                  "from": "you",
+                  "to": "other",
+                  "label": "Окремий контекст",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Одна людина, різні контексти.",
+                "detail": "Виберіть персону для цієї зустрічі."
+              }
+            },
+            {
+              "id": "share",
+              "label": "Виберіть, чим поділитися",
+              "nodes": [
+                {
+                  "id": "you",
+                  "kind": "person",
+                  "label": "Одна людина",
+                  "x": 50,
+                  "y": 14
+                },
+                {
+                  "id": "active",
+                  "kind": "persona",
+                  "label": "Персона для сусідських справ",
+                  "x": 22,
+                  "y": 48
+                },
+                {
+                  "id": "other",
+                  "kind": "persona",
+                  "label": "Інша ваша грань",
+                  "x": 79,
+                  "y": 47
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Місцева проблема",
+                  "x": 24,
+                  "y": 80,
+                  "href": "/uk/world-of-possibilities/community-causes/#scene-d16434509bdf06bd"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "you",
+                  "to": "active",
+                  "label": "Ваш вибір",
+                  "state": "match"
+                },
+                {
+                  "from": "you",
+                  "to": "other",
+                  "label": "Окремий контекст",
+                  "state": "possible"
+                },
+                {
+                  "from": "active",
+                  "to": "topic",
+                  "label": "Чим ви ділитеся",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "Лише те, що доречне.",
+                "detail": "Поділіться тим, що стосується цієї зустрічі."
+              }
+            },
+            {
+              "id": "meet",
+              "label": "Привід зустрітися",
+              "nodes": [
+                {
+                  "id": "you",
+                  "kind": "person",
+                  "label": "Одна людина",
+                  "x": 50,
+                  "y": 14
+                },
+                {
+                  "id": "active",
+                  "kind": "persona",
+                  "label": "Персона для сусідських справ",
+                  "x": 22,
+                  "y": 48
+                },
+                {
+                  "id": "other",
+                  "kind": "persona",
+                  "label": "Інша ваша грань",
+                  "x": 79,
+                  "y": 47
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Місцева проблема",
+                  "x": 24,
+                  "y": 80,
+                  "href": "/uk/world-of-possibilities/community-causes/#scene-d16434509bdf06bd"
+                },
+                {
+                  "id": "peer",
+                  "kind": "person",
+                  "label": "Можливий учасник",
+                  "x": 76,
+                  "y": 81
+                }
+              ],
+              "edges": [
+                {
+                  "from": "you",
+                  "to": "active",
+                  "label": "Ваш вибір",
+                  "state": "match"
+                },
+                {
+                  "from": "you",
+                  "to": "other",
+                  "label": "Окремий контекст",
+                  "state": "possible"
+                },
+                {
+                  "from": "active",
+                  "to": "topic",
+                  "label": "Чим ви ділитеся",
+                  "state": "match"
+                },
+                {
+                  "from": "topic",
+                  "to": "peer",
+                  "label": "Спільний привід",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "Сусід, який теж це помітив.",
+                "detail": "Зв’яжіться з тим, хто також хоче розв’язати цю проблему.",
+                "href": "/uk/world-of-possibilities/community-causes/#scene-d16434509bdf06bd"
+              }
+            }
+          ],
+          "source": {
+            "route": "/about/",
+            "dom": "template[data-fold-template='1']",
+            "legacyQuestion": "What do you love?",
+            "legacyTitle": "A person is not a single profile.",
+            "legacyExplanation": "You can participate in different contexts without presenting every side of your life at once.",
+            "legacyExplore": "/about/your-own-identity/",
+            "legacyScenario": {
+              "id": "oz:activity:solve-a-neighborhood-problem",
+              "href": "/world-of-possibilities/community-causes/#scene-d16434509bdf06bd",
+              "label": "A neighbour who has been wishing someone would fix that too.",
+              "anchor": "scene-d16434509bdf06bd"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "your-own-discovery",
+      "label": "Дослухайтеся до цікавості",
+      "headline": [
+        "Виберіть свій",
+        "спосіб почати."
+      ],
+      "skin": "nosy",
+      "description": "Переглядайте інтереси, заняття та можливості. Вирішіть, чим ділитися під час участі.",
+      "explore": {
+        "href": "/uk/about/your-own-discovery/",
+        "label": "Дізнатися, як знаходити нове"
+      },
+      "scenarios": [
+        {
+          "id": "your-own-discovery-illustration",
+          "label": "Ви самі вибираєте, що досліджувати.",
+          "scope": "concept",
+          "map": 2,
+          "context": "Ознайомтеся з інтересом, перш ніж вирішувати, чим поділитися.",
+          "topic": {
+            "id": "oz:activity:make-a-new-friend",
+            "label": "Завести нового друга",
+            "href": "/uk/world-of-possibilities/people-relationships/#scene-1d483c4a422e80c3"
+          },
+          "identities": [],
+          "nodes": [
+            {
+              "id": "left",
+              "kind": "person",
+              "label": "Ви переглядаєте варіанти",
+              "x": 18,
+              "y": 24
+            },
+            {
+              "id": "right",
+              "kind": "person",
+              "label": "Хтось так само допитливий",
+              "x": 82,
+              "y": 23
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Рідкісне захоплення",
+              "x": 50,
+              "y": 48,
+              "href": "/uk/world-of-possibilities/people-relationships/#scene-1d483c4a422e80c3"
+            },
+            {
+              "id": "result",
+              "kind": "opportunity",
+              "label": "Нова дружба",
+              "x": 50,
+              "y": 79
+            }
+          ],
+          "edges": [
+            {
+              "from": "left",
+              "to": "topic",
+              "label": "Привід іншої людини",
+              "state": "possible"
+            },
+            {
+              "from": "right",
+              "to": "topic",
+              "label": "Привід іншої людини",
+              "state": "possible"
+            },
+            {
+              "from": "topic",
+              "to": "result",
+              "label": "Разом",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "Дружба починається з дрібниці.",
+            "detail": "Коли вирішите долучитися, поділіться тим, що доречне.",
+            "href": "/uk/world-of-possibilities/people-relationships/#scene-1d483c4a422e80c3"
+          },
+          "notes": [
+            "Дружба, яка починається зі спільного незвичайного захоплення."
+          ],
+          "stages": [
+            {
+              "id": "start",
+              "label": "Один бік історії",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "Ви переглядаєте варіанти",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Рідкісне захоплення",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/uk/world-of-possibilities/people-relationships/#scene-1d483c4a422e80c3"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "Привід іншої людини",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Привід звернутися до когось.",
+                "detail": "Перегляньте інтереси, заняття й можливості, перш ніж вирішувати, чим ділитися."
+              }
+            },
+            {
+              "id": "reveal",
+              "label": "Спільний привід",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "Ви переглядаєте варіанти",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "right",
+                  "kind": "person",
+                  "label": "Хтось так само допитливий",
+                  "x": 82,
+                  "y": 23
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Рідкісне захоплення",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/uk/world-of-possibilities/people-relationships/#scene-1d483c4a422e80c3"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "Привід іншої людини",
+                  "state": "possible"
+                },
+                {
+                  "from": "right",
+                  "to": "topic",
+                  "label": "Привід іншої людини",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Знаходиться потрібна людина.",
+                "detail": "Незвичайне захоплення може виявитися саме тим інтересом, який упізнає інша людина."
+              }
+            },
+            {
+              "id": "opportunity",
+              "label": "Що стає можливим",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "Ви переглядаєте варіанти",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "right",
+                  "kind": "person",
+                  "label": "Хтось так само допитливий",
+                  "x": 82,
+                  "y": 23
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Рідкісне захоплення",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/uk/world-of-possibilities/people-relationships/#scene-1d483c4a422e80c3"
+                },
+                {
+                  "id": "result",
+                  "kind": "opportunity",
+                  "label": "Нова дружба",
+                  "x": 50,
+                  "y": 79
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "Привід іншої людини",
+                  "state": "possible"
+                },
+                {
+                  "from": "right",
+                  "to": "topic",
+                  "label": "Привід іншої людини",
+                  "state": "possible"
+                },
+                {
+                  "from": "topic",
+                  "to": "result",
+                  "label": "Разом",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "Дружба починається з дрібниці.",
+                "detail": "Коли вирішите долучитися, поділіться тим, що доречне.",
+                "href": "/uk/world-of-possibilities/people-relationships/#scene-1d483c4a422e80c3"
+              }
+            }
+          ],
+          "source": {
+            "route": "/about/",
+            "dom": "template[data-fold-template='2']",
+            "legacyQuestion": "What could happen next?",
+            "legacyTitle": "You choose what to explore.",
+            "legacyExplanation": "Browse interests, activities and opportunities. Decide what to share when you participate.",
+            "legacyExplore": "/about/your-own-discovery/",
+            "legacyScenario": {
+              "id": "oz:activity:make-a-new-friend",
+              "href": "/world-of-possibilities/people-relationships/#scene-1d483c4a422e80c3",
+              "label": "A friendship that begins with the same obscure enthusiasm.",
+              "anchor": "scene-1d483c4a422e80c3"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "a-shared-world",
+      "label": "Складіть план разом",
+      "headline": [
+        "Двоє людей.",
+        "Одне далеке місце."
+      ],
+      "skin": "networking",
+      "description": "Люди можуть досліджувати спільні інтереси й заняття, знайомитися через теми та вирішувати, що робити разом.",
+      "explore": {
+        "href": "/uk/about/a-shared-world/",
+        "label": "Дослідити спільний світ"
+      },
+      "scenarios": [
+        {
+          "id": "a-shared-world-illustration",
+          "label": "Розум має різні прояви.",
+          "scope": "reach",
+          "map": 3,
+          "context": "Далеке місце, яке можна дослідити разом",
+          "topic": {
+            "id": "oz:activity:find-a-travel-buddy",
+            "label": "Знайти попутника",
+            "href": "/uk/world-of-possibilities/travel-places/travel-without-an-itinerary/#scene-33a9fa9768905600"
+          },
+          "identities": [],
+          "nodes": [
+            {
+              "id": "left",
+              "kind": "person",
+              "label": "Ви думаєте про подорож",
+              "x": 18,
+              "y": 24
+            },
+            {
+              "id": "right",
+              "kind": "person",
+              "label": "Інший мандрівник",
+              "x": 82,
+              "y": 23
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Знайти попутника",
+              "x": 50,
+              "y": 48,
+              "href": "/uk/world-of-possibilities/travel-places/travel-without-an-itinerary/#scene-33a9fa9768905600"
+            },
+            {
+              "id": "result",
+              "kind": "opportunity",
+              "label": "Домовитися про подорож",
+              "x": 50,
+              "y": 79
+            }
+          ],
+          "edges": [
+            {
+              "from": "left",
+              "to": "topic",
+              "label": "Привід іншої людини",
+              "state": "possible"
+            },
+            {
+              "from": "right",
+              "to": "topic",
+              "label": "Привід іншої людини",
+              "state": "possible"
+            },
+            {
+              "from": "topic",
+              "to": "result",
+              "label": "Разом",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "Подивіться, що можна зробити разом.",
+            "detail": "Спільна тема дає привід зв’язатися. Двоє людей вирішують, що буде далі.",
+            "href": "/uk/world-of-possibilities/travel-places/travel-without-an-itinerary/#scene-33a9fa9768905600"
+          },
+          "notes": [
+            "Ще одна людина, яка мріє про те саме далеке місце."
+          ],
+          "stages": [
+            {
+              "id": "start",
+              "label": "Один бік історії",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "Ви думаєте про подорож",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Знайти попутника",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/uk/world-of-possibilities/travel-places/travel-without-an-itinerary/#scene-33a9fa9768905600"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "Привід іншої людини",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Привід звернутися до когось.",
+                "detail": "Знайдіть намір або заняття, яке хочете дослідити з кимось іще."
+              }
+            },
+            {
+              "id": "reveal",
+              "label": "Спільний привід",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "Ви думаєте про подорож",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "right",
+                  "kind": "person",
+                  "label": "Інший мандрівник",
+                  "x": 82,
+                  "y": 23
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Знайти попутника",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/uk/world-of-possibilities/travel-places/travel-without-an-itinerary/#scene-33a9fa9768905600"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "Привід іншої людини",
+                  "state": "possible"
+                },
+                {
+                  "from": "right",
+                  "to": "topic",
+                  "label": "Привід іншої людини",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Знаходиться потрібна людина.",
+                "detail": "Хтось уже думає про те саме далеке місце."
+              }
+            },
+            {
+              "id": "opportunity",
+              "label": "Що стає можливим",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "Ви думаєте про подорож",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "right",
+                  "kind": "person",
+                  "label": "Інший мандрівник",
+                  "x": 82,
+                  "y": 23
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Знайти попутника",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/uk/world-of-possibilities/travel-places/travel-without-an-itinerary/#scene-33a9fa9768905600"
+                },
+                {
+                  "id": "result",
+                  "kind": "opportunity",
+                  "label": "Домовитися про подорож",
+                  "x": 50,
+                  "y": 79
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "Привід іншої людини",
+                  "state": "possible"
+                },
+                {
+                  "from": "right",
+                  "to": "topic",
+                  "label": "Привід іншої людини",
+                  "state": "possible"
+                },
+                {
+                  "from": "topic",
+                  "to": "result",
+                  "label": "Разом",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "Подивіться, що можна зробити разом.",
+                "detail": "Спільна тема дає привід зв’язатися. Двоє людей вирішують, що буде далі.",
+                "href": "/uk/world-of-possibilities/travel-places/travel-without-an-itinerary/#scene-33a9fa9768905600"
+              }
+            }
+          ],
+          "source": {
+            "route": "/about/",
+            "dom": "template[data-fold-template='3']",
+            "legacyQuestion": "How do you begin?",
+            "legacyTitle": "More than one kind of intelligence.",
+            "legacyExplanation": "People can explore shared interests and activities, meet through Topics and decide what to do together.",
+            "legacyExplore": "/about/a-shared-world/",
+            "legacyScenario": {
+              "id": "oz:activity:find-a-travel-buddy",
+              "href": "/world-of-possibilities/travel-places/travel-without-an-itinerary/#scene-33a9fa9768905600",
+              "label": "Another person with the same faraway place in mind.",
+              "anchor": "scene-33a9fa9768905600"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "timing": {
+    "scenarioMs": 2000,
+    "propositionMs": 6000
+  }
+}

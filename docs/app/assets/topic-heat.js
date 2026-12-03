@@ -6,7 +6,7 @@ export function heatWindows(now) {
   return [[end-20,end-15],[end-14,end-9],[end-8,end-3],[end-2,end-2],[end-1,end-1],[end,end]];
 }
 export class TopicHeat {
-  constructor(){ this.owners=new Map(); this.scales=new Map(); }
+  constructor(){ this.owners=new Map(); this.scales=new Map(); this.receipts=new Map(); }
   record(owner,topic,token,at,now=Date.now()){
     if(!owner||!topic||!token||!Number.isFinite(at)||at>now+5000)return;
     const slot=slotOf(at),current=slotOf(now);
@@ -15,6 +15,9 @@ export class TopicHeat {
     let slots=topics.get(topic);if(!slots)topics.set(topic,slots=new Map());
     let tokens=slots.get(slot);if(!tokens)slots.set(slot,tokens=new Set());
     tokens.add(token);
+    let byTopic=this.receipts.get(owner);if(!byTopic)this.receipts.set(owner,byTopic=new Map());
+    let byToken=byTopic.get(topic);if(!byToken)byTopic.set(topic,byToken=new Map());
+    byToken.set(token,Math.max(byToken.get(token)??0,now));
   }
   prune(now=Date.now()){
     const cutoff=slotOf(now)-21;
@@ -24,6 +27,10 @@ export class TopicHeat {
         if(!slots.size)topics.delete(topic);
       }
       if(!topics.size)this.owners.delete(owner);
+    }
+    for(const [owner,topics] of this.receipts){
+      for(const [topic,tokens] of topics){for(const [token,at] of tokens)if(slotOf(at)<cutoff)tokens.delete(token);if(!tokens.size)topics.delete(topic);}
+      if(!topics.size)this.receipts.delete(owner);
     }
     for(const [owner,scale] of this.scales)if(scale.slot<cutoff)this.scales.delete(owner);
   }
@@ -49,8 +56,13 @@ export class TopicHeat {
     const scale=Math.max(peak,old?old.value*Math.pow(.85,elapsed):0);
     this.scales.set(owner,{slot,value:scale});
     const normalized=new Map([...raw].map(([topic,values])=>[topic,values.map(value=>value>0&&scale>0?.028+.972*Math.pow(value/scale,.91):0)]));
-    return {raw,normalized,scale};
+    const lastHeard=new Map();
+    for(const topic of new Set(topicIds)){
+      let latest=-Infinity;for(const [token,at] of this.receipts.get(owner)?.get(topic)??[])if(resolve(token))latest=Math.max(latest,at);
+      if(Number.isFinite(latest))lastHeard.set(topic,latest);
+    }
+    return {raw,normalized,scale,lastHeard};
   }
 }
 
-/* OZ resource 060 */
+/* OZ resource 100 */

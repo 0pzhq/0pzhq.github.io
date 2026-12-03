@@ -1,0 +1,124 @@
+/* OZ-DEVELOPERS-001 · English developer entrance, established OZ shell. */
+.oz-developers {
+  --dev-ink: #e9eee4;
+  --dev-muted: #bdccc6;
+  --dev-gold: #efce80;
+  --dev-sage: #b7d5bd;
+  --dev-line: #3d514c;
+  color: var(--dev-ink);
+  background: radial-gradient(ellipse 80% 34% at 92% 5%, #24382a66, transparent 70%), #080e17;
+}
+.oz-developers #field { opacity: .34; }
+.oz-developers .ozdev-main {
+  display: block;
+  width: min(1220px, calc(100% - 96px));
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: 0;
+  font: 400 1.0625rem/1.65 system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color: var(--dev-ink);
+}
+.ozdev-main section, .ozdev-main aside { scroll-margin-top: 30px; }
+.ozdev-main h1, .ozdev-main h2, .ozdev-main h3, .ozdev-main p { margin: 0; }
+.ozdev-main h1, .ozdev-main h2 {
+  font-family: Fraunces, Georgia, 'Times New Roman', serif;
+  font-weight: 400;
+  letter-spacing: -.045em;
+  text-wrap: balance;
+}
+.ozdev-main a { text-underline-offset: .23em; }
+.ozdev-main a:focus-visible { outline: 3px solid var(--dev-gold); outline-offset: 5px; }
+.ozdev-main .ozdev-kicker {
+  color: var(--dev-gold);
+  font-size: .875rem;
+  font-weight: 650;
+  letter-spacing: .11em;
+  text-transform: uppercase;
+}
+.ozdev-hero { padding: clamp(64px, 9vw, 128px) 0 clamp(48px, 6vw, 78px); }
+.ozdev-hero h1 {
+  max-width: 14ch;
+  margin-block: 24px 28px;
+  color: var(--dev-ink);
+  font-size: clamp(3rem, 6.8vw, 6.35rem);
+  line-height: 1.04;
+}
+.ozdev-main .ozdev-introduction {
+  color: var(--dev-muted);
+  font-size: clamp(1.0625rem, 1.55vw, 1.3125rem);
+  line-height: 1.6;
+  max-width: 62ch;
+}
+.ozdev-hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 14px 28px; margin-top: 28px; }
+.ozdev-index-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 10px 20px;
+  border: 1px solid var(--dev-gold);
+  background: var(--dev-gold);
+  color: #18221d;
+  font-size: 1rem;
+  font-weight: 650;
+  line-height: 1.5;
+  border-radius: 3px;
+}
+.ozdev-index-link:hover { background: #f6dfac; border-color: #f6dfac; }
+.ozdev-human-link { color: var(--dev-sage); text-decoration: underline; padding-block: 10px; }
+.ozdev-jump { display: flex; flex-wrap: wrap; gap: 8px 30px; margin-top: 42px; }
+.ozdev-jump a { color: var(--dev-muted); border-bottom: 1px solid var(--dev-line); padding: 9px 0; font-size: 1rem; }
+.ozdev-jump a:hover { color: var(--dev-gold); border-color: var(--dev-gold); }
+.ozdev-resource {
+  display: grid;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+  gap: clamp(32px, 7vw, 110px);
+  padding: clamp(38px, 5.2vw, 70px) 0;
+  border-top: 1px solid var(--dev-line);
+}
+.ozdev-resource h2 { color: var(--dev-ink); font-size: clamp(2.125rem, 3.3vw, 3.2rem); line-height: 1.14; max-width: 16ch; margin-block: 17px 25px; }
+.ozdev-resource-body { color: var(--dev-muted); }
+.ozdev-resource-body > p { max-width: 65ch; }
+.ozdev-repository { display: inline-block; color: var(--dev-gold); padding-block: 8px; border-bottom: 1px solid #a48e5c; font-size: 1rem; font-weight: 650; }
+.ozdev-repository:hover { color: #fbe4b0; border-color: #fbe4b0; }
+.ozdev-values { margin: 23px 0 24px; padding-inline-start: 1.2em; }
+.ozdev-values li { padding-inline-start: .25em; margin-block: 8px; }
+.ozdev-values li::marker { color: var(--dev-sage); }
+.ozdev-main .ozdev-note { font-size: 1rem; line-height: 1.6; color: #b6bfb5; border-inline-start: 2px solid #a48e5c; padding-inline-start: 15px; margin-block: 22px; }
+.ozdev-resource-links { list-style: none; margin: 26px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 24px; }
+.ozdev-resource-links a { display: inline-block; color: var(--dev-sage); text-decoration: underline; font-size: 1rem; padding-block: 8px; }
+.ozdev-resource-links a:hover, .ozdev-human-link:hover { color: #e1f0d7; }
+.ozdev-participation { border-top: 1px solid var(--dev-line); padding-top: clamp(40px, 5vw, 70px); }
+.ozdev-participation h2 { color: var(--dev-ink); font-size: clamp(2.125rem, 3.3vw, 3.1rem); line-height: 1.14; margin-bottom: 30px; }
+.ozdev-modes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(26px, 5vw, 80px); }
+.ozdev-mode { border-top: 2px solid #b7d5bd88; padding-top: 20px; }
+.ozdev-mode h3 { color: var(--dev-sage); font-size: 1.25rem; line-height: 1.35; font-weight: 650; margin-bottom: 12px; }
+.ozdev-mode p { color: var(--dev-muted); }
+.ozdev-main .ozdev-boundary { margin-top: 30px; max-width: 90ch; color: var(--dev-ink); }
+.ozdev-runtime { margin-top: 22px; color: #b6c5c0; font-size: 1rem; overflow-wrap: anywhere; }
+.ozdev-runtime p + p { margin-top: 10px; }
+.ozdev-machine { display: flex; justify-content: space-between; align-items: center; gap: 28px; margin-top: 48px; padding: 28px 32px; background: #17261f; border-block: 1px solid #40594a; }
+.ozdev-machine h2 { font-size: 1.875rem; line-height: 1.2; color: var(--dev-sage); }
+.ozdev-machine p { margin-top: 8px; color: var(--dev-muted); max-width: 58ch; font-size: 1rem; }
+.ozdev-machine .ozdev-index-link { flex-shrink: 0; }
+.oz-developers .web-footer { margin-top: clamp(55px, 7vw, 100px); }
+@media (max-width: 760px) {
+  .oz-developers .ozdev-main { width: min(100% - 40px, 600px); font-size: 1rem; }
+  .ozdev-hero { padding-top: 64px; padding-bottom: 42px; }
+  .ozdev-hero h1 { font-size: clamp(3rem, 10.8vw, 4.8rem); }
+  .ozdev-resource { grid-template-columns: minmax(0, 1fr); gap: 23px; padding-block: 38px; }
+  .ozdev-resource h2 { max-width: 20ch; margin-bottom: 12px; }
+  .ozdev-values { margin-top: 18px; }
+  .ozdev-modes { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .ozdev-machine { align-items: flex-start; flex-direction: column; padding: 24px 22px; }
+  .ozdev-jump { gap: 6px 22px; margin-top: 28px; }
+}
+@media (max-width: 380px) {
+  .oz-developers .ozdev-main { width: calc(100% - 32px); }
+  .ozdev-hero h1 { font-size: 2.8rem; }
+  .ozdev-hero-actions { gap: 8px; align-items: flex-start; flex-direction: column; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .oz-developers *, .oz-developers *::before, .oz-developers *::after { scroll-behavior: auto !important; }
+}
+/* OZ resource 084 */

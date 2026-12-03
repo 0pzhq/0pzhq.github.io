@@ -1,4 +1,4 @@
-const prefix = {en: "", he: "/he", ru: "/ru", ja: "/ja", "zh-hans": "/zh", ko: "/ko", es: "/es", "pt-br": "/pt", hi: "/hi"};
+const prefix = {en: "", he: "/he", ru: "/ru", ja: "/ja", "zh-hans": "/zh", ko: "/ko", es: "/es", "pt-br": "/pt", hi: "/hi", de: "/de", fr: "/fr", it: "/it", pl: "/pl", uk: "/uk", nl: "/nl", el: "/el", cs: "/cs", sv: "/sv"};
 
 export function websiteAnchor(root, hash) {
   if (!hash) return null;
@@ -70,11 +70,11 @@ export function updateWebsiteSocial(document, tags = {}) {
 }
 // Match title-adjacent metadata to the current public route after an OZ navigation.
 // Exceptional historical canonical URLs and robots policies come from static HTML.
-const publicLanguages = {en:"en",he:"he-IL",ru:"ru",ja:"ja-JP","zh-hans":"zh-Hans",ko:"ko-KR",es:"es","pt-br":"pt-BR",hi:"hi-IN"};
+const publicLanguages = {en:"en",he:"he-IL",ru:"ru",ja:"ja-JP","zh-hans":"zh-Hans",ko:"ko-KR",es:"es","pt-br":"pt-BR",hi:"hi-IN",de:"de",fr:"fr",it:"it",pl:"pl",uk:"uk",nl:"nl",el:"el",cs:"cs",sv:"sv"};
 export function updateWebsiteHead(document, route) {
   const tags = route?.social || {};
   const canonical = tags["og:url"];
-  const head = route?.pageHead ?? {
+  const head = route?.pageHead ? { description: tags["og:description"], ...route.pageHead } : {
     canonical,
     description: tags["og:description"],
     robots: null,
@@ -106,4 +106,5 @@ export function updateWebsiteHead(document, route) {
   }
   for (const node of existing.values()) node.remove();
 }
-/* OZ resource 074 */
+
+/* OZ resource 102 */

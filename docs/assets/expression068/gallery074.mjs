@@ -1,9 +1,11 @@
+import {composeGallery} from '../discovery106/gallery.mjs';
 /** WEB-072 gallery with independent local-language previews on visible tiles. */
 export default function mount({document:scope, signal}) {
   const gallery = scope.querySelector('.ex-gallery');
   if (!gallery || gallery.dataset.exReady) return;
   const doc = gallery.ownerDocument;
   const view = doc.defaultView;
+  composeGallery(gallery,{signal});
   const motion = view.matchMedia('(prefers-reduced-motion: reduce)');
   const toggle = gallery.querySelector('.ex-gallery-motion');
   const entries = new Map();
@@ -64,4 +66,5 @@ export default function mount({document:scope, signal}) {
   gallery.dataset.exReady = 'true';
   sync();
 }
-/* OZ resource 074 */
+
+/* OZ resource 106 */

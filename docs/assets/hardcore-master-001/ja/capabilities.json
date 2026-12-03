@@ -1,0 +1,991 @@
+{
+  "id": "capabilities",
+  "route": "/ja/capabilities/",
+  "label": "新しい地平",
+  "propositions": [
+    {
+      "id": "build-together",
+      "label": "ふたつの技能を組み合わせる",
+      "headline": [
+        "スケッチがひとつ。",
+        "音を鳴らせる人がひとり。"
+      ],
+      "skin": "glitching",
+      "description": "アイデアに足りないのは、違うスキルひとつだけかもしれない。",
+      "explore": {
+        "href": "/ja/opportunities/build-something-together/",
+        "label": "一緒に作る方法を探る"
+      },
+      "scenarios": [
+        {
+          "id": "build-together-illustration",
+          "label": "スケッチから実際の形へ。",
+          "scope": "local",
+          "map": 0,
+          "context": "試作品をきっかけに、ふたつの異なる技能が出会う",
+          "topic": {
+            "id": "oz:activity:hack-a-musical-instrument",
+            "label": "楽器を改造する",
+            "href": "/ja/world-of-possibilities/technology/#scene-94d2353c5ea22c6f"
+          },
+          "identities": [
+            "collaborating"
+          ],
+          "nodes": [
+            {
+              "id": "left",
+              "kind": "person",
+              "label": "楽器職人",
+              "x": 18,
+              "y": 24
+            },
+            {
+              "id": "right",
+              "kind": "person",
+              "label": "エンジニア",
+              "x": 82,
+              "y": 23
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "楽器を改造する",
+              "x": 50,
+              "y": 48,
+              "href": "/ja/world-of-possibilities/technology/#scene-94d2353c5ea22c6f"
+            },
+            {
+              "id": "result",
+              "kind": "opportunity",
+              "label": "試作品を作る",
+              "x": 50,
+              "y": 79
+            }
+          ],
+          "edges": [
+            {
+              "from": "left",
+              "to": "topic",
+              "label": "相手の理由",
+              "state": "possible"
+            },
+            {
+              "from": "right",
+              "to": "topic",
+              "label": "相手の理由",
+              "state": "possible"
+            },
+            {
+              "from": "topic",
+              "to": "result",
+              "label": "一緒に",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "ふたりの強みで形にする。",
+            "detail": "足りない技能を持つ人がいれば、スケッチを一緒に楽器へと形にできる。",
+            "href": "/ja/world-of-possibilities/technology/#scene-94d2353c5ea22c6f"
+          },
+          "notes": [
+            "昔身につけた工学の知識が、誰かの途方もない新しい楽器に生きる。"
+          ],
+          "stages": [
+            {
+              "id": "start",
+              "label": "物語の一面",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "楽器職人",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "楽器を改造する",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/ja/world-of-possibilities/technology/#scene-94d2353c5ea22c6f"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "相手の理由",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "声をかける理由。",
+                "detail": "作り手には、まだ存在しない楽器のアイデアがある。"
+              }
+            },
+            {
+              "id": "reveal",
+              "label": "ぴったりの理由",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "楽器職人",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "right",
+                  "kind": "person",
+                  "label": "エンジニア",
+                  "x": 82,
+                  "y": 23
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "楽器を改造する",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/ja/world-of-possibilities/technology/#scene-94d2353c5ea22c6f"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "相手の理由",
+                  "state": "possible"
+                },
+                {
+                  "from": "right",
+                  "to": "topic",
+                  "label": "相手の理由",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "もうひとり、合う人がいる。",
+                "detail": "相手がひとりでは作れない部分を、あなたの技術経験で解決できるかもしれない。"
+              }
+            },
+            {
+              "id": "opportunity",
+              "label": "何ができるようになるか",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "楽器職人",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "right",
+                  "kind": "person",
+                  "label": "エンジニア",
+                  "x": 82,
+                  "y": 23
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "楽器を改造する",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/ja/world-of-possibilities/technology/#scene-94d2353c5ea22c6f"
+                },
+                {
+                  "id": "result",
+                  "kind": "opportunity",
+                  "label": "試作品を作る",
+                  "x": 50,
+                  "y": 79
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "相手の理由",
+                  "state": "possible"
+                },
+                {
+                  "from": "right",
+                  "to": "topic",
+                  "label": "相手の理由",
+                  "state": "possible"
+                },
+                {
+                  "from": "topic",
+                  "to": "result",
+                  "label": "一緒に",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "ふたりの強みで形にする。",
+                "detail": "足りない技能を持つ人がいれば、スケッチを一緒に楽器へと形にできる。",
+                "href": "/ja/world-of-possibilities/technology/#scene-94d2353c5ea22c6f"
+              }
+            }
+          ],
+          "source": {
+            "route": "/capabilities/",
+            "dom": "template[data-fold-template='0']",
+            "legacyQuestion": "What could you build with another mind?",
+            "legacyTitle": "From a sketch to something real.",
+            "legacyExplanation": "Perhaps the only thing missing from your idea is a different skill.",
+            "legacyExplore": "/opportunities/build-something-together/",
+            "legacyScenario": {
+              "id": "oz:activity:hack-a-musical-instrument",
+              "href": "/world-of-possibilities/technology/#scene-94d2353c5ea22c6f",
+              "label": "Your old engineering skills, inside somebody's impossible new instrument.",
+              "anchor": "scene-94d2353c5ea22c6f"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "offer-skills",
+      "label": "自分の知恵を役立てる",
+      "headline": [
+        "あなたが知っていること。",
+        "誰かが必要としているもの。"
+      ],
+      "skin": "offering",
+      "description": "役立つことを提供するのに、立派な肩書きは必要ありません。",
+      "explore": {
+        "href": "/ja/opportunities/offer-your-skills/",
+        "label": "技能を提供する方法を見る"
+      },
+      "scenarios": [
+        {
+          "id": "offer-skills-illustration",
+          "label": "知っていることをもっと遠くへ届ける。",
+          "scope": "reach",
+          "map": 1,
+          "context": "日常にある、二種類の知恵",
+          "topic": {
+            "id": "oz:activity:find-a-cofounder",
+            "label": "共同創業者を探す",
+            "href": "/ja/opportunities/find-a-cofounder/#scene-160c39bfbf27a8a0"
+          },
+          "identities": [
+            "offering"
+          ],
+          "nodes": [
+            {
+              "id": "left",
+              "kind": "person",
+              "label": "パン職人",
+              "x": 18,
+              "y": 24
+            },
+            {
+              "id": "right",
+              "kind": "person",
+              "label": "プログラマー",
+              "x": 82,
+              "y": 23
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "意外なビジネスのアイデア",
+              "x": 50,
+              "y": 48,
+              "href": "/ja/opportunities/find-a-cofounder/#scene-160c39bfbf27a8a0"
+            },
+            {
+              "id": "result",
+              "kind": "opportunity",
+              "label": "共同創業者を見つける",
+              "x": 50,
+              "y": 79
+            }
+          ],
+          "edges": [
+            {
+              "from": "left",
+              "to": "topic",
+              "label": "相手の理由",
+              "state": "possible"
+            },
+            {
+              "from": "right",
+              "to": "topic",
+              "label": "相手の理由",
+              "state": "possible"
+            },
+            {
+              "from": "topic",
+              "to": "result",
+              "label": "一緒に",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "身近な技能が違う場面で役立つ。",
+            "detail": "お互いの経験を補い合える。それが一緒に事業を考える理由になる。",
+            "href": "/ja/opportunities/find-a-cofounder/#scene-160c39bfbf27a8a0"
+          },
+          "notes": [
+            "同じ意外なビジネスを思いついた、パン職人とプログラマー。"
+          ],
+          "stages": [
+            {
+              "id": "start",
+              "label": "物語の一面",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "パン職人",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "意外なビジネスのアイデア",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/ja/opportunities/find-a-cofounder/#scene-160c39bfbf27a8a0"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "相手の理由",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "声をかける理由。",
+                "detail": "技術を持つパン職人が、試してみたいアイデアに気づく。"
+              }
+            },
+            {
+              "id": "reveal",
+              "label": "ぴったりの理由",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "パン職人",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "right",
+                  "kind": "person",
+                  "label": "プログラマー",
+                  "x": 82,
+                  "y": 23
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "意外なビジネスのアイデア",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/ja/opportunities/find-a-cofounder/#scene-160c39bfbf27a8a0"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "相手の理由",
+                  "state": "possible"
+                },
+                {
+                  "from": "right",
+                  "to": "topic",
+                  "label": "相手の理由",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "もうひとり、合う人がいる。",
+                "detail": "プログラマーは別の技能を携えて、同じ可能性に気づく。"
+              }
+            },
+            {
+              "id": "opportunity",
+              "label": "何ができるようになるか",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "パン職人",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "right",
+                  "kind": "person",
+                  "label": "プログラマー",
+                  "x": 82,
+                  "y": 23
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "意外なビジネスのアイデア",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/ja/opportunities/find-a-cofounder/#scene-160c39bfbf27a8a0"
+                },
+                {
+                  "id": "result",
+                  "kind": "opportunity",
+                  "label": "共同創業者を見つける",
+                  "x": 50,
+                  "y": 79
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "相手の理由",
+                  "state": "possible"
+                },
+                {
+                  "from": "right",
+                  "to": "topic",
+                  "label": "相手の理由",
+                  "state": "possible"
+                },
+                {
+                  "from": "topic",
+                  "to": "result",
+                  "label": "一緒に",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "身近な技能が違う場面で役立つ。",
+                "detail": "お互いの経験を補い合える。それが一緒に事業を考える理由になる。",
+                "href": "/ja/opportunities/find-a-cofounder/#scene-160c39bfbf27a8a0"
+              }
+            }
+          ],
+          "source": {
+            "route": "/capabilities/",
+            "dom": "template[data-fold-template='1']",
+            "legacyQuestion": "Could your knowledge open a door?",
+            "legacyTitle": "Let what you know travel further.",
+            "legacyExplanation": "You do not need an impressive title to offer something useful.",
+            "legacyExplore": "/opportunities/offer-your-skills/",
+            "legacyScenario": {
+              "id": "oz:activity:find-a-cofounder",
+              "href": "/opportunities/find-a-cofounder/#scene-160c39bfbf27a8a0",
+              "label": "A baker and a programmer with the same unlikely business idea.",
+              "anchor": "scene-160c39bfbf27a8a0"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "outside-your-circle",
+      "label": "違う見方に出会う",
+      "headline": [
+        "いつもの仲間とは",
+        "違う視点もある。"
+      ],
+      "skin": "nosy",
+      "description": "新しい出会いがもたらすのは、連絡先だけでなく、新しい考え方かもしれない。",
+      "explore": {
+        "href": "/ja/interests/",
+        "label": "共通の関心をたどる"
+      },
+      "scenarios": [
+        {
+          "id": "outside-your-circle-illustration",
+          "label": "いつもの世界の外で会う。",
+          "scope": "virtual",
+          "map": 3,
+          "context": "ふたつの世界をまたぐ会話",
+          "topic": {
+            "id": "oz:activity:debate-a-scientific-mystery",
+            "label": "科学の謎について議論する",
+            "href": "/ja/opportunities/explore-unusual-ideas/hear-me-out/#scene-d8a27a6178cda52e"
+          },
+          "identities": [
+            "nosy"
+          ],
+          "nodes": [
+            {
+              "id": "left",
+              "kind": "person",
+              "label": "好奇心のある人",
+              "x": 18,
+              "y": 24
+            },
+            {
+              "id": "right",
+              "kind": "person",
+              "label": "海洋生物学者",
+              "x": 82,
+              "y": 23
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "科学の謎",
+              "x": 50,
+              "y": 48,
+              "href": "/ja/opportunities/explore-unusual-ideas/hear-me-out/#scene-d8a27a6178cda52e"
+            },
+            {
+              "id": "result",
+              "kind": "opportunity",
+              "label": "地球外生命について話す",
+              "x": 50,
+              "y": 79
+            }
+          ],
+          "edges": [
+            {
+              "from": "left",
+              "to": "topic",
+              "label": "相手の理由",
+              "state": "possible"
+            },
+            {
+              "from": "right",
+              "to": "topic",
+              "label": "相手の理由",
+              "state": "possible"
+            },
+            {
+              "from": "topic",
+              "to": "result",
+              "label": "一緒に",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "もう一度考えるきっかけをくれる人。",
+            "detail": "共通の問いがあれば、考え方が違っても同じ会話に加われる。",
+            "href": "/ja/opportunities/explore-unusual-ideas/hear-me-out/#scene-d8a27a6178cda52e"
+          },
+          "notes": [
+            "あなたと宇宙の生命について議論してくれる海洋生物学者。"
+          ],
+          "stages": [
+            {
+              "id": "start",
+              "label": "物語の一面",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "好奇心のある人",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "科学の謎",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/ja/opportunities/explore-unusual-ideas/hear-me-out/#scene-d8a27a6178cda52e"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "相手の理由",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "声をかける理由。",
+                "detail": "いつもの仲間とはなかなか話せない問いがある。"
+              }
+            },
+            {
+              "id": "reveal",
+              "label": "ぴったりの理由",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "好奇心のある人",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "right",
+                  "kind": "person",
+                  "label": "海洋生物学者",
+                  "x": 82,
+                  "y": 23
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "科学の謎",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/ja/opportunities/explore-unusual-ideas/hear-me-out/#scene-d8a27a6178cda52e"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "相手の理由",
+                  "state": "possible"
+                },
+                {
+                  "from": "right",
+                  "to": "topic",
+                  "label": "相手の理由",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "もうひとり、合う人がいる。",
+                "detail": "海の生き物を研究する人も、その問いを聞きたがっている。"
+              }
+            },
+            {
+              "id": "opportunity",
+              "label": "何ができるようになるか",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "好奇心のある人",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "right",
+                  "kind": "person",
+                  "label": "海洋生物学者",
+                  "x": 82,
+                  "y": 23
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "科学の謎",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/ja/opportunities/explore-unusual-ideas/hear-me-out/#scene-d8a27a6178cda52e"
+                },
+                {
+                  "id": "result",
+                  "kind": "opportunity",
+                  "label": "地球外生命について話す",
+                  "x": 50,
+                  "y": 79
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "相手の理由",
+                  "state": "possible"
+                },
+                {
+                  "from": "right",
+                  "to": "topic",
+                  "label": "相手の理由",
+                  "state": "possible"
+                },
+                {
+                  "from": "topic",
+                  "to": "result",
+                  "label": "一緒に",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "もう一度考えるきっかけをくれる人。",
+                "detail": "共通の問いがあれば、考え方が違っても同じ会話に加われる。",
+                "href": "/ja/opportunities/explore-unusual-ideas/hear-me-out/#scene-d8a27a6178cda52e"
+              }
+            }
+          ],
+          "source": {
+            "route": "/capabilities/",
+            "dom": "template[data-fold-template='2']",
+            "legacyQuestion": "Who might take you somewhere new?",
+            "legacyTitle": "Meet outside your familiar world.",
+            "legacyExplanation": "A new connection can bring a new way of thinking, not just another contact.",
+            "legacyExplore": "/interests/",
+            "legacyScenario": {
+              "id": "oz:activity:debate-a-scientific-mystery",
+              "href": "/opportunities/explore-unusual-ideas/hear-me-out/#scene-d8a27a6178cda52e",
+              "label": "A marine biologist willing to argue about alien life with you.",
+              "anchor": "scene-d8a27a6178cda52e"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "missing-piece",
+      "label": "相手に足りない力を補う",
+      "headline": [
+        "あなたが届けたいものを",
+        "必要としている人がいる。"
+      ],
+      "skin": "connecting",
+      "description": "参加登録するとき、自分に合う役割を選ぶ。確かな理由から、つながりを始める。",
+      "explore": {
+        "href": "/ja/opportunities/",
+        "label": "機会を見つける"
+      },
+      "scenarios": [
+        {
+          "id": "missing-piece-illustration",
+          "label": "片方に必要なもの、もう片方に提供できるもの。",
+          "scope": "local",
+          "map": 2,
+          "context": "部屋と、演じる人と、聴きたい人たち",
+          "topic": {
+            "id": "oz:activity:play-a-tiny-living-room-concert",
+            "label": "リビングで小さな演奏会を開く",
+            "href": "/ja/world-of-possibilities/arts-culture/#scene-92950f5cdcdfdb66"
+          },
+          "identities": [
+            "connecting"
+          ],
+          "nodes": [
+            {
+              "id": "left",
+              "kind": "person",
+              "label": "歌が聴きたい人",
+              "x": 18,
+              "y": 24
+            },
+            {
+              "id": "right",
+              "kind": "person",
+              "label": "分かち合いたい曲がある人",
+              "x": 82,
+              "y": 23
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "居間のコンサート",
+              "x": 50,
+              "y": 48,
+              "href": "/ja/world-of-possibilities/arts-culture/#scene-92950f5cdcdfdb66"
+            },
+            {
+              "id": "result",
+              "kind": "opportunity",
+              "label": "聞き手でいっぱいの部屋",
+              "x": 50,
+              "y": 79
+            }
+          ],
+          "edges": [
+            {
+              "from": "left",
+              "to": "topic",
+              "label": "相手の理由",
+              "state": "possible"
+            },
+            {
+              "from": "right",
+              "to": "topic",
+              "label": "相手の理由",
+              "state": "possible"
+            },
+            {
+              "from": "topic",
+              "to": "result",
+              "label": "一緒に",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "小さなコンサートが開ける。",
+            "detail": "適した役割を選べば、一緒にその機会を実現できる。",
+            "href": "/ja/world-of-possibilities/arts-culture/#scene-92950f5cdcdfdb66"
+          },
+          "notes": [
+            "あなたの歌を聴きに来た人でいっぱいの居間。"
+          ],
+          "stages": [
+            {
+              "id": "start",
+              "label": "物語の一面",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "歌が聴きたい人",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "居間のコンサート",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/ja/world-of-possibilities/arts-culture/#scene-92950f5cdcdfdb66"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "相手の理由",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "声をかける理由。",
+                "detail": "探していることに合う役割を選ぶ。"
+              }
+            },
+            {
+              "id": "reveal",
+              "label": "ぴったりの理由",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "歌が聴きたい人",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "right",
+                  "kind": "person",
+                  "label": "分かち合いたい曲がある人",
+                  "x": 82,
+                  "y": 23
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "居間のコンサート",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/ja/world-of-possibilities/arts-culture/#scene-92950f5cdcdfdb66"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "相手の理由",
+                  "state": "possible"
+                },
+                {
+                  "from": "right",
+                  "to": "topic",
+                  "label": "相手の理由",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "もうひとり、合う人がいる。",
+                "detail": "別の人が、その要望に合う申し出で参加登録する。"
+              }
+            },
+            {
+              "id": "opportunity",
+              "label": "何ができるようになるか",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "歌が聴きたい人",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "right",
+                  "kind": "person",
+                  "label": "分かち合いたい曲がある人",
+                  "x": 82,
+                  "y": 23
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "居間のコンサート",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/ja/world-of-possibilities/arts-culture/#scene-92950f5cdcdfdb66"
+                },
+                {
+                  "id": "result",
+                  "kind": "opportunity",
+                  "label": "聞き手でいっぱいの部屋",
+                  "x": 50,
+                  "y": 79
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "相手の理由",
+                  "state": "possible"
+                },
+                {
+                  "from": "right",
+                  "to": "topic",
+                  "label": "相手の理由",
+                  "state": "possible"
+                },
+                {
+                  "from": "topic",
+                  "to": "result",
+                  "label": "一緒に",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "小さなコンサートが開ける。",
+                "detail": "適した役割を選べば、一緒にその機会を実現できる。",
+                "href": "/ja/world-of-possibilities/arts-culture/#scene-92950f5cdcdfdb66"
+              }
+            }
+          ],
+          "source": {
+            "route": "/capabilities/",
+            "dom": "template[data-fold-template='3']",
+            "legacyQuestion": "What if you are the missing piece?",
+            "legacyTitle": "A need on one side. An offer on the other.",
+            "legacyExplanation": "Choose the appropriate role when you enrol. Let a connection begin with a real reason.",
+            "legacyExplore": "/opportunities/",
+            "legacyScenario": {
+              "id": "oz:activity:play-a-tiny-living-room-concert",
+              "href": "/world-of-possibilities/arts-culture/#scene-92950f5cdcdfdb66",
+              "label": "A living room full of people who came to hear your songs.",
+              "anchor": "scene-92950f5cdcdfdb66"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "timing": {
+    "scenarioMs": 2000,
+    "propositionMs": 6000
+  }
+}

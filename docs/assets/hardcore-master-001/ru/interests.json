@@ -1,0 +1,929 @@
+{
+  "id": "interests",
+  "route": "/ru/interests/",
+  "label": "Интересы",
+  "propositions": [
+    {
+      "id": "intersections",
+      "label": "Общие интересы",
+      "headline": [
+        "Разные жизни.",
+        "Одно общее увлечение."
+      ],
+      "description": "Общие интересы дают людям с разной жизнью повод заговорить.",
+      "skin": "exploring",
+      "explore": {
+        "href": "/ru/open-horizons/",
+        "label": "Посмотреть, где пересекаются жизни"
+      },
+      "scenarios": [
+        {
+          "id": "shared-subjects",
+          "label": "Программист встречает музыканта",
+          "scope": "concept",
+          "map": 0,
+          "context": "Разный опыт, общие интересы",
+          "identities": [
+            "exploring"
+          ],
+          "nodes": [
+            {
+              "id": "one",
+              "kind": "participant",
+              "label": "Программистка",
+              "x": 21,
+              "y": 32
+            },
+            {
+              "id": "two",
+              "kind": "participant",
+              "label": "Музыкант",
+              "x": 80,
+              "y": 32
+            },
+            {
+              "id": "ai",
+              "kind": "topic",
+              "label": "Искусственный интеллект",
+              "x": 41,
+              "y": 65,
+              "href": "/app/?topic=oz%3Aod%3A60050303001000000"
+            },
+            {
+              "id": "track",
+              "kind": "topic",
+              "label": "Вместе записать трек",
+              "x": 69,
+              "y": 81,
+              "href": "/app/?topic=oz%3Aactivity%3Amake-a-track-together"
+            }
+          ],
+          "edges": [
+            {
+              "from": "one",
+              "to": "ai",
+              "state": "possible"
+            },
+            {
+              "from": "two",
+              "to": "ai",
+              "state": "possible"
+            },
+            {
+              "from": "one",
+              "to": "track",
+              "state": "possible"
+            },
+            {
+              "from": "two",
+              "to": "track",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Два повода начать разговор.",
+            "detail": "Представьте программиста и музыканта. Оба любят исследовать искусственный интеллект и создавать треки вместе.",
+            "href": "/ru/open-horizons/"
+          },
+          "source": {
+            "html": "/interests/index.html #home-hardcore",
+            "point": "0",
+            "question": "Where do your worlds cross?",
+            "heading": "Meet at an intersection.",
+            "subtitle": "The same interest can connect very different lives.",
+            "panelText": "Imagine a programmer and a musician. They both enjoy exploring Artificial intelligence and Make a Track Together.",
+            "explore": "/open-horizons/",
+            "originalTopicId": "oz:activity:hack-a-musical-instrument",
+            "originalPossibility": "A violinist curious enough to let you solder something onto it.",
+            "originalPossibilityHref": "/world-of-possibilities/technology/#scene-982c0e394e88be79"
+          }
+        },
+        {
+          "id": "spark-1",
+          "label": "Модифицировать музыкальный инструмент",
+          "scope": "concept",
+          "map": 0,
+          "context": "Возможность, которую можно исследовать",
+          "identities": [
+            "exploring"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "Вы",
+              "x": 19,
+              "y": 32,
+              "detail": "Возможность, которую можно исследовать",
+              "identity": "exploring"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Модифицировать музыкальный инструмент",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Ahack-a-musical-instrument"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "Кто-то с таким же увлечением",
+              "x": 81,
+              "y": 32,
+              "detail": "Общий интерес даёт повод поговорить."
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Скрипач достаточно любопытен, чтобы разрешить вам что-нибудь к ней припаять.",
+            "href": "/ru/world-of-possibilities/technology/#scene-982c0e394e88be79"
+          },
+          "source": {
+            "html": "/interests/index.html #home-hardcore",
+            "topicId": "oz:activity:hack-a-musical-instrument",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Ahack-a-musical-instrument",
+            "point": "0",
+            "question": "Where do your worlds cross?",
+            "heading": "Meet at an intersection.",
+            "subtitle": "The same interest can connect very different lives.",
+            "panelText": "Imagine a programmer and a musician. They both enjoy exploring Artificial intelligence and Make a Track Together.",
+            "explore": "/open-horizons/",
+            "originalTopicId": "oz:activity:hack-a-musical-instrument",
+            "originalPossibility": "A violinist curious enough to let you solder something onto it.",
+            "originalPossibilityHref": "/world-of-possibilities/technology/#scene-982c0e394e88be79"
+          },
+          "topic": "oz:activity:hack-a-musical-instrument"
+        },
+        {
+          "id": "spark-5",
+          "label": "Создать проект гражданской науки",
+          "scope": "concept",
+          "map": 1,
+          "context": "Найти точку пересечения",
+          "identities": [
+            "exploring"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "Вы",
+              "x": 19,
+              "y": 32,
+              "detail": "Найти точку пересечения",
+              "identity": "exploring"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Создать проект гражданской науки",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Abuild-a-citizen-science-project"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "Человек с другой точкой зрения",
+              "x": 81,
+              "y": 32,
+              "detail": "Тоже хочет попробовать."
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Инженер хочет измерять птичьи голоса в вашем районе.",
+            "href": "/app/?topic=oz%3Aactivity%3Abuild-a-citizen-science-project"
+          },
+          "source": {
+            "html": "/interests/index.html#spark-5",
+            "topicId": "oz:activity:build-a-citizen-science-project",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Abuild-a-citizen-science-project"
+          },
+          "topic": "oz:activity:build-a-citizen-science-project"
+        }
+      ]
+    },
+    {
+      "id": "several-crossings",
+      "label": "Несколько точек соприкосновения",
+      "headline": [
+        "Одно совпадение даёт начало.",
+        "Другие помогают продолжить."
+      ],
+      "description": "У студента и опытного мастера может быть не одно общее дело, вокруг которого они встретятся.",
+      "skin": "nosy",
+      "explore": {
+        "href": "/ru/world-of-possibilities/",
+        "label": "Просмотреть мир тем"
+      },
+      "scenarios": [
+        {
+          "id": "several-shared-subjects",
+          "label": "Студент встречает мастера",
+          "scope": "concept",
+          "map": 1,
+          "context": "Несколько возможных пересечений",
+          "identities": [
+            "nosy"
+          ],
+          "nodes": [
+            {
+              "id": "one",
+              "kind": "participant",
+              "label": "Студент",
+              "x": 19,
+              "y": 30
+            },
+            {
+              "id": "two",
+              "kind": "participant",
+              "label": "Опытный мастер",
+              "x": 81,
+              "y": 30
+            },
+            {
+              "id": "embedded",
+              "kind": "topic",
+              "label": "Встраиваемые системы",
+              "x": 24,
+              "y": 78,
+              "href": "/app/?topic=oz%3Aod%3A20040605000000000"
+            },
+            {
+              "id": "robot",
+              "kind": "topic",
+              "label": "Собрать робота",
+              "x": 52,
+              "y": 64,
+              "href": "/app/?topic=oz%3Aactivity%3Abuild-a-robot"
+            },
+            {
+              "id": "computer",
+              "kind": "topic",
+              "label": "Оживить старый компьютер",
+              "x": 79,
+              "y": 80,
+              "href": "/app/?topic=oz%3Aactivity%3Arevive-an-old-computer"
+            }
+          ],
+          "edges": [
+            {
+              "from": "one",
+              "to": "embedded",
+              "state": "possible"
+            },
+            {
+              "from": "one",
+              "to": "robot",
+              "state": "possible"
+            },
+            {
+              "from": "one",
+              "to": "computer",
+              "state": "possible"
+            },
+            {
+              "from": "two",
+              "to": "embedded",
+              "state": "possible"
+            },
+            {
+              "from": "two",
+              "to": "robot",
+              "state": "possible"
+            },
+            {
+              "from": "two",
+              "to": "computer",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Выберите повод начать.",
+            "detail": "Студента и опытного мастера могут объединять встраиваемые системы, сборка роботов и оживление старых компьютеров.",
+            "href": "/ru/world-of-possibilities/"
+          },
+          "source": {
+            "html": "/interests/index.html #home-hardcore",
+            "point": "1",
+            "question": "What if one thing is not enough?",
+            "heading": "More than one intersection.",
+            "subtitle": "Every common point gives another reason to meet.",
+            "panelText": "A student and an experienced maker may share Embedded Systems, Build a Robot and Revive an Old Computer.",
+            "explore": "/world-of-possibilities/",
+            "originalTopicId": "oz:activity:ferment-something",
+            "originalPossibility": "A scientist who treats your pickle jars like tiny universes.",
+            "originalPossibilityHref": "/world-of-possibilities/food-drink/#scene-f46369153582d33c"
+          }
+        },
+        {
+          "id": "spark-2",
+          "label": "Приготовить что-нибудь методом ферментации",
+          "scope": "concept",
+          "map": 1,
+          "context": "Возможность, которую можно исследовать",
+          "identities": [
+            "nosy"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "Вы",
+              "x": 19,
+              "y": 32,
+              "detail": "Возможность, которую можно исследовать",
+              "identity": "nosy"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Приготовить что-нибудь методом ферментации",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Aferment-something"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "Кто-то с таким же увлечением",
+              "x": 81,
+              "y": 32,
+              "detail": "Общий интерес даёт повод поговорить."
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Учёный смотрит на ваши банки с соленьями как на крошечные вселенные.",
+            "href": "/ru/world-of-possibilities/food-drink/#scene-f46369153582d33c"
+          },
+          "source": {
+            "html": "/interests/index.html #home-hardcore",
+            "topicId": "oz:activity:ferment-something",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Aferment-something",
+            "point": "1",
+            "question": "What if one thing is not enough?",
+            "heading": "More than one intersection.",
+            "subtitle": "Every common point gives another reason to meet.",
+            "panelText": "A student and an experienced maker may share Embedded Systems, Build a Robot and Revive an Old Computer.",
+            "explore": "/world-of-possibilities/",
+            "originalTopicId": "oz:activity:ferment-something",
+            "originalPossibility": "A scientist who treats your pickle jars like tiny universes.",
+            "originalPossibilityHref": "/world-of-possibilities/food-drink/#scene-f46369153582d33c"
+          },
+          "topic": "oz:activity:ferment-something"
+        },
+        {
+          "id": "spark-6",
+          "label": "Снять короткометражный фильм",
+          "scope": "concept",
+          "map": 2,
+          "context": "Найти точку пересечения",
+          "identities": [
+            "nosy"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "Вы",
+              "x": 19,
+              "y": 32,
+              "detail": "Найти точку пересечения",
+              "identity": "nosy"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Снять короткометражный фильм",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Amake-a-short-film"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "Человек с другой точкой зрения",
+              "x": 81,
+              "y": 32,
+              "detail": "Тоже хочет попробовать."
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Танцор способен заставить немой фильм заговорить.",
+            "href": "/app/?topic=oz%3Aactivity%3Amake-a-short-film"
+          },
+          "source": {
+            "html": "/interests/index.html#spark-6",
+            "topicId": "oz:activity:make-a-short-film",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Amake-a-short-film"
+          },
+          "topic": "oz:activity:make-a-short-film"
+        }
+      ]
+    },
+    {
+      "id": "unexpected",
+      "label": "Неожиданные связи",
+      "headline": [
+        "Принесите то,",
+        "о чём обычно молчите."
+      ],
+      "description": "Редкое увлечение даёт человеку с другим опытом реальный повод обратиться к вам.",
+      "skin": "off-leash",
+      "explore": {
+        "href": "/ru/discovery/",
+        "label": "Посмотреть неожиданные находки"
+      },
+      "scenarios": [
+        {
+          "id": "spark-3",
+          "label": "Восстановить старую мебель",
+          "scope": "concept",
+          "map": 2,
+          "context": "Неожиданный общий интерес",
+          "identities": [
+            "off-leash"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "Вы",
+              "x": 19,
+              "y": 32,
+              "detail": "Неожиданный общий интерес",
+              "identity": "off-leash"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Восстановить старую мебель",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Arestore-old-furniture"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "Другой любитель реставрации мебели",
+              "x": 81,
+              "y": 32,
+              "detail": "Тоже видит, каким может стать этот стул."
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Кто-то видит прекрасный стул в вашей находке на тротуаре.",
+            "href": "/ru/world-of-possibilities/home-living/share-a-renovation/#scene-10408adb275f46e1"
+          },
+          "source": {
+            "html": "/interests/index.html #home-hardcore",
+            "topicId": "oz:activity:restore-old-furniture",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Arestore-old-furniture",
+            "point": "2",
+            "question": "What have you never told anyone you love?",
+            "heading": "Start with the unexpected.",
+            "subtitle": "The obscure thing might be the best thing.",
+            "panelText": "You do not need the same background to share a fascination.",
+            "explore": "/discovery/",
+            "originalTopicId": "oz:activity:restore-old-furniture",
+            "originalPossibility": "Someone who sees a beautiful chair in your pavement find.",
+            "originalPossibilityHref": "/world-of-possibilities/home-living/share-a-renovation/#scene-10408adb275f46e1"
+          },
+          "topic": "oz:activity:restore-old-furniture"
+        },
+        {
+          "id": "spark-7",
+          "label": "Узнать семейный рецепт",
+          "scope": "concept",
+          "map": 3,
+          "context": "Найти точку пересечения",
+          "identities": [
+            "off-leash"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "Вы",
+              "x": 19,
+              "y": 32,
+              "detail": "Найти точку пересечения",
+              "identity": "off-leash"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Узнать семейный рецепт",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Alearn-a-family-recipe"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "Человек с другой точкой зрения",
+              "x": 81,
+              "y": 32,
+              "detail": "Тоже хочет попробовать."
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Историка интересует история бабушкиного супа.",
+            "href": "/app/?topic=oz%3Aactivity%3Alearn-a-family-recipe"
+          },
+          "source": {
+            "html": "/interests/index.html#spark-7",
+            "topicId": "oz:activity:learn-a-family-recipe",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Alearn-a-family-recipe"
+          },
+          "topic": "oz:activity:learn-a-family-recipe"
+        }
+      ]
+    },
+    {
+      "id": "keep-private",
+      "label": "Личное по вашему выбору",
+      "headline": [
+        "Сохраните любимое.",
+        "Поделитесь подходящим."
+      ],
+      "description": "Сохранённый интерес остаётся личным. Выберите подходящие интересы, когда решите участвовать.",
+      "skin": "soft",
+      "explore": {
+        "href": "/ru/personas/",
+        "label": "Посмотреть, как персоны разделяют контексты"
+      },
+      "scenarios": [
+        {
+          "id": "private-collection",
+          "label": "Сохранить для себя",
+          "scope": "concept",
+          "map": 3,
+          "context": "Один интерес в одной персоне",
+          "identities": [
+            "soft"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "Вы",
+              "x": 17,
+              "y": 32
+            },
+            {
+              "id": "private",
+              "kind": "persona",
+              "label": "Личная подборка",
+              "x": 46,
+              "y": 65
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Каллиграфия",
+              "x": 81,
+              "y": 33,
+              "href": "/app/?topic=oz%3Aod%3A50011010001000000"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "private",
+              "state": "possible"
+            },
+            {
+              "from": "private",
+              "to": "topic",
+              "state": "blocked"
+            }
+          ],
+          "outcome": {
+            "title": "Личный выбор.",
+            "detail": "Сохранение интереса не публикует его. Участвуя, выбирайте интересы, важные в этом контексте.",
+            "href": "/ru/discovery/shared-curiosity/#scene-947e599b994ecf6d"
+          },
+          "source": {
+            "html": "/interests/index.html #home-hardcore",
+            "point": "3",
+            "question": "Want to keep some things private?",
+            "heading": "Choose which intersections to reveal.",
+            "subtitle": "Your interests are yours.",
+            "panelText": "Saving an interest does not publish it. When you participate, select the interests that matter in that context.",
+            "explore": "/personas/",
+            "originalTopicId": "oz:od:50011010001000000",
+            "originalPossibility": "A calligrapher for the words you want to keep forever.",
+            "originalPossibilityHref": "/discovery/shared-curiosity/#scene-947e599b994ecf6d",
+            "demo": "save",
+            "options": [
+              "NOT SAVED",
+              "SAVED ★"
+            ]
+          },
+          "topic": "oz:od:50011010001000000",
+          "stages": [
+            {
+              "id": "interest-demo-0",
+              "label": "НЕ СОХРАНЕНО",
+              "nodes": [
+                {
+                  "id": "you",
+                  "kind": "participant",
+                  "label": "Вы",
+                  "x": 17,
+                  "y": 32
+                },
+                {
+                  "id": "private",
+                  "kind": "persona",
+                  "label": "Личная подборка",
+                  "x": 46,
+                  "y": 65
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Каллиграфия",
+                  "x": 81,
+                  "y": 33,
+                  "href": "/app/?topic=oz%3Aod%3A50011010001000000"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "you",
+                  "to": "private",
+                  "state": "possible"
+                },
+                {
+                  "from": "private",
+                  "to": "topic",
+                  "state": "blocked"
+                }
+              ],
+              "outcome": {
+                "title": "Личный интерес",
+                "detail": "Пример: эта тема не попадёт в личную подборку.",
+                "href": "/app/?topic=oz%3Aod%3A50011010001000000"
+              },
+              "durationMs": 2200,
+              "context": "Один интерес в одной персоне"
+            },
+            {
+              "id": "interest-demo-1",
+              "label": "СОХРАНЕНО ★",
+              "nodes": [
+                {
+                  "id": "you",
+                  "kind": "participant",
+                  "label": "Вы",
+                  "x": 17,
+                  "y": 32
+                },
+                {
+                  "id": "private",
+                  "kind": "persona",
+                  "label": "Личная подборка",
+                  "x": 46,
+                  "y": 65
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Каллиграфия",
+                  "x": 81,
+                  "y": 33,
+                  "href": "/app/?topic=oz%3Aod%3A50011010001000000"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "you",
+                  "to": "private",
+                  "state": "possible"
+                },
+                {
+                  "from": "private",
+                  "to": "topic",
+                  "state": "match",
+                  "label": "Сохранено"
+                }
+              ],
+              "outcome": {
+                "title": "Личный интерес",
+                "detail": "Пример: звёздочка на странице темы добавит её в личную подборку персоны. Само сохранение не раскрывает участие.",
+                "href": "/app/?topic=oz%3Aod%3A50011010001000000"
+              },
+              "durationMs": 2200,
+              "context": "Один интерес в одной персоне"
+            }
+          ]
+        },
+        {
+          "id": "spark-4",
+          "label": "Каллиграфия",
+          "scope": "concept",
+          "map": 3,
+          "context": "Возможность, которую можно исследовать",
+          "identities": [
+            "soft"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "Вы",
+              "x": 19,
+              "y": 32,
+              "detail": "Возможность, которую можно исследовать",
+              "identity": "soft"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Каллиграфия",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aod%3A50011010001000000"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "Кто-то с таким же увлечением",
+              "x": 81,
+              "y": 32,
+              "detail": "Общий интерес даёт повод поговорить."
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Каллиграф для слов, которые вы хотите сохранить навсегда.",
+            "href": "/ru/discovery/shared-curiosity/#scene-947e599b994ecf6d"
+          },
+          "source": {
+            "html": "/interests/index.html #home-hardcore",
+            "topicId": "oz:od:50011010001000000",
+            "topicHref": "/app/?topic=oz%3Aod%3A50011010001000000",
+            "point": "3",
+            "question": "Want to keep some things private?",
+            "heading": "Choose which intersections to reveal.",
+            "subtitle": "Your interests are yours.",
+            "panelText": "Saving an interest does not publish it. When you participate, select the interests that matter in that context.",
+            "explore": "/personas/",
+            "originalTopicId": "oz:od:50011010001000000",
+            "originalPossibility": "A calligrapher for the words you want to keep forever.",
+            "originalPossibilityHref": "/discovery/shared-curiosity/#scene-947e599b994ecf6d"
+          },
+          "topic": "oz:od:50011010001000000"
+        },
+        {
+          "id": "spark-8",
+          "label": "Собрать модель",
+          "scope": "concept",
+          "map": 0,
+          "context": "Найти точку пересечения",
+          "identities": [
+            "soft"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "Вы",
+              "x": 19,
+              "y": 32,
+              "detail": "Найти точку пересечения",
+              "identity": "soft"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Собрать модель",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Abuild-a-model"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "Человек с другой точкой зрения",
+              "x": 81,
+              "y": 32,
+              "detail": "Тоже хочет попробовать."
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Железнодорожный энтузиаст для вашей миниатюрной горной деревни.",
+            "href": "/app/?topic=oz%3Aactivity%3Abuild-a-model"
+          },
+          "source": {
+            "html": "/interests/index.html#spark-8",
+            "topicId": "oz:activity:build-a-model",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Abuild-a-model"
+          },
+          "topic": "oz:activity:build-a-model"
+        }
+      ]
+    }
+  ],
+  "timing": {
+    "scenarioMs": 2000,
+    "propositionMs": 6000
+  }
+}

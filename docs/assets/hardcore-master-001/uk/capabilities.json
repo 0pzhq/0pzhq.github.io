@@ -1,0 +1,991 @@
+{
+  "id": "capabilities",
+  "route": "/uk/capabilities/",
+  "label": "Нові горизонти",
+  "propositions": [
+    {
+      "id": "build-together",
+      "label": "Поєднайте дві навички",
+      "headline": [
+        "Ескіз.",
+        "І хтось, хто змусить його звучати."
+      ],
+      "skin": "glitching",
+      "description": "Можливо, вашій ідеї бракує лише іншої навички.",
+      "explore": {
+        "href": "/uk/opportunities/build-something-together/",
+        "label": "Переглянути, як створювати разом"
+      },
+      "scenarios": [
+        {
+          "id": "build-together-illustration",
+          "label": "Від ескізу до справжньої речі.",
+          "scope": "local",
+          "map": 0,
+          "context": "Дві різні навички зустрічаються довкола прототипу",
+          "topic": {
+            "id": "oz:activity:hack-a-musical-instrument",
+            "label": "Модифікувати музичний інструмент",
+            "href": "/uk/world-of-possibilities/technology/#scene-94d2353c5ea22c6f"
+          },
+          "identities": [
+            "collaborating"
+          ],
+          "nodes": [
+            {
+              "id": "left",
+              "kind": "person",
+              "label": "Майстер музичних інструментів",
+              "x": 18,
+              "y": 24
+            },
+            {
+              "id": "right",
+              "kind": "person",
+              "label": "Інженер",
+              "x": 82,
+              "y": 23
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Переробити музичний інструмент",
+              "x": 50,
+              "y": 48,
+              "href": "/uk/world-of-possibilities/technology/#scene-94d2353c5ea22c6f"
+            },
+            {
+              "id": "result",
+              "kind": "opportunity",
+              "label": "Створити прототип",
+              "x": 50,
+              "y": 79
+            }
+          ],
+          "edges": [
+            {
+              "from": "left",
+              "to": "topic",
+              "label": "Привід іншої людини",
+              "state": "possible"
+            },
+            {
+              "from": "right",
+              "to": "topic",
+              "label": "Привід іншої людини",
+              "state": "possible"
+            },
+            {
+              "from": "topic",
+              "to": "result",
+              "label": "Разом",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "Дві сильні сторони дають справжній результат.",
+            "detail": "Потрібна навичка може перетворити ескіз на інструмент, який ви створите разом.",
+            "href": "/uk/world-of-possibilities/technology/#scene-94d2353c5ea22c6f"
+          },
+          "notes": [
+            "Ваші давні інженерні навички всередині чийогось неймовірного нового інструмента."
+          ],
+          "stages": [
+            {
+              "id": "start",
+              "label": "Один бік історії",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "Майстер музичних інструментів",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Переробити музичний інструмент",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/uk/world-of-possibilities/technology/#scene-94d2353c5ea22c6f"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "Привід іншої людини",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Привід звернутися до когось.",
+                "detail": "У майстра є ідея інструмента, якого ще не існує."
+              }
+            },
+            {
+              "id": "reveal",
+              "label": "Спільний привід",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "Майстер музичних інструментів",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "right",
+                  "kind": "person",
+                  "label": "Інженер",
+                  "x": 82,
+                  "y": 23
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Переробити музичний інструмент",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/uk/world-of-possibilities/technology/#scene-94d2353c5ea22c6f"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "Привід іншої людини",
+                  "state": "possible"
+                },
+                {
+                  "from": "right",
+                  "to": "topic",
+                  "label": "Привід іншої людини",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Знаходиться потрібна людина.",
+                "detail": "Ваш інженерний досвід може допомогти в тому, що майстер не може зробити самостійно."
+              }
+            },
+            {
+              "id": "opportunity",
+              "label": "Що стає можливим",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "Майстер музичних інструментів",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "right",
+                  "kind": "person",
+                  "label": "Інженер",
+                  "x": 82,
+                  "y": 23
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Переробити музичний інструмент",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/uk/world-of-possibilities/technology/#scene-94d2353c5ea22c6f"
+                },
+                {
+                  "id": "result",
+                  "kind": "opportunity",
+                  "label": "Створити прототип",
+                  "x": 50,
+                  "y": 79
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "Привід іншої людини",
+                  "state": "possible"
+                },
+                {
+                  "from": "right",
+                  "to": "topic",
+                  "label": "Привід іншої людини",
+                  "state": "possible"
+                },
+                {
+                  "from": "topic",
+                  "to": "result",
+                  "label": "Разом",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "Дві сильні сторони дають справжній результат.",
+                "detail": "Потрібна навичка може перетворити ескіз на інструмент, який ви створите разом.",
+                "href": "/uk/world-of-possibilities/technology/#scene-94d2353c5ea22c6f"
+              }
+            }
+          ],
+          "source": {
+            "route": "/capabilities/",
+            "dom": "template[data-fold-template='0']",
+            "legacyQuestion": "What could you build with another mind?",
+            "legacyTitle": "From a sketch to something real.",
+            "legacyExplanation": "Perhaps the only thing missing from your idea is a different skill.",
+            "legacyExplore": "/opportunities/build-something-together/",
+            "legacyScenario": {
+              "id": "oz:activity:hack-a-musical-instrument",
+              "href": "/world-of-possibilities/technology/#scene-94d2353c5ea22c6f",
+              "label": "Your old engineering skills, inside somebody's impossible new instrument.",
+              "anchor": "scene-94d2353c5ea22c6f"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "offer-skills",
+      "label": "Застосуйте свої знання",
+      "headline": [
+        "Те, що знаєте ви.",
+        "Те, що потрібно комусь."
+      ],
+      "skin": "offering",
+      "description": "Необов’язково мати гучне звання, щоб запропонувати щось корисне.",
+      "explore": {
+        "href": "/uk/opportunities/offer-your-skills/",
+        "label": "Дізнатися, як запропонувати свої навички"
+      },
+      "scenarios": [
+        {
+          "id": "offer-skills-illustration",
+          "label": "Ваші знання можуть стати в пригоді й далі.",
+          "scope": "reach",
+          "map": 1,
+          "context": "Два різні види практичних знань",
+          "topic": {
+            "id": "oz:activity:find-a-cofounder",
+            "label": "Знайти співзасновника",
+            "href": "/uk/opportunities/find-a-cofounder/#scene-160c39bfbf27a8a0"
+          },
+          "identities": [
+            "offering"
+          ],
+          "nodes": [
+            {
+              "id": "left",
+              "kind": "person",
+              "label": "Пекар",
+              "x": 18,
+              "y": 24
+            },
+            {
+              "id": "right",
+              "kind": "person",
+              "label": "Програміст",
+              "x": 82,
+              "y": 23
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Несподівана бізнес-ідея",
+              "x": 50,
+              "y": 48,
+              "href": "/uk/opportunities/find-a-cofounder/#scene-160c39bfbf27a8a0"
+            },
+            {
+              "id": "result",
+              "kind": "opportunity",
+              "label": "Знайти співзасновника",
+              "x": 50,
+              "y": 79
+            }
+          ],
+          "edges": [
+            {
+              "from": "left",
+              "to": "topic",
+              "label": "Привід іншої людини",
+              "state": "possible"
+            },
+            {
+              "from": "right",
+              "to": "topic",
+              "label": "Привід іншої людини",
+              "state": "possible"
+            },
+            {
+              "from": "topic",
+              "to": "result",
+              "label": "Разом",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "Звичайні навички знаходять нове застосування.",
+            "detail": "Їхній досвід доповнює одне одного, і це привід разом розглянути бізнес-ідею.",
+            "href": "/uk/opportunities/find-a-cofounder/#scene-160c39bfbf27a8a0"
+          },
+          "notes": [
+            "Пекар і програміст з однією незвичайною бізнес-ідеєю."
+          ],
+          "stages": [
+            {
+              "id": "start",
+              "label": "Один бік історії",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "Пекар",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Несподівана бізнес-ідея",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/uk/opportunities/find-a-cofounder/#scene-160c39bfbf27a8a0"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "Привід іншої людини",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Привід звернутися до когось.",
+                "detail": "Пекар знає своє ремесло й бачить ідею, яку варто перевірити."
+              }
+            },
+            {
+              "id": "reveal",
+              "label": "Спільний привід",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "Пекар",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "right",
+                  "kind": "person",
+                  "label": "Програміст",
+                  "x": 82,
+                  "y": 23
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Несподівана бізнес-ідея",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/uk/opportunities/find-a-cofounder/#scene-160c39bfbf27a8a0"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "Привід іншої людини",
+                  "state": "possible"
+                },
+                {
+                  "from": "right",
+                  "to": "topic",
+                  "label": "Привід іншої людини",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Знаходиться потрібна людина.",
+                "detail": "Програміст додає іншу навичку і помічає ту саму можливість."
+              }
+            },
+            {
+              "id": "opportunity",
+              "label": "Що стає можливим",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "Пекар",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "right",
+                  "kind": "person",
+                  "label": "Програміст",
+                  "x": 82,
+                  "y": 23
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Несподівана бізнес-ідея",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/uk/opportunities/find-a-cofounder/#scene-160c39bfbf27a8a0"
+                },
+                {
+                  "id": "result",
+                  "kind": "opportunity",
+                  "label": "Знайти співзасновника",
+                  "x": 50,
+                  "y": 79
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "Привід іншої людини",
+                  "state": "possible"
+                },
+                {
+                  "from": "right",
+                  "to": "topic",
+                  "label": "Привід іншої людини",
+                  "state": "possible"
+                },
+                {
+                  "from": "topic",
+                  "to": "result",
+                  "label": "Разом",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "Звичайні навички знаходять нове застосування.",
+                "detail": "Їхній досвід доповнює одне одного, і це привід разом розглянути бізнес-ідею.",
+                "href": "/uk/opportunities/find-a-cofounder/#scene-160c39bfbf27a8a0"
+              }
+            }
+          ],
+          "source": {
+            "route": "/capabilities/",
+            "dom": "template[data-fold-template='1']",
+            "legacyQuestion": "Could your knowledge open a door?",
+            "legacyTitle": "Let what you know travel further.",
+            "legacyExplanation": "You do not need an impressive title to offer something useful.",
+            "legacyExplore": "/opportunities/offer-your-skills/",
+            "legacyScenario": {
+              "id": "oz:activity:find-a-cofounder",
+              "href": "/opportunities/find-a-cofounder/#scene-160c39bfbf27a8a0",
+              "label": "A baker and a programmer with the same unlikely business idea.",
+              "anchor": "scene-160c39bfbf27a8a0"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "outside-your-circle",
+      "label": "Зустріньтеся з іншим поглядом",
+      "headline": [
+        "Ваше звичне коло",
+        "знає не все."
+      ],
+      "skin": "nosy",
+      "description": "Нове знайомство може принести новий спосіб мислення, а не просто ще один контакт.",
+      "explore": {
+        "href": "/uk/interests/",
+        "label": "Піти за спільним інтересом"
+      },
+      "scenarios": [
+        {
+          "id": "outside-your-circle-illustration",
+          "label": "Познайомтеся поза звичним колом.",
+          "scope": "virtual",
+          "map": 3,
+          "context": "Розмова двох різних світів",
+          "topic": {
+            "id": "oz:activity:debate-a-scientific-mystery",
+            "label": "Дискутувати про наукову загадку",
+            "href": "/uk/opportunities/explore-unusual-ideas/hear-me-out/#scene-d8a27a6178cda52e"
+          },
+          "identities": [
+            "nosy"
+          ],
+          "nodes": [
+            {
+              "id": "left",
+              "kind": "person",
+              "label": "Допитлива людина",
+              "x": 18,
+              "y": 24
+            },
+            {
+              "id": "right",
+              "kind": "person",
+              "label": "Морський біолог",
+              "x": 82,
+              "y": 23
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Наукова загадка",
+              "x": 50,
+              "y": 48,
+              "href": "/uk/opportunities/explore-unusual-ideas/hear-me-out/#scene-d8a27a6178cda52e"
+            },
+            {
+              "id": "result",
+              "kind": "opportunity",
+              "label": "Поговорити про позаземне життя",
+              "x": 50,
+              "y": 79
+            }
+          ],
+          "edges": [
+            {
+              "from": "left",
+              "to": "topic",
+              "label": "Привід іншої людини",
+              "state": "possible"
+            },
+            {
+              "from": "right",
+              "to": "topic",
+              "label": "Привід іншої людини",
+              "state": "possible"
+            },
+            {
+              "from": "topic",
+              "to": "result",
+              "label": "Разом",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "Хтось допомагає поглянути інакше.",
+            "detail": "Спільне запитання зводить в одній розмові дуже різні погляди.",
+            "href": "/uk/opportunities/explore-unusual-ideas/hear-me-out/#scene-d8a27a6178cda52e"
+          },
+          "notes": [
+            "Морський біолог, готовий посперечатися з вами про позаземне життя."
+          ],
+          "stages": [
+            {
+              "id": "start",
+              "label": "Один бік історії",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "Допитлива людина",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Наукова загадка",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/uk/opportunities/explore-unusual-ideas/hear-me-out/#scene-d8a27a6178cda52e"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "Привід іншої людини",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Привід звернутися до когось.",
+                "detail": "У вас є запитання, до якого у звичному колі ніяк не доходить розмова."
+              }
+            },
+            {
+              "id": "reveal",
+              "label": "Спільний привід",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "Допитлива людина",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "right",
+                  "kind": "person",
+                  "label": "Морський біолог",
+                  "x": 82,
+                  "y": 23
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Наукова загадка",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/uk/opportunities/explore-unusual-ideas/hear-me-out/#scene-d8a27a6178cda52e"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "Привід іншої людини",
+                  "state": "possible"
+                },
+                {
+                  "from": "right",
+                  "to": "topic",
+                  "label": "Привід іншої людини",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Знаходиться потрібна людина.",
+                "detail": "Той, хто вивчає життя океану, теж хоче почути це запитання."
+              }
+            },
+            {
+              "id": "opportunity",
+              "label": "Що стає можливим",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "Допитлива людина",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "right",
+                  "kind": "person",
+                  "label": "Морський біолог",
+                  "x": 82,
+                  "y": 23
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Наукова загадка",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/uk/opportunities/explore-unusual-ideas/hear-me-out/#scene-d8a27a6178cda52e"
+                },
+                {
+                  "id": "result",
+                  "kind": "opportunity",
+                  "label": "Поговорити про позаземне життя",
+                  "x": 50,
+                  "y": 79
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "Привід іншої людини",
+                  "state": "possible"
+                },
+                {
+                  "from": "right",
+                  "to": "topic",
+                  "label": "Привід іншої людини",
+                  "state": "possible"
+                },
+                {
+                  "from": "topic",
+                  "to": "result",
+                  "label": "Разом",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "Хтось допомагає поглянути інакше.",
+                "detail": "Спільне запитання зводить в одній розмові дуже різні погляди.",
+                "href": "/uk/opportunities/explore-unusual-ideas/hear-me-out/#scene-d8a27a6178cda52e"
+              }
+            }
+          ],
+          "source": {
+            "route": "/capabilities/",
+            "dom": "template[data-fold-template='2']",
+            "legacyQuestion": "Who might take you somewhere new?",
+            "legacyTitle": "Meet outside your familiar world.",
+            "legacyExplanation": "A new connection can bring a new way of thinking, not just another contact.",
+            "legacyExplore": "/interests/",
+            "legacyScenario": {
+              "id": "oz:activity:debate-a-scientific-mystery",
+              "href": "/opportunities/explore-unusual-ideas/hear-me-out/#scene-d8a27a6178cda52e",
+              "label": "A marine biologist willing to argue about alien life with you.",
+              "anchor": "scene-d8a27a6178cda52e"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "missing-piece",
+      "label": "Доповніть іншу сторону",
+      "headline": [
+        "Комусь потрібно",
+        "те, що ви пропонуєте."
+      ],
+      "skin": "connecting",
+      "description": "Під час запису на участь виберіть відповідну роль. Нехай зв’язок почнеться зі справжнього приводу.",
+      "explore": {
+        "href": "/uk/opportunities/",
+        "label": "Переглянути можливості"
+      },
+      "scenarios": [
+        {
+          "id": "missing-piece-illustration",
+          "label": "Одному потрібно. Інший пропонує.",
+          "scope": "local",
+          "map": 2,
+          "context": "Кімната, виконавець і слухачі",
+          "topic": {
+            "id": "oz:activity:play-a-tiny-living-room-concert",
+            "label": "Зіграти маленький квартирний концерт",
+            "href": "/uk/world-of-possibilities/arts-culture/#scene-92950f5cdcdfdb66"
+          },
+          "identities": [
+            "connecting"
+          ],
+          "nodes": [
+            {
+              "id": "left",
+              "kind": "person",
+              "label": "Людина, що хоче почути пісні",
+              "x": 18,
+              "y": 24
+            },
+            {
+              "id": "right",
+              "kind": "person",
+              "label": "Людина, що має пісні для слухачів",
+              "x": 82,
+              "y": 23
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Концерт у вітальні",
+              "x": 50,
+              "y": 48,
+              "href": "/uk/world-of-possibilities/arts-culture/#scene-92950f5cdcdfdb66"
+            },
+            {
+              "id": "result",
+              "kind": "opportunity",
+              "label": "Кімната повна слухачів",
+              "x": 50,
+              "y": 79
+            }
+          ],
+          "edges": [
+            {
+              "from": "left",
+              "to": "topic",
+              "label": "Привід іншої людини",
+              "state": "possible"
+            },
+            {
+              "from": "right",
+              "to": "topic",
+              "label": "Привід іншої людини",
+              "state": "possible"
+            },
+            {
+              "from": "topic",
+              "to": "result",
+              "label": "Разом",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "Невеличкий концерт може відбутися.",
+            "detail": "Виберіть відповідну роль, і разом ця можливість стане справою.",
+            "href": "/uk/world-of-possibilities/arts-culture/#scene-92950f5cdcdfdb66"
+          },
+          "notes": [
+            "Вітальня, повна людей, які прийшли послухати ваші пісні."
+          ],
+          "stages": [
+            {
+              "id": "start",
+              "label": "Один бік історії",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "Людина, що хоче почути пісні",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Концерт у вітальні",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/uk/world-of-possibilities/arts-culture/#scene-92950f5cdcdfdb66"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "Привід іншої людини",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Привід звернутися до когось.",
+                "detail": "Виберіть роль, що відповідає тому, чого шукаєте."
+              }
+            },
+            {
+              "id": "reveal",
+              "label": "Спільний привід",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "Людина, що хоче почути пісні",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "right",
+                  "kind": "person",
+                  "label": "Людина, що має пісні для слухачів",
+                  "x": 82,
+                  "y": 23
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Концерт у вітальні",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/uk/world-of-possibilities/arts-culture/#scene-92950f5cdcdfdb66"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "Привід іншої людини",
+                  "state": "possible"
+                },
+                {
+                  "from": "right",
+                  "to": "topic",
+                  "label": "Привід іншої людини",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Знаходиться потрібна людина.",
+                "detail": "Хтось інший записується з пропозицією, яка відповідає потребі."
+              }
+            },
+            {
+              "id": "opportunity",
+              "label": "Що стає можливим",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "Людина, що хоче почути пісні",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "right",
+                  "kind": "person",
+                  "label": "Людина, що має пісні для слухачів",
+                  "x": 82,
+                  "y": 23
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Концерт у вітальні",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/uk/world-of-possibilities/arts-culture/#scene-92950f5cdcdfdb66"
+                },
+                {
+                  "id": "result",
+                  "kind": "opportunity",
+                  "label": "Кімната повна слухачів",
+                  "x": 50,
+                  "y": 79
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "Привід іншої людини",
+                  "state": "possible"
+                },
+                {
+                  "from": "right",
+                  "to": "topic",
+                  "label": "Привід іншої людини",
+                  "state": "possible"
+                },
+                {
+                  "from": "topic",
+                  "to": "result",
+                  "label": "Разом",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "Невеличкий концерт може відбутися.",
+                "detail": "Виберіть відповідну роль, і разом ця можливість стане справою.",
+                "href": "/uk/world-of-possibilities/arts-culture/#scene-92950f5cdcdfdb66"
+              }
+            }
+          ],
+          "source": {
+            "route": "/capabilities/",
+            "dom": "template[data-fold-template='3']",
+            "legacyQuestion": "What if you are the missing piece?",
+            "legacyTitle": "A need on one side. An offer on the other.",
+            "legacyExplanation": "Choose the appropriate role when you enrol. Let a connection begin with a real reason.",
+            "legacyExplore": "/opportunities/",
+            "legacyScenario": {
+              "id": "oz:activity:play-a-tiny-living-room-concert",
+              "href": "/world-of-possibilities/arts-culture/#scene-92950f5cdcdfdb66",
+              "label": "A living room full of people who came to hear your songs.",
+              "anchor": "scene-92950f5cdcdfdb66"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "timing": {
+    "scenarioMs": 2000,
+    "propositionMs": 6000
+  }
+}

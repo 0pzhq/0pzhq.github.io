@@ -1,0 +1,653 @@
+{
+  "id": "moods",
+  "route": "/cs/moods/",
+  "label": "Nálady",
+  "propositions": [
+    {
+      "id": "different-response",
+      "label": "Stejný okamžik",
+      "headline": [
+        "Jeden klidný rozhovor.",
+        "Dva způsoby, jak to prožívat."
+      ],
+      "description": "Tentýž okamžik může každý prožít jinak.",
+      "skin": "nosy",
+      "explore": {
+        "href": "/cs/moods/#editorial-content",
+        "label": "Prozkoumej, co mění nálada"
+      },
+      "scenarios": [
+        {
+          "id": "nosy",
+          "label": "🔍Zvědavec",
+          "scope": "concept",
+          "map": 0,
+          "context": "Ve skupinovém chatu nastane ticho.",
+          "identities": [
+            "nosy"
+          ],
+          "nodes": [
+            {
+              "id": "moment",
+              "kind": "topic",
+              "label": "Klidná skupinová konverzace",
+              "x": 24,
+              "y": 52,
+              "detail": "Ve skupinovém chatu nastane ticho."
+            },
+            {
+              "id": "choice",
+              "kind": "persona",
+              "label": "Tvoje odpověď",
+              "x": 64,
+              "y": 29,
+              "detail": "Zeptej se, co se stalo",
+              "href": "/cs/moods/nosy/",
+              "identity": "nosy"
+            },
+            {
+              "id": "direction",
+              "kind": "possibility",
+              "label": "Zeptej se, co se stalo",
+              "x": 74,
+              "y": 74,
+              "detail": "Zvědavost je na začátku."
+            }
+          ],
+          "edges": [
+            {
+              "from": "moment",
+              "to": "choice",
+              "state": "possible"
+            },
+            {
+              "from": "choice",
+              "to": "direction",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Počkej, co mi uteklo? Povídej.",
+            "detail": "Zvědavost je na začátku.",
+            "href": "/cs/moods/nosy/"
+          },
+          "source": {
+            "html": "/moods/index.html [data-oz33-micro=\"mood\"]",
+            "option": "0",
+            "identity": "nosy",
+            "identityHref": "/moods/nosy/"
+          }
+        },
+        {
+          "id": "locked-in",
+          "label": "🎯Plné soustředění",
+          "scope": "concept",
+          "map": 1,
+          "context": "Ve skupinovém chatu nastane ticho.",
+          "identities": [
+            "locked-in"
+          ],
+          "nodes": [
+            {
+              "id": "moment",
+              "kind": "topic",
+              "label": "Klidná skupinová konverzace",
+              "x": 24,
+              "y": 52,
+              "detail": "Ve skupinovém chatu nastane ticho."
+            },
+            {
+              "id": "choice",
+              "kind": "persona",
+              "label": "Tvoje odpověď",
+              "x": 64,
+              "y": 29,
+              "detail": "Drž se svého zaměření",
+              "href": "/cs/moods/locked-in/",
+              "identity": "locked-in"
+            },
+            {
+              "id": "direction",
+              "kind": "possibility",
+              "label": "Drž se svého zaměření",
+              "x": 74,
+              "y": 74,
+              "detail": "Klid může být vítaná pauza."
+            }
+          ],
+          "edges": [
+            {
+              "from": "moment",
+              "to": "choice",
+              "state": "possible"
+            },
+            {
+              "from": "choice",
+              "to": "direction",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Výborně. Už žádné vyrušování.",
+            "detail": "Klid může být vítaná pauza.",
+            "href": "/cs/moods/locked-in/"
+          },
+          "source": {
+            "html": "/moods/index.html [data-oz33-micro=\"mood\"]",
+            "option": "1",
+            "identity": "locked-in",
+            "identityHref": "/moods/locked-in/"
+          }
+        }
+      ]
+    },
+    {
+      "id": "room-for-feeling",
+      "label": "Jaký je to pocit",
+      "headline": [
+        "Přines svůj den",
+        "který zrovna máš."
+      ],
+      "description": "Hrajte si, tvořte nebo jen seďte spolu podle toho, na co máš energii.",
+      "skin": "soft",
+      "explore": {
+        "href": "/cs/moods/#editorial-content",
+        "label": "Prohlédni si všechny připravené možnosti"
+      },
+      "scenarios": [
+        {
+          "id": "spark-1",
+          "label": "Vytvořit společně skladbu",
+          "scope": "concept",
+          "map": 0,
+          "context": "Náročný den",
+          "identities": [
+            "in-my-feels"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "Ty",
+              "x": 19,
+              "y": 32,
+              "detail": "Náročný den",
+              "identity": "in-my-feels"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Vytvořit společně skladbu",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Amake-a-track-together"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "Bubeník",
+              "x": 81,
+              "y": 32,
+              "detail": "Hudba může ten pocit unést"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Bubeník, který i ve tvém příšerném dni uslyší písničku.",
+            "href": "/app/?topic=oz%3Aactivity%3Amake-a-track-together"
+          },
+          "source": {
+            "html": "/moods/index.html#spark-1",
+            "topicId": "oz:activity:make-a-track-together",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Amake-a-track-together"
+          },
+          "topic": "oz:activity:make-a-track-together"
+        },
+        {
+          "id": "spark-2",
+          "label": "Strávit noc pod hvězdami",
+          "scope": "local",
+          "map": 1,
+          "context": "Stěny na tebe padají",
+          "identities": [
+            "itchy"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "Ty",
+              "x": 19,
+              "y": 32,
+              "detail": "Stěny na tebe padají",
+              "identity": "itchy"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Strávit noc pod hvězdami",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Aspend-a-night-under-the-stars"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "Další noční sova",
+              "x": 81,
+              "y": 32,
+              "detail": "Také chce změnit prostředí"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Někdo, s kým vyrazit z města, když na tebe padají stěny.",
+            "href": "/app/?topic=oz%3Aactivity%3Aspend-a-night-under-the-stars"
+          },
+          "source": {
+            "html": "/moods/index.html#spark-2",
+            "topicId": "oz:activity:spend-a-night-under-the-stars",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Aspend-a-night-under-the-stars"
+          },
+          "topic": "oz:activity:spend-a-night-under-the-stars"
+        },
+        {
+          "id": "spark-3",
+          "label": "Zkusit hrnčířství",
+          "scope": "local",
+          "map": 2,
+          "context": "Prostor udělat nepořádek",
+          "identities": [
+            "soft"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "Ty",
+              "x": 19,
+              "y": 32,
+              "detail": "Prostor udělat nepořádek",
+              "identity": "soft"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Zkusit hrnčířství",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Atry-pottery"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "Někdo další s hlínou",
+              "x": 81,
+              "y": 32,
+              "detail": "Vyhovuje pomalé tempo"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Hlína, společnost a možnost vyrobit něco nádherně křivého.",
+            "href": "/app/?topic=oz%3Aactivity%3Atry-pottery"
+          },
+          "source": {
+            "html": "/moods/index.html#spark-3",
+            "topicId": "oz:activity:try-pottery",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Atry-pottery"
+          },
+          "topic": "oz:activity:try-pottery"
+        },
+        {
+          "id": "spark-4",
+          "label": "Zahrát si neformální basketbal",
+          "scope": "local",
+          "map": 3,
+          "context": "Energie k využití",
+          "identities": [
+            "heated"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "Ty",
+              "x": 19,
+              "y": 32,
+              "detail": "Energie k využití",
+              "identity": "heated"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Zahrát si neformální basketbal",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Aplay-pickup-basketball"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "Další hráč",
+              "x": 81,
+              "y": 32,
+              "detail": "Chtějí celé hřiště"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Celé hřiště pro všechnu tu nevyužitou energii.",
+            "href": "/app/?topic=oz%3Aactivity%3Aplay-pickup-basketball"
+          },
+          "source": {
+            "html": "/moods/index.html#spark-4",
+            "topicId": "oz:activity:play-pickup-basketball",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Aplay-pickup-basketball"
+          },
+          "topic": "oz:activity:play-pickup-basketball"
+        }
+      ]
+    },
+    {
+      "id": "the-energy-you-bring",
+      "label": "Jiná energie",
+      "headline": [
+        "Změň náladu.",
+        "Změň podobu setkání."
+      ],
+      "description": "Topic dává důvod, proč tam být. Nálada druhému napoví, jaké by setkání mohlo být.",
+      "skin": "yolo",
+      "explore": {
+        "href": "/cs/moods/#editorial-content",
+        "label": "Prohlédni si všechny připravené možnosti"
+      },
+      "scenarios": [
+        {
+          "id": "spark-5",
+          "label": "Sdílet trapné ticho",
+          "scope": "local",
+          "map": 0,
+          "context": "Ticho je vítané",
+          "identities": [
+            "soft"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "Ty",
+              "x": 19,
+              "y": 32,
+              "detail": "Ticho je vítané",
+              "identity": "soft"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Sdílet trapné ticho",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Ashare-an-awkward-silence"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "Společnost na lavičce",
+              "x": 81,
+              "y": 32,
+              "detail": "Nechá ticho být"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Někdo na lavičce, kdo se nesnaží hned přerušit ticho.",
+            "href": "/app/?topic=oz%3Aactivity%3Ashare-an-awkward-silence"
+          },
+          "source": {
+            "html": "/moods/index.html#spark-5",
+            "topicId": "oz:activity:share-an-awkward-silence",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Ashare-an-awkward-silence"
+          },
+          "topic": "oz:activity:share-an-awkward-silence"
+        },
+        {
+          "id": "spark-6",
+          "label": "Představ mi filmový námět",
+          "scope": "concept",
+          "map": 1,
+          "context": "Příběh potřebuje publikum",
+          "identities": [
+            "delulu"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "Ty",
+              "x": 19,
+              "y": 32,
+              "detail": "Příběh potřebuje publikum",
+              "identity": "delulu"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Představ mi filmový námět",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Apitch-me-a-movie"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "Filmový nadšenec",
+              "x": 81,
+              "y": 32,
+              "detail": "Dá prostor prvnímu představení nápadu"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Diváci pro film, který sis vymyslel v autobusu.",
+            "href": "/app/?topic=oz%3Aactivity%3Apitch-me-a-movie"
+          },
+          "source": {
+            "html": "/moods/index.html#spark-6",
+            "topicId": "oz:activity:pitch-me-a-movie",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Apitch-me-a-movie"
+          },
+          "topic": "oz:activity:pitch-me-a-movie"
+        },
+        {
+          "id": "spark-7",
+          "label": "Renovovat starý nábytek",
+          "scope": "local",
+          "map": 2,
+          "context": "Práce, do které se ponoříš",
+          "identities": [
+            "locked-in"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "Ty",
+              "x": 19,
+              "y": 32,
+              "detail": "Práce, do které se ponoříš",
+              "identity": "locked-in"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Renovovat starý nábytek",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Arestore-old-furniture"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "Opravář nábytku",
+              "x": 81,
+              "y": 32,
+              "detail": "Rád věnuje práci celé odpoledne"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Dva lidé, jedna rozbitá židle a velmi uspokojivé odpoledne.",
+            "href": "/app/?topic=oz%3Aactivity%3Arestore-old-furniture"
+          },
+          "source": {
+            "html": "/moods/index.html#spark-7",
+            "topicId": "oz:activity:restore-old-furniture",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Arestore-old-furniture"
+          },
+          "topic": "oz:activity:restore-old-furniture"
+        },
+        {
+          "id": "spark-8",
+          "label": "Rozesměj mě",
+          "scope": "concept",
+          "map": 3,
+          "context": "Máš pohotovou odpověď",
+          "identities": [
+            "gremlin"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "Ty",
+              "x": 19,
+              "y": 32,
+              "detail": "Máš pohotovou odpověď",
+              "identity": "gremlin"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Rozesměj mě",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Amake-me-laugh"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "Někdo se stejným smyslem pro humor",
+              "x": 81,
+              "y": 32,
+              "detail": "Chytá rytmus"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Někdo, jehož smích tě hned ponoukne k další hlášce.",
+            "href": "/app/?topic=oz%3Aactivity%3Amake-me-laugh"
+          },
+          "source": {
+            "html": "/moods/index.html#spark-8",
+            "topicId": "oz:activity:make-me-laugh",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Amake-me-laugh"
+          },
+          "topic": "oz:activity:make-me-laugh"
+        }
+      ]
+    }
+  ],
+  "timing": {
+    "scenarioMs": 2000,
+    "propositionMs": 6000
+  }
+}

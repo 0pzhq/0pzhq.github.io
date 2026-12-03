@@ -9,6 +9,8 @@ const introductionResources = {
 };
 const isSharedPath = path => sharedShellPaths.includes(path) || Object.hasOwn(introductionResources,path);
 const staged = new Map(), acquiring = new Map(), snapshots = new Map(), pins = new Map();
+// OZ-WEBSITE-QUOTA-RECOVERY-001
+const quotaExceeded = error => error?.name === "QuotaExceededError";
 const virtual = /^\/_oz\/run\/(web|client)\/(\d{3,})(\/.*)$/;
 const delay = ms => AbortSignal.timeout(ms);
 const key = (name, version) => "/_oz/state/" + name + "/" + version;
@@ -26,7 +28,13 @@ async function bind(id, component, version) {
   if (!id) return;
   const path=documentPin(id,component);
   pins.set(path,version);
-  await remember(path,version);
+  try { await remember(path,version); }
+  catch(error) {
+    if (component!=="web" || !quotaExceeded(error)) throw error;
+    // Reclaim only records of closed website clients, never live pins or snapshots.
+    await prunePins("web");
+    await remember(path,version);
+  }
 }
 async function bound(id,name) {
   if (!id) return null;
@@ -65,7 +73,7 @@ async function snapshot(name,version) {
   return snapshots.get(tag);
 }
 // Read exact HTML bytes through the binary endpoint, outside HTML edge transforms.
-function rawPath(path) { return path === "/app/index.html" ? "/app/_host/index.bin" : path.endsWith(".html") ? "/_oz/raw" + path + ".bin" : path; }
+function rawPath(path) { return path === "/app/index.html" ? "/app/_host/index.bin" : path.endsWith("/index.html") ? path.slice(0, -"index.html".length) : path; }
 async function obtain(name,manifest,path,staging=false) {
   const details=manifest.files[path];
   if (!details) throw Error("Unknown resource "+path);
@@ -102,10 +110,16 @@ async function obtain(name,manifest,path,staging=false) {
     if (path.endsWith(".html")) headers.set("Content-Type", "text/html; charset=utf-8");
     headers.delete("Content-Encoding"); headers.delete("Content-Length");
     headers.set("Cache-Control","no-store");
-    await cache.put(id,new Response(bytes,{headers}));
+    try { await cache.put(id,new Response(bytes,{headers})); }
+    catch(error) {
+      if (name!=="web" || staging || !quotaExceeded(error)) throw error;
+      // All validation above still applies. Keep bytes only for these callers;
+      // a later request must fetch and validate again if storage remains full.
+      return {bytes,headers,cacheError:error};
+    }
   })();
   acquiring.set(id,task);
-  try {await task;} finally {acquiring.delete(id);}
+  try {return await task;} finally {acquiring.delete(id);}
 }
 async function stage(name) {
   if (staged.has(name)) return staged.get(name);
@@ -115,7 +129,14 @@ async function stage(name) {
     const committed=await stored(key(name,version));
     const candidate=committed || await inventory(name,meta);
     const queue=[...candidate.core];
-    async function next() { while (queue.length) await obtain(name,candidate,queue.pop(),true); }
+    async function next() {
+      while (queue.length) {
+        const transient=await obtain(name,candidate,queue.pop(),true);
+        // A staging call can join an existing lazy acquisition. It must not
+        // count an uncached response as a durably prepared core resource.
+        if (transient) throw transient.cacheError;
+      }
+    }
     await Promise.all(Array.from({length:6},next));
     if (!committed) {
       const confirmation=await published(name);
@@ -154,7 +175,8 @@ async function resource(name,version,path) {
 }
 async function fromSnapshot(name,manifest,path) {
   if (isSharedPath(path)) return shared(path);
-  await obtain(name,manifest,path);
+  const transient=await obtain(name,manifest,path);
+  if (transient) return new Response(transient.bytes,{headers:transient.headers});
   const resp=await (await caches.open(objectCache)).match(assetKey(name,manifest.files[path][0],path));
   if (!resp) throw Error("Missing cached resource "+path);
   // A synthetic response keeps the virtual module URL as import.meta.url for nested imports and workers.
@@ -200,12 +222,14 @@ async function shared(path) {
   }
   throw Error("Host contract resource missing "+path);
 }
-async function prunePins() {
+async function prunePins(component) {
   const live=new Set((await self.clients.matchAll({includeUncontrolled:true,type:"all"})).map(c=>c.id));
   const db=await caches.open(controlCache);
   for (const req of await db.keys()){
     const path=new URL(req.url).pathname;
-    if (path.startsWith("/_oz/windows/") && !live.has(path.split("/")[3])) {
+    if (path.startsWith("/_oz/windows/") && (!component || path.endsWith("/"+component)) && !live.has(path.split("/")[3])) {
+      // Quota recovery must also preserve clients that appeared after matchAll.
+      if (component && await self.clients.get(path.split("/")[3])) continue;
       await db.delete(req); pins.delete(path);
     }
   }
@@ -235,7 +259,7 @@ async function trimSnapshots() {
     for(const client of await self.clients.matchAll({includeUncontrolled:true,type:"all"})){
       const path=new URL(client.url).pathname, module=virtual.exec(path);
       if(module)retain.add(key(module[1],module[2]));
-      const worker=/^\/(?:app\/)?_oz\/workers\/(\d+)\//.exec(path);
+      const worker=/^\/_oz\/workers\/(\d+)\//.exec(path);
       if(worker)workerRevisions.add(worker[1]);
     }
     function keepFiles(name,files){
@@ -329,7 +353,7 @@ async function legacy(event,path) {
 async function deliver(event,url) {
   const path=url.pathname, match=virtual.exec(path);
   if (match) return resource(match[1],match[2],match[3]);
-  const worker=/^\/(?:app\/)?_oz\/workers\/(\d{3,})(\/app\/assets\/.*)$/.exec(path);
+  const worker=/^\/_oz\/workers\/(\d{3,})(\/app\/assets\/.*)$/.exec(path);
   if (worker) {
     const graph=await stored(key("workers",worker[1]));
     if(!graph?.files[worker[2]]) throw Error("Unknown network worker dependency");

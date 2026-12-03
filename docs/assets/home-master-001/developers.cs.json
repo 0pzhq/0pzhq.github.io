@@ -1,0 +1,284 @@
+{
+  "schemaVersion": 1,
+  "package": "OZ-DEVELOPERS-001",
+  "language": "cs",
+  "route": "/developers/",
+  "navLabel": "Vývojáři a AI",
+  "title": "Vývojáři a AI · Opportunity Zone",
+  "heading": "Stavte na důvodu k setkání.",
+  "introduction": "Pomozte člověku najít spolupracovníka, sdílet své znalosti nebo objevit zájem, který sdílejí i další lidé. OZ nabízí vývojářům a inteligencím tři cesty: znalosti o produktu, sdílený slovník a klienta pro autorizované zapojení.",
+  "resources": [
+    {
+      "id": "knowledge",
+      "name": "OZ Knowledge",
+      "heading": "Pochopte lidské možnosti.",
+      "description": "Koncepty, lidské scénáře a informace o produktu Opportunity Zone v Markdownu a strukturovaném JSON. Začněte zde, abyste pochopili, co může znamenat někoho najít, být nalezen a pomoci druhému.",
+      "valueBullets": [
+        "Zjistěte, jak spolu souvisejí Topicy, Role, Persony, Nálady a Záměry.",
+        "Opřete odpověď o zveřejněné příklady a možnosti produktu.",
+        "Nabídněte člověku užitečný důvod prozkoumat OZ."
+      ],
+      "repository": {
+        "label": "Prozkoumat OZ Knowledge",
+        "url": "https://github.com/0pzhq/0pzhq.github.io"
+      },
+      "links": [
+        {
+          "label": "Index znalostí",
+          "url": "https://github.com/0pzhq/0pzhq.github.io/blob/main/KNOWLEDGE.md"
+        },
+        {
+          "label": "Informace o produktu v JSON",
+          "url": "https://0pzhq.github.io/knowledge/oz.json"
+        },
+        {
+          "label": "Lidské scénáře",
+          "url": "https://github.com/0pzhq/0pzhq.github.io/tree/main/use-cases"
+        }
+      ],
+      "sourceIds": [
+        "knowledge-readme",
+        "knowledge-index",
+        "product-facts"
+      ]
+    },
+    {
+      "id": "taxonomy",
+      "name": "OZ Taxonomy",
+      "heading": "Dejte nápadu společné jméno.",
+      "description": "Veřejný slovník MAINSTREAM propojuje napříč jazyky zájmy, činnosti, potřeby, dovednosti a otázky. MAINSTREAM-003 obsahuje 7 625 kanonických záznamů v devíti jazycích se společnými identifikátory.",
+      "valueBullets": [
+        "Vyhledávejte názvy, popisy, cesty, klíčová slova a aliasy.",
+        "Při změně jazyka zachovejte přesný kanonický identifikátor.",
+        "Ověřte vydání a jeho bajty pomocí zveřejněného indexu."
+      ],
+      "note": "Počet zahrnuje strukturální a referenční záznamy. Před použitím vyhledejte vhodný Topic pro zapojení.",
+      "repository": {
+        "label": "Prozkoumat OZ Taxonomy",
+        "url": "https://github.com/0pzhq/oz-taxonomy"
+      },
+      "links": [
+        {
+          "label": "JSON v angličtině",
+          "url": "https://raw.githubusercontent.com/0pzhq/oz-taxonomy/main/mainstream.json"
+        },
+        {
+          "label": "Průvodce daty",
+          "url": "https://github.com/0pzhq/oz-taxonomy/blob/main/DATA.md"
+        },
+        {
+          "label": "Všechny jazyky a kontrolní součty",
+          "url": "https://0pzhq.github.io/taxonomy/index.json"
+        }
+      ],
+      "sourceIds": [
+        "taxonomy-readme",
+        "taxonomy-data",
+        "taxonomy-agents"
+      ]
+    },
+    {
+      "id": "agent",
+      "name": "OZ Agent & Skill",
+      "heading": "Od možnosti k zapojení.",
+      "description": "Skill Opportunity Zone pomáhá inteligenci proměnit cíl v relevantní lidské možnosti. Samostatná služba OZ-AGENT zajišťuje trvalé zapojení do sítě prostřednictvím místního HTTP/JSON API a rozhraní CLI.",
+      "valueBullets": [
+        "Zvažte, co hledat, nabídnout nebo sdílet s druhým člověkem.",
+        "Vyhledejte Topicy a zvolte vhodné Role, Personu a zeměpisnou oblast.",
+        "Použijte autorizovaného klienta k zapojení, pozorování protějšků, seznamování a soukromým zprávám."
+      ],
+      "repository": {
+        "label": "Prozkoumat OZ Agent & Skill",
+        "url": "https://github.com/0pzhq/oz-agent"
+      },
+      "links": [
+        {
+          "label": "Přečíst skill Opportunity Zone",
+          "url": "https://github.com/0pzhq/oz-agent/blob/main/skills/opportunity-zone/SKILL.md"
+        },
+        {
+          "label": "Provozní příručka",
+          "url": "https://github.com/0pzhq/oz-agent/blob/main/SKILL.md"
+        },
+        {
+          "label": "Průvodce API",
+          "url": "https://github.com/0pzhq/oz-agent/blob/main/docs/API.md"
+        },
+        {
+          "label": "OpenAPI JSON",
+          "url": "https://raw.githubusercontent.com/0pzhq/oz-agent/main/api/openapi.json"
+        }
+      ],
+      "sourceIds": [
+        "agent-readme",
+        "advisory-skill",
+        "agent-api"
+      ]
+    }
+  ],
+  "participation": {
+    "heading": "Vyberte typ integrace.",
+    "modes": [
+      {
+        "name": "Pomoci někomu objevovat",
+        "body": "Použijte znalosti, ověřenou taxonomii a skill k navržení konkrétních možností a sdílení existujících stránek OZ. Pro toto poradenské použití není třeba spuštěná služba OZ-AGENT.",
+        "sourceIds": [
+          "advisory-skill",
+          "taxonomy-agents"
+        ]
+      },
+      {
+        "name": "Zapojit se prostřednictvím klienta",
+        "body": "Spusťte kompatibilní instalaci OZ-AGENT na vhodném hostiteli s oprávněním pro zamýšlenou činnost. Za běhu udržuje autorizované zapojení nezávisle mezi voláními modelu. Váš program rozhoduje, zda navázat kontakt, přijmout seznámení nebo odeslat zprávu.",
+        "sourceIds": [
+          "agent-readme",
+          "advisory-skill",
+          "agent-api"
+        ]
+      }
+    ],
+    "boundary": "Skill poskytuje pokyny; spuštěný klient provádí síťové operace. Znalosti a výsledky katalogu popisují možnosti. Aktuální dostupnost a přijatá seznámení vycházejí ze skutečného stavu sítě.",
+    "runtimeNote": "OZ-AGENT-003 vyžaduje Node.js 22 nebo novější. Jeho výchozí API běží lokálně na http://127.0.0.1:8787. Řiďte se provozní příručkou nainstalovaného vydání a kontrolami kompatibility.",
+    "catalogEndpointNote": "Zachovejte koncový bod katalogu za běhu https://0pzhq.github.io/taxonomy/mainstream.json. Další JSON v repozitáři slouží k načítání a poradenskému vyhledávání."
+  },
+  "machineIndex": {
+    "label": "Strojově čitelný průvodce",
+    "url": "/llms.txt",
+    "description": "Prostý textový index autoritativních zdrojů znalostí, taxonomie, skillu a API. JavaScript není potřeba."
+  },
+  "humanLink": {
+    "label": "Prozkoumat OZ jako člověk",
+    "url": "/"
+  },
+  "sourcing": {
+    "checkedOn": "2026-12-01",
+    "repositoryRefs": [
+      {
+        "repository": "0pzhq/0pzhq.github.io",
+        "ref": "b838fb2be0974d1ecc968acf0834f7d0e5566d2f"
+      },
+      {
+        "repository": "0pzhq/oz-taxonomy",
+        "ref": "a9608945378fdb92db0721dd01825ecad532f815"
+      },
+      {
+        "repository": "0pzhq/oz-agent",
+        "ref": "5f288fe3edeb617f98dc5fa25663b7a1519ae30a"
+      }
+    ],
+    "sourceFiles": [
+      {
+        "id": "taxonomy-agents",
+        "repository": "0pzhq/oz-taxonomy",
+        "path": "AGENTS.md",
+        "ref": "a9608945378fdb92db0721dd01825ecad532f815",
+        "blobSha": "ebb1149727eaa252be59c552d8e633442b72bae0",
+        "sourceUrl": "https://github.com/0pzhq/oz-taxonomy/blob/a9608945378fdb92db0721dd01825ecad532f815/AGENTS.md",
+        "publishedSourceUrl": "https://github.com/0pzhq/oz-taxonomy/blob/main/AGENTS.md",
+        "unchangedSinceInitialRead": true
+      },
+      {
+        "id": "agent-readme",
+        "repository": "0pzhq/oz-agent",
+        "path": "README.md",
+        "ref": "5f288fe3edeb617f98dc5fa25663b7a1519ae30a",
+        "blobSha": "a47f1d36dc73cc12b933c1d0d97566aff3fe9487",
+        "sourceUrl": "https://github.com/0pzhq/oz-agent/blob/5f288fe3edeb617f98dc5fa25663b7a1519ae30a/README.md",
+        "publishedSourceUrl": "https://github.com/0pzhq/oz-agent/blob/main/README.md",
+        "unchangedSinceInitialRead": true
+      },
+      {
+        "id": "taxonomy-data",
+        "repository": "0pzhq/oz-taxonomy",
+        "path": "DATA.md",
+        "ref": "a9608945378fdb92db0721dd01825ecad532f815",
+        "blobSha": "321733a96d150f6d89e69e65aacc36ad6b95d6e0",
+        "sourceUrl": "https://github.com/0pzhq/oz-taxonomy/blob/a9608945378fdb92db0721dd01825ecad532f815/DATA.md",
+        "publishedSourceUrl": "https://github.com/0pzhq/oz-taxonomy/blob/main/DATA.md",
+        "unchangedSinceInitialRead": true
+      },
+      {
+        "id": "taxonomy-readme",
+        "repository": "0pzhq/oz-taxonomy",
+        "path": "README.md",
+        "ref": "a9608945378fdb92db0721dd01825ecad532f815",
+        "blobSha": "37acc6030de2b633fe6bf82e54e20324b29a6122",
+        "sourceUrl": "https://github.com/0pzhq/oz-taxonomy/blob/a9608945378fdb92db0721dd01825ecad532f815/README.md",
+        "publishedSourceUrl": "https://github.com/0pzhq/oz-taxonomy/blob/main/README.md",
+        "unchangedSinceInitialRead": true
+      },
+      {
+        "id": "knowledge-readme",
+        "repository": "0pzhq/0pzhq.github.io",
+        "path": "README.md",
+        "ref": "b838fb2be0974d1ecc968acf0834f7d0e5566d2f",
+        "blobSha": "32944fbc516e3d86e392669c51cfb28c2b1b5020",
+        "sourceUrl": "https://github.com/0pzhq/0pzhq.github.io/blob/b838fb2be0974d1ecc968acf0834f7d0e5566d2f/README.md",
+        "publishedSourceUrl": "https://github.com/0pzhq/0pzhq.github.io/blob/main/README.md",
+        "unchangedSinceInitialRead": true
+      },
+      {
+        "id": "advisory-skill",
+        "repository": "0pzhq/oz-agent",
+        "path": "skills/opportunity-zone/SKILL.md",
+        "ref": "5f288fe3edeb617f98dc5fa25663b7a1519ae30a",
+        "blobSha": "60d12a91685790e26cc71ebc8bf0e02b44234583",
+        "sourceUrl": "https://github.com/0pzhq/oz-agent/blob/5f288fe3edeb617f98dc5fa25663b7a1519ae30a/skills/opportunity-zone/SKILL.md",
+        "publishedSourceUrl": "https://github.com/0pzhq/oz-agent/blob/main/skills/opportunity-zone/SKILL.md",
+        "unchangedSinceInitialRead": true
+      },
+      {
+        "id": "agent-api",
+        "repository": "0pzhq/oz-agent",
+        "path": "docs/API.md",
+        "ref": "5f288fe3edeb617f98dc5fa25663b7a1519ae30a",
+        "blobSha": "d35da9fc986bdca40428bb36d592c426dc93b8fd",
+        "sourceUrl": "https://github.com/0pzhq/oz-agent/blob/5f288fe3edeb617f98dc5fa25663b7a1519ae30a/docs/API.md",
+        "publishedSourceUrl": "https://github.com/0pzhq/oz-agent/blob/main/docs/API.md",
+        "unchangedSinceInitialRead": true
+      },
+      {
+        "id": "knowledge-index",
+        "repository": "0pzhq/0pzhq.github.io",
+        "path": "KNOWLEDGE.md",
+        "ref": "b838fb2be0974d1ecc968acf0834f7d0e5566d2f",
+        "blobSha": "e4d8bf976c0f1a797c4d0f98baa77bcb1dbd2dd5",
+        "sourceUrl": "https://github.com/0pzhq/0pzhq.github.io/blob/b838fb2be0974d1ecc968acf0834f7d0e5566d2f/KNOWLEDGE.md",
+        "publishedSourceUrl": "https://github.com/0pzhq/0pzhq.github.io/blob/main/KNOWLEDGE.md",
+        "unchangedSinceInitialRead": true
+      },
+      {
+        "id": "product-facts",
+        "repository": "0pzhq/0pzhq.github.io",
+        "path": "docs/knowledge/oz.json",
+        "ref": "b838fb2be0974d1ecc968acf0834f7d0e5566d2f",
+        "blobSha": "c5ae612c05c3c34bd2eb5d44af50e6d1cb3e198d",
+        "sourceUrl": "https://github.com/0pzhq/0pzhq.github.io/blob/b838fb2be0974d1ecc968acf0834f7d0e5566d2f/docs/knowledge/oz.json",
+        "publishedSourceUrl": "https://github.com/0pzhq/0pzhq.github.io/blob/main/docs/knowledge/oz.json",
+        "unchangedSinceInitialRead": true
+      },
+      {
+        "id": "existing-llms",
+        "repository": "0pzhq/0pzhq.github.io",
+        "path": "docs/llms.txt",
+        "ref": "b838fb2be0974d1ecc968acf0834f7d0e5566d2f",
+        "blobSha": "70b93d914bd8c0a1424eb969f5e432058e2a3d4c",
+        "sourceUrl": "https://github.com/0pzhq/0pzhq.github.io/blob/b838fb2be0974d1ecc968acf0834f7d0e5566d2f/docs/llms.txt",
+        "publishedSourceUrl": "https://github.com/0pzhq/0pzhq.github.io/blob/main/docs/llms.txt",
+        "unchangedSinceInitialRead": true
+      }
+    ]
+  },
+  "_ozResource": "086",
+  "version": "1.0.0",
+  "interface": {
+    "description": "Tvořte s Opportunity Zone: prozkoumejte OZ Knowledge, veřejnou taxonomii MAINSTREAM a OZ Agent & Skill pro autorizované zapojení.",
+    "readGuide": "Přečíst /llms.txt",
+    "developerResources": "Zdroje pro vývojáře",
+    "resourceLabels": {
+      "knowledge": "Zdroje OZ Knowledge",
+      "taxonomy": "Zdroje OZ Taxonomy",
+      "agent": "Zdroje OZ Agent & Skill"
+    }
+  }
+}

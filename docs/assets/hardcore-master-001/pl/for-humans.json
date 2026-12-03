@@ -1,0 +1,1088 @@
+{
+  "id": "for-humans",
+  "route": "/pl/for-humans/",
+  "label": "Dla ludzi",
+  "propositions": [
+    {
+      "id": "look-around",
+      "label": "Najpierw się rozejrzyj",
+      "headline": [
+        "Zobacz, kto tam jest.",
+        "Zdecyduj później."
+      ],
+      "skin": "nosy",
+      "description": "Otwórz aplikację w przeglądarce i odkrywaj. Nie musisz zakładać nowego konta.",
+      "explore": {
+        "href": "/pl/for-humans/just-enter/",
+        "label": "Spróbuj odkrywać OZ"
+      },
+      "scenarios": [
+        {
+          "id": "look-around-illustration",
+          "label": "Zobacz, co jest dostępne, zanim się zdecydujesz.",
+          "scope": "concept",
+          "map": 0,
+          "context": "Odkrywanie w przeglądarce przed udziałem",
+          "topic": {
+            "id": "oz:activity:make-me-laugh",
+            "label": "Rozśmiesz mnie",
+            "href": "/pl/world-of-possibilities/people-relationships/meet-for-coffee/#scene-3977b2a326677cd4"
+          },
+          "identities": [],
+          "nodes": [
+            {
+              "id": "visitor",
+              "kind": "person",
+              "label": "Ty podczas przeglądania",
+              "x": 18,
+              "y": 34
+            },
+            {
+              "id": "browser",
+              "kind": "step",
+              "label": "OZ w przeglądarce",
+              "x": 50,
+              "y": 23
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Rozśmiesz mnie",
+              "x": 75,
+              "y": 43,
+              "href": "/pl/world-of-possibilities/people-relationships/meet-for-coffee/#scene-3977b2a326677cd4"
+            },
+            {
+              "id": "connection",
+              "kind": "opportunity",
+              "label": "Śmiech przy kawie",
+              "x": 56,
+              "y": 76
+            }
+          ],
+          "edges": [
+            {
+              "from": "visitor",
+              "to": "browser",
+              "label": "Otwórz",
+              "state": "possible"
+            },
+            {
+              "from": "browser",
+              "to": "topic",
+              "label": "Odkryj",
+              "state": "possible"
+            },
+            {
+              "from": "topic",
+              "to": "connection",
+              "label": "Powód, by się spotkać",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "Kawa i śmiech.",
+            "detail": "Możesz się najpierw rozejrzeć i zdecydować, czy wziąć udział.",
+            "href": "/pl/world-of-possibilities/people-relationships/meet-for-coffee/#scene-3977b2a326677cd4"
+          },
+          "notes": [
+            "Ktoś, kto zaczyna się śmiać, zanim skończysz opowiadać kiepski dowcip."
+          ],
+          "stages": [
+            {
+              "id": "open",
+              "label": "Otwórz OZ",
+              "nodes": [
+                {
+                  "id": "visitor",
+                  "kind": "person",
+                  "label": "Ty podczas przeglądania",
+                  "x": 18,
+                  "y": 34
+                },
+                {
+                  "id": "browser",
+                  "kind": "step",
+                  "label": "OZ w przeglądarce",
+                  "x": 50,
+                  "y": 23
+                }
+              ],
+              "edges": [
+                {
+                  "from": "visitor",
+                  "to": "browser",
+                  "label": "Otwórz",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Rozejrzyj się.",
+                "detail": "Zacznij w przeglądarce bez zakładania nowego konta."
+              }
+            },
+            {
+              "id": "notice",
+              "label": "Zauważ aktywność",
+              "nodes": [
+                {
+                  "id": "visitor",
+                  "kind": "person",
+                  "label": "Ty podczas przeglądania",
+                  "x": 18,
+                  "y": 34
+                },
+                {
+                  "id": "browser",
+                  "kind": "step",
+                  "label": "OZ w przeglądarce",
+                  "x": 50,
+                  "y": 23
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Rozśmiesz mnie",
+                  "x": 75,
+                  "y": 43,
+                  "href": "/pl/world-of-possibilities/people-relationships/meet-for-coffee/#scene-3977b2a326677cd4"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "visitor",
+                  "to": "browser",
+                  "label": "Otwórz",
+                  "state": "possible"
+                },
+                {
+                  "from": "browser",
+                  "to": "topic",
+                  "label": "Odkryj",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Zobacz, co do ciebie pasuje.",
+                "detail": "Zwyczajne zainteresowanie daje punkt wyjścia."
+              }
+            },
+            {
+              "id": "decide",
+              "label": "Zdecyduj, czy chcesz dołączyć",
+              "nodes": [
+                {
+                  "id": "visitor",
+                  "kind": "person",
+                  "label": "Ty podczas przeglądania",
+                  "x": 18,
+                  "y": 34
+                },
+                {
+                  "id": "browser",
+                  "kind": "step",
+                  "label": "OZ w przeglądarce",
+                  "x": 50,
+                  "y": 23
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Rozśmiesz mnie",
+                  "x": 75,
+                  "y": 43,
+                  "href": "/pl/world-of-possibilities/people-relationships/meet-for-coffee/#scene-3977b2a326677cd4"
+                },
+                {
+                  "id": "connection",
+                  "kind": "opportunity",
+                  "label": "Śmiech przy kawie",
+                  "x": 56,
+                  "y": 76
+                }
+              ],
+              "edges": [
+                {
+                  "from": "visitor",
+                  "to": "browser",
+                  "label": "Otwórz",
+                  "state": "possible"
+                },
+                {
+                  "from": "browser",
+                  "to": "topic",
+                  "label": "Odkryj",
+                  "state": "possible"
+                },
+                {
+                  "from": "topic",
+                  "to": "connection",
+                  "label": "Powód, by się spotkać",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "Kawa i śmiech.",
+                "detail": "Możesz się najpierw rozejrzeć i zdecydować, czy wziąć udział.",
+                "href": "/pl/world-of-possibilities/people-relationships/meet-for-coffee/#scene-3977b2a326677cd4"
+              }
+            }
+          ],
+          "source": {
+            "route": "/for-humans/",
+            "dom": "template[data-fold-template='0']",
+            "legacyQuestion": "Want to just look around?",
+            "legacyTitle": "See what is there before making a commitment.",
+            "legacyExplanation": "Open the application in your browser and explore. No new account to open.",
+            "legacyExplore": "/for-humans/just-enter/",
+            "legacyScenario": {
+              "id": "oz:activity:make-me-laugh",
+              "href": "/world-of-possibilities/people-relationships/meet-for-coffee/#scene-3977b2a326677cd4",
+              "label": "Someone whose laugh starts before you finish the terrible joke.",
+              "anchor": "scene-3977b2a326677cd4"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "many-sides",
+      "label": "Zrób miejsce na różne strony",
+      "headline": [
+        "Różne części ciebie.",
+        "Inne towarzystwo."
+      ],
+      "skin": "connecting",
+      "description": "Używaj różnych Person dla różnych zainteresowań i znajomości.",
+      "explore": {
+        "href": "/pl/for-humans/your-own-worlds/",
+        "label": "Poznaj Persony"
+      },
+      "scenarios": [
+        {
+          "id": "many-sides-illustration",
+          "label": "Zachowaj aktywną więcej niż jedną stronę życia.",
+          "scope": "concept",
+          "map": 1,
+          "context": "Wybierz, która Persona pojawi się przy filmie",
+          "topic": {
+            "id": "oz:activity:watch-a-terrible-movie",
+            "label": "Obejrzeć fatalny film",
+            "href": "/pl/opportunities/find-your-people/#scene-12a65ca982669fbe"
+          },
+          "identities": [
+            "connecting"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "person",
+              "label": "Jeden człowiek",
+              "x": 50,
+              "y": 14
+            },
+            {
+              "id": "active",
+              "kind": "persona",
+              "label": "Persona filmowa",
+              "x": 22,
+              "y": 48
+            },
+            {
+              "id": "other",
+              "kind": "persona",
+              "label": "Inna strona ciebie",
+              "x": 79,
+              "y": 47
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Fatalny film",
+              "x": 24,
+              "y": 80,
+              "href": "/pl/opportunities/find-your-people/#scene-12a65ca982669fbe"
+            },
+            {
+              "id": "peer",
+              "kind": "person",
+              "label": "Jedna potencjalna osoba do kontaktu",
+              "x": 76,
+              "y": 81
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "active",
+              "label": "Twój wybór",
+              "state": "match"
+            },
+            {
+              "from": "you",
+              "to": "other",
+              "label": "Odrębny kontekst",
+              "state": "possible"
+            },
+            {
+              "from": "active",
+              "to": "topic",
+              "label": "To, czym się dzielisz",
+              "state": "match"
+            },
+            {
+              "from": "topic",
+              "to": "peer",
+              "label": "Wspólny powód",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "Towarzystwo do filmu.",
+            "detail": "Ktoś chce obejrzeć film, którego twoi znajomi nie chcą już oglądać.",
+            "href": "/pl/opportunities/find-your-people/#scene-12a65ca982669fbe"
+          },
+          "notes": [
+            "Towarzysz seansu filmu, którego Twoi znajomi nie chcą oglądać ponownie."
+          ],
+          "stages": [
+            {
+              "id": "choose",
+              "label": "Wybierz Personę",
+              "nodes": [
+                {
+                  "id": "you",
+                  "kind": "person",
+                  "label": "Jeden człowiek",
+                  "x": 50,
+                  "y": 14
+                },
+                {
+                  "id": "active",
+                  "kind": "persona",
+                  "label": "Persona filmowa",
+                  "x": 22,
+                  "y": 48
+                },
+                {
+                  "id": "other",
+                  "kind": "persona",
+                  "label": "Inna strona ciebie",
+                  "x": 79,
+                  "y": 47
+                }
+              ],
+              "edges": [
+                {
+                  "from": "you",
+                  "to": "active",
+                  "label": "Twój wybór",
+                  "state": "match"
+                },
+                {
+                  "from": "you",
+                  "to": "other",
+                  "label": "Odrębny kontekst",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Jeden człowiek, odrębne konteksty.",
+                "detail": "Wybierz Personę pasującą do tego spotkania."
+              }
+            },
+            {
+              "id": "share",
+              "label": "Wybierz, czym się podzielisz",
+              "nodes": [
+                {
+                  "id": "you",
+                  "kind": "person",
+                  "label": "Jeden człowiek",
+                  "x": 50,
+                  "y": 14
+                },
+                {
+                  "id": "active",
+                  "kind": "persona",
+                  "label": "Persona filmowa",
+                  "x": 22,
+                  "y": 48
+                },
+                {
+                  "id": "other",
+                  "kind": "persona",
+                  "label": "Inna strona ciebie",
+                  "x": 79,
+                  "y": 47
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Fatalny film",
+                  "x": 24,
+                  "y": 80,
+                  "href": "/pl/opportunities/find-your-people/#scene-12a65ca982669fbe"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "you",
+                  "to": "active",
+                  "label": "Twój wybór",
+                  "state": "match"
+                },
+                {
+                  "from": "you",
+                  "to": "other",
+                  "label": "Odrębny kontekst",
+                  "state": "possible"
+                },
+                {
+                  "from": "active",
+                  "to": "topic",
+                  "label": "To, czym się dzielisz",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "Trzymaj się tego, co istotne.",
+                "detail": "Podziel się kontekstem pasującym do tego spotkania."
+              }
+            },
+            {
+              "id": "meet",
+              "label": "Powód, by się spotkać",
+              "nodes": [
+                {
+                  "id": "you",
+                  "kind": "person",
+                  "label": "Jeden człowiek",
+                  "x": 50,
+                  "y": 14
+                },
+                {
+                  "id": "active",
+                  "kind": "persona",
+                  "label": "Persona filmowa",
+                  "x": 22,
+                  "y": 48
+                },
+                {
+                  "id": "other",
+                  "kind": "persona",
+                  "label": "Inna strona ciebie",
+                  "x": 79,
+                  "y": 47
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Fatalny film",
+                  "x": 24,
+                  "y": 80,
+                  "href": "/pl/opportunities/find-your-people/#scene-12a65ca982669fbe"
+                },
+                {
+                  "id": "peer",
+                  "kind": "person",
+                  "label": "Jedna potencjalna osoba do kontaktu",
+                  "x": 76,
+                  "y": 81
+                }
+              ],
+              "edges": [
+                {
+                  "from": "you",
+                  "to": "active",
+                  "label": "Twój wybór",
+                  "state": "match"
+                },
+                {
+                  "from": "you",
+                  "to": "other",
+                  "label": "Odrębny kontekst",
+                  "state": "possible"
+                },
+                {
+                  "from": "active",
+                  "to": "topic",
+                  "label": "To, czym się dzielisz",
+                  "state": "match"
+                },
+                {
+                  "from": "topic",
+                  "to": "peer",
+                  "label": "Wspólny powód",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "Towarzystwo do filmu.",
+                "detail": "Ktoś chce obejrzeć film, którego twoi znajomi nie chcą już oglądać.",
+                "href": "/pl/opportunities/find-your-people/#scene-12a65ca982669fbe"
+              }
+            }
+          ],
+          "source": {
+            "route": "/for-humans/",
+            "dom": "template[data-fold-template='1']",
+            "legacyQuestion": "Who do you want to be?",
+            "legacyTitle": "Keep more than one side of your life active.",
+            "legacyExplanation": "Use different Personas for different interests and connections.",
+            "legacyExplore": "/for-humans/your-own-worlds/",
+            "legacyScenario": {
+              "id": "oz:activity:watch-a-terrible-movie",
+              "href": "/opportunities/find-your-people/#scene-12a65ca982669fbe",
+              "label": "A companion for the film your friends refuse to watch again.",
+              "anchor": "scene-12a65ca982669fbe"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "something-to-do",
+      "label": "Znajdź coś do zrobienia",
+      "headline": [
+        "Wolny wieczór.",
+        "Lepsze towarzystwo."
+      ],
+      "skin": "exploring",
+      "description": "Znajdź pytanie, aktywność lub kogoś, kto chce się bawić.",
+      "explore": {
+        "href": "/pl/for-humans/something-to-do/",
+        "label": "Znajdź coś do zrobienia"
+      },
+      "scenarios": [
+        {
+          "id": "something-to-do-illustration",
+          "label": "Lepszy sposób na wolny wieczór.",
+          "scope": "local",
+          "map": 0,
+          "context": "Wieczór z powodem, żeby się spotkać",
+          "topic": {
+            "id": "oz:activity:brew-coffee-together",
+            "label": "Parzyć razem kawę",
+            "href": "/pl/world-of-possibilities/food-drink/#scene-51f2acd9b964abd3"
+          },
+          "identities": [],
+          "nodes": [
+            {
+              "id": "left",
+              "kind": "person",
+              "label": "Ty, dziś z wolnym wieczorem",
+              "x": 18,
+              "y": 24
+            },
+            {
+              "id": "right",
+              "kind": "person",
+              "label": "Miłośnik kawy",
+              "x": 82,
+              "y": 23
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Zaparzcie razem kawę",
+              "x": 50,
+              "y": 48,
+              "href": "/pl/world-of-possibilities/food-drink/#scene-51f2acd9b964abd3"
+            },
+            {
+              "id": "result",
+              "kind": "opportunity",
+              "label": "Porównajcie napary",
+              "x": 50,
+              "y": 79
+            }
+          ],
+          "edges": [
+            {
+              "from": "left",
+              "to": "topic",
+              "label": "Ich powód",
+              "state": "possible"
+            },
+            {
+              "from": "right",
+              "to": "topic",
+              "label": "Ich powód",
+              "state": "possible"
+            },
+            {
+              "from": "topic",
+              "to": "result",
+              "label": "Razem",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "Tu zaczyna się lepszy wieczór.",
+            "detail": "Wybierz zajęcie, które naprawdę spodoba wam się razem.",
+            "href": "/pl/world-of-possibilities/food-drink/#scene-51f2acd9b964abd3"
+          },
+          "notes": [
+            "Pasjonat kawy, który pozwoli Ci poczuć różnicę."
+          ],
+          "stages": [
+            {
+              "id": "start",
+              "label": "Jedna strona historii",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "Ty, dziś z wolnym wieczorem",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Zaparzcie razem kawę",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/pl/world-of-possibilities/food-drink/#scene-51f2acd9b964abd3"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "Ich powód",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Powód, by się odezwać.",
+                "detail": "Szukaj aktywności, pytania lub zaproszenia do gry."
+              }
+            },
+            {
+              "id": "reveal",
+              "label": "Pasujący powód",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "Ty, dziś z wolnym wieczorem",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "right",
+                  "kind": "person",
+                  "label": "Miłośnik kawy",
+                  "x": 82,
+                  "y": 23
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Zaparzcie razem kawę",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/pl/world-of-possibilities/food-drink/#scene-51f2acd9b964abd3"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "Ich powód",
+                  "state": "possible"
+                },
+                {
+                  "from": "right",
+                  "to": "topic",
+                  "label": "Ich powód",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Pasuje inna osoba.",
+                "detail": "Pasjonat może pokazać, co sprawia, że jeden napar smakuje inaczej."
+              }
+            },
+            {
+              "id": "opportunity",
+              "label": "Co staje się możliwe",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "Ty, dziś z wolnym wieczorem",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "right",
+                  "kind": "person",
+                  "label": "Miłośnik kawy",
+                  "x": 82,
+                  "y": 23
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Zaparzcie razem kawę",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/pl/world-of-possibilities/food-drink/#scene-51f2acd9b964abd3"
+                },
+                {
+                  "id": "result",
+                  "kind": "opportunity",
+                  "label": "Porównajcie napary",
+                  "x": 50,
+                  "y": 79
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "Ich powód",
+                  "state": "possible"
+                },
+                {
+                  "from": "right",
+                  "to": "topic",
+                  "label": "Ich powód",
+                  "state": "possible"
+                },
+                {
+                  "from": "topic",
+                  "to": "result",
+                  "label": "Razem",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "Tu zaczyna się lepszy wieczór.",
+                "detail": "Wybierz zajęcie, które naprawdę spodoba wam się razem.",
+                "href": "/pl/world-of-possibilities/food-drink/#scene-51f2acd9b964abd3"
+              }
+            }
+          ],
+          "source": {
+            "route": "/for-humans/",
+            "dom": "template[data-fold-template='2']",
+            "legacyQuestion": "Ready to meet?",
+            "legacyTitle": "A better way to spend a spare evening.",
+            "legacyExplanation": "Find a question, an activity or somebody who wants to play.",
+            "legacyExplore": "/for-humans/something-to-do/",
+            "legacyScenario": {
+              "id": "oz:activity:brew-coffee-together",
+              "href": "/world-of-possibilities/food-drink/#scene-51f2acd9b964abd3",
+              "label": "A coffee obsessive who lets you taste the difference.",
+              "anchor": "scene-51f2acd9b964abd3"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "your-choice",
+      "label": "Dziel się na swoich warunkach",
+      "headline": [
+        "Pokaż tę stronę",
+        "która tu pasuje."
+      ],
+      "skin": "soft",
+      "description": "Zdecyduj, która Persona i które informacje są istotne dla danego spotkania.",
+      "explore": {
+        "href": "/pl/for-humans/your-choice/",
+        "label": "Sprawdź, czym się dzielisz"
+      },
+      "scenarios": [
+        {
+          "id": "your-choice-illustration",
+          "label": "Zacznij, bez opowiadania światu wszystkiego.",
+          "scope": "concept",
+          "map": 0,
+          "context": "Wybierz to, co ma znaczenie na tym spotkaniu",
+          "topic": {
+            "id": "oz:activity:share-an-awkward-silence",
+            "label": "Dzielić niezręczną ciszę",
+            "href": "/pl/opportunities/feel-good-together/quiet-company/#scene-223a5cb5f33c4cdd"
+          },
+          "identities": [
+            "soft"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "person",
+              "label": "Jeden człowiek",
+              "x": 50,
+              "y": 14
+            },
+            {
+              "id": "active",
+              "kind": "persona",
+              "label": "Persona spokojnego towarzystwa",
+              "x": 22,
+              "y": 48
+            },
+            {
+              "id": "other",
+              "kind": "persona",
+              "label": "Inna strona ciebie",
+              "x": 79,
+              "y": 47
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Spokojne towarzystwo",
+              "x": 24,
+              "y": 80,
+              "href": "/pl/opportunities/feel-good-together/quiet-company/#scene-223a5cb5f33c4cdd"
+            },
+            {
+              "id": "peer",
+              "kind": "person",
+              "label": "Jedna potencjalna osoba do kontaktu",
+              "x": 76,
+              "y": 81
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "active",
+              "label": "Twój wybór",
+              "state": "match"
+            },
+            {
+              "from": "you",
+              "to": "other",
+              "label": "Odrębny kontekst",
+              "state": "possible"
+            },
+            {
+              "from": "active",
+              "to": "topic",
+              "label": "To, czym się dzielisz",
+              "state": "match"
+            },
+            {
+              "from": "topic",
+              "to": "peer",
+              "label": "Wspólny powód",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "Przyjemna cisza.",
+            "detail": "Poznaj kogoś, kto nie będzie się spieszyć, by wypełnić ciszę.",
+            "href": "/pl/opportunities/feel-good-together/quiet-company/#scene-223a5cb5f33c4cdd"
+          },
+          "notes": [
+            "Osoba, która nie spieszy się, by wypełnić ciszę."
+          ],
+          "stages": [
+            {
+              "id": "choose",
+              "label": "Wybierz Personę",
+              "nodes": [
+                {
+                  "id": "you",
+                  "kind": "person",
+                  "label": "Jeden człowiek",
+                  "x": 50,
+                  "y": 14
+                },
+                {
+                  "id": "active",
+                  "kind": "persona",
+                  "label": "Persona spokojnego towarzystwa",
+                  "x": 22,
+                  "y": 48
+                },
+                {
+                  "id": "other",
+                  "kind": "persona",
+                  "label": "Inna strona ciebie",
+                  "x": 79,
+                  "y": 47
+                }
+              ],
+              "edges": [
+                {
+                  "from": "you",
+                  "to": "active",
+                  "label": "Twój wybór",
+                  "state": "match"
+                },
+                {
+                  "from": "you",
+                  "to": "other",
+                  "label": "Odrębny kontekst",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "Jeden człowiek, odrębne konteksty.",
+                "detail": "Wybierz Personę pasującą do tego spotkania."
+              }
+            },
+            {
+              "id": "share",
+              "label": "Wybierz, czym się podzielisz",
+              "nodes": [
+                {
+                  "id": "you",
+                  "kind": "person",
+                  "label": "Jeden człowiek",
+                  "x": 50,
+                  "y": 14
+                },
+                {
+                  "id": "active",
+                  "kind": "persona",
+                  "label": "Persona spokojnego towarzystwa",
+                  "x": 22,
+                  "y": 48
+                },
+                {
+                  "id": "other",
+                  "kind": "persona",
+                  "label": "Inna strona ciebie",
+                  "x": 79,
+                  "y": 47
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Spokojne towarzystwo",
+                  "x": 24,
+                  "y": 80,
+                  "href": "/pl/opportunities/feel-good-together/quiet-company/#scene-223a5cb5f33c4cdd"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "you",
+                  "to": "active",
+                  "label": "Twój wybór",
+                  "state": "match"
+                },
+                {
+                  "from": "you",
+                  "to": "other",
+                  "label": "Odrębny kontekst",
+                  "state": "possible"
+                },
+                {
+                  "from": "active",
+                  "to": "topic",
+                  "label": "To, czym się dzielisz",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "Trzymaj się tego, co istotne.",
+                "detail": "Podziel się kontekstem pasującym do tego spotkania."
+              }
+            },
+            {
+              "id": "meet",
+              "label": "Powód, by się spotkać",
+              "nodes": [
+                {
+                  "id": "you",
+                  "kind": "person",
+                  "label": "Jeden człowiek",
+                  "x": 50,
+                  "y": 14
+                },
+                {
+                  "id": "active",
+                  "kind": "persona",
+                  "label": "Persona spokojnego towarzystwa",
+                  "x": 22,
+                  "y": 48
+                },
+                {
+                  "id": "other",
+                  "kind": "persona",
+                  "label": "Inna strona ciebie",
+                  "x": 79,
+                  "y": 47
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "Spokojne towarzystwo",
+                  "x": 24,
+                  "y": 80,
+                  "href": "/pl/opportunities/feel-good-together/quiet-company/#scene-223a5cb5f33c4cdd"
+                },
+                {
+                  "id": "peer",
+                  "kind": "person",
+                  "label": "Jedna potencjalna osoba do kontaktu",
+                  "x": 76,
+                  "y": 81
+                }
+              ],
+              "edges": [
+                {
+                  "from": "you",
+                  "to": "active",
+                  "label": "Twój wybór",
+                  "state": "match"
+                },
+                {
+                  "from": "you",
+                  "to": "other",
+                  "label": "Odrębny kontekst",
+                  "state": "possible"
+                },
+                {
+                  "from": "active",
+                  "to": "topic",
+                  "label": "To, czym się dzielisz",
+                  "state": "match"
+                },
+                {
+                  "from": "topic",
+                  "to": "peer",
+                  "label": "Wspólny powód",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "Przyjemna cisza.",
+                "detail": "Poznaj kogoś, kto nie będzie się spieszyć, by wypełnić ciszę.",
+                "href": "/pl/opportunities/feel-good-together/quiet-company/#scene-223a5cb5f33c4cdd"
+              }
+            }
+          ],
+          "source": {
+            "route": "/for-humans/",
+            "dom": "template[data-fold-template='3']",
+            "legacyQuestion": "Can you begin today?",
+            "legacyTitle": "Start without telling the world everything.",
+            "legacyExplanation": "Decide which Persona and which details are relevant to the encounter.",
+            "legacyExplore": "/for-humans/your-choice/",
+            "legacyScenario": {
+              "id": "oz:activity:share-an-awkward-silence",
+              "href": "/opportunities/feel-good-together/quiet-company/#scene-223a5cb5f33c4cdd",
+              "label": "A person who doesn't rush to fill the quiet.",
+              "anchor": "scene-223a5cb5f33c4cdd"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "timing": {
+    "scenarioMs": 2000,
+    "propositionMs": 6000
+  }
+}

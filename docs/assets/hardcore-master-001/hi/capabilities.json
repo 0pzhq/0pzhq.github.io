@@ -1,0 +1,991 @@
+{
+  "id": "capabilities",
+  "route": "/hi/capabilities/",
+  "label": "नए क्षितिज",
+  "propositions": [
+    {
+      "id": "build-together",
+      "label": "दो हुनर साथ लाएँ",
+      "headline": [
+        "एक खाका।",
+        "कोई जो उसमें जान डाल दे।"
+      ],
+      "skin": "glitching",
+      "description": "शायद आपके विचार में बस किसी दूसरे हुनर की कमी है।",
+      "explore": {
+        "href": "/hi/opportunities/build-something-together/",
+        "label": "साथ कुछ बनाने की खोज करें"
+      },
+      "scenarios": [
+        {
+          "id": "build-together-illustration",
+          "label": "एक रेखाचित्र से एक असली चीज़ तक।",
+          "scope": "local",
+          "map": 0,
+          "context": "एक नमूने पर दो अलग हुनर साथ आते हैं",
+          "topic": {
+            "id": "oz:activity:hack-a-musical-instrument",
+            "label": "संगीत वाद्य में तकनीकी बदलाव करें",
+            "href": "/hi/world-of-possibilities/technology/#scene-94d2353c5ea22c6f"
+          },
+          "identities": [
+            "collaborating"
+          ],
+          "nodes": [
+            {
+              "id": "left",
+              "kind": "person",
+              "label": "वाद्य बनाने वाला",
+              "x": 18,
+              "y": 24
+            },
+            {
+              "id": "right",
+              "kind": "person",
+              "label": "इंजीनियर",
+              "x": 82,
+              "y": 23
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "किसी वाद्य में नया बदलाव करें",
+              "x": 50,
+              "y": 48,
+              "href": "/hi/world-of-possibilities/technology/#scene-94d2353c5ea22c6f"
+            },
+            {
+              "id": "result",
+              "kind": "opportunity",
+              "label": "नमूना बनाना",
+              "x": 50,
+              "y": 79
+            }
+          ],
+          "edges": [
+            {
+              "from": "left",
+              "to": "topic",
+              "label": "उनकी वजह",
+              "state": "possible"
+            },
+            {
+              "from": "right",
+              "to": "topic",
+              "label": "उनकी वजह",
+              "state": "possible"
+            },
+            {
+              "from": "topic",
+              "to": "result",
+              "label": "साथ मिलकर",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "दो खूबियाँ मिलकर कुछ सच कर देती हैं।",
+            "detail": "जिस हुनर की कमी थी, उसकी मदद से रेखाचित्र ऐसा वाद्य बन सकता है जिसे आप साथ बनाएँ।",
+            "href": "/hi/world-of-possibilities/technology/#scene-94d2353c5ea22c6f"
+          },
+          "notes": [
+            "आपका पुराना इंजीनियरिंग हुनर, किसी के असंभव लगते नए वाद्य में काम आए।"
+          ],
+          "stages": [
+            {
+              "id": "start",
+              "label": "कहानी का एक पहलू",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "वाद्य बनाने वाला",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "किसी वाद्य में नया बदलाव करें",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/hi/world-of-possibilities/technology/#scene-94d2353c5ea22c6f"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "उनकी वजह",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "बात शुरू करने की वजह।",
+                "detail": "बनाने वाले के पास ऐसे वाद्य का विचार है जो अभी बना ही नहीं।"
+              }
+            },
+            {
+              "id": "reveal",
+              "label": "मेल खाती वजह",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "वाद्य बनाने वाला",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "right",
+                  "kind": "person",
+                  "label": "इंजीनियर",
+                  "x": 82,
+                  "y": 23
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "किसी वाद्य में नया बदलाव करें",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/hi/world-of-possibilities/technology/#scene-94d2353c5ea22c6f"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "उनकी वजह",
+                  "state": "possible"
+                },
+                {
+                  "from": "right",
+                  "to": "topic",
+                  "label": "उनकी वजह",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "एक और व्यक्ति से मेल बैठता है।",
+                "detail": "आपका इंजीनियरिंग अनुभव उस हिस्से को पूरा कर सकता है जिसे वे अकेले नहीं बना पाते।"
+              }
+            },
+            {
+              "id": "opportunity",
+              "label": "क्या मुमकिन हो जाता है",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "वाद्य बनाने वाला",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "right",
+                  "kind": "person",
+                  "label": "इंजीनियर",
+                  "x": 82,
+                  "y": 23
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "किसी वाद्य में नया बदलाव करें",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/hi/world-of-possibilities/technology/#scene-94d2353c5ea22c6f"
+                },
+                {
+                  "id": "result",
+                  "kind": "opportunity",
+                  "label": "नमूना बनाना",
+                  "x": 50,
+                  "y": 79
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "उनकी वजह",
+                  "state": "possible"
+                },
+                {
+                  "from": "right",
+                  "to": "topic",
+                  "label": "उनकी वजह",
+                  "state": "possible"
+                },
+                {
+                  "from": "topic",
+                  "to": "result",
+                  "label": "साथ मिलकर",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "दो खूबियाँ मिलकर कुछ सच कर देती हैं।",
+                "detail": "जिस हुनर की कमी थी, उसकी मदद से रेखाचित्र ऐसा वाद्य बन सकता है जिसे आप साथ बनाएँ।",
+                "href": "/hi/world-of-possibilities/technology/#scene-94d2353c5ea22c6f"
+              }
+            }
+          ],
+          "source": {
+            "route": "/capabilities/",
+            "dom": "template[data-fold-template='0']",
+            "legacyQuestion": "What could you build with another mind?",
+            "legacyTitle": "From a sketch to something real.",
+            "legacyExplanation": "Perhaps the only thing missing from your idea is a different skill.",
+            "legacyExplore": "/opportunities/build-something-together/",
+            "legacyScenario": {
+              "id": "oz:activity:hack-a-musical-instrument",
+              "href": "/world-of-possibilities/technology/#scene-94d2353c5ea22c6f",
+              "label": "Your old engineering skills, inside somebody's impossible new instrument.",
+              "anchor": "scene-94d2353c5ea22c6f"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "offer-skills",
+      "label": "अपने अनुभव को काम में लाएँ",
+      "headline": [
+        "कुछ, जो आप जानते हैं।",
+        "कुछ जिसकी किसी को ज़रूरत है।"
+      ],
+      "skin": "offering",
+      "description": "कुछ उपयोगी देने के लिए शानदार पदनाम की ज़रूरत नहीं।",
+      "explore": {
+        "href": "/hi/opportunities/offer-your-skills/",
+        "label": "हुनर बाँटने के तरीके देखें"
+      },
+      "scenarios": [
+        {
+          "id": "offer-skills-illustration",
+          "label": "अपने हुनर को दूर तक पहुँचने दें।",
+          "scope": "reach",
+          "map": 1,
+          "context": "रोज़मर्रा के दो अलग-अलग हुनर",
+          "topic": {
+            "id": "oz:activity:find-a-cofounder",
+            "label": "सह-संस्थापक खोजें",
+            "href": "/hi/opportunities/find-a-cofounder/#scene-160c39bfbf27a8a0"
+          },
+          "identities": [
+            "offering"
+          ],
+          "nodes": [
+            {
+              "id": "left",
+              "kind": "person",
+              "label": "बेकर",
+              "x": 18,
+              "y": 24
+            },
+            {
+              "id": "right",
+              "kind": "person",
+              "label": "प्रोग्रामर",
+              "x": 82,
+              "y": 23
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "कारोबार का एक अनोखा विचार",
+              "x": 50,
+              "y": 48,
+              "href": "/hi/opportunities/find-a-cofounder/#scene-160c39bfbf27a8a0"
+            },
+            {
+              "id": "result",
+              "kind": "opportunity",
+              "label": "सह-संस्थापक ढूँढ़ना",
+              "x": 50,
+              "y": 79
+            }
+          ],
+          "edges": [
+            {
+              "from": "left",
+              "to": "topic",
+              "label": "उनकी वजह",
+              "state": "possible"
+            },
+            {
+              "from": "right",
+              "to": "topic",
+              "label": "उनकी वजह",
+              "state": "possible"
+            },
+            {
+              "from": "topic",
+              "to": "result",
+              "label": "साथ मिलकर",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "आम हुनर भी नए काम आ सकते हैं।",
+            "detail": "एक-दूसरे के काम आने वाला अनुभव साथ मिलकर कारोबार की संभावना देखने की वजह है।",
+            "href": "/hi/opportunities/find-a-cofounder/#scene-160c39bfbf27a8a0"
+          },
+          "notes": [
+            "एक बेकर और एक प्रोग्रामर, जिनके पास एक ही असामान्य व्यापारिक विचार हो।"
+          ],
+          "stages": [
+            {
+              "id": "start",
+              "label": "कहानी का एक पहलू",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "बेकर",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "कारोबार का एक अनोखा विचार",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/hi/opportunities/find-a-cofounder/#scene-160c39bfbf27a8a0"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "उनकी वजह",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "बात शुरू करने की वजह।",
+                "detail": "एक बेकर अपना हुनर जानता है और किसी विचार को आज़माने लायक पाता है।"
+              }
+            },
+            {
+              "id": "reveal",
+              "label": "मेल खाती वजह",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "बेकर",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "right",
+                  "kind": "person",
+                  "label": "प्रोग्रामर",
+                  "x": 82,
+                  "y": 23
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "कारोबार का एक अनोखा विचार",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/hi/opportunities/find-a-cofounder/#scene-160c39bfbf27a8a0"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "उनकी वजह",
+                  "state": "possible"
+                },
+                {
+                  "from": "right",
+                  "to": "topic",
+                  "label": "उनकी वजह",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "एक और व्यक्ति से मेल बैठता है।",
+                "detail": "एक प्रोग्रामर अलग हुनर लेकर आता है और उसी संभावना को पहचानता है।"
+              }
+            },
+            {
+              "id": "opportunity",
+              "label": "क्या मुमकिन हो जाता है",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "बेकर",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "right",
+                  "kind": "person",
+                  "label": "प्रोग्रामर",
+                  "x": 82,
+                  "y": 23
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "कारोबार का एक अनोखा विचार",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/hi/opportunities/find-a-cofounder/#scene-160c39bfbf27a8a0"
+                },
+                {
+                  "id": "result",
+                  "kind": "opportunity",
+                  "label": "सह-संस्थापक ढूँढ़ना",
+                  "x": 50,
+                  "y": 79
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "उनकी वजह",
+                  "state": "possible"
+                },
+                {
+                  "from": "right",
+                  "to": "topic",
+                  "label": "उनकी वजह",
+                  "state": "possible"
+                },
+                {
+                  "from": "topic",
+                  "to": "result",
+                  "label": "साथ मिलकर",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "आम हुनर भी नए काम आ सकते हैं।",
+                "detail": "एक-दूसरे के काम आने वाला अनुभव साथ मिलकर कारोबार की संभावना देखने की वजह है।",
+                "href": "/hi/opportunities/find-a-cofounder/#scene-160c39bfbf27a8a0"
+              }
+            }
+          ],
+          "source": {
+            "route": "/capabilities/",
+            "dom": "template[data-fold-template='1']",
+            "legacyQuestion": "Could your knowledge open a door?",
+            "legacyTitle": "Let what you know travel further.",
+            "legacyExplanation": "You do not need an impressive title to offer something useful.",
+            "legacyExplore": "/opportunities/offer-your-skills/",
+            "legacyScenario": {
+              "id": "oz:activity:find-a-cofounder",
+              "href": "/opportunities/find-a-cofounder/#scene-160c39bfbf27a8a0",
+              "label": "A baker and a programmer with the same unlikely business idea.",
+              "anchor": "scene-160c39bfbf27a8a0"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "outside-your-circle",
+      "label": "एक अलग नज़रिए से मिलें",
+      "headline": [
+        "आपका जाना-पहचाना दायरा",
+        "सब कुछ नहीं जानता।"
+      ],
+      "skin": "nosy",
+      "description": "नया जुड़ाव केवल नया संपर्क नहीं, सोचने का नया तरीका दे सकता है।",
+      "explore": {
+        "href": "/hi/interests/",
+        "label": "साझी रुचि के पीछे जाएँ"
+      },
+      "scenarios": [
+        {
+          "id": "outside-your-circle-illustration",
+          "label": "अपनी जानी-पहचानी दुनिया से बाहर मिलें।",
+          "scope": "virtual",
+          "map": 3,
+          "context": "दो दुनियाओं के बीच एक बातचीत",
+          "topic": {
+            "id": "oz:activity:debate-a-scientific-mystery",
+            "label": "विज्ञान के किसी रहस्य पर बहस करें",
+            "href": "/hi/opportunities/explore-unusual-ideas/hear-me-out/#scene-d8a27a6178cda52e"
+          },
+          "identities": [
+            "nosy"
+          ],
+          "nodes": [
+            {
+              "id": "left",
+              "kind": "person",
+              "label": "जिज्ञासु व्यक्ति",
+              "x": 18,
+              "y": 24
+            },
+            {
+              "id": "right",
+              "kind": "person",
+              "label": "समुद्री जीवविज्ञानी",
+              "x": 82,
+              "y": 23
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "विज्ञान का एक रहस्य",
+              "x": 50,
+              "y": 48,
+              "href": "/hi/opportunities/explore-unusual-ideas/hear-me-out/#scene-d8a27a6178cda52e"
+            },
+            {
+              "id": "result",
+              "kind": "opportunity",
+              "label": "परग्रही जीवन पर बात करना",
+              "x": 50,
+              "y": 79
+            }
+          ],
+          "edges": [
+            {
+              "from": "left",
+              "to": "topic",
+              "label": "उनकी वजह",
+              "state": "possible"
+            },
+            {
+              "from": "right",
+              "to": "topic",
+              "label": "उनकी वजह",
+              "state": "possible"
+            },
+            {
+              "from": "topic",
+              "to": "result",
+              "label": "साथ मिलकर",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "कोई आपको फिर सोचने पर मजबूर कर देता है।",
+            "detail": "एक साझा सवाल बहुत अलग सोच वाले लोगों को एक ही बातचीत में लाता है।",
+            "href": "/hi/opportunities/explore-unusual-ideas/hear-me-out/#scene-d8a27a6178cda52e"
+          },
+          "notes": [
+            "एक समुद्री जीवविज्ञानी, जो आपसे दूसरे ग्रहों के जीवन पर बहस करने को तैयार हो।"
+          ],
+          "stages": [
+            {
+              "id": "start",
+              "label": "कहानी का एक पहलू",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "जिज्ञासु व्यक्ति",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "विज्ञान का एक रहस्य",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/hi/opportunities/explore-unusual-ideas/hear-me-out/#scene-d8a27a6178cda52e"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "उनकी वजह",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "बात शुरू करने की वजह।",
+                "detail": "आपके पास एक ऐसा सवाल है जिस पर आपके जानने वालों से कभी बात नहीं हो पाती।"
+              }
+            },
+            {
+              "id": "reveal",
+              "label": "मेल खाती वजह",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "जिज्ञासु व्यक्ति",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "right",
+                  "kind": "person",
+                  "label": "समुद्री जीवविज्ञानी",
+                  "x": 82,
+                  "y": 23
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "विज्ञान का एक रहस्य",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/hi/opportunities/explore-unusual-ideas/hear-me-out/#scene-d8a27a6178cda52e"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "उनकी वजह",
+                  "state": "possible"
+                },
+                {
+                  "from": "right",
+                  "to": "topic",
+                  "label": "उनकी वजह",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "एक और व्यक्ति से मेल बैठता है।",
+                "detail": "समुद्री जीवन का अध्ययन करने वाला कोई व्यक्ति भी सवाल सुनना चाहता है।"
+              }
+            },
+            {
+              "id": "opportunity",
+              "label": "क्या मुमकिन हो जाता है",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "जिज्ञासु व्यक्ति",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "right",
+                  "kind": "person",
+                  "label": "समुद्री जीवविज्ञानी",
+                  "x": 82,
+                  "y": 23
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "विज्ञान का एक रहस्य",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/hi/opportunities/explore-unusual-ideas/hear-me-out/#scene-d8a27a6178cda52e"
+                },
+                {
+                  "id": "result",
+                  "kind": "opportunity",
+                  "label": "परग्रही जीवन पर बात करना",
+                  "x": 50,
+                  "y": 79
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "उनकी वजह",
+                  "state": "possible"
+                },
+                {
+                  "from": "right",
+                  "to": "topic",
+                  "label": "उनकी वजह",
+                  "state": "possible"
+                },
+                {
+                  "from": "topic",
+                  "to": "result",
+                  "label": "साथ मिलकर",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "कोई आपको फिर सोचने पर मजबूर कर देता है।",
+                "detail": "एक साझा सवाल बहुत अलग सोच वाले लोगों को एक ही बातचीत में लाता है।",
+                "href": "/hi/opportunities/explore-unusual-ideas/hear-me-out/#scene-d8a27a6178cda52e"
+              }
+            }
+          ],
+          "source": {
+            "route": "/capabilities/",
+            "dom": "template[data-fold-template='2']",
+            "legacyQuestion": "Who might take you somewhere new?",
+            "legacyTitle": "Meet outside your familiar world.",
+            "legacyExplanation": "A new connection can bring a new way of thinking, not just another contact.",
+            "legacyExplore": "/interests/",
+            "legacyScenario": {
+              "id": "oz:activity:debate-a-scientific-mystery",
+              "href": "/opportunities/explore-unusual-ideas/hear-me-out/#scene-d8a27a6178cda52e",
+              "label": "A marine biologist willing to argue about alien life with you.",
+              "anchor": "scene-d8a27a6178cda52e"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "missing-piece",
+      "label": "दूसरा पहलू पूरा करें",
+      "headline": [
+        "जो आप देने आए हैं,",
+        "वही किसी को चाहिए।"
+      ],
+      "skin": "connecting",
+      "description": "जुड़ते समय अपने लिए सही भूमिका चुनें। किसी असली वजह से संपर्क शुरू करें।",
+      "explore": {
+        "href": "/hi/opportunities/",
+        "label": "अवसर खोजिए"
+      },
+      "scenarios": [
+        {
+          "id": "missing-piece-illustration",
+          "label": "एक तरफ़ ज़रूरत है। दूसरी तरफ़ पेशकश।",
+          "scope": "local",
+          "map": 2,
+          "context": "एक कमरा, एक कलाकार और सुनने को तैयार लोग",
+          "topic": {
+            "id": "oz:activity:play-a-tiny-living-room-concert",
+            "label": "बैठक के कमरे में छोटा संगीत कार्यक्रम करें",
+            "href": "/hi/world-of-possibilities/arts-culture/#scene-92950f5cdcdfdb66"
+          },
+          "identities": [
+            "connecting"
+          ],
+          "nodes": [
+            {
+              "id": "left",
+              "kind": "person",
+              "label": "गाने सुनना चाहने वाला व्यक्ति",
+              "x": 18,
+              "y": 24
+            },
+            {
+              "id": "right",
+              "kind": "person",
+              "label": "कोई जिसके पास गाने बाँटने को हैं",
+              "x": 82,
+              "y": 23
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "बैठक में छोटा संगीत कार्यक्रम",
+              "x": 50,
+              "y": 48,
+              "href": "/hi/world-of-possibilities/arts-culture/#scene-92950f5cdcdfdb66"
+            },
+            {
+              "id": "result",
+              "kind": "opportunity",
+              "label": "सुनने वालों से भरा कमरा",
+              "x": 50,
+              "y": 79
+            }
+          ],
+          "edges": [
+            {
+              "from": "left",
+              "to": "topic",
+              "label": "उनकी वजह",
+              "state": "possible"
+            },
+            {
+              "from": "right",
+              "to": "topic",
+              "label": "उनकी वजह",
+              "state": "possible"
+            },
+            {
+              "from": "topic",
+              "to": "result",
+              "label": "साथ मिलकर",
+              "state": "match"
+            }
+          ],
+          "outcome": {
+            "title": "एक छोटी-सी संगीत महफ़िल हो सकती है।",
+            "detail": "आप उपयुक्त भूमिका चुनकर उस अवसर को साथ संभव बना सकते हैं।",
+            "href": "/hi/world-of-possibilities/arts-culture/#scene-92950f5cdcdfdb66"
+          },
+          "notes": [
+            "आपके गीत सुनने आए लोगों से भरा एक बैठक-कमरा।"
+          ],
+          "stages": [
+            {
+              "id": "start",
+              "label": "कहानी का एक पहलू",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "गाने सुनना चाहने वाला व्यक्ति",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "बैठक में छोटा संगीत कार्यक्रम",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/hi/world-of-possibilities/arts-culture/#scene-92950f5cdcdfdb66"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "उनकी वजह",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "बात शुरू करने की वजह।",
+                "detail": "हिस्सा लेने के लिए वह भूमिका चुनें जो आपकी तलाश से मेल खाती हो।"
+              }
+            },
+            {
+              "id": "reveal",
+              "label": "मेल खाती वजह",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "गाने सुनना चाहने वाला व्यक्ति",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "right",
+                  "kind": "person",
+                  "label": "कोई जिसके पास गाने बाँटने को हैं",
+                  "x": 82,
+                  "y": 23
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "बैठक में छोटा संगीत कार्यक्रम",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/hi/world-of-possibilities/arts-culture/#scene-92950f5cdcdfdb66"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "उनकी वजह",
+                  "state": "possible"
+                },
+                {
+                  "from": "right",
+                  "to": "topic",
+                  "label": "उनकी वजह",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "एक और व्यक्ति से मेल बैठता है।",
+                "detail": "कोई और ऐसी पेशकश के साथ जुड़ता है जो उस ज़रूरत को पूरा करती है।"
+              }
+            },
+            {
+              "id": "opportunity",
+              "label": "क्या मुमकिन हो जाता है",
+              "nodes": [
+                {
+                  "id": "left",
+                  "kind": "person",
+                  "label": "गाने सुनना चाहने वाला व्यक्ति",
+                  "x": 18,
+                  "y": 24
+                },
+                {
+                  "id": "right",
+                  "kind": "person",
+                  "label": "कोई जिसके पास गाने बाँटने को हैं",
+                  "x": 82,
+                  "y": 23
+                },
+                {
+                  "id": "topic",
+                  "kind": "topic",
+                  "label": "बैठक में छोटा संगीत कार्यक्रम",
+                  "x": 50,
+                  "y": 48,
+                  "href": "/hi/world-of-possibilities/arts-culture/#scene-92950f5cdcdfdb66"
+                },
+                {
+                  "id": "result",
+                  "kind": "opportunity",
+                  "label": "सुनने वालों से भरा कमरा",
+                  "x": 50,
+                  "y": 79
+                }
+              ],
+              "edges": [
+                {
+                  "from": "left",
+                  "to": "topic",
+                  "label": "उनकी वजह",
+                  "state": "possible"
+                },
+                {
+                  "from": "right",
+                  "to": "topic",
+                  "label": "उनकी वजह",
+                  "state": "possible"
+                },
+                {
+                  "from": "topic",
+                  "to": "result",
+                  "label": "साथ मिलकर",
+                  "state": "match"
+                }
+              ],
+              "outcome": {
+                "title": "एक छोटी-सी संगीत महफ़िल हो सकती है।",
+                "detail": "आप उपयुक्त भूमिका चुनकर उस अवसर को साथ संभव बना सकते हैं।",
+                "href": "/hi/world-of-possibilities/arts-culture/#scene-92950f5cdcdfdb66"
+              }
+            }
+          ],
+          "source": {
+            "route": "/capabilities/",
+            "dom": "template[data-fold-template='3']",
+            "legacyQuestion": "What if you are the missing piece?",
+            "legacyTitle": "A need on one side. An offer on the other.",
+            "legacyExplanation": "Choose the appropriate role when you enrol. Let a connection begin with a real reason.",
+            "legacyExplore": "/opportunities/",
+            "legacyScenario": {
+              "id": "oz:activity:play-a-tiny-living-room-concert",
+              "href": "/world-of-possibilities/arts-culture/#scene-92950f5cdcdfdb66",
+              "label": "A living room full of people who came to hear your songs.",
+              "anchor": "scene-92950f5cdcdfdb66"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "timing": {
+    "scenarioMs": 2000,
+    "propositionMs": 6000
+  }
+}

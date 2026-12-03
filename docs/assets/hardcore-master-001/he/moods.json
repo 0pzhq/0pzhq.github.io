@@ -1,0 +1,653 @@
+{
+  "id": "moods",
+  "route": "/he/moods/",
+  "label": "מצבי רוח",
+  "propositions": [
+    {
+      "id": "different-response",
+      "label": "אותו רגע",
+      "headline": [
+        "שיחה שקטה אחת.",
+        "שתי דרכים להרגיש."
+      ],
+      "description": "אותו רגע יכול להרגיש בשתי דרכים שונות.",
+      "skin": "nosy",
+      "explore": {
+        "href": "/he/moods/#editorial-content",
+        "label": "לראות מה משנה מצב הרוח"
+      },
+      "scenarios": [
+        {
+          "id": "nosy",
+          "label": "🔍סקרנות",
+          "scope": "concept",
+          "map": 0,
+          "context": "הצ׳אט הקבוצתי משתתק.",
+          "identities": [
+            "nosy"
+          ],
+          "nodes": [
+            {
+              "id": "moment",
+              "kind": "topic",
+              "label": "צ׳אט קבוצתי שקט",
+              "x": 24,
+              "y": 52,
+              "detail": "הצ׳אט הקבוצתי משתתק."
+            },
+            {
+              "id": "choice",
+              "kind": "persona",
+              "label": "התגובה שלכם",
+              "x": 64,
+              "y": 29,
+              "detail": "לשאול מה קרה",
+              "href": "/he/moods/nosy/",
+              "identity": "nosy"
+            },
+            {
+              "id": "direction",
+              "kind": "possibility",
+              "label": "לשאול מה קרה",
+              "x": 74,
+              "y": 74,
+              "detail": "הסקרנות באה קודם."
+            }
+          ],
+          "edges": [
+            {
+              "from": "moment",
+              "to": "choice",
+              "state": "possible"
+            },
+            {
+              "from": "choice",
+              "to": "direction",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "רגע, מה פספסתי? ספרו לי.",
+            "detail": "הסקרנות באה קודם.",
+            "href": "/he/moods/nosy/"
+          },
+          "source": {
+            "html": "/moods/index.html [data-oz33-micro=\"mood\"]",
+            "option": "0",
+            "identity": "nosy",
+            "identityHref": "/moods/nosy/"
+          }
+        },
+        {
+          "id": "locked-in",
+          "label": "🎯ממוקדים",
+          "scope": "concept",
+          "map": 1,
+          "context": "הצ׳אט הקבוצתי משתתק.",
+          "identities": [
+            "locked-in"
+          ],
+          "nodes": [
+            {
+              "id": "moment",
+              "kind": "topic",
+              "label": "צ׳אט קבוצתי שקט",
+              "x": 24,
+              "y": 52,
+              "detail": "הצ׳אט הקבוצתי משתתק."
+            },
+            {
+              "id": "choice",
+              "kind": "persona",
+              "label": "התגובה שלכם",
+              "x": 64,
+              "y": 29,
+              "detail": "לשמור על המיקוד",
+              "href": "/he/moods/locked-in/",
+              "identity": "locked-in"
+            },
+            {
+              "id": "direction",
+              "kind": "possibility",
+              "label": "לשמור על המיקוד",
+              "x": 74,
+              "y": 74,
+              "detail": "שקט יכול להיות הפוגה מבורכת."
+            }
+          ],
+          "edges": [
+            {
+              "from": "moment",
+              "to": "choice",
+              "state": "possible"
+            },
+            {
+              "from": "choice",
+              "to": "direction",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "מעולה. סוף להסחות.",
+            "detail": "שקט יכול להיות הפוגה מבורכת.",
+            "href": "/he/moods/locked-in/"
+          },
+          "source": {
+            "html": "/moods/index.html [data-oz33-micro=\"mood\"]",
+            "option": "1",
+            "identity": "locked-in",
+            "identityHref": "/moods/locked-in/"
+          }
+        }
+      ]
+    },
+    {
+      "id": "room-for-feeling",
+      "label": "איך זה מרגיש",
+      "headline": [
+        "בואו כמו שאתם,",
+        "עם מה שעובר עליכם היום."
+      ],
+      "description": "לשחק, ליצור או לשבת ביחד לפי האנרגיה שאתם מביאים.",
+      "skin": "soft",
+      "explore": {
+        "href": "/he/moods/#editorial-content",
+        "label": "לראות את כל האפשרויות שהוכנו"
+      },
+      "scenarios": [
+        {
+          "id": "spark-1",
+          "label": "ליצור קטע מוזיקלי יחד",
+          "scope": "concept",
+          "map": 0,
+          "context": "יום קשה",
+          "identities": [
+            "in-my-feels"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "אתם",
+              "x": 19,
+              "y": 32,
+              "detail": "יום קשה",
+              "identity": "in-my-feels"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "ליצור קטע מוזיקלי יחד",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Amake-a-track-together"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "מתופף",
+              "x": 81,
+              "y": 32,
+              "detail": "המוזיקה יכולה להכיל את התחושה"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "מתופף שמצליח לשמוע את השיר שבתוך היום הנורא שלכם.",
+            "href": "/app/?topic=oz%3Aactivity%3Amake-a-track-together"
+          },
+          "source": {
+            "html": "/moods/index.html#spark-1",
+            "topicId": "oz:activity:make-a-track-together",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Amake-a-track-together"
+          },
+          "topic": "oz:activity:make-a-track-together"
+        },
+        {
+          "id": "spark-2",
+          "label": "לבלות לילה תחת הכוכבים",
+          "scope": "local",
+          "map": 1,
+          "context": "הקירות סוגרים עליכם",
+          "identities": [
+            "itchy"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "אתם",
+              "x": 19,
+              "y": 32,
+              "detail": "הקירות סוגרים עליכם",
+              "identity": "itchy"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "לבלות לילה תחת הכוכבים",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Aspend-a-night-under-the-stars"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "עוד ציפור לילה",
+              "x": 81,
+              "y": 32,
+              "detail": "גם הם רוצים לשנות אווירה"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "מישהו לצאת איתו מהעיר כשהקירות סוגרים עליכם.",
+            "href": "/app/?topic=oz%3Aactivity%3Aspend-a-night-under-the-stars"
+          },
+          "source": {
+            "html": "/moods/index.html#spark-2",
+            "topicId": "oz:activity:spend-a-night-under-the-stars",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Aspend-a-night-under-the-stars"
+          },
+          "topic": "oz:activity:spend-a-night-under-the-stars"
+        },
+        {
+          "id": "spark-3",
+          "label": "להתנסות בקדרות",
+          "scope": "local",
+          "map": 2,
+          "context": "מקום לעשות בלגן",
+          "identities": [
+            "soft"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "אתם",
+              "x": 19,
+              "y": 32,
+              "detail": "מקום לעשות בלגן",
+              "identity": "soft"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "להתנסות בקדרות",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Atry-pottery"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "עוד מישהו עם חימר",
+              "x": 81,
+              "y": 32,
+              "detail": "הם אוהבים קצב נינוח"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "חימר, חברה ורשות ליצור משהו עקום להפליא.",
+            "href": "/app/?topic=oz%3Aactivity%3Atry-pottery"
+          },
+          "source": {
+            "html": "/moods/index.html#spark-3",
+            "topicId": "oz:activity:try-pottery",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Atry-pottery"
+          },
+          "topic": "oz:activity:try-pottery"
+        },
+        {
+          "id": "spark-4",
+          "label": "לשחק כדורסל מזדמן",
+          "scope": "local",
+          "map": 3,
+          "context": "אנרגיה לעשייה",
+          "identities": [
+            "heated"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "אתם",
+              "x": 19,
+              "y": 32,
+              "detail": "אנרגיה לעשייה",
+              "identity": "heated"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "לשחק כדורסל מזדמן",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Aplay-pickup-basketball"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "שחקן נוסף",
+              "x": 81,
+              "y": 32,
+              "detail": "הם רוצים מגרש שלם"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "מגרש שלם בשביל כל האנרגיה שלא יצאה.",
+            "href": "/app/?topic=oz%3Aactivity%3Aplay-pickup-basketball"
+          },
+          "source": {
+            "html": "/moods/index.html#spark-4",
+            "topicId": "oz:activity:play-pickup-basketball",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Aplay-pickup-basketball"
+          },
+          "topic": "oz:activity:play-pickup-basketball"
+        }
+      ]
+    },
+    {
+      "id": "the-energy-you-bring",
+      "label": "אנרגיה אחרת",
+      "headline": [
+        "לשנות את התחושה.",
+        "לשנות את המפגש."
+      ],
+      "description": "נושא נותן לכם סיבה להיות שם. מצב רוח נותן למישהו מושג איך המפגש עשוי להרגיש.",
+      "skin": "yolo",
+      "explore": {
+        "href": "/he/moods/#editorial-content",
+        "label": "לראות את כל האפשרויות שהוכנו"
+      },
+      "scenarios": [
+        {
+          "id": "spark-5",
+          "label": "לחלוק שתיקה מביכה",
+          "scope": "local",
+          "map": 0,
+          "context": "שתיקה מתקבלת בברכה",
+          "identities": [
+            "soft"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "אתם",
+              "x": 19,
+              "y": 32,
+              "detail": "שתיקה מתקבלת בברכה",
+              "identity": "soft"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "לחלוק שתיקה מביכה",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Ashare-an-awkward-silence"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "חבר לשיחה על ספסל",
+              "x": 81,
+              "y": 32,
+              "detail": "הם מניחים לשקט להישאר"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "חבר לספסל שלא ממהר למלא את השקט.",
+            "href": "/app/?topic=oz%3Aactivity%3Ashare-an-awkward-silence"
+          },
+          "source": {
+            "html": "/moods/index.html#spark-5",
+            "topicId": "oz:activity:share-an-awkward-silence",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Ashare-an-awkward-silence"
+          },
+          "topic": "oz:activity:share-an-awkward-silence"
+        },
+        {
+          "id": "spark-6",
+          "label": "להציג לי רעיון לסרט",
+          "scope": "concept",
+          "map": 1,
+          "context": "סיפור זקוק לקהל",
+          "identities": [
+            "delulu"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "אתם",
+              "x": 19,
+              "y": 32,
+              "detail": "סיפור זקוק לקהל",
+              "identity": "delulu"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "להציג לי רעיון לסרט",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Apitch-me-a-movie"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "חובב קולנוע",
+              "x": 81,
+              "y": 32,
+              "detail": "הם מפנים מקום להצעה ראשונה"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "קהל לסרט שהמוח שלכם המציא באוטובוס.",
+            "href": "/app/?topic=oz%3Aactivity%3Apitch-me-a-movie"
+          },
+          "source": {
+            "html": "/moods/index.html#spark-6",
+            "topicId": "oz:activity:pitch-me-a-movie",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Apitch-me-a-movie"
+          },
+          "topic": "oz:activity:pitch-me-a-movie"
+        },
+        {
+          "id": "spark-7",
+          "label": "לשקם רהיטים ישנים",
+          "scope": "local",
+          "map": 2,
+          "context": "מלאכה שאפשר להישאב אליה",
+          "identities": [
+            "locked-in"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "אתם",
+              "x": 19,
+              "y": 32,
+              "detail": "מלאכה שאפשר להישאב אליה",
+              "identity": "locked-in"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "לשקם רהיטים ישנים",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Arestore-old-furniture"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "מתקן רהיטים",
+              "x": 81,
+              "y": 32,
+              "detail": "הם נהנים מאחר צהריים של עבודה טובה"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "שני אנשים, כיסא הרוס אחד ואחר צהריים מספק במיוחד.",
+            "href": "/app/?topic=oz%3Aactivity%3Arestore-old-furniture"
+          },
+          "source": {
+            "html": "/moods/index.html#spark-7",
+            "topicId": "oz:activity:restore-old-furniture",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Arestore-old-furniture"
+          },
+          "topic": "oz:activity:restore-old-furniture"
+        },
+        {
+          "id": "spark-8",
+          "label": "להצחיק אותי",
+          "scope": "concept",
+          "map": 3,
+          "context": "יש לכם תשובה מחודדת",
+          "identities": [
+            "gremlin"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "אתם",
+              "x": 19,
+              "y": 32,
+              "detail": "יש לכם תשובה מחודדת",
+              "identity": "gremlin"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "להצחיק אותי",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Amake-me-laugh"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "מישהו עם אותו חוש הומור",
+              "x": 81,
+              "y": 32,
+              "detail": "הם קולטים את הקצב"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "מישהו שהצחוק שלו פשוט דורש שתשלפו עוד תשובה שנונה.",
+            "href": "/app/?topic=oz%3Aactivity%3Amake-me-laugh"
+          },
+          "source": {
+            "html": "/moods/index.html#spark-8",
+            "topicId": "oz:activity:make-me-laugh",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Amake-me-laugh"
+          },
+          "topic": "oz:activity:make-me-laugh"
+        }
+      ]
+    }
+  ],
+  "timing": {
+    "scenarioMs": 2000,
+    "propositionMs": 6000
+  }
+}

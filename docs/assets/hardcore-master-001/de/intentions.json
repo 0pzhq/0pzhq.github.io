@@ -1,0 +1,653 @@
+{
+  "id": "intentions",
+  "route": "/de/intentions/",
+  "label": "Absichten",
+  "propositions": [
+    {
+      "id": "different-response",
+      "label": "Dieselbe Entdeckung",
+      "headline": [
+        "Eine alte Karte.",
+        "Wohin jetzt?"
+      ],
+      "description": "Eine einzige Entdeckung kann in zwei Richtungen führen.",
+      "skin": "nosy",
+      "explore": {
+        "href": "/de/intentions/#editorial-content",
+        "label": "Erkunden, was eine Absicht verändert"
+      },
+      "scenarios": [
+        {
+          "id": "rabbit-hole",
+          "label": "🧭Kaninchenbau",
+          "scope": "concept",
+          "map": 0,
+          "context": "Du findest eine alte Karte.",
+          "identities": [
+            "rabbit-hole"
+          ],
+          "nodes": [
+            {
+              "id": "moment",
+              "kind": "topic",
+              "label": "Alte Karte",
+              "x": 24,
+              "y": 52,
+              "detail": "Du findest eine alte Karte."
+            },
+            {
+              "id": "choice",
+              "kind": "persona",
+              "label": "Deine Antwort",
+              "x": 64,
+              "y": 29,
+              "detail": "Folge den Markierungen",
+              "href": "/de/intentions/rabbit-hole/",
+              "identity": "rabbit-hole"
+            },
+            {
+              "id": "direction",
+              "kind": "possibility",
+              "label": "Folge den Markierungen",
+              "x": 74,
+              "y": 74,
+              "detail": "Geh der Spur selbst nach."
+            }
+          ],
+          "edges": [
+            {
+              "from": "moment",
+              "to": "choice",
+              "state": "possible"
+            },
+            {
+              "from": "choice",
+              "to": "direction",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Was sind das für Markierungen? Finden wir es heraus.",
+            "detail": "Geh der Spur selbst nach.",
+            "href": "/de/intentions/rabbit-hole/"
+          },
+          "source": {
+            "html": "/intentions/index.html [data-oz33-micro=\"intention\"]",
+            "option": "0",
+            "identity": "rabbit-hole",
+            "identityHref": "/intentions/rabbit-hole/"
+          }
+        },
+        {
+          "id": "ally-up",
+          "label": "🕯️Zusammentun",
+          "scope": "concept",
+          "map": 1,
+          "context": "Du findest eine alte Karte.",
+          "identities": [
+            "ally-up"
+          ],
+          "nodes": [
+            {
+              "id": "moment",
+              "kind": "topic",
+              "label": "Alte Karte",
+              "x": 24,
+              "y": 52,
+              "detail": "Du findest eine alte Karte."
+            },
+            {
+              "id": "choice",
+              "kind": "persona",
+              "label": "Deine Antwort",
+              "x": 64,
+              "y": 29,
+              "detail": "Jemanden als Begleitung finden",
+              "href": "/de/intentions/ally-up/",
+              "identity": "ally-up"
+            },
+            {
+              "id": "direction",
+              "kind": "possibility",
+              "label": "Jemanden als Begleitung finden",
+              "x": 74,
+              "y": 74,
+              "detail": "Macht die Suche zu etwas, das ihr gemeinsam tut."
+            }
+          ],
+          "edges": [
+            {
+              "from": "moment",
+              "to": "choice",
+              "state": "possible"
+            },
+            {
+              "from": "choice",
+              "to": "direction",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Wer möchte das mit mir erkunden?",
+            "detail": "Macht die Suche zu etwas, das ihr gemeinsam tut.",
+            "href": "/de/intentions/ally-up/"
+          },
+          "source": {
+            "html": "/intentions/index.html [data-oz33-micro=\"intention\"]",
+            "option": "1",
+            "identity": "ally-up",
+            "identityHref": "/intentions/ally-up/"
+          }
+        }
+      ]
+    },
+    {
+      "id": "choose-direction",
+      "label": "Wähle eine Richtung",
+      "headline": [
+        "Ein gemeinsames Interesse.",
+        "Du entscheidest den nächsten Schritt."
+      ],
+      "description": "Wähle die Richtung, die dir liegt: einen Tanz lernen oder gemeinsam etwas machen.",
+      "skin": "networking",
+      "explore": {
+        "href": "/de/intentions/#editorial-content",
+        "label": "Alle ausgearbeiteten Möglichkeiten ansehen"
+      },
+      "scenarios": [
+        {
+          "id": "spark-1",
+          "label": "Einen Mitgründer finden",
+          "scope": "concept",
+          "map": 0,
+          "context": "Ich will es bauen",
+          "identities": [
+            "ally-up"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "Du",
+              "x": 19,
+              "y": 32,
+              "detail": "Ich will es bauen",
+              "identity": "ally-up"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Einen Mitgründer finden",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Afind-a-cofounder"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "Ein potenzieller Mitgründer",
+              "x": 81,
+              "y": 32,
+              "detail": "Sie können helfen, die Skizze umzusetzen"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Deine wilde Skizze, ihr technisches Denken und ein Gespräch bis tief in die Nacht.",
+            "href": "/app/?topic=oz%3Aactivity%3Afind-a-cofounder"
+          },
+          "source": {
+            "html": "/intentions/index.html#spark-1",
+            "topicId": "oz:activity:find-a-cofounder",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Afind-a-cofounder"
+          },
+          "topic": "oz:activity:find-a-cofounder"
+        },
+        {
+          "id": "spark-2",
+          "label": "Einen Tanz lernen",
+          "scope": "local",
+          "map": 1,
+          "context": "Ich will lernen",
+          "identities": [
+            "dissect"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "Du",
+              "x": 19,
+              "y": 32,
+              "detail": "Ich will lernen",
+              "identity": "dissect"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Einen Tanz lernen",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Alearn-a-dance"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "Eine Tanzlehrerin",
+              "x": 81,
+              "y": 32,
+              "detail": "Sie können sich bei den ersten Schritten Zeit lassen"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Lass dir eine neue Sprache für deine Füße zeigen.",
+            "href": "/app/?topic=oz%3Aactivity%3Alearn-a-dance"
+          },
+          "source": {
+            "html": "/intentions/index.html#spark-2",
+            "topicId": "oz:activity:learn-a-dance",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Alearn-a-dance"
+          },
+          "topic": "oz:activity:learn-a-dance"
+        },
+        {
+          "id": "spark-3",
+          "label": "Meinen Bluff aufdecken",
+          "scope": "local",
+          "map": 2,
+          "context": "Mach ein Spiel daraus",
+          "identities": [
+            "provoke"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "Du",
+              "x": 19,
+              "y": 32,
+              "detail": "Mach ein Spiel daraus",
+              "identity": "provoke"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Meinen Bluff aufdecken",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Acall-my-bluff"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "Ein Gegner am Pokertisch",
+              "x": 81,
+              "y": 32,
+              "detail": "Sie mögen einen überzeugenden Bluff"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Ein würdiger Gegner für dein harmlosestes Pokerface.",
+            "href": "/app/?topic=oz%3Aactivity%3Acall-my-bluff"
+          },
+          "source": {
+            "html": "/intentions/index.html#spark-3",
+            "topicId": "oz:activity:call-my-bluff",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Acall-my-bluff"
+          },
+          "topic": "oz:activity:call-my-bluff"
+        },
+        {
+          "id": "spark-4",
+          "label": "Einen Kurzfilm drehen",
+          "scope": "concept",
+          "map": 3,
+          "context": "Ich will es möglich machen",
+          "identities": [
+            "main-character"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "Du",
+              "x": 19,
+              "y": 32,
+              "detail": "Ich will es möglich machen",
+              "identity": "main-character"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Einen Kurzfilm drehen",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Amake-a-short-film"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "Ein Schauspieler",
+              "x": 81,
+              "y": 32,
+              "detail": "Sie wollen den noch offenen Teil ausprobieren"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Ein Schauspieler, mutig genug für den Film, den du dich noch nicht zu schreiben traust.",
+            "href": "/app/?topic=oz%3Aactivity%3Amake-a-short-film"
+          },
+          "source": {
+            "html": "/intentions/index.html#spark-4",
+            "topicId": "oz:activity:make-a-short-film",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Amake-a-short-film"
+          },
+          "topic": "oz:activity:make-a-short-film"
+        }
+      ]
+    },
+    {
+      "id": "what-you-ask-for",
+      "label": "Es klar machen",
+      "headline": [
+        "Sag, was du willst",
+        "aus dem Moment heraus."
+      ],
+      "description": "Wenn du die Richtung sichtbar machst, kann die andere Person entscheiden, wie sie mitmachen will.",
+      "skin": "exploring",
+      "explore": {
+        "href": "/de/intentions/#editorial-content",
+        "label": "Alle ausgearbeiteten Möglichkeiten ansehen"
+      },
+      "scenarios": [
+        {
+          "id": "spark-5",
+          "label": "Ein Gespräch übersetzen",
+          "scope": "concept",
+          "map": 0,
+          "context": "Hilf ihnen, es zu verstehen",
+          "identities": [
+            "guard-dog"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "Du",
+              "x": 19,
+              "y": 32,
+              "detail": "Hilf ihnen, es zu verstehen",
+              "identity": "guard-dog"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Ein Gespräch übersetzen",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Atranslate-a-conversation"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "Zwei Menschen im Gespräch",
+              "x": 81,
+              "y": 32,
+              "detail": "Sie könnten jemanden zum Übersetzen gebrauchen."
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Hilf zwei Menschen, sich endlich zu verstehen.",
+            "href": "/app/?topic=oz%3Aactivity%3Atranslate-a-conversation"
+          },
+          "source": {
+            "html": "/intentions/index.html#spark-5",
+            "topicId": "oz:activity:translate-a-conversation",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Atranslate-a-conversation"
+          },
+          "topic": "oz:activity:translate-a-conversation"
+        },
+        {
+          "id": "spark-6",
+          "label": "Ein Geheimnis teilen",
+          "scope": "concept",
+          "map": 1,
+          "context": "Ich will es sagen",
+          "identities": [
+            "spill"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "Du",
+              "x": 19,
+              "y": 32,
+              "detail": "Ich will es sagen",
+              "identity": "spill"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Ein Geheimnis teilen",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Ashare-a-secret"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "Jemand, der vertrauensvoll zuhört",
+              "x": 81,
+              "y": 32,
+              "detail": "Sie lassen der Geschichte Raum"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Ein Gespräch, das du mit niemandem führen könntest, der dich schon kennt.",
+            "href": "/app/?topic=oz%3Aactivity%3Ashare-a-secret"
+          },
+          "source": {
+            "html": "/intentions/index.html#spark-6",
+            "topicId": "oz:activity:share-a-secret",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Ashare-a-secret"
+          },
+          "topic": "oz:activity:share-a-secret"
+        },
+        {
+          "id": "spark-7",
+          "label": "Ein Werkzeug ausleihen",
+          "scope": "local",
+          "map": 2,
+          "context": "Finde heraus, wie es passt",
+          "identities": [
+            "dissect"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "Du",
+              "x": 19,
+              "y": 32,
+              "detail": "Finde heraus, wie es passt",
+              "identity": "dissect"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Ein Werkzeug ausleihen",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Aborrow-a-tool"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "Jemand mit Werkzeug",
+              "x": 81,
+              "y": 32,
+              "detail": "Sie kennen das Werkzeug und seine Kniffe"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Das richtige Werkzeug und jemand, der seine Kniffe kennt.",
+            "href": "/app/?topic=oz%3Aactivity%3Aborrow-a-tool"
+          },
+          "source": {
+            "html": "/intentions/index.html#spark-7",
+            "topicId": "oz:activity:borrow-a-tool",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Aborrow-a-tool"
+          },
+          "topic": "oz:activity:borrow-a-tool"
+        },
+        {
+          "id": "spark-8",
+          "label": "Eine unmögliche Frage stellen",
+          "scope": "local",
+          "map": 3,
+          "context": "Geh der Frage nach",
+          "identities": [
+            "rabbit-hole"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "Du",
+              "x": 19,
+              "y": 32,
+              "detail": "Geh der Frage nach",
+              "identity": "rabbit-hole"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Eine unmögliche Frage stellen",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Aask-an-impossible-question"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "Eine gute Begleitung zum Abendessen",
+              "x": 81,
+              "y": 32,
+              "detail": "Sie mögen Ideen, die noch offen sind"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Jemand, mit dem du beim Abendessen einer Frage ohne Antwort nachgehen kannst.",
+            "href": "/app/?topic=oz%3Aactivity%3Aask-an-impossible-question"
+          },
+          "source": {
+            "html": "/intentions/index.html#spark-8",
+            "topicId": "oz:activity:ask-an-impossible-question",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Aask-an-impossible-question"
+          },
+          "topic": "oz:activity:ask-an-impossible-question"
+        }
+      ]
+    }
+  ],
+  "timing": {
+    "scenarioMs": 2000,
+    "propositionMs": 6000
+  }
+}

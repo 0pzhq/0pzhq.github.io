@@ -1,0 +1,653 @@
+{
+  "id": "intentions",
+  "route": "/ru/intentions/",
+  "label": "Намерения",
+  "propositions": [
+    {
+      "id": "different-response",
+      "label": "Одна и та же находка",
+      "headline": [
+        "Одна старая карта.",
+        "Куда дальше?"
+      ],
+      "description": "Одна находка может повести в две стороны.",
+      "skin": "nosy",
+      "explore": {
+        "href": "/ru/intentions/#editorial-content",
+        "label": "Посмотреть, что меняет намерение"
+      },
+      "scenarios": [
+        {
+          "id": "rabbit-hole",
+          "label": "🧭Кроличья нора",
+          "scope": "concept",
+          "map": 0,
+          "context": "Вы находите старую карту.",
+          "identities": [
+            "rabbit-hole"
+          ],
+          "nodes": [
+            {
+              "id": "moment",
+              "kind": "topic",
+              "label": "Старая карта",
+              "x": 24,
+              "y": 52,
+              "detail": "Вы находите старую карту."
+            },
+            {
+              "id": "choice",
+              "kind": "persona",
+              "label": "Ваш ответ",
+              "x": 64,
+              "y": 29,
+              "detail": "Проследить за отметками",
+              "href": "/ru/intentions/rabbit-hole/",
+              "identity": "rabbit-hole"
+            },
+            {
+              "id": "direction",
+              "kind": "possibility",
+              "label": "Проследить за отметками",
+              "x": 74,
+              "y": 74,
+              "detail": "Исследуйте саму подсказку."
+            }
+          ],
+          "edges": [
+            {
+              "from": "moment",
+              "to": "choice",
+              "state": "possible"
+            },
+            {
+              "from": "choice",
+              "to": "direction",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Что это за отметки? Давайте выясним.",
+            "detail": "Исследуйте саму подсказку.",
+            "href": "/ru/intentions/rabbit-hole/"
+          },
+          "source": {
+            "html": "/intentions/index.html [data-oz33-micro=\"intention\"]",
+            "option": "0",
+            "identity": "rabbit-hole",
+            "identityHref": "/intentions/rabbit-hole/"
+          }
+        },
+        {
+          "id": "ally-up",
+          "label": "🕯️Объединиться",
+          "scope": "concept",
+          "map": 1,
+          "context": "Вы находите старую карту.",
+          "identities": [
+            "ally-up"
+          ],
+          "nodes": [
+            {
+              "id": "moment",
+              "kind": "topic",
+              "label": "Старая карта",
+              "x": 24,
+              "y": 52,
+              "detail": "Вы находите старую карту."
+            },
+            {
+              "id": "choice",
+              "kind": "persona",
+              "label": "Ваш ответ",
+              "x": 64,
+              "y": 29,
+              "detail": "Найти спутника",
+              "href": "/ru/intentions/ally-up/",
+              "identity": "ally-up"
+            },
+            {
+              "id": "direction",
+              "kind": "possibility",
+              "label": "Найти спутника",
+              "x": 74,
+              "y": 74,
+              "detail": "Превратите поиск в общее дело."
+            }
+          ],
+          "edges": [
+            {
+              "from": "moment",
+              "to": "choice",
+              "state": "possible"
+            },
+            {
+              "from": "choice",
+              "to": "direction",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Кто хочет исследовать её вместе со мной?",
+            "detail": "Превратите поиск в общее дело.",
+            "href": "/ru/intentions/ally-up/"
+          },
+          "source": {
+            "html": "/intentions/index.html [data-oz33-micro=\"intention\"]",
+            "option": "1",
+            "identity": "ally-up",
+            "identityHref": "/intentions/ally-up/"
+          }
+        }
+      ]
+    },
+    {
+      "id": "choose-direction",
+      "label": "Выберите направление",
+      "headline": [
+        "Общий интерес.",
+        "Ход за вами."
+      ],
+      "description": "Выберите своё направление: разучите танец или создайте что-то вместе с другим человеком.",
+      "skin": "networking",
+      "explore": {
+        "href": "/ru/intentions/#editorial-content",
+        "label": "Посмотреть все примеры"
+      },
+      "scenarios": [
+        {
+          "id": "spark-1",
+          "label": "Найти сооснователя",
+          "scope": "concept",
+          "map": 0,
+          "context": "Я хочу это создать",
+          "identities": [
+            "ally-up"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "Вы",
+              "x": 19,
+              "y": 32,
+              "detail": "Я хочу это создать",
+              "identity": "ally-up"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Найти сооснователя",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Afind-a-cofounder"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "Возможный сооснователь",
+              "x": 81,
+              "y": 32,
+              "detail": "Этот человек поможет воплотить эскиз"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Ваш безумный эскиз. Чей-то инженерный ум. Один разговор далеко за полночь.",
+            "href": "/app/?topic=oz%3Aactivity%3Afind-a-cofounder"
+          },
+          "source": {
+            "html": "/intentions/index.html#spark-1",
+            "topicId": "oz:activity:find-a-cofounder",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Afind-a-cofounder"
+          },
+          "topic": "oz:activity:find-a-cofounder"
+        },
+        {
+          "id": "spark-2",
+          "label": "Разучить танец",
+          "scope": "local",
+          "map": 1,
+          "context": "Я хочу научиться",
+          "identities": [
+            "dissect"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "Вы",
+              "x": 19,
+              "y": 32,
+              "detail": "Я хочу научиться",
+              "identity": "dissect"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Разучить танец",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Alearn-a-dance"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "Преподаватель танцев",
+              "x": 81,
+              "y": 32,
+              "detail": "Первые шаги можно делать медленно"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Пусть кто-то научит ваши ноги новому языку.",
+            "href": "/app/?topic=oz%3Aactivity%3Alearn-a-dance"
+          },
+          "source": {
+            "html": "/intentions/index.html#spark-2",
+            "topicId": "oz:activity:learn-a-dance",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Alearn-a-dance"
+          },
+          "topic": "oz:activity:learn-a-dance"
+        },
+        {
+          "id": "spark-3",
+          "label": "Раскусите мой блеф",
+          "scope": "local",
+          "map": 2,
+          "context": "Превратить это в игру",
+          "identities": [
+            "provoke"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "Вы",
+              "x": 19,
+              "y": 32,
+              "detail": "Превратить это в игру",
+              "identity": "provoke"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Раскусите мой блеф",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Acall-my-bluff"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "Соперник в покере",
+              "x": 81,
+              "y": 32,
+              "detail": "Ценит убедительный блеф"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Достойный соперник для вашего самого невинного покерфейса.",
+            "href": "/app/?topic=oz%3Aactivity%3Acall-my-bluff"
+          },
+          "source": {
+            "html": "/intentions/index.html#spark-3",
+            "topicId": "oz:activity:call-my-bluff",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Acall-my-bluff"
+          },
+          "topic": "oz:activity:call-my-bluff"
+        },
+        {
+          "id": "spark-4",
+          "label": "Снять короткометражный фильм",
+          "scope": "concept",
+          "map": 3,
+          "context": "Я хочу, чтобы это случилось",
+          "identities": [
+            "main-character"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "Вы",
+              "x": 19,
+              "y": 32,
+              "detail": "Я хочу, чтобы это случилось",
+              "identity": "main-character"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Снять короткометражный фильм",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Amake-a-short-film"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "Актёр",
+              "x": 81,
+              "y": 32,
+              "detail": "Хочет попробовать роль, которой пока нет"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Актёр, достаточно смелый для фильма, который вы пока не решились написать.",
+            "href": "/app/?topic=oz%3Aactivity%3Amake-a-short-film"
+          },
+          "source": {
+            "html": "/intentions/index.html#spark-4",
+            "topicId": "oz:activity:make-a-short-film",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Amake-a-short-film"
+          },
+          "topic": "oz:activity:make-a-short-film"
+        }
+      ]
+    },
+    {
+      "id": "what-you-ask-for",
+      "label": "Выразите это ясно",
+      "headline": [
+        "Скажите, чего ждёте",
+        "от этого момента."
+      ],
+      "description": "Когда направление ясно, другой человек может решить, как хочет участвовать.",
+      "skin": "exploring",
+      "explore": {
+        "href": "/ru/intentions/#editorial-content",
+        "label": "Посмотреть все примеры"
+      },
+      "scenarios": [
+        {
+          "id": "spark-5",
+          "label": "Перевести разговор",
+          "scope": "concept",
+          "map": 0,
+          "context": "Помочь им понять друг друга",
+          "identities": [
+            "guard-dog"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "Вы",
+              "x": 19,
+              "y": 32,
+              "detail": "Помочь им понять друг друга",
+              "identity": "guard-dog"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Перевести разговор",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Atranslate-a-conversation"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "Два собеседника",
+              "x": 81,
+              "y": 32,
+              "detail": "Им пригодится переводчик"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Помогите двум людям наконец понять друг друга.",
+            "href": "/app/?topic=oz%3Aactivity%3Atranslate-a-conversation"
+          },
+          "source": {
+            "html": "/intentions/index.html#spark-5",
+            "topicId": "oz:activity:translate-a-conversation",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Atranslate-a-conversation"
+          },
+          "topic": "oz:activity:translate-a-conversation"
+        },
+        {
+          "id": "spark-6",
+          "label": "Поделиться секретом",
+          "scope": "concept",
+          "map": 1,
+          "context": "Я хочу это сказать",
+          "identities": [
+            "spill"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "Вы",
+              "x": 19,
+              "y": 32,
+              "detail": "Я хочу это сказать",
+              "identity": "spill"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Поделиться секретом",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Ashare-a-secret"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "Слушатель, которому можно довериться",
+              "x": 81,
+              "y": 32,
+              "detail": "Готов выслушать историю"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Разговор, невозможный с теми, кто уже вас знает.",
+            "href": "/app/?topic=oz%3Aactivity%3Ashare-a-secret"
+          },
+          "source": {
+            "html": "/intentions/index.html#spark-6",
+            "topicId": "oz:activity:share-a-secret",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Ashare-a-secret"
+          },
+          "topic": "oz:activity:share-a-secret"
+        },
+        {
+          "id": "spark-7",
+          "label": "Взять инструмент на время",
+          "scope": "local",
+          "map": 2,
+          "context": "Разобраться, как это устроено",
+          "identities": [
+            "dissect"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "Вы",
+              "x": 19,
+              "y": 32,
+              "detail": "Разобраться, как это устроено",
+              "identity": "dissect"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Взять инструмент на время",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Aborrow-a-tool"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "Владелец инструмента",
+              "x": 81,
+              "y": 32,
+              "detail": "Знает инструмент и его хитрости"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Подходящий инструмент и тот, кто знает все его хитрости.",
+            "href": "/app/?topic=oz%3Aactivity%3Aborrow-a-tool"
+          },
+          "source": {
+            "html": "/intentions/index.html#spark-7",
+            "topicId": "oz:activity:borrow-a-tool",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Aborrow-a-tool"
+          },
+          "topic": "oz:activity:borrow-a-tool"
+        },
+        {
+          "id": "spark-8",
+          "label": "Задать невозможный вопрос",
+          "scope": "local",
+          "map": 3,
+          "context": "Пойти за вопросом",
+          "identities": [
+            "rabbit-hole"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "Вы",
+              "x": 19,
+              "y": 32,
+              "detail": "Пойти за вопросом",
+              "identity": "rabbit-hole"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Задать невозможный вопрос",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Aask-an-impossible-question"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "Приятный собеседник за ужином",
+              "x": 81,
+              "y": 32,
+              "detail": "Любит идеи, на которые ещё нет ответа"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Кто-то готов провести весь ужин за вопросом, на который нет ответа.",
+            "href": "/app/?topic=oz%3Aactivity%3Aask-an-impossible-question"
+          },
+          "source": {
+            "html": "/intentions/index.html#spark-8",
+            "topicId": "oz:activity:ask-an-impossible-question",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Aask-an-impossible-question"
+          },
+          "topic": "oz:activity:ask-an-impossible-question"
+        }
+      ]
+    }
+  ],
+  "timing": {
+    "scenarioMs": 2000,
+    "propositionMs": 6000
+  }
+}

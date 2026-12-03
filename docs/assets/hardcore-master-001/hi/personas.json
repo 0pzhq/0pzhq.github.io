@@ -1,0 +1,3523 @@
+{
+  "id": "personas",
+  "route": "/hi/personas/",
+  "label": "पर्सोना",
+  "propositions": [
+    {
+      "id": "personas-01",
+      "label": "काम और परिवार",
+      "headline": [
+        "आप एक हैं।",
+        "पहलू कई।"
+      ],
+      "description": "दो अलग पर्सोना से आप ऑनलाइन प्रोग्रामिंग में मदद दे सकते हैं और मोहल्ले में सैर का साथी खोज सकते हैं।",
+      "skin": "connecting",
+      "explore": {
+        "href": "/hi/personas/#editorial-content",
+        "label": "अलग-अलग पर्सोना की खोज करें"
+      },
+      "scenarios": [
+        {
+          "id": "personas-01.encounter.01",
+          "label": "कोडिंग",
+          "scope": "virtual",
+          "map": 1,
+          "context": "मेरा शहर · ऑनलाइन",
+          "topic": {
+            "id": "demo.topic.programming",
+            "label": "कोडिंग",
+            "catalogId": "oz:od:20070000000000000",
+            "catalogLabel": "प्रोग्रामिंग",
+            "href": "/app/?topic=oz%3Aod%3A20070000000000000"
+          },
+          "identities": [
+            "expertise",
+            "learning"
+          ],
+          "nodes": [
+            {
+              "id": "persona-u1",
+              "kind": "persona",
+              "label": "प्रोग्रामर",
+              "x": 19,
+              "y": 45,
+              "detail": "अपना हुनर बाँटना",
+              "identity": "expertise",
+              "href": "/hi/roles/expertise/"
+            },
+            {
+              "id": "persona-a",
+              "kind": "persona",
+              "label": "कोडिंग सीखने वाला",
+              "x": 81,
+              "y": 45,
+              "detail": "सीखना",
+              "identity": "learning",
+              "href": "/hi/roles/learning/"
+            },
+            {
+              "id": "pin-city",
+              "kind": "place",
+              "label": "मेरा शहर",
+              "x": 50,
+              "y": 47,
+              "detail": "चुना हुआ पिन"
+            },
+            {
+              "id": "encounter-topic",
+              "kind": "topic",
+              "label": "कोडिंग",
+              "x": 50,
+              "y": 82,
+              "detail": "ऑनलाइन",
+              "href": "/app/?topic=oz%3Aod%3A20070000000000000"
+            },
+            {
+              "id": "owner",
+              "kind": "human",
+              "label": "आप",
+              "x": 19,
+              "y": 14,
+              "detail": "एक इंसान"
+            }
+          ],
+          "edges": [
+            {
+              "from": "persona-u1",
+              "to": "pin-city",
+              "state": "possible"
+            },
+            {
+              "from": "persona-a",
+              "to": "pin-city",
+              "state": "possible"
+            },
+            {
+              "from": "persona-u1",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "persona-a",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "owner",
+              "to": "persona-u1",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "कोडिंग में मदद के लिए समय निकालें",
+            "detail": "प्रोग्रामर पर्सोना किसी सीखने वाले को ऑनलाइन अपना हुनर सिखाता है।"
+          },
+          "source": {
+            "catalog": "OZ-FOLD-CATALOG-001",
+            "section": "personas",
+            "scenario": "personas-01",
+            "encounter": "personas-01.encounter.01",
+            "wires": [
+              "wire0",
+              "wire1"
+            ],
+            "items": [
+              "personas-01.tx.01-01",
+              "personas-01.tx.02-01"
+            ],
+            "active": [
+              {
+                "txId": "personas-01.tx.01-01",
+                "wire": "wire0",
+                "persona": "u1",
+                "human": "personas-01.human.you",
+                "pin": "city",
+                "domain": "demo.metro",
+                "topic": "demo.topic.programming",
+                "role": "expertise",
+                "part": "EXPLORE",
+                "mode": "VIRTUAL"
+              },
+              {
+                "txId": "personas-01.tx.02-01",
+                "wire": "wire1",
+                "persona": "a",
+                "human": "personas-01.human.a",
+                "pin": "city",
+                "domain": "demo.metro",
+                "topic": "demo.topic.programming",
+                "role": "learning",
+                "part": "EXPLORE",
+                "mode": "VIRTUAL"
+              }
+            ]
+          },
+          "notes": [],
+          "durationMs": 4000,
+          "stages": [
+            {
+              "id": "participation",
+              "label": "पर्सोना के चुनाव",
+              "durationMs": 1600,
+              "edges": [
+                {
+                  "from": "owner",
+                  "to": "persona-u1",
+                  "state": "possible"
+                },
+                {
+                  "from": "owner",
+                  "to": "persona-u2",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "एक व्यक्ति। अलग-अलग पर्सोना।",
+                "detail": "हर पर्सोना की हिस्सा लेने की अपनी पसंद होती है। अलग संपर्क देखने के लिए दृश्य बदलें।"
+              },
+              "nodes": [
+                {
+                  "id": "owner",
+                  "kind": "human",
+                  "label": "आप",
+                  "x": 50,
+                  "y": 20,
+                  "detail": "एक इंसान"
+                },
+                {
+                  "id": "persona-u1",
+                  "kind": "persona",
+                  "label": "प्रोग्रामर",
+                  "x": 20,
+                  "y": 56,
+                  "detail": "अलग पर्सोना"
+                },
+                {
+                  "id": "persona-u2",
+                  "kind": "persona",
+                  "label": "अभिभावक",
+                  "x": 79,
+                  "y": 56,
+                  "detail": "अलग पर्सोना"
+                }
+              ]
+            },
+            {
+              "id": "possibility",
+              "label": "अवसर",
+              "durationMs": 2400,
+              "edges": [
+                {
+                  "from": "persona-u1",
+                  "to": "pin-city",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-a",
+                  "to": "pin-city",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-u1",
+                  "to": "encounter-topic",
+                  "state": "match"
+                },
+                {
+                  "from": "persona-a",
+                  "to": "encounter-topic",
+                  "state": "match"
+                },
+                {
+                  "from": "owner",
+                  "to": "persona-u1",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "कोडिंग में मदद के लिए समय निकालें",
+                "detail": "प्रोग्रामर पर्सोना किसी सीखने वाले को ऑनलाइन अपना हुनर सिखाता है।"
+              }
+            }
+          ]
+        },
+        {
+          "id": "personas-01.encounter.02",
+          "label": "अभिभावकों की सैर",
+          "scope": "local",
+          "map": 0,
+          "context": "मेरा मोहल्ला · आमने-सामने",
+          "topic": {
+            "id": "demo.topic.parent-walks",
+            "label": "अभिभावकों की सैर"
+          },
+          "identities": [
+            "companionship"
+          ],
+          "nodes": [
+            {
+              "id": "persona-u2",
+              "kind": "persona",
+              "label": "अभिभावक",
+              "x": 19,
+              "y": 45,
+              "detail": "साथ समय बिताना",
+              "identity": "companionship",
+              "href": "/hi/roles/companionship/"
+            },
+            {
+              "id": "persona-b",
+              "kind": "persona",
+              "label": "दूसरे अभिभावक",
+              "x": 81,
+              "y": 45,
+              "detail": "साथ समय बिताना",
+              "identity": "companionship",
+              "href": "/hi/roles/companionship/"
+            },
+            {
+              "id": "pin-local",
+              "kind": "place",
+              "label": "मेरा मोहल्ला",
+              "x": 50,
+              "y": 47,
+              "detail": "चुना हुआ पिन"
+            },
+            {
+              "id": "encounter-topic",
+              "kind": "topic",
+              "label": "अभिभावकों की सैर",
+              "x": 50,
+              "y": 82,
+              "detail": "आमने-सामने"
+            },
+            {
+              "id": "owner",
+              "kind": "human",
+              "label": "आप",
+              "x": 19,
+              "y": 14,
+              "detail": "एक इंसान"
+            }
+          ],
+          "edges": [
+            {
+              "from": "persona-u2",
+              "to": "pin-local",
+              "state": "possible"
+            },
+            {
+              "from": "persona-b",
+              "to": "pin-local",
+              "state": "possible"
+            },
+            {
+              "from": "persona-u2",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "persona-b",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "owner",
+              "to": "persona-u2",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "टहलने के लिए किसी दूसरे अभिभावक से मिलें",
+            "detail": "अभिभावक पर्सोना आस-पास किसी का साथ ढूँढ़ता है।"
+          },
+          "source": {
+            "catalog": "OZ-FOLD-CATALOG-001",
+            "section": "personas",
+            "scenario": "personas-01",
+            "encounter": "personas-01.encounter.02",
+            "wires": [
+              "wire2",
+              "wire3"
+            ],
+            "items": [
+              "personas-01.tx.03-01",
+              "personas-01.tx.04-01"
+            ],
+            "active": [
+              {
+                "txId": "personas-01.tx.03-01",
+                "wire": "wire2",
+                "persona": "u2",
+                "human": "personas-01.human.you",
+                "pin": "local",
+                "domain": "demo.metro",
+                "topic": "demo.topic.parent-walks",
+                "role": "companionship",
+                "part": "DO",
+                "mode": "LOCAL"
+              },
+              {
+                "txId": "personas-01.tx.04-01",
+                "wire": "wire3",
+                "persona": "b",
+                "human": "personas-01.human.b",
+                "pin": "local",
+                "domain": "demo.metro",
+                "topic": "demo.topic.parent-walks",
+                "role": "companionship",
+                "part": "DO",
+                "mode": "LOCAL"
+              }
+            ]
+          },
+          "notes": [],
+          "durationMs": 4000,
+          "stages": [
+            {
+              "id": "participation",
+              "label": "पर्सोना के चुनाव",
+              "durationMs": 1600,
+              "edges": [
+                {
+                  "from": "owner",
+                  "to": "persona-u1",
+                  "state": "possible"
+                },
+                {
+                  "from": "owner",
+                  "to": "persona-u2",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "एक व्यक्ति। अलग-अलग पर्सोना।",
+                "detail": "हर पर्सोना की हिस्सा लेने की अपनी पसंद होती है। अलग संपर्क देखने के लिए दृश्य बदलें।"
+              },
+              "nodes": [
+                {
+                  "id": "owner",
+                  "kind": "human",
+                  "label": "आप",
+                  "x": 50,
+                  "y": 20,
+                  "detail": "एक इंसान"
+                },
+                {
+                  "id": "persona-u1",
+                  "kind": "persona",
+                  "label": "प्रोग्रामर",
+                  "x": 20,
+                  "y": 56,
+                  "detail": "अलग पर्सोना"
+                },
+                {
+                  "id": "persona-u2",
+                  "kind": "persona",
+                  "label": "अभिभावक",
+                  "x": 79,
+                  "y": 56,
+                  "detail": "अलग पर्सोना"
+                }
+              ]
+            },
+            {
+              "id": "possibility",
+              "label": "अवसर",
+              "durationMs": 2400,
+              "edges": [
+                {
+                  "from": "persona-u2",
+                  "to": "pin-local",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-b",
+                  "to": "pin-local",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-u2",
+                  "to": "encounter-topic",
+                  "state": "match"
+                },
+                {
+                  "from": "persona-b",
+                  "to": "encounter-topic",
+                  "state": "match"
+                },
+                {
+                  "from": "owner",
+                  "to": "persona-u2",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "टहलने के लिए किसी दूसरे अभिभावक से मिलें",
+                "detail": "अभिभावक पर्सोना आस-पास किसी का साथ ढूँढ़ता है।"
+              }
+            }
+          ]
+        }
+      ],
+      "source": {
+        "catalog": "OZ-FOLD-CATALOG-001",
+        "section": "personas",
+        "scenario": "personas-01",
+        "configuration": {
+          "seed": 1170,
+          "personas": [
+            {
+              "id": "u1",
+              "color": "#a6dc87",
+              "side": "left",
+              "face": 2,
+              "variant": 1,
+              "owner": "you",
+              "index": 1,
+              "labelKey": "personas-01.persona.u1.name"
+            },
+            {
+              "id": "u2",
+              "color": "#c9b9f0",
+              "side": "left",
+              "face": 2,
+              "variant": 2,
+              "owner": "you",
+              "index": 2,
+              "labelKey": "personas-01.persona.u2.name"
+            },
+            {
+              "id": "a",
+              "color": "#c9b9f0",
+              "side": "right",
+              "face": 0,
+              "variant": 2,
+              "owner": "a",
+              "index": 1,
+              "labelKey": "personas-01.persona.a.name"
+            },
+            {
+              "id": "b",
+              "color": "#a0c5d9",
+              "side": "right",
+              "face": 4,
+              "variant": 2,
+              "owner": "b",
+              "index": 2,
+              "labelKey": "personas-01.persona.b.name"
+            }
+          ],
+          "pins": [
+            {
+              "id": "city",
+              "land": "business",
+              "icon": "",
+              "r": 0.2,
+              "labelKey": "personas-01.pin.city.label"
+            },
+            {
+              "id": "local",
+              "land": "park",
+              "icon": "",
+              "r": 0.2,
+              "labelKey": "personas-01.pin.local.label"
+            }
+          ],
+          "order": [
+            "city",
+            "local"
+          ],
+          "links": [
+            {
+              "id": "wire0",
+              "person": "u1",
+              "pin": "city",
+              "side": "left",
+              "items": [
+                {
+                  "what": "PROGRAMMING",
+                  "role": "offering",
+                  "sym": "learn",
+                  "color": "#8cd4e9",
+                  "mode": "VIRTUAL",
+                  "refinement": "EXPERTISE",
+                  "txId": "personas-01.tx.01-01",
+                  "topicId": "demo.topic.programming",
+                  "interest": "EXPLORE",
+                  "participation": "VIRTUAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "personas-01.human.you"
+            },
+            {
+              "id": "wire1",
+              "person": "a",
+              "pin": "city",
+              "side": "right",
+              "items": [
+                {
+                  "what": "PROGRAMMING",
+                  "role": "exploring",
+                  "sym": "learn",
+                  "color": "#8cd4e9",
+                  "mode": "VIRTUAL",
+                  "refinement": "LEARNING",
+                  "txId": "personas-01.tx.02-01",
+                  "topicId": "demo.topic.programming",
+                  "interest": "EXPLORE",
+                  "participation": "VIRTUAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "personas-01.human.a"
+            },
+            {
+              "id": "wire2",
+              "person": "u2",
+              "pin": "local",
+              "side": "left",
+              "items": [
+                {
+                  "what": "PARENT WALKS",
+                  "role": "connecting",
+                  "sym": "family",
+                  "color": "#c9b9f0",
+                  "mode": "LOCAL",
+                  "refinement": "COMPANIONSHIP",
+                  "txId": "personas-01.tx.03-01",
+                  "topicId": "demo.topic.parent-walks",
+                  "interest": "DO",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "personas-01.human.you"
+            },
+            {
+              "id": "wire3",
+              "person": "b",
+              "pin": "local",
+              "side": "right",
+              "items": [
+                {
+                  "what": "PARENT WALKS",
+                  "role": "connecting",
+                  "sym": "family",
+                  "color": "#c9b9f0",
+                  "mode": "LOCAL",
+                  "refinement": "COMPANIONSHIP",
+                  "txId": "personas-01.tx.04-01",
+                  "topicId": "demo.topic.parent-walks",
+                  "interest": "DO",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "personas-01.human.b"
+            }
+          ],
+          "extended": "gallery",
+          "ownerView": true,
+          "catalogId": "personas-01",
+          "editorial": {
+            "title_key": "personas-01.title",
+            "caption_key": "personas-01.caption",
+            "secondary_caption_key": "personas-01.secondary-caption",
+            "story_key": "personas-01.story",
+            "realization_key": "personas-01.realization",
+            "selection_reason_key": "personas-01.selection-reason",
+            "accessible_summary_key": "personas-01.accessible-summary"
+          },
+          "encounterOrder": [
+            {
+              "id": "personas-01.encounter.01",
+              "items": [
+                "personas-01.tx.01-01",
+                "personas-01.tx.02-01"
+              ],
+              "wires": [
+                "wire0",
+                "wire1"
+              ]
+            },
+            {
+              "id": "personas-01.encounter.02",
+              "items": [
+                "personas-01.tx.03-01",
+                "personas-01.tx.04-01"
+              ],
+              "wires": [
+                "wire2",
+                "wire3"
+              ]
+            }
+          ]
+        },
+        "editorial": {
+          "title": "Work & family",
+          "caption": "The right side of you for each encounter.",
+          "secondary_caption": "Your private view · separate Personas.",
+          "story": "Your programmer Persona offers online code guidance across the city. Your parent Persona wants a neighbourhood walk with another parent.",
+          "realization": "Work and family can use independent Personas, peers and participation choices.",
+          "selection_reason": "Two familiar parts of life demonstrate separation without claiming anonymity.",
+          "accessible_summary": "Your programmer Persona offers online code guidance across the city. Your parent Persona wants a neighbourhood walk with another parent. This is a fictional illustration, not live network activity."
+        },
+        "humanLabels": {
+          "you": "You",
+          "a": "Code learner",
+          "b": "Parent peer"
+        },
+        "personaLabels": {
+          "u1": "Programmer",
+          "u2": "Parent",
+          "a": "Code learner",
+          "b": "Parent peer"
+        },
+        "placeLabels": {
+          "city": "My city",
+          "local": "My neighbourhood"
+        },
+        "branches": [],
+        "participation": [
+          {
+            "txId": "personas-01.tx.01-01",
+            "wire": "wire0",
+            "persona": "u1",
+            "human": "personas-01.human.you",
+            "pin": "city",
+            "domain": "demo.metro",
+            "topic": "demo.topic.programming",
+            "role": "expertise",
+            "part": "EXPLORE",
+            "mode": "VIRTUAL"
+          },
+          {
+            "txId": "personas-01.tx.02-01",
+            "wire": "wire1",
+            "persona": "a",
+            "human": "personas-01.human.a",
+            "pin": "city",
+            "domain": "demo.metro",
+            "topic": "demo.topic.programming",
+            "role": "learning",
+            "part": "EXPLORE",
+            "mode": "VIRTUAL"
+          },
+          {
+            "txId": "personas-01.tx.03-01",
+            "wire": "wire2",
+            "persona": "u2",
+            "human": "personas-01.human.you",
+            "pin": "local",
+            "domain": "demo.metro",
+            "topic": "demo.topic.parent-walks",
+            "role": "companionship",
+            "part": "DO",
+            "mode": "LOCAL"
+          },
+          {
+            "txId": "personas-01.tx.04-01",
+            "wire": "wire3",
+            "persona": "b",
+            "human": "personas-01.human.b",
+            "pin": "local",
+            "domain": "demo.metro",
+            "topic": "demo.topic.parent-walks",
+            "role": "companionship",
+            "part": "DO",
+            "mode": "LOCAL"
+          }
+        ],
+        "interaction": {
+          "scenarioTabs": "Proposition selector, same source catalog IDs",
+          "encounterTimeline": "Ordered scenario chooser with matched participants and timed stages",
+          "pinAndPersonaFocus": "Selectable graph nodes and their relevant connections",
+          "pause": "Page content play and pause control while tickers continue"
+        }
+      }
+    },
+    {
+      "id": "personas-02",
+      "label": "एक ही शहर, अलग-अलग दुनिया",
+      "headline": [
+        "एक शहर।",
+        "मौके अलग-अलग।"
+      ],
+      "description": "जगह वही रहती है। आपके काम और कविता के पर्सोना अपने-अपने मेल खाते लोगों और रुचियों के साथ हिस्सा ले सकते हैं।",
+      "skin": "soft",
+      "explore": {
+        "href": "/hi/personas/#editorial-content",
+        "label": "अलग-अलग संदर्भ देखें"
+      },
+      "scenarios": [
+        {
+          "id": "personas-02.encounter.01",
+          "label": "कारोबारी साथी",
+          "scope": "virtual",
+          "map": 1,
+          "context": "मेरा शहर · ऑनलाइन",
+          "topic": {
+            "id": "demo.topic.business",
+            "label": "कारोबारी साथी"
+          },
+          "identities": [
+            "networking"
+          ],
+          "nodes": [
+            {
+              "id": "persona-u1",
+              "kind": "persona",
+              "label": "कारोबारी पर्सोना",
+              "x": 19,
+              "y": 45,
+              "detail": "संपर्क बनाना",
+              "identity": "networking",
+              "href": "/hi/roles/networking/"
+            },
+            {
+              "id": "persona-a",
+              "kind": "persona",
+              "label": "स्वतंत्र पेशेवर",
+              "x": 81,
+              "y": 45,
+              "detail": "संपर्क बनाना",
+              "identity": "networking",
+              "href": "/hi/roles/networking/"
+            },
+            {
+              "id": "pin-city",
+              "kind": "place",
+              "label": "मेरा शहर",
+              "x": 50,
+              "y": 47,
+              "detail": "चुना हुआ पिन"
+            },
+            {
+              "id": "encounter-topic",
+              "kind": "topic",
+              "label": "कारोबारी साथी",
+              "x": 50,
+              "y": 82,
+              "detail": "ऑनलाइन"
+            },
+            {
+              "id": "owner",
+              "kind": "human",
+              "label": "आप",
+              "x": 19,
+              "y": 14,
+              "detail": "एक इंसान"
+            }
+          ],
+          "edges": [
+            {
+              "from": "persona-u1",
+              "to": "pin-city",
+              "state": "possible"
+            },
+            {
+              "from": "persona-a",
+              "to": "pin-city",
+              "state": "possible"
+            },
+            {
+              "from": "persona-u1",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "persona-a",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "owner",
+              "to": "persona-u1",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "किसी और स्वतंत्र रूप से काम करने वाले के साथ काम बाँटें",
+            "detail": "कारोबार वाला पर्सोना उसी शहर में ऑनलाइन पेशेवर संपर्क बनाता है।"
+          },
+          "source": {
+            "catalog": "OZ-FOLD-CATALOG-001",
+            "section": "personas",
+            "scenario": "personas-02",
+            "encounter": "personas-02.encounter.01",
+            "wires": [
+              "wire0",
+              "wire1"
+            ],
+            "items": [
+              "personas-02.tx.01-01",
+              "personas-02.tx.02-01"
+            ],
+            "active": [
+              {
+                "txId": "personas-02.tx.01-01",
+                "wire": "wire0",
+                "persona": "u1",
+                "human": "personas-02.human.you",
+                "pin": "city",
+                "domain": "demo.metro",
+                "topic": "demo.topic.business",
+                "role": "networking",
+                "part": "DO",
+                "mode": "VIRTUAL"
+              },
+              {
+                "txId": "personas-02.tx.02-01",
+                "wire": "wire1",
+                "persona": "a",
+                "human": "personas-02.human.a",
+                "pin": "city",
+                "domain": "demo.metro",
+                "topic": "demo.topic.business",
+                "role": "networking",
+                "part": "DO",
+                "mode": "VIRTUAL"
+              }
+            ]
+          },
+          "notes": [],
+          "durationMs": 4000,
+          "stages": [
+            {
+              "id": "participation",
+              "label": "पर्सोना के चुनाव",
+              "durationMs": 1600,
+              "edges": [
+                {
+                  "from": "owner",
+                  "to": "persona-u1",
+                  "state": "possible"
+                },
+                {
+                  "from": "owner",
+                  "to": "persona-u2",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "एक व्यक्ति। अलग-अलग पर्सोना।",
+                "detail": "हर पर्सोना की हिस्सा लेने की अपनी पसंद होती है। अलग संपर्क देखने के लिए दृश्य बदलें।"
+              },
+              "nodes": [
+                {
+                  "id": "owner",
+                  "kind": "human",
+                  "label": "आप",
+                  "x": 50,
+                  "y": 20,
+                  "detail": "एक इंसान"
+                },
+                {
+                  "id": "persona-u1",
+                  "kind": "persona",
+                  "label": "कारोबारी पर्सोना",
+                  "x": 20,
+                  "y": 56,
+                  "detail": "अलग पर्सोना"
+                },
+                {
+                  "id": "persona-u2",
+                  "kind": "persona",
+                  "label": "कविता वाला पर्सोना",
+                  "x": 79,
+                  "y": 56,
+                  "detail": "अलग पर्सोना"
+                }
+              ]
+            },
+            {
+              "id": "possibility",
+              "label": "अवसर",
+              "durationMs": 2400,
+              "edges": [
+                {
+                  "from": "persona-u1",
+                  "to": "pin-city",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-a",
+                  "to": "pin-city",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-u1",
+                  "to": "encounter-topic",
+                  "state": "match"
+                },
+                {
+                  "from": "persona-a",
+                  "to": "encounter-topic",
+                  "state": "match"
+                },
+                {
+                  "from": "owner",
+                  "to": "persona-u1",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "किसी और स्वतंत्र रूप से काम करने वाले के साथ काम बाँटें",
+                "detail": "कारोबार वाला पर्सोना उसी शहर में ऑनलाइन पेशेवर संपर्क बनाता है।"
+              }
+            }
+          ]
+        },
+        {
+          "id": "personas-02.encounter.02",
+          "label": "कविता",
+          "scope": "virtual",
+          "map": 1,
+          "context": "मेरा शहर · ऑनलाइन",
+          "topic": {
+            "id": "demo.topic.poetry",
+            "label": "कविता",
+            "catalogId": "oz:od:50070700000000000",
+            "catalogLabel": "कविता",
+            "href": "/app/?topic=oz%3Aod%3A50070700000000000"
+          },
+          "identities": [
+            "opinions"
+          ],
+          "nodes": [
+            {
+              "id": "persona-u2",
+              "kind": "persona",
+              "label": "कविता वाला पर्सोना",
+              "x": 19,
+              "y": 45,
+              "detail": "राय रखना",
+              "identity": "opinions",
+              "href": "/hi/roles/opinions/"
+            },
+            {
+              "id": "persona-b",
+              "kind": "persona",
+              "label": "कविता पाठक",
+              "x": 81,
+              "y": 45,
+              "detail": "राय रखना",
+              "identity": "opinions",
+              "href": "/hi/roles/opinions/"
+            },
+            {
+              "id": "pin-city",
+              "kind": "place",
+              "label": "मेरा शहर",
+              "x": 50,
+              "y": 47,
+              "detail": "चुना हुआ पिन"
+            },
+            {
+              "id": "encounter-topic",
+              "kind": "topic",
+              "label": "कविता",
+              "x": 50,
+              "y": 82,
+              "detail": "ऑनलाइन",
+              "href": "/app/?topic=oz%3Aod%3A50070700000000000"
+            },
+            {
+              "id": "owner",
+              "kind": "human",
+              "label": "आप",
+              "x": 19,
+              "y": 14,
+              "detail": "एक इंसान"
+            }
+          ],
+          "edges": [
+            {
+              "from": "persona-u2",
+              "to": "pin-city",
+              "state": "possible"
+            },
+            {
+              "from": "persona-b",
+              "to": "pin-city",
+              "state": "possible"
+            },
+            {
+              "from": "persona-u2",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "persona-b",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "owner",
+              "to": "persona-u2",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "कविता पर बात करने के लिए कोई ढूँढ़ें",
+            "detail": "कविता का एक स्वतंत्र पर्सोना अपनी राय साझा करता है।"
+          },
+          "source": {
+            "catalog": "OZ-FOLD-CATALOG-001",
+            "section": "personas",
+            "scenario": "personas-02",
+            "encounter": "personas-02.encounter.02",
+            "wires": [
+              "wire2",
+              "wire3"
+            ],
+            "items": [
+              "personas-02.tx.03-01",
+              "personas-02.tx.04-01"
+            ],
+            "active": [
+              {
+                "txId": "personas-02.tx.03-01",
+                "wire": "wire2",
+                "persona": "u2",
+                "human": "personas-02.human.you",
+                "pin": "city",
+                "domain": "demo.metro",
+                "topic": "demo.topic.poetry",
+                "role": "opinions",
+                "part": "EXPLORE",
+                "mode": "VIRTUAL"
+              },
+              {
+                "txId": "personas-02.tx.04-01",
+                "wire": "wire3",
+                "persona": "b",
+                "human": "personas-02.human.b",
+                "pin": "city",
+                "domain": "demo.metro",
+                "topic": "demo.topic.poetry",
+                "role": "opinions",
+                "part": "EXPLORE",
+                "mode": "VIRTUAL"
+              }
+            ]
+          },
+          "notes": [],
+          "durationMs": 4000,
+          "stages": [
+            {
+              "id": "participation",
+              "label": "पर्सोना के चुनाव",
+              "durationMs": 1600,
+              "edges": [
+                {
+                  "from": "owner",
+                  "to": "persona-u1",
+                  "state": "possible"
+                },
+                {
+                  "from": "owner",
+                  "to": "persona-u2",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "एक व्यक्ति। अलग-अलग पर्सोना।",
+                "detail": "हर पर्सोना की हिस्सा लेने की अपनी पसंद होती है। अलग संपर्क देखने के लिए दृश्य बदलें।"
+              },
+              "nodes": [
+                {
+                  "id": "owner",
+                  "kind": "human",
+                  "label": "आप",
+                  "x": 50,
+                  "y": 20,
+                  "detail": "एक इंसान"
+                },
+                {
+                  "id": "persona-u1",
+                  "kind": "persona",
+                  "label": "कारोबारी पर्सोना",
+                  "x": 20,
+                  "y": 56,
+                  "detail": "अलग पर्सोना"
+                },
+                {
+                  "id": "persona-u2",
+                  "kind": "persona",
+                  "label": "कविता वाला पर्सोना",
+                  "x": 79,
+                  "y": 56,
+                  "detail": "अलग पर्सोना"
+                }
+              ]
+            },
+            {
+              "id": "possibility",
+              "label": "अवसर",
+              "durationMs": 2400,
+              "edges": [
+                {
+                  "from": "persona-u2",
+                  "to": "pin-city",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-b",
+                  "to": "pin-city",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-u2",
+                  "to": "encounter-topic",
+                  "state": "match"
+                },
+                {
+                  "from": "persona-b",
+                  "to": "encounter-topic",
+                  "state": "match"
+                },
+                {
+                  "from": "owner",
+                  "to": "persona-u2",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "कविता पर बात करने के लिए कोई ढूँढ़ें",
+                "detail": "कविता का एक स्वतंत्र पर्सोना अपनी राय साझा करता है।"
+              }
+            }
+          ]
+        }
+      ],
+      "source": {
+        "catalog": "OZ-FOLD-CATALOG-001",
+        "section": "personas",
+        "scenario": "personas-02",
+        "configuration": {
+          "seed": 1187,
+          "personas": [
+            {
+              "id": "u1",
+              "color": "#a6dc87",
+              "side": "left",
+              "face": 2,
+              "variant": 1,
+              "owner": "you",
+              "index": 1,
+              "labelKey": "personas-02.persona.u1.name"
+            },
+            {
+              "id": "u2",
+              "color": "#c9b9f0",
+              "side": "left",
+              "face": 2,
+              "variant": 3,
+              "owner": "you",
+              "index": 2,
+              "labelKey": "personas-02.persona.u2.name"
+            },
+            {
+              "id": "a",
+              "color": "#c9b9f0",
+              "side": "right",
+              "face": 5,
+              "variant": 2,
+              "owner": "a",
+              "index": 1,
+              "labelKey": "personas-02.persona.a.name"
+            },
+            {
+              "id": "b",
+              "color": "#a0c5d9",
+              "side": "right",
+              "face": 1,
+              "variant": 2,
+              "owner": "b",
+              "index": 2,
+              "labelKey": "personas-02.persona.b.name"
+            }
+          ],
+          "pins": [
+            {
+              "id": "city",
+              "land": "cafe",
+              "icon": "",
+              "r": 0.3,
+              "labelKey": "personas-02.pin.city.label"
+            }
+          ],
+          "order": [
+            "city"
+          ],
+          "links": [
+            {
+              "id": "wire0",
+              "person": "u1",
+              "pin": "city",
+              "side": "left",
+              "items": [
+                {
+                  "what": "BUSINESS",
+                  "role": "connecting",
+                  "sym": "work",
+                  "color": "#94baff",
+                  "mode": "VIRTUAL",
+                  "refinement": "NETWORKING",
+                  "txId": "personas-02.tx.01-01",
+                  "topicId": "demo.topic.business",
+                  "interest": "DO",
+                  "participation": "VIRTUAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "personas-02.human.you"
+            },
+            {
+              "id": "wire1",
+              "person": "a",
+              "pin": "city",
+              "side": "right",
+              "items": [
+                {
+                  "what": "BUSINESS",
+                  "role": "connecting",
+                  "sym": "work",
+                  "color": "#94baff",
+                  "mode": "VIRTUAL",
+                  "refinement": "NETWORKING",
+                  "txId": "personas-02.tx.02-01",
+                  "topicId": "demo.topic.business",
+                  "interest": "DO",
+                  "participation": "VIRTUAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "personas-02.human.a"
+            },
+            {
+              "id": "wire2",
+              "person": "u2",
+              "pin": "city",
+              "side": "left",
+              "items": [
+                {
+                  "what": "POETRY",
+                  "role": "expressing",
+                  "sym": "learn",
+                  "color": "#8cd4e9",
+                  "mode": "VIRTUAL",
+                  "refinement": "OPINIONS",
+                  "txId": "personas-02.tx.03-01",
+                  "topicId": "demo.topic.poetry",
+                  "interest": "EXPLORE",
+                  "participation": "VIRTUAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "personas-02.human.you"
+            },
+            {
+              "id": "wire3",
+              "person": "b",
+              "pin": "city",
+              "side": "right",
+              "items": [
+                {
+                  "what": "POETRY",
+                  "role": "expressing",
+                  "sym": "learn",
+                  "color": "#8cd4e9",
+                  "mode": "VIRTUAL",
+                  "refinement": "OPINIONS",
+                  "txId": "personas-02.tx.04-01",
+                  "topicId": "demo.topic.poetry",
+                  "interest": "EXPLORE",
+                  "participation": "VIRTUAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "personas-02.human.b"
+            }
+          ],
+          "extended": "gallery",
+          "ownerView": true,
+          "catalogId": "personas-02",
+          "editorial": {
+            "title_key": "personas-02.title",
+            "caption_key": "personas-02.caption",
+            "secondary_caption_key": "personas-02.secondary-caption",
+            "story_key": "personas-02.story",
+            "realization_key": "personas-02.realization",
+            "selection_reason_key": "personas-02.selection-reason",
+            "accessible_summary_key": "personas-02.accessible-summary"
+          },
+          "encounterOrder": [
+            {
+              "id": "personas-02.encounter.01",
+              "items": [
+                "personas-02.tx.01-01",
+                "personas-02.tx.02-01"
+              ],
+              "wires": [
+                "wire0",
+                "wire1"
+              ]
+            },
+            {
+              "id": "personas-02.encounter.02",
+              "items": [
+                "personas-02.tx.03-01",
+                "personas-02.tx.04-01"
+              ],
+              "wires": [
+                "wire2",
+                "wire3"
+              ]
+            }
+          ]
+        },
+        "editorial": {
+          "title": "Work & poetry",
+          "caption": "Some interests deserve a separate Persona.",
+          "secondary_caption": "Your private view · separate Personas.",
+          "story": "You use a business Persona to meet other independent workers and a poetry Persona to exchange thoughts about poems. Both participate in the same city.",
+          "realization": "Choosing the same geography does not require combining two Personas.",
+          "selection_reason": "Holding place constant makes Persona separation the only new idea.",
+          "accessible_summary": "You use a business Persona to meet other independent workers and a poetry Persona to exchange thoughts about poems. Both participate in the same city. This is a fictional illustration, not live network activity."
+        },
+        "humanLabels": {
+          "you": "You",
+          "a": "Independent worker",
+          "b": "Poetry reader"
+        },
+        "personaLabels": {
+          "u1": "Business self",
+          "u2": "Poetry self",
+          "a": "Independent worker",
+          "b": "Poetry reader"
+        },
+        "placeLabels": {
+          "city": "My city"
+        },
+        "branches": [],
+        "participation": [
+          {
+            "txId": "personas-02.tx.01-01",
+            "wire": "wire0",
+            "persona": "u1",
+            "human": "personas-02.human.you",
+            "pin": "city",
+            "domain": "demo.metro",
+            "topic": "demo.topic.business",
+            "role": "networking",
+            "part": "DO",
+            "mode": "VIRTUAL"
+          },
+          {
+            "txId": "personas-02.tx.02-01",
+            "wire": "wire1",
+            "persona": "a",
+            "human": "personas-02.human.a",
+            "pin": "city",
+            "domain": "demo.metro",
+            "topic": "demo.topic.business",
+            "role": "networking",
+            "part": "DO",
+            "mode": "VIRTUAL"
+          },
+          {
+            "txId": "personas-02.tx.03-01",
+            "wire": "wire2",
+            "persona": "u2",
+            "human": "personas-02.human.you",
+            "pin": "city",
+            "domain": "demo.metro",
+            "topic": "demo.topic.poetry",
+            "role": "opinions",
+            "part": "EXPLORE",
+            "mode": "VIRTUAL"
+          },
+          {
+            "txId": "personas-02.tx.04-01",
+            "wire": "wire3",
+            "persona": "b",
+            "human": "personas-02.human.b",
+            "pin": "city",
+            "domain": "demo.metro",
+            "topic": "demo.topic.poetry",
+            "role": "opinions",
+            "part": "EXPLORE",
+            "mode": "VIRTUAL"
+          }
+        ],
+        "interaction": {
+          "scenarioTabs": "Proposition selector, same source catalog IDs",
+          "encounterTimeline": "Ordered scenario chooser with matched participants and timed stages",
+          "pinAndPersonaFocus": "Selectable graph nodes and their relevant connections",
+          "pause": "Page content play and pause control while tickers continue"
+        }
+      }
+    },
+    {
+      "id": "personas-03",
+      "label": "बनाना और मंच पर आना",
+      "headline": [
+        "कुछ बनाइए।",
+        "फिर मंच पर आइए।"
+      ],
+      "description": "रोबोट बनाने वाला व्यक्ति और गायन का साथी खोजने वाला व्यक्ति, अलग संदर्भों में आप ही हो सकते हैं।",
+      "skin": "yolo",
+      "explore": {
+        "href": "/hi/personas/#editorial-content",
+        "label": "अपने साथ लाए पहलू देखें"
+      },
+      "scenarios": [
+        {
+          "id": "personas-03.encounter.01",
+          "label": "रोबोटिक्स",
+          "scope": "local",
+          "map": 0,
+          "context": "मेरा मोहल्ला · आमने-सामने",
+          "topic": {
+            "id": "demo.topic.robotics",
+            "label": "रोबोटिक्स",
+            "catalogId": "oz:activity:build-a-robot",
+            "catalogLabel": "रोबोट बनाएँ",
+            "href": "/app/?topic=oz%3Aactivity%3Abuild-a-robot"
+          },
+          "identities": [
+            "collaborating"
+          ],
+          "nodes": [
+            {
+              "id": "persona-u1",
+              "kind": "persona",
+              "label": "आविष्कारक",
+              "x": 19,
+              "y": 45,
+              "detail": "मिलकर काम करना",
+              "identity": "collaborating",
+              "href": "/hi/roles/collaborating/"
+            },
+            {
+              "id": "persona-a",
+              "kind": "persona",
+              "label": "रोबोट बनाने वाला",
+              "x": 81,
+              "y": 45,
+              "detail": "मिलकर काम करना",
+              "identity": "collaborating",
+              "href": "/hi/roles/collaborating/"
+            },
+            {
+              "id": "pin-local",
+              "kind": "place",
+              "label": "मेरा मोहल्ला",
+              "x": 50,
+              "y": 47,
+              "detail": "चुना हुआ पिन"
+            },
+            {
+              "id": "encounter-topic",
+              "kind": "topic",
+              "label": "रोबोटिक्स",
+              "x": 50,
+              "y": 82,
+              "detail": "आमने-सामने",
+              "href": "/app/?topic=oz%3Aactivity%3Abuild-a-robot"
+            },
+            {
+              "id": "owner",
+              "kind": "human",
+              "label": "आप",
+              "x": 19,
+              "y": 14,
+              "detail": "एक इंसान"
+            }
+          ],
+          "edges": [
+            {
+              "from": "persona-u1",
+              "to": "pin-local",
+              "state": "possible"
+            },
+            {
+              "from": "persona-a",
+              "to": "pin-local",
+              "state": "possible"
+            },
+            {
+              "from": "persona-u1",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "persona-a",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "owner",
+              "to": "persona-u1",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "साथ रोबोट बनाना",
+            "detail": "बनाने वाला पर्सोना आस-पास किसी सहयोगी से मिलता है।"
+          },
+          "source": {
+            "catalog": "OZ-FOLD-CATALOG-001",
+            "section": "personas",
+            "scenario": "personas-03",
+            "encounter": "personas-03.encounter.01",
+            "wires": [
+              "wire0",
+              "wire1"
+            ],
+            "items": [
+              "personas-03.tx.01-01",
+              "personas-03.tx.02-01"
+            ],
+            "active": [
+              {
+                "txId": "personas-03.tx.01-01",
+                "wire": "wire0",
+                "persona": "u1",
+                "human": "personas-03.human.you",
+                "pin": "local",
+                "domain": "demo.metro",
+                "topic": "demo.topic.robotics",
+                "role": "collaborating",
+                "part": "DO",
+                "mode": "LOCAL"
+              },
+              {
+                "txId": "personas-03.tx.02-01",
+                "wire": "wire1",
+                "persona": "a",
+                "human": "personas-03.human.a",
+                "pin": "local",
+                "domain": "demo.metro",
+                "topic": "demo.topic.robotics",
+                "role": "collaborating",
+                "part": "DO",
+                "mode": "LOCAL"
+              }
+            ]
+          },
+          "notes": [],
+          "durationMs": 4000,
+          "stages": [
+            {
+              "id": "participation",
+              "label": "पर्सोना के चुनाव",
+              "durationMs": 1600,
+              "edges": [
+                {
+                  "from": "owner",
+                  "to": "persona-u1",
+                  "state": "possible"
+                },
+                {
+                  "from": "owner",
+                  "to": "persona-u2",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "एक व्यक्ति। अलग-अलग पर्सोना।",
+                "detail": "हर पर्सोना की हिस्सा लेने की अपनी पसंद होती है। अलग संपर्क देखने के लिए दृश्य बदलें।"
+              },
+              "nodes": [
+                {
+                  "id": "owner",
+                  "kind": "human",
+                  "label": "आप",
+                  "x": 50,
+                  "y": 20,
+                  "detail": "एक इंसान"
+                },
+                {
+                  "id": "persona-u1",
+                  "kind": "persona",
+                  "label": "आविष्कारक",
+                  "x": 20,
+                  "y": 56,
+                  "detail": "अलग पर्सोना"
+                },
+                {
+                  "id": "persona-u2",
+                  "kind": "persona",
+                  "label": "गायिका",
+                  "x": 79,
+                  "y": 56,
+                  "detail": "अलग पर्सोना"
+                }
+              ]
+            },
+            {
+              "id": "possibility",
+              "label": "अवसर",
+              "durationMs": 2400,
+              "edges": [
+                {
+                  "from": "persona-u1",
+                  "to": "pin-local",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-a",
+                  "to": "pin-local",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-u1",
+                  "to": "encounter-topic",
+                  "state": "match"
+                },
+                {
+                  "from": "persona-a",
+                  "to": "encounter-topic",
+                  "state": "match"
+                },
+                {
+                  "from": "owner",
+                  "to": "persona-u1",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "साथ रोबोट बनाना",
+                "detail": "बनाने वाला पर्सोना आस-पास किसी सहयोगी से मिलता है।"
+              }
+            }
+          ]
+        },
+        {
+          "id": "personas-03.encounter.02",
+          "label": "गायन",
+          "scope": "local",
+          "map": 1,
+          "context": "शहर का केंद्र · आमने-सामने",
+          "topic": {
+            "id": "demo.topic.singing",
+            "label": "गायन"
+          },
+          "identities": [
+            "companionship"
+          ],
+          "nodes": [
+            {
+              "id": "persona-u2",
+              "kind": "persona",
+              "label": "गायिका",
+              "x": 19,
+              "y": 45,
+              "detail": "साथ समय बिताना",
+              "identity": "companionship",
+              "href": "/hi/roles/companionship/"
+            },
+            {
+              "id": "persona-b",
+              "kind": "persona",
+              "label": "संगीत प्रेमी",
+              "x": 81,
+              "y": 45,
+              "detail": "साथ समय बिताना",
+              "identity": "companionship",
+              "href": "/hi/roles/companionship/"
+            },
+            {
+              "id": "pin-centre",
+              "kind": "place",
+              "label": "शहर का केंद्र",
+              "x": 50,
+              "y": 47,
+              "detail": "चुना हुआ पिन"
+            },
+            {
+              "id": "encounter-topic",
+              "kind": "topic",
+              "label": "गायन",
+              "x": 50,
+              "y": 82,
+              "detail": "आमने-सामने"
+            },
+            {
+              "id": "owner",
+              "kind": "human",
+              "label": "आप",
+              "x": 19,
+              "y": 14,
+              "detail": "एक इंसान"
+            }
+          ],
+          "edges": [
+            {
+              "from": "persona-u2",
+              "to": "pin-centre",
+              "state": "possible"
+            },
+            {
+              "from": "persona-b",
+              "to": "pin-centre",
+              "state": "possible"
+            },
+            {
+              "from": "persona-u2",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "persona-b",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "owner",
+              "to": "persona-u2",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "गाने के लिए साथी ढूँढ़ें",
+            "detail": "संगीत पर्सोना शहर के केंद्र में एक साथी से मिलता है।"
+          },
+          "source": {
+            "catalog": "OZ-FOLD-CATALOG-001",
+            "section": "personas",
+            "scenario": "personas-03",
+            "encounter": "personas-03.encounter.02",
+            "wires": [
+              "wire2",
+              "wire3"
+            ],
+            "items": [
+              "personas-03.tx.03-01",
+              "personas-03.tx.04-01"
+            ],
+            "active": [
+              {
+                "txId": "personas-03.tx.03-01",
+                "wire": "wire2",
+                "persona": "u2",
+                "human": "personas-03.human.you",
+                "pin": "centre",
+                "domain": "demo.metro",
+                "topic": "demo.topic.singing",
+                "role": "companionship",
+                "part": "DO",
+                "mode": "LOCAL"
+              },
+              {
+                "txId": "personas-03.tx.04-01",
+                "wire": "wire3",
+                "persona": "b",
+                "human": "personas-03.human.b",
+                "pin": "centre",
+                "domain": "demo.metro",
+                "topic": "demo.topic.singing",
+                "role": "companionship",
+                "part": "DO",
+                "mode": "LOCAL"
+              }
+            ]
+          },
+          "notes": [],
+          "durationMs": 4000,
+          "stages": [
+            {
+              "id": "participation",
+              "label": "पर्सोना के चुनाव",
+              "durationMs": 1600,
+              "edges": [
+                {
+                  "from": "owner",
+                  "to": "persona-u1",
+                  "state": "possible"
+                },
+                {
+                  "from": "owner",
+                  "to": "persona-u2",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "एक व्यक्ति। अलग-अलग पर्सोना।",
+                "detail": "हर पर्सोना की हिस्सा लेने की अपनी पसंद होती है। अलग संपर्क देखने के लिए दृश्य बदलें।"
+              },
+              "nodes": [
+                {
+                  "id": "owner",
+                  "kind": "human",
+                  "label": "आप",
+                  "x": 50,
+                  "y": 20,
+                  "detail": "एक इंसान"
+                },
+                {
+                  "id": "persona-u1",
+                  "kind": "persona",
+                  "label": "आविष्कारक",
+                  "x": 20,
+                  "y": 56,
+                  "detail": "अलग पर्सोना"
+                },
+                {
+                  "id": "persona-u2",
+                  "kind": "persona",
+                  "label": "गायिका",
+                  "x": 79,
+                  "y": 56,
+                  "detail": "अलग पर्सोना"
+                }
+              ]
+            },
+            {
+              "id": "possibility",
+              "label": "अवसर",
+              "durationMs": 2400,
+              "edges": [
+                {
+                  "from": "persona-u2",
+                  "to": "pin-centre",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-b",
+                  "to": "pin-centre",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-u2",
+                  "to": "encounter-topic",
+                  "state": "match"
+                },
+                {
+                  "from": "persona-b",
+                  "to": "encounter-topic",
+                  "state": "match"
+                },
+                {
+                  "from": "owner",
+                  "to": "persona-u2",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "गाने के लिए साथी ढूँढ़ें",
+                "detail": "संगीत पर्सोना शहर के केंद्र में एक साथी से मिलता है।"
+              }
+            }
+          ]
+        }
+      ],
+      "source": {
+        "catalog": "OZ-FOLD-CATALOG-001",
+        "section": "personas",
+        "scenario": "personas-03",
+        "configuration": {
+          "seed": 1204,
+          "personas": [
+            {
+              "id": "u1",
+              "color": "#a6dc87",
+              "side": "left",
+              "face": 2,
+              "variant": 1,
+              "owner": "you",
+              "index": 1,
+              "labelKey": "personas-03.persona.u1.name"
+            },
+            {
+              "id": "u2",
+              "color": "#c9b9f0",
+              "side": "left",
+              "face": 2,
+              "variant": 3,
+              "owner": "you",
+              "index": 2,
+              "labelKey": "personas-03.persona.u2.name"
+            },
+            {
+              "id": "a",
+              "color": "#c9b9f0",
+              "side": "right",
+              "face": 3,
+              "variant": 2,
+              "owner": "a",
+              "index": 1,
+              "labelKey": "personas-03.persona.a.name"
+            },
+            {
+              "id": "b",
+              "color": "#a0c5d9",
+              "side": "right",
+              "face": 4,
+              "variant": 2,
+              "owner": "b",
+              "index": 2,
+              "labelKey": "personas-03.persona.b.name"
+            }
+          ],
+          "pins": [
+            {
+              "id": "local",
+              "land": "school",
+              "icon": "",
+              "r": 0.2,
+              "labelKey": "personas-03.pin.local.label"
+            },
+            {
+              "id": "centre",
+              "land": "cafe",
+              "icon": "",
+              "r": 0.2,
+              "labelKey": "personas-03.pin.centre.label"
+            }
+          ],
+          "order": [
+            "local",
+            "centre"
+          ],
+          "links": [
+            {
+              "id": "wire0",
+              "person": "u1",
+              "pin": "local",
+              "side": "left",
+              "items": [
+                {
+                  "what": "ROBOTICS",
+                  "role": "creating",
+                  "sym": "work",
+                  "color": "#94baff",
+                  "mode": "LOCAL",
+                  "refinement": "COLLABORATING",
+                  "txId": "personas-03.tx.01-01",
+                  "topicId": "demo.topic.robotics",
+                  "interest": "DO",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "personas-03.human.you"
+            },
+            {
+              "id": "wire1",
+              "person": "a",
+              "pin": "local",
+              "side": "right",
+              "items": [
+                {
+                  "what": "ROBOTICS",
+                  "role": "creating",
+                  "sym": "work",
+                  "color": "#94baff",
+                  "mode": "LOCAL",
+                  "refinement": "COLLABORATING",
+                  "txId": "personas-03.tx.02-01",
+                  "topicId": "demo.topic.robotics",
+                  "interest": "DO",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "personas-03.human.a"
+            },
+            {
+              "id": "wire2",
+              "person": "u2",
+              "pin": "centre",
+              "side": "left",
+              "items": [
+                {
+                  "what": "SINGING",
+                  "role": "connecting",
+                  "sym": "friends",
+                  "color": "#e3c481",
+                  "mode": "LOCAL",
+                  "refinement": "COMPANIONSHIP",
+                  "txId": "personas-03.tx.03-01",
+                  "topicId": "demo.topic.singing",
+                  "interest": "DO",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "personas-03.human.you"
+            },
+            {
+              "id": "wire3",
+              "person": "b",
+              "pin": "centre",
+              "side": "right",
+              "items": [
+                {
+                  "what": "SINGING",
+                  "role": "connecting",
+                  "sym": "friends",
+                  "color": "#e3c481",
+                  "mode": "LOCAL",
+                  "refinement": "COMPANIONSHIP",
+                  "txId": "personas-03.tx.04-01",
+                  "topicId": "demo.topic.singing",
+                  "interest": "DO",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "personas-03.human.b"
+            }
+          ],
+          "extended": "gallery",
+          "ownerView": true,
+          "catalogId": "personas-03",
+          "editorial": {
+            "title_key": "personas-03.title",
+            "caption_key": "personas-03.caption",
+            "secondary_caption_key": "personas-03.secondary-caption",
+            "story_key": "personas-03.story",
+            "realization_key": "personas-03.realization",
+            "selection_reason_key": "personas-03.selection-reason",
+            "accessible_summary_key": "personas-03.accessible-summary"
+          },
+          "encounterOrder": [
+            {
+              "id": "personas-03.encounter.01",
+              "items": [
+                "personas-03.tx.01-01",
+                "personas-03.tx.02-01"
+              ],
+              "wires": [
+                "wire0",
+                "wire1"
+              ]
+            },
+            {
+              "id": "personas-03.encounter.02",
+              "items": [
+                "personas-03.tx.03-01",
+                "personas-03.tx.04-01"
+              ],
+              "wires": [
+                "wire2",
+                "wire3"
+              ]
+            }
+          ]
+        },
+        "editorial": {
+          "title": "Make & perform",
+          "caption": "You can be a maker and a singer.",
+          "secondary_caption": "Your private view · separate Personas.",
+          "story": "One of your Personas wants to build a small robot with a maker. Another wants company for singing in the city centre.",
+          "realization": "Creative identities can participate independently without choosing just one side of yourself.",
+          "selection_reason": "The moustache and sunglasses variants turn an abstract identity distinction into an immediately visible contrast.",
+          "accessible_summary": "One of your Personas wants to build a small robot with a maker. Another wants company for singing in the city centre. This is a fictional illustration, not live network activity."
+        },
+        "humanLabels": {
+          "you": "You",
+          "a": "Robot maker",
+          "b": "Music lover"
+        },
+        "personaLabels": {
+          "u1": "Inventor",
+          "u2": "Singer",
+          "a": "Robot maker",
+          "b": "Music lover"
+        },
+        "placeLabels": {
+          "local": "My neighbourhood",
+          "centre": "City centre"
+        },
+        "branches": [],
+        "participation": [
+          {
+            "txId": "personas-03.tx.01-01",
+            "wire": "wire0",
+            "persona": "u1",
+            "human": "personas-03.human.you",
+            "pin": "local",
+            "domain": "demo.metro",
+            "topic": "demo.topic.robotics",
+            "role": "collaborating",
+            "part": "DO",
+            "mode": "LOCAL"
+          },
+          {
+            "txId": "personas-03.tx.02-01",
+            "wire": "wire1",
+            "persona": "a",
+            "human": "personas-03.human.a",
+            "pin": "local",
+            "domain": "demo.metro",
+            "topic": "demo.topic.robotics",
+            "role": "collaborating",
+            "part": "DO",
+            "mode": "LOCAL"
+          },
+          {
+            "txId": "personas-03.tx.03-01",
+            "wire": "wire2",
+            "persona": "u2",
+            "human": "personas-03.human.you",
+            "pin": "centre",
+            "domain": "demo.metro",
+            "topic": "demo.topic.singing",
+            "role": "companionship",
+            "part": "DO",
+            "mode": "LOCAL"
+          },
+          {
+            "txId": "personas-03.tx.04-01",
+            "wire": "wire3",
+            "persona": "b",
+            "human": "personas-03.human.b",
+            "pin": "centre",
+            "domain": "demo.metro",
+            "topic": "demo.topic.singing",
+            "role": "companionship",
+            "part": "DO",
+            "mode": "LOCAL"
+          }
+        ],
+        "interaction": {
+          "scenarioTabs": "Proposition selector, same source catalog IDs",
+          "encounterTimeline": "Ordered scenario chooser with matched participants and timed stages",
+          "pinAndPersonaFocus": "Selectable graph nodes and their relevant connections",
+          "pause": "Page content play and pause control while tickers continue"
+        }
+      }
+    },
+    {
+      "id": "personas-04",
+      "label": "पहुँच अलग-अलग",
+      "headline": [
+        "अलग पहुँच",
+        "आपके हर पहलू के लिए।"
+      ],
+      "description": "हर पर्सोना का हिस्सा लेने का तरीका अलग से चुनें, मोहल्ले में साथ से लेकर ऑनलाइन खेल या क्षेत्रीय मार्गदर्शन तक।",
+      "skin": "off-leash",
+      "explore": {
+        "href": "/hi/geo/",
+        "label": "देखें भागीदारी कहाँ होती है"
+      },
+      "scenarios": [
+        {
+          "id": "personas-04.encounter.01",
+          "label": "अभिभावकों की सैर",
+          "scope": "local",
+          "map": 0,
+          "context": "मेरा मोहल्ला · आमने-सामने",
+          "topic": {
+            "id": "demo.topic.parent-walks",
+            "label": "अभिभावकों की सैर"
+          },
+          "identities": [
+            "companionship"
+          ],
+          "nodes": [
+            {
+              "id": "persona-u1",
+              "kind": "persona",
+              "label": "अभिभावक",
+              "x": 19,
+              "y": 45,
+              "detail": "साथ समय बिताना",
+              "identity": "companionship",
+              "href": "/hi/roles/companionship/"
+            },
+            {
+              "id": "persona-a",
+              "kind": "persona",
+              "label": "दूसरे अभिभावक",
+              "x": 81,
+              "y": 45,
+              "detail": "साथ समय बिताना",
+              "identity": "companionship",
+              "href": "/hi/roles/companionship/"
+            },
+            {
+              "id": "pin-z0",
+              "kind": "place",
+              "label": "मेरा मोहल्ला",
+              "x": 50,
+              "y": 47,
+              "detail": "चुना हुआ पिन"
+            },
+            {
+              "id": "encounter-topic",
+              "kind": "topic",
+              "label": "अभिभावकों की सैर",
+              "x": 50,
+              "y": 82,
+              "detail": "आमने-सामने"
+            },
+            {
+              "id": "owner",
+              "kind": "human",
+              "label": "आप",
+              "x": 19,
+              "y": 14,
+              "detail": "एक इंसान"
+            }
+          ],
+          "edges": [
+            {
+              "from": "persona-u1",
+              "to": "pin-z0",
+              "state": "possible"
+            },
+            {
+              "from": "persona-a",
+              "to": "pin-z0",
+              "state": "possible"
+            },
+            {
+              "from": "persona-u1",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "persona-a",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "owner",
+              "to": "persona-u1",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "मोहल्ले में टहलें",
+            "detail": "अभिभावक पर्सोना साथ के लिए किसी और अभिभावक से मिलता है।"
+          },
+          "source": {
+            "catalog": "OZ-FOLD-CATALOG-001",
+            "section": "personas",
+            "scenario": "personas-04",
+            "encounter": "personas-04.encounter.01",
+            "wires": [
+              "wire0",
+              "wire1"
+            ],
+            "items": [
+              "personas-04.tx.01-01",
+              "personas-04.tx.02-01"
+            ],
+            "active": [
+              {
+                "txId": "personas-04.tx.01-01",
+                "wire": "wire0",
+                "persona": "u1",
+                "human": "personas-04.human.you",
+                "pin": "z0",
+                "domain": "demo.metro",
+                "topic": "demo.topic.parent-walks",
+                "role": "companionship",
+                "part": "DO",
+                "mode": "LOCAL"
+              },
+              {
+                "txId": "personas-04.tx.02-01",
+                "wire": "wire1",
+                "persona": "a",
+                "human": "personas-04.human.a",
+                "pin": "z0",
+                "domain": "demo.metro",
+                "topic": "demo.topic.parent-walks",
+                "role": "companionship",
+                "part": "DO",
+                "mode": "LOCAL"
+              }
+            ]
+          },
+          "notes": [],
+          "durationMs": 4000,
+          "stages": [
+            {
+              "id": "participation",
+              "label": "पर्सोना के चुनाव",
+              "durationMs": 1600,
+              "edges": [
+                {
+                  "from": "owner",
+                  "to": "persona-u1",
+                  "state": "possible"
+                },
+                {
+                  "from": "owner",
+                  "to": "persona-u2",
+                  "state": "possible"
+                },
+                {
+                  "from": "owner",
+                  "to": "persona-u3",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "एक व्यक्ति। अलग-अलग पर्सोना।",
+                "detail": "हर पर्सोना की हिस्सा लेने की अपनी पसंद होती है। अलग संपर्क देखने के लिए दृश्य बदलें।"
+              },
+              "nodes": [
+                {
+                  "id": "owner",
+                  "kind": "human",
+                  "label": "आप",
+                  "x": 50,
+                  "y": 20,
+                  "detail": "एक इंसान"
+                },
+                {
+                  "id": "persona-u1",
+                  "kind": "persona",
+                  "label": "अभिभावक",
+                  "x": 20,
+                  "y": 56,
+                  "detail": "अलग पर्सोना"
+                },
+                {
+                  "id": "persona-u2",
+                  "kind": "persona",
+                  "label": "आपका शतरंज वाला पर्सोना",
+                  "x": 79,
+                  "y": 56,
+                  "detail": "अलग पर्सोना"
+                },
+                {
+                  "id": "persona-u3",
+                  "kind": "persona",
+                  "label": "पक्षी पहचानना सीखने वाली",
+                  "x": 50,
+                  "y": 78,
+                  "detail": "अलग पर्सोना"
+                }
+              ]
+            },
+            {
+              "id": "possibility",
+              "label": "अवसर",
+              "durationMs": 2400,
+              "edges": [
+                {
+                  "from": "persona-u1",
+                  "to": "pin-z0",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-a",
+                  "to": "pin-z0",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-u1",
+                  "to": "encounter-topic",
+                  "state": "match"
+                },
+                {
+                  "from": "persona-a",
+                  "to": "encounter-topic",
+                  "state": "match"
+                },
+                {
+                  "from": "owner",
+                  "to": "persona-u1",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "मोहल्ले में टहलें",
+                "detail": "अभिभावक पर्सोना साथ के लिए किसी और अभिभावक से मिलता है।"
+              }
+            }
+          ]
+        },
+        {
+          "id": "personas-04.encounter.02",
+          "label": "शतरंज",
+          "scope": "virtual",
+          "map": 1,
+          "context": "मेरा शहर · ऑनलाइन",
+          "topic": {
+            "id": "demo.topic.chess",
+            "label": "शतरंज",
+            "catalogId": "oz:activity:play-chess",
+            "catalogLabel": "शतरंज खेलें",
+            "href": "/app/?topic=oz%3Aactivity%3Aplay-chess"
+          },
+          "identities": [
+            "companionship"
+          ],
+          "nodes": [
+            {
+              "id": "persona-u2",
+              "kind": "persona",
+              "label": "आपका शतरंज वाला पर्सोना",
+              "x": 19,
+              "y": 45,
+              "detail": "साथ समय बिताना",
+              "identity": "companionship",
+              "href": "/hi/roles/companionship/"
+            },
+            {
+              "id": "persona-b",
+              "kind": "persona",
+              "label": "शतरंज खिलाड़ी",
+              "x": 81,
+              "y": 45,
+              "detail": "साथ समय बिताना",
+              "identity": "companionship",
+              "href": "/hi/roles/companionship/"
+            },
+            {
+              "id": "pin-z1",
+              "kind": "place",
+              "label": "मेरा शहर",
+              "x": 50,
+              "y": 47,
+              "detail": "चुना हुआ पिन"
+            },
+            {
+              "id": "encounter-topic",
+              "kind": "topic",
+              "label": "शतरंज",
+              "x": 50,
+              "y": 82,
+              "detail": "ऑनलाइन",
+              "href": "/app/?topic=oz%3Aactivity%3Aplay-chess"
+            },
+            {
+              "id": "owner",
+              "kind": "human",
+              "label": "आप",
+              "x": 19,
+              "y": 14,
+              "detail": "एक इंसान"
+            }
+          ],
+          "edges": [
+            {
+              "from": "persona-u2",
+              "to": "pin-z1",
+              "state": "possible"
+            },
+            {
+              "from": "persona-b",
+              "to": "pin-z1",
+              "state": "possible"
+            },
+            {
+              "from": "persona-u2",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "persona-b",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "owner",
+              "to": "persona-u2",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "शहर में ऑनलाइन शतरंज खेलें",
+            "detail": "शतरंज पर्सोना आमने-सामने मिले बिना प्रतिद्वंद्वी ढूँढ़ता है।"
+          },
+          "source": {
+            "catalog": "OZ-FOLD-CATALOG-001",
+            "section": "personas",
+            "scenario": "personas-04",
+            "encounter": "personas-04.encounter.02",
+            "wires": [
+              "wire2",
+              "wire3"
+            ],
+            "items": [
+              "personas-04.tx.03-01",
+              "personas-04.tx.04-01"
+            ],
+            "active": [
+              {
+                "txId": "personas-04.tx.03-01",
+                "wire": "wire2",
+                "persona": "u2",
+                "human": "personas-04.human.you",
+                "pin": "z1",
+                "domain": "demo.metro",
+                "topic": "demo.topic.chess",
+                "role": "companionship",
+                "part": "DO",
+                "mode": "VIRTUAL"
+              },
+              {
+                "txId": "personas-04.tx.04-01",
+                "wire": "wire3",
+                "persona": "b",
+                "human": "personas-04.human.b",
+                "pin": "z1",
+                "domain": "demo.metro",
+                "topic": "demo.topic.chess",
+                "role": "companionship",
+                "part": "DO",
+                "mode": "VIRTUAL"
+              }
+            ]
+          },
+          "notes": [],
+          "durationMs": 4000,
+          "stages": [
+            {
+              "id": "participation",
+              "label": "पर्सोना के चुनाव",
+              "durationMs": 1600,
+              "edges": [
+                {
+                  "from": "owner",
+                  "to": "persona-u1",
+                  "state": "possible"
+                },
+                {
+                  "from": "owner",
+                  "to": "persona-u2",
+                  "state": "possible"
+                },
+                {
+                  "from": "owner",
+                  "to": "persona-u3",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "एक व्यक्ति। अलग-अलग पर्सोना।",
+                "detail": "हर पर्सोना की हिस्सा लेने की अपनी पसंद होती है। अलग संपर्क देखने के लिए दृश्य बदलें।"
+              },
+              "nodes": [
+                {
+                  "id": "owner",
+                  "kind": "human",
+                  "label": "आप",
+                  "x": 50,
+                  "y": 20,
+                  "detail": "एक इंसान"
+                },
+                {
+                  "id": "persona-u1",
+                  "kind": "persona",
+                  "label": "अभिभावक",
+                  "x": 20,
+                  "y": 56,
+                  "detail": "अलग पर्सोना"
+                },
+                {
+                  "id": "persona-u2",
+                  "kind": "persona",
+                  "label": "आपका शतरंज वाला पर्सोना",
+                  "x": 79,
+                  "y": 56,
+                  "detail": "अलग पर्सोना"
+                },
+                {
+                  "id": "persona-u3",
+                  "kind": "persona",
+                  "label": "पक्षी पहचानना सीखने वाली",
+                  "x": 50,
+                  "y": 78,
+                  "detail": "अलग पर्सोना"
+                }
+              ]
+            },
+            {
+              "id": "possibility",
+              "label": "अवसर",
+              "durationMs": 2400,
+              "edges": [
+                {
+                  "from": "persona-u2",
+                  "to": "pin-z1",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-b",
+                  "to": "pin-z1",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-u2",
+                  "to": "encounter-topic",
+                  "state": "match"
+                },
+                {
+                  "from": "persona-b",
+                  "to": "encounter-topic",
+                  "state": "match"
+                },
+                {
+                  "from": "owner",
+                  "to": "persona-u2",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "शहर में ऑनलाइन शतरंज खेलें",
+                "detail": "शतरंज पर्सोना आमने-सामने मिले बिना प्रतिद्वंद्वी ढूँढ़ता है।"
+              }
+            }
+          ]
+        },
+        {
+          "id": "personas-04.encounter.03",
+          "label": "पक्षी अवलोकन",
+          "scope": "virtual",
+          "map": 2,
+          "context": "मेरा क्षेत्र · ऑनलाइन",
+          "topic": {
+            "id": "demo.topic.birdwatching",
+            "label": "पक्षी अवलोकन",
+            "catalogId": "oz:activity:go-birdwatching",
+            "catalogLabel": "पक्षियों को देखने जाएँ",
+            "href": "/app/?topic=oz%3Aactivity%3Ago-birdwatching"
+          },
+          "identities": [
+            "learning",
+            "expertise"
+          ],
+          "nodes": [
+            {
+              "id": "persona-u3",
+              "kind": "persona",
+              "label": "पक्षी पहचानना सीखने वाली",
+              "x": 19,
+              "y": 45,
+              "detail": "सीखना",
+              "identity": "learning",
+              "href": "/hi/roles/learning/"
+            },
+            {
+              "id": "persona-c",
+              "kind": "persona",
+              "label": "पक्षी प्रेमी",
+              "x": 81,
+              "y": 45,
+              "detail": "अपना हुनर बाँटना",
+              "identity": "expertise",
+              "href": "/hi/roles/expertise/"
+            },
+            {
+              "id": "pin-z2",
+              "kind": "place",
+              "label": "मेरा क्षेत्र",
+              "x": 50,
+              "y": 47,
+              "detail": "चुना हुआ पिन"
+            },
+            {
+              "id": "encounter-topic",
+              "kind": "topic",
+              "label": "पक्षी अवलोकन",
+              "x": 50,
+              "y": 82,
+              "detail": "ऑनलाइन",
+              "href": "/app/?topic=oz%3Aactivity%3Ago-birdwatching"
+            },
+            {
+              "id": "owner",
+              "kind": "human",
+              "label": "आप",
+              "x": 19,
+              "y": 14,
+              "detail": "एक इंसान"
+            }
+          ],
+          "edges": [
+            {
+              "from": "persona-u3",
+              "to": "pin-z2",
+              "state": "possible"
+            },
+            {
+              "from": "persona-c",
+              "to": "pin-z2",
+              "state": "possible"
+            },
+            {
+              "from": "persona-u3",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "persona-c",
+              "to": "encounter-topic",
+              "state": "match"
+            },
+            {
+              "from": "owner",
+              "to": "persona-u3",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "इसी क्षेत्र में किसी से पक्षियों के बारे में जानें",
+            "detail": "पक्षी देखने वाला पर्सोना अपना सवाल ऐसे किसी के पास लाता है जिसे उसकी जानकारी है।"
+          },
+          "source": {
+            "catalog": "OZ-FOLD-CATALOG-001",
+            "section": "personas",
+            "scenario": "personas-04",
+            "encounter": "personas-04.encounter.03",
+            "wires": [
+              "wire4",
+              "wire5"
+            ],
+            "items": [
+              "personas-04.tx.05-01",
+              "personas-04.tx.06-01"
+            ],
+            "active": [
+              {
+                "txId": "personas-04.tx.05-01",
+                "wire": "wire4",
+                "persona": "u3",
+                "human": "personas-04.human.you",
+                "pin": "z2",
+                "domain": "demo.metro",
+                "topic": "demo.topic.birdwatching",
+                "role": "learning",
+                "part": "EXPLORE",
+                "mode": "VIRTUAL"
+              },
+              {
+                "txId": "personas-04.tx.06-01",
+                "wire": "wire5",
+                "persona": "c",
+                "human": "personas-04.human.c",
+                "pin": "z2",
+                "domain": "demo.metro",
+                "topic": "demo.topic.birdwatching",
+                "role": "expertise",
+                "part": "EXPLORE",
+                "mode": "VIRTUAL"
+              }
+            ]
+          },
+          "notes": [],
+          "durationMs": 4000,
+          "stages": [
+            {
+              "id": "participation",
+              "label": "पर्सोना के चुनाव",
+              "durationMs": 1600,
+              "edges": [
+                {
+                  "from": "owner",
+                  "to": "persona-u1",
+                  "state": "possible"
+                },
+                {
+                  "from": "owner",
+                  "to": "persona-u2",
+                  "state": "possible"
+                },
+                {
+                  "from": "owner",
+                  "to": "persona-u3",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "एक व्यक्ति। अलग-अलग पर्सोना।",
+                "detail": "हर पर्सोना की हिस्सा लेने की अपनी पसंद होती है। अलग संपर्क देखने के लिए दृश्य बदलें।"
+              },
+              "nodes": [
+                {
+                  "id": "owner",
+                  "kind": "human",
+                  "label": "आप",
+                  "x": 50,
+                  "y": 20,
+                  "detail": "एक इंसान"
+                },
+                {
+                  "id": "persona-u1",
+                  "kind": "persona",
+                  "label": "अभिभावक",
+                  "x": 20,
+                  "y": 56,
+                  "detail": "अलग पर्सोना"
+                },
+                {
+                  "id": "persona-u2",
+                  "kind": "persona",
+                  "label": "आपका शतरंज वाला पर्सोना",
+                  "x": 79,
+                  "y": 56,
+                  "detail": "अलग पर्सोना"
+                },
+                {
+                  "id": "persona-u3",
+                  "kind": "persona",
+                  "label": "पक्षी पहचानना सीखने वाली",
+                  "x": 50,
+                  "y": 78,
+                  "detail": "अलग पर्सोना"
+                }
+              ]
+            },
+            {
+              "id": "possibility",
+              "label": "अवसर",
+              "durationMs": 2400,
+              "edges": [
+                {
+                  "from": "persona-u3",
+                  "to": "pin-z2",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-c",
+                  "to": "pin-z2",
+                  "state": "possible"
+                },
+                {
+                  "from": "persona-u3",
+                  "to": "encounter-topic",
+                  "state": "match"
+                },
+                {
+                  "from": "persona-c",
+                  "to": "encounter-topic",
+                  "state": "match"
+                },
+                {
+                  "from": "owner",
+                  "to": "persona-u3",
+                  "state": "possible"
+                }
+              ],
+              "outcome": {
+                "title": "इसी क्षेत्र में किसी से पक्षियों के बारे में जानें",
+                "detail": "पक्षी देखने वाला पर्सोना अपना सवाल ऐसे किसी के पास लाता है जिसे उसकी जानकारी है।"
+              }
+            }
+          ]
+        }
+      ],
+      "source": {
+        "catalog": "OZ-FOLD-CATALOG-001",
+        "section": "personas",
+        "scenario": "personas-04",
+        "configuration": {
+          "seed": 1221,
+          "personas": [
+            {
+              "id": "u1",
+              "color": "#a6dc87",
+              "side": "left",
+              "face": 2,
+              "variant": 1,
+              "owner": "you",
+              "index": 1,
+              "labelKey": "personas-04.persona.u1.name"
+            },
+            {
+              "id": "u2",
+              "color": "#c9b9f0",
+              "side": "left",
+              "face": 2,
+              "variant": 2,
+              "owner": "you",
+              "index": 2,
+              "labelKey": "personas-04.persona.u2.name"
+            },
+            {
+              "id": "u3",
+              "color": "#e3c481",
+              "side": "left",
+              "face": 2,
+              "variant": 3,
+              "owner": "you",
+              "index": 3,
+              "labelKey": "personas-04.persona.u3.name"
+            },
+            {
+              "id": "a",
+              "color": "#a0c5d9",
+              "side": "right",
+              "face": 4,
+              "variant": 2,
+              "owner": "a",
+              "index": 1,
+              "labelKey": "personas-04.persona.a.name"
+            },
+            {
+              "id": "b",
+              "color": "#b7cda7",
+              "side": "right",
+              "face": 3,
+              "variant": 2,
+              "owner": "b",
+              "index": 2,
+              "labelKey": "personas-04.persona.b.name"
+            },
+            {
+              "id": "c",
+              "color": "#c9b9f0",
+              "side": "right",
+              "face": 0,
+              "variant": 2,
+              "owner": "c",
+              "index": 3,
+              "labelKey": "personas-04.persona.c.name"
+            }
+          ],
+          "pins": [
+            {
+              "id": "z0",
+              "land": "park",
+              "icon": "",
+              "r": 0.18,
+              "labelKey": "personas-04.pin.z0.label"
+            },
+            {
+              "id": "z1",
+              "land": "cafe",
+              "icon": "",
+              "r": 0.18,
+              "labelKey": "personas-04.pin.z1.label"
+            },
+            {
+              "id": "z2",
+              "land": "park",
+              "icon": "",
+              "r": 0.18,
+              "labelKey": "personas-04.pin.z2.label"
+            }
+          ],
+          "order": [
+            "z0",
+            "z1",
+            "z2"
+          ],
+          "links": [
+            {
+              "id": "wire0",
+              "person": "u1",
+              "pin": "z0",
+              "side": "left",
+              "items": [
+                {
+                  "what": "PARENT WALKS",
+                  "role": "connecting",
+                  "sym": "family",
+                  "color": "#c9b9f0",
+                  "mode": "LOCAL",
+                  "refinement": "COMPANIONSHIP",
+                  "txId": "personas-04.tx.01-01",
+                  "topicId": "demo.topic.parent-walks",
+                  "interest": "DO",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "personas-04.human.you"
+            },
+            {
+              "id": "wire1",
+              "person": "a",
+              "pin": "z0",
+              "side": "right",
+              "items": [
+                {
+                  "what": "PARENT WALKS",
+                  "role": "connecting",
+                  "sym": "family",
+                  "color": "#c9b9f0",
+                  "mode": "LOCAL",
+                  "refinement": "COMPANIONSHIP",
+                  "txId": "personas-04.tx.02-01",
+                  "topicId": "demo.topic.parent-walks",
+                  "interest": "DO",
+                  "participation": "LOCAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "personas-04.human.a"
+            },
+            {
+              "id": "wire2",
+              "person": "u2",
+              "pin": "z1",
+              "side": "left",
+              "items": [
+                {
+                  "what": "CHESS",
+                  "role": "connecting",
+                  "sym": "games",
+                  "color": "#e4ca85",
+                  "mode": "VIRTUAL",
+                  "refinement": "COMPANIONSHIP",
+                  "txId": "personas-04.tx.03-01",
+                  "topicId": "demo.topic.chess",
+                  "interest": "DO",
+                  "participation": "VIRTUAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "personas-04.human.you"
+            },
+            {
+              "id": "wire3",
+              "person": "b",
+              "pin": "z1",
+              "side": "right",
+              "items": [
+                {
+                  "what": "CHESS",
+                  "role": "connecting",
+                  "sym": "games",
+                  "color": "#e4ca85",
+                  "mode": "VIRTUAL",
+                  "refinement": "COMPANIONSHIP",
+                  "txId": "personas-04.tx.04-01",
+                  "topicId": "demo.topic.chess",
+                  "interest": "DO",
+                  "participation": "VIRTUAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "personas-04.human.b"
+            },
+            {
+              "id": "wire4",
+              "person": "u3",
+              "pin": "z2",
+              "side": "left",
+              "items": [
+                {
+                  "what": "BIRDWATCHING",
+                  "role": "exploring",
+                  "sym": "learn",
+                  "color": "#8cd4e9",
+                  "mode": "VIRTUAL",
+                  "refinement": "LEARNING",
+                  "txId": "personas-04.tx.05-01",
+                  "topicId": "demo.topic.birdwatching",
+                  "interest": "EXPLORE",
+                  "participation": "VIRTUAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "personas-04.human.you"
+            },
+            {
+              "id": "wire5",
+              "person": "c",
+              "pin": "z2",
+              "side": "right",
+              "items": [
+                {
+                  "what": "BIRDWATCHING",
+                  "role": "offering",
+                  "sym": "learn",
+                  "color": "#8cd4e9",
+                  "mode": "VIRTUAL",
+                  "refinement": "EXPERTISE",
+                  "txId": "personas-04.tx.06-01",
+                  "topicId": "demo.topic.birdwatching",
+                  "interest": "EXPLORE",
+                  "participation": "VIRTUAL"
+                }
+              ],
+              "domain": "demo.metro",
+              "human": "personas-04.human.c"
+            }
+          ],
+          "extended": "topology",
+          "topology": true,
+          "topologyLayout": "parallel",
+          "ownerView": true,
+          "catalogId": "personas-04",
+          "editorial": {
+            "title_key": "personas-04.title",
+            "caption_key": "personas-04.caption",
+            "secondary_caption_key": "personas-04.secondary-caption",
+            "story_key": "personas-04.story",
+            "realization_key": "personas-04.realization",
+            "selection_reason_key": "personas-04.selection-reason",
+            "accessible_summary_key": "personas-04.accessible-summary"
+          },
+          "encounterOrder": [
+            {
+              "id": "personas-04.encounter.01",
+              "items": [
+                "personas-04.tx.01-01",
+                "personas-04.tx.02-01"
+              ],
+              "wires": [
+                "wire0",
+                "wire1"
+              ]
+            },
+            {
+              "id": "personas-04.encounter.02",
+              "items": [
+                "personas-04.tx.03-01",
+                "personas-04.tx.04-01"
+              ],
+              "wires": [
+                "wire2",
+                "wire3"
+              ]
+            },
+            {
+              "id": "personas-04.encounter.03",
+              "items": [
+                "personas-04.tx.05-01",
+                "personas-04.tx.06-01"
+              ],
+              "wires": [
+                "wire4",
+                "wire5"
+              ]
+            }
+          ]
+        },
+        "editorial": {
+          "title": "A different reach",
+          "caption": "Each Persona can choose a different reach.",
+          "secondary_caption": "Your private view · separate Personas.",
+          "story": "Your parent Persona wants a neighbourhood walk, your chess Persona wants a city opponent online, and your birdwatching Persona wants knowledge from someone interested in your region.",
+          "realization": "Geographic scope and manner of participation can differ between your Personas.",
+          "selection_reason": "Three independent rows make the practical consequence of separation visible without links between sibling Personas.",
+          "accessible_summary": "Your parent Persona wants a neighbourhood walk, your chess Persona wants a city opponent online, and your birdwatching Persona wants knowledge from someone interested in your region. This is a fictional illustration, not live network activity."
+        },
+        "humanLabels": {
+          "you": "You",
+          "a": "Parent peer",
+          "b": "Chess player",
+          "c": "Birdwatcher"
+        },
+        "personaLabels": {
+          "u1": "Parent",
+          "u2": "Your chess self",
+          "u3": "Bird learner",
+          "a": "Parent peer",
+          "b": "Chess player",
+          "c": "Birdwatcher"
+        },
+        "placeLabels": {
+          "z0": "My neighbourhood",
+          "z1": "My city",
+          "z2": "My region"
+        },
+        "branches": [],
+        "participation": [
+          {
+            "txId": "personas-04.tx.01-01",
+            "wire": "wire0",
+            "persona": "u1",
+            "human": "personas-04.human.you",
+            "pin": "z0",
+            "domain": "demo.metro",
+            "topic": "demo.topic.parent-walks",
+            "role": "companionship",
+            "part": "DO",
+            "mode": "LOCAL"
+          },
+          {
+            "txId": "personas-04.tx.02-01",
+            "wire": "wire1",
+            "persona": "a",
+            "human": "personas-04.human.a",
+            "pin": "z0",
+            "domain": "demo.metro",
+            "topic": "demo.topic.parent-walks",
+            "role": "companionship",
+            "part": "DO",
+            "mode": "LOCAL"
+          },
+          {
+            "txId": "personas-04.tx.03-01",
+            "wire": "wire2",
+            "persona": "u2",
+            "human": "personas-04.human.you",
+            "pin": "z1",
+            "domain": "demo.metro",
+            "topic": "demo.topic.chess",
+            "role": "companionship",
+            "part": "DO",
+            "mode": "VIRTUAL"
+          },
+          {
+            "txId": "personas-04.tx.04-01",
+            "wire": "wire3",
+            "persona": "b",
+            "human": "personas-04.human.b",
+            "pin": "z1",
+            "domain": "demo.metro",
+            "topic": "demo.topic.chess",
+            "role": "companionship",
+            "part": "DO",
+            "mode": "VIRTUAL"
+          },
+          {
+            "txId": "personas-04.tx.05-01",
+            "wire": "wire4",
+            "persona": "u3",
+            "human": "personas-04.human.you",
+            "pin": "z2",
+            "domain": "demo.metro",
+            "topic": "demo.topic.birdwatching",
+            "role": "learning",
+            "part": "EXPLORE",
+            "mode": "VIRTUAL"
+          },
+          {
+            "txId": "personas-04.tx.06-01",
+            "wire": "wire5",
+            "persona": "c",
+            "human": "personas-04.human.c",
+            "pin": "z2",
+            "domain": "demo.metro",
+            "topic": "demo.topic.birdwatching",
+            "role": "expertise",
+            "part": "EXPLORE",
+            "mode": "VIRTUAL"
+          }
+        ],
+        "interaction": {
+          "scenarioTabs": "Proposition selector, same source catalog IDs",
+          "encounterTimeline": "Ordered scenario chooser with matched participants and timed stages",
+          "pinAndPersonaFocus": "Selectable graph nodes and their relevant connections",
+          "pause": "Page content play and pause control while tickers continue"
+        }
+      }
+    },
+    {
+      "id": "choose-focus",
+      "label": "अपने तक सीमित",
+      "headline": [
+        "किस पहलू पर ध्यान दें?",
+        "बाकी को सक्रिय रहने दें।"
+      ],
+      "description": "हर पर्सोना की अपनी रुचियाँ, संपर्क और बातचीत हैं। जिस पर ध्यान देना है उसे चुनें।",
+      "skin": "networking",
+      "explore": {
+        "href": "/hi/personas/#editorial-content",
+        "label": "देखें पर्सोना कैसे बदलता है"
+      },
+      "scenarios": [
+        {
+          "id": "focused-persona",
+          "label": "ध्यान देने के लिए एक पर्सोना चुनें",
+          "scope": "concept",
+          "map": 3,
+          "context": "निजी दृश्य · स्वतंत्र संदर्भ",
+          "identities": [],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "आप",
+              "x": 50,
+              "y": 16,
+              "detail": "सिर्फ़ आपकी नज़र के लिए"
+            },
+            {
+              "id": "maker",
+              "kind": "persona",
+              "label": "कारीगर",
+              "x": 24,
+              "y": 49,
+              "detail": "अभी सामने"
+            },
+            {
+              "id": "music",
+              "kind": "persona",
+              "label": "संगीत",
+              "x": 76,
+              "y": 49,
+              "detail": "सक्रिय रहता है"
+            },
+            {
+              "id": "interests",
+              "kind": "topic",
+              "label": "रुचियाँ और बातचीत",
+              "x": 51,
+              "y": 81
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "maker",
+              "state": "possible",
+              "label": "पास है"
+            },
+            {
+              "from": "you",
+              "to": "music",
+              "state": "possible",
+              "label": "पास है"
+            },
+            {
+              "from": "maker",
+              "to": "interests",
+              "state": "match",
+              "label": "अभी सामने"
+            }
+          ],
+          "outcome": {
+            "title": "वह दुनिया चुनें जहाँ आप अभी हैं।",
+            "detail": "एक पर्सोना का संदर्भ देखते समय दूसरा पर्सोना सक्रिय रह सकता है।",
+            "href": "/hi/personas/#editorial-content"
+          },
+          "source": {
+            "html": "/personas/index.html [data-oz33-micro=\"persona\"]",
+            "options": [
+              "Maker",
+              "Music"
+            ]
+          },
+          "stages": [
+            {
+              "id": "persona-demo-0",
+              "label": "कारीगर",
+              "nodes": [
+                {
+                  "id": "you",
+                  "kind": "participant",
+                  "label": "आप",
+                  "x": 50,
+                  "y": 16,
+                  "detail": "सिर्फ़ आपकी नज़र के लिए"
+                },
+                {
+                  "id": "maker",
+                  "kind": "persona",
+                  "label": "कारीगर",
+                  "x": 24,
+                  "y": 49,
+                  "detail": "अभी सामने"
+                },
+                {
+                  "id": "music",
+                  "kind": "persona",
+                  "label": "संगीत",
+                  "x": 76,
+                  "y": 49,
+                  "detail": "सक्रिय रहता है"
+                },
+                {
+                  "id": "interests",
+                  "kind": "topic",
+                  "label": "रुचियाँ और बातचीत",
+                  "x": 51,
+                  "y": 81
+                }
+              ],
+              "edges": [
+                {
+                  "from": "you",
+                  "to": "maker",
+                  "state": "possible",
+                  "label": "पास है"
+                },
+                {
+                  "from": "you",
+                  "to": "music",
+                  "state": "possible",
+                  "label": "पास है"
+                },
+                {
+                  "from": "maker",
+                  "to": "interests",
+                  "state": "match",
+                  "label": "अभी सामने"
+                }
+              ],
+              "outcome": {
+                "title": "कारीगर वाला पहलू सामने।",
+                "detail": "उदाहरण: आप बनाने वाले पर्सोना की रुचियाँ और बातचीत देख रहे हैं। आपका दूसरा सक्रिय पर्सोना सक्रिय रह सकता है।",
+                "href": "/hi/personas/#editorial-content"
+              },
+              "durationMs": 2200
+            },
+            {
+              "id": "persona-demo-1",
+              "label": "संगीत",
+              "nodes": [
+                {
+                  "id": "you",
+                  "kind": "participant",
+                  "label": "आप",
+                  "x": 50,
+                  "y": 16,
+                  "detail": "सिर्फ़ आपकी नज़र के लिए"
+                },
+                {
+                  "id": "maker",
+                  "kind": "persona",
+                  "label": "कारीगर",
+                  "x": 24,
+                  "y": 49,
+                  "detail": "सक्रिय रहता है"
+                },
+                {
+                  "id": "music",
+                  "kind": "persona",
+                  "label": "संगीत",
+                  "x": 76,
+                  "y": 49,
+                  "detail": "अभी सामने"
+                },
+                {
+                  "id": "interests",
+                  "kind": "topic",
+                  "label": "रुचियाँ और बातचीत",
+                  "x": 51,
+                  "y": 81
+                }
+              ],
+              "edges": [
+                {
+                  "from": "you",
+                  "to": "maker",
+                  "state": "possible",
+                  "label": "पास है"
+                },
+                {
+                  "from": "you",
+                  "to": "music",
+                  "state": "possible",
+                  "label": "पास है"
+                },
+                {
+                  "from": "music",
+                  "to": "interests",
+                  "state": "match",
+                  "label": "अभी सामने"
+                }
+              ],
+              "outcome": {
+                "title": "संगीत वाला पहलू सामने।",
+                "detail": "उदाहरण: आप संगीत वाले पर्सोना की रुचियाँ और बातचीत देख रहे हैं। आपका दूसरा सक्रिय पर्सोना सक्रिय रह सकता है।",
+                "href": "/hi/personas/#editorial-content"
+              },
+              "durationMs": 2200
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

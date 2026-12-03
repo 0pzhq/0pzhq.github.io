@@ -1,0 +1,653 @@
+{
+  "id": "moods",
+  "route": "/sv/moods/",
+  "label": "Sinnesstämningar",
+  "propositions": [
+    {
+      "id": "different-response",
+      "label": "Samma ögonblick",
+      "headline": [
+        "Ett stillsamt samtal.",
+        "Två sätt att känna."
+      ],
+      "description": "Samma stund kan upplevas på två helt olika sätt.",
+      "skin": "nosy",
+      "explore": {
+        "href": "/sv/moods/#editorial-content",
+        "label": "Utforska vad en sinnesstämning förändrar"
+      },
+      "scenarios": [
+        {
+          "id": "nosy",
+          "label": "🔍Nyfiken",
+          "scope": "concept",
+          "map": 0,
+          "context": "En gruppchatt tystnar.",
+          "identities": [
+            "nosy"
+          ],
+          "nodes": [
+            {
+              "id": "moment",
+              "kind": "topic",
+              "label": "Stillsam gruppchatt",
+              "x": 24,
+              "y": 52,
+              "detail": "En gruppchatt tystnar."
+            },
+            {
+              "id": "choice",
+              "kind": "persona",
+              "label": "Ditt svar",
+              "x": 64,
+              "y": 29,
+              "detail": "Fråga vad som hände",
+              "href": "/sv/moods/nosy/",
+              "identity": "nosy"
+            },
+            {
+              "id": "direction",
+              "kind": "possibility",
+              "label": "Fråga vad som hände",
+              "x": 74,
+              "y": 74,
+              "detail": "Nyfikenheten kommer först."
+            }
+          ],
+          "edges": [
+            {
+              "from": "moment",
+              "to": "choice",
+              "state": "possible"
+            },
+            {
+              "from": "choice",
+              "to": "direction",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Vänta, vad missade jag? Berätta!",
+            "detail": "Nyfikenheten kommer först.",
+            "href": "/sv/moods/nosy/"
+          },
+          "source": {
+            "html": "/moods/index.html [data-oz33-micro=\"mood\"]",
+            "option": "0",
+            "identity": "nosy",
+            "identityHref": "/moods/nosy/"
+          }
+        },
+        {
+          "id": "locked-in",
+          "label": "🎯Fokuserad",
+          "scope": "concept",
+          "map": 1,
+          "context": "En gruppchatt tystnar.",
+          "identities": [
+            "locked-in"
+          ],
+          "nodes": [
+            {
+              "id": "moment",
+              "kind": "topic",
+              "label": "Stillsam gruppchatt",
+              "x": 24,
+              "y": 52,
+              "detail": "En gruppchatt tystnar."
+            },
+            {
+              "id": "choice",
+              "kind": "persona",
+              "label": "Ditt svar",
+              "x": 64,
+              "y": 29,
+              "detail": "Behåll ditt fokus",
+              "href": "/sv/moods/locked-in/",
+              "identity": "locked-in"
+            },
+            {
+              "id": "direction",
+              "kind": "possibility",
+              "label": "Behåll ditt fokus",
+              "x": 74,
+              "y": 74,
+              "detail": "Tystnad kan vara en välkommen paus."
+            }
+          ],
+          "edges": [
+            {
+              "from": "moment",
+              "to": "choice",
+              "state": "possible"
+            },
+            {
+              "from": "choice",
+              "to": "direction",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Perfekt. Inget mer som stör.",
+            "detail": "Tystnad kan vara en välkommen paus.",
+            "href": "/sv/moods/locked-in/"
+          },
+          "source": {
+            "html": "/moods/index.html [data-oz33-micro=\"mood\"]",
+            "option": "1",
+            "identity": "locked-in",
+            "identityHref": "/moods/locked-in/"
+          }
+        }
+      ]
+    },
+    {
+      "id": "room-for-feeling",
+      "label": "Så känns det",
+      "headline": [
+        "Ta med känslan",
+        "från dagen du haft."
+      ],
+      "description": "Spela, skapa eller sitt tillsammans på ett sätt som passar er energi.",
+      "skin": "soft",
+      "explore": {
+        "href": "/sv/moods/#editorial-content",
+        "label": "Se alla framtagna möjligheter"
+      },
+      "scenarios": [
+        {
+          "id": "spark-1",
+          "label": "Göra en låt tillsammans",
+          "scope": "concept",
+          "map": 0,
+          "context": "En svår dag",
+          "identities": [
+            "in-my-feels"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "Du",
+              "x": 19,
+              "y": 32,
+              "detail": "En svår dag",
+              "identity": "in-my-feels"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Göra en låt tillsammans",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Amake-a-track-together"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "En trummis",
+              "x": 81,
+              "y": 32,
+              "detail": "Musik kan bära den känslan"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "En trummis som hör låten i din usla dag.",
+            "href": "/app/?topic=oz%3Aactivity%3Amake-a-track-together"
+          },
+          "source": {
+            "html": "/moods/index.html#spark-1",
+            "topicId": "oz:activity:make-a-track-together",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Amake-a-track-together"
+          },
+          "topic": "oz:activity:make-a-track-together"
+        },
+        {
+          "id": "spark-2",
+          "label": "Tillbringa en natt under stjärnorna",
+          "scope": "local",
+          "map": 1,
+          "context": "Väggarna känns allt närmare",
+          "identities": [
+            "itchy"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "Du",
+              "x": 19,
+              "y": 32,
+              "detail": "Väggarna känns allt närmare",
+              "identity": "itchy"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Tillbringa en natt under stjärnorna",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Aspend-a-night-under-the-stars"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "En annan nattuggla",
+              "x": 81,
+              "y": 32,
+              "detail": "De vill också byta miljö"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Någon att lämna stan med när väggarna kommer för nära.",
+            "href": "/app/?topic=oz%3Aactivity%3Aspend-a-night-under-the-stars"
+          },
+          "source": {
+            "html": "/moods/index.html#spark-2",
+            "topicId": "oz:activity:spend-a-night-under-the-stars",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Aspend-a-night-under-the-stars"
+          },
+          "topic": "oz:activity:spend-a-night-under-the-stars"
+        },
+        {
+          "id": "spark-3",
+          "label": "Prova drejning",
+          "scope": "local",
+          "map": 2,
+          "context": "Utrymme att stöka till det",
+          "identities": [
+            "soft"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "Du",
+              "x": 19,
+              "y": 32,
+              "detail": "Utrymme att stöka till det",
+              "identity": "soft"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Prova drejning",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Atry-pottery"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "Någon annan med lera",
+              "x": 81,
+              "y": 32,
+              "detail": "De uppskattar ett lugnt tempo"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Lera, sällskap och friheten att göra något alldeles underbart snett.",
+            "href": "/app/?topic=oz%3Aactivity%3Atry-pottery"
+          },
+          "source": {
+            "html": "/moods/index.html#spark-3",
+            "topicId": "oz:activity:try-pottery",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Atry-pottery"
+          },
+          "topic": "oz:activity:try-pottery"
+        },
+        {
+          "id": "spark-4",
+          "label": "Spela spontanbasket",
+          "scope": "local",
+          "map": 3,
+          "context": "Energi att göra av med",
+          "identities": [
+            "heated"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "Du",
+              "x": 19,
+              "y": 32,
+              "detail": "Energi att göra av med",
+              "identity": "heated"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Spela spontanbasket",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Aplay-pickup-basketball"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "En annan spelare",
+              "x": 81,
+              "y": 32,
+              "detail": "De vill ha en hel plan"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "En hel plan för all den oanvända energin.",
+            "href": "/app/?topic=oz%3Aactivity%3Aplay-pickup-basketball"
+          },
+          "source": {
+            "html": "/moods/index.html#spark-4",
+            "topicId": "oz:activity:play-pickup-basketball",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Aplay-pickup-basketball"
+          },
+          "topic": "oz:activity:play-pickup-basketball"
+        }
+      ]
+    },
+    {
+      "id": "the-energy-you-bring",
+      "label": "En annan energi",
+      "headline": [
+        "Byt känsla.",
+        "Ändra mötet."
+      ],
+      "description": "Ett ämne ger dig en anledning att vara där. En sinnesstämning ger någon en känsla för hur mötet kan bli.",
+      "skin": "yolo",
+      "explore": {
+        "href": "/sv/moods/#editorial-content",
+        "label": "Se alla framtagna möjligheter"
+      },
+      "scenarios": [
+        {
+          "id": "spark-5",
+          "label": "Dela en pinsam tystnad",
+          "scope": "local",
+          "map": 0,
+          "context": "Tystnad är välkommen",
+          "identities": [
+            "soft"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "Du",
+              "x": 19,
+              "y": 32,
+              "detail": "Tystnad är välkommen",
+              "identity": "soft"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Dela en pinsam tystnad",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Ashare-an-awkward-silence"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "Sällskap på en bänk",
+              "x": 81,
+              "y": 32,
+              "detail": "De låter tystnaden vara"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Sällskap på bänken som inte har bråttom att fylla tystnaden.",
+            "href": "/app/?topic=oz%3Aactivity%3Ashare-an-awkward-silence"
+          },
+          "source": {
+            "html": "/moods/index.html#spark-5",
+            "topicId": "oz:activity:share-an-awkward-silence",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Ashare-an-awkward-silence"
+          },
+          "topic": "oz:activity:share-an-awkward-silence"
+        },
+        {
+          "id": "spark-6",
+          "label": "Pitcha en filmidé för mig",
+          "scope": "concept",
+          "map": 1,
+          "context": "En berättelse behöver en publik",
+          "identities": [
+            "delulu"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "Du",
+              "x": 19,
+              "y": 32,
+              "detail": "En berättelse behöver en publik",
+              "identity": "delulu"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Pitcha en filmidé för mig",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Apitch-me-a-movie"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "En filmälskare",
+              "x": 81,
+              "y": 32,
+              "detail": "De ger plats åt ett första förslag"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "En publik till filmen du hittade på under bussresan.",
+            "href": "/app/?topic=oz%3Aactivity%3Apitch-me-a-movie"
+          },
+          "source": {
+            "html": "/moods/index.html#spark-6",
+            "topicId": "oz:activity:pitch-me-a-movie",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Apitch-me-a-movie"
+          },
+          "topic": "oz:activity:pitch-me-a-movie"
+        },
+        {
+          "id": "spark-7",
+          "label": "Renovera gamla möbler",
+          "scope": "local",
+          "map": 2,
+          "context": "En uppgift att försjunka i",
+          "identities": [
+            "locked-in"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "Du",
+              "x": 19,
+              "y": 32,
+              "detail": "En uppgift att försjunka i",
+              "identity": "locked-in"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Renovera gamla möbler",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Arestore-old-furniture"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "Någon som lagar möbler",
+              "x": 81,
+              "y": 32,
+              "detail": "De uppskattar en hel eftermiddag med praktiskt arbete"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Två personer, en förstörd stol och en riktigt lyckad eftermiddag.",
+            "href": "/app/?topic=oz%3Aactivity%3Arestore-old-furniture"
+          },
+          "source": {
+            "html": "/moods/index.html#spark-7",
+            "topicId": "oz:activity:restore-old-furniture",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Arestore-old-furniture"
+          },
+          "topic": "oz:activity:restore-old-furniture"
+        },
+        {
+          "id": "spark-8",
+          "label": "Få mig att skratta",
+          "scope": "concept",
+          "map": 3,
+          "context": "Du har ett rappt svar",
+          "identities": [
+            "gremlin"
+          ],
+          "nodes": [
+            {
+              "id": "you",
+              "kind": "participant",
+              "label": "Du",
+              "x": 19,
+              "y": 32,
+              "detail": "Du har ett rappt svar",
+              "identity": "gremlin"
+            },
+            {
+              "id": "topic",
+              "kind": "topic",
+              "label": "Få mig att skratta",
+              "x": 52,
+              "y": 63,
+              "href": "/app/?topic=oz%3Aactivity%3Amake-me-laugh"
+            },
+            {
+              "id": "other",
+              "kind": "participant",
+              "label": "Någon med samma humor",
+              "x": 81,
+              "y": 32,
+              "detail": "De fångar upp rytmen"
+            }
+          ],
+          "edges": [
+            {
+              "from": "you",
+              "to": "topic",
+              "state": "possible"
+            },
+            {
+              "from": "other",
+              "to": "topic",
+              "state": "possible"
+            }
+          ],
+          "outcome": {
+            "title": "Någon vars skratt alltid får dig att komma på ett rappt svar.",
+            "href": "/app/?topic=oz%3Aactivity%3Amake-me-laugh"
+          },
+          "source": {
+            "html": "/moods/index.html#spark-8",
+            "topicId": "oz:activity:make-me-laugh",
+            "topicHref": "/app/?topic=oz%3Aactivity%3Amake-me-laugh"
+          },
+          "topic": "oz:activity:make-me-laugh"
+        }
+      ]
+    }
+  ],
+  "timing": {
+    "scenarioMs": 2000,
+    "propositionMs": 6000
+  }
+}
