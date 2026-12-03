@@ -1,9 +1,12 @@
 """Exercise real mirror protection against stale knowledge payloads."""
 import importlib.util
+import hashlib
+import io
 import json
 import pathlib
 import subprocess
 import tempfile
+import zipfile
 
 PUBLISHER = pathlib.Path(__file__).resolve().parents[1] / 'oz-publish-mirror.py'
 SPEC = importlib.util.spec_from_file_location('mirror', PUBLISHER)
@@ -31,6 +34,42 @@ def fixture(root, canonical=True):
     write(stage / 'oz-031/web-resources.json', json.dumps({'version': '106', 'files': {'/llms.txt': ['105', 1], '/llms-full.txt': ['105', 1]}, 'core': []}))
     subprocess.run(['git', 'add', '.'], cwd=repo, check=True)
     return repo, stage
+
+
+def skill_fixture(repo, stage, historical=True):
+    entries = []
+    paths = []
+    for name in ('opportunity-zone', 'oz-client'):
+        rel = 'agent-skills/' + 'a' * 40 + '/' + name + '.zip'
+        buffer = io.BytesIO()
+        with zipfile.ZipFile(buffer, 'w') as archive:
+            archive.writestr('SKILL.md', '---\nname: ' + name + '\ndescription: Fixture for integrity tests.\n---\n# Fixture\n')
+        data = buffer.getvalue()
+        for base in (repo, repo / 'docs'):
+            target = base / rel; target.parent.mkdir(parents=True, exist_ok=True); target.write_bytes(data)
+        entries.append({'name': name, 'description': 'Fixture for integrity tests.', 'type': 'archive',
+                        'url': 'https://0pzhq.github.io/' + rel,
+                        'digest': 'sha256:' + hashlib.sha256(data).hexdigest()})
+        paths.append(rel)
+    index = json.dumps({'$schema': MIRROR.SKILLS_SCHEMA, 'skills': entries})
+    for base in (repo, repo / 'docs'):
+        write(base / MIRROR.SKILLS_INDEX, index)
+    write(stage / MIRROR.SKILLS_INDEX, '{"skills": []}\n')
+    if historical:
+        old = 'agent-skills/' + 'b' * 40 + '/opportunity-zone.zip'
+        for base in (repo, repo / 'docs'):
+            target = base / old; target.parent.mkdir(parents=True, exist_ok=True); target.write_bytes(data)
+        paths.append(old)
+    subprocess.run(['git', 'add', '.'], cwd=repo, check=True)
+    return paths
+
+
+def failure(repo, stage, message):
+    try:
+        MIRROR.protect(repo, stage)
+        raise AssertionError('Expected protection failure: ' + message)
+    except RuntimeError as exc:
+        assert message in str(exc), str(exc)
 
 
 results = []
@@ -95,5 +134,76 @@ with tempfile.TemporaryDirectory() as temp:
         assert 'Knowledge resources unexpectedly registered as core' in str(exc)
     assert manifest_path.read_bytes() == original
     results.append('PASS: unexpected knowledge core registration aborts without changing the core manifest')
+
+with tempfile.TemporaryDirectory() as temp:
+    repo, stage = fixture(pathlib.Path(temp))
+    paths = skill_fixture(repo, stage)
+    manifest_path = stage / 'oz-031/web-resources.json'
+    manifest = json.loads(manifest_path.read_text())
+    manifest['files']['/' + MIRROR.SKILLS_INDEX] = ['105', 1]
+    write(manifest_path, json.dumps(manifest))
+    hashes = MIRROR.protect(repo, stage)
+    assert all((stage / path).read_bytes() == (repo / path).read_bytes() for path in [MIRROR.SKILLS_INDEX, *paths])
+    assert '/' + MIRROR.SKILLS_INDEX not in json.loads(manifest_path.read_text())['files']
+    assert all(path in hashes for path in paths)
+    results.append('PASS: canonical Skills Index replaces stale payload; current and historical immutable archives survive the mirror outside application snapshots')
+
+with tempfile.TemporaryDirectory() as temp:
+    repo, stage = fixture(pathlib.Path(temp))
+    paths = skill_fixture(repo, stage)
+    (repo / paths[0]).unlink()
+    failure(repo, stage, 'Missing paired discovery resource')
+    results.append('PASS: a missing referenced archive aborts mirror preservation')
+
+with tempfile.TemporaryDirectory() as temp:
+    repo, stage = fixture(pathlib.Path(temp))
+    paths = skill_fixture(repo, stage)
+    (repo / 'docs' / paths[0]).write_bytes(b'drift')
+    failure(repo, stage, 'Root/docs discovery differs')
+    results.append('PASS: archive root/docs drift aborts before copying')
+
+with tempfile.TemporaryDirectory() as temp:
+    repo, stage = fixture(pathlib.Path(temp))
+    paths = skill_fixture(repo, stage)
+    for base in (repo, repo / 'docs'):
+        (base / paths[0]).write_bytes(b'changed authoritative bytes')
+    failure(repo, stage, 'Skill artifact digest mismatch')
+    results.append('PASS: matching root/docs copies cannot bypass the published index digest')
+
+with tempfile.TemporaryDirectory() as temp:
+    repo, stage = fixture(pathlib.Path(temp))
+    paths = skill_fixture(repo, stage)
+    write(stage / paths[0], 'conflicting immutable payload\n')
+    failure(repo, stage, 'Protected file collides with new deployment')
+    results.append('PASS: immutable archive URL reuse with different payload bytes aborts')
+
+with tempfile.TemporaryDirectory() as temp:
+    repo, stage = fixture(pathlib.Path(temp))
+    skill_fixture(repo, stage)
+    index = json.loads((repo / MIRROR.SKILLS_INDEX).read_text())
+    index['skills'][0]['url'] = 'https://example.com/agent-skills/' + 'a' * 40 + '/opportunity-zone.zip'
+    for base in (repo, repo / 'docs'):
+        write(base / MIRROR.SKILLS_INDEX, json.dumps(index))
+    failure(repo, stage, 'Noncanonical skill artifact URL')
+    results.append('PASS: an index cannot cause the publisher to copy an unrelated external artifact')
+
+with tempfile.TemporaryDirectory() as temp:
+    root = pathlib.Path(temp)
+    repo, stage = fixture(root)
+    paths = skill_fixture(repo, stage)
+    write(repo / 'tools/private-looking-fixture.txt', 'Do not package unreferenced engineering files.\n')
+    packager = pathlib.Path(__file__).with_name('package_knowledge.py')
+    outputs = [root / 'first.zip', root / 'second.zip']
+    for output in outputs:
+        result = subprocess.run(['python3', str(packager), '--root', str(repo), '--output', str(output)], check=True, capture_output=True, text=True)
+        report = json.loads(result.stdout)
+        assert report['current_skill_artifacts'] == 2
+    assert outputs[0].read_bytes() == outputs[1].read_bytes()
+    with zipfile.ZipFile(outputs[0]) as archive:
+        expected = {*MIRROR.KNOWLEDGE_FILES, MIRROR.SKILLS_INDEX, *paths[:2]}
+        assert set(archive.namelist()) == expected
+        assert all(archive.read(path) == (repo / path).read_bytes() for path in expected)
+        assert archive.testzip() is None
+    results.append('PASS: deterministic overlay contains exactly the knowledge pair, Skills Index, and its two current archives; history and engineering files are excluded')
 
 print(json.dumps({'tests': results, 'status': 'PASS'}, indent=2))

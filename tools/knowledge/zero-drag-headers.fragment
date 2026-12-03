@@ -1,0 +1,25 @@
+# LEAP 5 input for the ZERO DRAG release owner.
+# Merge these scoped additions into the FINAL release's existing _headers.
+# This fragment is NOT a replacement _headers and is NOT in the overlay ZIP.
+# Preserve existing global security and app-specific Link/indexing policies.
+# The two current archives are ZIPs. Review this MIME rule if formats change.
+
+/llms.txt
+  Content-Type: text/plain; charset=utf-8
+  Access-Control-Allow-Origin: *
+
+/llms-full.txt
+  Content-Type: text/plain; charset=utf-8
+  Access-Control-Allow-Origin: *
+
+/.well-known/agent-skills/index.json
+  Content-Type: application/json; charset=utf-8
+  Access-Control-Allow-Origin: *
+  ! Cache-Control
+  Cache-Control: public, max-age=300, must-revalidate
+
+/agent-skills/*
+  Content-Type: application/zip
+  Access-Control-Allow-Origin: *
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable, no-transform

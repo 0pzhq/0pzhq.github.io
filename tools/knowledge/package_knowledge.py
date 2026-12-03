@@ -1,10 +1,20 @@
 #!/usr/bin/env python3
-"""Package the verified root knowledge pair as a deterministic two-file overlay."""
+"""Package verified knowledge and current skill discovery as a minimal overlay."""
 import argparse
 import hashlib
+import importlib.util
 import json
 from pathlib import Path
 import zipfile
+
+
+def discovery_rules():
+    """Share the mirror's integrity rules without adding a runtime dependency."""
+    source = Path(__file__).resolve().parents[1] / "oz-publish-mirror.py"
+    spec = importlib.util.spec_from_file_location("oz_mirror_resource_rules", source)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
 
 
 def main():
@@ -25,6 +35,17 @@ def main():
         if (root / "docs" / name).read_bytes() != data:
             raise SystemExit("Root/docs knowledge drift: " + name)
         inputs.append((name, data))
+    rules = discovery_rules()
+    try:
+        resources = rules.discovery_resources(root, include_history=False)
+    except RuntimeError as exc:
+        raise SystemExit(str(exc)) from exc
+    if not resources:
+        raise SystemExit("The LEAP 5 overlay requires its Skills Index and referenced archives")
+    for name, path in sorted(resources.items()):
+        inputs.append((name, path.read_bytes()))
+    if target.suffix != ".zip" or any(target == (root / name).resolve() for name, _ in inputs):
+        raise SystemExit("Output must be a separate .zip release archive")
     target.parent.mkdir(parents=True, exist_ok=True)
     with zipfile.ZipFile(target, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as archive:
         for name, data in inputs:
@@ -40,6 +61,8 @@ def main():
     result = {"file": target.name, "bytes": target.stat().st_size,
               "sha256": hashlib.sha256(target.read_bytes()).hexdigest(),
               "paths": [name for name, _ in inputs],
+              "skills_index": rules.SKILLS_INDEX,
+              "current_skill_artifacts": len(resources) - 1,
               "includes_runtime_or_release_manifest": False,
               "assembly_note": "After all overlays, run merge_knowledge_manifest.py against the final selected baseline; do not copy an older manifest."}
     print(json.dumps(result, indent=2))

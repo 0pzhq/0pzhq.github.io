@@ -426,6 +426,21 @@ It also establishes continuity boundaries. A persistent client can maintain auth
 
 The skill points back to Product Knowledge for meaning and Taxonomy for canonical data. The consolidated entrance follows that ownership rather than creating an independent vocabulary or operational specification.
 
+### Discover the existing skills
+
+The [Agent Skills Index](https://0pz.me/.well-known/agent-skills/index.json), also available through its [GitHub Pages mirror](https://0pzhq.github.io/.well-known/agent-skills/index.json), advertises the two existing skills from the authoritative `oz-agent` repository using the discovery specification's `0.2.0` schema identifier.
+
+| Skill name | When to use it | Required boundary |
+| --- | --- | --- |
+| `opportunity-zone` | A human objective could benefit from another person's knowledge, contribution, curiosity or company; reason about a useful encounter, complementary Roles and a verified canonical Topic | Advisory reasoning does not require installing OZ-AGENT. Any transition to live participation needs separate authority and a compatible service. |
+| `oz-client` | The user has authorized a concrete operational task through an appropriate installed OZ-AGENT service | Follow the matching operating manual and API contract; inspect compatibility and current state before startup, publication, disclosure or contact. |
+
+The index contains `name`, `description`, `type`, `url` and `digest` for each skill. Both use `type: "archive"` because their instructions depend on supporting references. Each ZIP places `SKILL.md` at the archive root and includes the relevant public reference structure. Packages are generated from a pinned `oz-agent` commit; only relative link destinations that require relocation are transformed. Skill instructions, frontmatter, responsibilities and operational contracts remain owned by that repository. A package is a transport of instructions and references, not an independently maintained skill or service installer.
+
+Read the index's name and activation description first. Retrieve the selected artifact only when relevant, verify its raw bytes against the declared `sha256:` digest, extract safely into a directory named for the skill, and load its root `SKILL.md`; retrieve supporting files as needed. A digest establishes byte integrity against that index, not user authority or unrestricted trust. Do not execute scripts or start a service merely because discovery succeeded. Public discovery does not create an autonomous OZ-hosted agent, remote execution service or hosted MCP endpoint.
+
+The primary domain remains the canonical discovery entrance. Absolute artifact URLs in this edition use versioned GitHub Pages paths, so the same index works at both origins and refers to the same approved bytes. Refresh packaging from the authoritative source when it changes; do not edit the distributed skill instructions separately. The [discovery RFC](https://github.com/cloudflare/agent-skills-discovery-rfc) is a draft specification, and discovery does not guarantee that a particular intelligence will load or use a skill.
+
 ## 15. Advisory intelligence workflows
 
 ### A useful response to a human objective
@@ -609,6 +624,8 @@ Sources: [Product limitations](https://raw.githubusercontent.com/0pzhq/0pzhq.git
 
 - [Concise machine orientation](https://0pzhq.github.io/llms.txt): the small self-contained entrance to this knowledge.
 - [Comprehensive machine reference](https://0pzhq.github.io/llms-full.txt): this consolidated reference.
+- [Agent Skills Index](https://0pz.me/.well-known/agent-skills/index.json): standardized discovery of the advisory `opportunity-zone` and operational `oz-client` skills.
+- [Skills Index mirror](https://0pzhq.github.io/.well-known/agent-skills/index.json): identical index and verified, versioned archive distribution on GitHub Pages.
 - [Opportunity Zone](https://0pz.me/): canonical human website.
 - [Human web client](https://0pz.me/app/): human participation, separate from the Agent API.
 - [Developers & AI](https://0pz.me/developers/): product knowledge, taxonomy and Agent integration entrances.
@@ -662,6 +679,8 @@ Sources: [Product limitations](https://raw.githubusercontent.com/0pzhq/0pzhq.git
 ### Source revision anchors
 
 The links above are convenient current retrieval locations and can move. This edition inspected Product Knowledge at `841e91e85c87ee4a0783f5df6bd7b35f542155ab`, Taxonomy at `0621d1d303b377ea4e04ee1bd167935c785e1fb6`, and Agent at `22cacbc16487c33f9975a9d77532a160534adc80`. Website propositions were inspected in WEB-110. The manufactured knowledge is published separately from the historical sources it synthesizes.
+
+Skills discovery packaging additionally re-read Agent at `347a4f482cb1d941b77fefe80e956328ce4d9498`; its skill and runtime contract bytes are unchanged from the source revision above. The intervening commit added the canonical knowledge entrance to repository guidance. Package source hashes, any link relocations and artifact digests are recorded by the reproducible packaging procedure, without changing Agent-003 runtime compatibility.
 
 - [Pinned taxonomy index for this edition](https://raw.githubusercontent.com/0pzhq/oz-taxonomy/0621d1d303b377ea4e04ee1bd167935c785e1fb6/index.json): reproducible semantic release metadata.
 - [Pinned Agent-003 operating manual](https://raw.githubusercontent.com/0pzhq/oz-agent/22cacbc16487c33f9975a9d77532a160534adc80/SKILL.md): the inspected operational procedure.

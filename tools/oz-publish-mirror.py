@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Guarded OZ Pages mirror publisher (Python 3.9+, git, gh)."""
 import argparse, hashlib, json, pathlib, re, shutil, subprocess, sys, tempfile, zipfile
-from urllib.parse import unquote
+from urllib.parse import unquote, urlsplit
 P=pathlib.Path
 REPO='0pzhq/0pzhq.github.io'
 BASE_SHA='db1598e5868c2e4051756e1e210cd456f1d50b1cb1290d6f60f3e733ea8f3c01'
@@ -10,6 +10,9 @@ LOCALES='en he ru ja zh ko es pt hi de fr it pl uk nl el cs sv'.split()
 LIMIT=1_000_000_000
 PAYLOAD_SHA='6c168ead2030cc0364e217170606b02955428a8d6940d06e47780b5d4fb01ac2'
 KNOWLEDGE_FILES=('llms.txt','llms-full.txt')
+SKILLS_INDEX='.well-known/agent-skills/index.json'
+SKILLS_SCHEMA='https://schemas.agentskills.io/discovery/0.2.0/schema.json'
+SKILL_ARTIFACT=re.compile(r'agent-skills/[0-9a-f]{40}/[a-z0-9]+(?:-[a-z0-9]+)*\.(?:zip|tar\.gz)\Z')
 
 def require(ok,msg):
     if not ok:raise RuntimeError(msg)
@@ -20,6 +23,56 @@ def sha(p):
     return h.hexdigest()
 def readj(p):return json.loads(p.read_bytes())
 def writej(p,v):p.write_text(json.dumps(v,ensure_ascii=False,separators=(',',':'))+'\n',encoding='utf-8')
+def discovery_resources(repo,tracked=None,include_history=True):
+    """Validate paired discovery sources; return only repository-owned resources.
+
+    Historical archives remain public because their URLs are immutable. The
+    overlay packager requests only the index and its currently referenced files.
+    """
+    index=repo/SKILLS_INDEX;docs=repo/'docs';tracked=set(tracked) if tracked is not None else None
+    if not index.exists():
+        require(not (docs/SKILLS_INDEX).exists(),'Missing canonical Skills Index')
+        require(not tracked or not any(x.startswith(('agent-skills/','docs/agent-skills/')) for x in tracked),'Skill archives exist without a canonical Skills Index')
+        return {}
+    def paired(rel):
+        for base in (repo,docs):
+            require(not base.is_symlink(),'Symlink in discovery root')
+            p=base
+            for part in P(rel).parts:
+                p=p/part;require(not p.is_symlink(),'Symlink in discovery path: '+rel)
+        require((repo/rel).is_file() and (docs/rel).is_file(),'Missing paired discovery resource: '+rel)
+        require(tracked is None or (rel in tracked and 'docs/'+rel in tracked),'Discovery copies must be tracked: '+rel)
+        require(sha(repo/rel)==sha(docs/rel),'Root/docs discovery differs: '+rel)
+    def unique_object(items):
+        obj={}
+        for key,value in items:
+            require(key not in obj,'Duplicate Skills Index key: '+key);obj[key]=value
+        return obj
+    paired(SKILLS_INDEX)
+    try:j=json.loads(index.read_text(encoding='utf-8'),object_pairs_hook=unique_object)
+    except (UnicodeError,json.JSONDecodeError) as exc:raise RuntimeError('Invalid UTF-8 Skills Index JSON') from exc
+    require(isinstance(j,dict) and j.get('$schema')==SKILLS_SCHEMA,'Unsupported Skills Index schema')
+    require(isinstance(j.get('skills'),list) and j['skills'],'Missing Skills Index entries')
+    resources={SKILLS_INDEX:index};names=set();current=set()
+    for skill in j['skills']:
+        require(isinstance(skill,dict) and all(k in skill for k in ('name','description','type','url','digest')),'Incomplete Skills Index entry')
+        name=skill['name'];require(isinstance(name,str) and len(name)<=64 and re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*',name),'Invalid skill name')
+        require(name not in names,'Duplicate skill name: '+name);names.add(name)
+        require(isinstance(skill['description'],str) and 0<len(skill['description'])<=1024,'Invalid skill description: '+name)
+        require(skill['type']=='archive','Discovery preservation expects a packaged archive: '+name)
+        require(isinstance(skill['url'],str),'Invalid skill URL: '+name)
+        url=urlsplit(skill['url']);rel=url.path.removeprefix('/')
+        require(url.scheme=='https' and url.netloc in {'0pz.me','0pzhq.github.io'} and not url.query and not url.fragment and SKILL_ARTIFACT.fullmatch(rel),'Noncanonical skill artifact URL: '+skill['url'])
+        require(isinstance(skill['digest'],str) and re.fullmatch(r'sha256:[0-9a-f]{64}',skill['digest']),'Invalid skill digest: '+name)
+        require(rel not in current,'Repeated skill artifact URL: '+rel);current.add(rel)
+        paired(rel);require('sha256:'+sha(repo/rel)==skill['digest'],'Skill artifact digest mismatch: '+rel)
+        resources[rel]=repo/rel
+    if include_history:
+        history={x.removeprefix('docs/') for x in (tracked or ()) if x.startswith(('agent-skills/','docs/agent-skills/'))}
+        for rel in history:
+            require(SKILL_ARTIFACT.fullmatch(rel),'Unexpected historical skill artifact path: '+rel)
+            paired(rel);resources[rel]=repo/rel
+    return resources
 def run(*args,cwd=None,capture=False):
     r=subprocess.run(args,cwd=cwd,check=True,stdout=subprocess.PIPE if capture else None,text=True)
     return r.stdout if capture else None
@@ -109,6 +162,8 @@ def protect(repo,stage):
         require(rel in original and 'docs/'+rel in original,'Canonical knowledge copies must be tracked: '+rel)
         require((docs/rel).is_file() and sha(src)==sha(docs/rel),'Root/docs knowledge differs; refresh both copies together: '+rel)
         keep.add(rel)
+    discovery=discovery_resources(repo,original)
+    canonical.update(discovery);keep.update(discovery)
     aliases={'il','br','in','jp','kr','zh-hans','r'}
     for x in original:
         if not x.startswith('docs/'):continue
@@ -126,11 +181,11 @@ def protect(repo,stage):
     web=readj(stage/'oz-031/web-resources.json');hashes={}
     for rel in sorted(keep):
         src=canonical.get(rel,docs/rel);dst=stage/rel;require(src.is_file() and not src.is_symlink(),'Invalid protected file: '+rel);hashes[rel]=sha(src)
-        if dst.is_file() and sha(dst)!=hashes[rel]:require(rel in KNOWLEDGE_FILES,'Protected file collides with new deployment: '+rel)
+        if dst.is_file() and sha(dst)!=hashes[rel]:require(rel in {*KNOWLEDGE_FILES,SKILLS_INDEX},'Protected file collides with new deployment: '+rel)
         dst.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(src,dst)
     # These independently maintained text resources must use network retrieval,
     # not a cached application snapshot tied to a website resource revision.
-    knowledge_urls={'/'+rel for rel in KNOWLEDGE_FILES}
+    knowledge_urls={'/'+rel for rel in (*KNOWLEDGE_FILES,*discovery)}
     require(not knowledge_urls.intersection(web.get('core',[])),'Knowledge resources unexpectedly registered as core; inspect the release before publishing')
     for url in knowledge_urls:web['files'].pop(url,None)
     writej(stage/'oz-031/web-resources.json',web);require(all(sha(stage/r)==h for r,h in hashes.items()),'Protected file mismatch');return hashes

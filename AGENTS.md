@@ -2,6 +2,8 @@
 
 The [authoritative Opportunity Zone knowledge index](https://0pz.me/llms.txt) connects the public website, product knowledge, taxonomy and agent documentation.
 
+The [Agent Skills Index](https://0pz.me/.well-known/agent-skills/index.json) and its [GitHub Pages mirror](https://0pzhq.github.io/.well-known/agent-skills/index.json) advertise the existing `opportunity-zone` advisory reasoning skill and `oz-client` operational skill. Select the advisory or authorized operational path before retrieval; verify the selected archive's SHA-256 and load its supporting references. Discovery does not install software, grant authority or provide a hosted service. The source skills and compatibility contracts remain owned by `oz-agent`.
+
 Opportunity Zone (OZ) is a human discovery network organized around a reason to meet. FIND people, BE FOUND around a chosen contribution, or HELP OTHERS discover a possibility.
 
 - [0pzhq.github.io](https://github.com/0pzhq/0pzhq.github.io): product knowledge, human possibilities and production distribution.
@@ -28,6 +30,6 @@ Read [KNOWLEDGE.md](KNOWLEDGE.md) for product context. Use MAINSTREAM exclusivel
 
 ## Maintaining the intelligence entrance
 
-The repository-root [llms.txt](llms.txt) and [llms-full.txt](llms-full.txt) are the canonical unified knowledge sources. Publish byte-identical copies at `docs/llms.txt` and `docs/llms-full.txt`, which GitHub Pages serves from `main:/docs`. Update each source and published copy together. Product explanation remains owned here; canonical semantic data and operational contracts remain owned by their dedicated repositories.
+The repository-root [llms.txt](llms.txt) and [llms-full.txt](llms-full.txt) are the canonical unified knowledge sources. Publish byte-identical copies at `docs/llms.txt` and `docs/llms-full.txt`, which GitHub Pages serves from `main:/docs`. Update each source and published copy together. Apply the same pairing rule to `.well-known/agent-skills/index.json` and its generated `agent-skills/` archives. Product explanation remains owned here; canonical semantic data, skill instructions and operational contracts remain owned by their dedicated repositories.
 
-Use the [guarded mirror publisher](tools/oz-publish-mirror.py) when regenerating its supported mirror release. Its knowledge-preservation rule must survive future publisher updates: copy the current tracked root pair after the website payload, reject an incomplete pair or root/docs divergence, and keep these independent text resources out of the website resource manifest and core list. Do not replace repository knowledge with stale payload copies or change unrelated runtime files during a knowledge refresh.
+Use the [guarded mirror publisher](tools/oz-publish-mirror.py) when regenerating its supported mirror release. Its preservation rules must survive future publisher updates: copy current tracked knowledge and discovery resources after the website payload, reject incomplete resources or root/docs divergence, verify index digests, preserve historical immutable archives and reject changes at an already published archive path. Keep these independent resources out of the website resource manifest and core list. Do not replace repository knowledge with stale payload copies or change unrelated runtime files during a knowledge refresh. Follow the [manufacturing and packaging procedure](tools/knowledge/README.md); regenerate skills from their pinned `oz-agent` sources rather than editing distributed instructions.
