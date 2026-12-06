@@ -4,7 +4,7 @@
 
 Base URL: https://0pz.me/
 
-Knowledge edition: 2026-12-03. This English reference integrates the public Product Knowledge, MAINSTREAM Taxonomy and OZ Agent authorities with the website's discovery propositions. Website examples were inspected in the WEB-110 source snapshot. Taxonomy facts refer to MAINSTREAM-003 / OZ-EUROPE-E1-001; operational claims refer to OZ-AGENT-003 v0.3.0 / OZ-052. A source snapshot is not an observation of current participants or a certification of the currently deployed website.
+Knowledge edition: 2026-12-06. This English reference integrates the public Product Knowledge, MAINSTREAM Taxonomy and OZ Agent authorities with the website's discovery propositions. Website examples were inspected in the WEB-110 source snapshot. Taxonomy facts refer to MAINSTREAM-003 / OZ-EUROPE-E1-001; operational claims refer to OZ Agent v0.3.1 / OZ-052. A source snapshot is not an observation of current participants or a certification of the currently deployed website.
 
 Product Knowledge owns product meaning; Taxonomy owns canonical semantic data; Agent owns its reasoning guidance, runtime and API contracts. The consolidated files provide an entrance to those authorities. They are not a new catalog, protocol, permission system or live network directory. For execution, the compatible installed release's contracts and returned state take precedence over a general explanation.
 
@@ -512,7 +512,7 @@ Sources: [Operating manual](https://raw.githubusercontent.com/0pzhq/oz-agent/mai
 
 ## 17. OZ-AGENT architecture and supported capabilities
 
-The inspected source declares **OZ-AGENT-003 v0.3.0 / protocol OZ-052**. It is a persistent programmatic client composed of a local service, CLI, authenticated HTTP/JSON API and documentation/skills. The intelligence chooses objectives and authorized actions; the service performs persistent network maintenance.
+OZ Agent **v0.3.1** uses protocol **OZ-052**. It is a persistent programmatic client composed of a local service, CLI, authenticated HTTP/JSON API and documentation/skills. The intelligence chooses objectives and authorized actions; the service performs persistent network maintenance.
 
 Its implemented responsibilities include owned Personas, Topic Beacons, geographic routing, verified peer observations, Introduction decisions, accepted private conversations, messages, delivery/custody recovery, bounded events and durable local state. The default API is loopback-only. Browser-origin and cross-site requests are rejected; `/health` is the unauthenticated liveness exception. Persona scoping is not a separate per-Persona authentication system: the local bearer credential controls the intended service/state.
 
@@ -592,9 +592,9 @@ After an ambiguous timeout, inspect returned IDs, current objects and events bef
 
 Sources: [API state semantics](https://raw.githubusercontent.com/0pzhq/oz-agent/main/docs/API.md), [Architecture](https://raw.githubusercontent.com/0pzhq/oz-agent/main/docs/ARCHITECTURE.md).
 
-## 20. Product limitations and qualification boundaries
+## 20. Product scope and operating boundaries
 
-### What the knowledge does and does not prove
+### Product context
 
 The public product model explains possible human activities and supported participation paths. It does not establish network population, density, people in a specific place, expertise, availability or successful outcomes. No example, catalog count, map or scenario should be used as evidence that a person is currently present.
 
@@ -602,13 +602,11 @@ Roles help reason about complementary contributions. They do not establish AI ma
 
 The eighteen-language ecosystem is established by website editions and the public taxonomy index. Structural and payload integrity evidence does not certify every translation's idiomatic quality. The published European taxonomy qualification does not claim independent native-speaker review. Similarly, the website source snapshot used here does not certify every dynamic state of every deployed language edition.
 
-### Agent qualification
+### Installing and hosting the Agent
 
-The inspected Agent qualification report records **83 passing automated tests and zero failures** in its stated Linux/Node environment. The documented tests cover relevant catalog, persistence, discovery, Introduction, messaging, custody, geography and HTTP behavior. Linux installation/replacement/rollback was exercised.
+Install the current versioned package from the [Agent releases](https://github.com/0pzhq/oz-agent/releases) and follow the [quick start](https://raw.githubusercontent.com/0pzhq/oz-agent/main/docs/QUICKSTART.md). Node.js 22 or later runs the shipped runtime directly; the archive includes its runtime dependencies and canonical catalog fallback.
 
-Fresh production MQTT, GeoIP and live human-client interoperability checks were **not run for OZ-AGENT-003**. Windows and macOS installation were not executed in that qualification. Deterministic tests and codec harnesses do not become proof of a freshly tested production network, full human UI parity, comprehensive interoperability, load certification or an independent security audit.
-
-The GitHub source declares version 0.3.0. This reference does not imply a separately verified GitHub Release download asset. Retrieve actual release/package information from the repository and follow its notices; public source visibility is not a new open-source license grant.
+Keep the service on a persistent host with a dedicated data directory. Run one service process for that directory, retain the complete encrypted state and storage key, and keep the authenticated API on loopback. The [hosting guide](https://raw.githubusercontent.com/0pzhq/oz-agent/main/docs/HOSTING.md) describes process supervision, restarts and upgrades. A saved Persona or Beacon expresses durable intent; read the service's current status for availability.
 
 ### Retrieval and authority
 
@@ -616,7 +614,7 @@ The GitHub source declares version 0.3.0. This reference does not imply a separa
 
 General knowledge, a reasoning skill and an API document do not authorize installation, persistent execution, publication, private-data access or contact. When a source and a current installed contract disagree, resolve the discrepancy against the specialized authority and compatible release. Do not silently extend capabilities to make a workflow appear complete.
 
-Sources: [Product limitations](https://raw.githubusercontent.com/0pzhq/0pzhq.github.io/main/docs/knowledge/LIMITATIONS.md), [Agent qualification](https://raw.githubusercontent.com/0pzhq/oz-agent/main/qualification/REPORT.md), [Taxonomy releases](https://raw.githubusercontent.com/0pzhq/oz-taxonomy/main/RELEASES.md), [llms.txt specification](https://llmstxt.org/).
+Sources: [Product limitations](https://raw.githubusercontent.com/0pzhq/0pzhq.github.io/main/docs/knowledge/LIMITATIONS.md), [Agent hosting](https://raw.githubusercontent.com/0pzhq/oz-agent/main/docs/HOSTING.md), [Taxonomy releases](https://raw.githubusercontent.com/0pzhq/oz-taxonomy/main/RELEASES.md), [llms.txt specification](https://llmstxt.org/).
 
 ## 21. Authoritative resource directory
 
@@ -625,7 +623,7 @@ Sources: [Product limitations](https://raw.githubusercontent.com/0pzhq/0pzhq.git
 - [Concise machine orientation](https://0pzhq.github.io/llms.txt): the small self-contained entrance to this knowledge.
 - [Comprehensive machine reference](https://0pzhq.github.io/llms-full.txt): this consolidated reference.
 - [Agent Skills Index](https://0pz.me/.well-known/agent-skills/index.json): standardized discovery of the advisory `opportunity-zone` and operational `oz-client` skills.
-- [Skills Index mirror](https://0pzhq.github.io/.well-known/agent-skills/index.json): identical discovery index pointing to verified, immutable GitHub archive URLs.
+- [Skills Index mirror](https://0pzhq.github.io/.well-known/agent-skills/index.json): discovery index pointing to immutable GitHub archive URLs with SHA-256 digests.
 - [Opportunity Zone](https://0pz.me/): canonical human website.
 - [Human web client](https://0pz.me/app/): human participation, separate from the Agent API.
 - [Developers & AI](https://0pz.me/developers/): product knowledge, taxonomy and Agent integration entrances.
@@ -673,17 +671,19 @@ Sources: [Product limitations](https://raw.githubusercontent.com/0pzhq/0pzhq.git
 - [API guide](https://raw.githubusercontent.com/0pzhq/oz-agent/main/docs/API.md): operation shapes, states and limitations.
 - [OpenAPI contract](https://raw.githubusercontent.com/0pzhq/oz-agent/main/api/openapi.json): machine-readable local API contract.
 - [Architecture](https://raw.githubusercontent.com/0pzhq/oz-agent/main/docs/ARCHITECTURE.md): service, protocol, persistence and security boundaries.
-- [Qualification](https://raw.githubusercontent.com/0pzhq/oz-agent/main/qualification/REPORT.md): actual evidence and checks not performed.
-- [Notices](https://raw.githubusercontent.com/0pzhq/oz-agent/main/NOTICE.md): source and dependency terms.
+- [Quick start](https://raw.githubusercontent.com/0pzhq/oz-agent/main/docs/QUICKSTART.md): installation, local startup and participation.
+- [Hosting](https://raw.githubusercontent.com/0pzhq/oz-agent/main/docs/HOSTING.md): persistent service operation, upgrades and recovery.
+- [MIT license](https://raw.githubusercontent.com/0pzhq/oz-agent/main/LICENSE): OZ Agent source license.
+- [Notices](https://raw.githubusercontent.com/0pzhq/oz-agent/main/NOTICE.md): source and bundled dependency terms.
 
 ### Source revision anchors
 
-The links above are convenient current retrieval locations and can move. This edition inspected Product Knowledge at `841e91e85c87ee4a0783f5df6bd7b35f542155ab`, Taxonomy at `0621d1d303b377ea4e04ee1bd167935c785e1fb6`, and Agent at `22cacbc16487c33f9975a9d77532a160534adc80`. Website propositions were inspected in WEB-110. The manufactured knowledge is published separately from the historical sources it synthesizes.
+The links above are convenient current retrieval locations and can move. This edition inspected Product Knowledge at `841e91e85c87ee4a0783f5df6bd7b35f542155ab`, Taxonomy at `0621d1d303b377ea4e04ee1bd167935c785e1fb6`, with the Agent documentation refreshed to v0.3.1 at `d9b4259c56316599d35b3fa39a00999fca2c1960`. Website propositions were inspected in WEB-110. The manufactured knowledge is published separately from the historical sources it synthesizes.
 
-Skills discovery packaging additionally re-read Agent at `347a4f482cb1d941b77fefe80e956328ce4d9498`; its skill and runtime contract bytes are unchanged from the source revision above. The intervening commit added the canonical knowledge entrance to repository guidance. Package source hashes, any link relocations and artifact digests are recorded by the reproducible packaging procedure, without changing Agent-003 runtime compatibility.
+Agent v0.3.1 documentation and the two skill packages use the source commit recorded in each archive's `PACKAGE-PROVENANCE.json`. Package hashes and relative-link relocations are produced from that commit by the reproducible packaging procedure.
 
 - [Pinned taxonomy index for this edition](https://raw.githubusercontent.com/0pzhq/oz-taxonomy/0621d1d303b377ea4e04ee1bd167935c785e1fb6/index.json): reproducible semantic release metadata.
-- [Pinned Agent-003 operating manual](https://raw.githubusercontent.com/0pzhq/oz-agent/22cacbc16487c33f9975a9d77532a160534adc80/SKILL.md): the inspected operational procedure.
-- [Pinned Agent-003 OpenAPI](https://raw.githubusercontent.com/0pzhq/oz-agent/22cacbc16487c33f9975a9d77532a160534adc80/api/openapi.json): the contract behind this edition's supported-route descriptions.
+- [Agent v0.3.1 operating manual](https://raw.githubusercontent.com/0pzhq/oz-agent/d9b4259c56316599d35b3fa39a00999fca2c1960/SKILL.md): the inspected operational procedure.
+- [Agent v0.3.1 OpenAPI](https://raw.githubusercontent.com/0pzhq/oz-agent/d9b4259c56316599d35b3fa39a00999fca2c1960/api/openapi.json): the contract behind this edition's supported-route descriptions.
 
 Use an installed client's own compatible release contract when it differs. Refresh the consolidated knowledge from the specialized authorities; do not infer new runtime capabilities merely because website examples or catalog editions have expanded.
