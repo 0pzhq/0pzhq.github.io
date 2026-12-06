@@ -12,7 +12,7 @@ import posixpath
 import re
 import stat
 from pathlib import Path, PurePosixPath
-from urllib.parse import unquote, urlsplit
+from urllib.parse import unquote, urlsplit, urlunsplit
 from urllib.request import Request, urlopen
 import zipfile
 
@@ -20,7 +20,6 @@ SCHEMA = "https://schemas.agentskills.io/discovery/0.2.0/schema.json"
 REPO = "0pzhq/oz-agent"
 INDEX_PATH = ".well-known/agent-skills/index.json"
 SKILLS = {"opportunity-zone": "skills/opportunity-zone/SKILL.md", "oz-client": "SKILL.md"}
-EXTERNAL_CODE = ("http.mjs", "service.mjs", "discovery.mjs", "private.mjs")
 LINK = re.compile(r"\[[^\]]*\]\(([^\s)]+)(?:\s+[^)]*)?\)")
 SECRET = re.compile(r"-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----|\bgh[pousr]_[A-Za-z0-9]{30,}|\bgithub_pat_[A-Za-z0-9_]{30,}")
 
@@ -52,15 +51,35 @@ def frontmatter(data):
     return values, match.group(0)
 
 
-def rewrite(data, old, new, path, records):
-    source = data.decode("utf-8")
-    needle = "](" + old + ")"
-    count = source.count(needle)
-    if not count:
-        raise ValueError(f"Expected reference missing: {path}: {old}")
-    records.append({"packagedPath": path, "from": old, "to": new, "occurrences": count,
-                    "kind": "markdown-link-destination-only"})
-    return source.replace(needle, "](" + new + ")").encode("utf-8")
+def relocate_links(data, source_path, packaged_path, destinations, manifest, records):
+    """Relocate only Markdown link destinations after moving a skill to ZIP root."""
+    text = data.decode("utf-8")
+    external = {item["path"]: item["url"] for item in
+                manifest.get("externalImplementationReferences", []) + manifest.get("externalRepositoryReferences", [])}
+
+    def replace(match):
+        target = match.group(1)
+        parts = urlsplit(target)
+        if parts.scheme or parts.netloc or not parts.path:
+            return match.group(0)
+        resolved = posixpath.normpath(posixpath.join(posixpath.dirname(source_path), unquote(parts.path)))
+        if resolved.startswith("../") or resolved.startswith("/") or "\\" in resolved:
+            raise ValueError(f"Unsafe source reference: {source_path} -> {target}")
+        if resolved in destinations:
+            path = posixpath.relpath(destinations[resolved], posixpath.dirname(packaged_path) or ".")
+            destination = urlunsplit(("", "", path, parts.query, parts.fragment))
+        elif resolved in external:
+            parsed = urlsplit(external[resolved])
+            destination = urlunsplit((parsed.scheme, parsed.netloc, parsed.path, parts.query, parts.fragment))
+        else:
+            raise ValueError(f"Reference missing from source manifest: {source_path} -> {target}")
+        if destination != target:
+            records.append({"packagedPath": packaged_path, "from": target, "to": destination,
+                            "kind": "markdown-link-destination-only"})
+        start, end = match.start(1) - match.start(), match.end(1) - match.start()
+        return match.group(0)[:start] + destination + match.group(0)[end:]
+
+    return LINK.sub(replace, text).encode("utf-8")
 
 
 def check_local_links(files):
@@ -141,18 +160,23 @@ def load_sources(source_dir, manifest):
 def build_package(name, source_files, manifest):
     commit = manifest["sourceCommit"]
     prefix = "source/" if name == "opportunity-zone" else ""
-    files = {prefix + path: data for path, data in source_files.items()}
-    transformations = []
-    api_path = prefix + "docs/API.md"
-    for filename in EXTERNAL_CODE:
-        files[api_path] = rewrite(files[api_path], "../src/" + filename,
-            f"https://raw.githubusercontent.com/{REPO}/{commit}/src/{filename}", api_path, transformations)
+    source_paths = {prefix + path: path for path in source_files}
+    destinations = {path: prefix + path for path in source_files}
     if name == "opportunity-zone":
-        files["SKILL.md"] = source_files[SKILLS[name]]
-        files["references/knowledge.md"] = source_files["skills/opportunity-zone/references/knowledge.md"]
-        for old, new in (("../../SKILL.md", "source/SKILL.md"), ("../../docs/API.md", "source/docs/API.md"),
-                         ("../../api/openapi.json", "source/api/openapi.json")):
-            files["SKILL.md"] = rewrite(files["SKILL.md"], old, new, "SKILL.md", transformations)
+        source_paths["SKILL.md"] = SKILLS[name]
+        destinations[SKILLS[name]] = "SKILL.md"
+        reference_prefix = "skills/opportunity-zone/references/"
+        for path in source_files:
+            if path.startswith(reference_prefix):
+                alias = "references/" + path.removeprefix(reference_prefix)
+                source_paths[alias] = path
+                destinations[path] = alias
+    transformations = []
+    files = {}
+    for packaged_path, source_path in source_paths.items():
+        data = source_files[source_path]
+        files[packaged_path] = (relocate_links(data, source_path, packaged_path, destinations, manifest, transformations)
+                               if source_path.endswith(".md") else data)
     metadata, original_frontmatter = frontmatter(source_files[SKILLS[name]])
     current_metadata, current_frontmatter = frontmatter(files["SKILL.md"])
     if metadata != current_metadata or original_frontmatter != current_frontmatter or metadata["name"] != name:
@@ -171,7 +195,7 @@ def build_package(name, source_files, manifest):
         "PACKAGE-PROVENANCE.json records original and packaged hashes and every destination rewrite. "
         "Supporting Markdown references resolve inside this archive; public product and taxonomy references remain external.\n\n"
         "No runtime, dependencies, catalog payload, private state, credentials or executable scripts are bundled. "
-        "Public source build/provenance/qualification documents describe the separately distributed service, "
+        "Public build and source documentation describes the separately distributed service, "
         "not a runtime contained in this archive. Preserve the original notices; this packaging grants no new license.\n"
     ).encode()
     local_links, external_links = check_local_links(files)
@@ -179,7 +203,8 @@ def build_package(name, source_files, manifest):
         "schema": "oz-agent-skills-transport-provenance-v1", "skill": name,
         "repository": REPO, "sourceCommit": commit, "sourceRelease": manifest["sourceRelease"],
         "entrySourcePath": SKILLS[name], "sourceFiles": manifest["files"],
-        "externalImplementationReferences": manifest["externalImplementationReferences"],
+        "externalImplementationReferences": manifest.get("externalImplementationReferences", []),
+        "externalRepositoryReferences": manifest.get("externalRepositoryReferences", []),
         "transformations": transformations,
         "packagedFiles": [{"path": path, "bytes": len(data), "sha256": digest(data)} for path, data in sorted(files.items())],
         "zipEncoding": "ZIP_STORED; sorted entries; 1980-01-01; regular files 0644; no directories/symlinks",
@@ -226,7 +251,8 @@ def main():
                         help="HTTPS artifact base URL; may include an immutable repository commit and deployment-root path")
     parser.add_argument("--revision", default="", help="New filename suffix when packaging changes for the same source commit")
     parser.add_argument("--mirror-docs", action="store_true")
-    parser.add_argument("--verify-external", action="store_true", help="GET and hash the four immutable external implementation references")
+    parser.add_argument("--archives-only", action="store_true", help="Publish immutable archives first; leave the current index untouched")
+    parser.add_argument("--verify-external", action="store_true", help="GET and hash immutable external implementation references")
     parser.add_argument("--report", type=Path)
     args = parser.parse_args()
     if args.revision and not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", args.revision):
@@ -270,12 +296,13 @@ def main():
             target = root / path
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_bytes(data)
-        target = root / INDEX_PATH
-        target.parent.mkdir(parents=True, exist_ok=True)
-        target.write_bytes(json_bytes(index))
+        if not args.archives_only:
+            target = root / INDEX_PATH
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(json_bytes(index))
     result = {"result": "PASS", "sourceCommit": manifest["sourceCommit"], "sourceRelease": manifest["sourceRelease"],
         "sourceManifestSha256": digest(args.manifest.read_bytes()), "sourceFilesVerified": len(sources),
-        "index": {"path": INDEX_PATH, "schema": SCHEMA, "bytes": len(json_bytes(index)), "sha256": digest(json_bytes(index)),
+        "index": {"written": not args.archives_only, "path": INDEX_PATH, "schema": SCHEMA, "bytes": len(json_bytes(index)), "sha256": digest(json_bytes(index)),
                   "validation": "Normative RFC v0.2.0 requirements; schema URI is an opaque identifier"},
         "archives": results, "externalImplementationChecks": external_checks,
         "immutableWritePolicy": "Refuse different bytes at existing source-commit/package-revision paths"}
