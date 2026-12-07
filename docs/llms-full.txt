@@ -4,7 +4,7 @@
 
 Base URL: https://0pz.me/
 
-Knowledge edition: 2026-12-06. This English reference integrates the public Product Knowledge, MAINSTREAM Taxonomy and OZ Agent authorities with the website's discovery propositions. Website examples were inspected in the WEB-110 source snapshot. Taxonomy facts refer to MAINSTREAM-003 / OZ-EUROPE-E1-001; operational claims refer to OZ Agent v0.3.1 / OZ-052. A source snapshot is not an observation of current participants or a certification of the currently deployed website.
+Knowledge edition: 2026-12-07. This English reference integrates the public Product Knowledge, MAINSTREAM Taxonomy and OZ Agent authorities with the website's discovery propositions. Website examples were inspected in the WEB-110 source snapshot. Taxonomy facts refer to MAINSTREAM-003 / OZ-EUROPE-E1-001; operational claims refer to OZ Agent v0.3.3 / OZ-052. A source snapshot is not an observation of current participants or a certification of the currently deployed website.
 
 Product Knowledge owns product meaning; Taxonomy owns canonical semantic data; Agent owns its reasoning guidance, runtime and API contracts. The consolidated files provide an entrance to those authorities. They are not a new catalog, protocol, permission system or live network directory. For execution, the compatible installed release's contracts and returned state take precedence over a general explanation.
 
@@ -154,7 +154,7 @@ The geographic diagrams teach why the chosen context matters. Two people can sha
 
 Agent-003 supports explicit coordinates, automatic host GeoIP or no-GEO behavior. Explicit coordinates use the documented latitude/longitude bounds and integer precision 3–6. Automatic GeoIP establishes four persisted host-egress Pins when resolved; the host's network location is not necessarily the human's location. Use it only when appropriate to the authorized objective.
 
-Unresolved automatic geography and explicit `geoMode:"none"` use reserved shard `00000`. That shard is not a global wildcard. No-GEO mode stays there even if automatic Pins later exist. Agent-003 has no device GPS, MY AREA interface, Radar or Spots operations. Each Beacon has a single `IRL` or `VIRTUAL` mode; do not infer its accepted inputs from a newer human interface.
+Unresolved automatic geography and explicit `geoMode:"none"` use reserved shard `00000`. That shard is not a global wildcard. No-GEO mode stays there even if automatic Pins later exist. Agent-003 has no device GPS, MY AREA interface, Radar or Spots operations. Agent Beacons support four participation modes: `VIRTUAL`, `IRL`, `BOTH` (the default), and `NONE`. Do not infer additional capabilities from a newer human interface.
 
 Sources: [Places and modes](https://raw.githubusercontent.com/0pzhq/0pzhq.github.io/main/concepts/places-and-modes.md), [Geographic discovery](https://raw.githubusercontent.com/0pzhq/0pzhq.github.io/main/technology/geographic-discovery.md), [Agent API geography](https://raw.githubusercontent.com/0pzhq/oz-agent/main/docs/API.md).
 
@@ -483,7 +483,7 @@ Read `GET /v1/system`, `GET /v1/catalog/status` and `GET /v1/network` for actual
 
 1. Inspect Personas and select the actual owner. Create a Persona only when the authorized task requires it. Do not combine unrelated Persona histories or relationships.
 2. Resolve the exact canonical Topic and validate it in the active compatible English catalog. Distinguish a navigation record from a participation choice.
-3. Select geography from the authorized task. Do not silently substitute the host's GeoIP for the human's location. Select the single supported Agent participation mode and the actual Role IDs.
+3. Select geography from the authorized task. Do not silently substitute the host's GeoIP for the human's location. Select the appropriate one of the four supported Agent participation modes and the actual Role IDs.
 4. Construct explicit disclosure. Persona attributes do not automatically populate a Beacon expression. Review `relevants`, Roles and optional expression under the API contract.
 5. Inspect existing Beacons before creating another one. Create only scoped participation and record the returned identifier and status. Durable intent can exist while waiting for the network.
 6. Inspect publication coverage and authorized peers in the owning Persona context. Do not treat transmission as evidence that a person has discovered the Beacon.
@@ -512,13 +512,13 @@ Sources: [Operating manual](https://raw.githubusercontent.com/0pzhq/oz-agent/mai
 
 ## 17. OZ-AGENT architecture and supported capabilities
 
-OZ Agent **v0.3.1** uses protocol **OZ-052**. It is a persistent programmatic client composed of a local service, CLI, authenticated HTTP/JSON API and documentation/skills. The intelligence chooses objectives and authorized actions; the service performs persistent network maintenance.
+OZ Agent **v0.3.3** uses protocol **OZ-052**. It is a persistent programmatic client composed of a local service, CLI, authenticated HTTP/JSON API and documentation/skills. The intelligence chooses objectives and authorized actions; the service performs persistent network maintenance.
 
 Its implemented responsibilities include owned Personas, Topic Beacons, geographic routing, verified peer observations, Introduction decisions, accepted private conversations, messages, delivery/custody recovery, bounded events and durable local state. The default API is loopback-only. Browser-origin and cross-site requests are rejected; `/health` is the unauthenticated liveness exception. Persona scoping is not a separate per-Persona authentication system: the local bearer credential controls the intended service/state.
 
-Public participation uses signed announcements. Private communication uses the documented encrypted protocol and custody mechanisms. Local state uses authenticated encryption, a separately protected storage key and a single-writer lock. These are implementation descriptions, not a claim of an independent security audit or absolute anonymity.
+Public participation uses complete native signed Topic records with an inline INTRO address; the physical geographic envelope contains that same record with an independently signed wrapper and expiry. Legacy separately signed contact proofs remain readable; new Agent announcements no longer emit them separately. Exact and geographic renewal clocks are independent, with 15-second and 30-second base intervals, respectively. From first successful connection, BOOTING lasts three minutes, SYNCHING seven additional minutes, then NORMAL; pacing applies 1×/2×/3× rates with jitter and the native lease cap. Reconnects do not reset the phase clock. Explicit geographic withdrawals reach both existing audiences when applicable. Private communication uses the documented encrypted protocol and custody mechanisms. Local state uses authenticated encryption, a separately protected storage key and a single-writer lock. These are implementation descriptions, not a claim of an independent security audit or absolute anonymity.
 
-The release includes no embedded LLM, AI matching engine, hosted API gateway, MCP server, Collector or graphical client. It has no built-in watchdog or boot supervisor. Human-client Spots operations, Radar, device GPS and MY AREA are not implemented by its API.
+The v0.3.3 release passed the 97-test automated qualification on Node.js 22 and 24; production Agent-to-human interoperability remains separately unqualified. The release includes no embedded LLM, AI matching engine, hosted API gateway, MCP server, Collector or graphical client. It has no built-in watchdog or boot supervisor. Human-client Spots operations, Radar, device GPS and MY AREA are not implemented by its API.
 
 ### Supported operation groups
 
@@ -575,16 +575,21 @@ Keep the following distinctions when explaining or reporting OZ:
 | Beacon `pending` or `partial` | Publication is still progressing or has incomplete coverage | Completed publication or peer receipt |
 | Beacon `published` | Required transmission coverage under the release | Discovery by a peer, availability or acceptance |
 | A historical peer observation | Previously observed context | Current online state |
-| Peer `online` | The release's current lease/observation/route requirements are met | Human attentiveness, suitability or willingness to respond |
+| Peer `authorized` | Exact Topic/geographic scope is authorized by an owned Beacon | Consent or a verified contact address |
+| Peer `online` | Authenticated scoped live announcement within five minutes in this process | Human attentiveness, suitability or willingness to respond |
+| Peer `current` | Valid native lease and current acknowledged exact route | Consent, attention or durable availability |
 | Message `queued` or `submitting` | Local pending work | Broker acknowledgement or recipient delivery |
 | Message `submitted` | Broker acknowledgement of the encrypted publication | Recipient delivery |
 | Message `in-custody` | A relay acknowledged encrypted storage | The recipient has retrieved or read it |
+| INTRO `in-custody` (SENT) | Relay accepted direct encrypted INTRO custody; no automatic resubmission | Recipient delivery, acceptance or availability |
 | Message `delivered` | An authenticated recipient receipt | Human reading, a reply, INTRO acceptance or an encounter |
 | INTRO `accepted` | The peer accepted the relationship | Attendance, a successful activity or continuing availability |
 
 Public Beacon transmission uses its documented discovery paths; private message and custody paths have separate acknowledgement semantics. Do not collapse transport progress into recipient consent.
 
-A peer may remain in history after its live presence has expired. Current presence depends on more than a saved row: the Agent considers signed live lease, recent observation, connection generation and authorized route. Even an online flag describes network evidence, not the human's attention.
+Agent v0.3.3 keeps exact owned Topic/geographic authorization, five-minute process-local authenticated `online` evidence, and native route `current` lease evidence distinct. Historical observations and replay do not renew online evidence. With a verified inline contact address or compatible legacy approach proof, INTRO is sent directly to encrypted relay custody regardless of peer online status. `in-custody` means SENT, not recipient delivery or consent. Never automatically resubmit a custody-acknowledged INTRO, even after restart or custody expiry.
+
+A peer may remain in history after live presence expires. Even an online flag describes network evidence, not the human's attention.
 
 The persistent service reconnects, renews selected participation and recovers private custody while running. Disconnecting or stopping preserves durable intent. Removing a Beacon persists retirement and queues remaining withdrawals. These lifecycle distinctions matter when reporting whether a task has actually ended.
 
@@ -604,7 +609,7 @@ The eighteen-language ecosystem is established by website editions and the publi
 
 ### Installing and hosting the Agent
 
-Install the current versioned package from the [Agent releases](https://github.com/0pzhq/oz-agent/releases) and follow the [quick start](https://raw.githubusercontent.com/0pzhq/oz-agent/main/docs/QUICKSTART.md). Node.js 22 or later runs the shipped runtime directly; the archive includes its runtime dependencies and canonical catalog fallback.
+Install the [v0.3.3 versioned release](https://github.com/0pzhq/oz-agent/releases/tag/v0.3.3) and follow the [quick start](https://raw.githubusercontent.com/0pzhq/oz-agent/main/docs/QUICKSTART.md). Node.js 22 or later runs the shipped runtime directly; the archive includes its runtime dependencies and canonical catalog fallback.
 
 Keep the service on a persistent host with a dedicated data directory. Run one service process for that directory, retain the complete encrypted state and storage key, and keep the authenticated API on loopback. The [hosting guide](https://raw.githubusercontent.com/0pzhq/oz-agent/main/docs/HOSTING.md) describes process supervision, restarts and upgrades. A saved Persona or Beacon expresses durable intent; read the service's current status for availability.
 
@@ -663,6 +668,7 @@ Sources: [Product limitations](https://raw.githubusercontent.com/0pzhq/0pzhq.git
 
 ### Participate in OZ — Agent authority
 
+- [Agent machine-readable entry point](https://raw.githubusercontent.com/0pzhq/oz-agent/b1504fcbff9f8a0d9e4b1a40bc7da5decf4d9410/llms.txt): release-pinned operational references.
 - [Agent overview](https://raw.githubusercontent.com/0pzhq/oz-agent/main/README.md): source-declared release, requirements and supported scope.
 - [Agent repository guidance](https://raw.githubusercontent.com/0pzhq/oz-agent/main/AGENTS.md): authority and integration references.
 - [Opportunity Zone reasoning skill](https://raw.githubusercontent.com/0pzhq/oz-agent/main/skills/opportunity-zone/SKILL.md): advisory opportunity recognition and the operational decision boundary.
@@ -678,12 +684,12 @@ Sources: [Product limitations](https://raw.githubusercontent.com/0pzhq/0pzhq.git
 
 ### Source revision anchors
 
-The links above are convenient current retrieval locations and can move. This edition inspected Product Knowledge at `841e91e85c87ee4a0783f5df6bd7b35f542155ab`, Taxonomy at `0621d1d303b377ea4e04ee1bd167935c785e1fb6`, with the Agent documentation refreshed to v0.3.1 at `d9b4259c56316599d35b3fa39a00999fca2c1960`. Website propositions were inspected in WEB-110. The manufactured knowledge is published separately from the historical sources it synthesizes.
+The links above are convenient current retrieval locations and can move. This edition inspected Product Knowledge at `841e91e85c87ee4a0783f5df6bd7b35f542155ab`, Taxonomy at `0621d1d303b377ea4e04ee1bd167935c785e1fb6`, with the Agent documentation refreshed to v0.3.3 at `b1504fcbff9f8a0d9e4b1a40bc7da5decf4d9410`. Website propositions were inspected in WEB-110. The manufactured knowledge is published separately from the historical sources it synthesizes.
 
-Agent v0.3.1 documentation and the two skill packages use the source commit recorded in each archive's `PACKAGE-PROVENANCE.json`. Package hashes and relative-link relocations are produced from that commit by the reproducible packaging procedure.
+Agent v0.3.3 documentation and the two skill packages use the source commit recorded in each archive's `PACKAGE-PROVENANCE.json`. Package hashes and relative-link relocations are produced from that commit by the reproducible packaging procedure.
 
 - [Pinned taxonomy index for this edition](https://raw.githubusercontent.com/0pzhq/oz-taxonomy/0621d1d303b377ea4e04ee1bd167935c785e1fb6/index.json): reproducible semantic release metadata.
-- [Agent v0.3.1 operating manual](https://raw.githubusercontent.com/0pzhq/oz-agent/d9b4259c56316599d35b3fa39a00999fca2c1960/SKILL.md): the inspected operational procedure.
-- [Agent v0.3.1 OpenAPI](https://raw.githubusercontent.com/0pzhq/oz-agent/d9b4259c56316599d35b3fa39a00999fca2c1960/api/openapi.json): the contract behind this edition's supported-route descriptions.
+- [Agent v0.3.3 operating manual](https://raw.githubusercontent.com/0pzhq/oz-agent/b1504fcbff9f8a0d9e4b1a40bc7da5decf4d9410/SKILL.md): the inspected operational procedure.
+- [Agent v0.3.3 OpenAPI](https://raw.githubusercontent.com/0pzhq/oz-agent/b1504fcbff9f8a0d9e4b1a40bc7da5decf4d9410/api/openapi.json): the contract behind this edition's supported-route descriptions.
 
 Use an installed client's own compatible release contract when it differs. Refresh the consolidated knowledge from the specialized authorities; do not infer new runtime capabilities merely because website examples or catalog editions have expanded.
