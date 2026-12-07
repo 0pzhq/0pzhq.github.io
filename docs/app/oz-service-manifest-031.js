@@ -1,3 +1,73 @@
-(()=>{var f=/^[a-z][a-z0-9-]{0,31}$/;function l(r,o){if(!(typeof r!="string"||r.length>420||!r.startsWith(o+"//")))try{let e=new URL(r),t=new Set(["localhost","127.0.0.1","[::1]"]),a=t.has(globalThis.location?.hostname)&&t.has(e.hostname);return e.protocol!==o||e.username||e.password||e.search||e.hash||!/^\/(?:[A-Za-z0-9._~-]+\/)*[A-Za-z0-9._~-]+$/.test(e.pathname)||e.pathname.split("/").some(n=>n==="."||n==="..")||e.href!==r||!a&&!/^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/.test(e.hostname)||/\.(local|internal|localhost)$/.test(e.hostname)?void 0:e.href}catch{}}function d(r){if(r?.version!==2||!Array.isArray(r.servers)||r.servers.length>32)throw Error("Incompatible network manifest");let o=new Map,e=new Set;for(let t of r.servers){if(!f.test(t?.id)||typeof t.id!="string")continue;if(e.has(t.id)){o.delete(t.id);continue}e.add(t.id);let a={};for(let n of["mqtt","nostr"]){let s=t.services?.[n],i=l(s?.url,"wss:"),c=l(s?.admission,"https:");!i||!c||!Array.isArray(s.capabilities)||!s.capabilities.includes(n==="mqtt"?"admission-v1":"external-introduction-v1")||(a[n]={url:i,admission:c,health:l(s.health,"https:"),capabilities:s.capabilities})}o.set(t.id,a)}return o}async function h(r){let o=new URL("network.json",self.registration?.scope||new URL("./",location.href)),e=await fetch(o,{signal:r,cache:"no-cache",redirect:"error",credentials:"omit",referrerPolicy:"no-referrer"});if(!e.ok||e.url!==o.href||e.headers.get("content-type")?.split(";")[0].trim()!=="application/json"||!e.body)throw Error("Network manifest unavailable");let t=e.body.getReader(),a=new Uint8Array(32768),n=0;try{for(;;){let{done:s,value:i}=await t.read();if(s)break;if(n+i.length>a.length)throw await t.cancel(),Error("Network manifest too large");a.set(i,n),n+=i.length}}finally{t.releaseLock()}return d(JSON.parse(new TextDecoder("utf-8",{fatal:!0}).decode(a.subarray(0,n))))}self.ozLoadManifest=h;})();
+(() => {
+  // contract/services.js
+  var logical = /^[a-z][a-z0-9-]{0,31}$/;
+  function endpoint(raw, protocol) {
+    if (typeof raw !== "string" || raw.length > 420 || !raw.startsWith(protocol + "//")) return;
+    try {
+      const u = new URL(raw);
+      const loopback = /* @__PURE__ */ new Set(["localhost", "127.0.0.1", "[::1]"]);
+      const localFixture = loopback.has(globalThis.location?.hostname) && loopback.has(u.hostname);
+      if (u.protocol !== protocol || u.username || u.password || u.search || u.hash || !/^\/(?:[A-Za-z0-9._~-]+\/)*[A-Za-z0-9._~-]+$/.test(u.pathname) || u.pathname.split("/").some((s) => s === "." || s === "..") || u.href !== raw || !localFixture && !/^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/.test(u.hostname) || /\.(local|internal|localhost)$/.test(u.hostname))
+        return;
+      return u.href;
+    } catch {
+    }
+  }
+  function services(doc) {
+    if (doc?.version !== 2 || !Array.isArray(doc.servers) || doc.servers.length > 32)
+      throw Error("Incompatible network manifest");
+    const result = /* @__PURE__ */ new Map(), seen = /* @__PURE__ */ new Set();
+    for (const server of doc.servers) {
+      if (!logical.test(server?.id) || typeof server.id !== "string") continue;
+      if (seen.has(server.id)) {
+        result.delete(server.id);
+        continue;
+      }
+      seen.add(server.id);
+      const record = {};
+      for (const kind of ["mqtt", "nostr"]) {
+        const s = server.services?.[kind];
+        const url = endpoint(s?.url, "wss:"), admission = endpoint(s?.admission, "https:");
+        if (!url || !admission || !Array.isArray(s.capabilities) || !s.capabilities.includes(kind === "mqtt" ? "admission-v1" : "external-introduction-v1"))
+          continue;
+        record[kind] = { url, admission, health: endpoint(s.health, "https:"), capabilities: s.capabilities };
+      }
+      result.set(server.id, record);
+    }
+    return result;
+  }
+  async function loadManifest(signal, manifestURL = new URL("/network.json", location.origin)) {
+    const url = new URL(manifestURL);
+    const response = await fetch(url, {
+      signal,
+      cache: "no-cache",
+      redirect: "error",
+      credentials: "omit",
+      referrerPolicy: "no-referrer"
+    });
+    if (!response.ok || response.url !== url.href || response.headers.get("content-type")?.split(";")[0].trim() !== "application/json" || !response.body)
+      throw Error("Network manifest unavailable");
+    const reader = response.body.getReader(), out = new Uint8Array(32768);
+    let len = 0;
+    try {
+      for (; ; ) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        if (len + value.length > out.length) {
+          await reader.cancel();
+          throw Error("Network manifest too large");
+        }
+        out.set(value, len);
+        len += value.length;
+      }
+    } finally {
+      reader.releaseLock();
+    }
+    return services(JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(out.subarray(0, len))));
+  }
 
-/* OZ resource 076 */
+  // <stdin>
+  self.ozLoadManifest = loadManifest;
+})();
+
+/* OZ resource 937986500236525509 */
