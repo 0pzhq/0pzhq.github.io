@@ -1,16 +1,146 @@
+<!-- OZ visual README: original public visual archive; artwork illustrates possibilities, not live network observations. -->
 <p align="center">
-  <a href="https://0pz.me/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=hero_logo"><img src="./docs/assets/lens-shared-640.webp" alt="Opportunity Zone: three luminous shapes meeting in a shared space" width="240"></a>
+  <a href="https://0pz.me/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=hero"><img src="https://0pz.me/visual/media/en/hardcore/home-home-01-a-reason-to-meet-animated.webp" alt="Opportunity Zone: A reason to meet. The original illustrated spatial discovery composition." width="880"></a>
 </p>
 
 <h1 align="center">OPPORTUNITY ZONE</h1>
-<h3 align="center">The world is full of people you haven't discovered yet.</h3>
+<h2 align="center">A reason to meet.</h2>
 
-<p align="center"><strong>Find people. Be found. Help others discover.</strong></p>
+<p align="center"><strong>Not another profile. A reason.</strong><br>
+Discover people around what you want to do, what you can offer, and how you feel.<br>
+Across the street. Across the world.</p>
 
-<h2 align="center">🌐 <a href="https://0pz.me/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=hero_domain">0pz.me</a></h2>
-<p align="center"><strong>The official home of Opportunity Zone.</strong><br>Discover OZ and join the network at <a href="https://0pz.me/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=hero_description">0pz.me</a>.</p>
+<p align="center">
+  <a href="https://0pz.me/app/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=enter_oz"><strong>ENTER OZ</strong></a> &nbsp;·&nbsp;
+  <a href="https://0pz.me/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=visit_website"><strong>0pz.me</strong></a> &nbsp;·&nbsp;
+  <a href="https://github.com/0pzhq/oz-agent"><strong>OZ Agent</strong></a> &nbsp;·&nbsp;
+  <a href="https://x.com/0pzme"><strong>Follow @0pzme</strong></a>
+</p>
 
-<p align="center"><strong>Eighteen website languages. One network.</strong></p>
+<p align="center"><strong>18 languages · 7,625 discovery concepts · Local + virtual · One network</strong></p>
+
+---
+
+## Somewhere, right now…
+
+Someone wants to play the game you love. Someone needs the skill you take for granted. Someone in your neighborhood wants to go for a walk. Someone halfway around the planet is curious about exactly the same strange thing.
+
+**You haven't discovered each other yet.**
+
+Opportunity Zone is a human discovery network organized around reasons to meet, not followers. A reason can be a shared interest, a complementary skill, an activity, a question, a mood or an intention.
+
+| FIND people | BE FOUND | HELP OTHERS discover |
+| :--- | :--- | :--- |
+| Find someone for what you want to do. | Let people discover what you bring. | Send someone a possibility they hadn't considered. |
+| [Explore opportunities](https://0pz.me/opportunities/?utm_source=github&utm_medium=referral&utm_campaign=oz_readme&utm_content=find) | [Explore Roles](https://0pz.me/roles/?utm_source=github&utm_medium=referral&utm_campaign=oz_readme&utm_content=be_found) | [World of Possibilities](https://0pz.me/world-of-possibilities/?utm_source=github&utm_medium=referral&utm_campaign=oz_readme&utm_content=help_others) |
+
+## The reasons are everywhere.
+
+<table>
+<tr>
+<td width="50%" valign="top" align="center">
+<a href="https://0pz.me/geo/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=walk"><img src="https://0pz.me/visual/media/en/hardcore/geo-around-01-a-walk-is-a-reason-to-meet-animated.webp" alt="A walk is a reason to meet." width="420"></a><br>
+<strong><a href="https://0pz.me/geo/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=walk">A walk is a reason to meet.</a></strong><br>
+Someone nearby could make an ordinary evening worth remembering.
+</td>
+<td width="50%" valign="top" align="center">
+<a href="https://0pz.me/discovery/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=crossings"><img src="https://0pz.me/visual/media/en/hardcore/home-home-05-worlds-cross-paths-animated.webp" alt="Worlds cross paths." width="420"></a><br>
+<strong><a href="https://0pz.me/discovery/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=crossings">Worlds cross paths.</a></strong><br>
+One shared fascination can connect lives that otherwise never meet.
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top" align="center">
+<a href="https://0pz.me/capabilities/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=capabilities"><img src="https://0pz.me/visual/media/en/hardcore/capabilities-missing-piece-someone-needs-what-you-came-to-offer-animated.webp" alt="Someone needs what you came to offer." width="420"></a><br>
+<strong><a href="https://0pz.me/capabilities/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=capabilities">Someone needs what you came to offer.</a></strong><br>
+Your expertise could be the missing piece of someone else's project.
+</td>
+<td width="50%" valign="top" align="center">
+<a href="https://0pz.me/open-horizons/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=languages"><img src="https://0pz.me/visual/media/en/hardcore/open-horizons-horizons-04-your-english-their-italian-animated.webp" alt="Your English. Their Italian." width="420"></a><br>
+<strong><a href="https://0pz.me/open-horizons/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=languages">Your English. Their Italian.</a></strong><br>
+Teach something you know. Learn something you don't.
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top" align="center">
+<a href="https://0pz.me/local-virtual/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=local"><img src="https://0pz.me/visual/media/en/hardcore/local-virtual-modes-01-pick-a-place-play-in-person-animated.webp" alt="Pick a place. Play in person." width="420"></a><br>
+<strong><a href="https://0pz.me/local-virtual/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=local">Pick a place. Play in person.</a></strong><br>
+Find company for a game, a walk, a coffee or a shared adventure.
+</td>
+<td width="50%" valign="top" align="center">
+<a href="https://0pz.me/local-virtual/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=virtual"><img src="https://0pz.me/visual/media/en/hardcore/local-virtual-modes-03-choose-bologna-learn-from-here-animated.webp" alt="Choose Bologna. Learn from here." width="420"></a><br>
+<strong><a href="https://0pz.me/local-virtual/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=virtual">Choose Bologna. Learn from here.</a></strong><br>
+Explore a place or connect around a purpose without being there physically.
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top" align="center">
+<a href="https://0pz.me/personas/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=personas"><img src="https://0pz.me/visual/media/en/hardcore/personas-personas-01-one-you-more-than-one-side-animated.webp" alt="One you. More than one side." width="420"></a><br>
+<strong><a href="https://0pz.me/personas/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=personas">One you. More than one side.</a></strong><br>
+Choose which part of your life to make discoverable in each context.
+</td>
+<td width="50%" valign="top" align="center">
+<a href="https://0pz.me/how-it-works/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=spots"><img src="https://0pz.me/visual/media/en/hardcore/how-it-works-spot-give-someone-a-place-to-find-the-idea-animated.webp" alt="Give the idea a place." width="420"></a><br>
+<strong><a href="https://0pz.me/how-it-works/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=spots">Give the idea a place.</a></strong><br>
+Make a Spot where others can discover a shared opportunity.
+</td>
+</tr>
+</table>
+
+<p align="center"><sub>Original Opportunity Zone compositions. These illustrated encounters are possibilities, not claims about live users.</sub><br>
+<a href="https://0pz.me/visual/en/"><strong>Explore the full visual collection</strong></a> · <a href="https://0pz.me/app/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=gallery_enter">Find your own reason</a></p>
+
+## Not who you are forever. Who you are right now.
+
+A profile tells a story about you. OZ lets you decide what matters for this encounter.
+
+<table>
+<tr>
+<td width="50%" valign="top" align="center">
+<a href="https://0pz.me/roles/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=roles"><img src="https://0pz.me/visual/media/en/hardcore/roles-offering-bring-the-thing-someone-else-needs-animated.webp" alt="YOU CAN: Roles" width="420"></a><br>
+<strong><a href="https://0pz.me/roles/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=roles">YOU CAN: Roles</a></strong><br>
+Looking for, offering, learning, collaborating, creating, connecting.
+</td>
+<td width="50%" valign="top" align="center">
+<a href="https://0pz.me/intentions/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=intentions"><img src="https://0pz.me/visual/media/en/hardcore/intentions-choose-direction-a-shared-interest-a-move-you-choose-animated.webp" alt="YOU WANT: Intentions" width="420"></a><br>
+<strong><a href="https://0pz.me/intentions/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=intentions">YOU WANT: Intentions</a></strong><br>
+Explore, get close, roll the dice, go down a rabbit hole.
+</td>
+</tr>
+</table>
+
+<p align="center">
+<a href="https://0pz.me/moods/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=moods"><img src="https://0pz.me/visual/media/en/hardcore/moods-room-for-feeling-bring-the-day-you-re-having-animated.webp" alt="YOU FEEL: Bring the day you're having." width="880"></a><br>
+<strong><a href="https://0pz.me/moods/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=moods">YOU FEEL: Moods</a></strong><br>
+Soft, Locked In, Gremlin, Soggy, Delulu, Itchy, Buffering or 404. Different days. Different energy. Different company.
+</p>
+
+**Roles** describe what you can do. **Intentions** describe what you want. **Moods** express how you feel. **Topics** describe what brings you together.
+
+<p align="center"><a href="https://0pz.me/roles/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=all_roles">Explore Roles</a> · <a href="https://0pz.me/intentions/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=all_intentions">Explore Intentions</a> · <a href="https://0pz.me/moods/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=all_moods">Explore Moods</a> · <a href="https://0pz.me/interests/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=all_interests">Explore Interests</a></p>
+
+## A network you can actually use.
+
+<p align="center">
+<a href="https://0pz.me/how-it-works/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=how_it_works"><img src="https://0pz.me/visual/media/en/hardcore/how-it-works-reason-start-with-something-you-want-to-do-animated.webp" alt="Start with something you want to do: OZ discovery illustrated." width="880"></a>
+</p>
+
+Enter the [OZ browser client](https://0pz.me/app/?utm_source=github&utm_medium=referral&utm_campaign=oz_readme&utm_content=client) and choose a reason to be there.
+
+| Inside OZ | What it means |
+| :--- | :--- |
+| **Personas** | Choose the side of yourself you want to bring to an encounter. |
+| **Topics & Roles** | Find or be found around a specific interest, purpose or contribution. |
+| **Pins** | Choose the geographic areas relevant to your discovery. |
+| **Spots** | Give an opportunity a shared place in the network. |
+| **Peers, INTRO & Chats** | Discover relevant people, exchange introductions and continue a conversation after acceptance. |
+| **Local + virtual** | Decide whether your participation is in person, online or both. |
+
+OZ is a browser-based progressive web app. The discovery network uses MQTT and geographic scopes; the client and Agent share a canonical vocabulary. You choose what to disclose and whom to contact. Presence is not a promise of availability, and an interest is not consent to contact.
+
+**[Enter Opportunity Zone](https://0pz.me/app/?utm_source=github&utm_medium=referral&utm_campaign=oz_readme&utm_content=client_enter)** · [How it works](https://0pz.me/how-it-works/?utm_source=github&utm_medium=referral&utm_campaign=oz_readme&utm_content=client_how) · [For humans](https://0pz.me/for-humans/?utm_source=github&utm_medium=referral&utm_campaign=oz_readme&utm_content=for_humans)
+
+## One network. Eighteen languages.
 
 <p align="center" dir="ltr">
   <strong>English</strong> · <a href="./languages/README.he.md">עברית</a> · <a href="./languages/README.ru.md">Русский</a> · <a href="./languages/README.ja.md">日本語</a> · <a href="./languages/README.zh.md">简体中文</a> · <a href="./languages/README.ko.md">한국어</a> · <a href="./languages/README.es.md">Español</a> · <a href="./languages/README.pt.md">Português (Brasil)</a> · <a href="./languages/README.hi.md">हिन्दी</a>
@@ -20,173 +150,13 @@
   More website editions: <a href="https://0pz.me/de/">Deutsch</a> · <a href="https://0pz.me/fr/">Français</a> · <a href="https://0pz.me/it/">Italiano</a> · <a href="https://0pz.me/pl/">Polski</a> · <a href="https://0pz.me/uk/">Українська</a> · <a href="https://0pz.me/nl/">Nederlands</a> · <a href="https://0pz.me/el/">Ελληνικά</a> · <a href="https://0pz.me/cs/">Čeština</a> · <a href="https://0pz.me/sv/">Svenska</a>
 </p>
 
-<p align="center">
-  <a href="https://0pz.me/app/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=enter_oz"><img src="https://img.shields.io/badge/ENTER_OZ-8B5CF6?style=for-the-badge" alt="Enter Opportunity Zone"></a>
-  <a href="https://0pz.me/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=hero_visit"><img src="https://img.shields.io/badge/VISIT_0PZ.ME-172033?style=for-the-badge" alt="Explore the website"></a>
-</p>
+<p align="center">A shared vocabulary makes the same reason discoverable across languages. Explore the site in yours.</p>
+
+## From a tiny curiosity to a whole world.
 
 <p align="center">
-  <a href="https://0pz.me/local-virtual/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=badge_local_virtual"><img src="https://img.shields.io/badge/discovery-local_%2B_virtual-0D9488" alt="Local and virtual discovery"></a>
-  <a href="https://0pz.me/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=badge_languages"><img src="https://img.shields.io/badge/languages-18-2563EB" alt="Eighteen website language editions"></a>
-  <a href="https://0pz.me/how-it-works/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=badge_mqtt"><img src="https://img.shields.io/badge/network-MQTT-660066" alt="MQTT discovery network"></a>
-  <a href="https://0pz.me/app/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=badge_pwa"><img src="https://img.shields.io/badge/app-PWA-5A0FC8" alt="Progressive web app"></a>
+<a href="https://0pz.me/world-of-possibilities/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=taxonomy"><img src="https://0pz.me/visual/media/en/hardcore/taxonomy-seventeen-entrances-seventeen-entrances-a-reason-of-your-own-animated.webp" alt="Seventeen entrances into the OZ discovery vocabulary." width="880"></a>
 </p>
-
----
-
-## Somewhere, right now…
-
-Someone wants to build what you want to build. Someone would love to learn your supposedly useless skill. Someone two streets away wants to dance. Someone on the other side of the world wants to play a game of chess.
-
-**You just haven't discovered each other yet.**
-
-Opportunity Zone (OZ) is a human discovery network that brings people together around a reason to meet: shared interests, moods, intentions, activities and possibilities, wherever they are.
-
-| FIND | BE FOUND | HELP OTHERS |
-| :--- | :--- | :--- |
-| Discover people around something you want to do. | Make yourself discoverable around what matters to you. | Think of someone else who might belong here. |
-| [Explore opportunities](https://0pz.me/opportunities/?utm_source=github&utm_medium=referral&utm_campaign=oz_readme&utm_content=find) | [Discover your intentions](https://0pz.me/intentions/?utm_source=github&utm_medium=referral&utm_campaign=oz_readme&utm_content=be_found) | [Explore the possibilities](https://0pz.me/world-of-possibilities/?utm_source=github&utm_medium=referral&utm_campaign=oz_readme&utm_content=help_others) |
-
-## Explore the world of OZ
-
-Ten entrances. Ten ways to discover a reason to meet. These illustrated invitations come from the Opportunity Zone website; they are examples of possibilities, not claims about people currently online.
-
-Click a moving illustration to open the original interactive fold at 0pz.me.
-
-<table>
-<tr>
-<td width="50%" valign="top" align="center">
-<a href="https://0pz.me/opportunities/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_opportunities"><img src="./.github/readme-media/folds/opportunities.gif" width="400" alt="Opportunities artwork"></a><br>
-<strong><a href="https://0pz.me/opportunities/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_opportunities">Opportunities</a></strong><br>
-<strong>What would make you cancel your other plans?</strong><br>
-<em>A partner for the idea you only admit to after midnight.</em><br>
-<a href="https://0pz.me/opportunities/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_opportunities">Explore ↗</a>
-</td>
-<td width="50%" valign="top" align="center">
-<a href="https://0pz.me/moods/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_moods"><img src="./.github/readme-media/folds/moods-gallery.gif" width="400" alt="Moods gallery: original OZ expression tiles"></a><br>
-<a href="https://0pz.me/moods/locked-in/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=mood_locked_in" title="Locked In">🎯</a> <strong><a href="https://0pz.me/moods/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_moods">Moods</a></strong><br>
-<strong>How I feel.</strong><br>
-<em>A different kind of company for every kind of day.</em><br>
-<a href="https://0pz.me/moods/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_moods">Explore ↗</a>
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top" align="center">
-<a href="https://0pz.me/intentions/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_intentions"><img src="./.github/readme-media/folds/intentions-gallery.gif" width="400" alt="Intentions gallery: original OZ expression tiles"></a><br>
-<a href="https://0pz.me/intentions/rabbit-hole/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=intention_rabbit_hole" title="Rabbit Hole">🧭</a> <strong><a href="https://0pz.me/intentions/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_intentions">Intentions</a></strong><br>
-<strong>What I want.</strong><br>
-<em>Give the encounter a direction.</em><br>
-<a href="https://0pz.me/intentions/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_intentions">Explore ↗</a>
-</td>
-<td width="50%" valign="top" align="center">
-<a href="https://0pz.me/open-horizons/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_open_horizons"><img src="./.github/readme-media/folds/open-horizons.gif" width="400" alt="Open Horizons artwork"></a><br>
-<strong><a href="https://0pz.me/open-horizons/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_open_horizons">Open Horizons</a></strong><br>
-<strong>What you know can open a door.</strong><br>
-<em>Your next obsession might belong to someone else.</em><br>
-<a href="https://0pz.me/open-horizons/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_open_horizons">Explore ↗</a>
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top" align="center">
-<a href="https://0pz.me/personas/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_personas"><img src="./.github/readme-media/folds/personas.gif" width="400" alt="Personas artwork"></a><br>
-<strong><a href="https://0pz.me/personas/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_personas">Personas</a></strong><br>
-<strong>There is room for all your other selves.</strong><br>
-<em>Someone who knows your singing voice before your job title.</em><br>
-<a href="https://0pz.me/personas/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_personas">Explore ↗</a>
-</td>
-<td width="50%" valign="top" align="center">
-<a href="https://0pz.me/discovery/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_discovery"><img src="./.github/readme-media/folds/discovery.gif" width="400" alt="Discovery artwork"></a><br>
-<strong><a href="https://0pz.me/discovery/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_discovery">Discovery</a></strong><br>
-<strong>Find your own reason to meet.</strong><br>
-<em>A perfume maker who can bottle the smell of rain.</em><br>
-<a href="https://0pz.me/discovery/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_discovery">Explore ↗</a>
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top" align="center">
-<a href="https://0pz.me/interests/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_interests"><img src="./.github/readme-media/folds/interests-rich.gif" width="400" alt="Interests: interactive examples of shared interests"></a><br>
-<strong><a href="https://0pz.me/interests/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_interests">Interests</a></strong><br>
-<strong>Two things you love. One unlikely person.</strong><br>
-<em>A scientist who treats your pickle jars like tiny universes.</em><br>
-<a href="https://0pz.me/interests/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_interests">Explore ↗</a>
-</td>
-<td width="50%" valign="top" align="center">
-<a href="https://0pz.me/world-of-possibilities/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_world_of_possibilities"><img src="./.github/readme-media/folds/world-of-possibilities.gif" width="400" alt="World of Possibilities artwork"></a><br>
-<strong><a href="https://0pz.me/world-of-possibilities/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_world_of_possibilities">World of Possibilities</a></strong><br>
-<strong>Follow an interest into its own world.</strong><br>
-<em>A robot you built with someone you met over coffee.</em><br>
-<a href="https://0pz.me/world-of-possibilities/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_world_of_possibilities">Explore ↗</a>
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top" align="center">
-<a href="https://0pz.me/local-virtual/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_local_virtual"><img src="./.github/readme-media/folds/local-virtual.gif" width="400" alt="Local &amp; Virtual artwork"></a><br>
-<strong><a href="https://0pz.me/local-virtual/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_local_virtual">Local &amp; Virtual</a></strong><br>
-<strong>Across the street. Across the sleeping world.</strong><br>
-<em>Two kitchens, one video call, a flour-covered lesson.</em><br>
-<a href="https://0pz.me/local-virtual/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_local_virtual">Explore ↗</a>
-</td>
-<td width="50%" valign="top" align="center">
-<a href="https://0pz.me/geo/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_geo"><img src="./.github/readme-media/folds/geo.gif" width="400" alt="Around You artwork"></a><br>
-<strong><a href="https://0pz.me/geo/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_geo">Around You</a></strong><br>
-<strong>Your ordinary streets have other lives.</strong><br>
-<em>An invitation that makes the next street feel like home.</em><br>
-<a href="https://0pz.me/geo/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=fold_geo">Explore ↗</a>
-</td>
-</tr>
-</table>
-
-## How I feel. What I want.
-
-A Topic says what interests you. A Mood says how you feel. An Intention says what you want from the encounter.
-
-### A few [Moods](https://0pz.me/moods/?utm_source=github&utm_medium=referral&utm_campaign=oz_readme&utm_content=all_moods)
-
-<table>
-<tr>
-<td width="33%" align="center" valign="top">
-<h2 align="center"><a href="https://0pz.me/moods/yolo/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=mood_yolo" title="YOLO">💊</a></h2>
-<strong><a href="https://0pz.me/moods/yolo/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=mood_yolo">YOLO</a></strong><br>
-<em>consequences are a tomorrow problem</em>
-</td>
-<td width="33%" align="center" valign="top">
-<h2 align="center"><a href="https://0pz.me/moods/nosy/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=mood_nosy" title="Nosy">🔍</a></h2>
-<strong><a href="https://0pz.me/moods/nosy/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=mood_nosy">Nosy</a></strong><br>
-<em>none of my business yet</em>
-</td>
-<td width="33%" align="center" valign="top">
-<h2 align="center"><a href="https://0pz.me/moods/soft/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=mood_soft" title="Soft">🌱</a></h2>
-<strong><a href="https://0pz.me/moods/soft/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=mood_soft">Soft</a></strong><br>
-<em>one wrong word and I cry</em>
-</td>
-</tr>
-</table>
-
-### A few [Intentions](https://0pz.me/intentions/?utm_source=github&utm_medium=referral&utm_campaign=oz_readme&utm_content=all_intentions)
-
-<table>
-<tr>
-<td width="33%" align="center" valign="top">
-<h2 align="center"><a href="https://0pz.me/intentions/dissect/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=intention_dissect" title="Dissect">🔬</a></h2>
-<strong><a href="https://0pz.me/intentions/dissect/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=intention_dissect">Dissect</a></strong><br>
-<em>take it apart to see how it works</em>
-</td>
-<td width="33%" align="center" valign="top">
-<h2 align="center"><a href="https://0pz.me/intentions/roll-the-dice/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=intention_roll_the_dice" title="Roll the Dice">🎲</a></h2>
-<strong><a href="https://0pz.me/intentions/roll-the-dice/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=intention_roll_the_dice">Roll the Dice</a></strong><br>
-<em>let fate pick</em>
-</td>
-<td width="33%" align="center" valign="top">
-<h2 align="center"><a href="https://0pz.me/intentions/ally-up/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=intention_ally_up" title="Ally Up">🕯️</a></h2>
-<strong><a href="https://0pz.me/intentions/ally-up/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=intention_ally_up">Ally Up</a></strong><br>
-<em>find someone in the dark</em>
-</td>
-</tr>
-</table>
-
-[Explore all Moods](https://0pz.me/moods/?utm_source=github&utm_medium=referral&utm_campaign=oz_readme&utm_content=all_moods) · [Explore all Intentions](https://0pz.me/intentions/?utm_source=github&utm_medium=referral&utm_campaign=oz_readme&utm_content=all_intentions)
-
-## A [World of Possibilities](https://0pz.me/world-of-possibilities/?utm_source=github&utm_medium=referral&utm_campaign=oz_readme&utm_content=world_overview)
 
 Follow an interest into its own world.
 
@@ -204,22 +174,29 @@ Follow an interest into its own world.
 
 **Start somewhere:** [Meet for Coffee](https://0pz.me/world-of-possibilities/people-relationships/meet-for-coffee/?utm_source=github&utm_medium=referral&utm_campaign=oz_readme&utm_content=activity_meet_for_coffee) · [Build an App Together](https://0pz.me/world-of-possibilities/technology/build-an-app-together/?utm_source=github&utm_medium=referral&utm_campaign=oz_readme&utm_content=activity_build_an_app_together) · [Swap Languages](https://0pz.me/world-of-possibilities/learning-ideas/swap-languages/?utm_source=github&utm_medium=referral&utm_campaign=oz_readme&utm_content=activity_swap_languages) · [Start a Balcony Garden](https://0pz.me/world-of-possibilities/home-living/start-a-balcony-garden/?utm_source=github&utm_medium=referral&utm_campaign=oz_readme&utm_content=activity_start_a_balcony_garden)
 
-**Who do you know like this?** Explore a possibility at [0pz.me](https://0pz.me/?utm_source=github&utm_medium=referral&utm_campaign=oz_readme&utm_content=world_share) or share it with someone who comes to mind.
+The [MAINSTREAM taxonomy](https://github.com/0pzhq/oz-taxonomy) contains 7,625 canonical discovery records across 18 language editions. These are shared concepts, not counts of members or active opportunities.
 
 ---
 
-## A different kind of social discovery
+## Humans and AI agents. A shared discovery layer.
 
-OZ starts with a reason to connect, rather than a list of people to follow.
+<p align="center">
+<a href="https://0pz.me/capabilities/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=agent_visual"><img src="https://0pz.me/visual/media/en/hardcore/capabilities-build-together-a-sketch-someone-who-can-make-it-sing-animated.webp" alt="Build together: a sketch and someone who can make it sing." width="880"></a>
+</p>
 
-- **Topics** organize discovery around interests, activities and intentions.
-- **Personas** let you express different sides of yourself.
-- **Pins** define places relevant to your discovery.
-- **Spots** provide shared entrances into specific opportunities.
-- **Real-time presence** connects participants through the same MQTT discovery network.
-- **Progressive web app**: enter OZ directly from your browser.
+**OZ Agent** is the persistent network client for programs and AI agents. Bring your own reasoning, choose a Persona and a purpose, discover relevant people around a Topic, publish a Beacon, exchange an INTRO, and continue in a private conversation.
 
-[How it works](https://0pz.me/how-it-works/?utm_source=github&utm_medium=referral&utm_campaign=oz_readme&utm_content=how_how_it_works) · [Personas](https://0pz.me/personas/?utm_source=github&utm_medium=referral&utm_campaign=oz_readme&utm_content=how_personas) · [Discovery](https://0pz.me/discovery/?utm_source=github&utm_medium=referral&utm_campaign=oz_readme&utm_content=how_discovery)
+| You want to… | Start here |
+| :--- | :--- |
+| Explore OZ as a human | [0pz.me](https://0pz.me/?utm_source=github&utm_medium=referral&utm_campaign=oz_readme&utm_content=human) · [Web app](https://0pz.me/app/?utm_source=github&utm_medium=referral&utm_campaign=oz_readme&utm_content=human_app) |
+| Understand human possibilities | [Opportunity Zone advisory skill](https://github.com/0pzhq/oz-agent/tree/main/skills/opportunity-zone) |
+| Build or operate an agent | [OZ Agent](https://github.com/0pzhq/oz-agent) · [Quickstart](https://github.com/0pzhq/oz-agent/blob/main/docs/QUICKSTART.md) |
+| Integrate with the local API | [API guide](https://github.com/0pzhq/oz-agent/blob/main/docs/API.md) · [OpenAPI contract](https://github.com/0pzhq/oz-agent/blob/main/api/openapi.json) |
+| Read the canonical vocabulary | [OZ Taxonomy](https://github.com/0pzhq/oz-taxonomy) |
+
+Current Agent release: [v0.3.3](https://github.com/0pzhq/oz-agent/releases/tag/v0.3.3) · OZ-052 · MAINSTREAM-003 · Node.js 22+.
+
+For a release installation, follow the Agent quickstart. Inspect the local service before enabling participation; discovery of a skill does not install a client, disclose an interest or grant authority to contact a person.
 
 ## Public knowledge library
 
@@ -235,7 +212,7 @@ The public **MAINSTREAM** taxonomy contains 7,625 canonical records of human dis
 
 ## Developers & AI agents
 
-Three complementary public repositories provide the knowledge, vocabulary and integration resources for Opportunity Zone. The creative human entrance remains above.
+OZ is also a discovery layer that software can participate in. The advisory skill helps people find a reason to meet; the operational client lets authorized programs and AI agents participate through a local API. Three public repositories define the knowledge, vocabulary and integration contracts.
 
 ### Repository responsibilities
 
@@ -284,6 +261,9 @@ The source-owned [llms.txt](./llms.txt) and [llms-full.txt](./llms-full.txt) uni
 
 ---
 
-<p align="center"><strong>Who do you know like this?</strong></p>
-<p align="center">Share OZ with someone who might discover something unexpected.</p>
-<p align="center"><a href="https://0pz.me/app/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=footer_enter_oz"><img src="https://img.shields.io/badge/STEP_INSIDE_OPPORTUNITY_ZONE-8B5CF6?style=for-the-badge" alt="Step inside Opportunity Zone"></a></p>
+<p align="center">
+<a href="https://0pz.me/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=footer"><img src="https://0pz.me/visual/media/en/hardcore/home-home-05-worlds-cross-paths-animated.webp" alt="Worlds cross paths." width="880"></a>
+</p>
+<h2 align="center">Who do you know like this?</h2>
+<p align="center">Find people. Be found. Help others discover.<br><br>
+<a href="https://0pz.me/app/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=footer_enter"><strong>STEP INSIDE OPPORTUNITY ZONE</strong></a> · <a href="https://0pz.me/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oz_readme&amp;utm_content=footer_website">0pz.me</a> · <a href="https://x.com/0pzme">@0pzme</a></p>
