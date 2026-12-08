@@ -210,7 +210,7 @@ Reference: https://0pz.me/for-humans/
 
 ## Which languages does the website support?
 
-The public site has English, Hebrew, Russian, Japanese, Simplified Chinese, Korean, Spanish, Brazilian Portuguese and Hindi editions.
+The public website supports 18 languages: English, Hebrew, Russian, Japanese, Simplified Chinese, Korean, Spanish, Brazilian Portuguese, Hindi, German, French, Italian, Polish, Ukrainian, Dutch, Greek, Czech and Swedish. The MAINSTREAM taxonomy repository separately provides 18 language editions sharing canonical IDs; the older Agent-compatible runtime distribution index lists nine locales. These are distinct publishing surfaces.
 
 Reference: https://0pz.me/
 

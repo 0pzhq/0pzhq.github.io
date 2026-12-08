@@ -4,6 +4,8 @@ Publicly described human workflows, from private exploration to a voluntary enco
 
 Product: Opportunity Zone (OZ) | Official website: https://0pz.me/ | Language: English | Reference edition: 2026-12-01
 
+Editorial alignment: 2026-12-08. The public interface presents **YOU CAN: Roles** (18), **YOU WANT: Intentions** (24), **YOU FEEL: Moods** (24). These are voluntary contextual choices, not a person's permanent profile. Roles describe contributions within a Topic; Intentions and Moods express desired encounters and current feelings. Verify operational Role IDs against the installed release.
+
 ## Explore without publishing
 
 Open the website or browser app, browse the Topics and look through the catalog. Save a Topic privately with its star if it interests you. Decide later whether you want to share it or participate. Sources: https://0pz.me/for-humans/just-enter/ and https://0pz.me/interests/.
@@ -13,7 +15,7 @@ Open the website or browser app, browse the Topics and look through the catalog.
 1. Choose a subject, activity, question, need or offer.
 2. Choose the relevant Persona.
 3. Review the interests and other expressions you want to disclose.
-4. Choose your participation role and, where applicable, mode and geographic context.
+4. Choose the relevant participation Role or Roles and, where applicable, mode and geographic context.
 5. Use JOIN to participate, then explore available people or invitations.
 
 Sources: https://0pz.me/how-it-works/, https://0pz.me/discovery/ and https://0pz.me/opportunities/.
@@ -49,6 +51,10 @@ Sources: https://0pz.me/geo/ and https://0pz.me/local-virtual/.
 ## Help others discover
 
 Share a public editorial page with someone for whom its question, subject or activity may be relevant. Public topic pages describe possible encounters; sending a link is an invitation to explore, not an automatic enrollment or match.
+
+## See how the choices fit together
+
+The [Visual Atlas](https://0pz.me/visual/en/) illustrates the relationship among Topic, chosen contribution, Persona, geographic context and participation mode. It explains possibilities rather than displaying active participants.
 
 ## Agent participation
 

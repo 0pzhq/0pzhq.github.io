@@ -39,7 +39,7 @@ Use the [Opportunity Zone skill](https://raw.githubusercontent.com/0pzhq/oz-agen
 
 - [Product facts](https://0pzhq.github.io/knowledge/oz.json)
 - [Possibilities](https://0pzhq.github.io/knowledge/possibilities.json): curated illustrations, not canonical participation IDs or live listings.
-- [Expressions](https://0pzhq.github.io/knowledge/expressions.json): published Mood and Intention labels.
+- [Expressions](https://0pzhq.github.io/knowledge/expressions.json): published Roles, Intentions and Moods; choose contextual expressions rather than infer traits.
 - [Routes](https://0pzhq.github.io/knowledge/routes.json): original public editorial links.
 - [Complete reference](https://0pzhq.github.io/llms-full.txt): combined textual reference.
 

@@ -22,17 +22,23 @@ A subject or activity saved in a Persona. Saving an interest with the star is pr
 
 Source: https://0pz.me/interests/
 
-## Mood
+## Mood (YOU FEEL)
 
 An optional expression of how a person feels now. The same Topic can invite a different encounter when the Mood changes.
 
 Source: https://0pz.me/moods/
 
-## Intention
+## Intention (YOU WANT)
 
 An expression of what a person wants the encounter to become. It is distinct from a Mood and from the looking-for or offering role in a Topic.
 
 Source: https://0pz.me/intentions/
+
+## Role (YOU CAN)
+
+A chosen contribution or way of participating in a Topic. Examples include learning, expertise, seeking help, offering help, creating and collaborating. The 18 public Role labels are not job titles or separate Topics. More than one Role may fit an encounter. Verify operational IDs against the compatible installed release.
+
+Source: https://0pz.me/roles/
 
 ## Looking for / offering
 
@@ -99,4 +105,4 @@ Source: https://0pz.me/open-horizons/
 - A Spot is an invitation, not evidence of attendance or a guaranteed appointment.
 - Discovery and inspection are different from an accepted Introduction or private conversation.
 
-The public site presents 24 Mood labels and 24 Intention labels. They are expressions and editorial vocabulary, not clinical diagnoses, professional assessments, or instructions to act on every label. The full published label inventories are in [expressions.json](https://0pzhq.github.io/knowledge/expressions.json).
+Editorial alignment, 2026-12-08: the public site presents 18 Roles, 24 Intentions and 24 Moods. The public interface presents **YOU CAN: Roles** (18), **YOU WANT: Intentions** (24), **YOU FEEL: Moods** (24). These are voluntary contextual choices, not a person's permanent profile. Roles describe contributions within a Topic; Intentions and Moods express desired encounters and current feelings. Verify operational Role IDs against the installed release. They are expressions and editorial vocabulary, not clinical diagnoses, professional assessments, or instructions to act on every label. The full published label inventories are in [expressions.json](https://0pzhq.github.io/knowledge/expressions.json).
