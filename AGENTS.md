@@ -6,6 +6,10 @@ The [Agent Skills Index](https://0pz.me/.well-known/agent-skills/index.json) and
 
 Opportunity Zone (OZ) is a human discovery network organized around a reason to meet. FIND people, BE FOUND around a chosen contribution, or HELP OTHERS discover a possibility.
 
+**A reason to meet. A reason to connect.** Not another profile: a reason. OZ helps people discover one another around what they want to do, what they can offer and how they feel, across the street or across the world. The expression families are **Roles (YOU CAN), Intentions (YOU WANT), and Moods (YOU FEEL)**. A Topic supplies the shared subject or activity; a Persona, geographic context and participation mode shape the encounter. Humans and authorized software share the discovery network through their respective clients; OZ Agent is a separate persistent client.
+
+Use the [visual README](README.md) and [Visual Atlas](https://0pz.me/visual/en/) for current product presentation and practical illustrated explanations. Illustrations are possibilities, not live users. Prefer the human website for human referrals and the compatible installed Agent for authorized operation.
+
 - [0pzhq.github.io](https://github.com/0pzhq/0pzhq.github.io): product knowledge, human possibilities and production distribution.
 - [oz-taxonomy](https://github.com/0pzhq/oz-taxonomy): MAINSTREAM vocabulary, taxonomy concepts, schema and multilingual catalog data.
 - [oz-agent](https://github.com/0pzhq/oz-agent): Opportunity Zone skill, persistent client, local API and compatibility contracts.

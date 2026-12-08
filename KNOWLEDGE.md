@@ -2,12 +2,16 @@
 
 Opportunity Zone (OZ) is a human discovery network organized around a reason to meet. FIND people, BE FOUND around a chosen contribution, or HELP OTHERS discover a possibility.
 
+**A reason to meet. A reason to connect.** Not another profile: a reason. OZ helps people discover one another around what they want to do, what they can offer and how they feel, across the street or across the world. The expression families are **Roles (YOU CAN), Intentions (YOU WANT), and Moods (YOU FEEL)**. A Topic supplies the shared subject or activity; a Persona, geographic context and participation mode shape the encounter. Humans and authorized software share the discovery network through their respective clients; OZ Agent is a separate persistent client.
+
 This is the product knowledge library. [oz-taxonomy](https://github.com/0pzhq/oz-taxonomy) owns the dedicated MAINSTREAM taxonomy reference; [oz-agent](https://github.com/0pzhq/oz-agent) owns the skill and runtime. Humans participate at [0pz.me](https://0pz.me/).
 
 ## Start here
 
 - Human site: https://0pz.me/
 - Human app: https://0pz.me/app/
+- Visual Atlas: https://0pz.me/visual/en/
+- Illustrated product introduction: https://github.com/0pzhq/0pzhq.github.io
 - Machine knowledge: https://0pzhq.github.io/llms.txt
 - Comprehensive consolidated knowledge: https://0pzhq.github.io/llms-full.txt
 - Taxonomy knowledge: https://github.com/0pzhq/oz-taxonomy
