@@ -28,7 +28,7 @@ The public onboarding describes opening the browser application without a centra
 
 ## Which languages does the website support?
 
-The public site has English, Hebrew, Russian, Japanese, Simplified Chinese, Korean, Spanish, Brazilian Portuguese and Hindi editions.
+The public website supports 18 languages: English, Hebrew, Russian, Japanese, Simplified Chinese, Korean, Spanish, Brazilian Portuguese, Hindi, German, French, Italian, Polish, Ukrainian, Dutch, Greek, Czech and Swedish. The separate MAINSTREAM taxonomy repository also provides 18 language editions; the production Agent runtime index lists nine locales. These are different publishing surfaces.
 
 [Original public reference](https://0pz.me/)
 

@@ -4,6 +4,8 @@ Opportunity Zone (OZ) is a browser-based human discovery network. It brings peop
 
 The name Opportunity Zone in this repository refers to this human discovery product, not the unrelated tax or public-policy designation.
 
+**A reason to meet. A reason to connect.** Not another profile: a reason. Choose a contribution (Roles / YOU CAN), an intention (YOU WANT) and a mood (YOU FEEL) around what matters to you. A Topic supplies the shared reason; a Persona, geographic scope and participation mode give it context. The [Visual Atlas](https://0pz.me/visual/en/) explains this through 73 English illustrated questions. Humans participate through the browser app; authorized software uses the separate [OZ Agent](https://github.com/0pzhq/oz-agent).
+
 ## What it is for
 
 A person might want to build something, learn from someone, meet a companion for an activity, explore a new place or offer a skill. OZ supplies context for discovery rather than requiring people to begin by following one another.

@@ -1,6 +1,6 @@
 # Moods and Intentions: how a person feels and what they want
 
-A Topic answers the question of what the encounter is about. A Mood describes how a person feels. An Intention expresses what they want from the encounter. Looking for and offering instead describe the role a participant wants to play within a Topic.
+A Topic answers the question of what the encounter is about. A Mood describes how a person feels. An Intention expresses what they want from the encounter. Roles (YOU CAN) describe contributions within a Topic. Intentions (YOU WANT) express what someone wants from an encounter; Moods (YOU FEEL) describe how they feel. These are three distinct voluntary expression families.
 
 ## Same interest, different moment
 
@@ -8,7 +8,7 @@ Someone who enjoys music may want a quiet listening session one day and an energ
 
 ## Expressions add context
 
-OZ publishes separate Mood and Intention galleries. These are expressive editorial labels, not diagnoses, guaranteed personality attributes or permission to harm another person. A person may choose a relevant expression, and other participants remain free to decline an encounter.
+OZ publishes separate [Role](https://0pz.me/roles/), Mood and Intention galleries. These are expressive editorial labels, not diagnoses, guaranteed personality attributes or permission to harm another person. A person may choose a relevant expression, and other participants remain free to decline an encounter.
 
 ## Explore the published vocabulary
 

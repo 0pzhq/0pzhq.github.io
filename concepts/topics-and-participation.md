@@ -1,10 +1,14 @@
-# Topics, looking for, offering and joining
+# Topics, Roles and joining
 
 A Topic names what an encounter concerns. It can be an activity, question, subject, need or offer. Instead of assuming that a person with a broad interest will want the same thing you do, participation can express the relevant context.
 
 ## A reason to discover each other
 
 Someone looking for help repairing a bicycle and someone offering repair knowledge may share a Topic while contributing different things. Looking for and offering describe those complementary roles. A common interest does not automatically establish agreement, a match or a private conversation.
+
+## Roles: YOU CAN
+
+Roles describe how someone can contribute or wishes to participate within a Topic. Looking for and offering are complementary examples, alongside learning, expertise, companionship, organizing and collaborating. The public gallery contains [18 Roles](https://0pz.me/roles/); a person may choose relevant contributions, distinct from their Moods and Intentions. Operational Role IDs must be checked against the installed compatible client.
 
 ## Saving versus joining
 
