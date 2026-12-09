@@ -1,7 +1,7 @@
 {
   "schema": "oz.knowledge.provenance/1",
-  "knowledge_edition": "2026-12-08",
-  "operation": "OZ Agent v0.3.3 operational documentation and skills refresh",
+  "knowledge_edition": "2026-12-09",
+  "operation": "OZ-ROLE-HINTS-001 catalog discovery and runtime compatibility update",
   "language": "en",
   "specification": {
     "url": "https://llmstxt.org/",
@@ -1099,8 +1099,8 @@
     ]
   },
   "taxonomy": {
-    "release": "OZ-MAINSTREAM-003",
-    "distribution_revision": "OZ-EUROPE-E1-001",
+    "release": "OZ-MAINSTREAM-004",
+    "distribution_revision": "OZ-ROLE-HINTS-001",
     "canonical_records": 7625,
     "locale_keys": [
       "en",
@@ -1128,7 +1128,10 @@
       "ja",
       "de"
     ],
-    "full_payloads_embedded": false
+    "full_payloads_embedded": false,
+    "master_release": "OZ-MASTER-ROLES-001",
+    "master_canonical_records": 8224,
+    "retained_runtime_release": "OZ-MAINSTREAM-003"
   },
   "agent": {
     "release": "OZ-AGENT-003",
@@ -1252,18 +1255,18 @@
   ],
   "outputs": {
     "llms.txt": {
-      "bytes": 19845,
-      "sha256": "92f173a77e5e019fd228c15de14d1168d90438639b3d89e8e462dc06f906d78a",
-      "characters": 19825,
-      "words": 2448,
-      "estimated_tokens": 4956
+      "bytes": 20704,
+      "sha256": "706a57ec1c83ac3bf547b99424813dd8845d14c2b0c5dcaada93e16cc857088a",
+      "characters": 20682,
+      "words": 2542,
+      "estimated_tokens": 5170
     },
     "llms-full.txt": {
-      "bytes": 82194,
-      "sha256": "8a24b5d6f9a91d89351bc5594e3875119a2637dc0a6fa09946cea26cc8532053",
-      "characters": 82095,
-      "words": 10712,
-      "estimated_tokens": 20524
+      "bytes": 83758,
+      "sha256": "23a79392be48666fc8658b3282e9d1ef8d735b7a6919b26222def564eb19422c",
+      "characters": 83657,
+      "words": 10855,
+      "estimated_tokens": 20914
     },
     ".well-known/agent-skills/index.json": {
       "bytes": 1538,
@@ -1940,6 +1943,59 @@
           }
         ]
       }
+    },
+    {
+      "knowledge_edition": "2026-12-08",
+      "operation": "OZ Agent v0.3.3 operational documentation and skills refresh",
+      "parent_commit": "2add97172c55b523ce262e4c4fbd2ab029842629",
+      "taxonomy": {
+        "release": "OZ-MAINSTREAM-003",
+        "distribution_revision": "OZ-EUROPE-E1-001",
+        "canonical_records": 7625,
+        "locale_keys": [
+          "en",
+          "he",
+          "ru",
+          "ja",
+          "zh-hans",
+          "ko",
+          "es",
+          "pt-br",
+          "hi",
+          "de",
+          "fr",
+          "it",
+          "pl",
+          "uk",
+          "nl",
+          "el",
+          "cs",
+          "sv"
+        ],
+        "independently_verified_payload_locales": [
+          "en",
+          "he",
+          "ja",
+          "de"
+        ],
+        "full_payloads_embedded": false
+      },
+      "outputs": {
+        "llms.txt": {
+          "bytes": 19845,
+          "sha256": "92f173a77e5e019fd228c15de14d1168d90438639b3d89e8e462dc06f906d78a",
+          "characters": 19825,
+          "words": 2448,
+          "estimated_tokens": 4956
+        },
+        "llms-full.txt": {
+          "bytes": 82194,
+          "sha256": "8a24b5d6f9a91d89351bc5594e3875119a2637dc0a6fa09946cea26cc8532053",
+          "characters": 82095,
+          "words": 10712,
+          "estimated_tokens": 20524
+        }
+      }
     }
   ],
   "editorial_refreshes": [
@@ -2026,5 +2082,31 @@
         "docs/knowledge/index.html"
       ]
     }
-  ]
+  ],
+  "catalog_discovery_refresh": {
+    "date": "2026-12-09",
+    "parent_commit": "2add97172c55b523ce262e4c4fbd2ab029842629",
+    "release": "OZ-ROLE-HINTS-001",
+    "release_manifest_url": "https://raw.githubusercontent.com/0pzhq/oz-taxonomy/main/releases/OZ-ROLE-HINTS-001/MANIFEST.json",
+    "release_manifest_sha256": "0917587ef24ccab07f06a925c196918aa97c3c0aaa7d43472106a0201809a114",
+    "mapping_sha256": "baaf7487190d7b89d2e5ba2298bbbcbf8756b4be3a9904963975930df3dcd8f3",
+    "scope": "Catalog discovery text and small index copies only. Existing runtime data, consumer pins, website assets and Agent skill packages unchanged.",
+    "index_copies": {
+      "docs/taxonomy/hinted-mainstream-index.json": {
+        "source_url": "https://raw.githubusercontent.com/0pzhq/oz-taxonomy/main/index.json",
+        "bytes": 14812,
+        "sha256": "20a2a44e7f22af4213e4d406fa356ae3d68c0a9489146daaefc47554dcd61c3d"
+      },
+      "docs/taxonomy/master-index.json": {
+        "source_url": "https://raw.githubusercontent.com/0pzhq/oz-taxonomy/main/master-index.json",
+        "bytes": 14580,
+        "sha256": "e783a25635ffe9613458df58ffb3fe31df93dc44b6b88f6affeefaa897cbc90b"
+      },
+      "docs/taxonomy/role-hints-index.json": {
+        "source_url": "https://raw.githubusercontent.com/0pzhq/oz-taxonomy/main/releases/OZ-ROLE-HINTS-001/index.json",
+        "bytes": 821,
+        "sha256": "f4fb34618938b741c676656607f5a551441293ae63236bd182a8915a6b1be90e"
+      }
+    }
+  }
 }

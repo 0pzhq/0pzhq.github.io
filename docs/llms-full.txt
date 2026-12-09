@@ -4,7 +4,7 @@
 
 Base URL: https://0pz.me/
 
-Knowledge edition: 2026-12-08. This English reference integrates the public Product Knowledge, MAINSTREAM Taxonomy and OZ Agent authorities with the website's discovery propositions. Historical website examples were inspected in the WEB-110 source snapshot; the December 8 editorial alignment also uses the current public Visual Atlas and illustrated README. Taxonomy facts refer to MAINSTREAM-003 / OZ-EUROPE-E1-001; operational claims refer to OZ Agent v0.3.3 / OZ-052. A source snapshot is not an observation of current participants or a certification of the currently deployed website.
+Knowledge edition: 2026-12-09 (catalog discovery update). This English reference integrates the public Product Knowledge, MAINSTREAM Taxonomy and OZ Agent authorities with the website's discovery propositions. Historical website examples were inspected in the WEB-110 source snapshot; the December 8 editorial alignment also uses the current public Visual Atlas and illustrated README. Current catalog data refers to OZ-ROLE-HINTS-001 (MAINSTREAM-004 and MASTER-ROLES-001); historical source examples and retained runtime pins refer to MAINSTREAM-003. Operational claims refer to OZ Agent v0.3.3 / OZ-052. A source snapshot is not an observation of current participants or a certification of the currently deployed website.
 
 Product Knowledge owns product meaning; Taxonomy owns canonical semantic data; Agent owns its reasoning guidance, runtime and API contracts. The consolidated files provide an entrance to those authorities. They are not a new catalog, protocol, permission system or live network directory. For execution, the compatible installed release's contracts and returned state take precedence over a general explanation.
 
@@ -273,7 +273,7 @@ Sources: [Opportunities](https://0pz.me/opportunities/), [Around You](https://0p
 
 ## 11. MAINSTREAM taxonomy architecture
 
-**MAINSTREAM is the public canonical semantic authority.** At the inspected source revision, its index identifies catalog `MAINSTREAM`, catalog ID `oz.catalog.navigator.mainstream`, release `OZ-MAINSTREAM-003`, distribution revision `OZ-EUROPE-E1-001`, and 7,625 canonical records across eighteen editions.
+**OZ Taxonomy owns the canonical semantic catalogs.** The current `OZ-ROLE-HINTS-001` bundle publishes `OZ-MAINSTREAM-004` (catalog ID `oz.catalog.navigator.mainstream`, 7,625 records) and `OZ-MASTER-ROLES-001` (catalog ID `oz.catalog.navigator.expanded-review`, 8,224 records), each in eighteen editions. The new data adds optional Role hints without changing existing records, IDs, translations, ordering, navigation or eligibility.
 
 The count includes activities, interests, contextual parameters, structural/reference records and editorial history. It is not the number of active participants, live opportunities, distinct activities or records approved for every participation context.
 
@@ -306,6 +306,7 @@ The payload's `version` value, `oz.navigator.v4.expanded-review`, identifies its
 | Field | Interpretation |
 | --- | --- |
 | `items[].id` | Exact, case-sensitive canonical identity |
+| `items[].roleHints` | Optional ordered array of 1–6 unique canonical Role IDs, best fit first; language-neutral suggestions |
 | `n`, `displayLabel`, `d` | Name, optional display label and description |
 | `p`, `g`, `l` | Display path, group and zero-based entrance index; `-1` means no assigned entrance |
 | `interestKeywords`, `fac` | Optional search terms and facets |
@@ -317,7 +318,9 @@ The payload's `version` value, `oz.navigator.v4.expanded-review`, identifies its
 | `l1[].groups[].items` and `leaves` | Snapshot-local indexes into `items` |
 | `l1[].groups[].branches[]` | Branch metadata; `topic` is an item index or null, and `items` contains item indexes |
 
-Optional fields can be absent or empty. Preserve unfamiliar metadata rather than inventing an interpretation. A navigation entrance, group or branch can have an identifier that is not a canonical item ID. An array index is local to one snapshot and must never become a permanent participant Topic identity.
+Existing optional metadata can be absent or empty; `roleHints` is never an empty array. Preserve unfamiliar metadata rather than inventing an interpretation. A navigation entrance, group or branch can have an identifier that is not a canonical item ID. An array index is local to one snapshot and must never become a permanent participant Topic identity.
+
+`roleHints` suggests natural Roles for the exact entry. MASTER owns each decision; MAINSTREAM and every locale inherit the same ordered list by canonical ID. All 18 Roles remain available on every Topic, and absence means no hint. `STRUCTURE` and `CONTEXT` records never receive hints. The original `masterSha256` provenance and payload schema remain unchanged; each enriched file has a new content digest.
 
 ### Disambiguation example
 
@@ -388,7 +391,7 @@ Sources: [Taxonomy index](https://raw.githubusercontent.com/0pzhq/oz-taxonomy/ma
 
 ### Advisory retrieval
 
-Use the [eighteen-language repository index](https://raw.githubusercontent.com/0pzhq/oz-taxonomy/main/index.json) to obtain locale URLs, release identity, byte counts and SHA-256 values. The stable [English repository JSON](https://raw.githubusercontent.com/0pzhq/oz-taxonomy/main/mainstream.json) is an additional reading and search location. The nine European editions are published under the taxonomy repository's versioned release directory; the index connects all eighteen locations.
+Use the [MAINSTREAM index](https://raw.githubusercontent.com/0pzhq/oz-taxonomy/main/index.json) or [MASTER index](https://raw.githubusercontent.com/0pzhq/oz-taxonomy/main/master-index.json) to obtain each catalog's eighteen locale URLs, release identity, byte counts and SHA-256 values. The stable [English repository JSON](https://raw.githubusercontent.com/0pzhq/oz-taxonomy/main/mainstream.json) now serves MAINSTREAM-004. All 36 full and gzip editions are recorded in the [OZ-ROLE-HINTS-001 manifest](https://raw.githubusercontent.com/0pzhq/oz-taxonomy/main/releases/OZ-ROLE-HINTS-001/MANIFEST.json).
 
 For repeatable work, prefer the intended release's versioned URL supplied by the index and retain the verified bytes locally. A `main` URL can change. If a stable URL no longer matches the expected digest, use the verified versioned artifact or report the mismatch. Do not accept unverified content because its labels appear familiar.
 
@@ -396,7 +399,7 @@ Cache and search the catalog programmatically. Retrieve only candidate records a
 
 ### The production distribution is separate
 
-The [production distribution index](https://0pzhq.github.io/taxonomy/index.json) is independently versioned. At the inspected Knowledge commit it lists nine runtime distribution locales. The taxonomy repository index lists eighteen advisory editions. Both statements can be true. A current eighteen-language ecosystem does not imply that every older distribution endpoint has been replaced with eighteen artifacts.
+The [runtime distribution index](https://0pzhq.github.io/taxonomy/index.json) retains its nine MAINSTREAM-003 locales. Its English endpoint remains byte-identical to the prior release. Current client and Agent releases keep their existing exact catalog pins; the new MASTER and MAINSTREAM data is separately discoverable through the [role-hints index](https://0pzhq.github.io/taxonomy/role-hints-index.json). Runtime adoption requires a compatible consumer release.
 
 ### Agent-003 runtime pin
 
@@ -667,7 +670,9 @@ Sources: [Product limitations](https://raw.githubusercontent.com/0pzhq/0pzhq.git
 - [Taxonomy concepts](https://raw.githubusercontent.com/0pzhq/oz-taxonomy/main/TAXONOMY.md): graph, identity and disambiguation.
 - [Data access and schema](https://raw.githubusercontent.com/0pzhq/oz-taxonomy/main/DATA.md): retrieval, checksums and programmatic search.
 - [Release integrity](https://raw.githubusercontent.com/0pzhq/oz-taxonomy/main/RELEASES.md): catalog/distribution versions and compatibility.
-- [Eighteen-language index](https://raw.githubusercontent.com/0pzhq/oz-taxonomy/main/index.json): exact locale URLs, sizes and digests.
+- [MAINSTREAM-004 index](https://raw.githubusercontent.com/0pzhq/oz-taxonomy/main/index.json): eighteen locale URLs, sizes and digests.
+- [MASTER-ROLES-001 index](https://raw.githubusercontent.com/0pzhq/oz-taxonomy/main/master-index.json): eighteen complete catalog editions.
+- [Role-hints release manifest](https://raw.githubusercontent.com/0pzhq/oz-taxonomy/main/releases/OZ-ROLE-HINTS-001/MANIFEST.json): identities and source baselines for all 36 editions.
 - [English JSON for reading/search](https://raw.githubusercontent.com/0pzhq/oz-taxonomy/main/mainstream.json): complete data; process programmatically.
 - [Production runtime distribution index](https://0pzhq.github.io/taxonomy/index.json): independently versioned deployed artifacts.
 - [Agent-003 English runtime endpoint](https://0pzhq.github.io/taxonomy/mainstream.json): keep the installed release's fixed URL and integrity contract.
@@ -692,11 +697,11 @@ Sources: [Product limitations](https://raw.githubusercontent.com/0pzhq/0pzhq.git
 
 ### Source revision anchors
 
-The links above are convenient current retrieval locations and can move. This edition inspected Product Knowledge at `841e91e85c87ee4a0783f5df6bd7b35f542155ab`, Taxonomy at `0621d1d303b377ea4e04ee1bd167935c785e1fb6`, with the Agent documentation refreshed to v0.3.3 at `b1504fcbff9f8a0d9e4b1a40bc7da5decf4d9410`. Historical website propositions were inspected in WEB-110; the December 8 alignment adds the current public Visual Atlas and visual README without requalifying the historical runtime. The manufactured knowledge is published separately from the historical sources it synthesizes.
+The links above are convenient current retrieval locations and can move. This edition inspected Product Knowledge at `841e91e85c87ee4a0783f5df6bd7b35f542155ab`, Taxonomy at `0621d1d303b377ea4e04ee1bd167935c785e1fb6`, with the Agent documentation refreshed to v0.3.3 at `b1504fcbff9f8a0d9e4b1a40bc7da5decf4d9410`. Historical website propositions were inspected in WEB-110; the December 8 alignment adds the current public Visual Atlas and visual README without requalifying the historical runtime. The December 9 catalog update uses the [OZ-ROLE-HINTS-001 release manifest](https://raw.githubusercontent.com/0pzhq/oz-taxonomy/main/releases/OZ-ROLE-HINTS-001/MANIFEST.json) and its recorded source baselines and validation. The manufactured knowledge is published separately from the historical sources it synthesizes.
 
 Agent v0.3.3 documentation and the two skill packages use the source commit recorded in each archive's `PACKAGE-PROVENANCE.json`. Package hashes and relative-link relocations are produced from that commit by the reproducible packaging procedure.
 
-- [Pinned taxonomy index for this edition](https://raw.githubusercontent.com/0pzhq/oz-taxonomy/0621d1d303b377ea4e04ee1bd167935c785e1fb6/index.json): reproducible semantic release metadata.
+- [Pinned historical MAINSTREAM-003 index](https://raw.githubusercontent.com/0pzhq/oz-taxonomy/0621d1d303b377ea4e04ee1bd167935c785e1fb6/index.json): reproducible semantic release metadata.
 - [Agent v0.3.3 operating manual](https://raw.githubusercontent.com/0pzhq/oz-agent/b1504fcbff9f8a0d9e4b1a40bc7da5decf4d9410/SKILL.md): the inspected operational procedure.
 - [Agent v0.3.3 OpenAPI](https://raw.githubusercontent.com/0pzhq/oz-agent/b1504fcbff9f8a0d9e4b1a40bc7da5decf4d9410/api/openapi.json): the contract behind this edition's supported-route descriptions.
 

@@ -208,7 +208,7 @@ The English reference is available in machine-readable and human-readable format
 
 [Knowledge library](https://0pzhq.github.io/knowledge/) · [llms.txt](https://0pzhq.github.io/llms.txt) · [Complete reference](https://0pzhq.github.io/llms-full.txt) · [Product facts (JSON)](./docs/knowledge/oz.json) · [Public possibilities (JSON)](./docs/knowledge/possibilities.json)
 
-The public **MAINSTREAM** taxonomy contains 7,625 canonical records of human discovery vocabulary. The dedicated [OZ Taxonomy repository](https://github.com/0pzhq/oz-taxonomy) provides the 18-language release index; the existing production distribution currently lists nine deployed locales. [English MAINSTREAM JSON](https://0pzhq.github.io/taxonomy/mainstream.json) · [Taxonomy release index](https://github.com/0pzhq/oz-taxonomy/blob/main/index.json) · [Production catalog index](https://0pzhq.github.io/taxonomy/index.json) · [Schema and provenance](./docs/taxonomy/README.md) · [Expression vocabulary (JSON)](./docs/knowledge/expressions.json)
+The [OZ Taxonomy repository](https://github.com/0pzhq/oz-taxonomy) publishes **MAINSTREAM-004** with 7,625 records and **MASTER-ROLES-001** with 8,224 records, each in 18 languages. The **OZ-ROLE-HINTS-001** release adds optional, ordered `roleHints` while preserving every existing record and translation. All 18 Roles remain available on every Topic. Current client and Agent releases retain their prior catalog pins. [Release discovery](./docs/taxonomy/role-hints-index.json) · [MAINSTREAM index](./docs/taxonomy/hinted-mainstream-index.json) · [MASTER index](./docs/taxonomy/master-index.json) · [Retained runtime index](https://0pzhq.github.io/taxonomy/index.json) · [Schema and provenance](./docs/taxonomy/README.md) · [Expression vocabulary (JSON)](./docs/knowledge/expressions.json)
 
 ## Developers & AI agents
 
@@ -217,7 +217,7 @@ OZ is also a discovery layer that software can participate in. The advisory skil
 ### Repository responsibilities
 
 - [0pzhq.github.io](https://github.com/0pzhq/0pzhq.github.io): product knowledge, human possibilities and production distribution.
-- [oz-taxonomy](https://github.com/0pzhq/oz-taxonomy): MAINSTREAM vocabulary, taxonomy concepts, schema and multilingual catalog data.
+- [oz-taxonomy](https://github.com/0pzhq/oz-taxonomy): MASTER and MAINSTREAM vocabulary, taxonomy concepts, schema and multilingual catalog data.
 - [oz-agent](https://github.com/0pzhq/oz-agent): Opportunity Zone skill, persistent client, local API and compatibility contracts.
 
 ### Start here
@@ -227,9 +227,11 @@ OZ is also a discovery layer that software can participate in. The advisory skil
 - Machine knowledge: https://0pzhq.github.io/llms.txt
 - Comprehensive consolidated knowledge: https://0pzhq.github.io/llms-full.txt
 - Taxonomy knowledge: https://github.com/0pzhq/oz-taxonomy
-- MAINSTREAM English JSON (repository): https://raw.githubusercontent.com/0pzhq/oz-taxonomy/main/mainstream.json
-- MAINSTREAM English JSON (production/runtime): https://0pzhq.github.io/taxonomy/mainstream.json
-- Taxonomy release index and 18 language editions: https://raw.githubusercontent.com/0pzhq/oz-taxonomy/main/index.json
+- MAINSTREAM-004 English JSON (repository): https://raw.githubusercontent.com/0pzhq/oz-taxonomy/main/mainstream.json
+- Retained MAINSTREAM-003 English JSON (runtime): https://0pzhq.github.io/taxonomy/mainstream.json
+- MAINSTREAM-004 index (18 editions): https://raw.githubusercontent.com/0pzhq/oz-taxonomy/main/index.json
+- MASTER-ROLES-001 index (18 editions): https://raw.githubusercontent.com/0pzhq/oz-taxonomy/main/master-index.json
+- Role-hints release manifest: https://raw.githubusercontent.com/0pzhq/oz-taxonomy/main/releases/OZ-ROLE-HINTS-001/MANIFEST.json
 - Production/runtime catalog index (currently nine deployed locales): https://0pzhq.github.io/taxonomy/index.json
 - Opportunity Zone skill: https://raw.githubusercontent.com/0pzhq/oz-agent/main/skills/opportunity-zone/SKILL.md
 - OZ-AGENT service: https://github.com/0pzhq/oz-agent
@@ -238,7 +240,7 @@ OZ is also a discovery layer that software can participate in. The advisory skil
 
 Current Agent operational release: [v0.3.3](https://github.com/0pzhq/oz-agent/releases/tag/v0.3.3) (OZ-052, MAINSTREAM-003). Use the [release-pinned Agent llms.txt](https://raw.githubusercontent.com/0pzhq/oz-agent/b1504fcbff9f8a0d9e4b1a40bc7da5decf4d9410/llms.txt) and matching operating skill/API. Four participation modes are supported; recent online evidence is separate from native currentness and authorized scope. INTRO is asynchronous encrypted relay custody: SENT is not recipient acceptance. Historical skill archives remain immutable.
 
-Use the [Opportunity Zone skill](https://raw.githubusercontent.com/0pzhq/oz-agent/main/skills/opportunity-zone/SKILL.md) to reason about relevant human opportunities. For taxonomy concepts and search, use [oz-taxonomy](https://github.com/0pzhq/oz-taxonomy) and its [data guide](https://github.com/0pzhq/oz-taxonomy/blob/main/DATA.md). Both English JSON locations serve the same MAINSTREAM catalog for release 003. The taxonomy repository index describes 18 language editions; the separate production/runtime index currently lists nine deployed locales and retains the Agent-003 English compatibility endpoint. Verify each artifact against the index that describes it. For live operations, use an authorized compatible OZ-AGENT installation and its verified active catalog. The repository JSON is an additional reading/search location, not a replacement for the configured runtime endpoint. Catalog records and editorial examples are not live peers or guaranteed encounters.
+Use the [Opportunity Zone skill](https://raw.githubusercontent.com/0pzhq/oz-agent/main/skills/opportunity-zone/SKILL.md) to reason about relevant human opportunities. For taxonomy concepts and search, use [oz-taxonomy](https://github.com/0pzhq/oz-taxonomy) and its [data guide](https://github.com/0pzhq/oz-taxonomy/blob/main/DATA.md). The repository English JSON now serves MAINSTREAM-004 with optional Role hints. The [MAINSTREAM index](https://raw.githubusercontent.com/0pzhq/oz-taxonomy/main/index.json) and [MASTER index](https://raw.githubusercontent.com/0pzhq/oz-taxonomy/main/master-index.json) each describe 18 language editions in [OZ-ROLE-HINTS-001](https://raw.githubusercontent.com/0pzhq/oz-taxonomy/main/releases/OZ-ROLE-HINTS-001/index.json). The separate runtime index retains its nine MAINSTREAM-003 locales and the Agent-003 English endpoint; current client and Agent releases keep their existing catalog pins. Verify each artifact against the index that describes it. For live operations, use an authorized compatible OZ-AGENT installation and its verified active catalog. The repository JSON is an additional reading/search location, not a replacement for the configured runtime endpoint. Catalog records and editorial examples are not live peers or guaranteed encounters.
 
 ## About this repository
 
